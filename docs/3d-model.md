@@ -32,6 +32,21 @@ The `license.txt` itself stays on the developer's disk with the original model (
 
 Only the lite pack is committed. The original GLB/OBJ/scene files, the quantized GLB and the full (undecimated) pack stay on local disks and are git-ignored.
 
+## Female variant (branch `feature/female-model`, NOT wired into the app yet)
+
+A schematic female version of the male model (build "v5"). Only vertex positions differ: mesh names, counts, indices, UVs and materials are identical, and the region classifier output is identical (checked in `female-model-test/output/phase6-classifier-diff-v5.txt`).
+
+| File | Notes |
+|---|---|
+| `mobile/assets/models/pack/body-lite-female.bin` / `.json` | Committed. Same layout and 46 parts as `body-lite`. SHA-256 of the .bin: `1c4f06312683af2d493cfc561c2f908997c574669895cebf846bb754b802604d` |
+| `mobile/assets/models/model-female.glb` | Local only (gitignored, 129 MB). Copy of `female-model-test/output/model-female-v5.glb`. |
+| `mobile/assets/models/pack/female-NOTICE.txt` | CC-BY-SA credit and modification notice. |
+| `female-model-test/` | Generator scripts (`scripts/full5.cjs` builds v5), `params.json` (every parameter, all PLACEHOLDER), `REPORT.md` (method, results, limitations), ANSUR II data, v5 reports. `input/` (male source copy) is gitignored. |
+
+Status: all proportions are PLACEHOLDERS pending doctor/anatomist validation (a review package with a side-by-side viewer was prepared for that). Known limits: no fat or skin, neck target not reached, rib cage / sternum / pelvis / femur sizes are placeholders. See `female-model-test/REPORT.md`.
+
+To integrate later: point `mobile/src/components/body3d/pack.ts` (`LITE_BIN`, `LITE_META`) at the female pack for female users. The arm rig files (`mobile/src/data/arm_rig*.json`) and the `subregion.ts` humeral-head centres were computed from the male pack and will need recomputing for the female pack.
+
 ## How the lite pack was made (adapted version)
 
 `mobile/scripts/build-model-pack.mjs lite` turns the original `model.glb` into the pack. Settings, as in the script:
