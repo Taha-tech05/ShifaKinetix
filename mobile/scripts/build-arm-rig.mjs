@@ -1,5 +1,5 @@
 // Builds src/data/arm_rig.json (right arm) or src/data/arm_rig_left.json (left arm): the rig for the movement animation,
-// computed from the lite pack mesh.  Usage: node scripts/build-arm-rig.mjs [right|left]   (default: right)
+// computed from the lite pack mesh.  Usage: node scripts/build-arm-rig.mjs [right|left] [male|female]   (default: right male; female writes arm_rig_female*.json from body-lite-female)
 // Reads assets/models/pack/body-lite.{json,bin} (read-only). Nothing in the pack is changed or rebuilt.
 //
 // What it computes
@@ -19,8 +19,10 @@ const SIDE_CAP = SIDE === 'left' ? 'Left' : 'Right';
 const SG = SIDE === 'left' ? 1 : -1; // the arm of this side is on the SG side of x = 0
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repo = path.join(root, '..');
-const META = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'models', 'pack', 'body-lite.json'), 'utf8'));
-const buf = fs.readFileSync(path.join(root, 'assets', 'models', 'pack', 'body-lite.bin'));
+const SEX = process.argv[3] === 'female' ? 'female' : 'male';
+const PACK = SEX === 'female' ? 'body-lite-female' : 'body-lite';
+const META = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'models', 'pack', PACK + '.json'), 'utf8'));
+const buf = fs.readFileSync(path.join(root, 'assets', 'models', 'pack', PACK + '.bin'));
 const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
 const K = 1 / 32767;
 
@@ -253,7 +255,7 @@ const out = {
     cost,
   },
 };
-fs.writeFileSync(path.join(root, 'src', 'data', SIDE === 'left' ? 'arm_rig_left.json' : 'arm_rig.json'), JSON.stringify({ side: SIDE, ...out }, null, 1) + '\n');
+fs.writeFileSync(path.join(root, 'src', 'data', (SEX === 'female' ? 'arm_rig_female' : 'arm_rig') + (SIDE === 'left' ? '_left' : '') + '.json'), JSON.stringify({ side: SIDE, ...out }, null, 1) + '\n');
 console.log(JSON.stringify({ axes, pivots, segmentCounts: out.segmentCounts, unplaced, feasibility: out.feasibility }, null, 1));
 console.log('\nsanity (centroid distances, cm):');
 for (const s of sanity) console.log(s.label.padEnd(50), s.seg.padEnd(7), 'head', s.toHumeralHeadCm, 'scapula', s.toScapulaCm, 'midline', s.toTrunkMidlineCm);

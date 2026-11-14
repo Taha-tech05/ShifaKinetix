@@ -32,7 +32,7 @@ The `license.txt` itself stays on the developer's disk with the original model (
 
 Only the lite pack is committed. The original GLB/OBJ/scene files, the quantized GLB and the full (undecimated) pack stay on local disks and are git-ignored.
 
-## Female variant (branch `feature/female-model`, NOT wired into the app yet)
+## Female variant (wired into the app: chosen on the male/female screen after "Report a symptom")
 
 A schematic female version of the male model (build "v5"). Only vertex positions differ: mesh names, counts, indices, UVs and materials are identical, and the region classifier output is identical (checked in `female-model-test/output/phase6-classifier-diff-v5.txt`).
 
@@ -45,7 +45,7 @@ A schematic female version of the male model (build "v5"). Only vertex positions
 
 Status: all proportions are PLACEHOLDERS pending doctor/anatomist validation (a review package with a side-by-side viewer was prepared for that). Known limits: no fat or skin, neck target not reached, rib cage / sternum / pelvis / femur sizes are placeholders. See `female-model-test/REPORT.md`.
 
-To integrate later: point `mobile/src/components/body3d/pack.ts` (`LITE_BIN`, `LITE_META`) at the female pack for female users. The arm rig files (`mobile/src/data/arm_rig*.json`) and the `subregion.ts` humeral-head centres were computed from the male pack and will need recomputing for the female pack.
+Integration: `mobile/src/app/report/sex.tsx` stores `sex` in the session; `usePack` loads `body-lite-female` for female. The rig files `mobile/src/data/arm_rig_female*.json` (`node scripts/build-arm-rig.mjs right|left female`) and `JOINTS_FEMALE` in `subregion.ts` were computed from the female pack. Not saved in the doctor report or upload yet.
 
 ## How the lite pack was made (adapted version)
 

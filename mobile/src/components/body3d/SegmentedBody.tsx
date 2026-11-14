@@ -19,7 +19,7 @@ import type { Mat4, Side, Vec3 } from '../../movement/rig';
 import { endPose, poseAt } from '../../movement/pose';
 import type { Pose } from '../../movement/pose';
 import type { Movement } from '../../movement/movements';
-import type { BodyLayer } from '../../regions/types';
+import type { BodyLayer, BodySex } from '../../regions/types';
 import type { LoadedPack } from '../../screens/model3d/loadPack';
 import { positionOf, stepFocus, stepFraming } from './cameraRig';
 import type { CameraRig } from './cameraRig';
@@ -49,6 +49,8 @@ export interface SegmentedBodyProps {
   layer: BodyLayer;
   /** Which arm moves. The left arm is the mirror image of the right. Default right. */
   side?: Side;
+  /** Which body the pack is, so the matching rig (pivots and segments) moves it. Default male. */
+  sex?: BodySex;
   /** Tint the moving arm segments with a distinct colour (opacity stays 1). Default true. */
   armTint?: boolean;
   /** Show a faint translucent copy of the arm at the end pose. Default true. */
@@ -126,8 +128,8 @@ function CameraDriver({ rig, light, anchors, onProject, frameInset = 0 }: { rig:
 }
 
 /** The path of the palm over one loop, as a thin line (a clarity aid; it does not touch the model's material). */
-function buildTrail(movement: Movement, side: Side): { line: THREE.Line; dispose: () => void } {
-  const rig = rigFor(side);
+function buildTrail(movement: Movement, side: Side, sex: BodySex): { line: THREE.Line; dispose: () => void } {
+  const rig = rigFor(side, sex);
   const p = rig.pivots;
   const palm: Vec3 = [p.wrist[0] + (p.wrist[0] - p.elbow[0]) * 0.35, p.wrist[1] + (p.wrist[1] - p.elbow[1]) * 0.35, p.wrist[2] + (p.wrist[2] - p.elbow[2]) * 0.35];
   const n = 120;
@@ -145,8 +147,8 @@ function buildTrail(movement: Movement, side: Side): { line: THREE.Line; dispose
   return { line, dispose: () => { g.dispose(); m.dispose(); } };
 }
 
-function Scene({ pack, movement, layer, side = 'right', armTint = true, endGhost = true, control, cameraRig, tracked, emphasis = NO_EMPHASIS, anchors, onProject, onFrame, onFirstFrame, frameInset }: SegmentedBodyProps) {
-  const rig = rigFor(side);
+function Scene({ pack, movement, layer, side = 'right', sex = 'male', armTint = true, endGhost = true, control, cameraRig, tracked, emphasis = NO_EMPHASIS, anchors, onProject, onFrame, onFirstFrame, frameInset }: SegmentedBodyProps) {
+  const rig = rigFor(side, sex);
   const arrow = useRef<THREE.ArrowHelper | null>(null);
   const frames = useRef(0);
   const fps = useRef({ n: 0, t0: 0, value: 0 });
@@ -154,7 +156,7 @@ function Scene({ pack, movement, layer, side = 'right', armTint = true, endGhost
   const light = useMemo(() => new THREE.DirectionalLight(0xffffff, KEY_LIGHT.intensity), []);
   const trackedKey = (tracked ?? []).join('|');
   const trackedSet = useMemo(() => new Set(tracked ?? []), [trackedKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  const built = useMemo(() => buildSegments(pack, layer, trackedSet, { side, tintArm: armTint, endGhost }), [pack, layer, trackedSet, side, armTint, endGhost]);
+  const built = useMemo(() => buildSegments(pack, layer, trackedSet, { side, sex, tintArm: armTint, endGhost }), [pack, layer, trackedSet, side, sex, armTint, endGhost]);
   useEffect(() => () => built.dispose(), [built]);
 
   // the end pose is fixed for a movement: pose the ghost copy once
@@ -168,7 +170,7 @@ function Scene({ pack, movement, layer, side = 'right', armTint = true, endGhost
   const end = useMemo(() => endPose(movement), [movement]);
 
   // the hand path, for movements that ask for it
-  const trail = useMemo(() => (movement.trail ? buildTrail(movement, side) : null), [movement, side]);
+  const trail = useMemo(() => (movement.trail ? buildTrail(movement, side, sex) : null), [movement, side, sex]);
   useEffect(() => () => trail?.dispose(), [trail]);
 
   // current and target emphasis per tracked structure (a ref: it changes every frame while fading)

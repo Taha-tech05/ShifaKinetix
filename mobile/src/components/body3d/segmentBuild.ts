@@ -8,7 +8,7 @@ import { groupLookup, splitIndicesTagged } from '../../movement/split';
 import type { Group } from '../../movement/split';
 import { structureIdOfMesh } from '../../regions/regionMap';
 import { layerVisible } from '../../regions/select';
-import type { BodyLayer } from '../../regions/types';
+import type { BodyLayer, BodySex } from '../../regions/types';
 import type { LoadedPack } from '../../screens/model3d/loadPack';
 import { GHOST_OPACITY } from './highlightPlan';
 import { createBodyMaterial } from './viewerSetup';
@@ -52,6 +52,8 @@ export type Built = {
  */
 export interface BuildOptions {
   side?: Side;
+  /** Which body's rig to use (male when omitted). */
+  sex?: BodySex;
   /** Tint the moving arm segments with a distinct colour (the material is still opaque). */
   tintArm?: boolean;
   /** Add a faint translucent copy of the moving segments for the end pose. */
@@ -59,8 +61,8 @@ export interface BuildOptions {
 }
 
 export function buildSegments(pack: Pick<LoadedPack, 'parts'>, layer: BodyLayer, tracked: ReadonlySet<string> = new Set(), options: BuildOptions = {}): Built {
-  const { side = 'right', tintArm = false, endGhost = false } = options;
-  const groupOf = groupLookup(rigFor(side));
+  const { side = 'right', sex = 'male', tintArm = false, endGhost = false } = options;
+  const groupOf = groupLookup(rigFor(side, sex));
   const tagOf = (name: string) => {
     if (tracked.size === 0) return null;
     const id = structureIdOfMesh(name);

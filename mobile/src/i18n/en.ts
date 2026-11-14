@@ -119,6 +119,14 @@ export const en = {
     timeChip: 'About 3 minutes',
     start: 'Start',
   },
+  sex: {
+    title: 'Are you male or female?',
+    subtitle: 'This only picks which 3D body you tap on. The questions stay the same.',
+    male: 'Male',
+    maleSub: 'Show the male body.',
+    female: 'Female',
+    femaleSub: 'Show the female body.',
+  },
   body: {
     title: 'Where does it hurt?',
     front: 'Front',

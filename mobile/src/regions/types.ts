@@ -1,5 +1,8 @@
 export type Side = 'right' | 'left';
 
+/** Which body model the patient chose at the start of the symptom flow. Only the model changes, never the questions or the gate. */
+export type BodySex = 'male' | 'female';
+
 /** Where on the shoulder the tap landed, relative to the shoulder joint (see subregion.ts). */
 export type SubRegionId = 'top' | 'front' | 'back' | 'side' | 'scapular';
 

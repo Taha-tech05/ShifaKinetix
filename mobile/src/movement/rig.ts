@@ -10,6 +10,8 @@
 // Matrices are 4x4, column-major like three.js. Angles are degrees in the data and radians in the math below.
 import rigData from '../data/arm_rig.json';
 import rigLeftData from '../data/arm_rig_left.json';
+import rigFemaleData from '../data/arm_rig_female.json';
+import rigFemaleLeftData from '../data/arm_rig_female_left.json';
 import type { Pose } from './pose';
 
 export type Vec3 = [number, number, number];
@@ -36,8 +38,14 @@ export const ARM_RIG = rigData as unknown as ArmRig;
 /** The left arm, computed from the left meshes by the same script (scripts/build-arm-rig.mjs left). */
 export const ARM_RIG_LEFT = rigLeftData as unknown as ArmRig;
 
+/** The same two rigs computed from the female pack (scripts/build-arm-rig.mjs right|left female). */
+export const ARM_RIG_FEMALE = rigFemaleData as unknown as ArmRig;
+export const ARM_RIG_FEMALE_LEFT = rigFemaleLeftData as unknown as ArmRig;
+
 export type Side = 'right' | 'left';
-export const rigFor = (side: Side): ArmRig => (side === 'left' ? ARM_RIG_LEFT : ARM_RIG);
+export type Sex = 'male' | 'female';
+export const rigFor = (side: Side, sex: Sex = 'male'): ArmRig =>
+  sex === 'female' ? (side === 'left' ? ARM_RIG_FEMALE_LEFT : ARM_RIG_FEMALE) : side === 'left' ? ARM_RIG_LEFT : ARM_RIG;
 
 // ---- small vector and matrix helpers ----
 const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];

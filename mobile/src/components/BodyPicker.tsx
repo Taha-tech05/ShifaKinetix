@@ -3,7 +3,8 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { approximatePoint } from '../regions/subregion';
 import { SHOULDER_REGIONS, regionLabel, selectionKey } from '../regions/shoulder';
-import type { BodyLayer, BodySelection, Side, SubRegionId } from '../regions/types';
+import type { BodyLayer, BodySelection, BodySex, Side, SubRegionId } from '../regions/types';
+import { useSession } from '../store/session';
 import { useT } from '../store/settings';
 import { MIN_TAP, radius, shadows, spacing } from '../theme';
 import { AppText } from './AppText';
@@ -22,17 +23,18 @@ export interface BodyPickerProps {
 type View3 = 'front' | 'back';
 
 /** Selection from the figure or list: no real hit point or structure, so the point is approximate. */
-export function fallbackSelection(side: Side, subRegionId: SubRegionId, layer: BodyLayer = 'muscle'): BodySelection {
+export function fallbackSelection(side: Side, subRegionId: SubRegionId, layer: BodyLayer = 'muscle', sex: BodySex = 'male'): BodySelection {
   return {
     regionId: `shoulder_${side}`,
     subRegionId,
-    point: approximatePoint(side, subRegionId),
+    point: approximatePoint(side, subRegionId, sex),
     hitStructure: null,
     layer,
   };
 }
 
 function RegionList({ highlightedIds, layer, onSelect }: Required<Pick<BodyPickerProps, 'highlightedIds' | 'layer' | 'onSelect'>>) {
+  const sex = useSession((s) => s.sex) ?? 'male';
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
@@ -46,7 +48,7 @@ function RegionList({ highlightedIds, layer, onSelect }: Required<Pick<BodyPicke
             accessibilityRole="button"
             accessibilityLabel={label}
             accessibilityState={{ selected: highlighted }}
-            onPress={() => onSelect(fallbackSelection(r.side, r.subRegionId, layer))}
+            onPress={() => onSelect(fallbackSelection(r.side, r.subRegionId, layer, sex))}
             style={[styles.row, highlighted && styles.highlighted]}
           >
             <AppText variant="bodyStrong" color={colors.text} style={styles.label}>
@@ -65,6 +67,7 @@ function RegionList({ highlightedIds, layer, onSelect }: Required<Pick<BodyPicke
  * Used when the 3D body is not available. Returns the same selection shape as the 3D body, without a hit structure.
  */
 export function BodyPicker({ highlightedIds = [], layer = 'muscle', onSelect }: BodyPickerProps) {
+  const sex = useSession((s) => s.sex) ?? 'male';
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
@@ -95,7 +98,7 @@ export function BodyPicker({ highlightedIds = [], layer = 'muscle', onSelect }: 
         selectedId={highlightedIds[0] ?? null}
         onHotspot={(id) => {
           const h = hotspots.find((x) => x.id === id);
-          if (h) onSelect(fallbackSelection(h.side, view, layer));
+          if (h) onSelect(fallbackSelection(h.side, view, layer, sex));
         }}
       >
         <View style={styles.pill}>

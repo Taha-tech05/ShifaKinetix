@@ -8,6 +8,7 @@
 // The camera orbits a target point. Yaw 0 looks from +z (the front of the body) towards -z; positive yaw moves the camera
 // towards +x (the patient's left).
 import type { Vec3 } from '../../movement/rig';
+import { jointsFor } from '../../regions/subregion';
 
 /** Camera preset in a movement's data: where the camera is, what it looks at, the field of view and the zoom. */
 export interface CameraPreset {
@@ -64,6 +65,17 @@ export const FRAME_TAU = 0.18;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const mirrorX = (v: Vec3): Vec3 => [-v[0], v[1], v[2]];
+
+/**
+ * The preset for a body. Presets are written for the male model; the female model's shoulders sit lower, so the camera moves down by the
+ * same amount (the difference of the two shoulder joint heights). Automatic focus on highlighted muscles measures the real mesh and needs no shift.
+ */
+export function presetForBody(p: CameraPreset, side: 'right' | 'left', sex: 'male' | 'female' = 'male'): CameraPreset {
+  const s = presetForSide(p, side);
+  if (sex === 'male') return s;
+  const dy = jointsFor('female').right.y - jointsFor('male').right.y;
+  return { ...s, position: [s.position[0], s.position[1] + dy, s.position[2]], target: [s.target[0], s.target[1] + dy, s.target[2]] };
+}
 
 /** The preset for the left side is the right-side preset mirrored in x. */
 export function presetForSide(p: CameraPreset, side: 'right' | 'left'): CameraPreset {
