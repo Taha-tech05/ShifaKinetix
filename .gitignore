@@ -54,6 +54,10 @@ mobile/assets/models/*
 mobile/assets/models/pack/*
 !mobile/assets/models/pack/body-lite.bin
 !mobile/assets/models/pack/body-lite.json
+# Female variant pack (not wired into the app yet)
+!mobile/assets/models/pack/body-lite-female.bin
+!mobile/assets/models/pack/body-lite-female.json
+!mobile/assets/models/pack/female-NOTICE.txt
 mobile/_web_reference/
 
 # Local development database

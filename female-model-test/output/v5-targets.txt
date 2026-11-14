@@ -1,0 +1,25 @@
+== SOFT-TISSUE CROSS-SECTION RATIOS female mesh / male mesh at fixed heights (original-frame y x s for the female), vs ANSUR II female/male ratios ==
+level / dimension             ANSUR column                target       v3       v4       v5   (columns: achieved ratio; +/- % from target in brackets for the last file)
+waist breadth (y 1.04)        waistbreadth                0.9187   0.9515   0.9526   0.9249   (+0.7%)
+waist depth (y 1.04)          waistdepth                  0.8959   0.9270   0.9270   0.8982   (+0.3%)
+waist perimeter (y 1.04)      waistcircumference          0.9153   0.9399   0.9408   0.9109   (-0.5%)
+hip breadth (y 0.89)          hipbreadth                  1.0234   0.9602   0.9921   1.0160   (-0.7%)
+hip depth (y 0.89)            buttockdepth                0.9474   0.9292   0.9292   0.9492   (+0.2%)
+hip perimeter (y 0.89)        buttockcircumference        1.0017   0.9490   0.9775   1.0019   (+0.0%)
+upperThigh perimeter (y 0.76) thighcircumference          0.9856   0.9387   0.9584   0.9832   (-0.2%)
+lowerThigh perimeter (y 0.55) lowerthighcircumference     0.9790   0.9217   0.9171   0.9769   (-0.2%)
+neck perimeter (y 1.47)       neckcircumference           0.8294   0.9254   0.9109   0.8743   (+5.4%)
+chest breadth (y 1.28)        chestbreadth                0.9305   0.9450   0.9822   0.9822   (+5.6%)
+chest depth (y 1.28)          chestdepth                  0.9746   0.9180   0.9184   0.9184   (-5.8%)
+
+== WAIST-TO-HIP RATIO measured on the mesh cross-sections ==
+breadth (x extent): male mesh WHR 0.7650; ANSUR female/male WHR ratio target 0.8976 -> target female mesh WHR 0.6866
+   model-female-v3.glb      WHR 0.7580   female/male WHR ratio 0.9909   (target 0.8976, off by 10.4%)
+   model-female-v4.glb      WHR 0.7346   female/male WHR ratio 0.9603   (target 0.8976, off by 7.0%)
+   model-female-v5.glb      WHR 0.6964   female/male WHR ratio 0.9103   (target 0.8976, off by 1.4%)
+hull perimeter: male mesh WHR 0.8456; ANSUR female/male WHR ratio target 0.9137 -> target female mesh WHR 0.7726
+   model-female-v3.glb      WHR 0.8375   female/male WHR ratio 0.9904   (target 0.9137, off by 8.4%)
+   model-female-v4.glb      WHR 0.8139   female/male WHR ratio 0.9625   (target 0.9137, off by 5.3%)
+   model-female-v5.glb      WHR 0.7688   female/male WHR ratio 0.9091   (target 0.9137, off by -0.5%)
+
+reference: ANSUR WHR (circumference) male 0.9226, female 0.843; (breadth) male 0.9442, female 0.8475

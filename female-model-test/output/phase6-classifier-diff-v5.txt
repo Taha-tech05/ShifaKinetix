@@ -1,0 +1,39 @@
+meshes male 1610 female 1610
+names only in male 0, only in female 0
+REGION differences: 0
+layer (render-only exposure heuristic) differences: 83
+  Calcaneonavicular_ligamentr_Plane346: superficial -> deep
+  Dorsal_cuneonavicular_ligamentsr_Plane335: superficial -> deep
+  Dorsal_intercuneiform_ligamentsr_Plane333: superficial -> deep
+  Plantar_cuboidonavicular_ligamentr_Plane287: superficial -> deep
+  Plantar_cuneonavicular_ligamentsr_Plane285: superficial -> deep
+  Posterior_talocalcaneal_ligamentl_Plane275: superficial -> deep
+  Posterior_talocalcaneal_ligamentr_Plane275: superficial -> deep
+  Talocalcaneal_interosseus_ligamentl_Plane259: superficial -> deep
+  Cuneometatarsal_interosseus_ligamentsr_Plane341: deep -> superficial
+  Intercuneiform_interosseus_ligamentsl_Plane319: deep -> superficial
+  Long_plantar_ligamentr_Generated_Mesh_From_X3D377: deep -> superficial
+  Medial_talocalcaneal_ligamentl_Plane305: deep -> superficial
+  Plantar_calcaneocuboid_ligamentr_Plane289: deep -> superficial
+  Plantar_intercuneiform_ligamentsl_Plane284: deep -> superficial
+  Plantar_metatarsal_ligamentsr_Plane283: deep -> superficial
+  Talocalcaneal_interosseus_ligamentr_Plane259: deep -> superficial
+  Tibionavicular_ligamentl_Plane256: deep -> superficial
+  Flexor_digitorum_longusl_Generated_Mesh_From_X3D502_2: superficial -> deep
+  Flexor_digitorum_longusr_Generated_Mesh_From_X3D502_2: superficial -> deep
+  Trapezoid_ligamentl_Plane250: superficial -> deep
+  Acromioclavicular_joint_s_capsule_l_Cube106: deep -> superficial
+  Acromioclavicular_ligamentl_Cube105: deep -> superficial
+  Acromioclavicular_ligamentr_Cube105: deep -> superficial
+  Infraspinatus_muscler_Generated_Mesh_From_X3D462_2: deep -> superficial
+  Middle_glenohumeral_ligamentl_Generated_Mesh_From_X3D347: deep -> superficial
+  Supraspinatus_musclel_Generated_Mesh_From_X3D170: deep -> superficial
+  Teres_major_musclel_Generated_Mesh_From_X3D160: deep -> superficial
+  Teres_major_muscler_Generated_Mesh_From_X3D160: deep -> superficial
+  Teres_minor_musclel_Generated_Mesh_From_X3D158: deep -> superficial
+  Teres_minor_muscler_Generated_Mesh_From_X3D158: deep -> superficial
+meshes whose decimated vertex count differs: 149, triangle count differs: 97
+unmapped meshes: male 191, female 191
+regions: male 17, female 17; per-region mesh-count differences: 0
+part keys (layer|region) identical sets: true
+regionMap lookups consistent with packs: true

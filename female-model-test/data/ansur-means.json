@@ -1,0 +1,74 @@
+{
+  "chestbreadth": {
+    "maleMean": 289.44,
+    "femaleMean": 269.33,
+    "maleSD": 18.28,
+    "femaleSD": 18.58,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ratio": 0.9305
+  },
+  "chestdepth": {
+    "maleMean": 253.85,
+    "femaleMean": 247.4,
+    "maleSD": 26.25,
+    "femaleSD": 27.34,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ratio": 0.9746
+  },
+  "chestcircumference": {
+    "maleMean": 1058.71,
+    "femaleMean": 946.86,
+    "maleSD": 87.44,
+    "femaleSD": 82.7,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ratio": 0.8944
+  },
+  "chestheight": {
+    "maleMean": 1291.12,
+    "femaleMean": 1171.64,
+    "maleSD": 56.96,
+    "femaleSD": 55.5,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ratio": 0.9075
+  },
+  "waistbreadth": {
+    "maleMean": 326.44,
+    "femaleMean": 299.89,
+    "maleSD": 34.74,
+    "femaleSD": 32.96,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ratio": 0.9187
+  },
+  "waistdepth": {
+    "maleMean": 237.77,
+    "femaleMean": 213.03,
+    "maleSD": 34.73,
+    "femaleSD": 31.37,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ratio": 0.8959
+  },
+  "waistcircumference": {
+    "maleMean": 940.58,
+    "femaleMean": 860.91,
+    "maleSD": 111.71,
+    "femaleSD": 99.93,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ratio": 0.9153
+  },
+  "shouldercircumference": {
+    "maleMean": 1178.59,
+    "femaleMean": 1028.19,
+    "maleSD": 63.59,
+    "femaleSD": 52.92,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ratio": 0.8724
+  }
+}

@@ -1,0 +1,85 @@
+== v5 DERIVED PARAMETERS (ANSUR II means computed from data/*.csv; see params.json v2/v4 for citations) ==
+uniform stature scale s = 0.9273; shoulder girdle medial fraction 0.6; hip soft lobe residual 0.1037; bicristal residual 0.0702
+v5: contour true (gains trunk 1, thigh 1, neck 1; anchor 0.006/0.022 m), nonPenetration true, trunkNoShrink true
+v4: upperThoraxNarrowingFactor 0.04, sternumShorteningFactor 0.03, femurLateralTranslation_m 0.004, femurQAngle_deg 1.000, contactDominance true, fasciaExtraShrink 0.1, fasciaFollow true, acetabulumFollows true
+
+building bone-group distance fields ...
+voxel grid 171x377x88 (5.7 M cells); bone vertices per group: armL 14,800, armR 11,343, girdleL 308,070, girdleR 17,151, pelvis 27,695, axial 330,676, femurL 2,015, femurR 2,015
+
+== FEMUR GEOMETRY (original frame) and head displacement ==
+femurL: y 0.430..0.884; knee centre 0.0775, 0.4474, -0.0323; head centre estimate 0.0754, 0.8594, -0.0064; head displacement beyond uniform scale: lateral 10.67 mm, vertical -0.02 mm; head-knee line tilt -0.29 -> 1.31 deg (+ = head lateral of knee)
+femurR: y 0.430..0.884; knee centre -0.0775, 0.4474, -0.0323; head centre estimate -0.0754, 0.8594, -0.0064; head displacement beyond uniform scale: lateral 10.67 mm, vertical -0.02 mm; head-knee line tilt -0.29 -> 1.31 deg (+ = head lateral of knee)
+
+contour axes: spinal axis from 11,921 vertebral/sacral vertices; z at original y 0.9 / 1.1 / 1.3 / 1.5: -80.1 / -30.7 / -35.8 / -38.4 mm
+thigh axis (v4 frame) at original y 0.6: left x 87.1 z -6.5 mm
+
+== ARM BONES: rigid translation (uniform scale s + this vector), from the humeral head ==
+armL: humeral head centre (original) 0.1754, 1.3869, -0.0229 (682 vertices) -> translation x -5.03 mm
+armR: humeral head centre (original) -0.1754, 1.3869, -0.0229 (682 vertices) -> translation x 5.03 mm
+lowest arm-bone vertex y = 0.6987; arm-follow fades in over 50 mm below it
+
+fascia: 1,012,227 muscle belly vertices below original y 1.12 indexed
+
+deformed 3,613,085 vertices in 1183 nodes, 95 s
+compression relief reduced the shrink at 103,382 muscle vertices
+contact anchoring of cross-section shrink: 968,685 of 2,400,338 muscle vertices
+cross-section shrink reduced or skipped for 35 wrap-around/sheet muscles: Diaphragm (r95 110 mm, keep 0.00); External_abdominal_oblique.l (r95 112 mm, keep 0.00); External_abdominal_oblique.r (r95 112 mm, keep 0.00); External_intercostal_muscles.l (r95 94 mm, keep 0.00); External_intercostal_muscles.r (r95 94 mm, keep 0.00); Gluteus_maximus_muscle.l (r95 74 mm, keep 0.00); Gluteus_maximus_muscle.r (r95 74 mm, keep 0.00); Gluteus_medius_muscle.l (r95 54 mm, keep 0.88); Gluteus_medius_muscle.r (r95 54 mm, keep 0.88); Innermost_intercostal_muscles.l (r95 86 mm, keep 0.00); Innermost_intercostal_muscles.r (r95 86 mm, keep 0.00); Internal_abdominal_oblique.l (r95 106 mm, keep 0.00); Internal_abdominal_oblique.r (r95 106 mm, keep 0.00); Internal_intercosatlis_muscles.l (r95 102 mm, keep 0.00); Internal_intercosatlis_muscles.r (r95 102 mm, keep 0.00); Latissimus_dorsi_muscle.l.001 (r95 67 mm, keep 0.07); Latissimus_dorsi_muscle.l (r95 67 mm, keep 0.07); Latissimus_dorsi_muscle_.l (r95 58 mm, keep 0.68); Latissimus_dorsi_muscle_.r (r95 58 mm, keep 0.68); Platysma.l (r95 52 mm, keep 0.98); Platysma.r (r95 52 mm, keep 0.98); Pyramidalis_muscle.l (r95 12 mm, keep 0.00); Pyramidalis_muscle.r (r95 12 mm, keep 0.00); Rectus_abdominis_muscle.l (r95 34 mm, keep 0.00); Rectus_abdominis_muscle.r (r95 34 mm, keep 0.00); Serratus_anterior_muscle.l (r95 74 mm, keep 0.00); Serratus_anterior_muscle.r (r95 74 mm, keep 0.00); Serratus_posterior_inferior_muscle.l (r95 37 mm, keep 0.00); Serratus_posterior_inferior_muscle.r (r95 37 mm, keep 0.00); Serratus_posterior_superior_muscle.l (r95 40 mm, keep 0.00); Serratus_posterior_superior_muscle.r (r95 40 mm, keep 0.00); Sternocostal_head_of_pectoralis_major_muscle.l (r95 89 mm, keep 0.00); Sternocostal_head_of_pectoralis_major_muscle.r (r95 89 mm, keep 0.00); Transversus_abdominis_muscle.l (r95 104 mm, keep 0.00); Transversus_abdominis_muscle.r (r95 104 mm, keep 0.00)
+fascia (48,596 vertices): no muscle within 30 mm for 0; full follow weight (muscle within 12 mm) for 91.5 %, mean follow weight 0.991; mean adjustment beyond the base field 1.41 mm, max 4.51 mm
+  Fascia_lata.l: edge length ratio new/(s*old) over 20835 sampled edges: min 0.890  p1 0.954  median 1.001  p99 1.098  max 1.351
+  Fascia_lata.r: edge length ratio new/(s*old) over 20835 sampled edges: min 0.890  p1 0.954  median 1.001  p99 1.097  max 1.351
+
+non-penetration pass: 2,850,724 soft vertices, 777,595 moved more than 0.1 mm relative to v4, 117,356 of those within 15 mm of a bone, 356 corrected (mean push 0.739 mm, max 2.477 mm) in 19 meshes
+  most corrected meshes: Rectus_femoris_muscle.l 82; Rectus_femoris_muscle.r 62; Gluteus_minimus_muscle.l 56; Gluteus_minimus_muscle.r 52; Iliacus_muscle.r 29; Platysma.l 19; Platysma.r 18; Deep_part_of_masseter.l 6
+trunk muscles whose long-axis shrink was switched off for v5 (v4 value in brackets): Pyramidalis_muscle.l (v4 keep 1.00); Pyramidalis_muscle.r (v4 keep 1.00); Rectus_abdominis_muscle.l (v4 keep 1.00); Rectus_abdominis_muscle.r (v4 keep 1.00); Serratus_posterior_inferior_muscle.l (v4 keep 1.00); Serratus_posterior_inferior_muscle.r (v4 keep 1.00); Serratus_posterior_superior_muscle.l (v4 keep 1.00); Serratus_posterior_superior_muscle.r (v4 keep 1.00)
+wrote D:\shifakinetix\ShifaKinetix\female-model-test\output\model-female-v5.glb
+
+== JACOBIAN DETERMINANT < 0.6 ==
+meshes with at least one vertex below 0.6: 102 of 1183  (full list: output\v5-jacobian-below-0.6.csv)
+by kind: {"muscle":102}
+meshes with a vertex below 0.55: 11
+design target: uniform scale alone gives det 0.7973; muscle volume target (s^3 c^2) is 0.6000 upper / 0.6700 lower.
+meshes whose min det is more than 10% below what the design predicts for them: 22
+  Platysma.l_Generated_Mesh_From_X3D.292               muscle         minDet 0.484 (design 0.604) at world 0.041, 1.502, 0.013  1856/6672 verts
+  Platysma.r_Generated_Mesh_From_X3D.292               muscle         minDet 0.484 (design 0.604) at world -0.041, 1.502, 0.013  1856/6672 verts
+  Sternocleidomastoid_muscle.l_Generated_Mesh_From_X   muscle         minDet 0.508 (design 0.619) at world 0.043, 1.478, 0.007  571/5083 verts
+  Sternocleidomastoid_muscle.r_Generated_Mesh_From_X   muscle         minDet 0.508 (design 0.619) at world -0.043, 1.478, 0.007  571/5083 verts
+  Scalene_anterior_muscle.l_Generated_Mesh_From_X3D.   muscle         minDet 0.534 (design 0.603) at world 0.040, 1.453, 0.002  128/1394 verts
+  Scalene_anterior_muscle.r_Generated_Mesh_From_X3D.   muscle         minDet 0.534 (design 0.603) at world -0.040, 1.453, 0.002  128/1394 verts
+  Levator_scapulae.l_Generated_Mesh_From_X3D.388       muscle         minDet 0.536 (design 0.600) at world 0.055, 1.438, -0.058  532/3315 verts
+  Levator_scapulae.r_Generated_Mesh_From_X3D.388       muscle         minDet 0.536 (design 0.600) at world -0.055, 1.438, -0.058  532/3315 verts
+  External_abdominal_oblique.l_Generated_Mesh_From_X   muscle         minDet 0.537 (design 0.797) at world 0.096, 1.074, 0.083  615/342256 verts
+  Ascending_part_of_trapezius_muscle.l_Generated_Mes   muscle         minDet 0.540 (design 0.623) at world 0.050, 1.464, -0.032  231/5019 verts
+  Ascending_part_of_trapezius_muscle.r_Generated_Mes   muscle         minDet 0.540 (design 0.623) at world -0.050, 1.464, -0.032  231/5019 verts
+  Latissimus_dorsi_muscle.l_Generated_Mesh_From_X3D.   muscle         minDet 0.556 (design 0.783) at world -0.098, 1.071, -0.054  44/10613 verts
+  Latissimus_dorsi_muscle.l.001_Generated_Mesh_From_   muscle         minDet 0.557 (design 0.783) at world 0.098, 1.071, -0.054  43/10613 verts
+  Scalenus_medius_and_posterior.l_Generated_Mesh_Fro   muscle         minDet 0.558 (design 0.623) at world 0.043, 1.456, -0.006  38/2088 verts
+  Scalenus_medius_and_posterior.r_Generated_Mesh_Fro   muscle         minDet 0.558 (design 0.623) at world -0.043, 1.456, -0.006  38/2088 verts
+  Internal_abdominal_oblique.r_Generated_Mesh_From_X   muscle         minDet 0.566 (design 0.797) at world -0.099, 1.064, -0.035  19/28869 verts
+  External_abdominal_oblique.r_Generated_Mesh_From_X   muscle         minDet 0.567 (design 0.797) at world -0.099, 1.062, -0.035  529/342254 verts
+  Internal_abdominal_oblique.l_Generated_Mesh_From_X   muscle         minDet 0.567 (design 0.797) at world 0.099, 1.064, -0.035  16/28869 verts
+  Mylohyoid_muscle.l_Generated_Mesh_From_X3D.339       muscle         minDet 0.588 (design 0.776) at world 0.000, 1.504, 0.052  6/1122 verts
+  Mylohyoid_muscle.r_Generated_Mesh_From_X3D.339       muscle         minDet 0.588 (design 0.776) at world -0.000, 1.504, 0.052  6/1122 verts
+  Iliacus_muscle.l_Generated_Mesh_From_X3D.478         muscle         minDet 0.591 (design 0.670) at world 0.070, 0.910, 0.017  1/4410 verts
+  Iliacus_muscle.r_Generated_Mesh_From_X3D.478         muscle         minDet 0.597 (design 0.670) at world -0.070, 0.910, 0.017  1/4410 verts
+lowest 12 overall:
+  Platysma.l_Generated_Mesh_From_X3D.292               muscle         minDet 0.484 (design 0.604) at world 0.041, 1.502, 0.013
+  Platysma.r_Generated_Mesh_From_X3D.292               muscle         minDet 0.484 (design 0.604) at world -0.041, 1.502, 0.013
+  Sternocleidomastoid_muscle.l_Generated_Mesh_From_X   muscle         minDet 0.508 (design 0.619) at world 0.043, 1.478, 0.007
+  Sternocleidomastoid_muscle.r_Generated_Mesh_From_X   muscle         minDet 0.508 (design 0.619) at world -0.043, 1.478, 0.007
+  Scalene_anterior_muscle.l_Generated_Mesh_From_X3D.   muscle         minDet 0.534 (design 0.603) at world 0.040, 1.453, 0.002
+  Scalene_anterior_muscle.r_Generated_Mesh_From_X3D.   muscle         minDet 0.534 (design 0.603) at world -0.040, 1.453, 0.002
+  Levator_scapulae.l_Generated_Mesh_From_X3D.388       muscle         minDet 0.536 (design 0.600) at world 0.055, 1.438, -0.058
+  Levator_scapulae.r_Generated_Mesh_From_X3D.388       muscle         minDet 0.536 (design 0.600) at world -0.055, 1.438, -0.058
+  External_abdominal_oblique.l_Generated_Mesh_From_X   muscle         minDet 0.537 (design 0.797) at world 0.096, 1.074, 0.083
+  Ascending_part_of_trapezius_muscle.l_Generated_Mes   muscle         minDet 0.540 (design 0.623) at world 0.050, 1.464, -0.032
+  Ascending_part_of_trapezius_muscle.r_Generated_Mes   muscle         minDet 0.540 (design 0.623) at world -0.050, 1.464, -0.032
+  Semispinalis_colli_muscle.l_Generated_Mesh_From_X3   muscle         minDet 0.551 (design 0.600) at world 0.020, 1.442, -0.061
+maximum determinant over all vertices: 1.4759 (expansion; the pelvic field stretches the pubic rami and ischium laterally)
+
+== LARGEST VERTEX DISPLACEMENT ==
+raw maximum: 124.2 mm  mesh Epicranial_aponeurosis.001_Generated_Mesh_From_X3D.977 (soft) vertex #18435  original world 0.0040 1.7076 -0.0121 -> 0.0037 1.5834 -0.0112
+maximum AFTER removing the uniform scale (|F(p) - s p|): 16.04 mm  mesh Tensor_fasciae_latae.r_Generated_Mesh_From_X3D.162 (muscle) vertex #1497  original world -0.1135 0.8784 0.0401 -> -0.1212 0.8146 0.0387
+
+== NUMERIC SANITY ==
+Jacobian determinant over all 3,613,085 vertices (fascia: base field only): min 0.4839, max 1.4759 (uniform scale alone: 0.7973; must stay > 0)
+non-finite values written: 0
