@@ -8,6 +8,7 @@ Deterministic code only: no LLM, no network.
 
 import json
 import math
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -22,13 +23,39 @@ def _load(filename: str) -> dict[str, Any]:
         return json.load(f)
 
 
-_RULE_FILE = _load("gate_rules.json")
-RULES: list[dict[str, Any]] = _RULE_FILE["rules"]
-THRESHOLDS: dict[str, float] = _RULE_FILE["levels"]
-_QUESTION_BANK = _load("questions_shoulder.json")
-QUESTIONS: list[dict[str, Any]] = _QUESTION_BANK["questions"]
-CONTENT_VERSION: str = _QUESTION_BANK["contentVersion"]
-_QUESTIONS_BY_ID = {q["questionId"]: q for q in QUESTIONS}
+@dataclass(frozen=True)
+class Bank:
+    """One region's question bank and rule file. Every region uses the same contract and the same evaluator."""
+
+    region: str
+    content_version: str
+    questions: list[dict[str, Any]]
+    rules: list[dict[str, Any]]
+    thresholds: dict[str, float]
+    by_id: dict[str, dict[str, Any]] = field(repr=False)
+
+
+# The shoulder files keep their original names; every later region uses questions_<region>.json and gate_rules_<region>.json.
+_FILES = {"shoulder": ("questions_shoulder.json", "gate_rules.json")}
+
+
+def load_bank(region: str) -> Bank:
+    q_file, r_file = _FILES.get(region, (f"questions_{region}.json", f"gate_rules_{region}.json"))
+    questions, rules = _load(q_file), _load(r_file)
+    return Bank(region, questions["contentVersion"], questions["questions"], rules["rules"], rules["levels"],
+                {q["questionId"]: q for q in questions["questions"]})
+
+
+SHOULDER = load_bank("shoulder")
+#: Regions with a safety bank. A region missing here has no guided assessment yet.
+BANKS: dict[str, Bank] = {"shoulder": SHOULDER, "knee": load_bank("knee")}
+
+# The shoulder bank under its original names, for existing callers.
+RULES: list[dict[str, Any]] = SHOULDER.rules
+THRESHOLDS: dict[str, float] = SHOULDER.thresholds
+QUESTIONS: list[dict[str, Any]] = SHOULDER.questions
+CONTENT_VERSION: str = SHOULDER.content_version
+_QUESTIONS_BY_ID = SHOULDER.by_id
 
 
 def _is_number(x: Any) -> bool:
@@ -79,24 +106,24 @@ def is_asked_question(q: dict[str, Any], answers: list[dict[str, Any]]) -> bool:
 is_required_question = is_asked_question
 
 
-def half_points(question_id: str) -> float:
+def half_points(question_id: str, bank: Bank = SHOULDER) -> float:
     """Points an uncertain weighted answer adds: half of the largest single-sign points for that question."""
     top = max(
         [0]
         + [
             r["points"]
-            for r in RULES
+            for r in bank.rules
             if "points" in r and len(r["all"]) == 1 and r["all"][0]["questionId"] == question_id
         ]
     )
     return top / 2
 
 
-def is_valid_answer(a: Any) -> bool:
+def is_valid_answer(a: Any, bank: Bank = SHOULDER) -> bool:
     if not isinstance(a, dict):
         return False
     qid = a.get("questionId")
-    q = _QUESTIONS_BY_ID.get(qid) if isinstance(qid, str) else None
+    q = bank.by_id.get(qid) if isinstance(qid, str) else None
     if q is None or a.get("type") != q["type"]:
         return False
     if "clarificationAttempted" in a and not isinstance(a["clarificationAttempted"], bool):
@@ -136,7 +163,7 @@ def _invalid() -> dict[str, Any]:
     }
 
 
-def evaluate(answers: Any) -> dict[str, Any]:
+def evaluate(answers: Any, bank: Bank = SHOULDER) -> dict[str, Any]:
     """Run the gate on the complete saved answers of one intake.
 
     Hard stops set EMERGENCY or URGENT whatever the points. Weighted signals add
@@ -146,7 +173,7 @@ def evaluate(answers: Any) -> dict[str, Any]:
     """
     if (
         not isinstance(answers, list)
-        or not all(is_valid_answer(a) for a in answers)
+        or not all(is_valid_answer(a, bank) for a in answers)
         or len({a["questionId"] for a in answers}) != len(answers)
     ):
         return _invalid()
@@ -156,7 +183,7 @@ def evaluate(answers: Any) -> dict[str, Any]:
     hard_stop: str | None = None
     score: float = 0
 
-    for rule in RULES:
+    for rule in bank.rules:
         if not all(_clause_matches(clause, by_id, False) for clause in rule["all"]):
             continue
         item: dict[str, Any] = {
@@ -174,11 +201,11 @@ def evaluate(answers: Any) -> dict[str, Any]:
             score += item["points"]
         fired.append(item)
 
-    for q in QUESTIONS:
+    for q in bank.questions:
         a = by_id.get(q["questionId"])
         if q["tier"] != "weighted" or a is None or a["state"] != "unknown":
             continue
-        points = half_points(q["questionId"])
+        points = half_points(q["questionId"], bank)
         if points <= 0:
             continue
         score += points
@@ -193,7 +220,7 @@ def evaluate(answers: Any) -> dict[str, Any]:
         )
 
     incomplete = False
-    for q in QUESTIONS:
+    for q in bank.questions:
         if not is_asked_question(q, answers):
             continue
         qid = q["questionId"]
@@ -222,16 +249,16 @@ def evaluate(answers: Any) -> dict[str, Any]:
                 }
             )
 
-    if hard_stop is not None or score >= THRESHOLDS["URGENT"]:
+    if hard_stop is not None or score >= bank.thresholds["URGENT"]:
         level = hard_stop if hard_stop is not None else "URGENT"
         return {"verdict": "RED_FLAG", "level": level, "score": score, "firedRules": fired}
     if incomplete:
         return {"verdict": "CLARIFY", "level": None, "score": score, "firedRules": fired}
-    level = "SOON" if score >= THRESHOLDS["SOON"] else "ROUTINE"
+    level = "SOON" if score >= bank.thresholds["SOON"] else "ROUTINE"
     return {"verdict": "SAFE", "level": level, "score": score, "firedRules": fired}
 
 
-def implied_answer(answers: list[dict[str, Any]], question_id: str) -> dict[str, Any] | None:
+def implied_answer(answers: list[dict[str, Any]], question_id: str, bank: Bank = SHOULDER) -> dict[str, Any] | None:
     """The question's answer, or what it counts as when it was not asked.
 
     If every answer that would open it was given and none opened it (a gateway
@@ -241,22 +268,22 @@ def implied_answer(answers: list[dict[str, Any]], question_id: str) -> dict[str,
     own = next((a for a in answers if a["questionId"] == question_id), None)
     if own is not None:
         return own
-    q = _QUESTIONS_BY_ID.get(question_id)
+    q = bank.by_id.get(question_id)
     if q is None or "deniedValue" not in q or not q.get("askWhen"):
         return None
     for clause in q["askWhen"]:
-        trigger = implied_answer(answers, clause["questionId"])
+        trigger = implied_answer(answers, clause["questionId"], bank)
         if trigger is None or trigger["state"] != "answered" or value_matches(clause, trigger["value"]):
             return None
     return {"questionId": question_id, "type": q["type"], "value": q["deniedValue"], "state": "answered"}
 
 
-def implied_answers(answers: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def implied_answers(answers: list[dict[str, Any]], bank: Bank = SHOULDER) -> list[dict[str, Any]]:
     """The answers plus what each unasked detail question counts as. For doctor-side ranking only.
 
     A denied topic is a real No, not an unknown. The gate itself never needs
     this, because an unasked question fires nothing.
     """
     given = {a["questionId"] for a in answers}
-    extra = [implied_answer(answers, q["questionId"]) for q in QUESTIONS if q["questionId"] not in given]
+    extra = [implied_answer(answers, q["questionId"], bank) for q in bank.questions if q["questionId"] not in given]
     return [*answers, *(a for a in extra if a is not None)]
