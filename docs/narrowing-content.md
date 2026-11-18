@@ -42,5 +42,8 @@ every question and movement are in a labelled cluster.
 | Knee | 12 | 6 | 12 | quadriceps, medial hamstrings |
 | Lumbar spine | 10 | 6 | 9 | paraspinal extensors, iliopsoas |
 | Ankle and foot | 12 | 6 | 10 | fibularis |
+| Neck | 10 | 6 | 5 | posterior neck extensors (splenius and longissimus capitis) |
+
+Neck: semispinalis capitis is not in the 3D model and levator scapulae has no OpenStax action, so both are left out.
 
 Server and phone loaders for these files are not written yet (Saud and Taha); the shoulder code is unchanged.

@@ -3,9 +3,11 @@ import gateRules from '../../../shared/gate_rules.json';
 import ankleRules from '../../../shared/gate_rules_ankle.json';
 import kneeRules from '../../../shared/gate_rules_knee.json';
 import lumbarRules from '../../../shared/gate_rules_lumbar.json';
+import neckRules from '../../../shared/gate_rules_neck.json';
 import ankleQuestions from '../../../shared/questions_ankle.json';
 import kneeQuestions from '../../../shared/questions_knee.json';
 import lumbarQuestions from '../../../shared/questions_lumbar.json';
+import neckQuestions from '../../../shared/questions_neck.json';
 import questionBank from '../../../shared/questions_shoulder.json';
 
 export type Verdict = 'RED_FLAG' | 'SAFE' | 'CLARIFY';
@@ -99,6 +101,7 @@ export const BANKS: Record<string, Bank> = {
   knee: makeBank('knee', kneeQuestions, kneeRules),
   lumbar: makeBank('lumbar', lumbarQuestions, lumbarRules),
   ankle: makeBank('ankle', ankleQuestions, ankleRules),
+  neck: makeBank('neck', neckQuestions, neckRules),
 };
 
 // The shoulder bank under its original names, for existing callers.
