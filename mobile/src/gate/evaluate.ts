@@ -1,7 +1,11 @@
 // Draft, awaiting clinician review. See docs/gate-contract.md (v2, weighted triage with linked questions).
 import gateRules from '../../../shared/gate_rules.json';
+import ankleRules from '../../../shared/gate_rules_ankle.json';
 import kneeRules from '../../../shared/gate_rules_knee.json';
+import lumbarRules from '../../../shared/gate_rules_lumbar.json';
+import ankleQuestions from '../../../shared/questions_ankle.json';
 import kneeQuestions from '../../../shared/questions_knee.json';
+import lumbarQuestions from '../../../shared/questions_lumbar.json';
 import questionBank from '../../../shared/questions_shoulder.json';
 
 export type Verdict = 'RED_FLAG' | 'SAFE' | 'CLARIFY';
@@ -90,7 +94,12 @@ function makeBank(region: string, qFile: { contentVersion: string; questions: un
 }
 export const SHOULDER: Bank = makeBank('shoulder', questionBank, gateRules);
 /** Regions with a safety bank. A region missing here has no guided assessment yet. */
-export const BANKS: Record<string, Bank> = { shoulder: SHOULDER, knee: makeBank('knee', kneeQuestions, kneeRules) };
+export const BANKS: Record<string, Bank> = {
+  shoulder: SHOULDER,
+  knee: makeBank('knee', kneeQuestions, kneeRules),
+  lumbar: makeBank('lumbar', lumbarQuestions, lumbarRules),
+  ankle: makeBank('ankle', ankleQuestions, ankleRules),
+};
 
 // The shoulder bank under its original names, for existing callers.
 export const questions: Question[] = SHOULDER.questions;

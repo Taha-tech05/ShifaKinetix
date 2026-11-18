@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "ankle-1",
+  "region": "ankle",
+  "label": "draft, awaiting clinician review",
+  "policySource": "docs/gate-contract.md",
+  "note": "Same policy as gate_rules.json. After an injury, the NHS 999 signs (crack, changed shape, numbness, blue or cold skin) are EMERGENCY hard stops; without an injury, changed shape and blue or cold skin are URGENT and numbness is a see-a-GP sign worth 1. An injury alone carries no points. All points need clinician sign-off.",
+  "levels": {
+    "SOON": 2,
+    "URGENT": 4
+  },
+  "rules": [
+    {
+      "ruleId": "E_chest",
+      "description": "Chest pain or pressure: call emergency help now.",
+      "all": [
+        {
+          "questionId": "chest",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_breathing",
+      "description": "Struggling to breathe: call emergency help now.",
+      "all": [
+        {
+          "questionId": "breathing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_crack",
+      "description": "Heard a crack at the time of injury: go to A&E now.",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "crack",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_shape_injury",
+      "description": "Changed shape or odd angle after an injury: go to A&E now.",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "shape",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_numb_injury",
+      "description": "Numbness or pins and needles after an injury: go to A&E now.",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "numb",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_colour_injury",
+      "description": "Blue, grey or cold skin after an injury: go to A&E now.",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "colour",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_weight_bearing",
+      "description": "Cannot take 4 steps on this foot: see a doctor today.",
+      "all": [
+        {
+          "questionId": "weight_bearing",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_shape",
+      "description": "The ankle or foot has changed shape: see a doctor today.",
+      "all": [
+        {
+          "questionId": "shape",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_colour",
+      "description": "Blue, grey or cold skin on the foot: see a doctor today.",
+      "all": [
+        {
+          "questionId": "colour",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_ottawa_malleolus",
+      "description": "Injury with a very sore ankle bone: see a doctor today (Ottawa Ankle Rule).",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "malleolus_tender",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/1554175/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_ottawa_midfoot",
+      "description": "Injury with a very sore midfoot bone: see a doctor today (Ottawa Ankle Rule).",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "midfoot_tender",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/1554175/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_calf",
+      "description": "Swollen, throbbing or discoloured calf on one side: see a doctor today.",
+      "all": [
+        {
+          "questionId": "calf",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_swelling_bruising",
+      "description": "A large amount of swelling or bruising, or getting worse.",
+      "all": [
+        {
+          "questionId": "swelling_bruising",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_faint",
+      "description": "Feeling faint, dizzy or sick from the pain.",
+      "all": [
+        {
+          "questionId": "faint",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_fever",
+      "description": "A very high temperature, or feeling hot, cold or shivery.",
+      "all": [
+        {
+          "questionId": "fever",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_pain_very_bad",
+      "description": "Very bad pain (8 to 10 out of 10).",
+      "all": [
+        {
+          "questionId": "pain_score",
+          "atLeast": 8
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_pain_moderate",
+      "description": "Strong pain (6 or 7 out of 10).",
+      "all": [
+        {
+          "questionId": "pain_score",
+          "atLeast": 6,
+          "below": 8
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_numb",
+      "description": "Tingling or loss of feeling in the foot.",
+      "all": [
+        {
+          "questionId": "numb",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_diabetes",
+      "description": "Foot pain with diabetes.",
+      "all": [
+        {
+          "questionId": "diabetes",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

@@ -107,6 +107,19 @@ checks every region in `BANKS`.
   and 1996. An injury alone carries no points; the Ottawa findings after an injury are hard stops. The tenderness
   items are examiner findings adapted to self-pressing and are not validated as self-assessment. Neurological items
   are left out until a source is recorded. Cases: `scripts/build_knee_cases.py` (36, danger first).
+- **Lumbar spine (`lumbar-1`).** 19 questions, 16 rules (7 hard stops, 9 weighted). Ten questions are always asked.
+  The NHS back-pain 999 list is EMERGENCY: chest pain, a serious accident, bladder or bowel change, and (opened by
+  the leg/saddle gateway) symptoms in both legs, saddle numbness and sexual change. NHS urgent signs (feeling unwell,
+  severe sudden or quickly worsening pain, very bad pain) are worth 2; see-a-GP signs (weight loss, worse at night,
+  worse on coughing, a lump, upper-back pain) are worth 1. Finucane et al. 2020 is background only. History of
+  cancer is left out until a page-level source is recorded. Cases: `scripts/build_lumbar_cases.py` (30).
+- **Ankle and foot (`ankle-1`).** 18 questions, 19 rules (12 hard stops, 7 weighted). Thirteen questions are always
+  asked; an injury opens the crack question and the two Ottawa Ankle Rule tenderness questions. After an injury the
+  NHS sprains 999 signs (crack, changed shape, numbness, blue or cold skin) are EMERGENCY; without one, changed shape
+  and blue or cold skin are URGENT and numbness is worth 1. Cases: `scripts/build_ankle_cases.py` (32).
+
+All three are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
+`mobile/__tests__/gateRegions.test.ts` run the cases and the four safety properties for every region in `BANKS`.
 
 ## Content version
 
