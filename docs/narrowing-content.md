@@ -1,0 +1,46 @@
+# Region narrowing content (Person A)
+
+Draft, awaiting clinician review. Demo only: the output is "muscles that may be involved", never a diagnosis.
+
+One file per region: `shared/narrowing_knee.json`, `shared/narrowing_lumbar.json`, `shared/narrowing_ankle.json`.
+The shoulder keeps its existing files (`narrowing_shoulder.json`, `narrowing_bank_shoulder.json`).
+
+## What each file holds
+
+| Part | Content | For |
+| --- | --- | --- |
+| `questions` | 10–12 yes / no / not sure discriminator questions; `supports` lists the muscles for which Yes is expected | Phone narrowing (Taha), server narrowing (Saud) |
+| `muscles` | One record per muscle: `subRegion`, `depth`, `action` (quoted from OpenStax), `expectedAnswers` (the muscle-by-question matrix), `profile` (expected response per movement, same shape as `narrowing_shoulder.json`), `structureIds` (3D model ids, left and right), `linkedConditions`, `visceralMimic`, `referralZone` | Both; `structureIds` drive the 3D highlight |
+| `movements` | 5–6 self-administered movements with `positiveWhen` and an `adaptation` note | Taha's animations; Saud's movement scoring |
+| `clusters` | Muscles no question or movement can separate, reported as one labelled group | Both |
+| `scoring` | Same constants as the shoulder (`minConfidence`, `clusterMargin`, `maxCandidates`) | Saud |
+
+"Not sure" adds no evidence and never counts as No. Question text is English only; Urdu and Roman Urdu are Taha's
+translation task.
+
+## Sources and limits
+
+- Every expected answer follows a muscle action quoted from OpenStax Anatomy and Physiology 2e (sections 11.3, 11.4
+  and 11.6), or textbook location. Weights are engineering choices, not clinical measurements.
+- Movements are self-administered adaptations of manual muscle tests and are **not validated**.
+- `referralZone` (Travell and Simons) is left empty until it is entered with the clinician.
+- `subRegion` and `depth` are textbook values; Taha's model script generates the geometric skeleton, and the two are
+  to be reconciled.
+- No region here has a visceral mimic yet (`visceralMimic: false`); chest wall, diaphragm and intercostals will set it.
+- The Straight Leg Raise (lumbar) is not included yet: it is a nerve test, not a muscle test, and needs its original
+  description from a recorded source.
+
+## Checks
+
+`server/tests/test_narrowing_content.py` runs on every region file. It checks that each muscle a question names
+exists, that every 3D structure id exists in the model (`docs/model-audit/part1-names.csv`), that every question
+separates at least one muscle, that the matrix matches the questions, and that muscles with identical answers to
+every question and movement are in a labelled cluster.
+
+| Region | Questions | Movements | Muscles | Clusters |
+| --- | --- | --- | --- | --- |
+| Knee | 12 | 6 | 12 | quadriceps, medial hamstrings |
+| Lumbar spine | 10 | 6 | 9 | paraspinal extensors, iliopsoas |
+| Ankle and foot | 12 | 6 | 10 | fibularis |
+
+Server and phone loaders for these files are not written yet (Saud and Taha); the shoulder code is unchanged.
