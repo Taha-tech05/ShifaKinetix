@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "hip-1",
+  "region": "hip",
+  "label": "draft, awaiting clinician review",
+  "note": "Hip and groin safety questions (gate contract v2), built from the NHS hip-pain page (999, urgent and see-a-GP lists, last reviewed 20 November 2025). The NHS groin-pain page could not be found, so the hip page covers the groin red flags. Severe pain is a pain score of 8 or more (draft cutoff).",
+  "questions": [
+    {
+      "questionId": "chest",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have chest pain, pressure or tightness now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "breathing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you struggling to breathe or suddenly short of breath now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "onset",
+      "type": "choice",
+      "tier": "hardStop",
+      "wording": "How did the hip or groin pain start?",
+      "required": true,
+      "options": [
+        {
+          "value": "gradual",
+          "label": "Gradually"
+        },
+        {
+          "value": "sudden",
+          "label": "Suddenly, without a fall or injury"
+        },
+        {
+          "value": "injury",
+          "label": "After a fall or injury"
+        }
+      ],
+      "prefillFrom": {
+        "questionId": "Q_BASICS_HOW",
+        "map": {
+          "slowly": "gradual",
+          "suddenly": "sudden",
+          "after_injury": "injury"
+        }
+      },
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "Asks whether the pain followed a fall or injury, which the NHS 999 list depends on. Carries no points on its own. Draft, requires clinician review.",
+      "clarification": "Choose the option closest to how it began. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "weight_bearing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you unable to walk or put weight on this leg?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS 999 sign: 'you're unable to walk or put weight on your leg'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if you cannot stand on it or take a few steps. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "numb_leg",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Since the fall or injury, do you have tingling or loss of feeling in your hip or leg?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS 999 sign after an injury, NHS wording. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "inflammation",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Is your hip swollen, hot or a different colour, or do you feel generally unwell or feverish?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "Opening question for the NHS urgent signs; a Yes or Not sure opens them. Draft, requires clinician review.",
+      "clarification": "Answer Yes if any one applies. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "swollen_hot",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is your hip swollen and does it feel hot?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS urgent sign: 'your hip is swollen and feels hot'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "colour",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has the skin around your hip changed colour?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS urgent sign, NHS wording. Colour changes may be harder to see on brown or black skin. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "fever_unwell",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you feel generally unwell and have a high temperature, or feel hot, cold or shivery?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS urgent sign: 'you have hip pain, feel generally unwell and have a high temperature (or feel hot, cold or shivery)'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "limits_activity",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Is the pain stopping you doing normal activities or affecting your sleep?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign, NHS wording. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "worsening",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Is the pain getting worse or does it keep coming back?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign, NHS wording. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "morning_stiffness",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Is your hip stiff for more than 30 minutes after waking up?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign, NHS wording. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "pain_score",
+      "type": "number",
+      "tier": "weighted",
+      "wording": "On a scale from 0 to 10, how much does your hip or groin hurt?",
+      "required": true,
+      "min": 0,
+      "max": 10,
+      "unit": "score",
+      "prefillFrom": {
+        "questionId": "Q_BASICS_PAIN_NOW"
+      },
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS: 'severe hip pain after a fall or injury' (999) and 'severe hip pain that started suddenly' without a fall (111). Graded score filled from the basics pain score; thresholds are draft software weighting, not validated cutoffs.",
+      "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "duration",
+      "type": "duration",
+      "tier": "context",
+      "wording": "For how many days have you had this pain?",
+      "required": false,
+      "min": 0,
+      "max": 36500,
+      "unit": "days",
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "side",
+      "type": "choice",
+      "tier": "context",
+      "wording": "Which hip is affected?",
+      "required": false,
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    }
+  ]
+}

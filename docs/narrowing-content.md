@@ -43,7 +43,10 @@ every question and movement are in a labelled cluster.
 | Lumbar spine | 10 | 6 | 9 | paraspinal extensors, iliopsoas |
 | Ankle and foot | 12 | 6 | 10 | fibularis |
 | Neck | 10 | 6 | 5 | posterior neck extensors (splenius and longissimus capitis) |
+| Hip and groin | 12 | 6 | 14 | iliopsoas, lateral rotators (piriformis and deep rotators), adductor longus and brevis |
 
 Neck: semispinalis capitis is not in the 3D model and levator scapulae has no OpenStax action, so both are left out.
+
+Hip: the OpenStax table gives gluteus minimus the adductors' wording ('brings the thighs back together'), which looks like a copy error, so gluteus minimus is left out until a clinician confirms it.
 
 Server and phone loaders for these files are not written yet (Saud and Taha); the shoulder code is unchanged.

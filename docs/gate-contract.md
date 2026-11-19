@@ -125,6 +125,12 @@ checks every region in `BANKS`.
   painful headache) as EMERGENCY. The pain score carries no points, because no neck source gives one. Cases:
   `scripts/build_neck_cases.py` (27).
 
+- **Hip and groin (`hip-1`).** 15 questions, 13 rules (8 hard stops, 5 weighted). Nine questions are always asked. The
+  NHS hip-pain 999 signs are EMERGENCY: unable to walk or bear weight, severe pain (score 8 or more) after a fall or
+  injury, and tingling or loss of feeling after an injury. The NHS urgent signs about the hip (swollen and hot, skin
+  colour change, unwell with a high temperature) are URGENT; severe pain without a fall is worth 2 and each see-a-GP
+  sign 1. The NHS groin-pain page was not found, so the hip page covers the groin. Cases: `scripts/build_hip_cases.py` (26).
+
 All regions are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
 `mobile/__tests__/gateRegions.test.ts` run the cases and the four safety properties for every region in `BANKS`.
 

@@ -109,6 +109,12 @@
       "title": "NHS: Neck pain",
       "use": "See-a-GP signs (pins and needles or a cold arm; painkillers not working). Checked 2026-11-18; page last reviewed 27 April 2023, past its stated review date of 27 April 2026.",
       "limitation": "The page has no urgent or 999 list; re-check when it is reviewed."
+    },
+    {
+      "url": "https://www.nhs.uk/symptoms/hip-pain/",
+      "title": "NHS: Hip pain",
+      "use": "Hip 999 signs (severe pain after a fall or injury; unable to walk or bear weight; tingling or loss of feeling after an injury), urgent signs (sudden severe pain without a fall; swollen and hot; skin colour change; unwell with a high temperature) and see-a-GP signs. Checked 2026-11-19; page last reviewed 20 November 2025.",
+      "limitation": "The NHS groin-pain page was not found (404), so groin red flags rely on this page. Points and the severe-pain cutoff are software policy awaiting clinician review."
     }
   ]
 }

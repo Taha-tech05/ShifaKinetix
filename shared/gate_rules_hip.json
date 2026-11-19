@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "hip-1",
+  "region": "hip",
+  "label": "draft, awaiting clinician review",
+  "policySource": "docs/gate-contract.md",
+  "note": "Same policy as gate_rules.json. NHS 999 signs are EMERGENCY; the NHS urgent signs about the hip itself are URGENT; severe pain alone is worth 2 and each see-a-GP sign 1. All points need clinician sign-off.",
+  "levels": {
+    "SOON": 2,
+    "URGENT": 4
+  },
+  "rules": [
+    {
+      "ruleId": "E_chest",
+      "description": "Chest pain or pressure: call emergency help now.",
+      "all": [
+        {
+          "questionId": "chest",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_breathing",
+      "description": "Struggling to breathe: call emergency help now.",
+      "all": [
+        {
+          "questionId": "breathing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_weight_bearing",
+      "description": "Cannot walk or put weight on the leg: go to A&E now.",
+      "all": [
+        {
+          "questionId": "weight_bearing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_severe_after_injury",
+      "description": "Severe hip pain after a fall or injury: go to A&E now.",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "pain_score",
+          "atLeast": 8
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_numb_after_injury",
+      "description": "Tingling or loss of feeling in the hip or leg after an injury: go to A&E now.",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "numb_leg",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_swollen_hot",
+      "description": "Swollen, hot hip: see a doctor today.",
+      "all": [
+        {
+          "questionId": "swollen_hot",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_colour",
+      "description": "Skin around the hip has changed colour: see a doctor today.",
+      "all": [
+        {
+          "questionId": "colour",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_fever_unwell",
+      "description": "Hip pain with feeling unwell and a high temperature: see a doctor today.",
+      "all": [
+        {
+          "questionId": "fever_unwell",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_pain_very_bad",
+      "description": "Very bad pain (8 to 10 out of 10).",
+      "all": [
+        {
+          "questionId": "pain_score",
+          "atLeast": 8
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_pain_moderate",
+      "description": "Strong pain (6 or 7 out of 10).",
+      "all": [
+        {
+          "questionId": "pain_score",
+          "atLeast": 6,
+          "below": 8
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_limits_activity",
+      "description": "Pain stopping normal activities or sleep.",
+      "all": [
+        {
+          "questionId": "limits_activity",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_worsening",
+      "description": "Pain getting worse or coming back.",
+      "all": [
+        {
+          "questionId": "worsening",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_morning_stiffness",
+      "description": "Hip stiffness for more than 30 minutes after waking.",
+      "all": [
+        {
+          "questionId": "morning_stiffness",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

@@ -48,7 +48,7 @@ def load_bank(region: str) -> Bank:
 
 SHOULDER = load_bank("shoulder")
 #: Regions with a safety bank. A region missing here has no guided assessment yet.
-BANKS: dict[str, Bank] = {"shoulder": SHOULDER, **{r: load_bank(r) for r in ("knee", "lumbar", "ankle", "neck")}}
+BANKS: dict[str, Bank] = {"shoulder": SHOULDER, **{r: load_bank(r) for r in ("knee", "lumbar", "ankle", "neck", "hip")}}
 
 # The shoulder bank under its original names, for existing callers.
 RULES: list[dict[str, Any]] = SHOULDER.rules
