@@ -225,6 +225,7 @@ export const en = {
     tried: 'I tried it',
     skip: 'Skip',
     feelTitle: 'What did you feel?',
+    whereTitle: 'Where did you feel it?',
     feelSub: 'Movement {{n}}: {{name}}. Tap all that fit.',
     noPain: 'No pain',
     pain: 'Pain',

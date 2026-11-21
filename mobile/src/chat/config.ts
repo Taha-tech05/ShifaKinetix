@@ -22,6 +22,13 @@ const DEV_FLAG = devFlag(typeof __DEV__ !== 'undefined' && __DEV__, process.env.
 
 export const FREE_TEXT_ON_RED_FLAG = DEV_FLAG;
 export const FREE_TEXT_COMPOSER = DEV_FLAG;
+/**
+ * "Where did you feel it?" after the patient picks Pain in a movement. Dev only (same rule as above), off in release builds: the location answer
+ * is UI-side only until its format is agreed with the other owners (see movement/painZones.ts).
+ */
+export const PAIN_ZONE_STEP = DEV_FLAG;
+/** Second dev switch, off by default: pick the zone on the 3D body instead of chips. Needs EXPO_PUBLIC_DEV_PAIN_BODY=1 on top of the dev flag. Not built yet. */
+export const PAIN_ZONE_BODY_PICK = PAIN_ZONE_STEP && process.env.EXPO_PUBLIC_DEV_PAIN_BODY === '1';
 
 let forced: boolean | null = null;
 
