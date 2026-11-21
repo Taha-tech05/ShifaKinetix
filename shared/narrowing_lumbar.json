@@ -177,23 +177,33 @@
       "painZones": [
         {
           "id": "lumbar.low_back_centre",
-          "label": "Low back, in the middle"
+          "label": "Low back, in the middle",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.low_back_side",
-          "label": "Low back, on the painful side"
+          "label": "Low back, on the painful side",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.buttock",
-          "label": "Buttock"
+          "label": "Buttock",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.back_thigh",
-          "label": "Back of the thigh"
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -216,27 +226,33 @@
       "painZones": [
         {
           "id": "lumbar.low_back_centre",
-          "label": "Low back, in the middle"
+          "label": "Low back, in the middle",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.low_back_side",
-          "label": "Low back, on the painful side"
+          "label": "Low back, on the painful side",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.buttock",
-          "label": "Buttock"
+          "label": "Buttock",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.outer_hip",
-          "label": "Outer hip"
+          "label": "Outer hip",
+          "source": "unsourced, doctor to confirm"
         },
         {
-          "id": "lumbar.back_thigh",
-          "label": "Back of the thigh"
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -260,19 +276,28 @@
       "painZones": [
         {
           "id": "lumbar.groin_front_hip",
-          "label": "Groin or front of the hip"
+          "label": "Groin or front of the hip",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.front_thigh",
-          "label": "Front of the thigh"
+          "label": "Front of the thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.low_back_side",
-          "label": "Low back, on the painful side"
+          "label": "Low back, on the painful side",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -297,19 +322,28 @@
       "painZones": [
         {
           "id": "lumbar.buttock",
-          "label": "Buttock"
+          "label": "Buttock",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.low_back_centre",
-          "label": "Low back, in the middle"
+          "label": "Low back, in the middle",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.back_thigh",
-          "label": "Back of the thigh"
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -333,19 +367,28 @@
       "painZones": [
         {
           "id": "lumbar.outer_hip",
-          "label": "Outer hip"
+          "label": "Outer hip",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.buttock",
-          "label": "Buttock"
+          "label": "Buttock",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.low_back_side",
-          "label": "Low back, on the painful side"
+          "label": "Low back, on the painful side",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -368,23 +411,33 @@
       "painZones": [
         {
           "id": "lumbar.buttock",
-          "label": "Buttock"
+          "label": "Buttock",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.groin_front_hip",
-          "label": "Groin or front of the hip"
+          "label": "Groin or front of the hip",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.back_thigh",
-          "label": "Back of the thigh"
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.outer_hip",
-          "label": "Outer hip"
+          "label": "Outer hip",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -470,7 +523,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "iliocostalis_lumborum",
@@ -543,7 +597,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "longissimus_thoracis",
@@ -618,7 +673,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "quadratus_lumborum",
@@ -690,7 +746,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "psoas_major",
@@ -765,7 +822,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "iliacus",
@@ -839,7 +897,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "gluteus_maximus",
@@ -910,7 +969,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "gluteus_medius",
@@ -982,7 +1042,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "piriformis",
@@ -1054,7 +1115,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     }
   ],
   "clusters": [
@@ -1103,27 +1165,33 @@
       "painZones": [
         {
           "id": "lumbar.slr_low_back",
-          "label": "Low back"
-        },
-        {
-          "id": "lumbar.slr_buttock",
-          "label": "Buttock"
+          "label": "Low back",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.slr_back_thigh",
-          "label": "Back of the thigh"
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.slr_below_knee",
-          "label": "Below the knee"
+          "label": "Below the knee",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.slr_foot",
-          "label": "Foot or toes"
+          "label": "Foot or toes",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.slr_spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.slr_elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -1133,5 +1201,5 @@
       }
     }
   ],
-  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). expectedZones: where each muscle is expected to hurt in that movement. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
+  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). expectedZones: where each muscle is expected to hurt in that movement (expectedZonesSource says where that comes from: so far none). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
 }

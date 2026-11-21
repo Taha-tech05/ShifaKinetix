@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 SHARED = Path(__file__).resolve().parent.parent / "shared"
+UNSOURCED = "unsourced, doctor to confirm"
 SRC = "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review."
 BASE = "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling."
 SUPPORT = BASE + " Hold a wall or a sturdy chair so you cannot fall."
@@ -20,7 +21,8 @@ ZONES = {
     "knee": {
         "front_thigh": "Front of the thigh", "inner_thigh": "Inner thigh", "outer_thigh": "Outer thigh", "back_thigh": "Back of the thigh",
         "knee_front": "Front of the knee", "knee_inner": "Inside of the knee", "knee_outer": "Outside of the knee",
-        "knee_back": "Back of the knee", "calf": "Calf", "ankle_heel": "Ankle or heel", "elsewhere": "Somewhere else",
+        "knee_back": "Back of the knee", "calf": "Calf", "ankle_heel": "Ankle or heel", "spreads": "It spreads or travels up or down the leg",
+        "elsewhere": "Somewhere else",
     },
     "ankle": {
         "shin_front": "Front of the shin", "ankle_front": "Front of the ankle", "top_of_foot": "Top of the foot",
@@ -32,19 +34,20 @@ ZONES = {
     "lumbar": {
         "low_back_centre": "Low back, in the middle", "low_back_side": "Low back, on the painful side", "buttock": "Buttock",
         "outer_hip": "Outer hip", "groin_front_hip": "Groin or front of the hip", "front_thigh": "Front of the thigh",
-        "back_thigh": "Back of the thigh", "below_knee": "Below the knee", "foot": "Foot or toes", "elsewhere": "Somewhere else",
+        "back_thigh": "Back of the thigh", "below_knee": "Below the knee", "foot": "Foot or toes", "spreads": "It spreads or travels down the leg",
+        "elsewhere": "Somewhere else",
     },
 }
 
 # movement id -> the 4 to 6 zones offered after "Pain".
 MOVEMENT_ZONES = {
     "knee": {
-        "seated_knee_straighten": ["front_thigh", "outer_thigh", "inner_thigh", "knee_front", "elsewhere"],
-        "seated_heel_pull": ["back_thigh", "inner_thigh", "knee_back", "calf", "elsewhere"],
-        "sit_to_stand": ["front_thigh", "outer_thigh", "inner_thigh", "knee_front", "elsewhere"],
-        "calf_raise": ["calf", "knee_back", "ankle_heel", "elsewhere"],
-        "seated_turn_in": ["knee_inner", "knee_back", "inner_thigh", "back_thigh", "elsewhere"],
-        "seated_turn_out": ["knee_outer", "outer_thigh", "back_thigh", "elsewhere"],
+        "seated_knee_straighten": ["front_thigh", "outer_thigh", "inner_thigh", "knee_front", "spreads", "elsewhere"],
+        "seated_heel_pull": ["back_thigh", "inner_thigh", "knee_back", "calf", "spreads", "elsewhere"],
+        "sit_to_stand": ["front_thigh", "outer_thigh", "inner_thigh", "knee_front", "spreads", "elsewhere"],
+        "calf_raise": ["calf", "knee_back", "ankle_heel", "spreads", "elsewhere"],
+        "seated_turn_in": ["knee_inner", "knee_back", "inner_thigh", "back_thigh", "spreads", "elsewhere"],
+        "seated_turn_out": ["knee_outer", "outer_thigh", "back_thigh", "spreads", "elsewhere"],
     },
     "ankle": {
         "heel_walk": ["shin_front", "ankle_front", "top_of_foot", "elsewhere"],
@@ -55,12 +58,12 @@ MOVEMENT_ZONES = {
         "toe_curl": ["sole_of_foot", "arch_of_foot", "toes_underside", "inner_lower_leg", "elsewhere"],
     },
     "lumbar": {
-        "standing_back_arch": ["low_back_centre", "low_back_side", "buttock", "back_thigh", "elsewhere"],
-        "standing_side_bend": ["low_back_centre", "low_back_side", "buttock", "outer_hip", "back_thigh", "elsewhere"],
-        "seated_knee_lift": ["groin_front_hip", "front_thigh", "low_back_side", "elsewhere"],
-        "bridge": ["buttock", "low_back_centre", "back_thigh", "elsewhere"],
-        "side_lying_leg_lift": ["outer_hip", "buttock", "low_back_side", "elsewhere"],
-        "seated_leg_turn_out": ["buttock", "groin_front_hip", "back_thigh", "outer_hip", "elsewhere"],
+        "standing_back_arch": ["low_back_centre", "low_back_side", "buttock", "back_thigh", "spreads", "elsewhere"],
+        "standing_side_bend": ["low_back_centre", "low_back_side", "buttock", "outer_hip", "spreads", "elsewhere"],
+        "seated_knee_lift": ["groin_front_hip", "front_thigh", "low_back_side", "spreads", "elsewhere"],
+        "bridge": ["buttock", "low_back_centre", "back_thigh", "spreads", "elsewhere"],
+        "side_lying_leg_lift": ["outer_hip", "buttock", "low_back_side", "spreads", "elsewhere"],
+        "seated_leg_turn_out": ["buttock", "groin_front_hip", "back_thigh", "outer_hip", "spreads", "elsewhere"],
     },
 }
 
@@ -118,8 +121,8 @@ SAFETY = {
 PROPOSAL_NOTE = ("safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. "
                  "doctor_to_confirm: the clinician should decide. All are proposals, not approvals.")
 
-SLR = {"painZones": [("low_back", "Low back"), ("buttock", "Buttock"), ("back_thigh", "Back of the thigh"), ("below_knee", "Below the knee"),
-                     ("foot", "Foot or toes"), ("elsewhere", "Somewhere else")],
+SLR = {"painZones": [("low_back", "Low back"), ("back_thigh", "Back of the thigh"), ("below_knee", "Below the knee"),
+                     ("foot", "Foot or toes"), ("spreads", "It spreads or travels down the leg"), ("elsewhere", "Somewhere else")],
        "selfPerform": {"proposal": "doctor_to_confirm",
                        "reason": "The straight leg raise is done by an examiner and the app does not run it. Whether any self-performed version is safe is a "
                                  "clinician decision; until then the app should not offer it."}}
@@ -132,10 +135,12 @@ def apply(region):
     for mv in doc["movements"]:
         ids = MOVEMENT_ZONES[region][mv["id"]]
         assert 4 <= len(ids) <= 6, (region, mv["id"])
-        mv["painZones"] = [{"id": f"{region}.{i}", "label": names[i]} for i in ids]
+        mv["painZones"] = [{"id": f"{region}.{i}", "label": names[i], "source": UNSOURCED} for i in ids]
         mv["painZonesSource"] = SRC
         proposal, note, reason = SAFETY[mv["id"]]
         mv["selfPerform"] = {"proposal": proposal, "safetyNote": note, "reason": reason, "proposalKey": PROPOSAL_NOTE}
+    for m in doc["muscles"]:
+        m["expectedZonesSource"] = UNSOURCED
     zones_by_move = {mv["id"]: {z["id"] for z in mv["painZones"]} for mv in doc["movements"]}
     for m in doc["muscles"]:
         general = {f"{region}.{z}" for z in MUSCLE_ZONES[region][m["id"]]}
@@ -145,11 +150,11 @@ def apply(region):
     if region == "lumbar":
         for t in doc.get("nerveTests", []):
             if t["id"] == "straight_leg_raise":
-                t["painZones"] = [{"id": f"lumbar.slr_{i}", "label": label} for i, label in SLR["painZones"]]
+                t["painZones"] = [{"id": f"lumbar.slr_{i}", "label": label, "source": UNSOURCED} for i, label in SLR["painZones"]]
                 t["painZonesSource"] = SRC
                 t["selfPerform"] = SLR["selfPerform"]
     doc["movementZonesNote"] = ("painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). expectedZones: where "
-                                "each muscle is expected to hurt in that movement. selfPerform: proposed safety class and note. All draft, awaiting clinician review.")
+                                "each muscle is expected to hurt in that movement (expectedZonesSource says where that comes from: so far none). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review.")
     path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(region, "movements:", len(doc["movements"]), "muscles:", len(doc["muscles"]))
 

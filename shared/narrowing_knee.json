@@ -222,23 +222,33 @@
       "painZones": [
         {
           "id": "knee.front_thigh",
-          "label": "Front of the thigh"
+          "label": "Front of the thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.outer_thigh",
-          "label": "Outer thigh"
+          "label": "Outer thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.inner_thigh",
-          "label": "Inner thigh"
+          "label": "Inner thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.knee_front",
-          "label": "Front of the knee"
+          "label": "Front of the knee",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -262,23 +272,33 @@
       "painZones": [
         {
           "id": "knee.back_thigh",
-          "label": "Back of the thigh"
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.inner_thigh",
-          "label": "Inner thigh"
+          "label": "Inner thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.knee_back",
-          "label": "Back of the knee"
+          "label": "Back of the knee",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.calf",
-          "label": "Calf"
+          "label": "Calf",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -303,23 +323,33 @@
       "painZones": [
         {
           "id": "knee.front_thigh",
-          "label": "Front of the thigh"
+          "label": "Front of the thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.outer_thigh",
-          "label": "Outer thigh"
+          "label": "Outer thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.inner_thigh",
-          "label": "Inner thigh"
+          "label": "Inner thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.knee_front",
-          "label": "Front of the knee"
+          "label": "Front of the knee",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -344,19 +374,28 @@
       "painZones": [
         {
           "id": "knee.calf",
-          "label": "Calf"
+          "label": "Calf",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.knee_back",
-          "label": "Back of the knee"
+          "label": "Back of the knee",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.ankle_heel",
-          "label": "Ankle or heel"
+          "label": "Ankle or heel",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -379,23 +418,33 @@
       "painZones": [
         {
           "id": "knee.knee_inner",
-          "label": "Inside of the knee"
+          "label": "Inside of the knee",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.knee_back",
-          "label": "Back of the knee"
+          "label": "Back of the knee",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.inner_thigh",
-          "label": "Inner thigh"
+          "label": "Inner thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.back_thigh",
-          "label": "Back of the thigh"
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -418,19 +467,28 @@
       "painZones": [
         {
           "id": "knee.knee_outer",
-          "label": "Outside of the knee"
+          "label": "Outside of the knee",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.outer_thigh",
-          "label": "Outer thigh"
+          "label": "Outer thigh",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.back_thigh",
-          "label": "Back of the thigh"
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "knee.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -519,7 +577,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "vastus_lateralis",
@@ -597,7 +656,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "vastus_medialis",
@@ -675,7 +735,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "vastus_intermedius",
@@ -751,7 +812,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "biceps_femoris",
@@ -830,7 +892,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "semitendinosus",
@@ -908,7 +971,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "semimembranosus",
@@ -986,7 +1050,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "sartorius",
@@ -1059,7 +1124,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "gracilis",
@@ -1132,7 +1198,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "gastrocnemius",
@@ -1211,7 +1278,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "popliteus",
@@ -1286,7 +1354,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "tensor_fasciae_latae",
@@ -1357,7 +1426,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     }
   ],
   "clusters": [
@@ -1384,5 +1454,5 @@
       "label": "draft, awaiting clinician review"
     }
   ],
-  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). expectedZones: where each muscle is expected to hurt in that movement. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
+  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). expectedZones: where each muscle is expected to hurt in that movement (expectedZonesSource says where that comes from: so far none). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
 }

@@ -210,19 +210,23 @@
       "painZones": [
         {
           "id": "ankle.shin_front",
-          "label": "Front of the shin"
+          "label": "Front of the shin",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.ankle_front",
-          "label": "Front of the ankle"
+          "label": "Front of the ankle",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.top_of_foot",
-          "label": "Top of the foot"
+          "label": "Top of the foot",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -247,27 +251,33 @@
       "painZones": [
         {
           "id": "ankle.calf_back",
-          "label": "Back of the calf"
+          "label": "Back of the calf",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.achilles",
-          "label": "Back of the heel or Achilles tendon"
+          "label": "Back of the heel or Achilles tendon",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.inner_ankle",
-          "label": "Inside of the ankle"
+          "label": "Inside of the ankle",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.outer_ankle",
-          "label": "Outside of the ankle"
+          "label": "Outside of the ankle",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.sole_of_foot",
-          "label": "Sole of the foot"
+          "label": "Sole of the foot",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -291,27 +301,33 @@
       "painZones": [
         {
           "id": "ankle.calf_back",
-          "label": "Back of the calf"
+          "label": "Back of the calf",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.achilles",
-          "label": "Back of the heel or Achilles tendon"
+          "label": "Back of the heel or Achilles tendon",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.inner_ankle",
-          "label": "Inside of the ankle"
+          "label": "Inside of the ankle",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.outer_ankle",
-          "label": "Outside of the ankle"
+          "label": "Outside of the ankle",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.sole_of_foot",
-          "label": "Sole of the foot"
+          "label": "Sole of the foot",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -335,19 +351,23 @@
       "painZones": [
         {
           "id": "ankle.outer_lower_leg",
-          "label": "Outer side of the lower leg"
+          "label": "Outer side of the lower leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.outer_ankle",
-          "label": "Outside of the ankle"
+          "label": "Outside of the ankle",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.outer_foot",
-          "label": "Outer edge of the foot"
+          "label": "Outer edge of the foot",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -371,23 +391,28 @@
       "painZones": [
         {
           "id": "ankle.shin_front",
-          "label": "Front of the shin"
+          "label": "Front of the shin",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.inner_lower_leg",
-          "label": "Inner side of the lower leg"
+          "label": "Inner side of the lower leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.inner_ankle",
-          "label": "Inside of the ankle"
+          "label": "Inside of the ankle",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.arch_of_foot",
-          "label": "Arch of the foot"
+          "label": "Arch of the foot",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -410,23 +435,28 @@
       "painZones": [
         {
           "id": "ankle.sole_of_foot",
-          "label": "Sole of the foot"
+          "label": "Sole of the foot",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.arch_of_foot",
-          "label": "Arch of the foot"
+          "label": "Arch of the foot",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.toes_underside",
-          "label": "Underside of the toes"
+          "label": "Underside of the toes",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.inner_lower_leg",
-          "label": "Inner side of the lower leg"
+          "label": "Inner side of the lower leg",
+          "source": "unsourced, doctor to confirm"
         },
         {
           "id": "ankle.elsewhere",
-          "label": "Somewhere else"
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
         }
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
@@ -514,7 +544,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "extensor_digitorum_longus",
@@ -588,7 +619,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "extensor_hallucis_longus",
@@ -662,7 +694,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "tibialis_posterior",
@@ -737,7 +770,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "flexor_digitorum_longus",
@@ -821,7 +855,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "flexor_hallucis_longus",
@@ -896,7 +931,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "fibularis_longus",
@@ -975,7 +1011,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "fibularis_brevis",
@@ -1054,7 +1091,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "gastrocnemius",
@@ -1130,7 +1168,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     },
     {
       "id": "soleus",
@@ -1207,7 +1246,8 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "expectedZonesSource": "unsourced, doctor to confirm"
     }
   ],
   "clusters": [
@@ -1222,5 +1262,5 @@
       "label": "draft, awaiting clinician review"
     }
   ],
-  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). expectedZones: where each muscle is expected to hurt in that movement. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
+  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). expectedZones: where each muscle is expected to hurt in that movement (expectedZonesSource says where that comes from: so far none). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
 }

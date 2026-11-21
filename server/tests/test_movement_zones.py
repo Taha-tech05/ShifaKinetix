@@ -46,10 +46,39 @@ def test_expected_zones_belong_to_the_movement_and_exist_when_pain_is_expected(d
             assert bool(entry["expectedZones"]) == entry["expect"], (m["id"], mid)
 
 
-def test_expected_zones_never_include_the_not_sure_or_elsewhere_zone(doc):
+def test_expected_zones_never_include_the_elsewhere_or_spreads_zone(doc):
     for m in doc["muscles"]:
         for entry in m["profile"].values():
-            assert not any(z.endswith(".elsewhere") for z in entry["expectedZones"]), m["id"]
+            assert not any(z.endswith((".elsewhere", ".spreads")) for z in entry["expectedZones"]), m["id"]
+
+
+def test_every_zone_and_expected_location_names_a_source(doc):
+    for mv in doc["movements"]:
+        assert all(z["source"].strip() for z in mv["painZones"]), mv["id"]
+    for m in doc["muscles"]:
+        assert m["expectedZonesSource"].strip(), m["id"]
+
+
+def test_knee_and_lumbar_movements_offer_a_spreads_zone():
+    for region in ("knee", "lumbar"):
+        d = json.loads((SHARED_DIR / f"narrowing_{region}.json").read_text(encoding="utf-8"))
+        for mv in d["movements"]:
+            assert f"{region}.spreads" in {z["id"] for z in mv["painZones"]}, (region, mv["id"])
+
+
+def test_the_new_fields_are_optional_and_nothing_else_changes_without_them():
+    """Removing every added field gives back a valid narrowing file, so a loader that ignores them still works."""
+    for region in REGIONS:
+        d = json.loads((SHARED_DIR / f"narrowing_{region}.json").read_text(encoding="utf-8"))
+        for mv in d["movements"]:
+            for k in ("painZones", "painZonesSource", "selfPerform"):
+                mv.pop(k)
+            assert {"id", "description", "positiveWhen", "source", "label"} <= set(mv)
+        for m in d["muscles"]:
+            m.pop("expectedZonesSource")
+            for entry in m["profile"].values():
+                entry.pop("expectedZones")
+                assert set(entry) == {"expect", "w"}
 
 
 def test_every_movement_has_a_safety_note_and_a_proposal(doc):
