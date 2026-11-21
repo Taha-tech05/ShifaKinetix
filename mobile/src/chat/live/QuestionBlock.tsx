@@ -1,15 +1,17 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { useContext, useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useT } from '../../store/settings';
-import { BotBubble, ChipRow, UserBubble } from '../../ui/chat';
+import { BotBubble, UserBubble } from '../../ui/chat';
 import { Chip } from '../../ui/Chip';
+import { SceneHostContext, useScene } from '../../ui/scene';
+import { useTheme } from '../../ui/ThemeProvider';
+import { font } from '../../ui/theme';
 import { enforceChatRules } from '../adapters';
 import type { LiveQuestion } from '../liveAdapters';
-import { CHIP_FADE_MS, duration } from '../motion';
-import { useDelay } from '../useDelay';
+import { STREAM_RED_FLAG } from '../config';
 import { useResettableLock } from '../useOnceLock';
 import { useReduceMotion } from '../useReduceMotion';
+import { StreamingText } from './StreamingText';
 
 export const NOT_SURE_ID = '__not_sure';
 export const SKIP_ID = '__skip';
@@ -23,96 +25,84 @@ interface Props {
   changeable?: boolean;
   disabled?: boolean;
   /**
-   * Called at once on the tap, before any animation. The route saves the answer exactly as the old screen did: the option id for a chip,
-   * null for Not sure and Skip (both mean unknown).
+   * Saves the answer exactly as the old screen did: the option id for a chip, null for Not sure and Skip (both mean unknown).
+   * Inside the shared sheet it is called when the patient presses Send; with no message box around (older screens, tests) at once on the tap.
    */
   onChoose: (optionId: string | null, source: ChooseSource) => void;
+  /** Stream the question in word by word. Default: yes, except for red-flag questions and with reduce motion. */
+  stream?: boolean;
   reduceMotion?: boolean;
 }
 
-function FadeItem({ faded, reduce, children }: { faded: boolean; reduce: boolean; children: React.ReactNode }) {
-  const v = useSharedValue(1);
-  useEffect(() => {
-    v.value = withTiming(faded ? 0 : 1, { duration: duration(CHIP_FADE_MS, reduce) });
-  }, [faded, reduce, v]);
-  const style = useAnimatedStyle(() => ({ opacity: v.value }));
-  return <Animated.View style={style}>{children}</Animated.View>;
-}
-
-type Phase = 'asking' | 'fading' | 'answered';
-
 /**
- * One question in the chat: the assistant bubble (live avatar and label), then the options inline under it, left-aligned and wrapping,
- * with Not sure and Skip in a separate quieter row. The answer is recorded synchronously on the tap; then the other chips fade out and
- * the chosen answer shows as the patient's right-aligned bubble. Only the options the question really has are drawn (plus Not sure,
- * plus Skip where allowed): see liveAdapters.
+ * One question in the chat, like the reference: the assistant's message (streams in), then one horizontal row of answer chips under it.
+ * Tapping a chip puts that answer into the message box (it is not saved yet); Send saves it. Not sure and Skip are quieter chips at the
+ * end of the same row. Only the options the question really has are drawn (plus Not sure, plus Skip where allowed): see liveAdapters.
  */
-export function QuestionBlock({ lq, selectedId = null, changeable = false, disabled = false, onChoose, reduceMotion }: Props) {
+export function QuestionBlock({ lq, selectedId = null, changeable = false, disabled = false, onChoose, stream, reduceMotion }: Props) {
   const t = useT();
+  const { colors } = useTheme();
+  const host = useContext(SceneHostContext);
   const phoneReduce = useReduceMotion();
   const reduce = reduceMotion ?? phoneReduce;
   const q = enforceChatRules(lq.chat); // red-flag: no Skip, whatever the object says
   const lock = useResettableLock();
-  const later = useDelay();
-  const [phase, setPhase] = useState<Phase>(changeable && selectedId !== null ? 'answered' : 'asking');
-  const [chosen, setChosen] = useState<string | null>(null);
+  const draft = useScene((s) => s.draft);
+  const setDraft = useScene((s) => s.setDraft);
+  // a changeable question that is answered shows as the patient's bubble; Change opens the chips again for as long as that answer stands
+  const [reopenedAt, setReopenedAt] = useState<string | null | undefined>(undefined);
+  const showChips = !changeable || selectedId === null || reopenedAt === selectedId;
+  // the question streams in once, when it first appears open: not for red-flag questions (they appear at once) and not with reduce motion
+  const [streamOnce] = useState(() => (stream ?? true) && showChips && !reduce && (lq.chat.type !== 'red_flag' || STREAM_RED_FLAG));
 
   const showSkip = q.allow_skip && q.type !== 'red_flag';
-  const current = chosen ?? selectedId;
+  const mine = draft && draft.questionId === q.id ? draft : null;
+  const current = host ? (mine?.id ?? selectedId) : selectedId;
   const labelOf = (id: string | null) => (id === NOT_SURE_ID ? t('answer.notSure') : id === SKIP_ID ? t('movement.skip') : (q.options.find((o) => o.id === id)?.label ?? ''));
 
-  const choose = (id: string, optionId: string | null, source: ChooseSource) => {
-    if (disabled || !lock.take()) return; // a double tap answers once
-    onChoose(optionId, source); // 1. record, synchronously
-    setChosen(id); // 2. then the animation
-    setPhase('fading');
-    later(() => setPhase('answered'), duration(CHIP_FADE_MS, reduce));
-  };
-  const change = () => {
-    lock.reset();
-    setChosen(null);
-    setPhase('asking');
+  const pick = (id: string, optionId: string | null, source: ChooseSource) => {
+    if (disabled) return;
+    if (!host) {
+      if (lock.take()) onChoose(optionId, source); // no message box around: answer at once, as before
+      return;
+    }
+    // inside the sheet: the answer goes into the message box; tapping the same chip again takes it out
+    if (mine?.id === id) setDraft(null);
+    else setDraft({ questionId: q.id, id, optionId, source, label: labelOf(id), commit: () => onChoose(optionId, source) });
   };
 
   return (
     <View style={styles.block}>
-      <BotBubble>{q.text}</BotBubble>
-      {phase === 'answered' ? (
-        <View style={styles.answered}>
-          <UserBubble text={labelOf(current)} />
-          {changeable ? <Chip compact emphasis="quiet" label={t('chat.change')} onPress={change} style={styles.change} /> : null}
-        </View>
+      <BotBubble>
+        <StreamingText text={q.text} stream={streamOnce} style={[font.body, { color: colors.text }]} />
+      </BotBubble>
+      {showChips ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.chips} accessibilityLabel={q.text}>
+          {q.options.map((o) => (
+            <Chip key={o.id} compact emphasis="primary" label={o.label} selected={current === o.id} disabled={disabled} onPress={() => pick(o.id, o.id, 'chip')} />
+          ))}
+          {q.allow_not_sure === false ? null : <Chip compact emphasis="quiet" label={t('answer.notSure')} selected={current === NOT_SURE_ID} disabled={disabled} onPress={() => pick(NOT_SURE_ID, null, 'not_sure')} />}
+          {showSkip ? <Chip compact emphasis="quiet" label={t('movement.skip')} selected={current === SKIP_ID} disabled={disabled} onPress={() => pick(SKIP_ID, null, 'skip')} /> : null}
+        </ScrollView>
       ) : (
-        <>
-          <ChipRow>
-            {q.options.map((o) => (
-              <FadeItem key={o.id} faded={phase === 'fading' && chosen !== o.id} reduce={reduce}>
-                <Chip compact emphasis="primary" label={o.label} selected={current === o.id} disabled={disabled || phase === 'fading'} onPress={() => choose(o.id, o.id, 'chip')} />
-              </FadeItem>
-            ))}
-          </ChipRow>
-          <View testID="secondary-chips">
-            <ChipRow>
-              {q.allow_not_sure === false ? null : (
-                <FadeItem faded={phase === 'fading' && chosen !== NOT_SURE_ID} reduce={reduce}>
-                  <Chip compact emphasis="quiet" label={t('answer.notSure')} selected={current === NOT_SURE_ID} disabled={disabled || phase === 'fading'} onPress={() => choose(NOT_SURE_ID, null, 'not_sure')} />
-                </FadeItem>
-              )}
-              {showSkip ? (
-                <FadeItem faded={phase === 'fading' && chosen !== SKIP_ID} reduce={reduce}>
-                  <Chip compact emphasis="quiet" label={t('movement.skip')} disabled={disabled || phase === 'fading'} onPress={() => choose(SKIP_ID, null, 'skip')} />
-                </FadeItem>
-              ) : null}
-            </ChipRow>
-          </View>
-        </>
+        <View style={styles.answered}>
+          <UserBubble text={labelOf(selectedId)} avatar />
+          <Chip compact emphasis="quiet" label={t('chat.change')} onPress={() => {
+              lock.reset(); // the answer can be given again
+              setReopenedAt(selectedId);
+            }} style={styles.change} />
+        </View>
       )}
+      {/* a visible reminder, in words, of the next step: the chip is only a draft until Send */}
+      {host && showChips && mine ? <Text style={[font.caption, { color: colors.muted }]}>{t('chat.pressSend')}</Text> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   block: { gap: 10 },
+  // a little room at both ends so the first and last chip are not glued to the edge, and a half-visible chip shows the row scrolls
+  chips: { gap: 8, paddingHorizontal: 2, paddingVertical: 2, alignItems: 'center' },
   answered: { gap: 6 },
   change: { alignSelf: 'flex-end' },
 });

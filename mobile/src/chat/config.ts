@@ -12,6 +12,12 @@
 export function devFlag(isDev: boolean, env: string | undefined): boolean {
   return isDev && env === '1';
 }
+/**
+ * Streaming (word by word) of a question. Red-flag questions are never streamed: they appear at once, so the patient can read and answer
+ * without waiting. Flip only if the clinical reviewers agree.
+ */
+export const STREAM_RED_FLAG = false;
+
 const DEV_FLAG = devFlag(typeof __DEV__ !== 'undefined' && __DEV__, process.env.EXPO_PUBLIC_DEV_ANIM);
 
 export const FREE_TEXT_ON_RED_FLAG = DEV_FLAG;

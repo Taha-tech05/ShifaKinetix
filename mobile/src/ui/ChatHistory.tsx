@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { describeBasics } from '../app/report/basics';
+import { chatUiEnabled } from '../chat/config';
 import type { TKey } from '../i18n';
 import type { Answer } from '../gate/evaluate';
 import { questions as gateQuestions } from '../gate/evaluate';
@@ -80,7 +81,7 @@ export function PairView({ pair }: { pair: Pair }) {
   return (
     <View style={styles.pair}>
       <BotBubble>{pair.question}</BotBubble>
-      <UserBubble text={pair.answer} />
+      <UserBubble text={pair.answer} avatar={chatUiEnabled()} />
     </View>
   );
 }

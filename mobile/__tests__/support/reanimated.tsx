@@ -12,7 +12,7 @@ export const FadeIn = chain;
 export const FadeInDown = chain;
 export const FadeInUp = chain;
 export const FadeInRight = chain;
-export const Easing = { out: (f: unknown) => f, in: (f: unknown) => f, inOut: (f: unknown) => f, cubic: (x: number) => x, ease: (x: number) => x };
+export const Easing = { linear: (x: number) => x, out: (f: unknown) => f, in: (f: unknown) => f, inOut: (f: unknown) => f, cubic: (x: number) => x, ease: (x: number) => x };
 export const useSharedValue = <T,>(v: T) => ({ value: v });
 export const useAnimatedStyle = (f: () => object) => f();
 export const withTiming = <T,>(v: T) => v;

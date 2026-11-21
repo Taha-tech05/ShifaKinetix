@@ -402,6 +402,8 @@ export const en = {
     confirmNone: 'None of these',
     change: 'Change',
     demoFreeText: "Demo: free text isn't matched yet, recorded as Not sure",
+    chooseAnswer: 'Choose an answer above',
+    pressSend: 'Press Send to answer.',
     progress: 'Progress',
     unreviewed: 'Translation awaiting native review',
   },

@@ -3,10 +3,12 @@ import * as path from 'path';
 import { act, create } from 'react-test-renderer';
 import type { ReactTestInstance } from 'react-test-renderer';
 import Basics from '../src/app/report/basics';
-import { forceChatUiForTests } from '../src/chat/config';
+import { STREAM_RED_FLAG, forceChatUiForTests } from '../src/chat/config';
 import { BOTTOM_ANCHOR, composerAllowed, composerBottomOffset, isCompact, isImmediate, selectRows } from '../src/chat/live/helpers';
+import { AiOrb } from '../src/chat/live/AiOrb';
 import { LiveComposer } from '../src/chat/live/LiveComposer';
 import { NOT_SURE_ID, QuestionBlock } from '../src/chat/live/QuestionBlock';
+import { MAX_STREAM_MS, WORD_MS, streamDuration, wordOpacity } from '../src/chat/live/StreamingText';
 import { dangerLive, narrowingLive } from '../src/chat/liveAdapters';
 import type { ChatQuestion } from '../src/chat/types';
 import { dangerQuestions } from '../src/flow/dangerQuestions';
@@ -35,85 +37,113 @@ const button = (tree: Tree, label: string) => {
 const press = (tree: Tree, label: string) => act(() => button(tree, label).props.onPress());
 const json = (t0: Tree) => JSON.stringify(t0.toJSON());
 const YN = { yes: 'Yes', no: 'No' };
+const hosted = (el: React.ReactElement) => <SceneHostContext.Provider value>{el}</SceneHostContext.Provider>;
+const draft = () => useScene.getState().draft;
 
 beforeEach(() => {
   jest.useFakeTimers();
   useSession.getState().reset();
-  useScene.setState({ sheet: null, freeTexts: [] });
+  useScene.setState({ sheet: null, freeTexts: [], draft: null, processing: false });
 });
 afterEach(() => {
   forceChatUiForTests(null);
   jest.useRealTimers();
 });
 
-describe('QuestionBlock', () => {
+describe('QuestionBlock: one horizontal row of chips under the assistant message', () => {
   const q = discriminatorQuestions('en')[0];
 
-  it('options inline under the question; Not sure and Skip in a separate, quieter row', () => {
-    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} />);
-    const secondary = tree.root.findAll((n) => n.props.testID === 'secondary-chips')[0];
-    expect(labels(secondary)).toEqual(['Not sure', 'Skip']);
-    const main = labels(tree.root).filter((l) => !labels(secondary).includes(l));
-    expect(main).toEqual(['Yes', 'No']);
+  it('the options, Not sure and Skip are one horizontally scrolling row, no attach, the question text is shown', () => {
+    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion />);
+    const row = tree.root.findAll((n) => (n.type as unknown) === 'ScrollView' && n.props.horizontal === true);
+    expect(row).toHaveLength(1);
+    expect(labels(row[0])).toEqual(['Yes', 'No', 'Not sure', 'Skip']);
+    expect(row[0].props.showsHorizontalScrollIndicator).toBe(false);
     expect(json(tree)).toContain(q.text);
   });
 
-  it('records the answer synchronously on the tap, before any animation', () => {
+  it('no message box around (older screens, tests): the tap answers at once, a double tap once', () => {
     const calls: [string | null, string][] = [];
-    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={(id, source) => calls.push([id, source])} reduceMotion={false} />);
-    press(tree, 'Yes');
-    expect(calls).toEqual([['yes', 'chip']]); // no timer has run yet
-    expect(labels(tree.root)).toContain('No'); // the other chips are still there, fading
-    act(() => {
-      jest.advanceTimersByTime(400);
-    });
-    expect(labels(tree.root)).not.toContain('No'); // then the answer shows as the patient's bubble
-    expect(json(tree)).toContain('Yes');
-  });
-
-  it('a double tap, or a tap on another chip right after, answers once', () => {
-    const calls: unknown[] = [];
-    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={(id, source) => calls.push([id, source])} reduceMotion={false} />);
+    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={(id, s) => calls.push([id, s])} reduceMotion />);
     const yes = button(tree, 'Yes');
-    const no = button(tree, 'No');
     act(() => yes.props.onPress());
     act(() => yes.props.onPress());
-    act(() => no.props.onPress());
+    act(() => button(tree, 'No').props.onPress());
     expect(calls).toEqual([['yes', 'chip']]);
   });
 
-  it('Not sure and Skip both report null (unknown), never an option', () => {
-    const a: unknown[] = [];
-    press(render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={(id, s) => a.push([id, s])} reduceMotion />), 'Not sure');
-    const b: unknown[] = [];
-    press(render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={(id, s) => b.push([id, s])} reduceMotion />), 'Skip');
-    expect(a).toEqual([[null, 'not_sure']]);
-    expect(b).toEqual([[null, 'skip']]);
+  it('inside the sheet: a tap only PICKS the answer (it shows in the message box); nothing is saved until Send', () => {
+    const calls: unknown[] = [];
+    const tree = render(hosted(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={(id, s) => calls.push([id, s])} reduceMotion />));
+    press(tree, 'Yes');
+    expect(calls).toEqual([]);
+    expect(draft()).toMatchObject({ questionId: q.questionId, id: 'yes', optionId: 'yes', source: 'chip', label: 'Yes' });
+    expect(button(tree, 'Yes').props.accessibilityState.selected).toBe(true);
+    expect(json(tree)).toContain(t('chat.pressSend'));
+  });
+
+  it('picking another chip replaces the pick; tapping the same chip again takes it out', () => {
+    const tree = render(hosted(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion />));
+    press(tree, 'Yes');
+    press(tree, 'No');
+    expect(draft()?.id).toBe('no');
+    press(tree, 'No');
+    expect(draft()).toBeNull();
+  });
+
+  it('Send saves through the same handler, once, at once; a second Send does nothing', () => {
+    const calls: unknown[] = [];
+    const tree = render(hosted(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={(id, s) => calls.push([id, s])} reduceMotion />));
+    press(tree, 'No');
+    expect(useScene.getState().sendDraft()).toBe(true);
+    expect(useScene.getState().sendDraft()).toBe(false);
+    expect(calls).toEqual([['no', 'chip']]);
+    expect(draft()).toBeNull();
+  });
+
+  it('Not sure and Skip are picks that save null (unknown), never an option', () => {
+    const calls: unknown[] = [];
+    const tree = render(hosted(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={(id, s) => calls.push([id, s])} reduceMotion />));
+    press(tree, 'Not sure');
+    expect(draft()).toMatchObject({ id: NOT_SURE_ID, optionId: null, source: 'not_sure', label: t('answer.notSure') });
+    useScene.getState().sendDraft();
+    press(tree, 'Skip');
+    expect(draft()).toMatchObject({ optionId: null, source: 'skip' });
+    useScene.getState().sendDraft();
+    expect(calls).toEqual([[null, 'not_sure'], [null, 'skip']]);
+  });
+
+  it('a new question clears the old pick', () => {
+    const tree = render(hosted(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion />));
+    press(tree, 'Yes');
+    act(() => useScene.getState().setSheet({ contentKey: 'next', ownIds: [], node: null, chat: { question: { ...narrowingLive(q, YN).chat, id: 'another' } } }));
+    expect(draft()).toBeNull();
   });
 
   it('red-flag questions never show Skip, even if the object says allow_skip', () => {
     for (const rq of dangerQuestions().filter((x) => x.type === 'yesno' || x.type === 'chooseone')) {
       const lq = dangerLive(rq);
       const tampered = { ...lq, chat: { ...lq.chat, allow_skip: true } as ChatQuestion };
-      const tree = render(<QuestionBlock lq={tampered} onChoose={() => undefined} />);
+      const tree = render(<QuestionBlock lq={tampered} onChoose={() => undefined} reduceMotion />);
       expect(labels(tree.root)).not.toContain('Skip');
       expect(labels(tree.root)).toContain('Not sure');
     }
   });
 
   it('a saved answer shows as selected when the question is shown again (back navigation)', () => {
-    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} selectedId="no" onChoose={() => undefined} />);
+    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} selectedId="no" onChoose={() => undefined} reduceMotion />);
     expect(button(tree, 'No').props.accessibilityState.selected).toBe(true);
     expect(button(tree, 'Yes').props.accessibilityState.selected).toBe(false);
-    const sure = render(<QuestionBlock lq={narrowingLive(q, YN)} selectedId={NOT_SURE_ID} onChoose={() => undefined} />);
+    const sure = render(<QuestionBlock lq={narrowingLive(q, YN)} selectedId={NOT_SURE_ID} onChoose={() => undefined} reduceMotion />);
     expect(button(sure, 'Not sure').props.accessibilityState.selected).toBe(true);
   });
 
-  it('changeable: an answered question is the patient\'s bubble with Change; Change re-opens it and the new tap is saved by the same handler', () => {
+  it("changeable: an answered question is the patient's bubble (with avatar) and Change; Change opens the chips, the new answer is saved by the same handler", () => {
     const calls: unknown[] = [];
     const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} selectedId="yes" changeable onChoose={(id, s) => calls.push([id, s])} reduceMotion />);
     expect(labels(tree.root)).toEqual(['Change']);
     expect(json(tree)).toContain('Yes');
+    expect(json(tree)).toContain('person'); // the patient's avatar
     press(tree, 'Change');
     expect(labels(tree.root)).toContain('No');
     press(tree, 'No');
@@ -122,34 +152,70 @@ describe('QuestionBlock', () => {
 
   it('not changeable: no Change control', () => {
     const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion />);
-    press(tree, 'Yes');
     expect(labels(tree.root)).not.toContain('Change');
   });
 
-  it('disabled chips emit nothing', () => {
+  it('disabled chips pick and save nothing', () => {
     const calls: unknown[] = [];
-    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} disabled onChoose={() => calls.push(1)} reduceMotion />);
+    const tree = render(hosted(<QuestionBlock lq={narrowingLive(q, YN)} disabled onChoose={() => calls.push(1)} reduceMotion />));
     press(tree, 'Yes');
     expect(calls).toHaveLength(0);
+    expect(draft()).toBeNull();
   });
 
   it('long Urdu text and big fonts: chips and bubbles wrap (no line cap below 6, no fixed heights)', () => {
     const urdu = 'یہ ایک بہت لمبا عبوری سوال ہے جو بڑے فونٹ اور دائیں سے بائیں لکھائی میں درست طرح لپٹنا چاہیے، کٹنا نہیں چاہیے۔';
     const lq = narrowingLive({ ...q, text: urdu }, { yes: 'جی ہاں، یہ بالکل ایسا ہی ہے اور مجھے درد ہوتا ہے', no: 'جی نہیں' });
-    const tree = render(<QuestionBlock lq={lq} onChoose={() => undefined} />);
+    const tree = render(<QuestionBlock lq={lq} onChoose={() => undefined} reduceMotion />);
     expect(json(tree)).toContain(urdu);
     for (const node of tree.root.findAll((n) => (n.type as unknown) === 'Text')) {
       if (node.props.numberOfLines !== undefined) expect(node.props.numberOfLines).toBeGreaterThanOrEqual(6);
     }
-    for (const f of ['QuestionBlock.tsx', 'LiveComposer.tsx', 'SeeBodyPill.tsx', 'EarlierHandle.tsx']) {
+    for (const f of ['QuestionBlock.tsx', 'LiveComposer.tsx', 'SeeBodyPill.tsx', 'EarlierHandle.tsx', 'StreamingText.tsx']) {
       const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'chat', 'live', f), 'utf8');
-      expect(src).not.toMatch(/(^|[^a-zA-Z])height: \d/m); // only minHeight / maxHeight / width x height squares for buttons
+      expect(src).not.toMatch(/(^|[^a-zA-Z])height: \d/m); // only minHeight / maxHeight / square buttons
     }
   });
 
   it('the list is bottom-anchored (no big empty gap above the options)', () => {
     expect(BOTTOM_ANCHOR).toEqual({ flexGrow: 1, justifyContent: 'flex-end' });
     expect(fs.readFileSync(path.join(__dirname, '..', 'src', 'ui', 'SceneHost.tsx'), 'utf8')).toContain('bottomAnchor: BOTTOM_ANCHOR');
+  });
+});
+
+describe('streaming questions', () => {
+  const q = discriminatorQuestions('en')[0];
+  const wordViews = (tree: Tree) => tree.root.findAll((n) => (n.type as unknown) === 'Animated.View' && n.props.style?.opacity !== undefined);
+
+  it('a normal question streams in word by word; the screen reader gets the whole text at once', () => {
+    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion={false} />);
+    const words = q.text.split(/\s+/).filter(Boolean);
+    expect(wordViews(tree).length).toBe(words.length);
+    expect(tree.root.findAll((n) => n.props.accessibilityLabel === q.text && n.props.accessible === true).length).toBeGreaterThan(0);
+  });
+
+  it('red-flag questions are NOT streamed: they appear at once', () => {
+    expect(STREAM_RED_FLAG).toBe(false);
+    const rq = dangerQuestions().find((x) => x.type === 'yesno')!;
+    const tree = render(<QuestionBlock lq={dangerLive(rq)} onChoose={() => undefined} reduceMotion={false} />);
+    expect(wordViews(tree)).toHaveLength(0);
+    expect(json(tree)).toContain(rq.text);
+  });
+
+  it('reduce motion: no streaming, the text is simply there', () => {
+    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion />);
+    expect(wordViews(tree)).toHaveLength(0);
+    expect(json(tree)).toContain(q.text);
+  });
+
+  it('pace: about 45 ms a word, never more than 1.4 s; each word fades in softly', () => {
+    expect(streamDuration(10)).toBe(10 * WORD_MS);
+    expect(streamDuration(500)).toBe(MAX_STREAM_MS);
+    expect(wordOpacity(0, 0)).toBe(0);
+    expect(wordOpacity(5, 0)).toBe(1);
+    expect(wordOpacity(1, 0)).toBeGreaterThan(0);
+    expect(wordOpacity(1, 0)).toBeLessThan(1);
+    expect(wordOpacity(3, 10)).toBe(0);
   });
 });
 
@@ -184,26 +250,43 @@ describe('basics: the new chat saves exactly what the old rows saved', () => {
 
   it('changing an answer (Change, then another option) ends with the same saved answers', () => {
     const old = run(false, [t('basics.today'), t('basics.thisWeek')]);
-    const useChange = (() => {
-      useSession.getState().reset();
-      forceChatUiForTests(true);
-      const tree = render(<Basics />);
-      press(tree, t('basics.today'));
-      act(() => {
-        jest.advanceTimersByTime(400);
-      });
-      press(tree, t('chat.change'));
-      press(tree, t('basics.thisWeek'));
-      return useSession.getState().answers.filter((a) => a.questionId === 'Q_BASICS_WHEN');
-    })();
-    expect(useChange).toEqual(old.filter((a) => a.questionId === 'Q_BASICS_WHEN'));
-    expect(useChange[0]).toMatchObject({ state: 'answered', value: 'this_week' });
+    useSession.getState().reset();
+    forceChatUiForTests(true);
+    const tree = render(<Basics />);
+    press(tree, t('basics.today'));
+    press(tree, t('chat.change'));
+    press(tree, t('basics.thisWeek'));
+    const changed = useSession.getState().answers.filter((a) => a.questionId === 'Q_BASICS_WHEN');
+    expect(changed).toEqual(old.filter((a) => a.questionId === 'Q_BASICS_WHEN'));
+    expect(changed[0]).toMatchObject({ state: 'answered', value: 'this_week' });
+  });
+
+  it('in the shared sheet: pick a chip, press Send, and the same answer is saved as the old row saved', () => {
+    const old = run(false, [t('basics.thisWeek')]);
+    useSession.getState().reset();
+    forceChatUiForTests(true);
+    function SheetNode() {
+      return <>{useScene((s) => s.sheet?.node)}</>;
+    }
+    const tree = render(
+      hosted(
+        <>
+          <Basics />
+          <SheetNode />
+        </>,
+      ),
+    );
+    press(tree, t('basics.thisWeek'));
+    expect(useSession.getState().answers).toHaveLength(0); // only picked, not sent
+    act(() => {
+      useScene.getState().sendDraft();
+    });
+    expect(useSession.getState().answers).toEqual(old);
   });
 
   it('the draft label of the live app stays', () => {
     forceChatUiForTests(true);
-    const tree = render(<Basics />);
-    expect(json(tree)).toContain(t('followUp.placeholderTag'));
+    expect(json(render(<Basics />))).toContain(t('followUp.placeholderTag'));
   });
 
   it('the old UI is untouched with the flag off: its chips are still the old rows', () => {
@@ -214,11 +297,16 @@ describe('basics: the new chat saves exactly what the old rows saved', () => {
   });
 });
 
-describe('dev composer', () => {
+describe('message box (composer)', () => {
   const q = discriminatorQuestions('en')[0];
   const free = (type: ChatQuestion['type'], allow: boolean): ChatQuestion => ({ ...narrowingLive(q, YN).chat, type, allow_free_text: allow });
+  const pick = (id: string, label: string) => ({ questionId: 'q', id, optionId: id, source: 'chip' as const, label, commit: () => undefined });
+  const box = (props: Partial<React.ComponentProps<typeof LiveComposer>> = {}) =>
+    render(<LiveComposer draft={null} canType onSendDraft={() => undefined} onSendText={() => undefined} reduceMotion {...props} />);
+  const input = (tree: Tree) => tree.root.findByType('TextInput' as never);
+  const sendable = (tree: Tree) => tree.root.findAll((n) => n.props.pointerEvents === 'auto').length > 0;
 
-  it('flags decide where it is shown: off live, on in dev, never on red-flag without its own flag', () => {
+  it('flags decide where TYPING is allowed: off live, on in dev, never on red-flag without its own flag', () => {
     const live = { composer: false, redFlag: false };
     const dev = { composer: true, redFlag: false };
     const devRed = { composer: true, redFlag: true };
@@ -230,36 +318,64 @@ describe('dev composer', () => {
     expect(composerAllowed(null, dev)).toBe(false);
   });
 
-  it('LiveComposer: Send only with text, no attach icon, sends once, then clears', () => {
+  it('the placeholder is "Write in your own words…" where typing is allowed, and points at the chips where it is not', () => {
+    expect(input(box({ canType: true })).props.placeholder).toBe(`${t('chat.writeIn')}…`);
+    const locked = box({ canType: false });
+    expect(input(locked).props.placeholder).toBe(`${t('chat.chooseAnswer')}…`);
+    expect(input(locked).props.editable).toBe(false);
+  });
+
+  it('no attach icon, and Send cannot be used until there is a pick or text', () => {
+    const tree = box();
+    expect(json(tree)).not.toContain('attach');
+    expect(sendable(tree)).toBe(false);
+  });
+
+  it('a picked answer appears in the box and can be sent once', () => {
     const sent: string[] = [];
-    const tree = render(<LiveComposer onSubmit={(x) => sent.push(x)} reduceMotion />);
-    expect(labels(tree.root)).toEqual([]); // nothing to send yet, and no attach button
-    expect(JSON.stringify(tree.toJSON())).not.toContain('attach');
-    const input = () => tree.root.findByType('TextInput' as never);
-    expect(input().props.placeholder).toBe(`${t('chat.writeIn')}…`);
-    act(() => input().props.onChangeText('   '));
-    expect(labels(tree.root)).toEqual([]);
-    act(() => input().props.onChangeText('it hurts at night'));
-    expect(labels(tree.root)).toEqual([t('chat.send')]);
-    const onPress = button(tree, t('chat.send')).props.onPress as () => void; // the button disappears after the first send; a stale second tap still must not send
+    const tree = box({ draft: pick('yes', 'Yes'), onSendDraft: () => sent.push('draft') });
+    expect(input(tree).props.value).toBe('Yes');
+    expect(sendable(tree)).toBe(true);
+    const onPress = button(tree, t('chat.send')).props.onPress as () => void;
+    act(() => onPress());
+    act(() => onPress()); // a stale second tap
+    expect(sent).toEqual(['draft']);
+  });
+
+  it('typing over a picked answer takes the pick out of the box', () => {
+    useScene.setState({ draft: pick('yes', 'Yes') });
+    const tree = box({ draft: useScene.getState().draft });
+    act(() => input(tree).props.onChangeText('something else'));
+    expect(useScene.getState().draft).toBeNull();
+  });
+
+  it('typed text (dev): sent once, then the box clears', () => {
+    const sent: string[] = [];
+    const tree = box({ onSendText: (x) => sent.push(x) });
+    act(() => input(tree).props.onChangeText('   '));
+    expect(sendable(tree)).toBe(false);
+    act(() => input(tree).props.onChangeText('it hurts at night'));
+    const onPress = button(tree, t('chat.send')).props.onPress as () => void;
     act(() => onPress());
     act(() => onPress());
     expect(sent).toEqual(['it hurts at night']);
-    expect(input().props.value).toBe('');
+    expect(input(tree).props.value).toBe('');
   });
 
-  it('compact: the composer shrinks to one line', () => {
-    const tree = render(<LiveComposer compact onSubmit={() => undefined} reduceMotion />);
-    expect(tree.root.findByType('TextInput' as never).props.multiline).toBe(false);
+  it('while the assistant is processing, Send is disabled, typing is off and the orb announces it', () => {
+    const tree = box({ draft: pick('yes', 'Yes'), processing: true });
+    expect(button(tree, t('chat.send')).props.disabled).toBe(true);
+    expect(tree.root.findAll((n) => n.props.accessibilityLabel === t('chat.typing') && n.props.accessibilityLiveRegion === 'polite').length).toBeGreaterThan(0);
+    expect(input(tree).props.editable).toBe(false);
+  });
+
+  it('compact: the box shrinks to one line', () => {
+    expect(input(box({ compact: true })).props.multiline).toBe(false);
   });
 
   it('a submitted text records unknown (never false) and shows the user bubble with the demo line', () => {
     forceChatUiForTests(true);
-    render(
-      <SceneHostContext.Provider value>
-        <Basics />
-      </SceneHostContext.Provider>,
-    );
+    render(hosted(<Basics />));
     const chat = useScene.getState().sheet?.chat;
     expect(chat?.question.id).toBe('Q_BASICS_WHEN');
     act(() => chat?.onFreeText?.('my shoulder feels strange'));
@@ -269,6 +385,23 @@ describe('dev composer', () => {
     expect(saved[0].value).not.toBe(false);
     expect(useScene.getState().freeTexts.map((f) => f.text)).toEqual(['my shoulder feels strange']);
     expect(t('chat.demoFreeText')).toBe("Demo: free text isn't matched yet, recorded as Not sure");
+  });
+});
+
+describe('the assistant orb', () => {
+  it('is built from theme colours only and animates only transforms/opacity', () => {
+    const idle = render(<AiOrb reduceMotion />);
+    expect(idle.root.findAll((n) => (n.type as unknown) === 'LinearGradient')).toHaveLength(2);
+    const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'chat', 'live', 'AiOrb.tsx'), 'utf8');
+    expect(src).toMatch(/rotate/);
+    expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/);
+  });
+
+  it('says it is working only while processing', () => {
+    const idle = render(<AiOrb reduceMotion />);
+    expect(idle.root.findAll((n) => n.props.accessibilityLabel === t('chat.typing'))).toHaveLength(0);
+    const busy = render(<AiOrb processing reduceMotion />);
+    expect(busy.root.findAll((n) => n.props.accessibilityLabel === t('chat.typing')).length).toBeGreaterThan(0);
   });
 });
 
@@ -295,10 +428,17 @@ describe('sheet state helpers', () => {
     expect(isImmediate('moving')).toBe(false);
   });
 
-  it('the keyboard lifts the sheet (composer) on iOS by its height; Android resizes the window itself, so no extra lift', () => {
+  it('the keyboard lifts the sheet (message box) on iOS by its height; Android resizes the window itself', () => {
     expect(composerBottomOffset('ios', 336)).toBe(336);
     expect(composerBottomOffset('ios', -5)).toBe(0);
     expect(composerBottomOffset('android', 336)).toBe(0);
+  });
+
+  it('the typing flag reaches the store for the orb', () => {
+    act(() => useScene.getState().setProcessing(true));
+    expect(useScene.getState().processing).toBe(true);
+    act(() => useScene.getState().setProcessing(false));
+    expect(useScene.getState().processing).toBe(false);
   });
 });
 

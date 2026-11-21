@@ -77,6 +77,10 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
   // new chat UI: escalation and verdict screens (red flag, unclear) appear at once, without the typing dots
   const immediate = chatUi && isImmediate(mode);
   const typing = useTypingDelay(sheet?.contentKey ?? '', reduceMotion) && !immediate;
+  // the orb in the message box animates while the assistant works on the last answer
+  useEffect(() => {
+    if (chatUi) useScene.getState().setProcessing(typing);
+  }, [typing, chatUi]);
   if (sheet && !typing && last !== sheet) setLast(sheet);
   // while the dots show, the previous message stays where it was. The same when the screen is briefly gone: after every answer the safety
   // guard unmounts it for a moment while it re-checks the saved answers, and the chat must not blink or jump.
@@ -405,7 +409,11 @@ export function SceneHost({ leaf }: { leaf: string }) {
   const keyboard = useKeyboardHeight();
   const lift = chatUi ? composerBottomOffset(Platform.OS, keyboard) : 0;
   const compact = chatUi && isCompact(bodyVisible, snap, sheetH, screenH);
-  const showComposer = chatUi && !!sheetChat?.onFreeText && composerAllowed(sheetChat.question);
+  // the message box is where a picked answer is sent from, so it is there for every question; typing in it is a separate permission
+  const showComposer = chatUi && !!sheetChat;
+  const canType = !!sheetChat?.onFreeText && composerAllowed(sheetChat.question);
+  const draft = useScene((s) => s.draft);
+  const processing = useScene((s) => s.processing);
   const showSeeBody = chatUi && bodyVisible && !!sheetChat?.question.needs_body && snap !== 'min';
   const progressValue = Math.round(Math.min(1, Math.max(0.04, scene.progress?.value ?? 0.1)) * 100);
 
@@ -576,9 +584,17 @@ export function SceneHost({ leaf }: { leaf: string }) {
                   />
                 </View>
               ) : null}
-              {showComposer && sheetChat?.onFreeText ? (
+              {showComposer && sheetChat ? (
                 <View style={[styles.composer, { paddingBottom: lift > 0 ? 8 : Math.max(insets.bottom, 12) }]}>
-                  <LiveComposer compact={compact} onSubmit={sheetChat.onFreeText} reduceMotion={reduceMotion} />
+                  <LiveComposer
+                    compact={compact}
+                    draft={draft}
+                    canType={canType}
+                    processing={processing}
+                    onSendDraft={() => useScene.getState().sendDraft()}
+                    onSendText={(text) => sheetChat.onFreeText?.(text)}
+                    reduceMotion={reduceMotion}
+                  />
                 </View>
               ) : null}
             </View>

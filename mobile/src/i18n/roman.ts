@@ -404,6 +404,8 @@ export const roman: Translations = {
     confirmNone: 'In mein se koi nahin',
     change: 'Tabdeel karein',
     demoFreeText: 'Demo: azad matn abhi nahin milaya jata, "Yaqeen nahin" ke taur par darj hua',
+    chooseAnswer: 'Upar se jawab chunein',
+    pressSend: 'Jawab dene ke liye Bhejein dabayein.',
     progress: 'Pesh-raft',
     unreviewed: 'Tarjuma muqami zaban-dan ke jaiza ka muntazir',
   },

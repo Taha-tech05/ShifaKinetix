@@ -116,13 +116,15 @@ export default function Basics() {
     lq: basicsLive({ ...question, text: t(TITLES[question.questionId]) }, question.type === 'scale0to10' ? undefined : tr(OPTION_LISTS[question.questionId])),
   }));
   const open = chatUi && firstOpen !== -1 ? blocks[firstOpen] : null;
+  // the message box is there for every basics question (it sends the picked answer); typed text only goes to the question that is open
+  const boxFor = chatUi ? (open ?? blocks[blocks.length - 1]) : null;
   useSceneStep({ stepKey: 'basics', mode: 'questions', progress: { label: t('scene.phaseBasics', { n: shown, total: IDS.length }), value: shown / IDS.length } });
   return (
     <SceneSheetContent
       contentKey={`basics-${shown}`}
       ownIds={IDS}
       onBack={() => router.back()}
-      chat={open ? { question: open.lq.chat, onFreeText: (text) => { useSession.getState().recordAnswer(unknown(open.question)); useScene.getState().addFreeText(text); } } : undefined}
+      chat={boxFor ? { question: boxFor.lq.chat, onFreeText: open ? (text) => { useSession.getState().recordAnswer(unknown(open.question)); useScene.getState().addFreeText(text); } : undefined } : undefined}
     >
       <AppText variant="secondary" color={colors.caution}>
         {t('followUp.placeholderTag')}

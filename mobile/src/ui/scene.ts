@@ -7,6 +7,18 @@ import type { ChatQuestion } from '../chat/types';
 import type { Movement } from '../movement/movements';
 import type { Side } from '../movement/rig';
 
+/** An answer the patient picked from the chips: it shows in the message box and is only saved when they press Send. */
+export interface ChatDraft {
+  questionId: string;
+  /** The chip: an option id, or the Not sure / Skip ids. */
+  id: string;
+  optionId: string | null;
+  source: 'chip' | 'not_sure' | 'skip';
+  label: string;
+  /** Saves the answer through the route's own handler (the same one the old screen called). */
+  commit: () => void;
+}
+
 /** What a route hands to the shared sheet. */
 export interface SheetContent {
   /** Changes when the question changes: the sheet shows the typing dots, then the new content. */
@@ -57,6 +69,14 @@ interface SceneState {
   demoDismissed: boolean;
   /** Dev composer: what the patient typed (shown as a bubble with a demo line, recorded as Not sure). */
   freeTexts: { id: number; text: string }[];
+  /** The picked answer waiting for Send (new chat UI). Cleared when the question changes. */
+  draft: ChatDraft | null;
+  setDraft: (d: ChatDraft | null) => void;
+  /** Saves the picked answer through its own handler. False when there was nothing to send. */
+  sendDraft: () => boolean;
+  /** The assistant is working on the last answer (typing dots): the orb animates. */
+  processing: boolean;
+  setProcessing: (p: boolean) => void;
   addFreeText: (text: string) => void;
   setSheet: (s: SheetContent | null) => void;
   setOnBack: (f: (() => void) | null) => void;
@@ -78,8 +98,20 @@ export const useScene = create<SceneState>((set) => ({
   playedNonce: 0,
   demoDismissed: false,
   freeTexts: [],
+  draft: null,
+  setDraft: (draft) => set({ draft }),
+  sendDraft: () => {
+    const d = useScene.getState().draft;
+    if (!d) return false;
+    set({ draft: null });
+    d.commit(); // saved at once, before any animation
+    return true;
+  },
+  processing: false,
+  setProcessing: (processing) => set((s) => (s.processing === processing ? s : { processing })),
   addFreeText: (text) => set((s) => ({ freeTexts: [...s.freeTexts, { id: s.freeTexts.length + 1, text }] })),
-  setSheet: (sheet) => set({ sheet }),
+  // a new question clears the picked answer of the old one
+  setSheet: (sheet) => set((s) => ({ sheet, draft: s.draft && sheet?.chat?.question.id === s.draft.questionId ? s.draft : null })),
   setOnBack: (onBack) => set({ onBack }),
   setProgress: (progress) => set({ progress }),
   setStep: ({ mode, stepKey, instruction }) => set({ mode, stepKey, instruction }),

@@ -404,6 +404,8 @@ export const ur: Translations = {
     confirmNone: 'ان میں سے کوئی نہیں',
     change: 'تبدیل کریں',
     demoFreeText: 'ڈیمو: آزاد متن ابھی نہیں ملایا جاتا، "یقین نہیں" کے طور پر درج ہوا',
+    chooseAnswer: 'اوپر سے جواب منتخب کریں',
+    pressSend: 'جواب دینے کے لیے بھیجیں دبائیں۔',
     progress: 'پیش رفت',
     unreviewed: 'ترجمہ مقامی زبان دان کے جائزے کا منتظر',
   },
