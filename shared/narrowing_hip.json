@@ -72,6 +72,7 @@
       },
       "supports": [
         "gluteus_medius",
+        "gluteus_minimus",
         "tensor_fasciae_latae"
       ],
       "basis": "location: outer hip",
@@ -123,9 +124,10 @@
       },
       "supports": [
         "gluteus_medius",
+        "gluteus_minimus",
         "tensor_fasciae_latae"
       ],
-      "basis": "action: opens the thigh",
+      "basis": "action: opens the thigh; abducts the thigh at the hip joint",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
     },
@@ -172,9 +174,10 @@
         "en": "Does it hurt when you turn your leg inward from the hip?"
       },
       "supports": [
-        "pectineus"
+        "pectineus",
+        "gluteus_minimus"
       ],
-      "basis": "action: turning the thigh (and lower leg) inward",
+      "basis": "action: turning the thigh (and lower leg) inward; medially rotates the thigh",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
     },
@@ -238,7 +241,7 @@
         "painful",
         "weak"
       ],
-      "adaptation": "Adapted hip abduction (gluteus medius, tensor fasciae latae).",
+      "adaptation": "Adapted hip abduction (gluteus medius and minimus, tensor fasciae latae).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
     },
@@ -269,7 +272,7 @@
       "positiveWhen": [
         "painful"
       ],
-      "adaptation": "Adapted resisted hip medial rotation (pectineus).",
+      "adaptation": "Adapted resisted hip medial rotation (pectineus, gluteus minimus).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
     }
@@ -403,6 +406,71 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "gluteus_minimus",
+      "name": "Gluteus minimus",
+      "subRegion": "outer",
+      "depth": "deep",
+      "action": "Action: Medially rotates and abducts thigh at hip joint. It also helps steady the pelvis when the opposite foot is raised off the ground during walking and running.",
+      "actionSource": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/gluteus-minimus-muscle/23974",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "no",
+        "Q_HP_INNER": "no",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "yes",
+        "Q_HP_KNEE_UP": "no",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "yes",
+        "Q_HP_SQUEEZE": "no",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "yes",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "knee_squeeze": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "gluteus_minimus_muscle_right"
+        ],
+        "left": [
+          "gluteus_minimus_muscle_left"
+        ]
+      },
+      "source": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/gluteus-minimus-muscle/23974",
       "label": "draft, awaiting clinician review"
     },
     {

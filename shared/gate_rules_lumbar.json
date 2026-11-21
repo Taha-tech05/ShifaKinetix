@@ -102,6 +102,19 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "ruleId": "E_leg_weakness",
+      "description": "Severe leg weakness or an ankle not moving properly when walking: call emergency help now.",
+      "all": [
+        {
+          "questionId": "leg_weakness",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
       "ruleId": "P_worsening",
       "description": "Severe pain that started suddenly or is getting worse quickly.",
       "all": [
@@ -217,6 +230,32 @@
       ],
       "points": 1,
       "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_history_serious",
+      "description": "A history of cancer, HIV, TB or inflammatory arthritis with new back pain.",
+      "all": [
+        {
+          "questionId": "history_serious",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_sweats_appetite",
+      "description": "Night sweats or loss of appetite with back pain.",
+      "all": [
+        {
+          "questionId": "sweats_appetite",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
       "label": "draft, awaiting clinician review"
     }
   ]

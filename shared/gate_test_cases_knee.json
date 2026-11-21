@@ -190,6 +190,244 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "caseId": "emergency_numb_after_injury",
+      "description": "Numbness or tingling in the leg after an injury: go to A&E (NHS sprains 999 advice)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "injury",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "bend",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "mechanical",
+          "type": "choice",
+          "value": "none",
+          "state": "answered"
+        },
+        {
+          "questionId": "shape",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "ottawa_age",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "fibula_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "patella_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "numb_injury",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "colour_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "calf",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_numb_injury",
+            "matchedAnswers": [
+              "onset",
+              "numb_injury"
+            ],
+            "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+            "reason": "Numbness or tingling in the leg or foot after an injury: go to A&E now.",
+            "level": "EMERGENCY"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "emergency_cold_foot_after_injury",
+      "description": "Blue, grey or cold skin on the leg after an injury: go to A&E (NHS sprains 999 advice)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "injury",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "bend",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "mechanical",
+          "type": "choice",
+          "value": "none",
+          "state": "answered"
+        },
+        {
+          "questionId": "shape",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "ottawa_age",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "fibula_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "patella_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "numb_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "colour_injury",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "calf",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_colour_injury",
+            "matchedAnswers": [
+              "onset",
+              "colour_injury"
+            ],
+            "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+            "reason": "Blue, grey or cold skin on the leg or foot after an injury: go to A&E now.",
+            "level": "EMERGENCY"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
       "caseId": "urgent_cannot_bear_weight",
       "description": "Cannot take 4 steps on the leg: see a doctor today",
       "answers": [
@@ -606,6 +844,18 @@
           "state": "answered"
         },
         {
+          "questionId": "numb_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "colour_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "inflammation",
           "type": "yesno",
           "value": false,
@@ -708,6 +958,18 @@
         },
         {
           "questionId": "patella_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "numb_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "colour_injury",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -817,6 +1079,18 @@
           "questionId": "patella_tender",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "numb_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "colour_injury",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         },
         {
@@ -2185,6 +2459,18 @@
           "state": "answered"
         },
         {
+          "questionId": "numb_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "colour_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "inflammation",
           "type": "yesno",
           "value": false,
@@ -2227,7 +2513,7 @@
     },
     {
       "caseId": "injury_asks_ottawa",
-      "description": "An injury opens the three Ottawa questions; missing ones block",
+      "description": "An injury opens the three Ottawa questions and the two NHS injury questions; missing ones block",
       "answers": [
         {
           "questionId": "chest",
@@ -2321,6 +2607,139 @@
             ],
             "source": "docs/gate-contract.md",
             "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_numb_injury",
+            "matchedAnswers": [
+              "numb_injury"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_colour_injury",
+            "matchedAnswers": [
+              "colour_injury"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "unknown_numb_after_injury",
+      "description": "Not sure about numbness after an injury asks the fixed clarification",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "injury",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "bend",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "mechanical",
+          "type": "choice",
+          "value": "none",
+          "state": "answered"
+        },
+        {
+          "questionId": "shape",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "ottawa_age",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "fibula_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "patella_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "numb_injury",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "colour_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "calf",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_numb_injury",
+            "matchedAnswers": [
+              "numb_injury"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
           }
         ]
       },
@@ -2388,6 +2807,18 @@
         },
         {
           "questionId": "patella_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "numb_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "colour_injury",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3267,6 +3698,18 @@
         },
         {
           "questionId": "patella_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "numb_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "colour_injury",
           "type": "yesno",
           "value": false,
           "state": "answered"

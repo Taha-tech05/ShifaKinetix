@@ -18,8 +18,9 @@ from region_cases import Region  # noqa: E402
 # The low-risk complete path: the 10 always-asked knee questions.
 BASE = {"chest": False, "breathing": False, "onset": "gradual", "weight_bearing": False, "bend": False,
         "mechanical": "none", "shape": False, "inflammation": False, "calf": False, "pain_score": 3}
-# After an injury the three Ottawa questions are asked too.
-INJURY = {"onset": "injury", "ottawa_age": False, "fibula_tender": False, "patella_tender": False}
+# After an injury the three Ottawa questions and the two NHS injury questions (numbness, skin colour) are asked too.
+INJURY = {"onset": "injury", "ottawa_age": False, "fibula_tender": False, "patella_tender": False,
+          "numb_injury": False, "colour_injury": False}
 R = Region("knee", BASE)
 answers, case = R.answers, R.case
 
@@ -30,6 +31,10 @@ case("emergency_chest", "Chest pressure with knee pain: call emergency help",
      answers(chest=True), "RED_FLAG", "EMERGENCY", 0, ["E_chest"])
 case("emergency_breathing_with_calf", "Short of breath with a swollen, throbbing calf: call emergency help (NHS DVT 999 advice)",
      answers(breathing=True, calf=True), "RED_FLAG", "EMERGENCY", 0, ["E_breathing", "H_calf"])
+case("emergency_numb_after_injury", "Numbness or tingling in the leg after an injury: go to A&E (NHS sprains 999 advice)",
+     answers(**{**INJURY, "numb_injury": True}), "RED_FLAG", "EMERGENCY", 0, ["E_numb_injury"])
+case("emergency_cold_foot_after_injury", "Blue, grey or cold skin on the leg after an injury: go to A&E (NHS sprains 999 advice)",
+     answers(**{**INJURY, "colour_injury": True}), "RED_FLAG", "EMERGENCY", 0, ["E_colour_injury"])
 case("urgent_cannot_bear_weight", "Cannot take 4 steps on the leg: see a doctor today",
      answers(weight_bearing=True), "RED_FLAG", "URGENT", 0, ["H_weight_bearing"])
 case("urgent_cannot_bend", "Cannot bend the knee to a right angle: see a doctor today",
@@ -78,9 +83,13 @@ case("unknown_weight_bearing_persistent", "Still not sure after the clarificatio
 case("unknown_calf_persistent", "Still not sure about the calf after the clarification goes to the unclear screen",
      answers(calf="?!"), "CLARIFY", None, 0, ["U!_calf"])
 case("unknown_onset_clarifies", "Not sure whether there was an injury asks the clarification and opens the Ottawa questions",
-     answers(onset=None, ottawa_age=False, fibula_tender=False, patella_tender=False), "CLARIFY", None, 0, ["U_onset"])
-case("injury_asks_ottawa", "An injury opens the three Ottawa questions; missing ones block",
-     answers(onset="injury"), "CLARIFY", None, 0, ["M_ottawa_age", "M_fibula_tender", "M_patella_tender"])
+     answers(onset=None, ottawa_age=False, fibula_tender=False, patella_tender=False, numb_injury=False, colour_injury=False),
+     "CLARIFY", None, 0, ["U_onset"])
+case("injury_asks_ottawa", "An injury opens the three Ottawa questions and the two NHS injury questions; missing ones block",
+     answers(onset="injury"), "CLARIFY", None, 0,
+     ["M_ottawa_age", "M_fibula_tender", "M_patella_tender", "M_numb_injury", "M_colour_injury"])
+case("unknown_numb_after_injury", "Not sure about numbness after an injury asks the fixed clarification",
+     answers(**{**INJURY, "numb_injury": None}), "CLARIFY", None, 0, ["U_numb_injury"])
 case("unknown_fibula_tender", "Not sure whether the fibula head is sore after an injury is never safe",
      answers(**{**INJURY, "fibula_tender": None}), "CLARIFY", None, 0, ["U_fibula_tender"])
 case("gateway_yes_opens_details", "Swollen, red or feverish opens its detail questions; missing ones block",

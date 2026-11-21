@@ -13,11 +13,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from region_cases import Region  # noqa: E402
 
-# The low-risk complete path: the 10 always-asked lumbar questions.
+# The low-risk complete path: the 11 always-asked lumbar questions.
 BASE = {"chest": False, "breathing": False, "onset": "gradual", "bladder_bowel": False, "nerve": False,
-        "worsening": False, "illness": False, "pattern": False, "location": "lower", "pain_score": 3}
-NERVE = {"nerve": True, "both_legs": False, "saddle": False, "sexual": False}
-ILL = {"illness": True, "fever": False, "weight_loss": False}
+        "worsening": False, "history_serious": False, "illness": False, "pattern": False, "location": "lower",
+        "pain_score": 3}
+NERVE = {"nerve": True, "both_legs": False, "saddle": False, "sexual": False, "leg_weakness": False}
+ILL = {"illness": True, "fever": False, "weight_loss": False, "sweats_appetite": False}
 PAT = {"pattern": True, "night": False, "cough": False, "lump": False}
 R = Region("lumbar", BASE)
 answers, case = R.answers, R.case
@@ -38,6 +39,8 @@ case("emergency_sexual", "New change in sexual function with back pain: call eme
 case("emergency_outranks_points", "An emergency sign stays emergency whatever the points",
      answers(bladder_bowel=True, worsening=True, pain_score=9), "RED_FLAG", "EMERGENCY", 4,
      ["E_bladder_bowel", "P_worsening", "P_pain_very_bad"])
+case("emergency_leg_weakness", "Severe leg weakness or a foot that does not move properly: call emergency help (Leicestershire NHS leaflet)",
+     answers(**{**NERVE, "leg_weakness": True}), "RED_FLAG", "EMERGENCY", 0, ["E_leg_weakness"])
 case("urgent_fever_and_worsening", "Feeling unwell and quickly worsening pain: two urgent signs add up to urgent",
      answers(**{**ILL, "fever": True}, worsening=True), "RED_FLAG", "URGENT", 4, ["P_worsening", "P_fever"])
 case("urgent_four_gp_signs", "Four see-a-GP signs together add up to urgent",
@@ -64,18 +67,22 @@ case("unknown_saddle_persistent", "Still not sure about saddle numbness goes to 
      answers(**{**NERVE, "saddle": "?!"}), "CLARIFY", None, 0, ["U!_saddle"])
 case("unknown_onset_clarifies", "Not sure how it started asks the clarification",
      answers(onset=None), "CLARIFY", None, 0, ["U_onset"])
-case("nerve_yes_opens_details", "Leg or saddle symptoms open the three nerve questions; missing ones block",
-     answers(nerve=True), "CLARIFY", None, 0, ["M_both_legs", "M_saddle", "M_sexual"])
+case("nerve_yes_opens_details", "Leg or saddle symptoms open the four nerve questions; missing ones block",
+     answers(nerve=True), "CLARIFY", None, 0, ["M_both_legs", "M_saddle", "M_sexual", "M_leg_weakness"])
 case("nerve_unknown_opens_details", "Not sure about leg symptoms also opens the nerve questions",
-     answers(nerve=None), "CLARIFY", None, 0, ["M_both_legs", "M_saddle", "M_sexual"])
-case("illness_opens_details", "Feeling unwell or weight loss opens its two questions",
-     answers(illness=True), "CLARIFY", None, 0, ["M_fever", "M_weight_loss"])
+     answers(nerve=None), "CLARIFY", None, 0, ["M_both_legs", "M_saddle", "M_sexual", "M_leg_weakness"])
+case("illness_opens_details", "Feeling unwell, weight loss, night sweats or loss of appetite opens its three questions",
+     answers(illness=True), "CLARIFY", None, 0, ["M_fever", "M_sweats_appetite", "M_weight_loss"])
 
 # ---- Safe: Soon, then Routine
 case("soon_worsening", "Severe sudden or quickly worsening pain: see a doctor soon",
      answers(worsening=True), "SAFE", "SOON", 2, ["P_worsening"])
 case("soon_fever", "Feeling hot, cold, shivery or unwell: see a doctor soon",
      answers(**{**ILL, "fever": True}), "SAFE", "SOON", 2, ["P_fever"])
+case("soon_history_of_cancer", "New back pain with a history of cancer, HIV, TB or inflammatory arthritis: see a doctor soon",
+     answers(history_serious=True), "SAFE", "SOON", 2, ["P_history_serious"])
+case("soon_night_sweats_appetite", "Night sweats or loss of appetite with back pain: see a doctor soon",
+     answers(**{**ILL, "sweats_appetite": True}), "SAFE", "SOON", 2, ["P_sweats_appetite"])
 case("soon_very_bad_pain", "Very bad pain alone: see a doctor soon",
      answers(pain_score=9), "SAFE", "SOON", 2, ["P_pain_very_bad"])
 case("soon_two_gp_signs", "Worse at night and worse when coughing: two see-a-GP signs give soon",
