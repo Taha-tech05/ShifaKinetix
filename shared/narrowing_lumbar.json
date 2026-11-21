@@ -173,7 +173,36 @@
       ],
       "adaptation": "Adapted active trunk extension (erector spinae: primary extensor of the vertebral column).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.low_back_centre",
+          "label": "Low back, in the middle"
+        },
+        {
+          "id": "lumbar.low_back_side",
+          "label": "Low back, on the painful side"
+        },
+        {
+          "id": "lumbar.buttock",
+          "label": "Buttock"
+        },
+        {
+          "id": "lumbar.back_thigh",
+          "label": "Back of the thigh"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Lean back only a little.",
+        "reason": "Spinal extension while standing. The lumbar red-flag questions come first, but a doctor should confirm this is safe for people with leg symptoms.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "standing_side_bend",
@@ -183,7 +212,40 @@
       ],
       "adaptation": "Adapted active lateral flexion (quadratus lumborum, erector spinae, multifidus).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.low_back_centre",
+          "label": "Low back, in the middle"
+        },
+        {
+          "id": "lumbar.low_back_side",
+          "label": "Low back, on the painful side"
+        },
+        {
+          "id": "lumbar.buttock",
+          "label": "Buttock"
+        },
+        {
+          "id": "lumbar.outer_hip",
+          "label": "Outer hip"
+        },
+        {
+          "id": "lumbar.back_thigh",
+          "label": "Back of the thigh"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_with_support",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Slide your hand down only as far as is comfortable.",
+        "reason": "Gentle standing side bend.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "seated_knee_lift",
@@ -194,7 +256,32 @@
       ],
       "adaptation": "Adapted resisted hip flexion (iliopsoas: raises the knee at the hip).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.groin_front_hip",
+          "label": "Groin or front of the hip"
+        },
+        {
+          "id": "lumbar.front_thigh",
+          "label": "Front of the thigh"
+        },
+        {
+          "id": "lumbar.low_back_side",
+          "label": "Low back, on the painful side"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, no load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "bridge",
@@ -206,7 +293,32 @@
       ],
       "adaptation": "Adapted hip extension (gluteus maximus: moves the thigh back).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.buttock",
+          "label": "Buttock"
+        },
+        {
+          "id": "lumbar.low_back_centre",
+          "label": "Low back, in the middle"
+        },
+        {
+          "id": "lumbar.back_thigh",
+          "label": "Back of the thigh"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Lift only a little way and lower slowly.",
+        "reason": "Loaded spine position. A doctor should confirm it is safe for people with back pain.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "side_lying_leg_lift",
@@ -217,7 +329,32 @@
       ],
       "adaptation": "Adapted hip abduction (gluteus medius: opens the thigh).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.outer_hip",
+          "label": "Outer hip"
+        },
+        {
+          "id": "lumbar.buttock",
+          "label": "Buttock"
+        },
+        {
+          "id": "lumbar.low_back_side",
+          "label": "Low back, on the painful side"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Lying on the side, no load other than the leg.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "seated_leg_turn_out",
@@ -227,7 +364,36 @@
       ],
       "adaptation": "Adapted resisted hip lateral rotation (piriformis; iliopsoas assists).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.buttock",
+          "label": "Buttock"
+        },
+        {
+          "id": "lumbar.groin_front_hip",
+          "label": "Groin or front of the hip"
+        },
+        {
+          "id": "lumbar.back_thigh",
+          "label": "Back of the thigh"
+        },
+        {
+          "id": "lumbar.outer_hip",
+          "label": "Outer hip"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     }
   ],
   "muscles": [
@@ -260,27 +426,39 @@
       "profile": {
         "standing_back_arch": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.low_back_centre",
+            "lumbar.low_back_side"
+          ]
         },
         "standing_side_bend": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.low_back_centre",
+            "lumbar.low_back_side"
+          ]
         },
         "seated_knee_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "bridge": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "side_lying_leg_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_leg_turn_out": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         }
       },
       "structureIds": {
@@ -323,27 +501,37 @@
       "profile": {
         "standing_back_arch": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.low_back_side"
+          ]
         },
         "standing_side_bend": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.low_back_side"
+          ]
         },
         "seated_knee_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "bridge": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "side_lying_leg_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_leg_turn_out": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         }
       },
       "structureIds": {
@@ -386,27 +574,39 @@
       "profile": {
         "standing_back_arch": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.low_back_centre",
+            "lumbar.low_back_side"
+          ]
         },
         "standing_side_bend": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.low_back_centre",
+            "lumbar.low_back_side"
+          ]
         },
         "seated_knee_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "bridge": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "side_lying_leg_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_leg_turn_out": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         }
       },
       "structureIds": {
@@ -449,27 +649,36 @@
       "profile": {
         "standing_back_arch": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "standing_side_bend": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.low_back_side",
+            "lumbar.outer_hip"
+          ]
         },
         "seated_knee_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "bridge": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "side_lying_leg_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_leg_turn_out": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         }
       },
       "structureIds": {
@@ -512,27 +721,39 @@
       "profile": {
         "standing_back_arch": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "standing_side_bend": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_knee_lift": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.front_thigh",
+            "lumbar.groin_front_hip",
+            "lumbar.low_back_side"
+          ]
         },
         "bridge": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "side_lying_leg_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_leg_turn_out": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.groin_front_hip"
+          ]
         }
       },
       "structureIds": {
@@ -575,27 +796,38 @@
       "profile": {
         "standing_back_arch": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "standing_side_bend": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_knee_lift": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.front_thigh",
+            "lumbar.groin_front_hip"
+          ]
         },
         "bridge": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "side_lying_leg_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_leg_turn_out": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.groin_front_hip"
+          ]
         }
       },
       "structureIds": {
@@ -638,27 +870,35 @@
       "profile": {
         "standing_back_arch": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "standing_side_bend": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_knee_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "bridge": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.buttock"
+          ]
         },
         "side_lying_leg_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_leg_turn_out": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         }
       },
       "structureIds": {
@@ -701,27 +941,36 @@
       "profile": {
         "standing_back_arch": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "standing_side_bend": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_knee_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "bridge": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "side_lying_leg_lift": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.buttock",
+            "lumbar.outer_hip"
+          ]
         },
         "seated_leg_turn_out": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         }
       },
       "structureIds": {
@@ -764,27 +1013,36 @@
       "profile": {
         "standing_back_arch": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "standing_side_bend": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_knee_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "bridge": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "side_lying_leg_lift": {
           "expect": false,
-          "w": 1
+          "w": 1,
+          "expectedZones": []
         },
         "seated_leg_turn_out": {
           "expect": true,
-          "w": 2
+          "w": 2,
+          "expectedZones": [
+            "lumbar.back_thigh",
+            "lumbar.buttock"
+          ]
         }
       },
       "structureIds": {
@@ -841,7 +1099,39 @@
         "https://pubmed.ncbi.nlm.nih.gov/23220802/"
       ],
       "source": "https://pubmed.ncbi.nlm.nih.gov/17601462/",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.slr_low_back",
+          "label": "Low back"
+        },
+        {
+          "id": "lumbar.slr_buttock",
+          "label": "Buttock"
+        },
+        {
+          "id": "lumbar.slr_back_thigh",
+          "label": "Back of the thigh"
+        },
+        {
+          "id": "lumbar.slr_below_knee",
+          "label": "Below the knee"
+        },
+        {
+          "id": "lumbar.slr_foot",
+          "label": "Foot or toes"
+        },
+        {
+          "id": "lumbar.slr_elsewhere",
+          "label": "Somewhere else"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "reason": "The straight leg raise is done by an examiner and the app does not run it. Whether any self-performed version is safe is a clinician decision; until then the app should not offer it."
+      }
     }
-  ]
+  ],
+  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). expectedZones: where each muscle is expected to hurt in that movement. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
 }
