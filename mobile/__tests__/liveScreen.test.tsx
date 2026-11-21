@@ -4,7 +4,7 @@ jest.mock('../src/gate/sessionEvaluator', () => ({
 }));
 jest.mock('../src/flow/SafeGuard', () => ({ SafeGuard: jest.requireActual('./support/narrowingGateFixture').FixtureSafeGuard }));
 jest.mock('../src/gate/safetySession', () => ({ ...jest.requireActual('../src/gate/safetySession'), ...jest.requireActual('./support/safetyCheckpoint').savedSafetySession() }));
-import { createElement } from 'react';
+import { createElement, Fragment } from 'react';
 import { act, create } from 'react-test-renderer';
 import type { ReactTestInstance } from 'react-test-renderer';
 import * as router from 'expo-router';
@@ -20,7 +20,8 @@ import { useSession } from '../src/store/session';
 import { submitMovement, submitQuestion } from '../src/flow/live';
 import { buildMovementResult } from '../src/movement/result';
 import { setLanguage } from '../src/i18n';
-import { useScene } from '../src/ui/scene';
+import { chatUiEnabled } from '../src/chat/config';
+import { SceneHostContext, useScene } from '../src/ui/scene';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -49,6 +50,7 @@ const textOf = (root: ReactTestInstance): string => {
   const out: string[] = [];
   const walk = (n: ReactTestInstance | string) => {
     if (typeof n === 'string') out.push(n);
+    else if (n.props?.testID === 'streaming-text') out.push(String(n.props.accessibilityLabel)); // a streamed question: its whole text
     else n.children.forEach((c) => walk(c as ReactTestInstance | string));
   };
   walk(root);
@@ -65,6 +67,9 @@ const press = async (tree: ReturnType<typeof create>, label: string) => {
     el.props.onPress();
   });
 };
+/** The new chat shows what a route hands to the shared sheet; this draws it (the chat's message box sends a picked answer with sendDraft). */
+const SheetNode = () => createElement(Fragment, null, useScene((s) => s.sheet?.node));
+const send = () => act(async () => { useScene.getState().sendDraft(); });
 /** The structure-type questions come first. These two answers make muscle or tendon lead, so the movements (or muscle questions) follow. */
 const passStructure = async (tree: ReturnType<typeof create>) => {
   await press(tree, 'No'); // a sore spot on a bone?
@@ -161,6 +166,18 @@ describe('live screen: one idea at a time, tap to answer', () => {
 
   it('pain, weak and could-not-do-it can be combined and are sent with "Next"', async () => {
     seedMuscleLeads();
+    if (chatUiEnabled()) {
+      // new chat: inside the shared sheet the picks go into the message box and Send saves them together
+      const hostedTree = render(createElement(SceneHostContext.Provider, { value: true }, createElement(LiveScreen), createElement(SheetNode)));
+      await press(hostedTree, 'I tried it');
+      await send();
+      await press(hostedTree, 'Pain');
+      await press(hostedTree, 'Weak');
+      expect(useSession.getState().movementResults).toHaveLength(0); // picked, not sent yet
+      await send();
+      expect(useSession.getState().movementResults[0]).toMatchObject({ painful: true, weak: true, unableToDo: false, state: 'answered' });
+      return;
+    }
     const tree = render(createElement(LiveScreen));
     await press(tree, 'I tried it');
     await press(tree, 'Pain');
@@ -175,7 +192,8 @@ describe('live screen: one idea at a time, tap to answer', () => {
     const move = async (chips: string[]) => {
       await press(tree, 'I tried it');
       for (const c of chips) await press(tree, c);
-      if (chips.length && chips[0] !== 'No pain' && chips[0] !== 'Not sure') await press(tree, 'Next');
+      // the old screen sent a picked feeling with Next; the new chat (outside the shared sheet) answers at once on the tap
+      if (!chatUiEnabled() && chips.length && chips[0] !== 'No pain' && chips[0] !== 'Not sure') await press(tree, 'Next');
     };
     await move(['Pain']); // sideways raise: deltoid and supraspinatus
     expect(useSession.getState().liveState?.provisional).toBe(true);

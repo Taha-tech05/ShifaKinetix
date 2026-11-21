@@ -53,7 +53,11 @@ const no = (id: string) => ({ questionId: id, type: 'yesno', value: false as boo
 const unsure = (id: string) => ({ questionId: id, type: 'yesno', value: null as boolean | null, state: 'unknown' as 'answered' | 'unknown' });
 const textOf = (root: ReactTestInstance): string => {
   const out: string[] = [];
-  const walk = (n: ReactTestInstance | string) => (typeof n === 'string' ? out.push(n) : n.children.forEach((c) => walk(c as ReactTestInstance | string)));
+  const walk = (n: ReactTestInstance | string) => {
+    if (typeof n === 'string') out.push(n);
+    else if (n.props?.testID === 'streaming-text') out.push(String(n.props.accessibilityLabel)); // a streamed question: its whole text
+    else n.children.forEach((c) => walk(c as ReactTestInstance | string));
+  };
   walk(root);
   return out.join(' | ');
 };
@@ -218,12 +222,13 @@ describe('fix 4: everything on one screen, no scrolling to answer', () => {
       expect(b).toBeDefined();
       let p: ReactTestInstance | null = b.parent;
       while (p) {
-        expect((p.type as unknown) === 'ScrollView').toBe(false);
+        // a horizontal row of chips is how the new chat lays the answers out; a vertical ScrollView above them would hide them
+        expect((p.type as unknown) === 'ScrollView' && !p.props.horizontal).toBe(false);
         p = p.parent;
       }
     }
     // the scrolling lives in the shared sheet, not in this route
-    expect(tree.root.findAll((n: ReactTestInstance) => (n.type as unknown) === 'ScrollView').length).toBe(0);
+    expect(tree.root.findAll((n: ReactTestInstance) => (n.type as unknown) === 'ScrollView' && !n.props.horizontal).length).toBe(0);
     expect(src('ui/SceneHost.tsx')).toContain('FlatList');
   });
 

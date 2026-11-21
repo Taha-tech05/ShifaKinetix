@@ -63,7 +63,7 @@ export function StreamingText({ text, style, stream }: Props) {
   if (!stream) return <Text style={style}>{text}</Text>;
 
   return (
-    <View accessible accessibilityLabel={text} importantForAccessibility="yes" style={styles.block}>
+    <View testID="streaming-text" accessible accessibilityLabel={text} importantForAccessibility="yes" style={styles.block}>
       {numbered.map((words, li) => (
         <View key={li} style={styles.line} importantForAccessibility="no-hide-descendants">
           {words.map(({ w, i }) => (
