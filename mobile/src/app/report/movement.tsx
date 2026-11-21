@@ -8,6 +8,7 @@ import { activeHistory, firstOpenStep, goBackDurable, seedLiveState, LIVE_RESULT
 import type { LiveOutcome } from '../../flow/live';
 import { SafeGuard } from '../../flow/SafeGuard';
 import { MOVEMENTS, localized, movementById } from '../../movement/movements';
+import { painZoneAnswer, recordPainZones, shouldAskPainZones } from '../../movement/painZones';
 import { buildMovementResult } from '../../movement/result';
 import type { Feel } from '../../movement/result';
 import { discriminatorQuestions } from '../../narrowing/bank';
@@ -19,7 +20,7 @@ import { useSession } from '../../store/session';
 import type { HistoryEntry } from '../../store/session';
 import { useT } from '../../store/settings';
 import { chatUiEnabled } from '../../chat/config';
-import { feelFromIds, movementFeelLive, movementTryLive, narrowingLive } from '../../chat/liveAdapters';
+import { feelFromIds, movementFeelLive, movementTryLive, narrowingLive, painZoneLive } from '../../chat/liveAdapters';
 import { MovementNote } from '../../chat/MovementNote';
 import { NOT_SURE_ID, QuestionBlock } from '../../chat/live/QuestionBlock';
 import { BotBubble, ChipRow } from '../../ui/chat';
@@ -89,7 +90,9 @@ function LiveScreenBody() {
       ? reviewIndex
       : firstOpenStep(steps, useSession.getState().movementResults.map((m) => m.movementId), useSession.getState().answers.map((a) => a.questionId), useSession.getState().liveState?.muscleAllowed === true),
   );
-  const [phase, setPhase] = useState<'try' | 'feel'>('try');
+  const [phase, setPhase] = useState<'try' | 'feel' | 'where'>('try');
+  // the feelings picked while the dev-only "Where did you feel it?" step is shown: the movement answer is saved after it, unchanged
+  const [pendingFeel, setPendingFeel] = useState<string[] | null>(null);
   const [picked, setPicked] = useState<Set<Key>>(new Set());
   const [prefill, setPrefill] = useState<HistoryEntry | null>(() => (reviewIndex >= 0 ? activeHistory().find((h) => h.id === params.review) ?? null : null));
   const [finished, setFinished] = useState(() => reviewIndex < 0 && useSession.getState().liveState?.stop === true);
@@ -134,6 +137,7 @@ function LiveScreenBody() {
     setPicked(entry?.kind === 'movement' ? pickedFrom(entry) : new Set());
     setPhase(entry?.kind === 'movement' ? 'feel' : 'try');
     setCameraNote(false);
+    setPendingFeel(null);
   };
 
   const handle = (out: LiveOutcome) => {
@@ -262,8 +266,21 @@ function LiveScreenBody() {
   // new chat UI: the two movement steps. Try: "I tried it" or Skip. Feel: what was felt (several can be picked), Not sure, Skip. Same saves.
   const onMove = chatUiEnabled() && !finished && step.kind === 'movement' && !lieDown;
   const tryLive = onMove && phase === 'try' ? movementTryLive({ id: current.id, name: localized(current.name), instruction: localized(current.instruction) }, { tried: t('movement.tried') }, { label: t('followUp.placeholderTag') }) : null;
-  const feelLive = onMove && phase !== 'try' ? movementFeelLive({ id: current.id, name: localized(current.name) }, { title: t('movement.feelTitle'), noPain: t('movement.noPain'), pain: t('movement.pain'), weak: t('movement.weak'), couldNot: t('movement.couldNot') }) : null;
+  const feelLive = onMove && phase === 'feel' ? movementFeelLive({ id: current.id, name: localized(current.name) }, { title: t('movement.feelTitle'), noPain: t('movement.noPain'), pain: t('movement.pain'), weak: t('movement.weak'), couldNot: t('movement.couldNot') }) : null;
+  const whereLive = onMove && phase === 'where' && current.pain_zones?.length ? painZoneLive({ id: current.id, name: localized(current.name) }, current.pain_zones.map((z) => ({ id: z.id, label: localized(z.label) })), t('movement.whereTitle'), { label: t('followUp.placeholderTag') }) : null;
+  /** After "Where?": remember the zones (UI-side only; Not sure and Skip = unknown), then save the SAME movement answer as without this step. */
+  const finishWhere = (ids: string[] | null) => {
+    const feelIds = pendingFeel ?? ['pain'];
+    recordPainZones(current.id, painZoneAnswer(ids));
+    setPendingFeel(null);
+    void answerMovement(feelFromIds(feelIds), feelIds.join('+'));
+  };
   const feelMany = (ids: string[]) => {
+    if (shouldAskPainZones(current, ids)) {
+      setPendingFeel(ids); // not saved yet: the gate still runs once, after the zones, with the same movement answer
+      setPhase('where');
+      return;
+    }
     return void answerMovement(feelFromIds(ids), ids.join('+')); // "noPain" alone gives no pain, not weak, could do it, as before
   };
   const qSelected = selected('yes') ? 'yes' : selected('no') ? 'no' : selected('unsure') ? NOT_SURE_ID : null;
@@ -276,7 +293,9 @@ function LiveScreenBody() {
       chat={
         qLive
           ? { question: qLive.chat, onFreeText: (text) => { answerQuestion('unsure'); useScene.getState().addFreeText(text); } }
-          : feelLive
+          : whereLive
+            ? { question: whereLive.chat, onFreeText: (text) => { finishWhere(null); useScene.getState().addFreeText(text); } }
+            : feelLive
             ? { question: feelLive.chat, onFreeText: (text) => { void answerMovement({ kind: 'unsure' }, 'unsure'); useScene.getState().addFreeText(text); } }
             : tryLive
               ? { question: tryLive.chat }
@@ -306,6 +325,8 @@ function LiveScreenBody() {
             </ChipRow>
           ) : null}
         </>
+      ) : whereLive ? (
+        <QuestionBlock key={`${stepKey}-where`} lq={whereLive} onChoose={() => finishWhere(null)} onChooseMany={finishWhere} />
       ) : feelLive ? (
         <QuestionBlock
           key={`${stepKey}-feel`}
