@@ -20,7 +20,7 @@ import { useSession } from '../src/store/session';
 import { submitMovement, submitQuestion } from '../src/flow/live';
 import { buildMovementResult } from '../src/movement/result';
 import { setLanguage } from '../src/i18n';
-import { chatUiEnabled } from '../src/chat/config';
+import { chatUiEnabled, forceChatUiForTests } from '../src/chat/config';
 import { SceneHostContext, useScene } from '../src/ui/scene';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -184,6 +184,42 @@ describe('live screen: one idea at a time, tap to answer', () => {
     await press(tree, 'Weak');
     await press(tree, 'Next');
     expect(useSession.getState().movementResults[0]).toMatchObject({ painful: true, weak: true, unableToDo: false, state: 'answered' });
+  });
+
+  it('new chat in the shared sheet: every movement by pick + Send gives the same results as the old screen', async () => {
+    const reset = () => {
+      useSession.getState().reset();
+      useSession.getState().setSelection(selection);
+      useSession.getState().setMode('region');
+      useSession.setState({ gateVerdict: 'SAFE' });
+      useScene.setState({ sheet: null, draft: null, freeTexts: [] });
+    };
+    try {
+      forceChatUiForTests(false);
+      reset();
+      const old = render(createElement(LiveScreen));
+      for (let i = 0; i < 8 && button(old, 'I tried it'); i += 1) {
+        await press(old, 'I tried it');
+        await press(old, 'No pain');
+      }
+      const oldResults = useSession.getState().movementResults;
+      expect(oldResults.length).toBeGreaterThan(2);
+      forceChatUiForTests(true);
+      reset();
+      const fresh = render(createElement(SceneHostContext.Provider, { value: true }, createElement(LiveScreen), createElement(SheetNode)));
+      for (let i = 0; i < 8 && button(fresh, 'I tried it'); i += 1) {
+        await press(fresh, 'I tried it');
+        await send();
+        await press(fresh, 'No pain');
+        expect(useScene.getState().draft?.label).toBe('No pain');
+        const n = useSession.getState().movementResults.length;
+        await send();
+        expect(useSession.getState().movementResults.length).toBe(n + 1); // saved by Send, once
+      }
+      expect(useSession.getState().movementResults).toEqual(oldResults);
+    } finally {
+      forceChatUiForTests(null);
+    }
   });
 
   it('stops early with "Thanks, that\'s enough to go on" and offers the result', async () => {

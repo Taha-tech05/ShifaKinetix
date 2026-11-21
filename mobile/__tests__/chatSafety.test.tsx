@@ -1,3 +1,4 @@
+import { createElement, Fragment } from 'react';
 import { act, create } from 'react-test-renderer';
 import { router } from 'expo-router';
 import { SafetyQuestionnaire } from '../src/gate/SafetyQuestionnaire';
@@ -6,6 +7,7 @@ import { questions, SafetyAnswer } from '../src/gate/evaluate';
 import type { IntakeStore } from '../src/storage/intakeStore';
 import { useSession } from '../src/store/session';
 import { forceChatUiForTests } from '../src/chat/config';
+import { SceneHostContext, useScene } from '../src/ui/scene';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'fictional-intake' }));
 jest.mock('../src/gate/safetySession', () => ({ ...jest.requireActual('../src/gate/safetySession'), openSafetySession: jest.fn() }));
@@ -74,7 +76,82 @@ async function run(chatUi: boolean, path: [string, string][]) {
 
 afterEach(() => forceChatUiForTests(null));
 
+// What the real app does: the questionnaire hands its question to the shared sheet; a tapped chip is only PICKED (it shows in the message box)
+// and Send saves it.
+const SheetNode = () => createElement(Fragment, null, useScene((s) => s.sheet?.node));
+async function send() {
+  await act(async () => { useScene.getState().sendDraft(); });
+  await act(async () => {}); // let the save and the next question settle
+}
+async function runInSheet(path: [string, string][], opts: { check?: () => void } = {}) {
+  forceChatUiForTests(true);
+  setup();
+  useScene.setState({ sheet: null, draft: null, freeTexts: [] });
+  await act(async () => { tree = create(<SceneHostContext.Provider value><SafetyQuestionnaire /><SheetNode /></SceneHostContext.Provider>); });
+  await press('Start new safety check');
+  for (const [id, label] of path) {
+    expect(text()).toContain(wording(id));
+    opts.check?.();
+    if (questions.find((q) => q.questionId === id)!.type === 'number') {
+      await act(async () => { tree.root.findByType('TextInput' as never).props.onChangeText(label); });
+      await press('Save answer');
+    } else {
+      const before = saved.size;
+      await press(label); // pick
+      expect(saved.size).toBe(before); // picked, not saved
+      expect(useScene.getState().draft?.questionId).toBe(id);
+      await send();
+    }
+  }
+  const out = [...saved.values()];
+  teardown();
+  return out;
+}
+
 const LOW_RISK: [string, string][] = [['chest', 'No'], ['breathing', 'No'], ['unable', 'No'], ['sensation', 'No'], ['inflammation', 'No'], ['illness', 'No'], ['pain_score', '3']];
+
+describe('red-flag questionnaire in the shared sheet (pick, then Send)', () => {
+  it('the whole low-risk path saves exactly what the old screen saved, one pick and one Send per question', async () => {
+    const old = await run(false, LOW_RISK);
+    const fresh = await runInSheet(LOW_RISK, { check: () => { expect(labels()).not.toContain('Skip'); expect(useScene.getState().draft).toBeNull(); } });
+    expect(old.length).toBeGreaterThan(5);
+    expect(fresh).toEqual(old);
+  });
+
+  it('Not sure on an emergency question twice (pick + Send each time): the explanation first, then unknown, never false', async () => {
+    forceChatUiForTests(true);
+    setup();
+    useScene.setState({ sheet: null, draft: null, freeTexts: [] });
+    await act(async () => { tree = create(<SceneHostContext.Provider value><SafetyQuestionnaire /><SheetNode /></SceneHostContext.Provider>); });
+    await press('Start new safety check');
+    await press('Not sure');
+    await send();
+    expect(saved.size).toBe(0); // the explanation shows first
+    expect(text()).toContain('If you still cannot tell');
+    await press('Not sure');
+    await send();
+    expect([...saved.values()][0]).toMatchObject({ questionId: 'chest', value: null, state: 'unknown' });
+    teardown();
+  });
+
+  it('picking and un-picking saves nothing; a new question starts with an empty message box', async () => {
+    forceChatUiForTests(true);
+    setup();
+    useScene.setState({ sheet: null, draft: null, freeTexts: [] });
+    await act(async () => { tree = create(<SceneHostContext.Provider value><SafetyQuestionnaire /><SheetNode /></SceneHostContext.Provider>); });
+    await press('Start new safety check');
+    await press('Yes');
+    expect(useScene.getState().draft?.label).toBe('Yes');
+    await press('Yes');
+    expect(useScene.getState().draft).toBeNull();
+    expect(saved.size).toBe(0);
+    await press('No');
+    await send();
+    expect(saved.get('chest')).toMatchObject({ value: false });
+    expect(useScene.getState().draft).toBeNull(); // the next question starts clean
+    teardown();
+  });
+});
 
 describe('red-flag questionnaire: the new chat saves what the old screen saved', () => {
   it('a low-risk path of yes/no and a number: identical saved answers', async () => {
