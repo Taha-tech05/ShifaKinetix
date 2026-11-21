@@ -17,6 +17,7 @@ export function streamDuration(words: number): number {
 
 /** Opacity of the word at `index` when `progress` words have been revealed. Pure; 0 = hidden, 1 = shown. */
 export function wordOpacity(progress: number, index: number): number {
+  'worklet'; // called from useAnimatedStyle, which runs on the UI thread: a plain JS function cannot be called there
   return Math.max(0, Math.min(1, (progress - index) / EDGE));
 }
 
