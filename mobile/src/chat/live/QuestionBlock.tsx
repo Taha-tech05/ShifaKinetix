@@ -71,16 +71,19 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
   const [intro] = useState(() => (stream ?? true) && showChips && !reduce);
   const [streams] = useState(() => intro && (lq.chat.type !== 'red_flag' || STREAM_RED_FLAG));
   const [phase, setPhase] = useState<'dots' | 'text' | 'ready'>(intro ? 'dots' : 'ready');
+  // One timer per phase, each depending only on the phase: a re-render of the screen (the safety guard re-checks after every answer) can no
+  // longer cancel a timer half way and leave the options hidden.
+  const words = lq.chat.text.split(/\s+/).filter(Boolean).length;
   useEffect(() => {
-    if (!intro) return;
-    const words = lq.chat.text.split(/\s+/).filter(Boolean).length;
-    const toText = setTimeout(() => setPhase('text'), TYPING_UI_MS);
-    const toReady = setTimeout(() => setPhase('ready'), TYPING_UI_MS + (streams ? streamDuration(words) + 250 : 0));
-    return () => {
-      clearTimeout(toText);
-      clearTimeout(toReady);
-    };
-  }, [intro, streams, lq.chat.text]);
+    if (phase === 'dots') {
+      const id = setTimeout(() => setPhase(streams ? 'text' : 'ready'), TYPING_UI_MS);
+      return () => clearTimeout(id);
+    }
+    if (phase === 'text') {
+      const id = setTimeout(() => setPhase('ready'), streamDuration(words) + 250);
+      return () => clearTimeout(id);
+    }
+  }, [phase, streams, words]);
   // the orb in the message box works while the dots show
   useEffect(() => {
     if (intro) useScene.getState().setProcessing(phase === 'dots');
