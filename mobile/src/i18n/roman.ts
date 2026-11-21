@@ -121,6 +121,14 @@ export const roman: Translations = {
     timeChip: 'Taqreeban 3 minute',
     start: 'Shuru karein',
   },
+  sex: {
+    title: 'Kya aap mard hain ya aurat?',
+    subtitle: 'Is se sirf yeh tay hota hai ke aap kis 3D jism par tap karenge. Sawalat wohi rehte hain.',
+    male: 'Mard',
+    maleSub: 'Mard ka jism dikhayein.',
+    female: 'Aurat',
+    femaleSub: 'Aurat ka jism dikhayein.',
+  },
   body: {
     title: 'Dard kahan hai?',
     front: 'Samne',

@@ -1,0 +1,372 @@
+{
+ "stature_ratio_s": 0.9272632812392638,
+ "columns": {
+  "stature": {
+   "maleMean": 1756.2146006859382,
+   "maleSD": 68.55078766890098,
+   "femaleMean": 1628.4733131923465,
+   "femaleSD": 64.1995122496879,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9272632812392638,
+   "residualAfterStature": 1
+  },
+  "waistcircumference": {
+   "maleMean": 940.577413032827,
+   "maleSD": 111.70587455705554,
+   "femaleMean": 860.9053373615308,
+   "femaleSD": 99.93177068708891,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9152945046655977,
+   "residualAfterStature": 0.9870923643631503
+  },
+  "waistbreadth": {
+   "maleMean": 326.437285644292,
+   "maleSD": 34.73809469466016,
+   "femaleMean": 299.89425981873114,
+   "femaleSD": 32.95911362679445,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9186887436183258,
+   "residualAfterStature": 0.9907528554247522
+  },
+  "waistdepth": {
+   "maleMean": 237.77143557079862,
+   "maleSD": 34.73259684156757,
+   "femaleMean": 213.03071500503523,
+   "femaleSD": 31.373873890774206,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.8959474652353832,
+   "residualAfterStature": 0.9662276975294137
+  },
+  "buttockcircumference": {
+   "maleMean": 1019.5188633023027,
+   "maleSD": 76.6810670536131,
+   "femaleMean": 1021.2477341389728,
+   "femaleSD": 75.89471069008898,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 1.0016957713083112,
+   "residualAfterStature": 1.0802711501414897
+  },
+  "buttockdepth": {
+   "maleMean": 245.84933855952966,
+   "maleSD": 26.459450296189136,
+   "femaleMean": 232.9269889224572,
+   "femaleSD": 24.328445411036043,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.947437932057143,
+   "residualAfterStature": 1.0217571980105977
+  },
+  "hipbreadth": {
+   "maleMean": 345.7332190102891,
+   "maleSD": 24.165313585117065,
+   "femaleMean": 353.8368580060423,
+   "femaleSD": 26.66968525940542,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 1.0234389944331963,
+   "residualAfterStature": 1.103719962970383
+  },
+  "bicristalbreadth": {
+   "maleMean": 275.43336599706026,
+   "maleSD": 17.51350776023827,
+   "femaleMean": 273.29959718026186,
+   "femaleSD": 22.260454365376695,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9922530489032284,
+   "residualAfterStature": 1.0700877183199873
+  },
+  "thighcircumference": {
+   "maleMean": 625.1423321901029,
+   "maleSD": 58.452170930161365,
+   "femaleMean": 616.1485397784492,
+   "femaleSD": 55.81029933373037,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9856132084670298,
+   "residualAfterStature": 1.0629270331396956
+  },
+  "lowerthighcircumference": {
+   "maleMean": 409.2878490935816,
+   "maleSD": 31.873320289340075,
+   "femaleMean": 400.7084592145015,
+   "femaleSD": 35.163828147938176,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.979038249246636,
+   "residualAfterStature": 1.0558363186108009
+  },
+  "neckcircumference": {
+   "maleMean": 397.6489465948065,
+   "maleSD": 25.77676364198069,
+   "femaleMean": 329.7955689828802,
+   "femaleSD": 19.221144436646668,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.8293636178519365,
+   "residualAfterStature": 0.8944208561170599
+  },
+  "neckcircumferencebase": {
+   "maleMean": 434.5960313571779,
+   "maleSD": 25.67400121856611,
+   "femaleMean": 371.16213494461226,
+   "femaleSD": 19.658441025436055,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.8540394024895461,
+   "residualAfterStature": 0.9210322675002769
+  },
+  "chestcircumference": {
+   "maleMean": 1058.7055365017147,
+   "maleSD": 87.4352717562547,
+   "femaleMean": 946.8580060422961,
+   "femaleSD": 82.69911459936172,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.8943544483303668,
+   "residualAfterStature": 0.9645097206211862
+  },
+  "chestbreadth": {
+   "maleMean": 289.44145026947575,
+   "maleSD": 18.279343668559243,
+   "femaleMean": 269.3298086606244,
+   "femaleSD": 18.582988012960108,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9305156825667954,
+   "residualAfterStature": 1.0035075273585565
+  },
+  "chestdepth": {
+   "maleMean": 253.84713375796179,
+   "maleSD": 26.246735186126447,
+   "femaleMean": 247.4043303121853,
+   "femaleSD": 27.338150447752234,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9746193571288476,
+   "residualAfterStature": 1.0510707981731937
+  },
+  "shouldercircumference": {
+   "maleMean": 1178.5874571288584,
+   "maleSD": 63.58637796980609,
+   "femaleMean": 1028.185297079557,
+   "femaleSD": 52.9183383558568,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.8723877815434298,
+   "residualAfterStature": 0.9408199366823904
+  },
+  "biacromialbreadth": {
+   "maleMean": 415.67564919157275,
+   "maleSD": 19.16165358926109,
+   "femaleMean": 365.3489425981873,
+   "femaleSD": 18.298851084764745,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.878927941313706,
+   "residualAfterStature": 0.9478731220102247
+  },
+  "bideltoidbreadth": {
+   "maleMean": 510.4247917687408,
+   "maleSD": 32.505628453768885,
+   "femaleMean": 450.3242698892246,
+   "femaleSD": 28.687416124933733,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.8822539131156738,
+   "residualAfterStature": 0.9514599908847505
+  },
+  "shoulderlength": {
+   "maleMean": 149.77609015188634,
+   "maleSD": 10.51330642365017,
+   "femaleMean": 135.4053373615307,
+   "femaleSD": 10.274340232642897,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9040517563532177,
+   "residualAfterStature": 0.9749677083567629
+  },
+  "cervicaleheight": {
+   "maleMean": 1517.2996080352768,
+   "maleSD": 63.27834254296465,
+   "femaleMean": 1395.6671701913394,
+   "femaleSD": 59.523731056951476,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9198362424930453,
+   "residualAfterStature": 0.9919903668176179
+  },
+  "acromialheight": {
+   "maleMean": 1440.7368936795688,
+   "maleSD": 63.28724228835197,
+   "femaleMean": 1335.095166163142,
+   "femaleSD": 58.07988511272981,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.926675211844806,
+   "residualAfterStature": 0.9993658010552602
+  },
+  "suprasternaleheight": {
+   "maleMean": 1438.592111709946,
+   "maleSD": 61.24596184798555,
+   "femaleMean": 1329.6888217522658,
+   "femaleSD": 57.17602715765537,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9242987021329937,
+   "residualAfterStature": 0.9968028723165787
+  },
+  "waistheightomphalion": {
+   "maleMean": 1056.485301322881,
+   "maleSD": 52.15467077290751,
+   "femaleMean": 980.1490433031219,
+   "femaleSD": 50.02271465496479,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9277450827529976,
+   "residualAfterStature": 1.0005195951608155
+  },
+  "iliocristaleheight": {
+   "maleMean": 1061.6293483586478,
+   "maleSD": 52.01542145005618,
+   "femaleMean": 995.7250755287009,
+   "femaleSD": 49.685002178022046,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9379215797567773,
+   "residualAfterStature": 1.0114943605911677
+  },
+  "trochanterionheight": {
+   "maleMean": 900.9306712395885,
+   "maleSD": 49.17165692882838,
+   "femaleMean": 845.3509566968781,
+   "femaleSD": 44.67626840708614,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9383085554560615,
+   "residualAfterStature": 1.0119116915769983
+  },
+  "buttockheight": {
+   "maleMean": 887.8667319941205,
+   "maleSD": 49.919276916261495,
+   "femaleMean": 833.742195367573,
+   "femaleSD": 45.730047907544275,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9390397965413283,
+   "residualAfterStature": 1.0127002929376492
+  },
+  "crotchheight": {
+   "maleMean": 845.9299363057324,
+   "maleSD": 46.499156091504645,
+   "femaleMean": 782.3172205438067,
+   "femaleSD": 44.636737820466934,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9248014368190711,
+   "residualAfterStature": 0.997345042697148
+  },
+  "kneeheightmidpatella": {
+   "maleMean": 488.3880450759432,
+   "maleSD": 28.12619606909641,
+   "femaleMean": 449.04934541792545,
+   "femaleSD": 25.991658845601172,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9194519602708525,
+   "residualAfterStature": 0.9915759405915743
+  },
+  "abdominalextensiondepthsitting": {
+   "maleMean": 254.65090641842235,
+   "maleSD": 37.327177659489564,
+   "femaleMean": 229.6510574018127,
+   "femaleSD": 31.464691200331497,
+   "nMale": 4082,
+   "nFemale": 1986,
+   "ratio": 0.9018269780845316,
+   "residualAfterStature": 0.97256841323347
+  }
+ },
+ "derived": {
+  "waistToHip_circumference": {
+   "maleOfMeans": 0.9225698973202143,
+   "femaleOfMeans": 0.8429936327715539,
+   "ratioOfMeans": 0.9137450021079104,
+   "malePerSubject": 0.9205728136718374,
+   "femalePerSubject": 0.8418159747227519,
+   "ratioPerSubject": 0.9144480069588928
+  },
+  "waistToHip_breadth": {
+   "maleOfMeans": 0.944188373274531,
+   "femaleOfMeans": 0.8475495218579235,
+   "ratioOfMeans": 0.897648759345071,
+   "malePerSubject": 0.942836465535722,
+   "femalePerSubject": 0.8468981792961496,
+   "ratioPerSubject": 0.8982450406337859
+  },
+  "waistToChest_circumference": {
+   "maleOfMeans": 0.8884221160690073,
+   "femaleOfMeans": 0.9092232751560788,
+   "ratioOfMeans": 1.0234135989084898,
+   "malePerSubject": 0.8867721856573585,
+   "femalePerSubject": 0.9083914180870714,
+   "ratioPerSubject": 1.0243796916269838
+  },
+  "waistToChest_breadth": {
+   "maleOfMeans": 1.1278180279305965,
+   "femaleOfMeans": 1.1134833582294645,
+   "ratioOfMeans": 0.9872899090579051,
+   "malePerSubject": 1.1271886725257931,
+   "femalePerSubject": 1.1129689124231859,
+   "ratioPerSubject": 0.9873847560313539
+  },
+  "waistToHip_depth": {
+   "maleOfMeans": 0.9671428728014452,
+   "femaleOfMeans": 0.9145815003685744,
+   "ratioOfMeans": 0.9456529392801909,
+   "malePerSubject": 0.9654111010470805,
+   "femalePerSubject": 0.9133979506509463,
+   "ratioPerSubject": 0.9461233143686446
+  },
+  "thighToWaist_circumference": {
+   "maleOfMeans": 0.6646367683595278,
+   "femaleOfMeans": 0.7156983619904104,
+   "ratioOfMeans": 1.0768263148560289,
+   "malePerSubject": 0.6678655516664043,
+   "femalePerSubject": 0.7194859659179225,
+   "ratioPerSubject": 1.0772916257212535
+  },
+  "neckToStature": {
+   "maleOfMeans": 0.2264238928656519,
+   "femaleOfMeans": 0.20251825210225383,
+   "ratioOfMeans": 0.8944208561170599,
+   "malePerSubject": 0.22665585232845284,
+   "femalePerSubject": 0.20269640074345666,
+   "ratioPerSubject": 0.8942914937388163
+  },
+  "shoulderSlopeProxy": {
+   "male": {
+    "dropMean": 76.56271435570798,
+    "dropSD": 13.570316976716219,
+    "angleMeanDeg": 20.163384407440656,
+    "angleSDDeg": 3.2160345395298062
+   },
+   "female": {
+    "dropMean": 60.572004028197384,
+    "dropSD": 13.262591154938653,
+    "angleMeanDeg": 18.25898243199628,
+    "angleSDDeg": 3.5874245482179647
+   },
+   "dropRatio": 0.791142327409942,
+   "dropRatioAfterStature": 0.8532013975066502,
+   "angleDifferenceDeg": -1.904401975444376,
+   "pooledSDDeg": 3.406794171109077,
+   "cohenD": -0.5590011840440601
+  }
+ }
+}

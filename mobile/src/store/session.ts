@@ -9,7 +9,7 @@ import { isDiscriminator } from '../narrowing/bank';
 import { isStructureQuestion } from '../narrowing/structureBank';
 import { safetyNarrowingFacts } from '../narrowing/safetyFacts';
 import type { IntakeMode } from '../regions/regionMap';
-import type { BodySelection } from '../regions/types';
+import type { BodySelection, BodySex } from '../regions/types';
 
 export type { Point3D } from '../regions/types';
 
@@ -56,6 +56,8 @@ export interface SessionState {
   /** What the patient tapped on the body: side, sub-region, point, closest structure and layer. */
   /** "exact" when the patient can point to the spot, "region" for the whole area (also when not sure). */
   mode: IntakeMode | null;
+  /** The body model chosen at the start (null until chosen; the 3D body falls back to the male model). */
+  sex: BodySex | null;
   selection: BodySelection | null;
   answers: Answer[];
   /** The complete evaluator result of the last run: { verdict, firedRules }. Null until the gate has run, and again after any answer changes. */
@@ -77,6 +79,7 @@ export interface SessionState {
   movementsBlocked: boolean;
 
   setMode: (mode: IntakeMode | null) => void;
+  setSex: (sex: BodySex | null) => void;
   setReaskDone: (done: boolean) => void;
   setSelection: (selection: BodySelection | null) => void;
   /** Adds an answer, replacing any earlier answer to the same question. */
@@ -97,6 +100,7 @@ export interface SessionState {
 
 const initial = {
   mode: null,
+  sex: null as BodySex | null,
   selection: null,
   answers: [] as Answer[],
   gateOutput: null as GateOutput | null,
@@ -121,6 +125,7 @@ export const useSession = create<SessionState>((set, get) => ({
   ...initial,
 
   setMode: (mode) => set({ mode }),
+  setSex: (sex) => set({ sex }),
   setReaskDone: (reaskDone) => set({ reaskDone }),
   setSelection: (selection) => set({ selection }),
 

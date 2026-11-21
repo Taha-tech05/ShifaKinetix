@@ -1,0 +1,26 @@
+# 03 — Pull requests
+
+Command: `gh pr list --state all --limit 100 --json number,title,author,reviews,createdAt,mergedAt,state,isDraft,headRefName,baseRefName,statusCheckRollup,reviewDecision,url,additions,deletions,changedFiles` (GitHub repo Taha-tech05/ShifaKinetix, run 2026-10-14). Total PRs: 10.
+
+| # | Title | Author | Head → base | Reviews (reviewer: state, in order) | Created (UTC) | Merged (UTC) | Status | Draft | CI checks (rollup) | +/- lines, files |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [1](https://github.com/Taha-tech05/ShifaKinetix/pull/1) | ci: add CI/CD skeleton, shared gate data, mobile and server skeletons | Taha-tech05 | feature/ci-skeleton → develop | Zaid2004fast: APPROVED | 2026-10-09T11:25 | 2026-10-10T07:18 | MERGED | False | gate-parity=SUCCESS, mobile=SUCCESS, server=SUCCESS | +9441/-2, 42 files |
+| [2](https://github.com/Taha-tech05/ShifaKinetix/pull/2) | feat: integrate draft shoulder safety gate and offline intake | Zaid2004fast | feature/A-gate → develop | Taha-tech05: DISMISSED; Taha-tech05: APPROVED | 2026-10-10T07:56 | 2026-10-13T07:05 | MERGED | False | gate-parity=SUCCESS, mobile=SUCCESS, offline-storage=SUCCESS, server-postgres=SUCCESS, server=SUCCESS | +22611/-416, 122 files |
+| [3](https://github.com/Taha-tech05/ShifaKinetix/pull/3) | feat: patient app shell, theme, components, navigation | Taha-tech05 | feature/B-app-shell-clean → develop | Zaid2004fast: APPROVED | 2026-10-10T09:29 | 2026-10-10T18:38 | MERGED | False | gate-parity=SUCCESS, mobile=SUCCESS, server=SUCCESS | +5492/-254, 76 files |
+| [4](https://github.com/Taha-tech05/ShifaKinetix/pull/4) | Movement UX fixes, live narrowing and structure-type step (patient app) | Taha-tech05 | feature/B-structure-type → develop | Zaid2004fast: APPROVED | 2026-10-11T11:50 | 2026-10-11T19:07 | MERGED | False | gate-parity=SUCCESS, mobile=SUCCESS, server=SUCCESS | +25798/-250, 259 files |
+| [5](https://github.com/Taha-tech05/ShifaKinetix/pull/5) | Session store: keep complete gate output { verdict, firedRules } | Taha-tech05 | feature/B-gate-output-store → develop | Zaid2004fast: DISMISSED; Zaid2004fast: DISMISSED; Zaid2004fast: APPROVED | 2026-10-11T19:02 | 2026-10-11T19:18 | MERGED | False | gate-parity=SUCCESS, mobile=SUCCESS, server=SUCCESS | +56/-6, 3 files |
+| [6](https://github.com/Taha-tech05/ShifaKinetix/pull/6) | chore: add lint check and fix the 75 inherited lint errors | Taha-tech05 | feature/B-lint-fixes → develop | Zaid2004fast: APPROVED | 2026-10-12T06:20 | 2026-10-12T18:29 | MERGED | False | gate-parity=SUCCESS, mobile=SUCCESS, server=SUCCESS | +5821/-1817, 14 files |
+| [7](https://github.com/Taha-tech05/ShifaKinetix/pull/7) | feat: save live answers before narrowing; no narrowing before verified clearance | Taha-tech05 | feature/B-live-safety-clearance → feature/A-gate | none | 2026-10-12T17:25 | 2026-10-12T18:04 | MERGED | False | NONE REPORTED | +475/-110, 17 files |
+| [8](https://github.com/Taha-tech05/ShifaKinetix/pull/8) | feat: Python gate parity, live-signal gate, sync and doctor-only API (Person C) | SaudurRahman997 | feature/C-server → feature/A-gate | Zaid2004fast: APPROVED | 2026-10-12T18:39 | 2026-10-13T06:21 | MERGED | False | gate-parity=SUCCESS, mobile=SUCCESS, offline-storage=SUCCESS, server-postgres=SUCCESS, server=SUCCESS | +12443/-28, 45 files |
+| [9](https://github.com/Taha-tech05/ShifaKinetix/pull/9) | fix: preserve server safety checks for malformed input and legacy data | Zaid2004fast | feature/A-pr8-safety-fixes → feature/C-server | SaudurRahman997: APPROVED | 2026-10-13T03:08 | 2026-10-13T05:56 | MERGED | False | gate-parity=SUCCESS, mobile=SUCCESS, offline-storage=SUCCESS, server-postgres=SUCCESS, server=SUCCESS | +889/-539, 15 files |
+| [10](https://github.com/Taha-tech05/ShifaKinetix/pull/10) | fix: let /docs send the sign-in token (Bearer security scheme) | SaudurRahman997 | feature/C-docs-auth → develop | none | 2026-10-14T16:18 | — | OPEN | False | gate-parity=SUCCESS, mobile=SUCCESS, offline-storage=SUCCESS, server-postgres=SUCCESS, server=SUCCESS | +10/-5, 1 files |
+
+## Notes
+
+- Drafts: none (`isDraft` false for all). Open PRs: #10 only (`feature/C-docs-auth` → `develop`, REVIEW_REQUIRED, no review yet).
+- Merged PRs: 9 of 10. PRs #7, #8, #9 target feature branches (`feature/A-gate`, `feature/C-server`), not `develop`; they reach `develop` through PR #2.
+- PR #7 (Taha-tech05) was merged with no review and no reported checks (it targeted a feature branch; branch protection applies only to main/develop — see 04).
+- Review states DISMISSED followed by APPROVED (PRs #2, #5) mean an earlier approval was dismissed by a later push (`dismiss_stale_reviews: true` on both protected branches) and re-approved.
+- Cross-review pattern: B's PRs (#1, #3, #4, #5, #6) approved by A (Zaid2004fast); A's PR #2 approved by B; C's PR #8 approved by A; A's PR #9 approved by C. Reviewer identities are GitHub logins only; review timestamps are not included in this table (available via `gh api repos/Taha-tech05/ShifaKinetix/pulls/<n>/reviews`).
+- 'CI checks (rollup)' is the `statusCheckRollup` at query time (latest run for the head commit). The full CI run history is in 04-ci-cd.md.
+- PR #1's title says it added "CI/CD skeleton, shared gate data, mobile and server skeletons"; no PR description text was collected.

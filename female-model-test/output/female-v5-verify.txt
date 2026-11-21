@@ -1,0 +1,24 @@
+== STRUCTURE: input/model.glb vs output\model-female-v5.glb ==
+IDENTICAL  node names  1183
+IDENTICAL  mesh names  1183
+IDENTICAL  node transforms / children
+IDENTICAL  scenes
+IDENTICAL  primitive count  1610
+IDENTICAL  primitive attributes / indices / material / mode
+IDENTICAL  vertex count per primitive  sum 3613085
+IDENTICAL  index count per primitive
+IDENTICAL  materials
+IDENTICAL  extensionsUsed / Required
+IDENTICAL  bufferViews
+IDENTICAL  BIN chunk length
+IDENTICAL  accessor fields other than POSITION min/max  0 differ
+INFO       POSITION accessors with changed min/max: 1610
+IDENTICAL  index buffers + TEXCOORD bytes of every primitive
+INFO       primitives with changed POSITION: 1610; changed NORMAL: 1609; either: 1610
+IDENTICAL  no primitive has NORMAL changed while POSITION is unchanged
+IDENTICAL  no differing byte outside the modified POSITION/NORMAL ranges  0 outside
+IDENTICAL  NaN / inf in modified data  0 (over 3613085 modified vertices)
+IDENTICAL  POSITION min/max equal the data (modified primitives)  0 wrong
+IDENTICAL  modified normals are unit length (|len-1|<1e-3)  worst |len-1| = 5.08e-8
+
+OVERALL: PASS

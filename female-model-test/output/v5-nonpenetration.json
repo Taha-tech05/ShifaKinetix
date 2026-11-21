@@ -1,0 +1,86 @@
+{
+ "soft": 2850724,
+ "moved": 777595,
+ "near": 117356,
+ "corrected": 356,
+ "meanPush_mm": 0.7390319982686996,
+ "maxPush_mm": 2.4771979690836505,
+ "meshes": [
+  [
+   "Deep_part_of_masseter.l_Generated_Mesh_From_X3D.988",
+   6
+  ],
+  [
+   "Deep_part_of_masseter.r_Generated_Mesh_From_X3D.988",
+   6
+  ],
+  [
+   "Gluteus_minimus_muscle.l_Generated_Mesh_From_X3D.484",
+   56
+  ],
+  [
+   "Gluteus_minimus_muscle.r_Generated_Mesh_From_X3D.484",
+   52
+  ],
+  [
+   "Iliacus_muscle.l_Generated_Mesh_From_X3D.478",
+   1
+  ],
+  [
+   "Iliacus_muscle.r_Generated_Mesh_From_X3D.478",
+   29
+  ],
+  [
+   "Obturator_internus.r_Generated_Mesh_From_X3D.323",
+   2
+  ],
+  [
+   "Platysma.l_Generated_Mesh_From_X3D.292",
+   19
+  ],
+  [
+   "Platysma.r_Generated_Mesh_From_X3D.292",
+   18
+  ],
+  [
+   "Psoas_muscle.l_Generated_Mesh_From_X3D.282",
+   4
+  ],
+  [
+   "Psoas_muscle.r_Generated_Mesh_From_X3D.282",
+   4
+  ],
+  [
+   "Pubofemoral_ligament.l_Generated_Mesh_From_X3D.278",
+   4
+  ],
+  [
+   "Pubofemoral_ligament.r_Generated_Mesh_From_X3D.278",
+   5
+  ],
+  [
+   "Rectus_femoris_muscle.l_Generated_Mesh_From_X3D.245",
+   82
+  ],
+  [
+   "Rectus_femoris_muscle.r_Generated_Mesh_From_X3D.245",
+   62
+  ],
+  [
+   "Superficial_part_of_masseter.l_Generated_Mesh_From_X3D.180",
+   2
+  ],
+  [
+   "Superficial_part_of_masseter.r_Generated_Mesh_From_X3D.180",
+   2
+  ],
+  [
+   "Vastus_lateralis_muscle.l_Generated_Mesh_From_X3D.128",
+   1
+  ],
+  [
+   "Vastus_lateralis_muscle.r_Generated_Mesh_From_X3D.128",
+   1
+  ]
+ ]
+}

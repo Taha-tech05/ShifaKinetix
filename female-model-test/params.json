@@ -1,0 +1,1337 @@
+{
+ "_STATUS": "PLACEHOLDER - pending doctor/anatomist validation",
+ "_WARNING": "Every number below is an unverified placeholder chosen only to exercise the pipeline. None of them are validated anatomical values. Do not present them as such.",
+ "_coordinates": "WORLD space of model.glb: +Y up, X lateral (left = +X, right = -X), +Z anterior, units = metres, midline at X = 0.",
+ "pilot": {
+  "_STATUS": "PLACEHOLDER - pending doctor/anatomist validation",
+  "midlineX": 0,
+  "shoulderBreadthScale": 0.94,
+  "_shoulderBreadthScale_note": "PLACEHOLDER. Multiplies lateral (X) distance from the midline for the selected meshes. 1.0 = no change.",
+  "lateralRamp": {
+   "_note": "PLACEHOLDER. Weight of the breadth change vs |X|: 0 at/below zeroWeightAbsX (keeps the sternoclavicular joint fixed at the sternum), 1 at/above fullWeightAbsX, smoothstep in between.",
+   "zeroWeightAbsX": 0.02,
+   "fullWeightAbsX": 0.06
+  },
+  "muscleCrossSectionScale": 0.92,
+  "_muscleCrossSectionScale_note": "PLACEHOLDER. Scales the muscle perpendicular to its principal (PCA) long axis. 1.0 = no change.",
+  "crossSectionEndTaper": true,
+  "_crossSectionEndTaper_note": "If true the scaling fades to 1.0 (sin(pi*t)) at both ends of the long axis so origins/insertions are not pulled off the bone.",
+  "muscleMaterials": [
+   "Muscles.001",
+   "Tendon.001"
+  ],
+  "_muscleMaterials_note": "Primitives of a muscle node with these glTF material names get the cross-section scaling (belly and its tendon prim share one axis and centre).",
+  "include": [
+   "^Scapula\\.[lr]_",
+   "^Clavicle\\.[lr]_",
+   "^Acromial_part_of_deltoid_muscle\\.[lr]_",
+   "^Clavicular_part_of_deltoid_muscle\\.[lr]_",
+   "^Scapular_part_of_deltoid_uscle\\.[lr]_",
+   "^Supraspinatus_muscle\\.[lr]_",
+   "^Infraspinatus_muscle\\.[lr]_",
+   "^Subscapular_muscle\\.[lr]_",
+   "^Teres_minor_muscle\\.[lr]_",
+   "^Teres_major_muscle\\.[lr]_"
+  ],
+  "includeAreMuscles": [
+   "^Acromial_part_of_deltoid_muscle\\.[lr]_",
+   "^Clavicular_part_of_deltoid_muscle\\.[lr]_",
+   "^Scapular_part_of_deltoid_uscle\\.[lr]_",
+   "^Supraspinatus_muscle\\.[lr]_",
+   "^Infraspinatus_muscle\\.[lr]_",
+   "^Subscapular_muscle\\.[lr]_",
+   "^Teres_minor_muscle\\.[lr]_",
+   "^Teres_major_muscle\\.[lr]_"
+  ],
+  "optionalIncludeDisabled": [
+   "^Articular_capsule_of_glenohumeral_joint\\.[lr]_",
+   "^Glenoid_labrum\\.[lr](\\.001)?_",
+   "^Acromioclavicular_ligament\\.[lr]_",
+   "^Acromioclavicular_joint_s_capsule_\\.[lr]_",
+   "^Articular_disc_of_acromioclavicular_joint\\.[lr](\\.001)?_",
+   "^Coracohumeral_ligament\\.[lr]_",
+   "^(Superior|Middle|Inferior)_glenohumeral_ligament\\.[lr]_",
+   "^(Superior|Inferior)_transverse_scapular_ligament\\.[lr]_"
+  ],
+  "_optionalIncludeDisabled_note": "Joint soft tissue that attaches to the moved glenoid/AC joint. NOT deformed in this pilot (spec: about 20-30 meshes). Move these to 'include' to move them too."
+ },
+ "full": {
+  "_STATUS": "PLACEHOLDER - pending doctor/anatomist validation",
+  "_design": "ONE consistent set. Step 1 scales the whole body uniformly by s = female stature / male stature (about the floor, y=0). Step 2 applies only the RESIDUAL shoulder/hip breadth change = (female/male breadth ratio) / s, so the stature effect is never counted twice. Step 3 scales each muscle about its own long axis by the RESIDUAL cross-section factor (see muscle block). All in WORLD space, symmetric about X = midlineX.",
+  "midlineX": 0,
+  "anthropometry": {
+   "_source": "ANSUR II: Gordon CC et al., '2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics', NATICK/TR-15/007 (2014), https://apps.dtic.mil/sti/pdfs/ADA611869.pdf ; public data 'ANSUR II MALE Public.csv' (n=4082) and 'ANSUR II FEMALE Public.csv' (n=1986) via https://www.openlab.psu.edu/ansur2/ . The existence and sample sizes of that dataset were confirmed by web search. The NUMBERS below were NOT read from it in this session.",
+   "_howToVerify": "Mean of the named column in each CSV, or the matching row of the report's summary-statistics tables. Waiting for approval to fetch the two CSVs so the means can be computed by script.",
+   "stature_mm": {
+    "male": 1756,
+    "female": 1628,
+    "ansurColumn": "stature (column name not confirmed)",
+    "status": "UNVERIFIED PLACEHOLDER (author recollection of ANSUR II means; not checked)"
+   },
+   "biacromial_breadth_mm": {
+    "male": 399,
+    "female": 364,
+    "ansurColumn": "biacromialbreadth (column name not confirmed)",
+    "status": "UNVERIFIED PLACEHOLDER (author recollection of ANSUR II means; not checked)"
+   },
+   "hip_breadth_mm": {
+    "male": 360,
+    "female": 375,
+    "ansurColumn": "hipbreadth (standing, includes soft tissue; column name not confirmed)",
+    "status": "UNVERIFIED PLACEHOLDER (author recollection of ANSUR II means; not checked). Caveat: soft-tissue breadth applied to a bone+muscle model overstates the skeletal pelvis."
+   }
+  },
+  "muscle": {
+   "_source": "Janssen I, Heymsfield SB, Wang ZM, Ross R. 'Skeletal muscle mass and distribution in 468 men and women aged 18-88 yr.' J Appl Physiol 2000;89:81-88, PMID 10904038 (whole-body MRI).",
+   "femaleToMaleMuscleMassRatio": {
+    "upperBody": 0.6,
+    "lowerBody": 0.67,
+    "status": "SOURCE VERIFIED against the abstract, which reports a sex difference of 40% (upper body) and 33% (lower body) in skeletal muscle mass (all-body 21.0 vs 33.0 kg). ASSUMPTION: 'difference' is relative to men, so ratio = 1 - difference."
+   },
+   "_derivation": "mass ratio r = (area ratio) x (length ratio). Length ratio is taken as s (stature ratio, itself UNVERIFIED), so area ratio = r / s and linear cross-section factor = sqrt(r / s). The uniform scale already applies s, so the residual factor applied to the mesh is sqrt(r / s) / s. This assumes geometric similarity of muscle length with stature; it is an approximation, not a measured cross-section.",
+   "blendLowerToUpperWorldY": [
+    0.95,
+    1.15
+   ],
+   "noChangeAboveWorldY": [
+    1.45,
+    1.52
+   ],
+   "_noChangeAbove_note": "Head/face/eye muscles keep only the uniform stature scale. UNVERIFIED PLACEHOLDER design choice.",
+   "crossSectionEndTaper": true,
+   "muscleMaterials": [
+    "Muscles.001",
+    "Tendon.001"
+   ]
+  },
+  "landmarksWorldY": {
+   "_note": "Heights (m) in the ORIGINAL male model's world space where the breadth lobes act. Read from this model's meshes (AC joint y ~ 1.41-1.42, femoral head level ~ 0.84), not from anthropometric data. UNVERIFIED PLACEHOLDER pending anatomist review.",
+   "knee": 0.45,
+   "hip": 0.84,
+   "waist": 1.1,
+   "shoulder": 1.41,
+   "neck": 1.52
+  },
+  "hipLateralFalloffAbsX": {
+   "_note": "The hip widening is weighted 1 for |X| <= first value and 0 for |X| >= second (smoothstep), so the arms hanging beside the hips are not pushed outward. UNVERIFIED PLACEHOLDER design choice.",
+   "full": 0.19,
+   "zero": 0.23
+  },
+  "_SUPERSEDED": "v1 only (output/model-female.glb). The ANSUR numbers in this block were author recollection and turned out WRONG when checked against the real CSVs (e.g. biacromial male 415.7 not 399, female 365.3 not 364; hip breadth male 345.7 not 360, female 353.8 not 375). Kept unchanged so v1 stays reproducible. Use the v2 block."
+ },
+ "v2": {
+  "_STATUS": "PLACEHOLDER - pending doctor/anatomist validation",
+  "_WARNING": "The ANSUR means below are computed from the real dataset; everything marked UNVERIFIED PLACEHOLDER is a design choice or an assumption and is not an anatomical measurement.",
+  "_design": "One consistent set. (1) Uniform stature scale s about the floor for the whole body. (2) Only RESIDUAL breadth changes on top of it = (female/male ratio)/s, so stature is never double counted. (3) SOFT TISSUE gets the hip-breadth (hipbreadth) and bideltoid residuals; BONES get uniform s only, except the pelvic bones (bicristal residual, flare above the hip joint) and the shoulder girdle (biacromial residual). Arm bones move rigidly with the shoulder joint (translation only), so no long bone is tapered or sheared. (4) Soft tissue touching a bone follows that bone; away from bone it follows the free soft-tissue field (blend by distance to each bone group). (5) Muscle cross-section from Janssen 2000 as in v1.",
+  "midlineX": 0,
+  "anthropometry": {
+   "stature_mm": {
+    "male": 1756.2,
+    "female": 1628.5,
+    "maleSD": 68.6,
+    "femaleSD": 64.2,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "stature",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "uniform scale s"
+   },
+   "biacromial_breadth_mm": {
+    "male": 415.7,
+    "female": 365.3,
+    "maleSD": 19.2,
+    "femaleSD": 18.3,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "biacromialbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "shoulder-girdle BONES (scapula, clavicle); acromion-to-acromion, treated as a bone landmark (inferred from the name; handbook definition TR-11/017 not read)"
+   },
+   "bideltoid_breadth_mm": {
+    "male": 510.4,
+    "female": 450.3,
+    "maleSD": 32.5,
+    "femaleSD": 28.7,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "bideltoidbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "shoulder SOFT TISSUE (deltoid level); soft-tissue breadth by name"
+   },
+   "hip_breadth_mm": {
+    "male": 345.7,
+    "female": 353.8,
+    "maleSD": 24.2,
+    "femaleSD": 26.7,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "hipbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "hip SOFT TISSUE; standing maximum breadth, includes soft tissue by name"
+   },
+   "bicristal_breadth_mm": {
+    "male": 275.4,
+    "female": 273.3,
+    "maleSD": 17.5,
+    "femaleSD": 22.3,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "bicristalbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "PELVIC BONES flare at the iliac crest level; iliocristale-to-iliocristale, treated as a bone landmark (inferred from the name)"
+   },
+   "chest_breadth_mm": {
+    "male": 289.4,
+    "female": 269.3,
+    "maleSD": 18.3,
+    "femaleSD": 18.6,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "chestbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "NOT USED as a lobe: female/male ratio 0.9305 equals s within 0.4 percent, so no extra thoracic narrowing is applied"
+   },
+   "_notInDataset": "No separate bitrochanteric/skeletal hip breadth exists among the 108 columns (searched names for troch/crist/ilia/pelv/hip). bicristalbreadth is the only pelvic bone-landmark breadth."
+  },
+  "muscle": {
+   "_source": "Janssen I, Heymsfield SB, Wang ZM, Ross R. J Appl Physiol 2000;89:81-88, PMID 10904038.",
+   "femaleToMaleMuscleMassRatio": {
+    "upperBody": 0.6,
+    "lowerBody": 0.67,
+    "status": "SOURCE VERIFIED against the abstract (sex difference 40 percent upper body, 33 percent lower body). ASSUMPTION: difference is relative to men."
+   },
+   "_derivation": "residual linear factor = sqrt(r/s)/s with s now from the real ANSUR stature ratio. Assumes geometric similarity of muscle length with stature. UNVERIFIED PLACEHOLDER approximation.",
+   "blendLowerToUpperWorldY": [
+    0.95,
+    1.15
+   ],
+   "noChangeAboveWorldY": [
+    1.45,
+    1.52
+   ],
+   "crossSectionEndTaper": true,
+   "muscleMaterials": [
+    "Muscles.001",
+    "Tendon.001"
+   ],
+   "_status_design": "UNVERIFIED PLACEHOLDER (blend heights, head cut-off, end taper are design choices)",
+   "skipCrossSectionIfPerpRadius95_m": {
+    "smoothFrom": 0.05,
+    "smoothTo": 0.07,
+    "status": "UNVERIFIED PLACEHOLDER design choice. Wrap-around or sheet muscles (95th-percentile distance from the long axis above ~60 mm: abdominal obliques, diaphragm, intercostals, serratus anterior, gluteus maximus, latissimus) are NOT shrunk about an axis, because shrinking toward a distant axis moves their surface off the bone. They keep only the uniform stature scale and the soft-tissue field."
+   }
+  },
+  "landmarksWorldY": {
+   "_note": "Heights (m) in the ORIGINAL male model world space, read from this model meshes (Hip_bone top y=1.012, AC joint y 1.41-1.42, femoral head level ~0.84). Not anthropometric data. UNVERIFIED PLACEHOLDER.",
+   "knee": 0.45,
+   "hip": 0.84,
+   "waist": 1.1,
+   "shoulder": 1.41,
+   "neck": 1.52,
+   "iliacCrest": 1.01,
+   "aboveCrest": 1.1,
+   "_softHipLobe": "Soft-tissue hip lobe profile: smoothstep(knee,hip) x (1 - smoothstep(iliacCrest,waist)), i.e. a plateau between hip and iliac crest so the muscle covering the flared ilium (gluteus medius) moves out with the bone. UNVERIFIED PLACEHOLDER design choice (first version faded right after the hip level and left gluteus medius inside the flared ilium: inside-bone fraction 8.9 to 20.5 percent)."
+  },
+  "hipLateralFalloffAbsX": {
+   "_note": "NOT USED in the final v2 (replaced by armFollow proximity weighting). Kept for the record.",
+   "full": 0.19,
+   "zero": 0.23
+  },
+  "shoulderSoftLateralAbsX": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. Soft-tissue shoulder narrowing weight 0 for |X|<=zero, 1 for |X|>=full, so chest/back soft tissue near the midline is not narrowed.",
+   "zero": 0.1,
+   "full": 0.16
+  },
+  "boneBlend": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. Soft tissue within D0 of a bone group follows that group completely; beyond D1 it follows the free soft-tissue field. Distance by exact Euclidean transform on a 5 mm voxel grid of that group bone vertices.",
+   "D0_m": 0.005,
+   "D1_m": 0.08,
+   "voxel_m": 0.005
+  },
+  "contactAnchoring": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice (same as v1). Muscle vertices within zero_m of bone keep their place under the cross-section shrink; full weight beyond full_m.",
+   "zero_m": 0.0005,
+   "full_m": 0.006
+  },
+  "boneGroups": {
+   "_note": "Name patterns (original glTF mesh names). Side comes from the .l/.r suffix. Everything else bone-material (and Teeth) is the axial group = uniform scale only. UNVERIFIED PLACEHOLDER classification.",
+   "arm": [
+    "^(Humerus|Radius|Ulna|Scaphoid_bone|Lunate_bone|Triquetrum_bone|Pisiform_bone|Trapezium_bone|Trapezoid_bone|Capitate_bone|Hamate_bone)\\.[lr]",
+    "metacarpal_bone\\.[lr]",
+    "^(Proximal|Middle|Distal)_phalanx_of_\\w+_finger\\.[lr]"
+   ],
+   "girdle": [
+    "^(Scapula|Clavicle|Glenoid_labrum|Articular_disc_of_acromioclavicular_joint)\\.[lr]"
+   ],
+   "pelvis": [
+    "^(Hip_bone|Acetabular_labrum|Triradiate_cartilage|Pubic_symphysis|Interpubic_disc)\\.[lr]",
+    "^(Sacrum|Coccyx)(_|\\.)"
+   ],
+   "armHeadSampleDepth_m": 0.03
+  },
+  "armFollow": {
+   "fadeBelowLowestArmBone_m": 0.05,
+   "ratioFrom": 0.35,
+   "ratioTo": 0.65,
+   "status": "UNVERIFIED PLACEHOLDER design choice. Free soft tissue (not touching any bone) moves with the arm-bone translation when it is closer to the arm bones than to the pelvis/axial skeleton: weight = 1 - smoothstep(ratioFrom, ratioTo, d_arm/(d_arm+d_body)), between the lowest arm bone height and the neck. The same weight switches off the hip and shoulder soft-tissue lobes. Replaces the lateral falloff used in v1. Also limited to within maxDistFrom_m..maxDistTo_m of an arm bone (UNVERIFIED PLACEHOLDER).",
+   "maxDistFrom_m": 0.04,
+   "maxDistTo_m": 0.08
+  },
+  "shoulderGirdleBoneRampAbsX": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. The biacromial narrowing of scapula/clavicle is 0 at |X|<=zero (medial scapula and sternoclavicular end stay on the ribcage) and full at |X|>=full (glenoid, acromion). Without this ramp the whole scapula slid medially into the muscles lying on the ribs (subscapularis inside-bone fraction rose from 2.7 to 29 percent).",
+   "zero": 0.06,
+   "full": 0.16
+  }
+ },
+ "v3": {
+  "_STATUS": "PLACEHOLDER - pending doctor/anatomist validation",
+  "_WARNING": "The ANSUR means below are computed from the real dataset; everything marked UNVERIFIED PLACEHOLDER is a design choice or an assumption and is not an anatomical measurement.",
+  "_design": "One consistent set. (1) Uniform stature scale s about the floor for the whole body. (2) Only RESIDUAL breadth changes on top of it = (female/male ratio)/s, so stature is never double counted. (3) SOFT TISSUE gets the hip-breadth (hipbreadth) and bideltoid residuals; BONES get uniform s only, except the pelvic bones (bicristal residual, flare above the hip joint) and the shoulder girdle (biacromial residual). Arm bones move rigidly with the shoulder joint (translation only), so no long bone is tapered or sheared. (4) Soft tissue touching a bone follows that bone; away from bone it follows the free soft-tissue field (blend by distance to each bone group). (5) Muscle cross-section from Janssen 2000 as in v1.",
+  "midlineX": 0,
+  "anthropometry": {
+   "stature_mm": {
+    "male": 1756.2,
+    "female": 1628.5,
+    "maleSD": 68.6,
+    "femaleSD": 64.2,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "stature",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "uniform scale s"
+   },
+   "biacromial_breadth_mm": {
+    "male": 415.7,
+    "female": 365.3,
+    "maleSD": 19.2,
+    "femaleSD": 18.3,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "biacromialbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "shoulder-girdle BONES (scapula, clavicle); acromion-to-acromion, treated as a bone landmark (inferred from the name; handbook definition TR-11/017 not read)"
+   },
+   "bideltoid_breadth_mm": {
+    "male": 510.4,
+    "female": 450.3,
+    "maleSD": 32.5,
+    "femaleSD": 28.7,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "bideltoidbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "shoulder SOFT TISSUE (deltoid level); soft-tissue breadth by name"
+   },
+   "hip_breadth_mm": {
+    "male": 345.7,
+    "female": 353.8,
+    "maleSD": 24.2,
+    "femaleSD": 26.7,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "hipbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "hip SOFT TISSUE; standing maximum breadth, includes soft tissue by name"
+   },
+   "bicristal_breadth_mm": {
+    "male": 275.4,
+    "female": 273.3,
+    "maleSD": 17.5,
+    "femaleSD": 22.3,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "bicristalbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "PELVIC BONES flare at the iliac crest level; iliocristale-to-iliocristale, treated as a bone landmark (inferred from the name)"
+   },
+   "chest_breadth_mm": {
+    "male": 289.4,
+    "female": 269.3,
+    "maleSD": 18.3,
+    "femaleSD": 18.6,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "chestbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "NOT USED as a lobe: female/male ratio 0.9305 equals s within 0.4 percent, so no extra thoracic narrowing is applied"
+   },
+   "_notInDataset": "No separate bitrochanteric/skeletal hip breadth exists among the 108 columns (searched names for troch/crist/ilia/pelv/hip). bicristalbreadth is the only pelvic bone-landmark breadth."
+  },
+  "muscle": {
+   "_source": "Janssen I, Heymsfield SB, Wang ZM, Ross R. J Appl Physiol 2000;89:81-88, PMID 10904038.",
+   "femaleToMaleMuscleMassRatio": {
+    "upperBody": 0.6,
+    "lowerBody": 0.67,
+    "status": "SOURCE VERIFIED against the abstract (sex difference 40 percent upper body, 33 percent lower body). ASSUMPTION: difference is relative to men."
+   },
+   "_derivation": "residual linear factor = sqrt(r/s)/s with s now from the real ANSUR stature ratio. Assumes geometric similarity of muscle length with stature. UNVERIFIED PLACEHOLDER approximation.",
+   "blendLowerToUpperWorldY": [
+    0.95,
+    1.15
+   ],
+   "noChangeAboveWorldY": [
+    1.45,
+    1.52
+   ],
+   "crossSectionEndTaper": true,
+   "muscleMaterials": [
+    "Muscles.001",
+    "Tendon.001"
+   ],
+   "_status_design": "UNVERIFIED PLACEHOLDER (blend heights, head cut-off, end taper are design choices)",
+   "skipCrossSectionIfPerpRadius95_m": {
+    "smoothFrom": 0.05,
+    "smoothTo": 0.07,
+    "status": "UNVERIFIED PLACEHOLDER design choice. Wrap-around or sheet muscles (95th-percentile distance from the long axis above ~60 mm: abdominal obliques, diaphragm, intercostals, serratus anterior, gluteus maximus, latissimus) are NOT shrunk about an axis, because shrinking toward a distant axis moves their surface off the bone. They keep only the uniform stature scale and the soft-tissue field."
+   }
+  },
+  "landmarksWorldY": {
+   "_note": "Heights (m) in the ORIGINAL male model world space, read from this model meshes (Hip_bone top y=1.012, AC joint y 1.41-1.42, femoral head level ~0.84). Not anthropometric data. UNVERIFIED PLACEHOLDER.",
+   "knee": 0.45,
+   "hip": 0.84,
+   "waist": 1.1,
+   "shoulder": 1.41,
+   "neck": 1.52,
+   "iliacCrest": 1.01,
+   "aboveCrest": 1.1,
+   "_softHipLobe": "Soft-tissue hip lobe profile: smoothstep(knee,hip) x (1 - smoothstep(iliacCrest,waist)), i.e. a plateau between hip and iliac crest so the muscle covering the flared ilium (gluteus medius) moves out with the bone. UNVERIFIED PLACEHOLDER design choice (first version faded right after the hip level and left gluteus medius inside the flared ilium: inside-bone fraction 8.9 to 20.5 percent)."
+  },
+  "hipLateralFalloffAbsX": {
+   "_note": "NOT USED in the final v2 (replaced by armFollow proximity weighting). Kept for the record.",
+   "full": 0.19,
+   "zero": 0.23
+  },
+  "shoulderSoftLateralAbsX": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. Soft-tissue shoulder narrowing weight 0 for |X|<=zero, 1 for |X|>=full, so chest/back soft tissue near the midline is not narrowed.",
+   "zero": 0.1,
+   "full": 0.16
+  },
+  "boneBlend": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. Soft tissue within D0 of a bone group follows that group completely; beyond D1 it follows the free soft-tissue field. Distance by exact Euclidean transform on a 5 mm voxel grid of that group bone vertices.",
+   "D0_m": 0.005,
+   "D1_m": 0.08,
+   "voxel_m": 0.005
+  },
+  "contactAnchoring": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice (same as v1). Muscle vertices within zero_m of bone keep their place under the cross-section shrink; full weight beyond full_m.",
+   "zero_m": 0.0005,
+   "full_m": 0.006
+  },
+  "boneGroups": {
+   "_note": "Name patterns (original glTF mesh names). Side comes from the .l/.r suffix. Everything else bone-material (and Teeth) is the axial group = uniform scale only. UNVERIFIED PLACEHOLDER classification.",
+   "arm": [
+    "^(Humerus|Radius|Ulna|Scaphoid_bone|Lunate_bone|Triquetrum_bone|Pisiform_bone|Trapezium_bone|Trapezoid_bone|Capitate_bone|Hamate_bone)\\.[lr]",
+    "metacarpal_bone\\.[lr]",
+    "^(Proximal|Middle|Distal)_phalanx_of_\\w+_finger\\.[lr]"
+   ],
+   "girdle": [
+    "^(Scapula|Clavicle|Glenoid_labrum|Articular_disc_of_acromioclavicular_joint)\\.[lr]"
+   ],
+   "pelvis": [
+    "^(Hip_bone|Acetabular_labrum|Triradiate_cartilage|Pubic_symphysis|Interpubic_disc)\\.[lr]",
+    "^(Sacrum|Coccyx)(_|\\.)"
+   ],
+   "armHeadSampleDepth_m": 0.03
+  },
+  "armFollow": {
+   "fadeBelowLowestArmBone_m": 0.05,
+   "ratioFrom": 0.35,
+   "ratioTo": 0.65,
+   "status": "UNVERIFIED PLACEHOLDER design choice. Free soft tissue (not touching any bone) moves with the arm-bone translation when it is closer to the arm bones than to the pelvis/axial skeleton: weight = 1 - smoothstep(ratioFrom, ratioTo, d_arm/(d_arm+d_body)), between the lowest arm bone height and the neck. The same weight switches off the hip and shoulder soft-tissue lobes. Replaces the lateral falloff used in v1. Also limited to within maxDistFrom_m..maxDistTo_m of an arm bone (UNVERIFIED PLACEHOLDER).",
+   "maxDistFrom_m": 0.04,
+   "maxDistTo_m": 0.08
+  },
+  "shoulderGirdleBoneRampAbsX": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. The biacromial narrowing of scapula/clavicle is 0 at |X|<=zero (medial scapula and sternoclavicular end stay on the ribcage) and full at |X|>=full (glenoid, acromion). Without this ramp the whole scapula slid medially into the muscles lying on the ribs (subscapularis inside-bone fraction rose from 2.7 to 29 percent).",
+   "zero": 0.06,
+   "full": 0.16
+  },
+  "_changesFromV2": "v3 = v2 + (1) shoulderGirdleMedialFraction (less medial shift of shoulder girdle and arms), (2) compressionRelief (the muscle cross-section shrink gives way where the field already compresses), see keys below. Everything else identical to v2.",
+  "chestDataCheck": {
+   "_source": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+   "columnsPresentInDataset": "chestbreadth, chestdepth, chestcircumference, chestheight, waistbreadth, waistdepth, shouldercircumference. NOT present: any bust-point / breast / rib / thoracic column.",
+   "chestbreadth": {
+    "male": 289.4,
+    "female": 269.3,
+    "ratio": 0.9305,
+    "residualAfterStature": 1.0034,
+    "status": "VERIFIED mean from CSV"
+   },
+   "chestdepth": {
+    "male": 253.8,
+    "female": 247.4,
+    "ratio": 0.9746,
+    "residualAfterStature": 1.0511,
+    "status": "VERIFIED mean from CSV"
+   },
+   "chestcircumference": {
+    "male": 1058.7,
+    "female": 946.9,
+    "ratio": 0.8944,
+    "residualAfterStature": 0.9645,
+    "status": "VERIFIED mean from CSV"
+   },
+   "definition": "UNVERIFIED: what these columns measure (landmark level, whether they include breast tissue) is defined in the Measurer's Handbook NATICK/TR-11/017 (http://tools.openlab.psu.edu/publicData/ANSURII-TR11-017.pdf), which has NOT been read in this session.",
+   "decision": "NOT USED for a rib-cage lobe. chestbreadth residual is 1.003 (no narrowing beyond the stature scale is indicated), and none of the chest columns is a skeletal rib-cage dimension. The fallback was used: reduce the medial shift of the shoulder girdle (shoulderGirdleMedialFraction)."
+  },
+  "shoulderGirdleMedialFraction": {
+   "value": 0.6,
+   "status": "UNVERIFIED PLACEHOLDER design choice. Fraction of the ANSUR biacromial / bideltoid residual narrowing that is applied to the shoulder-girdle bones, the arm translation and the soft-tissue shoulder lobe. 1.0 reproduces v2. Lowering it keeps the scapula/arm from sliding into the ribcage but leaves the biacromial breadth wider than the ANSUR ratio."
+  },
+  "compressionRelief": {
+   "enabled": true,
+   "status": "UNVERIFIED PLACEHOLDER design choice. Where the blend field alone already compresses a muscle below its design volume (s^3 c^2), the cross-section shrink is reduced so the final determinant is not pushed below min(design, blend determinant)."
+  }
+ },
+ "v4": {
+  "_STATUS": "PLACEHOLDER - pending doctor/anatomist validation",
+  "_WARNING": "The ANSUR means below are computed from the real dataset; everything marked UNVERIFIED PLACEHOLDER is a design choice or an assumption and is not an anatomical measurement.",
+  "_design": "One consistent set. (1) Uniform stature scale s about the floor for the whole body. (2) Only RESIDUAL breadth changes on top of it = (female/male ratio)/s, so stature is never double counted. (3) SOFT TISSUE gets the hip-breadth (hipbreadth) and bideltoid residuals; BONES get uniform s only, except the pelvic bones (bicristal residual, flare above the hip joint) and the shoulder girdle (biacromial residual). Arm bones move rigidly with the shoulder joint (translation only), so no long bone is tapered or sheared. (4) Soft tissue touching a bone follows that bone; away from bone it follows the free soft-tissue field (blend by distance to each bone group). (5) Muscle cross-section from Janssen 2000 as in v1.",
+  "midlineX": 0,
+  "anthropometry": {
+   "stature_mm": {
+    "male": 1756.2,
+    "female": 1628.5,
+    "maleSD": 68.6,
+    "femaleSD": 64.2,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "stature",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "uniform scale s"
+   },
+   "biacromial_breadth_mm": {
+    "male": 415.7,
+    "female": 365.3,
+    "maleSD": 19.2,
+    "femaleSD": 18.3,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "biacromialbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "shoulder-girdle BONES (scapula, clavicle); acromion-to-acromion, treated as a bone landmark (inferred from the name; handbook definition TR-11/017 not read)"
+   },
+   "bideltoid_breadth_mm": {
+    "male": 510.4,
+    "female": 450.3,
+    "maleSD": 32.5,
+    "femaleSD": 28.7,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "bideltoidbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "shoulder SOFT TISSUE (deltoid level); soft-tissue breadth by name"
+   },
+   "hip_breadth_mm": {
+    "male": 345.7,
+    "female": 353.8,
+    "maleSD": 24.2,
+    "femaleSD": 26.7,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "hipbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "hip SOFT TISSUE; standing maximum breadth, includes soft tissue by name"
+   },
+   "bicristal_breadth_mm": {
+    "male": 275.4,
+    "female": 273.3,
+    "maleSD": 17.5,
+    "femaleSD": 22.3,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "bicristalbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "PELVIC BONES flare at the iliac crest level; iliocristale-to-iliocristale, treated as a bone landmark (inferred from the name)"
+   },
+   "chest_breadth_mm": {
+    "male": 289.4,
+    "female": 269.3,
+    "maleSD": 18.3,
+    "femaleSD": 18.6,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "chestbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "NOT USED as a lobe: female/male ratio 0.9305 equals s within 0.4 percent, so no extra thoracic narrowing is applied"
+   },
+   "_notInDataset": "No separate bitrochanteric/skeletal hip breadth exists among the 108 columns (searched names for troch/crist/ilia/pelv/hip). bicristalbreadth is the only pelvic bone-landmark breadth."
+  },
+  "muscle": {
+   "_source": "Janssen I, Heymsfield SB, Wang ZM, Ross R. J Appl Physiol 2000;89:81-88, PMID 10904038.",
+   "femaleToMaleMuscleMassRatio": {
+    "upperBody": 0.6,
+    "lowerBody": 0.67,
+    "status": "SOURCE VERIFIED against the abstract (sex difference 40 percent upper body, 33 percent lower body). ASSUMPTION: difference is relative to men."
+   },
+   "_derivation": "residual linear factor = sqrt(r/s)/s with s now from the real ANSUR stature ratio. Assumes geometric similarity of muscle length with stature. UNVERIFIED PLACEHOLDER approximation.",
+   "blendLowerToUpperWorldY": [
+    0.95,
+    1.15
+   ],
+   "noChangeAboveWorldY": [
+    1.45,
+    1.52
+   ],
+   "crossSectionEndTaper": true,
+   "muscleMaterials": [
+    "Muscles.001",
+    "Tendon.001"
+   ],
+   "_status_design": "UNVERIFIED PLACEHOLDER (blend heights, head cut-off, end taper are design choices)",
+   "skipCrossSectionIfPerpRadius95_m": {
+    "smoothFrom": 0.05,
+    "smoothTo": 0.07,
+    "status": "UNVERIFIED PLACEHOLDER design choice. Wrap-around or sheet muscles (95th-percentile distance from the long axis above ~60 mm: abdominal obliques, diaphragm, intercostals, serratus anterior, gluteus maximus, latissimus) are NOT shrunk about an axis, because shrinking toward a distant axis moves their surface off the bone. They keep only the uniform stature scale and the soft-tissue field."
+   }
+  },
+  "landmarksWorldY": {
+   "_note": "Heights (m) in the ORIGINAL male model world space, read from this model meshes (Hip_bone top y=1.012, AC joint y 1.41-1.42, femoral head level ~0.84). Not anthropometric data. UNVERIFIED PLACEHOLDER.",
+   "knee": 0.45,
+   "hip": 0.84,
+   "waist": 1.1,
+   "shoulder": 1.41,
+   "neck": 1.52,
+   "iliacCrest": 1.01,
+   "aboveCrest": 1.1,
+   "_softHipLobe": "Soft-tissue hip lobe profile: smoothstep(knee,hip) x (1 - smoothstep(iliacCrest,waist)), i.e. a plateau between hip and iliac crest so the muscle covering the flared ilium (gluteus medius) moves out with the bone. UNVERIFIED PLACEHOLDER design choice (first version faded right after the hip level and left gluteus medius inside the flared ilium: inside-bone fraction 8.9 to 20.5 percent)."
+  },
+  "hipLateralFalloffAbsX": {
+   "_note": "NOT USED in the final v2 (replaced by armFollow proximity weighting). Kept for the record.",
+   "full": 0.19,
+   "zero": 0.23
+  },
+  "shoulderSoftLateralAbsX": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. Soft-tissue shoulder narrowing weight 0 for |X|<=zero, 1 for |X|>=full, so chest/back soft tissue near the midline is not narrowed.",
+   "zero": 0.1,
+   "full": 0.16
+  },
+  "boneBlend": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. Soft tissue within D0 of a bone group follows that group completely; beyond D1 it follows the free soft-tissue field. Distance by exact Euclidean transform on a 5 mm voxel grid of that group bone vertices.",
+   "D0_m": 0.005,
+   "D1_m": 0.08,
+   "voxel_m": 0.005,
+   "symmetricGrid": true,
+   "_symmetricGrid": "UNVERIFIED PLACEHOLDER design choice (numerical): distance-field grid centred on x=0 with nearest-node assignment, so left/right bones give mirrored fields. false reproduces v3 (floor assignment on an off-centre grid)."
+  },
+  "contactAnchoring": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice (same as v1). Muscle vertices within zero_m of bone keep their place under the cross-section shrink; full weight beyond full_m.",
+   "zero_m": 0.0005,
+   "full_m": 0.006
+  },
+  "boneGroups": {
+   "_note": "Name patterns (original glTF mesh names). Side comes from the .l/.r suffix. Everything else bone-material (and Teeth) is the axial group = uniform scale only. UNVERIFIED PLACEHOLDER classification.",
+   "arm": [
+    "^(Humerus|Radius|Ulna|Scaphoid_bone|Lunate_bone|Triquetrum_bone|Pisiform_bone|Trapezium_bone|Trapezoid_bone|Capitate_bone|Hamate_bone)\\.[lr]",
+    "metacarpal_bone\\.[lr]",
+    "^(Proximal|Middle|Distal)_phalanx_of_\\w+_finger\\.[lr]"
+   ],
+   "girdle": [
+    "^(Scapula|Clavicle|Glenoid_labrum|Articular_disc_of_acromioclavicular_joint)\\.[lr]"
+   ],
+   "pelvis": [
+    "^(Hip_bone|Acetabular_labrum|Triradiate_cartilage|Pubic_symphysis|Interpubic_disc)\\.[lr]",
+    "^(Sacrum|Coccyx)(_|\\.)"
+   ],
+   "armHeadSampleDepth_m": 0.03,
+   "femur": [
+    "^Femur\\.[lr]"
+   ]
+  },
+  "armFollow": {
+   "fadeBelowLowestArmBone_m": 0.05,
+   "ratioFrom": 0.35,
+   "ratioTo": 0.65,
+   "status": "UNVERIFIED PLACEHOLDER design choice. Free soft tissue (not touching any bone) moves with the arm-bone translation when it is closer to the arm bones than to the pelvis/axial skeleton: weight = 1 - smoothstep(ratioFrom, ratioTo, d_arm/(d_arm+d_body)), between the lowest arm bone height and the neck. The same weight switches off the hip and shoulder soft-tissue lobes. Replaces the lateral falloff used in v1. Also limited to within maxDistFrom_m..maxDistTo_m of an arm bone (UNVERIFIED PLACEHOLDER).",
+   "maxDistFrom_m": 0.04,
+   "maxDistTo_m": 0.08
+  },
+  "shoulderGirdleBoneRampAbsX": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. The biacromial narrowing of scapula/clavicle is 0 at |X|<=zero (medial scapula and sternoclavicular end stay on the ribcage) and full at |X|>=full (glenoid, acromion). Without this ramp the whole scapula slid medially into the muscles lying on the ribs (subscapularis inside-bone fraction rose from 2.7 to 29 percent).",
+   "zero": 0.06,
+   "full": 0.16
+  },
+  "_changesFromV2": "v3 = v2 + (1) shoulderGirdleMedialFraction (less medial shift of shoulder girdle and arms), (2) compressionRelief (the muscle cross-section shrink gives way where the field already compresses), see keys below. Everything else identical to v2.",
+  "chestDataCheck": {
+   "_source": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+   "columnsPresentInDataset": "chestbreadth, chestdepth, chestcircumference, chestheight, waistbreadth, waistdepth, shouldercircumference. NOT present: any bust-point / breast / rib / thoracic column.",
+   "chestbreadth": {
+    "male": 289.4,
+    "female": 269.3,
+    "ratio": 0.9305,
+    "residualAfterStature": 1.0034,
+    "status": "VERIFIED mean from CSV"
+   },
+   "chestdepth": {
+    "male": 253.8,
+    "female": 247.4,
+    "ratio": 0.9746,
+    "residualAfterStature": 1.0511,
+    "status": "VERIFIED mean from CSV"
+   },
+   "chestcircumference": {
+    "male": 1058.7,
+    "female": 946.9,
+    "ratio": 0.8944,
+    "residualAfterStature": 0.9645,
+    "status": "VERIFIED mean from CSV"
+   },
+   "definition": "UNVERIFIED: what these columns measure (landmark level, whether they include breast tissue) is defined in the Measurer's Handbook NATICK/TR-11/017 (http://tools.openlab.psu.edu/publicData/ANSURII-TR11-017.pdf), which has NOT been read in this session.",
+   "decision": "NOT USED for a rib-cage lobe. chestbreadth residual is 1.003 (no narrowing beyond the stature scale is indicated), and none of the chest columns is a skeletal rib-cage dimension. The fallback was used: reduce the medial shift of the shoulder girdle (shoulderGirdleMedialFraction)."
+  },
+  "shoulderGirdleMedialFraction": {
+   "value": 0.6,
+   "status": "UNVERIFIED PLACEHOLDER design choice. Fraction of the ANSUR biacromial / bideltoid residual narrowing that is applied to the shoulder-girdle bones, the arm translation and the soft-tissue shoulder lobe. 1.0 reproduces v2. Lowering it keeps the scapula/arm from sliding into the ribcage but leaves the biacromial breadth wider than the ANSUR ratio."
+  },
+  "compressionRelief": {
+   "enabled": true,
+   "status": "UNVERIFIED PLACEHOLDER design choice. Where the blend field alone already compresses a muscle below its design volume (s^3 c^2), the cross-section shrink is reduced so the final determinant is not pushed below min(design, blend determinant)."
+  },
+  "_changesFromV3": "v4 = v3 + (1) upper-thorax narrowing and sternum shortening of the axial bones (ribs, costal cartilages, sternum), with the medial shoulder girdle, the free soft-tissue field and the blend following, (2) femurs become their own bone groups: proximal femur translated laterally, shaft tilted about the knee, acetabula follow the femoral heads, (3) contact dominance in the soft-tissue blend, restricted to the pelvis and femur groups (a muscle touching them follows them instead of the average of all bone groups), (4) Fascia_lata follows the muscles under it and is pulled slightly tighter, (5) numerical: mirror-symmetric distance-field grid (symmetricGrid). Everything else identical to v3. Ablation results (which feature fixes what): output/v4-ablation.txt.",
+  "upperThoraxNarrowingFactor": {
+   "value": 0.04,
+   "meaning": "x-scale about the midline of ribs, costal cartilages and the other axial bones is multiplied by (1 - value * profile(y)). 0 = v3. Heights are in the ORIGINAL model frame; the profile is 0 below yFrom_m, 1 from yTo_m to yFadeFrom_m, 0 above yFadeTo_m.",
+   "status": "UNVERIFIED PLACEHOLDER (the SIZE of the narrowing). The DIRECTION (female ribcage narrower than male) is supported qualitatively, the magnitude is not. ANSUR II chestbreadth gives no narrowing beyond the stature scale (residual 1.0034, see chestDataCheck).",
+   "citation": "Web search (snippets only, papers not read in full): CT ribcage reconstructions, n=80, adult male ribcages deeper, shorter and wider than female ones, divergence from about age 12 (Sci Rep 2020, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7329879). No study found that gives an UPPER-thorax width ratio, so the magnitude below is a design choice.",
+   "profile": {
+    "yFrom_m": 1.2,
+    "yTo_m": 1.38,
+    "yFadeFrom_m": 1.45,
+    "yFadeTo_m": 1.52,
+    "status": "UNVERIFIED PLACEHOLDER design choice. Heights in the ORIGINAL model (ribs span 1.056-1.447, 1st rib 1.387-1.447, shoulders 1.41, neck 1.52)."
+   },
+   "shoulderGirdleFollowsRibsMedially": {
+    "value": true,
+    "status": "UNVERIFIED PLACEHOLDER design choice: the medial part of scapula and clavicle (where shoulderGirdleBoneRampAbsX is 0) follows the same narrowing so the scapula stays on the ribs; the lateral part keeps the v3 biacromial narrowing."
+   },
+   "softLateralAbsX": {
+    "from": 0.15,
+    "to": 0.21,
+    "status": "UNVERIFIED PLACEHOLDER design choice. In the free soft-tissue field the narrowing weight is 1 for |x| <= from and 0 for |x| >= to, so the narrowing follows the chest wall (ribs reach |x| 0.142) and does not touch the arms or deltoids."
+   }
+  },
+  "sternumShorteningFactor": {
+   "value": 0.03,
+   "meaning": "Vertical compression about the top of the manubrium: points below yTop_m move UP by value*(yTop_m - y) in the original frame (xiphoid tip by about 5 mm at 0.03). Applied to the sternum, costal cartilages and anterior ribs (weight falls to 0 for |x| beyond 0.13 m and for z < 0) and to the free soft-tissue field alike.",
+   "status": "UNVERIFIED PLACEHOLDER (size). Beyond-stature shortening is NOT supported by what was found: proportional sternum measures did not differ and the female ribcage is reported as relatively taller.",
+   "citation": "Web search (snippets only, exact paper not confirmed): CT study of 60 adults, absolute sternum, manubrium and corpus lengths are smaller in women, but ratios of sternal parts to total sternum length did not differ (candidate source https://pmc.ncbi.nlm.nih.gov/articles/PMC6563181, not confirmed). The whole body is already scaled by the stature ratio 0.9273; nothing found says the female sternum is shorter RELATIVE to stature, and the ribcage literature above reports the female ribcage as relatively taller. The factor below is a user-requested design choice.",
+   "yTop_m": 1.404,
+   "profile": {
+    "yFrom_m": 1.15,
+    "yTo_m": 1.24,
+    "fadeAboveTopBy_m": 0.03,
+    "absXFrom_m": 0.03,
+    "absXTo_m": 0.13,
+    "zFrom_m": 0,
+    "zTo_m": 0.04,
+    "status": "UNVERIFIED PLACEHOLDER design choice. Sternum body 1.240-1.359, manubrium 1.350-1.404, xiphoid 1.221-1.244 (original heights)."
+   }
+  },
+  "femurLateralTranslation_m": {
+   "value": 0.004,
+   "meaning": "Lateral translation (metres, applied after the uniform scale) of the proximal femur: head, neck and greater trochanter move as a block; it ramps to 0 down the shaft.",
+   "status": "UNVERIFIED PLACEHOLDER",
+   "citation": "Web search (snippets only, source not confirmed): femoral obliquity is described as greater in women because of the wider pelvis and shorter femora. No bitrochanteric or biacetabular breadth ratio was found; ANSUR II has no such column (see anthropometry._notInDataset).",
+   "rampAboveKnee_m": {
+    "from": 0.12,
+    "to": 0.3,
+    "status": "UNVERIFIED PLACEHOLDER design choice (heights above the knee centre, original frame; the femur spans 0.430-0.884)."
+   }
+  },
+  "femurQAngle_deg": {
+   "value": 1,
+   "meaning": "Coronal-plane tilt of the femoral shaft about the knee centre (head side moves laterally, knee centre and lower leg stay put). Adds to the tilt from femurLateralTranslation_m. About one third of the 2-4 degree female-male Q-angle difference in the literature; the rest is attributed to the wider pelvis.",
+   "status": "UNVERIFIED PLACEHOLDER (the mapping from Q-angle to skeletal femur tilt is an assumption).",
+   "citation": "Web search (snippets only, papers not read in full): Q-angle is about 2-4 degrees larger in women; e.g. 269 men / 257 women, supine 12.7 vs 15.8 deg, standing 13.6 vs 17.0 deg (https://pubmed.ncbi.nlm.nih.gov/1558251); 233 men / 267 women, 14.1 vs 17.35 deg (https://pmc.ncbi.nlm.nih.gov/articles/PMC6564690); review https://pmc.ncbi.nlm.nih.gov/articles/PMC9974941. Q-angle is measured ASIS-patella-tibial tubercle; it is not the same quantity as the femoral shaft obliquity changed here.",
+   "rampAboveKnee_m": {
+    "from": 0.06,
+    "to": 0.2,
+    "status": "UNVERIFIED PLACEHOLDER design choice: the distal 0.06 m of the femur (condyles) is not rotated so the knee joint is unchanged."
+   }
+  },
+  "acetabulumFollowsFemoralHead": {
+   "value": true,
+   "meaning": "The pelvic bones (Hip_bone, Acetabular_labrum, ...) shift laterally by the displacement of the femoral head, weighted by a(|x|)=smoothstep(absXFrom_m, absXTo_m, |x|) (0 at the pubic symphysis and sacrum) and b(y)=1-smoothstep(yFrom_m, yTo_m, y) (0 at the iliac crest). Keeps the hip joint closed.",
+   "absXFrom_m": 0.02,
+   "absXTo_m": 0.07,
+   "yFrom_m": 0.87,
+   "yTo_m": 0.96,
+   "status": "UNVERIFIED PLACEHOLDER design choice. The pubic rami and ischium between the symphysis and the acetabulum are stretched laterally by this field (strain reported in the v4 build report)."
+  },
+  "contactDominance": {
+   "enabled": true,
+   "delta0_m": 0.005,
+   "delta1_m": 0.02,
+   "meaning": "In the soft-tissue blend, for a vertex near the pelvis or a femur (bone groups listed in groups), every group whose distance exceeds the distance to the nearest listed group by more than delta0_m is faded out, up to delta1_m where it is excluded, in proportion to how close the vertex is to that listed bone (strength 1 within boneBlend.D0_m, 0 beyond boneBlend.D1_m). In v3 all groups within D1 were averaged, so a muscle lying on the ilium was still pulled by the unwidened axial fields: diagnostics showed gluteus medius moving 1.5 mm medially relative to the bone it touches. Restricted to the pelvis and femurs because applying it to every group sharpened the blend near the axilla (lowest Jacobian determinant 0.50 and 2.3 mm of left/right asymmetry in the ablation); the rib muscles are fixed by the upper-thorax narrowing instead.",
+   "status": "UNVERIFIED PLACEHOLDER design choice.",
+   "groups": [
+    "pelvis",
+    "femurL",
+    "femurR"
+   ],
+   "_tuning": "Band 0.010/0.030 m (first choice) left obturator internus at 7-10 percent inside bone; narrowing to 0.005/0.020 gave 2-5 percent and gluteus medius 4.8/7.4 percent (v3 16.7/20.5, original 8.7/8.9); 0.003/0.012 was marginally better still but a sharper blend."
+  },
+  "fasciaExtraShrink": {
+   "value": 0.1,
+   "meaning": "Fascia_lata first moves like the muscle vertices under it: Gaussian-kernel mean (sigma followSigma_m, radius followRadius_m) of their displacement beyond the uniform scale, with full weight when the nearest muscle vertex is within followFullWithin_m and none at followRadius_m. This value is the EXTRA fraction of that same adjustment applied on top (0 = just follow the muscles, 0.2 = 20 percent more inward). A first version that used nearest-vertex weights and a normal-direction gap crumpled the sheet (edge length ratios 0.18-20) and was replaced.",
+   "status": "UNVERIFIED PLACEHOLDER design choice (the fraction).",
+   "nodes": [
+    "^Fascia_lata\\.[lr]"
+   ],
+   "followRadius_m": 0.03,
+   "followFullWithin_m": 0.012,
+   "muscleHeightLimitOriginalY_m": 1.12,
+   "followSigma_m": 0.012,
+   "_tuning": "Sweep 0/0.1/0.2/0.3: following the muscles alone already removes the gap growth (median +0.1 mm vs +1-2 mm in v3); each +0.1 of extra shrink adds about 0.15-0.2 mm of tightening but raises the share of fascia vertices that sink behind the muscle surface (2.8 percent original; 3.1 / 3.6 / 4.0 / 4.6 percent). 0.1 chosen. Narrower kernels (sigma 4-6 mm) did not reduce the mid-thigh overhang and distorted the sheet."
+  }
+ },
+ "v5": {
+  "_STATUS": "PLACEHOLDER - pending doctor/anatomist validation",
+  "_WARNING": "The ANSUR means below are computed from the real dataset; everything marked UNVERIFIED PLACEHOLDER is a design choice or an assumption and is not an anatomical measurement.",
+  "_design": "One consistent set. (1) Uniform stature scale s about the floor for the whole body. (2) Only RESIDUAL breadth changes on top of it = (female/male ratio)/s, so stature is never double counted. (3) SOFT TISSUE gets the hip-breadth (hipbreadth) and bideltoid residuals; BONES get uniform s only, except the pelvic bones (bicristal residual, flare above the hip joint) and the shoulder girdle (biacromial residual). Arm bones move rigidly with the shoulder joint (translation only), so no long bone is tapered or sheared. (4) Soft tissue touching a bone follows that bone; away from bone it follows the free soft-tissue field (blend by distance to each bone group). (5) Muscle cross-section from Janssen 2000 as in v1.",
+  "midlineX": 0,
+  "anthropometry": {
+   "stature_mm": {
+    "male": 1756.2,
+    "female": 1628.5,
+    "maleSD": 68.6,
+    "femaleSD": 64.2,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "stature",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "uniform scale s"
+   },
+   "biacromial_breadth_mm": {
+    "male": 415.7,
+    "female": 365.3,
+    "maleSD": 19.2,
+    "femaleSD": 18.3,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "biacromialbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "shoulder-girdle BONES (scapula, clavicle); acromion-to-acromion, treated as a bone landmark (inferred from the name; handbook definition TR-11/017 not read)"
+   },
+   "bideltoid_breadth_mm": {
+    "male": 510.4,
+    "female": 450.3,
+    "maleSD": 32.5,
+    "femaleSD": 28.7,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "bideltoidbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "shoulder SOFT TISSUE (deltoid level); soft-tissue breadth by name"
+   },
+   "hip_breadth_mm": {
+    "male": 345.7,
+    "female": 353.8,
+    "maleSD": 24.2,
+    "femaleSD": 26.7,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "hipbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "hip SOFT TISSUE; standing maximum breadth, includes soft tissue by name"
+   },
+   "bicristal_breadth_mm": {
+    "male": 275.4,
+    "female": 273.3,
+    "maleSD": 17.5,
+    "femaleSD": 22.3,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "bicristalbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "PELVIC BONES flare at the iliac crest level; iliocristale-to-iliocristale, treated as a bone landmark (inferred from the name)"
+   },
+   "chest_breadth_mm": {
+    "male": 289.4,
+    "female": 269.3,
+    "maleSD": 18.3,
+    "femaleSD": 18.6,
+    "nMale": 4082,
+    "nFemale": 1986,
+    "ansurColumn": "chestbreadth",
+    "citation": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+    "status": "VERIFIED (computed from the CSV columns named here)",
+    "usedFor": "NOT USED as a lobe: female/male ratio 0.9305 equals s within 0.4 percent, so no extra thoracic narrowing is applied"
+   },
+   "_notInDataset": "No separate bitrochanteric/skeletal hip breadth exists among the 108 columns (searched names for troch/crist/ilia/pelv/hip). bicristalbreadth is the only pelvic bone-landmark breadth."
+  },
+  "muscle": {
+   "_source": "Janssen I, Heymsfield SB, Wang ZM, Ross R. J Appl Physiol 2000;89:81-88, PMID 10904038.",
+   "femaleToMaleMuscleMassRatio": {
+    "upperBody": 0.6,
+    "lowerBody": 0.67,
+    "status": "SOURCE VERIFIED against the abstract (sex difference 40 percent upper body, 33 percent lower body). ASSUMPTION: difference is relative to men."
+   },
+   "_derivation": "residual linear factor = sqrt(r/s)/s with s now from the real ANSUR stature ratio. Assumes geometric similarity of muscle length with stature. UNVERIFIED PLACEHOLDER approximation.",
+   "blendLowerToUpperWorldY": [
+    0.95,
+    1.15
+   ],
+   "noChangeAboveWorldY": [
+    1.45,
+    1.52
+   ],
+   "crossSectionEndTaper": true,
+   "muscleMaterials": [
+    "Muscles.001",
+    "Tendon.001"
+   ],
+   "_status_design": "UNVERIFIED PLACEHOLDER (blend heights, head cut-off, end taper are design choices)",
+   "skipCrossSectionIfPerpRadius95_m": {
+    "smoothFrom": 0.05,
+    "smoothTo": 0.07,
+    "status": "UNVERIFIED PLACEHOLDER design choice. Wrap-around or sheet muscles (95th-percentile distance from the long axis above ~60 mm: abdominal obliques, diaphragm, intercostals, serratus anterior, gluteus maximus, latissimus) are NOT shrunk about an axis, because shrinking toward a distant axis moves their surface off the bone. They keep only the uniform stature scale and the soft-tissue field."
+   }
+  },
+  "landmarksWorldY": {
+   "_note": "Heights (m) in the ORIGINAL male model world space, read from this model meshes (Hip_bone top y=1.012, AC joint y 1.41-1.42, femoral head level ~0.84). Not anthropometric data. UNVERIFIED PLACEHOLDER.",
+   "knee": 0.45,
+   "hip": 0.84,
+   "waist": 1.1,
+   "shoulder": 1.41,
+   "neck": 1.52,
+   "iliacCrest": 1.01,
+   "aboveCrest": 1.1,
+   "_softHipLobe": "Soft-tissue hip lobe profile: smoothstep(knee,hip) x (1 - smoothstep(iliacCrest,waist)), i.e. a plateau between hip and iliac crest so the muscle covering the flared ilium (gluteus medius) moves out with the bone. UNVERIFIED PLACEHOLDER design choice (first version faded right after the hip level and left gluteus medius inside the flared ilium: inside-bone fraction 8.9 to 20.5 percent)."
+  },
+  "hipLateralFalloffAbsX": {
+   "_note": "NOT USED in the final v2 (replaced by armFollow proximity weighting). Kept for the record.",
+   "full": 0.19,
+   "zero": 0.23
+  },
+  "shoulderSoftLateralAbsX": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. Soft-tissue shoulder narrowing weight 0 for |X|<=zero, 1 for |X|>=full, so chest/back soft tissue near the midline is not narrowed.",
+   "zero": 0.1,
+   "full": 0.16
+  },
+  "boneBlend": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. Soft tissue within D0 of a bone group follows that group completely; beyond D1 it follows the free soft-tissue field. Distance by exact Euclidean transform on a 5 mm voxel grid of that group bone vertices.",
+   "D0_m": 0.005,
+   "D1_m": 0.08,
+   "voxel_m": 0.005,
+   "symmetricGrid": true,
+   "_symmetricGrid": "UNVERIFIED PLACEHOLDER design choice (numerical): distance-field grid centred on x=0 with nearest-node assignment, so left/right bones give mirrored fields. false reproduces v3 (floor assignment on an off-centre grid)."
+  },
+  "contactAnchoring": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice (same as v1). Muscle vertices within zero_m of bone keep their place under the cross-section shrink; full weight beyond full_m.",
+   "zero_m": 0.0005,
+   "full_m": 0.006
+  },
+  "boneGroups": {
+   "_note": "Name patterns (original glTF mesh names). Side comes from the .l/.r suffix. Everything else bone-material (and Teeth) is the axial group = uniform scale only. UNVERIFIED PLACEHOLDER classification.",
+   "arm": [
+    "^(Humerus|Radius|Ulna|Scaphoid_bone|Lunate_bone|Triquetrum_bone|Pisiform_bone|Trapezium_bone|Trapezoid_bone|Capitate_bone|Hamate_bone)\\.[lr]",
+    "metacarpal_bone\\.[lr]",
+    "^(Proximal|Middle|Distal)_phalanx_of_\\w+_finger\\.[lr]"
+   ],
+   "girdle": [
+    "^(Scapula|Clavicle|Glenoid_labrum|Articular_disc_of_acromioclavicular_joint)\\.[lr]"
+   ],
+   "pelvis": [
+    "^(Hip_bone|Acetabular_labrum|Triradiate_cartilage|Pubic_symphysis|Interpubic_disc)\\.[lr]",
+    "^(Sacrum|Coccyx)(_|\\.)"
+   ],
+   "armHeadSampleDepth_m": 0.03,
+   "femur": [
+    "^Femur\\.[lr]"
+   ]
+  },
+  "armFollow": {
+   "fadeBelowLowestArmBone_m": 0.05,
+   "ratioFrom": 0.35,
+   "ratioTo": 0.65,
+   "status": "UNVERIFIED PLACEHOLDER design choice. Free soft tissue (not touching any bone) moves with the arm-bone translation when it is closer to the arm bones than to the pelvis/axial skeleton: weight = 1 - smoothstep(ratioFrom, ratioTo, d_arm/(d_arm+d_body)), between the lowest arm bone height and the neck. The same weight switches off the hip and shoulder soft-tissue lobes. Replaces the lateral falloff used in v1. Also limited to within maxDistFrom_m..maxDistTo_m of an arm bone (UNVERIFIED PLACEHOLDER).",
+   "maxDistFrom_m": 0.04,
+   "maxDistTo_m": 0.08
+  },
+  "shoulderGirdleBoneRampAbsX": {
+   "_note": "UNVERIFIED PLACEHOLDER design choice. The biacromial narrowing of scapula/clavicle is 0 at |X|<=zero (medial scapula and sternoclavicular end stay on the ribcage) and full at |X|>=full (glenoid, acromion). Without this ramp the whole scapula slid medially into the muscles lying on the ribs (subscapularis inside-bone fraction rose from 2.7 to 29 percent).",
+   "zero": 0.06,
+   "full": 0.16
+  },
+  "_changesFromV2": "v3 = v2 + (1) shoulderGirdleMedialFraction (less medial shift of shoulder girdle and arms), (2) compressionRelief (the muscle cross-section shrink gives way where the field already compresses), see keys below. Everything else identical to v2.",
+  "chestDataCheck": {
+   "_source": "ANSUR II public release, files ANSUR_II_MALE_Public.csv (n=4082, sha256 0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64) and ANSUR_II_FEMALE_Public.csv (n=1986, sha256 ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a), downloaded 2026-10-21 from https://tools.openlab.psu.edu/publicData/ (OPEN Design Lab, Penn State, which states they are the publicly available data files as originally published); report: Gordon CC et al., NATICK/TR-15/007 (2014). Mean computed by scripts/ansur.cjs over all rows, mm.",
+   "columnsPresentInDataset": "chestbreadth, chestdepth, chestcircumference, chestheight, waistbreadth, waistdepth, shouldercircumference. NOT present: any bust-point / breast / rib / thoracic column.",
+   "chestbreadth": {
+    "male": 289.4,
+    "female": 269.3,
+    "ratio": 0.9305,
+    "residualAfterStature": 1.0034,
+    "status": "VERIFIED mean from CSV"
+   },
+   "chestdepth": {
+    "male": 253.8,
+    "female": 247.4,
+    "ratio": 0.9746,
+    "residualAfterStature": 1.0511,
+    "status": "VERIFIED mean from CSV"
+   },
+   "chestcircumference": {
+    "male": 1058.7,
+    "female": 946.9,
+    "ratio": 0.8944,
+    "residualAfterStature": 0.9645,
+    "status": "VERIFIED mean from CSV"
+   },
+   "definition": "UNVERIFIED: what these columns measure (landmark level, whether they include breast tissue) is defined in the Measurer's Handbook NATICK/TR-11/017 (http://tools.openlab.psu.edu/publicData/ANSURII-TR11-017.pdf), which has NOT been read in this session.",
+   "decision": "NOT USED for a rib-cage lobe. chestbreadth residual is 1.003 (no narrowing beyond the stature scale is indicated), and none of the chest columns is a skeletal rib-cage dimension. The fallback was used: reduce the medial shift of the shoulder girdle (shoulderGirdleMedialFraction)."
+  },
+  "shoulderGirdleMedialFraction": {
+   "value": 0.6,
+   "status": "UNVERIFIED PLACEHOLDER design choice. Fraction of the ANSUR biacromial / bideltoid residual narrowing that is applied to the shoulder-girdle bones, the arm translation and the soft-tissue shoulder lobe. 1.0 reproduces v2. Lowering it keeps the scapula/arm from sliding into the ribcage but leaves the biacromial breadth wider than the ANSUR ratio."
+  },
+  "compressionRelief": {
+   "enabled": true,
+   "status": "UNVERIFIED PLACEHOLDER design choice. Where the blend field alone already compresses a muscle below its design volume (s^3 c^2), the cross-section shrink is reduced so the final determinant is not pushed below min(design, blend determinant)."
+  },
+  "_changesFromV3": "v4 = v3 + (1) upper-thorax narrowing and sternum shortening of the axial bones (ribs, costal cartilages, sternum), with the medial shoulder girdle, the free soft-tissue field and the blend following, (2) femurs become their own bone groups: proximal femur translated laterally, shaft tilted about the knee, acetabula follow the femoral heads, (3) contact dominance in the soft-tissue blend, restricted to the pelvis and femur groups (a muscle touching them follows them instead of the average of all bone groups), (4) Fascia_lata follows the muscles under it and is pulled slightly tighter, (5) numerical: mirror-symmetric distance-field grid (symmetricGrid). Everything else identical to v3. Ablation results (which feature fixes what): output/v4-ablation.txt.",
+  "upperThoraxNarrowingFactor": {
+   "value": 0.04,
+   "meaning": "x-scale about the midline of ribs, costal cartilages and the other axial bones is multiplied by (1 - value * profile(y)). 0 = v3. Heights are in the ORIGINAL model frame; the profile is 0 below yFrom_m, 1 from yTo_m to yFadeFrom_m, 0 above yFadeTo_m.",
+   "status": "UNVERIFIED PLACEHOLDER (the SIZE of the narrowing). The DIRECTION (female ribcage narrower than male) is supported qualitatively, the magnitude is not. ANSUR II chestbreadth gives no narrowing beyond the stature scale (residual 1.0034, see chestDataCheck).",
+   "citation": "Web search (snippets only, papers not read in full): CT ribcage reconstructions, n=80, adult male ribcages deeper, shorter and wider than female ones, divergence from about age 12 (Sci Rep 2020, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7329879). No study found that gives an UPPER-thorax width ratio, so the magnitude below is a design choice.",
+   "profile": {
+    "yFrom_m": 1.2,
+    "yTo_m": 1.38,
+    "yFadeFrom_m": 1.45,
+    "yFadeTo_m": 1.52,
+    "status": "UNVERIFIED PLACEHOLDER design choice. Heights in the ORIGINAL model (ribs span 1.056-1.447, 1st rib 1.387-1.447, shoulders 1.41, neck 1.52)."
+   },
+   "shoulderGirdleFollowsRibsMedially": {
+    "value": true,
+    "status": "UNVERIFIED PLACEHOLDER design choice: the medial part of scapula and clavicle (where shoulderGirdleBoneRampAbsX is 0) follows the same narrowing so the scapula stays on the ribs; the lateral part keeps the v3 biacromial narrowing."
+   },
+   "softLateralAbsX": {
+    "from": 0.15,
+    "to": 0.21,
+    "status": "UNVERIFIED PLACEHOLDER design choice. In the free soft-tissue field the narrowing weight is 1 for |x| <= from and 0 for |x| >= to, so the narrowing follows the chest wall (ribs reach |x| 0.142) and does not touch the arms or deltoids."
+   }
+  },
+  "sternumShorteningFactor": {
+   "value": 0.03,
+   "meaning": "Vertical compression about the top of the manubrium: points below yTop_m move UP by value*(yTop_m - y) in the original frame (xiphoid tip by about 5 mm at 0.03). Applied to the sternum, costal cartilages and anterior ribs (weight falls to 0 for |x| beyond 0.13 m and for z < 0) and to the free soft-tissue field alike.",
+   "status": "UNVERIFIED PLACEHOLDER (size). Beyond-stature shortening is NOT supported by what was found: proportional sternum measures did not differ and the female ribcage is reported as relatively taller.",
+   "citation": "Web search (snippets only, exact paper not confirmed): CT study of 60 adults, absolute sternum, manubrium and corpus lengths are smaller in women, but ratios of sternal parts to total sternum length did not differ (candidate source https://pmc.ncbi.nlm.nih.gov/articles/PMC6563181, not confirmed). The whole body is already scaled by the stature ratio 0.9273; nothing found says the female sternum is shorter RELATIVE to stature, and the ribcage literature above reports the female ribcage as relatively taller. The factor below is a user-requested design choice.",
+   "yTop_m": 1.404,
+   "profile": {
+    "yFrom_m": 1.15,
+    "yTo_m": 1.24,
+    "fadeAboveTopBy_m": 0.03,
+    "absXFrom_m": 0.03,
+    "absXTo_m": 0.13,
+    "zFrom_m": 0,
+    "zTo_m": 0.04,
+    "status": "UNVERIFIED PLACEHOLDER design choice. Sternum body 1.240-1.359, manubrium 1.350-1.404, xiphoid 1.221-1.244 (original heights)."
+   }
+  },
+  "femurLateralTranslation_m": {
+   "value": 0.004,
+   "meaning": "Lateral translation (metres, applied after the uniform scale) of the proximal femur: head, neck and greater trochanter move as a block; it ramps to 0 down the shaft.",
+   "status": "UNVERIFIED PLACEHOLDER",
+   "citation": "Web search (snippets only, source not confirmed): femoral obliquity is described as greater in women because of the wider pelvis and shorter femora. No bitrochanteric or biacetabular breadth ratio was found; ANSUR II has no such column (see anthropometry._notInDataset).",
+   "rampAboveKnee_m": {
+    "from": 0.12,
+    "to": 0.3,
+    "status": "UNVERIFIED PLACEHOLDER design choice (heights above the knee centre, original frame; the femur spans 0.430-0.884)."
+   }
+  },
+  "femurQAngle_deg": {
+   "value": 1,
+   "meaning": "Coronal-plane tilt of the femoral shaft about the knee centre (head side moves laterally, knee centre and lower leg stay put). Adds to the tilt from femurLateralTranslation_m. About one third of the 2-4 degree female-male Q-angle difference in the literature; the rest is attributed to the wider pelvis.",
+   "status": "UNVERIFIED PLACEHOLDER (the mapping from Q-angle to skeletal femur tilt is an assumption).",
+   "citation": "Web search (snippets only, papers not read in full): Q-angle is about 2-4 degrees larger in women; e.g. 269 men / 257 women, supine 12.7 vs 15.8 deg, standing 13.6 vs 17.0 deg (https://pubmed.ncbi.nlm.nih.gov/1558251); 233 men / 267 women, 14.1 vs 17.35 deg (https://pmc.ncbi.nlm.nih.gov/articles/PMC6564690); review https://pmc.ncbi.nlm.nih.gov/articles/PMC9974941. Q-angle is measured ASIS-patella-tibial tubercle; it is not the same quantity as the femoral shaft obliquity changed here.",
+   "rampAboveKnee_m": {
+    "from": 0.06,
+    "to": 0.2,
+    "status": "UNVERIFIED PLACEHOLDER design choice: the distal 0.06 m of the femur (condyles) is not rotated so the knee joint is unchanged."
+   }
+  },
+  "acetabulumFollowsFemoralHead": {
+   "value": true,
+   "meaning": "The pelvic bones (Hip_bone, Acetabular_labrum, ...) shift laterally by the displacement of the femoral head, weighted by a(|x|)=smoothstep(absXFrom_m, absXTo_m, |x|) (0 at the pubic symphysis and sacrum) and b(y)=1-smoothstep(yFrom_m, yTo_m, y) (0 at the iliac crest). Keeps the hip joint closed.",
+   "absXFrom_m": 0.02,
+   "absXTo_m": 0.07,
+   "yFrom_m": 0.87,
+   "yTo_m": 0.96,
+   "status": "UNVERIFIED PLACEHOLDER design choice. The pubic rami and ischium between the symphysis and the acetabulum are stretched laterally by this field (strain reported in the v4 build report)."
+  },
+  "contactDominance": {
+   "enabled": true,
+   "delta0_m": 0.005,
+   "delta1_m": 0.02,
+   "meaning": "In the soft-tissue blend, for a vertex near the pelvis or a femur (bone groups listed in groups), every group whose distance exceeds the distance to the nearest listed group by more than delta0_m is faded out, up to delta1_m where it is excluded, in proportion to how close the vertex is to that listed bone (strength 1 within boneBlend.D0_m, 0 beyond boneBlend.D1_m). In v3 all groups within D1 were averaged, so a muscle lying on the ilium was still pulled by the unwidened axial fields: diagnostics showed gluteus medius moving 1.5 mm medially relative to the bone it touches. Restricted to the pelvis and femurs because applying it to every group sharpened the blend near the axilla (lowest Jacobian determinant 0.50 and 2.3 mm of left/right asymmetry in the ablation); the rib muscles are fixed by the upper-thorax narrowing instead.",
+   "status": "UNVERIFIED PLACEHOLDER design choice.",
+   "groups": [
+    "pelvis",
+    "femurL",
+    "femurR"
+   ],
+   "_tuning": "Band 0.010/0.030 m (first choice) left obturator internus at 7-10 percent inside bone; narrowing to 0.005/0.020 gave 2-5 percent and gluteus medius 4.8/7.4 percent (v3 16.7/20.5, original 8.7/8.9); 0.003/0.012 was marginally better still but a sharper blend."
+  },
+  "fasciaExtraShrink": {
+   "value": 0.1,
+   "meaning": "Fascia_lata first moves like the muscle vertices under it: Gaussian-kernel mean (sigma followSigma_m, radius followRadius_m) of their displacement beyond the uniform scale, with full weight when the nearest muscle vertex is within followFullWithin_m and none at followRadius_m. This value is the EXTRA fraction of that same adjustment applied on top (0 = just follow the muscles, 0.2 = 20 percent more inward). A first version that used nearest-vertex weights and a normal-direction gap crumpled the sheet (edge length ratios 0.18-20) and was replaced.",
+   "status": "UNVERIFIED PLACEHOLDER design choice (the fraction).",
+   "nodes": [
+    "^Fascia_lata\\.[lr]"
+   ],
+   "followRadius_m": 0.03,
+   "followFullWithin_m": 0.012,
+   "muscleHeightLimitOriginalY_m": 1.12,
+   "followSigma_m": 0.012,
+   "_tuning": "Sweep 0/0.1/0.2/0.3: following the muscles alone already removes the gap growth (median +0.1 mm vs +1-2 mm in v3); each +0.1 of extra shrink adds about 0.15-0.2 mm of tightening but raises the share of fascia vertices that sink behind the muscle surface (2.8 percent original; 3.1 / 3.6 / 4.0 / 4.6 percent). 0.1 chosen. Narrower kernels (sigma 4-6 mm) did not reduce the mid-thigh overhang and distorted the sheet."
+  },
+  "_changesFromV4": "v5 = v4 + a soft-tissue contour field (waist, hip/buttock, upper thigh, neck) derived from ANSUR II, with a bone-proximity anchor and a hard non-penetration constraint against the (unchanged) v4 bones. Bones identical to v4.",
+  "measurementLevels_m": {
+   "_note": "Heights in the ORIGINAL (male) frame; the female models are cut at s x height. Chosen from the male mesh cross-section profile (scripts/sections.cjs --profile) and checked against ANSUR II landmark heights scaled to the model (omphalion 1.03, buttock 0.86, crotch 0.82, cervicale 1.48). Which body level each ANSUR circumference was measured at was NOT verified (handbook TR-11/017 not read). UNVERIFIED PLACEHOLDER.",
+   "waist": {
+    "y": 1.04,
+    "region": "trunk",
+    "ansur": "waistbreadth / waistdepth / waistcircumference",
+    "note": "narrowest trunk breadth of the male mesh"
+   },
+   "hip": {
+    "y": 0.89,
+    "region": "trunk",
+    "ansur": "hipbreadth / buttockdepth / buttockcircumference",
+    "note": "widest trunk breadth of the male mesh"
+   },
+   "chest": {
+    "y": 1.28,
+    "region": "trunk",
+    "ansur": "chestbreadth / chestdepth (monitor only)",
+    "note": "deepest trunk section of the male mesh"
+   },
+   "upperThigh": {
+    "y": 0.76,
+    "region": "leftthigh",
+    "ansur": "thighcircumference",
+    "note": "below the crotch, left leg only"
+   },
+   "lowerThigh": {
+    "y": 0.55,
+    "region": "leftthigh",
+    "ansur": "lowerthighcircumference (monitor)",
+    "note": "above the knee, left leg only"
+   },
+   "neck": {
+    "y": 1.47,
+    "region": "neck",
+    "ansur": "neckcircumference",
+    "note": "thyroid-cartilage (Adam's apple) level of the male mesh. y=1.50 (narrowest breadth) was rejected: its front outline is the platysma at the chin, 4 mm from the mandible, which cannot move. The ANSUR measurement level itself is UNVERIFIED."
+   }
+  },
+  "ansurTargetsV5": {
+   "_source": "ANSUR II public release (same files and hashes as v2.anthropometry), means computed by scripts/ansur5.cjs into data/ansur-v5.json; columns named here; what each column measures (landmark level, whether it includes subcutaneous fat) is inferred from the column name only, the Measurer's Handbook NATICK/TR-11/017 was not read",
+   "_status": "VERIFIED means / ratios (computed); level and fat content of each measure UNVERIFIED",
+   "femaleMaleRatio": {
+    "waistbreadth": 0.9187,
+    "waistdepth": 0.8959,
+    "waistcircumference": 0.9153,
+    "hipbreadth": 1.0234,
+    "buttockdepth": 0.9474,
+    "buttockcircumference": 1.0017,
+    "thighcircumference": 0.9856,
+    "lowerthighcircumference": 0.979,
+    "neckcircumference": 0.8294,
+    "neckcircumferencebase": 0.854,
+    "chestcircumference": 0.8944,
+    "chestbreadth": 0.9305,
+    "chestdepth": 0.9746
+   },
+   "waistToHip": {
+    "circumference": {
+     "ratioOfMeans": 0.9137,
+     "perSubject": 0.9144,
+     "male": 0.9226,
+     "female": 0.843
+    },
+    "breadth": {
+     "ratioOfMeans": 0.8976,
+     "perSubject": 0.8982,
+     "male": 0.9442,
+     "female": 0.8475
+    },
+    "note": "target = female/male ratio of the waist-to-hip ratio; applied to the male MESH ratio (muscle/fascia layer), because ANSUR measures the body surface"
+   },
+   "shoulderSlope": {
+    "decision": "NOT APPLIED. The data do not support a softer slope: proxy = atan((cervicaleheight - acromialheight) / (biacromialbreadth/2)); male 20.16 deg, female 18.26 deg (female LESS sloped by 1.90 deg, Cohen d -0.56); cervicale-to-acromion drop ratio 0.7911 (0.8532 after stature). The shoulders stay as in v4.",
+    "status": "VERIFIED (computed); proxy definition is mine"
+   }
+  },
+  "contour": {
+   "_meaning": "Soft-tissue only (all non-bone materials), applied on top of the v4 position. Radial scaling in the horizontal plane: trunk about the spinal axis (x=0, z of the vertebral centroid), each thigh about its femur axis, neck about the spinal axis, with a smooth height profile (knots, linear-in-smoothstep), an anchor to bone (weight 0 at bone contact, 1 beyond anchor.Db1_m) and exclusion of arm tissue (the v4 arm-follow weight). Values are fractional changes of the v4 radius (positive = outward). Wrap-around trunk muscles are NOT shrunk about their own long axis by this field.",
+   "spineAxis": {
+    "regex": "^([TLC]d+|Atlas|Axis|Vertebra|Sacrum|Coccyx)",
+    "binHeight_m": 0.01,
+    "absXMax_m": 0.04,
+    "status": "UNVERIFIED PLACEHOLDER (z of the posterior-midline bone centroid per 1 cm of height, original frame)"
+   },
+   "anchor": {
+    "Db0_m": 0.006,
+    "Db1_m": 0.022,
+    "status": "UNVERIFIED PLACEHOLDER design choice: soft tissue closer than Db0 to ANY bone does not move relative to v4; full effect beyond Db1. This is the soft part of the non-penetration rule."
+   },
+   "trunk": {
+    "handoffToThigh_yo": {
+     "from": 0.78,
+     "to": 0.86,
+     "status": "UNVERIFIED PLACEHOLDER"
+    },
+    "breadthKnots": [
+     [
+      0.78,
+      0
+     ],
+     [
+      0.84,
+      0.0276
+     ],
+     [
+      0.9,
+      0.0276
+     ],
+     [
+      0.97,
+      0
+     ],
+     [
+      1.04,
+      -0.0336
+     ],
+     [
+      1.22,
+      0
+     ]
+    ],
+    "depthKnots": [
+     [
+      0.78,
+      0
+     ],
+     [
+      0.84,
+      0.0217
+     ],
+     [
+      0.9,
+      0.0217
+     ],
+     [
+      0.97,
+      0
+     ],
+     [
+      1.04,
+      -0.0339
+     ],
+     [
+      1.2,
+      0
+     ]
+    ],
+    "derivation": "knot value = ANSUR female/male ratio / (v4 female/male ratio measured on the mesh at that level) - 1. Hip breadth 1.0234/0.9959-1=+0.0276; buttock depth 0.9474/0.9273-1=+0.0217; waist breadth 0.9187/0.9506-1=-0.0336; waist depth 0.8959/0.9273-1=-0.0339. Heights are original-frame metres (profile heights read from the male mesh: hip widest 0.89, waist narrowest 1.04). Intermediate knots (0.84/0.97/1.22) are UNVERIFIED PLACEHOLDER.",
+    "gain": 1
+   },
+   "thigh": {
+    "knots": [
+     [
+      0.46,
+      0
+     ],
+     [
+      0.55,
+      0.067
+     ],
+     [
+      0.76,
+      0.0277
+     ],
+     [
+      0.86,
+      0.0277
+     ]
+    ],
+    "derivation": "upper thigh: ANSUR thighcircumference 0.9856 / v4 mesh perimeter ratio 0.9590 - 1 = +0.0277; lower thigh: lowerthighcircumference 0.979 / 0.9176 - 1 = +0.067 at y 0.55; 0 at the knee (0.46). Intermediate shape UNVERIFIED PLACEHOLDER.",
+    "gain": 1
+   },
+   "neck": {
+    "knots": [
+     [
+      1.41,
+      0
+     ],
+     [
+      1.45,
+      -0.0895
+     ],
+     [
+      1.5,
+      -0.0895
+     ],
+     [
+      1.56,
+      0
+     ]
+    ],
+    "xFalloffAbsX_m": {
+     "from": 0.045,
+     "to": 0.085
+    },
+    "derivation": "ANSUR neckcircumference 0.8294 / v4 mesh perimeter ratio 0.9109 (measured at y 1.47, the thyroid-cartilage level of the male mesh) - 1 = -0.0895. Heights UNVERIFIED PLACEHOLDER. x falloff keeps the trapezius out of it.",
+    "gain": 1,
+    "anchor": {
+     "Db0_m": 0.006,
+     "Db1_m": 0.03,
+     "status": "UNVERIFIED PLACEHOLDER: the neck is only about 90 mm wide, so it uses its own anchor band"
+    },
+    "depthShare": 0.5,
+    "depthShare_status": "UNVERIFIED PLACEHOLDER. Share of the radial neck factor applied in depth (z). The anterior neck lies right in front of the hyoid and thyroid cartilage (rigid in this model), so a full radial depth change compresses the thin anterior sheets strongly. Sweep at the thyroid-cartilage level (y 1.47), v4 ratio 0.911, target 0.829: share 1.0 -> 0.865 (lowest determinant 0.40), 0.5 -> 0.874 (0.48), 0.5 with gain 1.3 -> 0.863 (0.41). The target is NOT reached: a muscle-only neck cannot be compressed that far, and the ANSUR circumference includes skin and fat."
+   },
+   "nonPenetration": {
+    "enabled": true,
+    "searchRadius_m": 0.015,
+    "minMovedMm": 0.1,
+    "status": "Hard constraint applied after the field: for each soft vertex that moved by more than minMovedMm relative to v4 and has a bone vertex within searchRadius_m (nearest in the ORIGINAL geometry), the signed distance to that bone vertex tangent plane may not fall below min(s x original distance, v4 distance, 0); if it would, the vertex is pushed out along the bone normal. UNVERIFIED PLACEHOLDER (same vertex-normal approximation as the inside-bone metric).",
+    "skipFascia": true,
+    "skipFascia_note": "Fascia_lata is excluded from the hard pass: with it included 546 fascia vertices were pushed by up to 2.5 mm one by one and 0.46 percent of its edges ended more than 15 percent stretched or compressed (v4: 0.02 percent)."
+   },
+   "trunkMusclesNoLongAxisShrink": {
+    "regex": [
+     "^(External_abdominal_oblique|Internal_abdominal_oblique|Transversus_abdominis|Rectus_abdominis|Pyramidalis|External_intercostal|Internal_intercosatlis|Internal_intercostal|Innermost_intercostal|Diaphragm|Serratus_anterior|Serratus_posterior)"
+    ],
+    "status": "UNVERIFIED PLACEHOLDER classification. These muscles get NO cross-section shrink about their own long axis in v5 (they only follow the radial contour field); in v4 the obliques, transversus, intercostals, diaphragm and serratus were already skipped by the wrap-around rule, Rectus_abdominis and Pyramidalis were not."
+   },
+   "_calibration": "Calibration order (scripts/sections.cjs + scripts/v5-targets.cjs on the written files): knots from ANSUR/v4 ratios (gain 1) gave waist breadth +2.4% off target because the external oblique at the waist lies 21 mm from the 11th rib and the first anchor (0.008/0.045 m) let only 60 percent of the field through; shortening it to 0.006/0.022 m brought all trunk and thigh targets within 0.7 percent. Gains stay 1.0. The neck was calibrated separately (see neck.depthShare_status)."
+  }
+ }
+}

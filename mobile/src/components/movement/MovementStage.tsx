@@ -13,7 +13,7 @@ import { useT } from '../../store/settings';
 import { gradients } from '../../theme';
 import { AppText } from '../AppText';
 import { Boundary } from '../body3d/Boundary';
-import { boxFocusView, createCameraRig, FOCUS_SECONDS, presetForSide, refocus, resetView, setPreset, startFocus } from '../body3d/cameraRig';
+import { boxFocusView, createCameraRig, FOCUS_SECONDS, presetForBody, refocus, resetView, setPreset, startFocus } from '../body3d/cameraRig';
 import type { CameraPreset, CameraRig } from '../body3d/cameraRig';
 import { planEmphasis } from '../body3d/highlightPlan';
 import type { Emphasis } from '../body3d/highlightPlan';
@@ -26,6 +26,7 @@ import { approxTrackedIds, layerFor } from '../../narrowing/approxArea';
 import { SegmentedBody } from '../body3d/SegmentedBody';
 import { usePack } from '../body3d/usePack';
 import { useScreenFocused } from '../body3d/useScreenFocused';
+import { useSession } from '../../store/session';
 import { MovementPlayer } from './MovementPlayer';
 import { useTheme } from '../../ui/ThemeProvider';
 import { lightPalette } from '../../ui/theme';
@@ -99,6 +100,7 @@ export const MovementStage = forwardRef<MovementStageHandle, Props>(function Mov
   const preset = cameraPreset ?? movement.camera;
   const t = useT();
   const focused = useScreenFocused();
+  const sex = useSession((s) => s.sex) ?? 'male';
   const pack = usePack(!FORCE_SIMPLE && focused);
   const [timedOut, setTimedOut] = useState(false);
   const [crashed, setCrashed] = useState(false);
@@ -116,7 +118,7 @@ export const MovementStage = forwardRef<MovementStageHandle, Props>(function Mov
   const [screenPts, setScreenPts] = useState<{ id: string; x: number; y: number }[]>([]);
   const control = useRef<AnimControl>({ playing: true, speed: 1, seek: null, t: 0 });
   const rig = useRef<CameraRig | null>(null);
-  if (rig.current === null) rig.current = createCameraRig(presetForSide(preset, side));
+  if (rig.current === null) rig.current = createCameraRig(presetForBody(preset, side, sex));
 
   const lastT = useRef(0);
   useImperativeHandle(ref, () => ({
@@ -152,9 +154,9 @@ export const MovementStage = forwardRef<MovementStageHandle, Props>(function Mov
   useEffect(() => {
     control.current.seek = 0;
     control.current.playing = !paused;
-    setPreset(rig.current!, presetForSide(preset, side));
+    setPreset(rig.current!, presetForBody(preset, side, sex));
     lastFocusKey.current = ''; // the preset took the camera: the next candidates focus again
-  }, [movement.id, preset, side, paused]);
+  }, [movement.id, preset, side, sex, paused]);
 
   const simple = FORCE_SIMPLE || crashed || pack.status === 'failed' || (timedOut && pack.status === 'loading');
   useEffect(() => {
@@ -246,6 +248,7 @@ export const MovementStage = forwardRef<MovementStageHandle, Props>(function Mov
             pack={pack.pack!}
             movement={movement}
             side={side}
+            sex={sex}
             layer={layer}
             control={control}
             cameraRig={rig as React.MutableRefObject<CameraRig>}

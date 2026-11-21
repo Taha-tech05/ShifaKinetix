@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { BodyLayer, BodySelection } from '../regions/types';
+import { useSession } from '../store/session';
 import { useT } from '../store/settings';
 import { gradients, MIN_TAP, shadows, spacing } from '../theme';
 import { AppText } from './AppText';
@@ -108,6 +109,7 @@ export function BodyViewer({ highlightedIds = [], highlightNames = [], layer: in
   const [ownLayer, setLayer] = useState<BodyLayer>(initialLayer);
   const layer = bare ? initialLayer : ownLayer;
   const focused = useScreenFocused();
+  const sex = useSession((s) => s.sex) ?? 'male';
   const packState = usePack(!FORCE_PLAIN && focused);
   const [timedOut, setTimedOut] = useState(false);
   const [boundaryFailed, setBoundaryFailed] = useState(false);
@@ -168,6 +170,7 @@ export function BodyViewer({ highlightedIds = [], highlightNames = [], layer: in
           <Body3D
             pack={packState.pack!}
             layer={layer}
+            sex={sex}
             highlightNames={highlightNames}
             anchor={anchor}
             onProject={onProject}

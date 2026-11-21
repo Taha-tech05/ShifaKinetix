@@ -1,5 +1,5 @@
 import { formatMeshLabel } from '../screens/model3d/meshNameUtils';
-import type { HitStructure, BodyLayer, Point3D, Side, SubRegionId } from './types';
+import type { HitStructure, BodyLayer, BodySex, Point3D, Side, SubRegionId } from './types';
 
 // Approximate centre of each humeral head, taken from the top 4.5 cm of the humerus mesh in body-lite.json
 // and moved down 2 cm. TO CONFIRM with a clinician or an anatomy reference; it is only used to label a tap.
@@ -7,6 +7,12 @@ export const JOINTS: Record<Side, Point3D> = {
   right: { x: -0.166, y: 1.365, z: -0.026 },
   left: { x: 0.166, y: 1.365, z: -0.026 },
 };
+/** The same points from the female pack (body-lite-female.json, same rule: top 4.5 cm of the humerus, 2 cm down). Placeholder until the model is reviewed. */
+export const JOINTS_FEMALE: Record<Side, Point3D> = {
+  right: { x: -0.148, y: 1.263, z: -0.024 },
+  left: { x: 0.149, y: 1.263, z: -0.024 },
+};
+export const jointsFor = (sex: BodySex = 'male'): Record<Side, Point3D> => (sex === 'female' ? JOINTS_FEMALE : JOINTS);
 
 /** Taps further than this from a shoulder joint (metres) are not a shoulder tap. */
 export const SHOULDER_RADIUS = 0.22;
@@ -29,9 +35,10 @@ const dist = (a: Point3D, b: Point3D) => Math.hypot(a.x - b.x, a.y - b.y, a.z - 
  * from the joint: top (up), front (+z), back (-z), side (outward) or scapular (behind and towards the midline, the
  * shoulder blade and upper back). Heuristic, not clinically reviewed.
  */
-export function subRegionFromPoint(p: Point3D): SubRegionResult | null {
-  const side: Side = dist(p, JOINTS.right) <= dist(p, JOINTS.left) ? 'right' : 'left';
-  const j = JOINTS[side];
+export function subRegionFromPoint(p: Point3D, sex: BodySex = 'male'): SubRegionResult | null {
+  const joints = jointsFor(sex);
+  const side: Side = dist(p, joints.right) <= dist(p, joints.left) ? 'right' : 'left';
+  const j = joints[side];
   if (dist(p, j) > SHOULDER_RADIUS) return null;
   const dx = p.x - j.x, dy = p.y - j.y, dz = p.z - j.z;
   if (dy < -MAX_BELOW_JOINT) return null;
@@ -51,8 +58,8 @@ export function subRegionFromPoint(p: Point3D): SubRegionResult | null {
 }
 
 /** Rough 3D point for the figure and list fallbacks, which have no real hit point. */
-export function approximatePoint(side: Side, sub: SubRegionId): Point3D {
-  const j = JOINTS[side];
+export function approximatePoint(side: Side, sub: SubRegionId, sex: BodySex = 'male'): Point3D {
+  const j = jointsFor(sex)[side];
   const out = side === 'right' ? -1 : 1;
   const d = 0.05;
   switch (sub) {

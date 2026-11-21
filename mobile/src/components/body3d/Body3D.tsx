@@ -8,7 +8,7 @@ import { PanResponder, StyleSheet, View } from 'react-native';
 import type { GestureResponderEvent } from 'react-native';
 import * as THREE from 'three';
 import { applyLayer, resolveRay } from '../../regions/select';
-import type { BodyLayer, BodySelection, Point3D } from '../../regions/types';
+import type { BodyLayer, BodySelection, BodySex, Point3D } from '../../regions/types';
 import { disposeOutline, highlightMesh, makeOutline, restoreMesh } from '../../screens/model3d/loadPack';
 import type { LoadedPack } from '../../screens/model3d/loadPack';
 import { applyFraming, newFraming } from './framing';
@@ -46,6 +46,8 @@ export interface Body3DProps {
   accessibilityLabel?: string;
   pack: LoadedPack;
   layer: BodyLayer;
+  /** Which body the pack is (the shoulder joint positions used to label a tap differ). Male when omitted. */
+  sex?: BodySex;
   /** Mesh names to show highlighted (cyan fill and outline). */
   highlightNames?: string[];
   /** Turn the body at the start, in radians. 0 faces the viewer. */
@@ -57,7 +59,7 @@ export interface Body3DProps {
 
 type Highlighted = { part: LoadedPack['parts'][number]; index: number; outline: THREE.Mesh | null };
 
-function Scene({ pack, layer, highlightNames, onPick, onFirstFrame, control, anchor, onProject, frameInset = 0 }: Body3DProps & { control: React.MutableRefObject<Control> }) {
+function Scene({ pack, layer, sex, highlightNames, onPick, onFirstFrame, control, anchor, onProject, frameInset = 0 }: Body3DProps & { control: React.MutableRefObject<Control> }) {
   const framing = useMemo(() => newFraming(), []);
   const projectTmp = useMemo(() => ({ p: new THREE.Vector3(), cam: new THREE.Vector3() }), []);
   const pivot = useRef<THREE.Group>(null);
@@ -170,7 +172,7 @@ function Scene({ pack, layer, highlightNames, onPick, onFirstFrame, control, anc
         const m = local.divideScalar(fitted.scale).add(fitted.center);
         return { x: m.x, y: m.y, z: m.z };
       };
-      const r = resolveRay(pack.parts, layer, raycaster.ray.origin.toArray(), raycaster.ray.direction.toArray(), toModel);
+      const r = resolveRay(pack.parts, layer, raycaster.ray.origin.toArray(), raycaster.ray.direction.toArray(), toModel, sex);
       if (r.type === 'selection') onPick({ type: 'selection', selection: r.selection });
       else onPick(r);
     }
