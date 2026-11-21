@@ -47,9 +47,12 @@ export function UserBubble({ text, avatar = false }: { text: string; avatar?: bo
   const { colors } = useTheme();
   return (
     <View style={[styles.userRow, avatar && styles.userRowAvatar]}>
-      <View style={[styles.bubble, styles.userBubble, { backgroundColor: colors.accentFill, borderColor: colors.accentFill, flexDirection: 'row', alignItems: 'center' }]}>
-        <Ionicons name="checkmark-circle" size={18} color={colors.onAccent} />
-        <Text style={[font.body, { color: colors.onAccent, fontWeight: '700', flexShrink: 1 }]}>{text}</Text>
+      {/* the tick sits inline in the one Text: a row with a shrinking Text made Android cut the second word off ("After an") */}
+      <View style={[styles.bubble, styles.userBubble, { backgroundColor: colors.accentFill, borderColor: colors.accentFill }]}>
+        <Text style={[font.body, { color: colors.onAccent, fontWeight: '700' }]}>
+          <Ionicons name="checkmark-circle" size={18} color={colors.onAccent} />
+          {` ${text}`}
+        </Text>
       </View>
       {avatar ? <UserAvatar /> : null}
     </View>
