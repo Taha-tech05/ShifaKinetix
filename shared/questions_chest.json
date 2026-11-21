@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "chest-1",
+  "region": "chest",
+  "label": "draft, awaiting clinician review",
+  "note": "Chest wall safety questions (gate contract v2). Chest pain can come from the heart or lungs, so this bank is the strictest: the NHS chest-pain and costochondritis pages (999 lists; chest pain page last reviewed 8 August 2023, costochondritis 14 August 2026) make every 999 sign EMERGENCY. Even when no sign fires, the NHS says to get medical advice for unexplained chest pain, so every muscle in this region is flagged to route to a doctor (see narrowing_chest.json). The chest pain page is past its stated review date (8 August 2026).",
+  "questions": [
+    {
+      "questionId": "sudden_pressure",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did the chest pain or discomfort start suddenly and not go away, feeling like squeezing, pressure, burning or indigestion?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if",
+      "adaptation": "NHS 999 sign: 'you get sudden pain or discomfort in your chest that does not go away – the pain can feel like squeezing or pressure inside your chest, burning or indigestion'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if it came on suddenly and is still there. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "spreads",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Does the pain spread to your left or right arm, or to your neck, jaw, stomach or back?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if",
+      "adaptation": "NHS 999 sign: 'you get pain that spreads to your left or right arm, or your neck, jaw, stomach or back'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "sweaty_sick",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "With the chest pain, do you feel sweaty, sick, light headed or short of breath?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if",
+      "adaptation": "NHS 999 sign: 'you have chest pain and you feel sweaty, sick, light headed or short of breath'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "breathing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you struggling to breathe now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if",
+      "adaptation": "Universal question; the NHS costochondritis page (999) lists chest pain with difficulty breathing as a possible pulmonary embolism. Draft, requires clinician review.",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "pe_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "With the chest pain, is your heart beating fast, or are you coughing up blood?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if",
+      "adaptation": "NHS costochondritis page 999 sign: 'chest pain with difficulty breathing, your heart beating fast, or you're coughing up blood – this could be a pulmonary embolism'; difficulty breathing is its own question. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "tearing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is it a sudden chest or back pain that feels like something tearing inside, with shortness of breath or problems walking, seeing or speaking?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if",
+      "adaptation": "NHS costochondritis page 999 sign: 'sudden chest or back pain that can feel like something being torn inside, and causes shortness of breath, and problems with walking, vision and speaking'. Draft, requires clinician review.",
+      "clarification": "Answer Yes only for a sudden tearing pain with those problems. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "comes_goes",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Does the chest pain come and go?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP if",
+      "adaptation": "NHS see-a-GP sign: 'you have chest pain that comes and goes'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "worried",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Does the pain go away quickly, but you are still worried about it?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP if",
+      "adaptation": "NHS see-a-GP sign: 'you have chest pain that goes away quickly but you're still worried'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "persistent",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Has the chest pain not gone away?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When and where to get medical help",
+      "adaptation": "NHS costochondritis page: 'You should always get medical advice if you get unexplained chest pain that does not go away.' Taken here as 2 points (Soon) because the same page says to get help from NHS 111 even if you think it is costochondritis. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "chest_infection",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Are you coughing up yellow or green mucus, or do you have a high temperature?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Common causes of chest pain",
+      "adaptation": "NHS cause list: 'gets worse when you breathe in, coughing up yellow or green mucus, high temperature' (chest infection, pneumonia or pleurisy). This is a cause list, not an urgency list, so it is worth 2 points rather than a hard stop. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "rash",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have a tingling feeling on the skin, or a rash that turns into blisters?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Common causes of chest pain",
+      "adaptation": "NHS cause list: 'tingling feeling on skin, skin rash appears that turns into blisters' (shingles). Cause list, not an urgency list. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "pain_score",
+      "type": "number",
+      "tier": "context",
+      "wording": "On a scale from 0 to 10, how much does your chest hurt?",
+      "required": false,
+      "min": 0,
+      "max": 10,
+      "unit": "score",
+      "prefillFrom": {
+        "questionId": "Q_BASICS_PAIN_NOW"
+      },
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context only: the NHS chest pain page gives no pain-level cutoff, so the score carries no points.",
+      "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "duration",
+      "type": "duration",
+      "tier": "context",
+      "wording": "For how many days have you had this pain?",
+      "required": false,
+      "min": 0,
+      "max": 36500,
+      "unit": "days",
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "side",
+      "type": "choice",
+      "tier": "context",
+      "wording": "Which side of the chest is affected?",
+      "required": false,
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    }
+  ]
+}

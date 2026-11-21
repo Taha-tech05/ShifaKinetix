@@ -28,6 +28,8 @@ def model_ids():
             base = re.sub(r"(_Generated_Mesh_From_X3D.*|_grp\d+_\d+)$", "", row[0]) if row else ""
             if base.endswith(("l", "r")):
                 ids.add(base[:-1].lower() + ("_left" if base.endswith("l") else "_right"))
+            if base:
+                ids.add(base.lower())  # midline structures such as the diaphragm have no left or right
     return ids
 
 
@@ -94,6 +96,14 @@ def test_muscles_that_cannot_be_separated_are_a_labelled_cluster(doc):
 def test_visceral_mimics_are_flagged_explicitly(doc):
     for m in doc["muscles"]:
         assert isinstance(m["visceralMimic"], bool)
+        if m["visceralMimic"]:
+            assert m["routeToDoctor"] is True and m["visceralReason"].strip()
+
+
+def test_the_chest_region_routes_its_visceral_mimics_to_a_doctor(doc):
+    if doc["region"] == "chest":
+        flagged = {m["id"] for m in doc["muscles"] if m["visceralMimic"]}
+        assert {"diaphragm", "external_intercostals", "internal_intercostals", "innermost_intercostals"} <= flagged
 
 
 def test_nerve_tests_are_sourced_and_not_muscle_movements(doc):
