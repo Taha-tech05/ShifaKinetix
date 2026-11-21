@@ -1,0 +1,1365 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "wrist-narrowing-1",
+  "region": "wrist",
+  "label": "draft, awaiting clinician review",
+  "note": "Demo only, not for real patients. Output is 'muscles that may be involved', never a diagnosis. Expected answers follow the muscle actions quoted from OpenStax Anatomy and Physiology 2e (section 11.5) and textbook location; weights and thresholds are engineering choices, not clinical measurements. The movements are self-administered adaptations of manual muscle tests and are not validated. Referral zones (Travell and Simons) are left empty until entered with the clinician. 'Not sure' adds no evidence and never counts as No. Urdu and Roman Urdu wording is Taha's translation task.",
+  "scoring": {
+    "minConfidence": 0.4,
+    "clusterMargin": 0.1,
+    "maxCandidates": 3
+  },
+  "questions": [
+    {
+      "questionId": "Q_WR_PALM",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in the palm, or on the palm side of the wrist?"
+      },
+      "supports": [
+        "flexor_carpi_radialis",
+        "flexor_carpi_ulnaris",
+        "palmaris_longus",
+        "flexor_digitorum_superficialis",
+        "flexor_digitorum_profundus",
+        "flexor_pollicis_longus",
+        "thenar_muscles",
+        "hypothenar_muscles",
+        "lumbricals",
+        "interossei"
+      ],
+      "basis": "location: palm and palm side",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_WR_BACK",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the back of the hand or the back of the wrist?"
+      },
+      "supports": [
+        "extensor_carpi_radialis_longus",
+        "extensor_carpi_radialis_brevis",
+        "extensor_carpi_ulnaris",
+        "extensor_digitorum",
+        "extensor_pollicis_longus",
+        "extensor_pollicis_brevis",
+        "interossei"
+      ],
+      "basis": "location: back of the hand and wrist",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_WR_THUMB",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in the thumb or at the base of the thumb?"
+      },
+      "supports": [
+        "thenar_muscles",
+        "flexor_pollicis_longus",
+        "extensor_pollicis_longus",
+        "extensor_pollicis_brevis"
+      ],
+      "basis": "location: thumb and base of the thumb (thenar eminence)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_WR_LITTLE",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the little-finger side of the hand or wrist?"
+      },
+      "supports": [
+        "hypothenar_muscles",
+        "flexor_carpi_ulnaris",
+        "extensor_carpi_ulnaris"
+      ],
+      "basis": "location: little-finger side (hypothenar eminence)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_WR_WRIST_BACK",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your hand up at the wrist, back toward your forearm, against resistance?"
+      },
+      "supports": [
+        "extensor_carpi_radialis_longus",
+        "extensor_carpi_radialis_brevis",
+        "extensor_carpi_ulnaris"
+      ],
+      "basis": "action: straightens the wrist away from the body",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_WR_WRIST_FWD",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you bend your wrist toward your palm against resistance?"
+      },
+      "supports": [
+        "flexor_carpi_radialis",
+        "flexor_carpi_ulnaris",
+        "palmaris_longus",
+        "flexor_digitorum_profundus"
+      ],
+      "basis": "action: bends the wrist toward the body",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_WR_FIST",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you make a tight fist?"
+      },
+      "supports": [
+        "flexor_digitorum_superficialis",
+        "flexor_digitorum_profundus",
+        "lumbricals",
+        "interossei",
+        "extensor_carpi_radialis_brevis"
+      ],
+      "basis": "action: bends the fingers to make a fist; flexes each finger at the knuckles; stabilizes the hand during finger flexion",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_WR_OPEN",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you open your fingers wide or straighten them?"
+      },
+      "supports": [
+        "extensor_digitorum",
+        "lumbricals",
+        "interossei"
+      ],
+      "basis": "action: opens the fingers; extends each finger at the interphalangeal joints",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_WR_THUMB_BEND",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you bend the tip of your thumb?"
+      },
+      "supports": [
+        "flexor_pollicis_longus",
+        "thenar_muscles"
+      ],
+      "basis": "action: bends the tip of the thumb; flexes the thumb",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_WR_THUMB_UP",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you straighten your thumb or pull it back?"
+      },
+      "supports": [
+        "extensor_pollicis_longus",
+        "extensor_pollicis_brevis"
+      ],
+      "basis": "action: extends the thumb",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_WR_PINCH",
+      "order": 11,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you touch your thumb to your little finger?"
+      },
+      "supports": [
+        "thenar_muscles",
+        "hypothenar_muscles"
+      ],
+      "basis": "action: moves the thumb across the palm; moves the little finger across the palm to touch the thumb (opposition)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_WR_SPREAD",
+      "order": 12,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you spread your fingers apart?"
+      },
+      "supports": [
+        "interossei",
+        "hypothenar_muscles"
+      ],
+      "basis": "action: abducts the three middle fingers (dorsal interossei); moves the little finger away from the body",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "movements": [
+    {
+      "id": "wrist_lift",
+      "description": "Rest your forearm on a table, palm down. Lift your hand up at the wrist against the gentle push of your other hand.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted resisted wrist extension (wrist extensors).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "wrist_curl",
+      "description": "Rest your forearm on a table, palm up. Bend your wrist upward against the gentle push of your other hand.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted resisted wrist flexion (wrist flexors).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "make_fist",
+      "description": "Close your fingers slowly into a fist and squeeze gently, then open them.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted finger flexion (flexor digitorum muscles, lumbricals, interossei).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "open_fingers",
+      "description": "Open your fingers wide and straighten them against the gentle push of your other hand.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted resisted finger extension (extensor digitorum, lumbricals, interossei).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "thumb_tip_bend",
+      "description": "Bend only the tip of your thumb toward your palm, then straighten it.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted thumb flexion (flexor pollicis longus, thenar muscles).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "thumb_to_little_finger",
+      "description": "Touch the tip of your thumb to the tip of your little finger, then release.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted opposition (thenar and hypothenar muscles).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "muscles": [
+    {
+      "id": "flexor_carpi_radialis",
+      "name": "Flexor carpi radialis",
+      "subRegion": "palm_side",
+      "depth": "superficial",
+      "action": "bends the wrist toward the body; it also tilts the hand to the side away from the body.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "yes",
+        "Q_WR_BACK": "no",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "yes",
+        "Q_WR_FIST": "no",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": true,
+          "w": 2
+        },
+        "make_fist": {
+          "expect": false,
+          "w": 1
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "flexor_carpi_radialis_right"
+        ],
+        "left": [
+          "flexor_carpi_radialis_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "flexor_carpi_ulnaris",
+      "name": "Flexor carpi ulnaris",
+      "subRegion": "little_finger_side",
+      "depth": "superficial",
+      "action": "assists in bending the hand up toward the shoulder; it also tilts the hand to the side away from the body and stabilizes the wrist.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "yes",
+        "Q_WR_BACK": "no",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "yes",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "yes",
+        "Q_WR_FIST": "no",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": true,
+          "w": 2
+        },
+        "make_fist": {
+          "expect": false,
+          "w": 1
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "humeral_head_of_flexor_carpi_ulnaris_right",
+          "ulnar_head_of_flexor_carpi_ulnaris_right"
+        ],
+        "left": [
+          "humeral_head_of_flexor_carpi_ulnaris_left",
+          "ulnar_head_of_flexor_carpi_ulnaris_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "palmaris_longus",
+      "name": "Palmaris longus",
+      "subRegion": "palm_side",
+      "depth": "superficial",
+      "action": "assists in bending the hand up toward the shoulder.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "yes",
+        "Q_WR_BACK": "no",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "yes",
+        "Q_WR_FIST": "no",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": true,
+          "w": 2
+        },
+        "make_fist": {
+          "expect": false,
+          "w": 1
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "palmaris_longus_muscle_right"
+        ],
+        "left": [
+          "palmaris_longus_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "extensor_carpi_radialis_longus",
+      "name": "Extensor carpi radialis longus",
+      "subRegion": "back_of_hand",
+      "depth": "superficial",
+      "action": "straightens the wrist away from the body; it also tilts the hand to the side away from the body.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "no",
+        "Q_WR_BACK": "yes",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "yes",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "no",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": false,
+          "w": 1
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "extensor_carpi_radialis_longus_right"
+        ],
+        "left": [
+          "extensor_carpi_radialis_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "extensor_carpi_radialis_brevis",
+      "name": "Extensor carpi radialis brevis",
+      "subRegion": "back_of_hand",
+      "depth": "deep",
+      "action": "assists the extensor radialis longus in extending and abducting the wrist; it also stabilizes the hand during finger flexion.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "no",
+        "Q_WR_BACK": "yes",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "yes",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "yes",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": true,
+          "w": 2
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "extensor_carpi_radialis_brevis_right"
+        ],
+        "left": [
+          "extensor_carpi_radialis_brevis_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "extensor_carpi_ulnaris",
+      "name": "Extensor carpi ulnaris",
+      "subRegion": "little_finger_side",
+      "depth": "superficial",
+      "action": "straightens the wrist away from the body; it also tilts the hand to the side toward the body.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "no",
+        "Q_WR_BACK": "yes",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "yes",
+        "Q_WR_WRIST_BACK": "yes",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "no",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": false,
+          "w": 1
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "humeral_head_of_extensor_carpi_ulnaris_right",
+          "ulnar_head_of_extensor_carpi_ulnaris_right"
+        ],
+        "left": [
+          "humeral_head_of_extensor_carpi_ulnaris_left",
+          "ulnar_head_of_extensor_carpi_ulnaris_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "extensor_digitorum",
+      "name": "Extensor digitorum",
+      "subRegion": "back_of_hand",
+      "depth": "superficial",
+      "action": "opens the fingers and moves them sideways away from the body.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "no",
+        "Q_WR_BACK": "yes",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "no",
+        "Q_WR_OPEN": "yes",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": false,
+          "w": 1
+        },
+        "open_fingers": {
+          "expect": true,
+          "w": 2
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "extensor_digitorum_right"
+        ],
+        "left": [
+          "extensor_digitorum_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "flexor_digitorum_superficialis",
+      "name": "Flexor digitorum superficialis",
+      "subRegion": "palm_side",
+      "depth": "deep",
+      "action": "bends the fingers to make a fist. Body text: flexes the hand as well as the digits at the knuckles.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "yes",
+        "Q_WR_BACK": "no",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "yes",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": true,
+          "w": 2
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "flexor_digitorum_superficialis_right"
+        ],
+        "left": [
+          "flexor_digitorum_superficialis_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "flexor_digitorum_profundus",
+      "name": "Flexor digitorum profundus",
+      "subRegion": "palm_side",
+      "depth": "deep",
+      "action": "bends the fingers to make a fist; it also bends the wrist toward the body.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "yes",
+        "Q_WR_BACK": "no",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "yes",
+        "Q_WR_FIST": "yes",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": true,
+          "w": 2
+        },
+        "make_fist": {
+          "expect": true,
+          "w": 2
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "flexor_digitorum_profundus_right"
+        ],
+        "left": [
+          "flexor_digitorum_profundus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "flexor_pollicis_longus",
+      "name": "Flexor pollicis longus",
+      "subRegion": "thumb_side",
+      "depth": "deep",
+      "action": "The flexor pollicis longus bends the tip of the thumb.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "yes",
+        "Q_WR_BACK": "no",
+        "Q_WR_THUMB": "yes",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "no",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "yes",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": false,
+          "w": 1
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": true,
+          "w": 2
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "flexor_pollicis_longus_right"
+        ],
+        "left": [
+          "flexor_pollicis_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "extensor_pollicis_longus",
+      "name": "Extensor pollicis longus",
+      "subRegion": "thumb_side",
+      "depth": "deep",
+      "action": "The extensor pollicis longus extends the thumb.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "no",
+        "Q_WR_BACK": "yes",
+        "Q_WR_THUMB": "yes",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "no",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "yes",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": false,
+          "w": 1
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "extensor_pollicis_longus_right"
+        ],
+        "left": [
+          "extensor_pollicis_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "extensor_pollicis_brevis",
+      "name": "Extensor pollicis brevis",
+      "subRegion": "thumb_side",
+      "depth": "deep",
+      "action": "The extensor pollicis brevis extends the thumb.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "no",
+        "Q_WR_BACK": "yes",
+        "Q_WR_THUMB": "yes",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "no",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "yes",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": false,
+          "w": 1
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "extensor_pollicis_brevis_right"
+        ],
+        "left": [
+          "extensor_pollicis_brevis_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "thenar_muscles",
+      "name": "Thenar muscles (abductor pollicis brevis, flexor pollicis brevis, opponens pollicis)",
+      "subRegion": "thumb_side",
+      "depth": "superficial",
+      "action": "Table 11.9: Moves thumb away from body (abductor pollicis brevis); Flexes thumb (flexor pollicis brevis); Moves thumb across palm to touch other fingers (opponens pollicis). Body text: these muscles form the thenar eminence and all act on the thumb.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "yes",
+        "Q_WR_BACK": "no",
+        "Q_WR_THUMB": "yes",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "no",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "yes",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "yes",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": false,
+          "w": 1
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": true,
+          "w": 2
+        },
+        "thumb_to_little_finger": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "abductor_pollicis_brevis_right",
+          "deep_head_of_flexor_pollicis_brevis_right",
+          "superficial_head_of_flexor_pollicis_brevis_right",
+          "opponens_pollicis_muscle_right"
+        ],
+        "left": [
+          "abductor_pollicis_brevis_left",
+          "deep_head_of_flexor_pollicis_brevis_left",
+          "superficial_head_of_flexor_pollicis_brevis_left",
+          "opponens_pollicis_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "hypothenar_muscles",
+      "name": "Hypothenar muscles (abductor, flexor and opponens digiti minimi)",
+      "subRegion": "little_finger_side",
+      "depth": "superficial",
+      "action": "Table 11.9: Moves little finger away from body; Flexes little finger; Moves little finger across palm to touch thumb. Body text: these muscles form the hypothenar eminence and all act on the little finger.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "yes",
+        "Q_WR_BACK": "no",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "yes",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "no",
+        "Q_WR_OPEN": "no",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "yes",
+        "Q_WR_SPREAD": "yes"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": false,
+          "w": 1
+        },
+        "open_fingers": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "abductor_digiti_minimi_right",
+          "flexor_digiti_minimi_of_hand_right",
+          "opponens_digiti_minimi_of_hand_right"
+        ],
+        "left": [
+          "abductor_digiti_minimi_left",
+          "flexor_digiti_minimi_of_hand_left",
+          "opponens_digiti_minimi_of_hand_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "lumbricals",
+      "name": "Lumbricals",
+      "subRegion": "palm_side",
+      "depth": "deep",
+      "action": "Table 11.9: Flexes each finger at metacarpo-phalangeal joints; extends each finger at interphalangeal joints.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "yes",
+        "Q_WR_BACK": "no",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "yes",
+        "Q_WR_OPEN": "yes",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "no"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": true,
+          "w": 2
+        },
+        "open_fingers": {
+          "expect": true,
+          "w": 2
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "lumbricals_muscles_of_hand_right"
+        ],
+        "left": [
+          "lumbricals_muscles_of_hand_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "interossei",
+      "name": "Palmar and dorsal interossei",
+      "subRegion": "between_fingers",
+      "depth": "deep",
+      "action": "Table 11.9: Adducts and flexes each finger at metacarpo-phalangeal joints (palmar); abducts and flexes the three middle fingers at metacarpo-phalangeal joints (dorsal); both extend the fingers at interphalangeal joints.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Wrist and hand pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_WR_PALM": "yes",
+        "Q_WR_BACK": "yes",
+        "Q_WR_THUMB": "no",
+        "Q_WR_LITTLE": "no",
+        "Q_WR_WRIST_BACK": "no",
+        "Q_WR_WRIST_FWD": "no",
+        "Q_WR_FIST": "yes",
+        "Q_WR_OPEN": "yes",
+        "Q_WR_THUMB_BEND": "no",
+        "Q_WR_THUMB_UP": "no",
+        "Q_WR_PINCH": "no",
+        "Q_WR_SPREAD": "yes"
+      },
+      "profile": {
+        "wrist_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "wrist_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "make_fist": {
+          "expect": true,
+          "w": 2
+        },
+        "open_fingers": {
+          "expect": true,
+          "w": 2
+        },
+        "thumb_tip_bend": {
+          "expect": false,
+          "w": 1
+        },
+        "thumb_to_little_finger": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "palmar_interossei_muscles_of_hand_right",
+          "dorsal_interossei_muscles_of_hand_right"
+        ],
+        "left": [
+          "palmar_interossei_muscles_of_hand_left",
+          "dorsal_interossei_muscles_of_hand_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "wrist_flexors_group",
+      "members": [
+        "flexor_carpi_radialis",
+        "palmaris_longus"
+      ],
+      "reason": "Both 'bend the wrist toward the body' or assist bending the hand; the same palm-side location; no self-test separates them.",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "thumb_extensors_group",
+      "members": [
+        "extensor_pollicis_longus",
+        "extensor_pollicis_brevis"
+      ],
+      "reason": "OpenStax gives both the same action ('extends the thumb') and the same thumb-side location.",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

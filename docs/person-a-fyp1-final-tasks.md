@@ -16,7 +16,7 @@ Red flags and narrowing are written together, region by region, so one doctor se
 | Neck | neck-1 (17 q, 14 rules) | 27 | 10 q, 6 movements, 5 muscles | `feature/A-neck` |
 | Hip and groin | hip-1 (23 q, 19 rules) | 36 | 12 q, 6 movements, 15 muscles | `feature/A-hip`, `feature/A-source-gaps` |
 | Elbow | elbow-1 (17 q, 12 rules) | 30 | 12 q, 6 movements, 14 muscles | `feature/A-elbow` |
-| Wrist and hand | to do | | | |
+| Wrist and hand | wrist-1 (24 q, 19 rules) | 37 | 12 q, 6 movements, 16 muscles | `feature/A-wrist` |
 | Chest wall (first region with visceral-mimic flags) | to do | | | |
 | Abdominal wall | to do | | | |
 | Calf and forearm | to do | | | |
