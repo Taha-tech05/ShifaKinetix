@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "calf-1",
+  "region": "calf",
+  "label": "draft, awaiting clinician review",
+  "note": "Calf and leg safety questions (gate contract v2). There is no NHS leg-pain page (404). The sources are the NHS DVT page (symptoms, urgent advice and the 999 sign of leg symptoms with chest pain or breathlessness) and the Leicestershire Partnership NHS Trust leg pain (thigh and calf) leaflet (CHS MSK 19, 2026) for the A&E list and the urgent GP or 111 signs. Nothing is asked about a calf tear or an Achilles rupture because no recorded source lists their signs.",
+  "questions": [
+    {
+      "questionId": "chest",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have chest pain, pressure or tightness now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS DVT page 999 sign: leg symptoms with 'chest pain' (a possible clot in the lung). Draft, requires clinician review.",
+      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "breathing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you short of breath or struggling to breathe now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS DVT page 999 sign: leg symptoms with 'feel short of breath'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "onset",
+      "type": "choice",
+      "tier": "hardStop",
+      "wording": "How did the calf or leg pain start?",
+      "required": true,
+      "options": [
+        {
+          "value": "gradual",
+          "label": "Gradually, or after exercise"
+        },
+        {
+          "value": "sudden",
+          "label": "Suddenly, without an injury"
+        },
+        {
+          "value": "injury",
+          "label": "After a fall or injury"
+        }
+      ],
+      "prefillFrom": {
+        "questionId": "Q_BASICS_HOW",
+        "map": {
+          "slowly": "gradual",
+          "suddenly": "sudden",
+          "after_injury": "injury"
+        }
+      },
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (go to A&E straight away)",
+      "adaptation": "Asks whether the pain followed an injury, which decides whether the injury question applies. Carries no points on its own. Draft, requires clinician review.",
+      "clarification": "Choose the option closest to how it began. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "severe_after_injury",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Since the injury, is the pain severe?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (go to A&E straight away)",
+      "adaptation": "Leicestershire leg-pain leaflet (A&E straight away): 'severe pain after an injury'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if the pain is very bad. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "cannot_bear_weight",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Can you not put any weight on your leg?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (go to A&E straight away)",
+      "adaptation": "Leicestershire leg-pain leaflet (A&E straight away): 'you can't put any weight on your leg'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if you cannot stand on it. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "sudden_hot_swollen",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has your calf suddenly become swollen, red, hot and painful?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (go to A&E straight away)",
+      "adaptation": "Leicestershire leg-pain leaflet (A&E straight away): 'sudden swelling, redness, heat and pain in the calf'. Redness may be harder to see on brown or black skin. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if it came on suddenly. Compare with the other calf. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "dvt_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have throbbing pain or swelling in one leg, usually the calf or thigh, or red, blue or darkened skin, or swollen veins?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS DVT symptoms and urgent advice: 'throbbing pain in 1 leg (rarely both legs), usually in the calf or thigh', 'swelling in 1 leg', 'red, blue or darkened skin around the painful area', 'swollen veins'; 'you think you have DVT' is urgent. Draft, requires clinician review.",
+      "clarification": "Compare both legs. Skin colour changes may be harder to see on brown or black skin. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "saddle_bladder",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "In the last 4 weeks, have you had any new change in bladder or bowel control, numbness around your back passage or genitals or between your inner thighs, or a change in sexual function?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (go to A&E straight away)",
+      "adaptation": "Leicestershire leg-pain leaflet (A&E straight away): the list of new bladder, bowel, saddle-area and sexual symptoms in the last 4 weeks (possible cauda equina syndrome), combined because each leads to the same advice. Draft, requires clinician review.",
+      "clarification": "Answer Yes for any new change in the last 4 weeks. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "leg_weakness_worse",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Is there weakness in your leg that is getting worse?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire leaflet: contact your GP or call 111 urgently for 'weakness in your leg that is getting worse'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "history_serious",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have you ever had cancer, HIV, TB (tuberculosis) or inflammatory arthritis?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire leaflet: urgent GP or 111 for 'new leg pain with a history of cancer, HIV, TB or inflammatory arthritis'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if a doctor has ever told you that you had any of these. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "systemic",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you feel unwell, or have a loss of appetite, a fever, unexplained weight loss or night sweats?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire leaflet: leg pain 'with feeling unwell, a loss of appetite, fever, unexplained weight loss or night sweats' is a reason to contact your GP or call 111 urgently. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "pain_score",
+      "type": "number",
+      "tier": "context",
+      "wording": "On a scale from 0 to 10, how much does your calf or leg hurt?",
+      "required": false,
+      "min": 0,
+      "max": 10,
+      "unit": "score",
+      "prefillFrom": {
+        "questionId": "Q_BASICS_PAIN_NOW"
+      },
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context only: the leaflet gives no pain-level cutoff apart from 'severe after an injury', which has its own question, so the score carries no points.",
+      "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "duration",
+      "type": "duration",
+      "tier": "context",
+      "wording": "For how many days have you had this pain?",
+      "required": false,
+      "min": 0,
+      "max": 36500,
+      "unit": "days",
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "side",
+      "type": "choice",
+      "tier": "context",
+      "wording": "Which leg is affected?",
+      "required": false,
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ],
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    }
+  ]
+}

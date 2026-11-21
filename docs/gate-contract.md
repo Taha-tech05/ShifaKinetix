@@ -172,6 +172,17 @@ checks every region in `BANKS`.
   the doctor decides); persistent pain and a lump are 1 point each (a gateway answer can carry points). The abdominal
   wall muscles are flagged `visceralMimic` in `narrowing_abdomen.json`. Cases: `scripts/build_abdomen_cases.py` (39).
 
+- **Calf (`calf-1`).** 14 questions, 10 rules (7 hard stops, 3 weighted). There is no NHS leg-pain page, so the sources are the NHS DVT page
+  and the Leicestershire leg pain leaflet (CHS MSK 19). Leg symptoms with chest pain or breathlessness (a possible clot in the lung) and new
+  bladder, bowel, saddle-area or sexual symptoms are EMERGENCY. The leaflet's A&E signs (sudden hot, red, swollen calf; cannot bear weight; severe
+  pain after an injury) and the NHS DVT sign are URGENT. Worsening weakness, a history of cancer, HIV, TB or inflammatory arthritis, and feeling
+  unwell are 2 points each. Nothing is asked about a calf tear or Achilles rupture (no recorded source). Cases: `scripts/build_calf_cases.py` (27).
+
+- **Forearm (`forearm-1`).** 15 questions, 10 rules (5 hard stops, 3 weighted). There is no NHS forearm page, so the NHS elbow-and-arm pain
+  page and the Leicestershire elbow leaflet signs are applied to the forearm (an adaptation flagged for the clinician). Chest pressure and
+  breathing are EMERGENCY; arm pain on effort, severe pain that is hard to move, numbness or sudden weakness, a snap or changed shape after an
+  injury, and swelling with a high temperature are URGENT. Cases: `scripts/build_forearm_cases.py` (27).
+
 All regions are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
 `mobile/__tests__/gateRegions.test.ts` run the cases and the four safety properties for every region in `BANKS`.
 

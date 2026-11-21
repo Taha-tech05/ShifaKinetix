@@ -19,7 +19,8 @@ Red flags and narrowing are written together, region by region, so one doctor se
 | Wrist and hand | wrist-1 (24 q, 19 rules) | 37 | 12 q, 6 movements, 16 muscles | `feature/A-wrist` |
 | Chest wall (first region with visceral-mimic flags) | chest-1 (14 q, 11 rules) | 28 | 10 q, 6 movements, 8 muscles, 6 flagged visceral mimics | `feature/A-chest-wall` |
 | Abdominal wall | abdomen-1 (23 q, 17 rules) | 39 | 9 q, 5 movements, 4 muscles (all routed to a doctor) | `feature/A-abdominal-wall` |
-| Calf and forearm | to do | | | |
+| Calf | calf-1 (14 q, 10 rules) | 27 | 11 q, 6 movements, 8 muscles | `feature/A-calf-forearm` |
+| Forearm | forearm-1 (15 q, 10 rules) | 27 | 12 q, 6 movements, 18 muscles | `feature/A-calf-forearm` |
 | Head and jaw | to do | | | |
 
 Still open inside the done regions:

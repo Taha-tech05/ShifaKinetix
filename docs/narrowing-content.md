@@ -50,6 +50,8 @@ every question and movement are in a labelled cluster.
 | Wrist and hand | 12 | 6 | 16 | wrist flexors (FCR and palmaris longus), thumb extensors |
 | Chest wall | 10 | 6 | 8 | internal and innermost intercostals |
 | Abdominal wall | 9 | 5 | 4 | external and internal obliques |
+| Calf | 11 | 6 | 8 | fibularis longus and brevis |
+| Forearm | 12 | 6 | 18 | pronators, flexor carpi radialis with palmaris longus, radial wrist extensors, thumb extensors, extensor digiti minimi with indicis |
 
 Neck: semispinalis capitis is not in the 3D model and levator scapulae has no OpenStax action, so both are left out.
 
@@ -70,5 +72,9 @@ name for left and right. The internal intercostal muscles have no mesh in the mo
 Abdominal wall (visceral mimics): the four muscles are all flagged `visceralMimic` with `routeToDoctor`, because the NHS lists many
 non-muscle causes of stomach ache. The transversus abdominis is not in the 3D model, so its `structureIds` are empty. With only
 four muscles there are 9 questions and 5 movements, and each question names a muscle OpenStax gives an action for.
+
+Calf: plantaris is not in the 3D model and OpenStax gives it no separate action, so it is left out. Tibialis anterior and the extensors of the shin are not calf muscles and belong to the ankle bank. Several deep muscles share one location and action, so the questions separate them only by where the pain is and which toe or foot movement hurts.
+
+Forearm: the abductor pollicis longus is left out (the model stores no matching structure). The OpenStax actions for the forearm muscles come from the Figure 11.26 and 11.27 image descriptions, not from a table, and the supinator description there conflicts with the body text (the body text is used). Wrist and finger muscles repeat the wrist bank on purpose, because forearm pain is often felt over them.
 
 Server and phone loaders for these files are not written yet (Saud and Taha); the shoulder code is unchanged.
