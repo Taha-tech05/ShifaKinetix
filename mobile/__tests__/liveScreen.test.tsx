@@ -222,6 +222,38 @@ describe('live screen: one idea at a time, tap to answer', () => {
     }
   });
 
+  it.each(['Yes', 'No', 'Not sure', 'Skip', 'mixed'])('walks every step in the shared sheet (pick + Send, answering %s) to the end, never stuck on a question', async (pattern) => {
+    try {
+      forceChatUiForTests(true);
+      useSession.getState().reset();
+      useSession.getState().setSelection(selection);
+      useSession.getState().setMode('region');
+      useSession.setState({ gateVerdict: 'SAFE' });
+      useScene.setState({ sheet: null, draft: null, freeTexts: [] });
+      const tree = render(createElement(SceneHostContext.Provider, { value: true }, createElement(LiveScreen), createElement(SheetNode)));
+      const asked: string[] = [];
+      const progress = () => useSession.getState().movementResults.length + useSession.getState().answers.length + useSession.getState().history.length;
+      for (let i = 0; i < 80 && !button(tree, 'See result'); i += 1) {
+        const before = progress();
+        const shown = textOf(tree.root);
+        asked.push(shown.slice(0, 90));
+        if (button(tree, 'I tried it')) {
+          await press(tree, 'I tried it');
+          await send();
+          await press(tree, i % 2 ? 'Pain' : 'No pain');
+          await send();
+        } else {
+          await press(tree, pattern === 'mixed' ? (['Yes', 'No', 'Not sure', 'Skip'][i % 4]) : pattern);
+          await send();
+        }
+        if (progress() === before) throw new Error(`stuck at step ${i}: ${shown} || asked so far: ${asked.join(' // ')}`);
+      }
+      expect(button(tree, 'See result')).toBeDefined();
+    } finally {
+      forceChatUiForTests(null);
+    }
+  });
+
   it('stops early with "Thanks, that\'s enough to go on" and offers the result', async () => {
     seedMuscleLeads();
     const tree = render(createElement(LiveScreen));

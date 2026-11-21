@@ -3,6 +3,7 @@
 import { createContext } from 'react';
 import { create } from 'zustand';
 import type { CameraPreset } from '../components/body3d/cameraRig';
+import { chatLog } from '../chat/devLog';
 import type { ChatQuestion } from '../chat/types';
 import type { Movement } from '../movement/movements';
 import type { Side } from '../movement/rig';
@@ -103,12 +104,18 @@ export const useScene = create<SceneState>((set) => ({
   sendDraft: () => {
     const d = useScene.getState().draft;
     if (!d) return false;
+    chatLog('send', d.questionId, d.source);
     set({ draft: null });
     d.commit(); // saved at once, before any animation
     return true;
   },
   processing: false,
-  setProcessing: (processing) => set((s) => (s.processing === processing ? s : { processing })),
+  setProcessing: (processing) =>
+    set((s) => {
+      if (s.processing === processing) return s;
+      chatLog('assistant working =', processing);
+      return { processing };
+    }),
   addFreeText: (text) => set((s) => ({ freeTexts: [...s.freeTexts, { id: s.freeTexts.length + 1, text }] })),
   // a new question clears the picked answer of the old one
   setSheet: (sheet) => set((s) => ({ sheet, draft: s.draft && sheet?.chat?.question.id === s.draft.questionId ? s.draft : null })),

@@ -4,11 +4,11 @@ import type { StyleProp, TextStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 
-/** Streaming pace: about 45 ms a word, never longer than 1.4 s for the whole question. */
-export const WORD_MS = 45;
-export const MAX_STREAM_MS = 1400;
-/** The soft leading edge is this many words wide. */
-const EDGE = 1.6;
+/** Streaming pace: about 110 ms a word (a 12-word question takes about 1.3 s), never longer than 5 s for the whole question. */
+export const WORD_MS = 110;
+export const MAX_STREAM_MS = 5000;
+/** The soft leading edge is this many words wide: several words are fading in at once, like the reference. */
+const EDGE = 3.2;
 
 /** How long the question takes to appear. Pure, so it can be tested. */
 export function streamDuration(words: number): number {

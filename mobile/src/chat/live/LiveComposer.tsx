@@ -9,6 +9,7 @@ import { useTheme } from '../../ui/ThemeProvider';
 import { MIN_TOUCH, font } from '../../ui/theme';
 import { SEND_MORPH_MS, duration } from '../motion';
 import { useResettableLock } from '../useOnceLock';
+import { chatLog } from '../devLog';
 import { useReduceMotion } from '../useReduceMotion';
 import { canSend } from '../WriteInChip';
 import { AiOrb } from './AiOrb';
@@ -26,6 +27,8 @@ interface Props {
   processing?: boolean;
   /** Compact state: one line, smaller. */
   compact?: boolean;
+  /** Something in front of the box, in the same row (the "See the body" button). */
+  leading?: React.ReactNode;
   reduceMotion?: boolean;
 }
 
@@ -34,7 +37,7 @@ interface Props {
  * it. Where typing is allowed the placeholder invites "Write in your own words…"; where it is not, it points at the chips. No attach icon.
  * At its end sits the assistant's orb, which animates while the assistant is working; once there is something to send it turns into Send.
  */
-export function LiveComposer({ draft, canType, onSendDraft, onSendText, processing = false, compact = false, reduceMotion }: Props) {
+export function LiveComposer({ draft, canType, onSendDraft, onSendText, processing = false, compact = false, leading, reduceMotion }: Props) {
   const { colors } = useTheme();
   const t = useT();
   const phoneReduce = useReduceMotion();
@@ -58,7 +61,8 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
   const sendStyle = useAnimatedStyle(() => ({ opacity: p.value, transform: [{ scale: 0.8 + 0.2 * p.value }] }));
 
   const submit = () => {
-    if (processing || !ready || !lock.take()) return; // a double tap sends once
+    if (processing || !ready) return chatLog('send ignored:', processing ? 'the assistant is still working (processing)' : 'nothing to send');
+    if (!lock.take()) return chatLog('send ignored: already sent (double tap)');
     if (draft) onSendDraft();
     else {
       onSendText(text);
@@ -70,6 +74,7 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
   const placeholder = canType ? `${t('chat.writeIn')}…` : `${t('chat.chooseAnswer')}…`;
   return (
     <View style={[styles.row, { minHeight: compact ? 44 : MIN_TOUCH + 8 }]}>
+      {leading}
       <View style={[styles.box, { backgroundColor: colors.sheetFallback, borderColor: colors.lineStrong }]}>
         <TextInput
           value={value}

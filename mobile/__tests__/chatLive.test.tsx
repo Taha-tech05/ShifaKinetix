@@ -9,6 +9,8 @@ import { AiOrb } from '../src/chat/live/AiOrb';
 import { LiveComposer } from '../src/chat/live/LiveComposer';
 import { NOT_SURE_ID, QuestionBlock } from '../src/chat/live/QuestionBlock';
 import { MAX_STREAM_MS, WORD_MS, streamDuration, wordOpacity } from '../src/chat/live/StreamingText';
+import { TYPING_UI_MS } from '../src/chat/motion';
+import { SeeBodyPill } from '../src/chat/live/SeeBodyPill';
 import { dangerLive, narrowingLive } from '../src/chat/liveAdapters';
 import type { ChatQuestion } from '../src/chat/types';
 import { dangerQuestions } from '../src/flow/dangerQuestions';
@@ -208,7 +210,18 @@ describe('streaming questions', () => {
     expect(json(tree)).toContain(q.text);
   });
 
-  it('pace: about 45 ms a word, never more than 1.4 s; each word fades in softly', () => {
+  it('pace: slow enough to read like the reference (about 110 ms a word, up to 5 s); a 12-word question takes over a second', () => {
+    expect(WORD_MS).toBeGreaterThanOrEqual(100);
+    expect(streamDuration(12)).toBeGreaterThan(1000);
+    expect(streamDuration(12)).toBeLessThan(2000);
+    expect(MAX_STREAM_MS).toBe(5000);
+  });
+
+  it('the typing dots last long enough to be seen in the new chat', () => {
+    expect(TYPING_UI_MS).toBeGreaterThanOrEqual(800);
+  });
+
+  it('each word fades in softly, several words at once', () => {
     expect(streamDuration(10)).toBe(10 * WORD_MS);
     expect(streamDuration(500)).toBe(MAX_STREAM_MS);
     expect(wordOpacity(0, 0)).toBe(0);
@@ -388,10 +401,21 @@ describe('message box (composer)', () => {
   });
 });
 
+describe('"See the body" sits in the message-box row', () => {
+  it('as an icon button with its label for screen readers, 48 wide', () => {
+    const tree = render(<SeeBodyPill iconOnly onPress={() => undefined} />);
+    expect(labels(tree.root)).toEqual([t('chat.seeBody')]);
+    expect(json(tree)).not.toContain(`"${t('chat.seeBody')}"</`); // no visible text, only the label
+  });
+});
+
 describe('the assistant orb', () => {
   it('is built from theme colours only and animates only transforms/opacity', () => {
     const idle = render(<AiOrb reduceMotion />);
     expect(idle.root.findAll((n) => (n.type as unknown) === 'LinearGradient')).toHaveLength(2);
+    // it wobbles (squash and stretch), swirls (orbiting disc and glint) and turns
+    const orb = fs.readFileSync(path.join(__dirname, '..', 'src', 'chat', 'live', 'AiOrb.tsx'), 'utf8');
+    for (const part of ['scaleX', 'scaleY', 'translateX', 'translateY', 'rotate']) expect(orb).toContain(part);
     const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'chat', 'live', 'AiOrb.tsx'), 'utf8');
     expect(src).toMatch(/rotate/);
     expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/);

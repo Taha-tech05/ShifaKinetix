@@ -4,6 +4,9 @@
 export const TYPING_MIN_MS = 300;
 export const TYPING_MAX_MS = 600;
 
+/** The assistant's typing dots in the live chat: long enough to be noticed (the live app used 320 ms). */
+export const TYPING_UI_MS = 900;
+
 export const ENTER_MS = 260;
 export const ENTER_OFFSET = 12;
 export const CHIP_FADE_MS = 180;

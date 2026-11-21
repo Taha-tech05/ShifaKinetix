@@ -78,7 +78,7 @@ describe('SceneHost with the new chat (basics inside the shared sheet)', () => {
     expect(tree.root.findByType('TextInput' as never).props.placeholder).toBe(`${t('chat.chooseAnswer')}…`);
     expect(tree.root.findAll((n) => (n.type as unknown) === 'LinearGradient').length).toBeGreaterThanOrEqual(2); // the orb
     // first the typing dots, then the question and its chips
-    advance(700);
+    advance(1000);
     expect(json(tree)).toContain(t('basics.when'));
     expect(labels(tree)).toEqual(expect.arrayContaining([t('basics.today'), t('basics.thisWeek'), t('basics.longer'), t('answer.notSure')]));
     expect(labels(tree)).not.toContain(t('movement.skip')); // basics has no Skip
@@ -86,7 +86,7 @@ describe('SceneHost with the new chat (basics inside the shared sheet)', () => {
 
   it('pick a chip: it shows in the message box and nothing is saved; Send saves it once and the next question follows', () => {
     const tree = mount();
-    advance(700);
+    advance(1000);
     press(tree, t('basics.thisWeek'));
     expect(useSession.getState().answers).toHaveLength(0);
     expect(tree.root.findByType('TextInput' as never).props.value).toBe(t('basics.thisWeek'));
@@ -95,14 +95,14 @@ describe('SceneHost with the new chat (basics inside the shared sheet)', () => {
     act(() => onPress());
     act(() => onPress()); // a double tap
     expect(useSession.getState().answers).toEqual([{ questionId: 'Q_BASICS_WHEN', type: 'chooseone', value: 'this_week', state: 'answered' }]);
-    advance(700);
+    advance(1000);
     expect(json(tree)).toContain(t('basics.how'));
     expect(tree.root.findByType('TextInput' as never).props.value).toBe(''); // the box is empty again
   });
 
   it('while the assistant is working the orb says so and Send cannot be used', () => {
     const tree = mount();
-    advance(700);
+    advance(1000);
     press(tree, t('basics.today'));
     act(() => {
       const onPress = pressables(tree).find((b) => b.props.accessibilityLabel === t('chat.send'))!.props.onPress as () => void;
@@ -110,16 +110,16 @@ describe('SceneHost with the new chat (basics inside the shared sheet)', () => {
     });
     // the next question is on its way: the typing dots show, the orb is announced
     expect(tree.root.findAll((n) => n.props?.accessibilityLabel === t('chat.typing')).length).toBeGreaterThan(0);
-    advance(700);
+    advance(1000);
     expect(tree.root.findAll((n) => n.props?.accessibilityLabel === t('chat.typing') && n.props.accessibilityLiveRegion === 'polite')).toHaveLength(0);
   });
 
   it('an answered basics question shows as the patient\'s bubble with Change, and Change reopens it', () => {
     const tree = mount();
-    advance(700);
+    advance(1000);
     press(tree, t('basics.today'));
     act(() => void useScene.getState().sendDraft());
-    advance(700);
+    advance(1000);
     expect(labels(tree)).toContain(t('chat.change'));
     press(tree, t('chat.change'));
     expect(labels(tree)).toEqual(expect.arrayContaining([t('basics.today'), t('basics.thisWeek')]));
@@ -128,7 +128,7 @@ describe('SceneHost with the new chat (basics inside the shared sheet)', () => {
   it('the old UI is still there with the flag off: no message box, the old chip rows', () => {
     forceChatUiForTests(false);
     const tree = mount();
-    advance(700);
+    advance(1000);
     expect(tree.root.findAll((n) => (n.type as unknown) === 'TextInput')).toHaveLength(0);
     expect(labels(tree)).toEqual(expect.arrayContaining([t('basics.today'), t('answer.notSure')]));
   });

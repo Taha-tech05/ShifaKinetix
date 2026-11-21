@@ -18,6 +18,7 @@ import { EarlierHandle } from '../chat/live/EarlierHandle';
 import { BOTTOM_ANCHOR, composerAllowed, composerBottomOffset, isCompact, isImmediate, selectRows } from '../chat/live/helpers';
 import { LiveComposer } from '../chat/live/LiveComposer';
 import { SeeBodyPill } from '../chat/live/SeeBodyPill';
+import { TYPING_UI_MS } from '../chat/motion';
 import { useKeyboardHeight } from '../chat/live/useKeyboardHeight';
 import { highlightNamesFor } from '../regions/regionMap';
 import { regionLabel, selectionKey } from '../regions/shoulder';
@@ -76,7 +77,7 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
   const mode = useScene((s) => s.mode);
   // new chat UI: escalation and verdict screens (red flag, unclear) appear at once, without the typing dots
   const immediate = chatUi && isImmediate(mode);
-  const typing = useTypingDelay(sheet?.contentKey ?? '', reduceMotion) && !immediate;
+  const typing = useTypingDelay(sheet?.contentKey ?? '', reduceMotion, chatUi ? TYPING_UI_MS : 320) && !immediate;
   // the orb in the message box animates while the assistant works on the last answer
   useEffect(() => {
     if (chatUi) useScene.getState().setProcessing(typing);
@@ -145,9 +146,9 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
     }
     setPill(false);
     // a question added inside the same screen (the basics) is at the end of the block; a short one fits, a new tall screen is read from its start
-    if (currentH.current <= viewH.current - 8 || sameRoute.current) toEnd();
+    if (chatUi || currentH.current <= viewH.current - 8 || sameRoute.current) toEnd(); // new chat: always the options, never only the top of a tall question
     else toCurrent();
-  }, [toCurrent, toEnd]);
+  }, [toCurrent, toEnd, chatUi]);
   // the content and the sheet change size in steps (a new question, the sheet settling on its fit height): follow once, after the last change
   const followRef = useRef(follow);
   followRef.current = follow; // eslint-disable-line react-hooks/refs
@@ -307,6 +308,8 @@ export function SceneHost({ leaf }: { leaf: string }) {
   // the sheet's real height in px (the body is framed above it) and the height of the current question with its options (for the fit height)
   const [sheetH, setSheetH] = useState(0);
   const [fitContent, setFitContent] = useState(0);
+  // the height of the message box under the list (new chat): the sheet's fit height must have room for it, or the options are pushed out of view
+  const [boxH, setBoxH] = useState(0);
   const [status, setStatus] = useState<'loading' | 'ready' | 'plain'>('loading');
   const [message, setMessage] = useState<'none' | 'miss' | 'outOfScope'>('none');
   const [legend, setLegend] = useState(false);
@@ -528,7 +531,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
           ref={sheetRef}
           screenHeight={screenH - lift}
           topInset={topPad + TOP_ROW + (fullChat && label ? 60 : 8)}
-          fitContent={fitContent}
+          fitContent={fitContent + (chatUi ? boxH : 0)}
           allowPeek={moving}
           fullScreen={fullChat}
           alert={redFlag}
@@ -574,20 +577,21 @@ export function SceneHost({ leaf }: { leaf: string }) {
               <View style={styles.fill}>
                 <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} reduceMotion={reduceMotion} bottomPad={showComposer ? 8 : Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} chatUi compact={compact} />
               </View>
-              {showSeeBody ? (
-                <View style={styles.seeBody}>
-                  <SeeBodyPill
-                    onPress={() => {
-                      mark(); // the patient asked for this: the sheet's own automation must not move it back
-                      sheetRef.current?.snapTo('min');
-                    }}
-                  />
-                </View>
-              ) : null}
               {showComposer && sheetChat ? (
-                <View style={[styles.composer, { paddingBottom: lift > 0 ? 8 : Math.max(insets.bottom, 12) }]}>
+                <View style={[styles.composer, { paddingBottom: lift > 0 ? 8 : Math.max(insets.bottom, 12) }]} onLayout={(e: LayoutChangeEvent) => setBoxH(Math.round(e.nativeEvent.layout.height))}>
                   <LiveComposer
                     compact={compact}
+                    leading={
+                      showSeeBody ? (
+                        <SeeBodyPill
+                          iconOnly
+                          onPress={() => {
+                            mark(); // the patient asked for this: the sheet's own automation must not move it back
+                            sheetRef.current?.snapTo('min');
+                          }}
+                        />
+                      ) : null
+                    }
                     draft={draft}
                     canType={canType}
                     processing={processing}
