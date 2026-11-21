@@ -3,7 +3,7 @@
 import { pickPack } from '../screens/model3d/pick';
 import type { PackPart, PickMesh } from '../screens/model3d/pick';
 import { hitStructure, subRegionFromPoint } from './subregion';
-import type { BodyLayer, BodySelection, Point3D } from './types';
+import type { BodyLayer, BodySelection, BodySex, Point3D } from './types';
 
 /**
  * Pack layers that belong to each user-facing layer.
@@ -38,6 +38,7 @@ export function resolveRay<M extends PickMesh>(
   origin: ArrayLike<number>,
   direction: ArrayLike<number>,
   toModel: (p: Point3D) => Point3D = (p) => p,
+  sex: BodySex = 'male',
 ): RayResult<M> {
   applyLayer(parts, layer);
   const h = pickPack(parts, origin, direction)[0];
@@ -48,7 +49,7 @@ export function resolveRay<M extends PickMesh>(
     z: origin[2] + direction[2] * h.distance,
   };
   const point = toModel(world);
-  const sub = subRegionFromPoint(point);
+  const sub = subRegionFromPoint(point, sex);
   if (!sub) return { type: 'outOfScope', packRegion: h.part.region };
   return {
     type: 'selection',
@@ -71,7 +72,8 @@ export function selectFromRay<M extends PickMesh>(
   origin: ArrayLike<number>,
   direction: ArrayLike<number>,
   toModel?: (p: Point3D) => Point3D,
+  sex: BodySex = 'male',
 ): { selection: BodySelection; part: PackPart<M>; index: number } | null {
-  const r = resolveRay(parts, layer, origin, direction, toModel);
+  const r = resolveRay(parts, layer, origin, direction, toModel, sex);
   return r.type === 'selection' ? { selection: r.selection, part: r.part, index: r.index } : null;
 }

@@ -26,7 +26,7 @@ export default function Intro() {
         icon="arrow-forward"
         onPress={() => {
           reset();
-          router.push('/report/fork');
+          router.push('/report/sex');
         }}
       />
       <AppText variant="secondary" color={colors.muted} style={{ textAlign: 'center' }}>

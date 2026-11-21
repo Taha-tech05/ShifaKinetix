@@ -1,0 +1,2 @@
+bone-material accessors (POSITION + NORMAL): 1144; differing between the two files: 0 (max difference 0)
+soft-tissue accessors: 2076; differing: 689 (max local POSITION change 6.28 mm)

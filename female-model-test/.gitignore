@@ -1,0 +1,6 @@
+# Large or regenerable files, kept local only
+input/
+medical-review-package/
+medical-review-package.zip
+output/*.glb
+output/pack-female-v5/

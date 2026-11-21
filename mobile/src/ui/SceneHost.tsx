@@ -37,8 +37,8 @@ import { MIN_TOUCH, font, studio } from './theme';
 
 /** Routes that accept taps on the body. */
 const TAPPABLE = new Set(['body', 'confirm']);
-/** Routes that show the 3D body: the area tap, the narrowing and movement steps, the result. */
-const BODY_ROUTES = new Set(['intro', 'fork', 'body', 'confirm', 'movement', 'result']);
+/** Routes that show the 3D body: the area tap, the narrowing and movement steps, the result. Not the intro or the male/female choice: the body is drawn once the model is chosen. */
+const BODY_ROUTES = new Set(['fork', 'body', 'confirm', 'movement', 'result']);
 /** Routes that use the movement stage (the rigged body with highlights); the others use the picking body. */
 const MOVEMENT_STAGE_ROUTES = new Set(['movement', 'result']);
 /** Height of the one row of floating controls at the top (back, Muscle/Bone, SOS). The expanded sheet stops just below it. */
@@ -516,7 +516,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
             </View>
           }
         >
-          <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'fork'} reduceMotion={reduceMotion} bottomPad={Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} />
+          <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} reduceMotion={reduceMotion} bottomPad={Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} />
         </GlassSheet>
       ) : null}
       <Legend visible={legend} onClose={() => setLegend(false)} />

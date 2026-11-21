@@ -1,0 +1,166 @@
+== METRICS: input/model.glb (before) vs output\model-female-v5.glb (after) ==
+
+== ACHIEVED vs ANSUR II TARGET (female/male ratio of the whole body; target = mean ratio from the real CSVs) ==
+measure                                                                        achieved   target     diff
+stature (top of head)                                                            0.9273   0.9273   -0.00%
+biacromial (scapula lateral extent, both sides)                                  0.8982   0.8788    1.94%
+bideltoid (deltoid muscle lateral extent)                                        0.8994   0.8822    1.71%
+bicristal (hip bone extent at iliac-crest height)                                0.9877   0.9924   -0.47%
+hip breadth, soft tissue (fascia lata/gluteals/vastus lat. at 0.80-0.95 m)       1.0160   1.0234   -0.74%
+
+441 muscles sampled (≤200 vertices per end, ≤300 belly vertices)
+
+(measuring muscle-to-bone ...)
+
+== MUSCLE-TO-BONE ATTACHMENT GAP (min distance of a muscle's end 8% of vertices to the nearest bone vertex) ==
+ends with a bone within 60 mm both before and after: 880 of 882
+median gap: before 0.26 mm, after 0.24 mm
+change (after - before) mm: min -2.51  p10 -0.16  median -0.02  p90 -0.00  p99 0.14  max 0.20  mean -0.071
+ends whose gap grew by > 1 mm: 0; > 2 mm: 0; > 5 mm: 0
+20 largest increases:
+  Ventral_parts_of_lateral_intertransversarii_lumborum_muscles.l end A  0.51 -> 0.72  (+0.20)
+  Ventral_parts_of_lateral_intertransversarii_lumborum_muscles.r end A  0.51 -> 0.72  (+0.20)
+  Ascending_part_of_trapezius_muscle.l           end A  0.19 -> 0.38  (+0.19)
+  Ascending_part_of_trapezius_muscle.r           end A  0.19 -> 0.38  (+0.19)
+  Multifidus_lumborum.l                          end A  0.06 -> 0.25  (+0.19)
+  Multifidus_lumborum.r                          end A  0.06 -> 0.25  (+0.19)
+  Brachialis_muscle.l                            end B  0.18 -> 0.33  (+0.15)
+  Brachialis_muscle.r                            end B  0.18 -> 0.33  (+0.15)
+  Coracobrachialis_muscle.l                      end A  0.38 -> 0.52  (+0.14)
+  Coracobrachialis_muscle.r                      end A  0.38 -> 0.52  (+0.14)
+  Rectus_femoris_muscle.r                        end B  0.19 -> 0.31  (+0.12)
+  Omohyoid_muscle.l                              end A  0.01 -> 0.13  (+0.12)
+  Latissimus_dorsi_muscle.l.001                  end B  0.36 -> 0.47  (+0.10)
+  Latissimus_dorsi_muscle.l                      end B  0.36 -> 0.47  (+0.10)
+  Humeral_head_of_flexor_carpi_ulnaris.l         end B  0.08 -> 0.18  (+0.10)
+  Humeral_head_of_flexor_carpi_ulnaris.r         end B  0.08 -> 0.18  (+0.10)
+  Platysma.l                                     end A  0.82 -> 0.93  (+0.10)
+  Platysma.r                                     end A  0.82 -> 0.93  (+0.10)
+  Teres_minor_muscle.l                           end B  0.06 -> 0.15  (+0.09)
+  Teres_minor_muscle.r                           end B  0.06 -> 0.15  (+0.09)
+shoulder muscles (per muscle, both ends, mm):
+  Acromial_part_of_deltoid_muscle.l            endA 0.51 -> 0.52   endB 0.04 -> 0.03
+  Acromial_part_of_deltoid_muscle.r            endA 0.51 -> 0.52   endB 0.14 -> 0.12
+  Clavicular_part_of_deltoid_muscle.l          endA 0.37 -> 0.33   endB 0.48 -> 0.53
+  Clavicular_part_of_deltoid_muscle.r          endA 0.48 -> 0.53   endB 0.37 -> 0.33
+  Infraspinatus_muscle.l                       endA 0.08 -> 0.07   endB 0.07 -> 0.09
+  Infraspinatus_muscle.r                       endA 0.24 -> 0.23   endB 0.07 -> 0.09
+  Scapular_part_of_deltoid_uscle.l             endA 0.03 -> 0.03   endB 0.19 -> 0.20
+  Scapular_part_of_deltoid_uscle.r             endA 0.19 -> 0.20   endB 0.05 -> 0.07
+  Subscapular_muscle.l                         endA 0.07 -> 0.05   endB 0.06 -> 0.06
+  Subscapular_muscle.r                         endA 0.05 -> 0.07   endB 0.06 -> 0.06
+  Supraspinatus_muscle.l                       endA 0.05 -> 0.05   endB 0.21 -> 0.19
+  Supraspinatus_muscle.r                       endA 0.21 -> 0.19   endB 0.24 -> 0.22
+  Teres_major_muscle.l                         endA 0.06 -> 0.12   endB 0.66 -> 0.48
+  Teres_major_muscle.r                         endA 0.10 -> 0.16   endB 0.66 -> 0.48
+  Teres_minor_muscle.l                         endA 0.01 -> 0.03   endB 0.06 -> 0.15
+  Teres_minor_muscle.r                         endA 0.10 -> 0.06   endB 0.06 -> 0.15
+
+== MUSCLE-IN-BONE (belly samples with a bone vertex within 15 mm that lie more than 0.5 mm behind that vertex tangent plane) ==
+fraction inside: before 7.23 % (8571/118483), after 6.81 % (8263/121386)
+mean depth of inside samples: before 2.36 mm, after 2.27 mm; max depth before 14.4 mm, after 14.3 mm
+muscles whose max depth grew by more than 5 mm:
+10 largest rises in inside fraction:
+  Supinator.r                                    19.2 % -> 24.4 %
+  Dorsal_parts_of_lateral_intertransversarii_lumborum_muscles.l 3.9 % -> 8.3 %
+  Dorsal_parts_of_lateral_intertransversarii_lumborum_muscles.r 3.9 % -> 8.3 %
+  Tibialis_anterior_muscle.l                     19.7 % -> 23.5 %
+  Tibialis_anterior_muscle.r                     21.5 % -> 24.9 %
+  Extensor_pollicis_brevis.r                     29.4 % -> 32.6 %
+  Brachialis_muscle.l                            3.0 % -> 5.6 %
+  Brachialis_muscle.r                            3.0 % -> 5.6 %
+  Vastus_lateralis_muscle.l                      4.9 % -> 7.1 %
+  Vastus_lateralis_muscle.r                      4.9 % -> 7.1 %
+
+(measuring muscle-to-muscle ...)
+
+== MUSCLE-TO-MUSCLE OVERLAP (belly sample inside another muscle: more than 0.5 mm behind the nearest other-muscle vertex tangent plane, search radius 15 mm) ==
+samples with another muscle within 15 mm: before 145532, after 145795
+fraction inside another muscle: before 7.81 % (11366), after 6.39 % (9310); mean depth before 1.68 mm, after 1.64 mm
+10 muscles whose overlap fraction rose most:
+  Multifidus_thoracis.r                          14.9 % -> 19.8 %
+  Multifidus_thoracis.l                          15.2 % -> 20.1 %
+  Occipitalis.l                                  1.4 % -> 5.4 %
+  Occipitalis.r                                  1.4 % -> 5.4 %
+  Deep_part_of_masseter.l                        3.5 % -> 6.8 %
+  Deep_part_of_masseter.r                        3.5 % -> 6.8 %
+  Abdominal_part_of_pectoralis_major_muscle.r    25.2 % -> 28.0 %
+  Semispinalis_colli_muscle.l                    2.8 % -> 5.6 %
+  Semispinalis_colli_muscle.r                    2.8 % -> 5.2 %
+  Flexor_digitorum_longus.l                      1.6 % -> 3.8 %
+10 muscle pairs with the most overlapping samples after (before in brackets):
+  Depressor_labii_superioris.l       in Orbicularis_oris.l                 153 (154)
+  Depressor_labii_superioris.r       in Orbicularis_oris.r                 153 (154)
+  Levator_labii_superioris.l         in Orbital_part_of_orbicularis_oculi.l 110 (116)
+  Plantar_interossei_muscles.l       in Dorsal_interossei_muscles_of_foot.l 109 (108)
+  Plantar_interossei_muscles.r       in Dorsal_interossei_muscles_of_foot.r 109 (108)
+  Depressor_septi_nasi.l             in Orbicularis_oris.l                 103 (108)
+  Depressor_septi_nasi.r             in Orbicularis_oris.r                 103 (108)
+  Levator_labii_superioris.r         in Orbital_part_of_orbicularis_oculi.r 94 (105)
+  Abdominal_part_of_pectoralis_major_muscle.r in External_abdominal_oblique.r       85 (74)
+  Abdominal_part_of_pectoralis_major_muscle.l in External_abdominal_oblique.l       80 (76)
+
+== BONE-TO-BONE JOINT GAPS (min vertex distance between the two bones; same sample before/after) ==
+hip L                     0.77 ->    0.68 mm   (-0.09)
+hip R                     1.74 ->    1.59 mm   (-0.15)
+glenohumeral L            0.88 ->    0.30 mm   (-0.58)
+glenohumeral R            1.02 ->    0.61 mm   (-0.41)
+acromioclavicular L       0.20 ->    0.18 mm   (-0.02)
+acromioclavicular R       0.25 ->    0.23 mm   (-0.02)
+sternoclavicular L        0.10 ->    0.09 mm   (-0.01)
+sternoclavicular R        0.18 ->    0.16 mm   (-0.02)
+sacroiliac L              0.54 ->    0.50 mm   (-0.04)
+sacroiliac R              0.61 ->    0.62 mm   (+0.01)
+pubic symphysis           6.20 ->    5.75 mm   (-0.45)
+elbow L                   4.44 ->    4.12 mm   (-0.32)
+knee L                    1.73 ->    1.60 mm   (-0.13)
+patellofemoral L          3.64 ->    3.38 mm   (-0.26)
+
+== LEFT/RIGHT SYMMETRY ==
+487 mesh pairs: worst bbox asymmetry before 7.474 mm, after 6.931 mm; largest introduced 0.743 mm (Iliocostalis_lumborum_muscle.l); worst centroid asymmetry before 6.571 mm, after 6.189 mm
+
+== MESHES CHANGED MOST beyond the uniform stature scale ==
+all 1183 meshes: shape change (bbox size vs uniform-scaled original) mean 1.92 %, median 0.01 %; centroid shift beyond s*p: median 0.12 mm
+top 20 by SHAPE change (size %, scale-invariant):
+1   Obturator_membrane.r                                 33.95 %   shift 4.52 mm
+2   Obturator_membrane.l                                 33.84 %   shift 4.44 mm
+3   Interosseus_sacro_iliac_ligament.l                   21.44 %   shift 2.70 mm
+4   Interosseus_sacro_iliac_ligament.r                   21.44 %   shift 2.69 mm
+5   Sacrotuberous_ligament.l                             20.96 %   shift 3.48 mm
+6   Sacrotuberous_ligament.r                             20.07 %   shift 3.64 mm
+7   Inguinal_ligament.l                                  18.66 %   shift 6.56 mm
+8   Inguinal_ligament.r                                  18.66 %   shift 6.57 mm
+9   Sacrospinous_ligament.r                              16.66 %   shift 2.46 mm
+10  Semitendinosus_muscle.l                              15.92 %   shift 2.28 mm
+11  Semitendinosus_muscle.r                              15.92 %   shift 2.28 mm
+12  Sacrospinous_ligament.l                              15.83 %   shift 2.29 mm
+13  Vastus_intermedius_muscle.l                          15.83 %   shift 3.66 mm
+14  Vastus_intermedius_muscle.r                          15.83 %   shift 3.66 mm
+15  Coccygeus_muscle.l                                   14.86 %   shift 1.16 mm
+16  Coccygeus_muscle.r                                   14.86 %   shift 1.16 mm
+17  External_anal_sphincter.r                            14.72 %   shift 0.72 mm
+18  External_anal_sphincter.l                            14.72 %   shift 0.72 mm
+19  Longissimus_colli_muscle.l                           14.10 %   shift 1.00 mm
+20  Longissimus_colli_muscle.r                           14.10 %   shift 1.00 mm
+top 20 by SHIFT of the centroid beyond the uniform scale (mm):
+1   Tensor_fasciae_latae.r                               11.90 mm   shape 10.04 %
+2   Tensor_fasciae_latae.l                               11.84 mm   shape 10.05 %
+3   Acetabular_labrum.r.001                              10.94 mm   shape 1.13 %
+4   Acetabular_labrum.r                                  10.94 mm   shape 1.13 %
+5   Acetabular_labrum.l.001                              10.94 mm   shape 1.13 %
+6   Acetabular_labrum.l                                  10.94 mm   shape 1.13 %
+7   Transverse_part_of_iliofemoral_ligament.r            10.73 mm   shape 2.80 %
+8   Transverse_part_of_iliofemoral_ligament.l            10.73 mm   shape 2.80 %
+9   Ischiofemoral_ligament.l                             10.66 mm   shape 1.29 %
+10  Ischiofemoral_ligament.r                             10.66 mm   shape 1.29 %
+11  Articular_capsule_of_hip_joint.001                   10.63 mm   shape 0.13 %
+12  Articular_capsule_of_hip_joint                       10.63 mm   shape 0.13 %
+13  Descending_part_of_iliofemoral_ligament.r            10.55 mm   shape 3.04 %
+14  Descending_part_of_iliofemoral_ligament.l            10.55 mm   shape 3.04 %
+15  Inferior_gemellus_muscle.r                           10.31 mm   shape 3.58 %
+16  Frenula_capsulae.l                                   10.28 mm   shape 1.53 %
+17  Frenula_capsulae.r                                   10.28 mm   shape 1.61 %
+18  Inferior_gemellus_muscle.l                           10.27 mm   shape 3.58 %
+19  Zona_orbicularis.l                                   10.25 mm   shape 2.39 %
+20  Zona_orbicularis.r                                   10.25 mm   shape 2.39 %
+shape-change outliers (> mean + 3 sd = 12.88 %): 26
