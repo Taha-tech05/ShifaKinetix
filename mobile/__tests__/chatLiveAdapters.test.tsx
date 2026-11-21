@@ -69,6 +69,22 @@ describe('flags', () => {
     expect(load(true, undefined)).toEqual({ red: false, composer: false });
   });
 
+  it('the chat is on by default (release too); EXPO_PUBLIC_CHAT_UI=0 turns it off at once, =1 keeps it on', () => {
+    const before = process.env.EXPO_PUBLIC_CHAT_UI;
+    try {
+      forceChatUiForTests(null);
+      delete process.env.EXPO_PUBLIC_CHAT_UI;
+      expect(chatUiEnabled()).toBe(true);
+      process.env.EXPO_PUBLIC_CHAT_UI = '0';
+      expect(chatUiEnabled()).toBe(false);
+      process.env.EXPO_PUBLIC_CHAT_UI = '1';
+      expect(chatUiEnabled()).toBe(true);
+    } finally {
+      if (before === undefined) delete process.env.EXPO_PUBLIC_CHAT_UI;
+      else process.env.EXPO_PUBLIC_CHAT_UI = before;
+    }
+  });
+
   it('the live chat flag can be forced for tests and goes back to its own rule', () => {
     const normal = chatUiEnabled();
     forceChatUiForTests(true);
