@@ -194,7 +194,7 @@ describe('a new question: dots first, then it streams in the same bubble, then t
     return box.flatMap((b) => b.findAll((n) => (n.type as unknown) === 'Animated.View' && n.props.style?.opacity !== undefined));
   };
   const dots = (tree: Tree) => tree.root.findAll((n) => n.props?.accessibilityLabel === t('chat.typing') && n.props.accessibilityLiveRegion === 'polite');
-  const chipsBox = (tree: Tree) => tree.root.findAll((n) => (n.type as unknown) === 'Animated.View' && n.props.pointerEvents !== undefined && n.findAllByType('ScrollView' as never).length > 0)[0];
+  const chipsBox = (tree: Tree) => tree.root.findAll((n) => (n.type as unknown) === 'View' && n.props.pointerEvents !== undefined && n.findAllByType('ScrollView' as never).length > 0).slice(-1)[0];
   const wait = (ms: number) => act(() => void jest.advanceTimersByTime(ms));
 
   it('first three dots in the message bubble (no text yet, options not usable), then the question streams in word by word in that same bubble', () => {

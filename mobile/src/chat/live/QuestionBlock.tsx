@@ -1,6 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useT } from '../../store/settings';
 import { BotBubble, UserBubble } from '../../ui/chat';
 import { Chip } from '../../ui/Chip';
@@ -8,9 +7,10 @@ import { SceneHostContext, useScene } from '../../ui/scene';
 import { useTheme } from '../../ui/ThemeProvider';
 import { font } from '../../ui/theme';
 import { enforceChatRules } from '../adapters';
+import { chatLog } from '../devLog';
 import type { LiveQuestion } from '../liveAdapters';
 import { STREAM_RED_FLAG } from '../config';
-import { CHIP_FADE_MS, TYPING_UI_MS } from '../motion';
+import { TYPING_UI_MS } from '../motion';
 import { DotsRow } from '../TypingIndicator';
 import { useResettableLock } from '../useOnceLock';
 import { useReduceMotion } from '../useReduceMotion';
@@ -91,12 +91,8 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
     },
     [intro],
   );
-  const fade = useSharedValue(intro ? 0 : 1);
-  useEffect(() => {
-    fade.value = withTiming(phase === 'ready' ? 1 : 0, { duration: reduce ? 0 : CHIP_FADE_MS });
-  }, [phase, reduce, fade]);
-  const chipsStyle = useAnimatedStyle(() => ({ opacity: fade.value }));
 
+  useEffect(() => chatLog('question', lq.chat.id, lq.chat.type, 'phase =', phase), [phase, lq.chat.id, lq.chat.type]);
   const showSkip = q.allow_skip && q.type !== 'red_flag';
   const mine = draft && draft.questionId === q.id ? draft : null;
   const multi = q.input === 'multi';
@@ -150,7 +146,7 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
         )}
       </BotBubble>
       {showChips ? (
-        <Animated.View style={chipsStyle} pointerEvents={phase === 'ready' ? 'auto' : 'none'}>
+        <View style={phase === 'ready' ? undefined : styles.waiting} pointerEvents={phase === 'ready' ? 'auto' : 'none'}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.chips} accessibilityLabel={q.text}>
           {q.options.map((o) => (
             <Chip key={o.id} compact emphasis="primary" label={o.label} selected={isOn(o.id)} disabled={disabled} onPress={() => (multi ? pickMany(o.id) : pick(o.id, o.id, 'chip'))} />
@@ -158,7 +154,7 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
           {q.allow_not_sure === false ? null : <Chip compact emphasis="quiet" label={t('answer.notSure')} selected={current === NOT_SURE_ID} disabled={disabled} onPress={() => pick(NOT_SURE_ID, null, 'not_sure')} />}
           {showSkip ? <Chip compact emphasis="quiet" label={t('movement.skip')} selected={current === SKIP_ID} disabled={disabled} onPress={() => pick(SKIP_ID, null, 'skip')} /> : null}
         </ScrollView>
-        </Animated.View>
+        </View>
       ) : (
         <View style={styles.answered}>
           <UserBubble text={labelOf(selectedId)} avatar />
@@ -179,6 +175,8 @@ const styles = StyleSheet.create({
   // a little room at both ends so the first and last chip are not glued to the edge, and a half-visible chip shows the row scrolls
   chips: { gap: 8, paddingHorizontal: 2, paddingVertical: 2, alignItems: 'center' },
   answered: { gap: 6 },
+  // plain (not animated) so it can never get stuck invisible: the row is hidden only while the question is still appearing
+  waiting: { opacity: 0 },
   marker: { width: 0, maxHeight: 0 },
   change: { alignSelf: 'flex-end' },
 });
