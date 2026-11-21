@@ -8,7 +8,7 @@ import { useTheme } from './ThemeProvider';
 import { font } from './theme';
 
 /** The small "ShifaKinetix" avatar and name above a bot message, so bot and patient are told apart by more than colour. */
-function BotLabel() {
+export function BotLabel() {
   const { colors } = useTheme();
   return (
     <View style={styles.botLabel}>

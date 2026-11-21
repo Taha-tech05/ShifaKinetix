@@ -61,7 +61,7 @@ export function OptionChips({ question: raw, onAnswer, onWriteIn, disabled = fal
   const showSkip = question.allow_skip && question.type !== 'red_flag';
   const items: { id: string; label: string; icon?: 'help-circle-outline' | 'play-skip-forward-outline'; run: () => void }[] = [
     ...question.options.map((o) => ({ id: o.id, label: o.label, run: () => choose(o.id, o.id, 'chip') })),
-    { id: NOT_SURE, label: t('chat.notSure'), icon: 'help-circle-outline' as const, run: () => choose(NOT_SURE, null, 'not_sure') },
+    ...(question.allow_not_sure === false ? [] : [{ id: NOT_SURE, label: t('chat.notSure'), icon: 'help-circle-outline' as const, run: () => choose(NOT_SURE, null, 'not_sure') }]),
     ...(showSkip ? [{ id: SKIP, label: t('chat.skip'), icon: 'play-skip-forward-outline' as const, run: () => choose(SKIP, null, 'skip') }] : []),
   ];
 

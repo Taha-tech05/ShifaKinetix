@@ -19,6 +19,10 @@ export interface ChatQuestion {
   allow_free_text: boolean;
   /** Skip means "unknown". Never true for red_flag (the adapter forces it off). */
   allow_skip: boolean;
+  /** How the question is answered: tappable options (default), a number typed into a field, or several options at once with a Done button. */
+  input?: 'options' | 'numeric' | 'multi';
+  /** Offer "Not sure" (= unknown). Default true; false only where the old screen had no such answer (the "I tried it" step of a movement). */
+  allow_not_sure?: boolean;
   /** Show the "See the body" pill (the question refers to something on the 3D body). */
   needs_body: boolean;
   /** Review status shown with the question, e.g. "draft, awaiting clinician review". */
