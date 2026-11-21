@@ -206,14 +206,15 @@ describe('red-flag questionnaire: the new chat saves what the old screen saved',
     expect(old[0]).toMatchObject({ value: null, state: 'unknown' });
   });
 
-  it('no red-flag question ever shows Skip, and the fixed draft / source lines stay', async () => {
+  it('no red-flag question ever shows Skip; the draft label stays, the source and already-answered lines are gone', async () => {
     forceChatUiForTests(true);
     setup();
     await start();
     for (const [id, label] of LOW_RISK) {
       expect(labels()).not.toContain('Skip');
       expect(text()).toContain('draft, awaiting clinician review');
-      expect(text()).toContain('Source:');
+      expect(text()).not.toContain('Source:'); // the new chat shows no source line
+      expect(text()).not.toContain('Already answered earlier');
       await answer(id, label);
     }
     teardown();

@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useT } from '../../store/settings';
 import { BotBubble, UserBubble } from '../../ui/chat';
 import { Chip } from '../../ui/Chip';
@@ -9,9 +10,11 @@ import { font } from '../../ui/theme';
 import { enforceChatRules } from '../adapters';
 import type { LiveQuestion } from '../liveAdapters';
 import { STREAM_RED_FLAG } from '../config';
+import { CHIP_FADE_MS, TYPING_UI_MS } from '../motion';
+import { DotsRow } from '../TypingIndicator';
 import { useResettableLock } from '../useOnceLock';
 import { useReduceMotion } from '../useReduceMotion';
-import { StreamingText } from './StreamingText';
+import { StreamingText, streamDuration } from './StreamingText';
 
 export const NOT_SURE_ID = '__not_sure';
 export const SKIP_ID = '__skip';
@@ -63,8 +66,36 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
   // a changeable question that is answered shows as the patient's bubble; Change opens the chips again for as long as that answer stands
   const [reopenedAt, setReopenedAt] = useState<string | null | undefined>(undefined);
   const showChips = !changeable || selectedId === null || reopenedAt === selectedId;
-  // the question streams in once, when it first appears open: not for red-flag questions (they appear at once) and not with reduce motion
-  const [streamOnce] = useState(() => (stream ?? true) && showChips && !reduce && (lq.chat.type !== 'red_flag' || STREAM_RED_FLAG));
+  // A question that arrives (it is not already answered) first shows three dots in its own bubble; then the question streams in THERE; the options
+  // fade in last. Red-flag questions get the dots, then appear whole (no streaming). Reduce motion: none of it, the question is simply there.
+  const [intro] = useState(() => (stream ?? true) && showChips && !reduce);
+  const [streams] = useState(() => intro && (lq.chat.type !== 'red_flag' || STREAM_RED_FLAG));
+  const [phase, setPhase] = useState<'dots' | 'text' | 'ready'>(intro ? 'dots' : 'ready');
+  useEffect(() => {
+    if (!intro) return;
+    const words = lq.chat.text.split(/\s+/).filter(Boolean).length;
+    const toText = setTimeout(() => setPhase('text'), TYPING_UI_MS);
+    const toReady = setTimeout(() => setPhase('ready'), TYPING_UI_MS + (streams ? streamDuration(words) + 250 : 0));
+    return () => {
+      clearTimeout(toText);
+      clearTimeout(toReady);
+    };
+  }, [intro, streams, lq.chat.text]);
+  // the orb in the message box works while the dots show
+  useEffect(() => {
+    if (intro) useScene.getState().setProcessing(phase === 'dots');
+  }, [intro, phase]);
+  useEffect(
+    () => () => {
+      if (intro) useScene.getState().setProcessing(false);
+    },
+    [intro],
+  );
+  const fade = useSharedValue(intro ? 0 : 1);
+  useEffect(() => {
+    fade.value = withTiming(phase === 'ready' ? 1 : 0, { duration: reduce ? 0 : CHIP_FADE_MS });
+  }, [phase, reduce, fade]);
+  const chipsStyle = useAnimatedStyle(() => ({ opacity: fade.value }));
 
   const showSkip = q.allow_skip && q.type !== 'red_flag';
   const mine = draft && draft.questionId === q.id ? draft : null;
@@ -77,6 +108,7 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
 
   const pickMany = (id: string) => {
     if (disabled) return;
+    setPhase('ready'); // a tap ends the intro at once
     if (!host) {
       if (lock.take()) (onChooseMany ?? ((ids: string[]) => onChoose(ids[0], 'chip')))([id]); // no message box around: answer at once
       return;
@@ -91,6 +123,7 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
 
   const pick = (id: string, optionId: string | null, source: ChooseSource) => {
     if (disabled) return;
+    setPhase('ready'); // a tap ends the intro at once (the explanation after Not sure must not wait for the dots)
     if (!host) {
       if (lock.take()) onChoose(optionId, source); // no message box around: answer at once, as before
       return;
@@ -102,11 +135,22 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
 
   return (
     <View style={styles.block}>
-      <BotBubble>
-        <StreamingText text={q.text} stream={streamOnce} style={[font.body, { color: colors.text }]} />
-        {extra}
+      {/* the whole text is the bubble's label from the start, so a screen reader never waits for the dots or the streaming */}
+      <BotBubble label={q.text}>
+        {phase === 'dots' ? (
+          <>
+            <DotsRow reduceMotion={reduce} />
+            <View testID="streaming-text" accessibilityLabel={q.text} style={styles.marker} />
+          </>
+        ) : (
+          <>
+            <StreamingText text={q.text} stream={streams} style={[font.body, { color: colors.text }]} />
+            {extra}
+          </>
+        )}
       </BotBubble>
       {showChips ? (
+        <Animated.View style={chipsStyle} pointerEvents={phase === 'ready' ? 'auto' : 'none'}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.chips} accessibilityLabel={q.text}>
           {q.options.map((o) => (
             <Chip key={o.id} compact emphasis="primary" label={o.label} selected={isOn(o.id)} disabled={disabled} onPress={() => (multi ? pickMany(o.id) : pick(o.id, o.id, 'chip'))} />
@@ -114,6 +158,7 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
           {q.allow_not_sure === false ? null : <Chip compact emphasis="quiet" label={t('answer.notSure')} selected={current === NOT_SURE_ID} disabled={disabled} onPress={() => pick(NOT_SURE_ID, null, 'not_sure')} />}
           {showSkip ? <Chip compact emphasis="quiet" label={t('movement.skip')} selected={current === SKIP_ID} disabled={disabled} onPress={() => pick(SKIP_ID, null, 'skip')} /> : null}
         </ScrollView>
+        </Animated.View>
       ) : (
         <View style={styles.answered}>
           <UserBubble text={labelOf(selectedId)} avatar />
@@ -134,5 +179,6 @@ const styles = StyleSheet.create({
   // a little room at both ends so the first and last chip are not glued to the edge, and a half-visible chip shows the row scrolls
   chips: { gap: 8, paddingHorizontal: 2, paddingVertical: 2, alignItems: 'center' },
   answered: { gap: 6 },
+  marker: { width: 0, maxHeight: 0 },
   change: { alignSelf: 'flex-end' },
 });

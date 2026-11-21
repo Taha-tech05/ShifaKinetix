@@ -18,7 +18,6 @@ import { EarlierHandle } from '../chat/live/EarlierHandle';
 import { BOTTOM_ANCHOR, composerAllowed, composerBottomOffset, isCompact, isImmediate, selectRows } from '../chat/live/helpers';
 import { LiveComposer } from '../chat/live/LiveComposer';
 import { SeeBodyPill } from '../chat/live/SeeBodyPill';
-import { TYPING_UI_MS } from '../chat/motion';
 import { useKeyboardHeight } from '../chat/live/useKeyboardHeight';
 import { highlightNamesFor } from '../regions/regionMap';
 import { regionLabel, selectionKey } from '../regions/shoulder';
@@ -77,11 +76,8 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
   const mode = useScene((s) => s.mode);
   // new chat UI: escalation and verdict screens (red flag, unclear) appear at once, without the typing dots
   const immediate = chatUi && isImmediate(mode);
-  const typing = useTypingDelay(sheet?.contentKey ?? '', reduceMotion, chatUi ? TYPING_UI_MS : 320) && !immediate;
-  // the orb in the message box animates while the assistant works on the last answer
-  useEffect(() => {
-    if (chatUi) useScene.getState().setProcessing(typing);
-  }, [typing, chatUi]);
+  // new chat: no dots row and no waiting on the old question here; each question shows its own dots, in its own bubble (QuestionBlock)
+  const typing = useTypingDelay(sheet?.contentKey ?? '', reduceMotion) && !immediate && !chatUi;
   if (sheet && !typing && last !== sheet) setLast(sheet);
   // while the dots show, the previous message stays where it was. The same when the screen is briefly gone: after every answer the safety
   // guard unmounts it for a moment while it re-checks the saved answers, and the chat must not blink or jump.

@@ -185,29 +185,74 @@ describe('QuestionBlock: one horizontal row of chips under the assistant message
   });
 });
 
-describe('streaming questions', () => {
+describe('a new question: dots first, then it streams in the same bubble, then the options', () => {
   const q = discriminatorQuestions('en')[0];
-  const wordViews = (tree: Tree) => tree.root.findAll((n) => (n.type as unknown) === 'Animated.View' && n.props.style?.opacity !== undefined);
+  const words = q.text.split(/\s+/).filter(Boolean);
+  /** The word views of a streaming question (empty when the text is plain). */
+  const wordViews = (tree: Tree) => {
+    const box = tree.root.findAll((n) => (n.type as unknown) === 'View' && n.props?.testID === 'streaming-text' && n.props.accessible === true);
+    return box.flatMap((b) => b.findAll((n) => (n.type as unknown) === 'Animated.View' && n.props.style?.opacity !== undefined));
+  };
+  const dots = (tree: Tree) => tree.root.findAll((n) => n.props?.accessibilityLabel === t('chat.typing') && n.props.accessibilityLiveRegion === 'polite');
+  const chipsBox = (tree: Tree) => tree.root.findAll((n) => (n.type as unknown) === 'Animated.View' && n.props.pointerEvents !== undefined && n.findAllByType('ScrollView' as never).length > 0)[0];
+  const wait = (ms: number) => act(() => void jest.advanceTimersByTime(ms));
 
-  it('a normal question streams in word by word; the screen reader gets the whole text at once', () => {
+  it('first three dots in the message bubble (no text yet, options not usable), then the question streams in word by word in that same bubble', () => {
     const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion={false} />);
-    const words = q.text.split(/\s+/).filter(Boolean);
+    expect(dots(tree).length).toBeGreaterThan(0);
+    expect(wordViews(tree)).toHaveLength(0); // not streaming yet
+    expect(chipsBox(tree).props.pointerEvents).toBe('none');
+    wait(TYPING_UI_MS + 20);
+    expect(dots(tree)).toHaveLength(0); // the dots are gone: the question took their place
     expect(wordViews(tree).length).toBe(words.length);
-    expect(tree.root.findAll((n) => n.props.accessibilityLabel === q.text && n.props.accessible === true).length).toBeGreaterThan(0);
+    expect(chipsBox(tree).props.pointerEvents).toBe('none'); // still being read
+    wait(streamDuration(words.length) + 300);
+    expect(chipsBox(tree).props.pointerEvents).toBe('auto'); // the options come last
   });
 
-  it('red-flag questions are NOT streamed: they appear at once', () => {
+  it('there is one assistant bubble: the dots and the question are in it, not in two rows', () => {
+    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion={false} />);
+    const bubbles = () => tree.root.findAll((n) => (n.type as unknown) === 'View' && n.props?.accessibilityLabel === q.text && n.props.accessible === true && n.props.testID === undefined);
+    const before = bubbles().length;
+    wait(TYPING_UI_MS + 20);
+    expect(bubbles().length).toBe(before); // the same one bubble, only its content changed
+    expect(before).toBe(1);
+  });
+
+  it('the screen reader gets the whole question from the start (the bubble carries it as its label)', () => {
+    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion={false} />);
+    expect(tree.root.findAll((n) => n.props?.accessibilityLabel === q.text).length).toBeGreaterThan(0);
+  });
+
+  it('the orb works only while the dots show', () => {
+    render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion={false} />);
+    expect(useScene.getState().processing).toBe(true);
+    wait(TYPING_UI_MS + 20);
+    expect(useScene.getState().processing).toBe(false);
+  });
+
+  it('red-flag questions get the dots too, then appear whole (NOT streamed), and the options follow at once', () => {
     expect(STREAM_RED_FLAG).toBe(false);
     const rq = dangerQuestions().find((x) => x.type === 'yesno')!;
     const tree = render(<QuestionBlock lq={dangerLive(rq)} onChoose={() => undefined} reduceMotion={false} />);
+    expect(dots(tree).length).toBeGreaterThan(0);
+    wait(TYPING_UI_MS + 20);
     expect(wordViews(tree)).toHaveLength(0);
     expect(json(tree)).toContain(rq.text);
+    expect(chipsBox(tree).props.pointerEvents).toBe('auto');
   });
 
-  it('reduce motion: no streaming, the text is simply there', () => {
+  it('reduce motion: no dots, no streaming, the question and its options are simply there', () => {
     const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion />);
+    expect(dots(tree)).toHaveLength(0);
     expect(wordViews(tree)).toHaveLength(0);
     expect(json(tree)).toContain(q.text);
+    expect(chipsBox(tree).props.pointerEvents).toBe('auto');
+  });
+
+  it('a question that is already answered (back navigation, a changeable row) has no intro', () => {
+    const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} selectedId="yes" changeable onChoose={() => undefined} reduceMotion={false} />);
+    expect(dots(tree)).toHaveLength(0);
   });
 
   it('pace: slow enough to read like the reference (about 110 ms a word, up to 5 s); a 12-word question takes over a second', () => {
@@ -217,18 +262,17 @@ describe('streaming questions', () => {
     expect(MAX_STREAM_MS).toBe(5000);
   });
 
-  it('the typing dots last long enough to be seen in the new chat', () => {
+  it('the dots last long enough to be seen', () => {
     expect(TYPING_UI_MS).toBeGreaterThanOrEqual(800);
   });
 
   it('each word fades in softly, several words at once', () => {
-    expect(streamDuration(10)).toBe(10 * WORD_MS);
-    expect(streamDuration(500)).toBe(MAX_STREAM_MS);
     expect(wordOpacity(0, 0)).toBe(0);
     expect(wordOpacity(5, 0)).toBe(1);
     expect(wordOpacity(1, 0)).toBeGreaterThan(0);
     expect(wordOpacity(1, 0)).toBeLessThan(1);
     expect(wordOpacity(3, 10)).toBe(0);
+    expect(wordOpacity(2, 0)).toBeLessThan(1); // the edge is wider than one word
   });
 });
 
@@ -419,6 +463,10 @@ describe('the assistant orb', () => {
     const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'chat', 'live', 'AiOrb.tsx'), 'utf8');
     expect(src).toMatch(/rotate/);
     expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/);
+    // green, from the app palette (accent and safe), not purple
+    expect(src).toContain('colors.accentFrom');
+    expect(src).toContain('colors.safe');
+    expect(src).not.toContain('colors.ai');
   });
 
   it('says it is working only while processing', () => {

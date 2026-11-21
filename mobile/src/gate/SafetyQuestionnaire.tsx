@@ -143,7 +143,7 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
       {!useSession.getState().selection && <Button label="Choose shoulder location" onPress={() => router.replace('/report/intro')} />}
     </>}
     {question && !entry && <>
-      {prefilledNames.length > 0 && <AppText variant="secondary" color={colors.muted}>
+      {!chatQ && prefilledNames.length > 0 && <AppText variant="secondary" color={colors.muted}>
         Already answered earlier, so not asked again: {prefilledNames.join(' · ')}. You can change them in your answers.
       </AppText>}
       {chatQ ? <>
@@ -167,7 +167,6 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
           </View>
           <Button label="Save answer" disabled={busy || !!error || !validNumber} onPress={() => { void save(numeric); }} />
         </>}
-        <AppText variant="secondary" color={colors.muted}>Source: {question.source}</AppText>
       </> : <>
       <BotBubble>
         <AppText variant="bodyStrong">{prompt?.text ?? question.wording}</AppText>

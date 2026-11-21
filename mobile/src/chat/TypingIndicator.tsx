@@ -18,6 +18,20 @@ function Dot({ index, still }: { index: number; still: boolean }) {
   return <Animated.View style={[styles.dot, { backgroundColor: colors.muted }, style]} />;
 }
 
+/** Three pulsing dots (no bubble of their own): they sit inside the assistant's message bubble, where the question then streams in. */
+export function DotsRow({ reduceMotion }: { reduceMotion?: boolean }) {
+  const t = useT();
+  const phoneReduce = useReduceMotion();
+  const still = reduceMotion ?? phoneReduce;
+  return (
+    <View accessible accessibilityLabel={t('chat.typing')} accessibilityLiveRegion="polite" style={styles.dotsRow}>
+      {[0, 1, 2].map((i) => (
+        <Dot key={i} index={i} still={still} />
+      ))}
+    </View>
+  );
+}
+
 /** Three pulsing dots in an assistant bubble, shown for 300-600 ms before a normal question. Static with reduce motion. */
 export function TypingIndicator({ reduceMotion }: { reduceMotion?: boolean }) {
   const { colors } = useTheme();
@@ -43,5 +57,6 @@ export function TypingIndicator({ reduceMotion }: { reduceMotion?: boolean }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'flex-start' },
   bubble: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 22, borderBottomStartRadius: 6, borderWidth: 1, paddingHorizontal: 16, paddingVertical: 16 },
+  dotsRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 8 },
   dot: { width: 8, height: 8, borderRadius: 4 },
 });
