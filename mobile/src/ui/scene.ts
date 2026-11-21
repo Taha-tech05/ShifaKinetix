@@ -3,6 +3,7 @@
 import { createContext } from 'react';
 import { create } from 'zustand';
 import type { CameraPreset } from '../components/body3d/cameraRig';
+import type { ChatQuestion } from '../chat/types';
 import type { Movement } from '../movement/movements';
 import type { Side } from '../movement/rig';
 
@@ -13,6 +14,8 @@ export interface SheetContent {
   /** Question ids this route draws itself, so the history above does not repeat them. */
   ownIds: string[];
   node: React.ReactNode;
+  /** The chat's view of the question being asked (the new chat UI only): the composer and the "See the body" pill read it. */
+  chat?: { question: ChatQuestion; onFreeText?: (text: string) => void };
 }
 
 /** Props the movement route gives the shared movement stage. */
@@ -52,6 +55,9 @@ interface SceneState {
   /** Increases each time the movement animation has played through once. */
   playedNonce: number;
   demoDismissed: boolean;
+  /** Dev composer: what the patient typed (shown as a bubble with a demo line, recorded as Not sure). */
+  freeTexts: { id: number; text: string }[];
+  addFreeText: (text: string) => void;
   setSheet: (s: SheetContent | null) => void;
   setOnBack: (f: (() => void) | null) => void;
   setProgress: (p: SceneState['progress']) => void;
@@ -71,6 +77,8 @@ export const useScene = create<SceneState>((set) => ({
   stage: null,
   playedNonce: 0,
   demoDismissed: false,
+  freeTexts: [],
+  addFreeText: (text) => set((s) => ({ freeTexts: [...s.freeTexts, { id: s.freeTexts.length + 1, text }] })),
   setSheet: (sheet) => set({ sheet }),
   setOnBack: (onBack) => set({ onBack }),
   setProgress: (progress) => set({ progress }),

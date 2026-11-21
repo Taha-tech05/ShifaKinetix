@@ -3,7 +3,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useT } from '../store/settings';
 import { Chip } from './Chip';
 import { SceneHostContext, useScene } from './scene';
-import type { SceneMode, StageProps } from './scene';
+import type { SceneMode, SheetContent, StageProps } from './scene';
 
 interface Props {
   /** Changes with the question. */
@@ -11,6 +11,8 @@ interface Props {
   /** Question ids this route shows itself. */
   ownIds?: string[];
   onBack?: () => void;
+  /** New chat UI: the question being asked, for the composer and the "See the body" pill. */
+  chat?: SheetContent['chat'];
   children: React.ReactNode;
 }
 
@@ -30,14 +32,14 @@ function useRouteActive(): boolean {
  * What a symptom-flow route renders. Inside the shared layout the content is handed to the one persistent sheet (the 3D body
  * and the sheet stay mounted while routes change). Anywhere else it simply renders in place.
  */
-export function SceneSheetContent({ contentKey, ownIds = [], onBack, children }: Props) {
+export function SceneSheetContent({ contentKey, ownIds = [], onBack, chat, children }: Props) {
   const host = useContext(SceneHostContext);
   const active = useRouteActive();
   const hosted = host && active;
   const key = ownIds.join('|');
   useEffect(() => {
     if (!hosted) return;
-    useScene.getState().setSheet({ contentKey, ownIds, node: children });
+    useScene.getState().setSheet({ contentKey, ownIds, node: children, chat });
   });
   // the route's back handler changes every render; the sheet gets one stable function that calls the latest one
   const backRef = useRef(onBack);

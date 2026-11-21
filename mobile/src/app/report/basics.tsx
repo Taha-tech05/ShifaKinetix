@@ -8,6 +8,11 @@ import type { Question, QuestionType } from '../../questions/types';
 import { useSession } from '../../store/session';
 import { useT } from '../../store/settings';
 import type { Answer } from '../../gate/evaluate';
+import { chatUiEnabled } from '../../chat/config';
+import { basicsLive, liveAnswer } from '../../chat/liveAdapters';
+import type { LiveQuestion } from '../../chat/liveAdapters';
+import { NOT_SURE_ID, QuestionBlock } from '../../chat/live/QuestionBlock';
+import { useScene } from '../../ui/scene';
 import { BotBubble, ChipRow } from '../../ui/chat';
 import { Chip } from '../../ui/Chip';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
@@ -87,6 +92,15 @@ function PainNow({ title }: { title: string }) {
   );
 }
 
+/** The chat version of one basics question: bubble + inline options; an answered one shows as the patient's bubble with Change (the old rows could be changed too). Same saves as the old rows. */
+function BasicsBlock({ question, lq }: { question: Question; lq: LiveQuestion }) {
+  const answers = useSession((s) => s.answers);
+  const recordAnswer = useSession((s) => s.recordAnswer);
+  const current = answers.find((a) => a.questionId === question.questionId);
+  const selectedId = !current ? null : current.state === 'unknown' ? NOT_SURE_ID : String(current.value);
+  return <QuestionBlock lq={lq} selectedId={selectedId} changeable onChoose={(optionId, source) => recordAnswer(liveAnswer(question, lq, { optionId, source }))} />;
+}
+
 /** P27: four short questions about the pain, one chat bubble each. They appear one after another; every one can be changed. Next is enabled when every one has an answer, "not sure" included. */
 export default function Basics() {
   const { colors } = useTheme();
@@ -96,16 +110,33 @@ export default function Basics() {
   const firstOpen = IDS.findIndex((id) => !answers.some((a) => a.questionId === id));
   const shown = firstOpen === -1 ? IDS.length : firstOpen + 1;
   const tr = (list: { id: string; label: TKey }[]) => list.map((o) => ({ id: o.id, label: t(o.label) }));
+  const chatUi = chatUiEnabled();
+  const blocks = [Q_WHEN, Q_HOW, Q_NOW, Q_ALWAYS].map((question) => ({
+    question,
+    lq: basicsLive({ ...question, text: t(TITLES[question.questionId]) }, question.type === 'scale0to10' ? undefined : tr(OPTION_LISTS[question.questionId])),
+  }));
+  const open = chatUi && firstOpen !== -1 ? blocks[firstOpen] : null;
   useSceneStep({ stepKey: 'basics', mode: 'questions', progress: { label: t('scene.phaseBasics', { n: shown, total: IDS.length }), value: shown / IDS.length } });
   return (
-    <SceneSheetContent contentKey={`basics-${shown}`} ownIds={IDS} onBack={() => router.back()}>
+    <SceneSheetContent
+      contentKey={`basics-${shown}`}
+      ownIds={IDS}
+      onBack={() => router.back()}
+      chat={open ? { question: open.lq.chat, onFreeText: (text) => { useSession.getState().recordAnswer(unknown(open.question)); useScene.getState().addFreeText(text); } } : undefined}
+    >
       <AppText variant="secondary" color={colors.caution}>
         {t('followUp.placeholderTag')}
       </AppText>
-      <ChoiceRow question={Q_WHEN} title={t('basics.when')} options={tr(WHEN)} />
-      {shown >= 2 ? <ChoiceRow question={Q_HOW} title={t('basics.how')} options={tr(HOW)} /> : null}
-      {shown >= 3 ? <PainNow title={t('basics.now')} /> : null}
-      {shown >= 4 ? <ChoiceRow question={Q_ALWAYS} title={t('basics.always')} options={tr(ALWAYS)} /> : null}
+      {chatUi ? (
+        blocks.slice(0, shown).map((b) => <BasicsBlock key={b.question.questionId} question={b.question} lq={b.lq} />)
+      ) : (
+        <>
+          <ChoiceRow question={Q_WHEN} title={t('basics.when')} options={tr(WHEN)} />
+          {shown >= 2 ? <ChoiceRow question={Q_HOW} title={t('basics.how')} options={tr(HOW)} /> : null}
+          {shown >= 3 ? <PainNow title={t('basics.now')} /> : null}
+          {shown >= 4 ? <ChoiceRow question={Q_ALWAYS} title={t('basics.always')} options={tr(ALWAYS)} /> : null}
+        </>
+      )}
       {done ? (
         <View>
           <Button label={t('common.next')} onPress={() => router.push('/report/danger')} />

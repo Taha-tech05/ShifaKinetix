@@ -7,7 +7,6 @@ import { enforceChatRules } from './adapters';
 import { CHIP_FADE_MS, duration } from './motion';
 import type { AnswerEvent, ChatQuestion } from './types';
 import { useReduceMotion } from './useReduceMotion';
-import { useDelay } from './useDelay';
 import { useOnceLock } from './useOnceLock';
 import { WriteInChip } from './WriteInChip';
 
@@ -47,15 +46,13 @@ export function OptionChips({ question: raw, onAnswer, onWriteIn, disabled = fal
   const question = enforceChatRules(raw, freeTextOnRedFlag);
   const [chosen, setChosen] = useState<string | null>(null);
   const lock = useOnceLock();
-  const later = useDelay();
   const choose = useCallback(
     (id: string, optionId: string | null, source: AnswerEvent['source']) => {
       if (disabled || !lock()) return; // a double tap answers once
       setChosen(id);
-      const emit = () => onAnswer({ questionId: question.id, optionId, source, rawText: null });
-      later(emit, duration(CHIP_FADE_MS, reduce));
+      onAnswer({ questionId: question.id, optionId, source, rawText: null }); // recorded at once; the fade below is only visual
     },
-    [disabled, later, lock, onAnswer, question.id, reduce],
+    [disabled, lock, onAnswer, question.id],
   );
 
   const showSkip = question.allow_skip && question.type !== 'red_flag';

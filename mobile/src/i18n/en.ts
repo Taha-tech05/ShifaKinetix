@@ -400,6 +400,8 @@ export const en = {
     confirmYes: 'Yes',
     confirmChange: 'Change',
     confirmNone: 'None of these',
+    change: 'Change',
+    demoFreeText: "Demo: free text isn't matched yet, recorded as Not sure",
     progress: 'Progress',
     unreviewed: 'Translation awaiting native review',
   },

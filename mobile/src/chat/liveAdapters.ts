@@ -1,4 +1,5 @@
-import type { Question } from '../questions/types';
+import { answered, unknown } from '../questions/answer';
+import type { Question, QuestionResult } from '../questions/types';
 import { resolveFlags } from './adapters';
 import type { ChatOption, ChatQuestion } from './types';
 
@@ -86,6 +87,16 @@ export function followUpLive(q: Question, opts: Base = {}): LiveQuestion {
     chat: { id: q.questionId, type: 'narrowing', text: q.text, options: (q.options ?? []).map((o) => ({ id: o.id, label: o.label })), ...resolveFlags({ type: 'narrowing' }), needs_body: opts.needsBody ?? false, label: q.label, source: q.source },
     valueOf: idValue,
   };
+}
+
+/**
+ * The answer saved for a tap, built exactly as the old screen built it: `answered(question, value)` for a chip, `unknown(question)` for
+ * Not sure and Skip (and for text that matched nothing). Never false, never 0.
+ */
+export function liveAnswer(question: Question, lq: LiveQuestion, event: { optionId: string | null; source: 'chip' | 'not_sure' | 'skip' | 'write_in_confirmed' | 'write_in_unmatched' }): QuestionResult {
+  if ((event.source !== 'chip' && event.source !== 'write_in_confirmed') || event.optionId === null) return unknown(question);
+  const value = lq.valueOf(event.optionId);
+  return value === null ? unknown(question) : answered(question, value);
 }
 
 /** The first part of a movement: look at it and try it. The only answers are "I tried it" and Skip; there is no Not sure here. */

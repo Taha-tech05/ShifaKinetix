@@ -402,6 +402,8 @@ export const roman: Translations = {
     confirmYes: 'Ji haan',
     confirmChange: 'Tabdeel karein',
     confirmNone: 'In mein se koi nahin',
+    change: 'Tabdeel karein',
+    demoFreeText: 'Demo: azad matn abhi nahin milaya jata, "Yaqeen nahin" ke taur par darj hua',
     progress: 'Pesh-raft',
     unreviewed: 'Tarjuma muqami zaban-dan ke jaiza ka muntazir',
   },
