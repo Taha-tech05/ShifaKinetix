@@ -205,6 +205,18 @@
       "title": "OpenStax Anatomy and Physiology 2e, section 11.4: Axial muscles of the abdominal wall and thorax",
       "use": "Muscle actions for the diaphragm and the intercostal muscles (Table 11.7 and body text). Checked 2026-11-21.",
       "limitation": "Textbook anatomy, not a clinical rule. The transversus thoracis action is not stated on the page."
+    },
+    {
+      "url": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "title": "NHS: Stomach ache",
+      "use": "999 signs (sudden and severe; vomiting blood or green or coffee-ground vomit; a lot of blood from the bottom or black sticky poo; cannot pee at all; cannot poo or fart at all; a rash that does not fade; struggling to breathe), urgent GP or 111 signs (suddenly much worse; pregnant; blood in the poo; unusual vaginal bleeding or discharge; diarrhoea or vomiting for days), see-a-GP signs (does not go away or keeps coming back; a lump) and the common-causes table. Checked 2026-11-21; page last reviewed 20 October 2026.",
+      "limitation": "The causes table (trapped wind, indigestion, constipation, stomach bug) is not an urgency list. Where the page differs from the appendicitis page on pain that does not go away, the stricter reading is a 2-point sign."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/appendicitis/",
+      "title": "NHS: Appendicitis",
+      "use": "999 signs (severe abdominal pain; confusion, blotchy or paler skin or difficulty breathing, possible sepsis) and urgent signs (pain gradually getting worse or not going away; pain that moves to the lower right). Checked 2026-11-21; page last reviewed 9 August 2024.",
+      "limitation": "The post-operative wound signs on the page are not used."
     }
   ]
 }

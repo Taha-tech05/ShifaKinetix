@@ -100,10 +100,17 @@ def test_visceral_mimics_are_flagged_explicitly(doc):
             assert m["routeToDoctor"] is True and m["visceralReason"].strip()
 
 
-def test_the_chest_region_routes_its_visceral_mimics_to_a_doctor(doc):
-    if doc["region"] == "chest":
+VISCERAL_REGIONS = {
+    "chest": {"diaphragm", "external_intercostals", "internal_intercostals", "innermost_intercostals"},
+    "abdomen": {"rectus_abdominis", "external_oblique", "internal_oblique", "transversus_abdominis"},
+}
+
+
+def test_regions_with_visceral_mimics_route_them_to_a_doctor(doc):
+    required = VISCERAL_REGIONS.get(doc["region"])
+    if required:
         flagged = {m["id"] for m in doc["muscles"] if m["visceralMimic"]}
-        assert {"diaphragm", "external_intercostals", "internal_intercostals", "innermost_intercostals"} <= flagged
+        assert required <= flagged
 
 
 def test_nerve_tests_are_sourced_and_not_muscle_movements(doc):

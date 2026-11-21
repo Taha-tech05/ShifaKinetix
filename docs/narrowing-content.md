@@ -49,6 +49,7 @@ every question and movement are in a labelled cluster.
 | Elbow | 12 | 6 | 14 | wrist flexors (three), extensor carpi radialis longus and ulnaris |
 | Wrist and hand | 12 | 6 | 16 | wrist flexors (FCR and palmaris longus), thumb extensors |
 | Chest wall | 10 | 6 | 8 | internal and innermost intercostals |
+| Abdominal wall | 9 | 5 | 4 | external and internal obliques |
 
 Neck: semispinalis capitis is not in the 3D model and levator scapulae has no OpenStax action, so both are left out.
 
@@ -65,5 +66,9 @@ lungs and the NHS says unexplained chest pain that does not go away always needs
 flagged; a clinician should confirm that. The diaphragm is a single midline structure, so its `structureIds` use the same
 name for left and right. The internal intercostal muscles have no mesh in the model (only a membrane plane), so their
 `structureIds` are empty. The transversus thoracis is left out because OpenStax gives it no action.
+
+Abdominal wall (visceral mimics): the four muscles are all flagged `visceralMimic` with `routeToDoctor`, because the NHS lists many
+non-muscle causes of stomach ache. The transversus abdominis is not in the 3D model, so its `structureIds` are empty. With only
+four muscles there are 9 questions and 5 movements, and each question names a muscle OpenStax gives an action for.
 
 Server and phone loaders for these files are not written yet (Saud and Taha); the shoulder code is unchanged.
