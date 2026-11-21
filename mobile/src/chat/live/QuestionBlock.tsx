@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useT } from '../../store/settings';
 import { BotBubble, UserBubble } from '../../ui/chat';
@@ -33,6 +33,8 @@ interface Props {
   onChooseMany?: (ids: string[]) => void;
   /** The saved answers of a multiple-answer question, shown as selected (back navigation). */
   selectedIds?: string[];
+  /** More lines inside the assistant's bubble under the question (a hint, an explanation). */
+  extra?: React.ReactNode;
   /** Stream the question in word by word. Default: yes, except for red-flag questions and with reduce motion. */
   stream?: boolean;
   reduceMotion?: boolean;
@@ -43,7 +45,7 @@ interface Props {
  * Tapping a chip puts that answer into the message box (it is not saved yet); Send saves it. Not sure and Skip are quieter chips at the
  * end of the same row. Only the options the question really has are drawn (plus Not sure, plus Skip where allowed): see liveAdapters.
  */
-export function QuestionBlock({ lq, selectedId = null, changeable = false, disabled = false, onChoose, onChooseMany, selectedIds = [], stream, reduceMotion }: Props) {
+export function QuestionBlock({ lq, selectedId = null, changeable = false, disabled = false, onChoose, onChooseMany, selectedIds = [], extra, stream, reduceMotion }: Props) {
   const t = useT();
   const { colors } = useTheme();
   const host = useContext(SceneHostContext);
@@ -51,6 +53,11 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
   const reduce = reduceMotion ?? phoneReduce;
   const q = enforceChatRules(lq.chat); // red-flag: no Skip, whatever the object says
   const lock = useResettableLock();
+  // a screen that stays on the same question after an answer (the hard-stop "Not sure" explanation) disables the chips while it saves, then enables them
+  // again: that arms the next tap (no message box around)
+  useEffect(() => {
+    if (!disabled) lock.reset();
+  }, [disabled, lock]);
   const draft = useScene((s) => s.draft);
   const setDraft = useScene((s) => s.setDraft);
   // a changeable question that is answered shows as the patient's bubble; Change opens the chips again for as long as that answer stands
@@ -97,6 +104,7 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
     <View style={styles.block}>
       <BotBubble>
         <StreamingText text={q.text} stream={streamOnce} style={[font.body, { color: colors.text }]} />
+        {extra}
       </BotBubble>
       {showChips ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.chips} accessibilityLabel={q.text}>

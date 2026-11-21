@@ -5,6 +5,11 @@ import { randomUUID } from 'expo-crypto';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { useT } from '../store/settings';
+import { chatUiEnabled } from '../chat/config';
+import { dangerLive } from '../chat/liveAdapters';
+import { QuestionBlock } from '../chat/live/QuestionBlock';
+import { dangerQuestions } from '../flow/dangerQuestions';
+import { useScene } from '../ui/scene';
 import { BotBubble, ChipRow } from '../ui/chat';
 import { Chip } from '../ui/Chip';
 import { SceneSheetContent, useSceneStep } from '../ui/SceneSheetContent';
@@ -116,8 +121,13 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
   };
   const off = busy || !!error;
   const prompt = question && reason === 'followup' ? followUpPrompt(question, sessionInput()) : null;
+  // new chat UI (flag): the same question, drawn as a chat question. Every answer goes through the same save() / notSure() below.
+  const appQuestion = chatUiEnabled() && question ? dangerQuestions().find((q) => q.questionId === question.questionId) : undefined;
+  const chatQ = appQuestion && question ? dangerLive(appQuestion, { text: prompt?.text ?? question.wording, choices: prompt?.choices }) : null;
   const prefilledNames = prefilled.map((id) => questions.find((q) => q.questionId === id)?.wording).filter(Boolean);
-  return <SceneSheetContent contentKey={key} ownIds={question ? [question.questionId] : []} onBack={() => router.back()}>
+  return <SceneSheetContent contentKey={key} ownIds={question ? [question.questionId] : []} onBack={() => router.back()}
+    // the message box sends the picked answer; typed text is allowed only where the red-flag free-text flag is on, and then it is Not sure
+    chat={chatQ ? { question: chatQ.chat, onFreeText: (text) => { useScene.getState().addFreeText(text); notSure(); } } : undefined}>
     <AssessmentSync />
     <AppText variant="secondary" color={colors.caution}>draft, awaiting clinician review</AppText>
     {error ? <View><AppText accessibilityRole="alert" color={colors.caution}>{'⚠ '}{error}</AppText>
@@ -136,6 +146,29 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
       {prefilledNames.length > 0 && <AppText variant="secondary" color={colors.muted}>
         Already answered earlier, so not asked again: {prefilledNames.join(' · ')}. You can change them in your answers.
       </AppText>}
+      {chatQ ? <>
+        <QuestionBlock key={key} lq={chatQ} disabled={off} onChoose={(id, source) => { if (source === 'chip') void save(chatQ.valueOf(id as string) as SafetyAnswer['value']); else notSure(); }}
+          extra={<>
+            {reason === 'review' && <AppText variant="secondary" color={colors.muted}>Change your answer if it was not right. Everything is worked out again.</AppText>}
+            {questionHelp[question.questionId] && !prompt?.choices && <AppText variant="secondary" color={colors.muted}>{questionHelp[question.questionId]}</AppText>}
+            {(unsure || reason === 'clarify') && <>
+              <AppText variant="secondary" color={colors.muted}>{question.clarification}</AppText>
+              <AppText variant="secondary" color={colors.muted}>If you still cannot tell, choose Not sure again. We will suggest that a doctor checks this with you.</AppText>
+            </>}
+          </>} />
+        {(question.type === 'number' || question.type === 'duration') && <>
+          <AppText>{question.unit} ({question.min}–{question.max})</AppText>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Chip label="−" disabled={off} onPress={() => nudge(-1)} style={{ minWidth: 52, paddingHorizontal: 0 }} />
+            <TextInput accessibilityLabel={question.wording} keyboardType="decimal-pad" value={input} onChangeText={setInput}
+              editable={!busy} placeholderTextColor={colors.muted}
+              style={{ flex: 1, borderWidth: 1.5, borderColor: colors.lineStrong, borderRadius: 20, padding: 14, fontSize: 20, color: colors.text, backgroundColor: colors.surface }} />
+            <Chip label="+" disabled={off} onPress={() => nudge(1)} style={{ minWidth: 52, paddingHorizontal: 0 }} />
+          </View>
+          <Button label="Save answer" disabled={busy || !!error || !validNumber} onPress={() => { void save(numeric); }} />
+        </>}
+        <AppText variant="secondary" color={colors.muted}>Source: {question.source}</AppText>
+      </> : <>
       <BotBubble>
         <AppText variant="bodyStrong">{prompt?.text ?? question.wording}</AppText>
         {reason === 'review' && <AppText variant="secondary" color={colors.muted}>Change your answer if it was not right. Everything is worked out again.</AppText>}
@@ -164,6 +197,7 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
       </>}
       <ChipRow><Chip large label="Not sure" disabled={off} onPress={notSure} /></ChipRow>
       <AppText variant="secondary" color={colors.muted}>Source: {question.source}</AppText>
+      </>}
     </>}
     {busy && <AppText color={colors.muted}>Checking saved answers…</AppText>}
   </SceneSheetContent>;

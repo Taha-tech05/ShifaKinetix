@@ -456,6 +456,7 @@ describe('wiring boundaries', () => {
 
   it('GlassSheet and the gate are not modified by the chat wiring', () => {
     expect(read('ui', 'GlassSheet.tsx')).not.toContain('chatUi');
-    for (const f of fs.readdirSync(path.join(__dirname, '..', 'src', 'gate')).filter((x) => /\.tsx?$/.test(x))) expect(read('gate', f)).not.toContain('chat/');
+    // the only file in gate/ that knows the chat is the questionnaire's presentation (commit d); the evaluator, rules and session code do not
+    for (const f of fs.readdirSync(path.join(__dirname, '..', 'src', 'gate')).filter((x) => /\.tsx?$/.test(x) && x !== 'SafetyQuestionnaire.tsx')) expect(read('gate', f)).not.toContain('chat/');
   });
 });
