@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "elbow-1",
+  "region": "elbow",
+  "label": "draft, awaiting clinician review",
+  "note": "Elbow safety questions (gate contract v2). The NHS has no elbow-pain page; the NHS 'elbow and arm pain' page (999, 111 and urgent-treatment-centre or A&E lists, last reviewed 26 January 2024) is the main source, with the Leicestershire Partnership NHS Trust elbow pain leaflet (April 2026) for deformity, injury, fever with swelling and the urgent GP or 111 signs. The A&E or urgent-treatment-centre signs are URGENT (see a doctor today); only the chest sign is EMERGENCY because only it is a 999 sign. The NHS tennis elbow page gives only a see-a-GP sign and is not used for rules.",
+  "questions": [
+    {
+      "questionId": "chest",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have chest pressure, heaviness or squeezing now?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999",
+      "adaptation": "NHS 999 sign: arm pain that 'has come on suddenly and it occurs with pressure, heaviness or squeezing across your chest' (a possible heart attack). Draft, requires clinician review.",
+      "clarification": "Chest pressure means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "breathing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you struggling to breathe or suddenly short of breath now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "onset",
+      "type": "choice",
+      "tier": "hardStop",
+      "wording": "How did the elbow or arm pain start?",
+      "required": true,
+      "options": [
+        {
+          "value": "gradual",
+          "label": "Gradually, or after overuse"
+        },
+        {
+          "value": "sudden",
+          "label": "Suddenly, without an injury"
+        },
+        {
+          "value": "injury",
+          "label": "After a fall or injury"
+        }
+      ],
+      "prefillFrom": {
+        "questionId": "Q_BASICS_HOW",
+        "map": {
+          "slowly": "gradual",
+          "suddenly": "sudden",
+          "after_injury": "injury"
+        }
+      },
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Go to an urgent treatment centre or A&E",
+      "adaptation": "Asks whether the pain followed an injury, which decides whether the injury questions apply. Carries no points on its own. Draft, requires clinician review.",
+      "clarification": "Choose the option closest to how it began. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "snap_shape",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did you hear a snapping noise when you were injured, or has your elbow or arm changed shape or look out of place?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Go to an urgent treatment centre or A&E",
+      "adaptation": "NHS: 'you've injured your arm and you heard a snapping noise or your arm has changed shape'; the Leicestershire Partnership NHS Trust leaflet adds 'a visible deformity of the elbow'. Draft, requires clinician review.",
+      "clarification": "Compare with the other arm. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "move_after_injury",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Since the fall or injury, is it painful or difficult to move your elbow?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (go to Accident & Emergency or an Urgent Care Centre straight away)",
+      "adaptation": "The Leicestershire leaflet says to go to A&E or an Urgent Care Centre for 'pain or difficulty moving the elbow following a fall or injury'. Taken here as a weighted sign (Soon) because almost every injury hurts; the doctor decides whether it should be a hard stop. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "exertion_pain",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Does your arm hurt when you exercise or walk, and does the pain go away when you rest?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111",
+      "adaptation": "NHS 111 sign: arm that 'hurts when you exercise but the pain goes away when you rest' (it can be a heart problem). Draft, requires clinician review.",
+      "clarification": "Answer Yes if the pain comes on with effort and eases when you stop. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "severe_move",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is the pain in your arm severe, and is it difficult to move?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Go to an urgent treatment centre or A&E",
+      "adaptation": "NHS urgent treatment centre or A&E sign: 'you have severe pain in your arm and it's difficult to move'. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if both apply. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "numb_arm",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Does your arm tingle or feel numb, or have you suddenly lost strength or feeling in it?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Go to an urgent treatment centre or A&E",
+      "adaptation": "NHS: 'your arm tingles or feels numb'; the Leicestershire leaflet adds 'a sudden loss of power or sensation affecting the arm'. Draft, requires clinician review.",
+      "clarification": "Answer Yes for any tingling, numbness or sudden weakness. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "inflammation",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Is your elbow or arm swollen, red or hot, or do you feel feverish, shivery or unwell, or have night sweats, loss of appetite or weight loss?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111",
+      "adaptation": "Opening question for the NHS and Leicestershire infection and general-illness signs; a Yes or Not sure opens them. Draft, requires clinician review.",
+      "clarification": "Answer Yes if any one applies. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "swelling_fever",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is your elbow or arm swollen, and do you have a very high temperature or feel hot, cold or shivery?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111",
+      "adaptation": "NHS 111 sign: arm 'is swollen and you have a very high temperature, or feel hot, cold or shivery'; the Leicestershire leaflet (A&E) lists 'a significant swelling, redness or heat around the elbow with a fever'. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if both apply. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "systemic",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you feel unwell, or have a loss of appetite, unexplained weight loss or night sweats?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire leaflet: elbow pain combined with 'feeling unwell', 'a loss of appetite', 'fever', 'unexplained weight loss' or 'night sweats' is a reason to contact your GP or call 111 urgently. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "history_serious",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have you ever had cancer, HIV, TB (tuberculosis) or inflammatory arthritis?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire leaflet: urgent GP or 111 for 'new, unexplained elbow pain with a history of' cancer, HIV, TB or inflammatory arthritis. Draft, requires clinician review.",
+      "clarification": "Answer Yes if a doctor has ever told you that you had any of these. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "both_elbows",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Are both elbows painful, with a lot of stiffness in the morning?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire leaflet: 'pain affecting both of your elbows with a lot of stiffness in the morning' is a reason to contact your GP or call 111 urgently. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if both apply. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "weeks",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Has the pain lasted more than a few weeks without getting better?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign: 'elbow or arm pain does not go away after a few weeks'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "pain_score",
+      "type": "number",
+      "tier": "context",
+      "wording": "On a scale from 0 to 10, how much does your elbow hurt?",
+      "required": false,
+      "min": 0,
+      "max": 10,
+      "unit": "score",
+      "prefillFrom": {
+        "questionId": "Q_BASICS_PAIN_NOW"
+      },
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context only: the NHS pages give no elbow pain-level cutoff apart from 'severe and difficult to move', so the score carries no points.",
+      "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "duration",
+      "type": "duration",
+      "tier": "context",
+      "wording": "For how many days have you had this pain?",
+      "required": false,
+      "min": 0,
+      "max": 36500,
+      "unit": "days",
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "side",
+      "type": "choice",
+      "tier": "context",
+      "wording": "Which elbow is affected?",
+      "required": false,
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    }
+  ]
+}

@@ -46,9 +46,12 @@ every question and movement are in a labelled cluster.
 | Ankle and foot | 12 | 6 | 10 | fibularis |
 | Neck | 10 | 6 | 5 | posterior neck extensors (splenius and longissimus capitis) |
 | Hip and groin | 12 | 6 | 15 | iliopsoas, lateral rotators (piriformis and deep rotators), adductor longus and brevis |
+| Elbow | 12 | 6 | 14 | wrist flexors (three), extensor carpi radialis longus and ulnaris |
 
 Neck: semispinalis capitis is not in the 3D model and levator scapulae has no OpenStax action, so both are left out.
 
 Hip: the OpenStax table gives gluteus minimus the adductors' wording ('brings the thighs back together'), which looks like a copy error, so its action is taken from Elsevier Complete Anatomy instead ('medially rotates and abducts thigh at hip joint').
+
+Elbow: the model has only the lateral head of the triceps, so the triceps record names only that head. The OpenStax supinator figure description contradicts its body text; the body text is used.
 
 Server and phone loaders for these files are not written yet (Saud and Taha); the shoulder code is unchanged.

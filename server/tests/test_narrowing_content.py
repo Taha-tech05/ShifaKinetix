@@ -25,7 +25,7 @@ def model_ids():
     ids = set()
     with open(ROOT / "docs/model-audit/part1-names.csv", encoding="utf-8") as f:
         for row in csv.reader(f):
-            base = re.sub(r"_Generated_Mesh_From_X3D.*$", "", row[0]) if row else ""
+            base = re.sub(r"(_Generated_Mesh_From_X3D.*|_grp\d+_\d+)$", "", row[0]) if row else ""
             if base.endswith(("l", "r")):
                 ids.add(base[:-1].lower() + ("_left" if base.endswith("l") else "_right"))
     return ids

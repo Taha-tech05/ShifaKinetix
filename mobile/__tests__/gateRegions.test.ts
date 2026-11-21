@@ -1,6 +1,7 @@
 // Every non-shoulder region bank: the shared cases and the same four safety properties as the shoulder.
 // Adding a region to BANKS (and its case file below) adds it here. Draft, awaiting clinician review.
 import ankleCases from '../../shared/gate_test_cases_ankle.json';
+import elbowCases from '../../shared/gate_test_cases_elbow.json';
 import hipCases from '../../shared/gate_test_cases_hip.json';
 import kneeCases from '../../shared/gate_test_cases_knee.json';
 import lumbarCases from '../../shared/gate_test_cases_lumbar.json';
@@ -10,7 +11,8 @@ import { Answer, Bank, BANKS, GateOutput, isAskedQuestion, impliedAnswer, evalua
 type Case = (typeof kneeCases.cases)[number];
 const CASES: Record<string, Case[]> = { knee: kneeCases.cases, lumbar: lumbarCases.cases as Case[], ankle: ankleCases.cases as Case[],
   neck: neckCases.cases as Case[],
-  hip: hipCases.cases as Case[] };
+  hip: hipCases.cases as Case[],
+  elbow: elbowCases.cases as Case[] };
 const REGIONS = Object.keys(BANKS).filter((r) => r !== 'shoulder');
 
 test('every region in BANKS has a case file', () => {
