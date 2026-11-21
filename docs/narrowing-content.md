@@ -52,6 +52,7 @@ every question and movement are in a labelled cluster.
 | Abdominal wall | 9 | 5 | 4 | external and internal obliques |
 | Calf | 11 | 6 | 8 | fibularis longus and brevis |
 | Forearm | 12 | 6 | 18 | pronators, flexor carpi radialis with palmaris longus, radial wrist extensors, thumb extensors, extensor digiti minimi with indicis |
+| Head and jaw | 12 | 6 | 12 | digastric and geniohyoid |
 
 Neck: semispinalis capitis is not in the 3D model and levator scapulae has no OpenStax action, so both are left out.
 
@@ -76,5 +77,7 @@ four muscles there are 9 questions and 5 movements, and each question names a mu
 Calf: plantaris is not in the 3D model and OpenStax gives it no separate action, so it is left out. Tibialis anterior and the extensors of the shin are not calf muscles and belong to the ankle bank. Several deep muscles share one location and action, so the questions separate them only by where the pain is and which toe or foot movement hurts.
 
 Forearm: the abductor pollicis longus is left out (the model stores no matching structure). The OpenStax actions for the forearm muscles come from the Figure 11.26 and 11.27 image descriptions, not from a table, and the supinator description there conflicts with the body text (the body text is used). Wrist and finger muscles repeat the wrist bank on purpose, because forearm pain is often felt over them.
+
+Head and jaw (visceral mimics): the temporalis, frontalis, corrugator supercilii, orbicularis oculi and occipitalis are flagged `visceralMimic` with `routeToDoctor`, because headache can come from the brain, its blood vessels or the eyes, and pain at the temple or scalp can be temporal arteritis (NHS). The masseter, pterygoids and the muscles under the chin are narrowed as jaw (TMD) muscles. The temporalis is also a jaw muscle, so a clinician should confirm that flag. Platysma, zygomaticus minor and depressor labii are left out: OpenStax gives them no action, and the facial-expression muscles of the lips are not pain sources in the NHS pages. The OpenStax actions for the facial muscles come from figure image descriptions, not HTML tables. The suprahyoid muscles (digastric, geniohyoid, mylohyoid, stylohyoid) have no self-test for the stylohyoid or the mylohyoid beyond tongue pressure and swallowing.
 
 Server and phone loaders for these files are not written yet (Saud and Taha); the shoulder code is unchanged.

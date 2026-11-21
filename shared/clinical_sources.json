@@ -223,6 +223,30 @@
       "title": "Leicestershire Partnership NHS Trust: Leg pain (thigh and calf), CHS MSK 19",
       "use": "Calf and leg A&E signs (sudden swelling, redness, heat and pain in the calf; severe pain after an injury; cannot put any weight on the leg; new bladder, bowel, saddle-area or sexual symptoms in the last 4 weeks) and urgent GP or 111 signs (worsening leg weakness; history of cancer, HIV, TB or inflammatory arthritis; feeling unwell, fever, weight loss or night sweats). Checked 2026-11-21.",
       "limitation": "Patient leaflet, not a validated questionnaire. The NHS has no leg-pain page (404). Points and levels are software policy awaiting clinician review."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/headaches/",
+      "title": "NHS: Headaches",
+      "use": "999 or A&E headache signs (seizure, numbness or weakness, sudden extremely painful, head injury within 3 months, trouble speaking or balancing, drowsy or confused, loss of vision, non-fading rash, very high temperature or stiff neck), urgent signs (vision or eye problems, worse on coughing or bending, being sick, jaw pain when eating or tender scalp) and see-a-GP signs. Page last reviewed 17 April 2024. Checked 2026-11-21.",
+      "limitation": "Referral only; does not establish a diagnosis. Points, levels and the SOON level are software policy awaiting clinician review. The child-only signs are not used."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "title": "NHS: Head injury and concussion",
+      "use": "999 signs after a head injury, NHS 111 signs (sick, dizzy, blood thinners, alcohol or drugs) and see-a-GP signs. Page last reviewed 29 May 2025. Checked 2026-11-21.",
+      "limitation": "Referral only; does not establish a diagnosis. Points, levels and the SOON level are software policy awaiting clinician review. The under-1-year sign is not used."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "title": "NHS: Temporomandibular disorder (TMD)",
+      "use": "Urgent-GP list (cannot eat or drink, clicking, difficulty opening, locking, jaw or ear pain, frequent severe headaches, scalp tenderness, vision problems), symptoms and causes. Page last reviewed 20 June 2023. Checked 2026-11-21.",
+      "limitation": "Referral only; does not establish a diagnosis. Points, levels and the SOON level are software policy awaiting clinician review. The page puts ordinary TMD symptoms under 'urgent', so they are weighted signs here."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "title": "NHS: Stroke symptoms",
+      "use": "Call 999 for any sign of a stroke, even if it has stopped. Page last reviewed 12 September 2024. Checked 2026-11-21.",
+      "limitation": "Referral only; does not establish a diagnosis. Points, levels and the SOON level are software policy awaiting clinician review."
     }
   ]
 }

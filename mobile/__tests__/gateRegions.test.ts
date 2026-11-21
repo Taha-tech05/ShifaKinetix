@@ -1,6 +1,7 @@
 // Every non-shoulder region bank: the shared cases and the same four safety properties as the shoulder.
 // Adding a region to BANKS (and its case file below) adds it here. Draft, awaiting clinician review.
 import abdomenCases from '../../shared/gate_test_cases_abdomen.json';
+import headCases from '../../shared/gate_test_cases_head.json';
 import calfCases from '../../shared/gate_test_cases_calf.json';
 import forearmCases from '../../shared/gate_test_cases_forearm.json';
 import ankleCases from '../../shared/gate_test_cases_ankle.json';
@@ -22,7 +23,8 @@ const CASES: Record<string, Case[]> = { knee: kneeCases.cases, lumbar: lumbarCas
   chest: chestCases.cases as Case[],
   abdomen: abdomenCases.cases as Case[],
   calf: calfCases.cases as Case[],
-  forearm: forearmCases.cases as Case[] };
+  forearm: forearmCases.cases as Case[],
+  head: headCases.cases as Case[] };
 const REGIONS = Object.keys(BANKS).filter((r) => r !== 'shoulder');
 
 test('every region in BANKS has a case file', () => {
@@ -123,14 +125,19 @@ describe.each(REGIONS)('%s bank, draft, awaiting clinician review', (region) => 
   test('every questionnaire path to SAFE has answered or closed every hard-stop question', () => {
     const r = rng(17);
     let safe = 0;
+    // A bank with many always-asked hard stops rarely reaches SAFE by chance, so the sampler leans harder on the
+    // safe answers there; the safety assertion below is the same for every bank.
+    const big = bank.questions.length > 25;
+    const pUnknown = big ? 0.05 : 0.1;
+    const pLow = big ? 0.93 : 0.7;
     for (let i = 0; i < SAMPLES; i += 1) {
       const answers: SafetyAnswer[] = [];
       for (let step = 0; step < bank.questions.length; step += 1) {
         const next = bank.questions.find((q) => isAskedQuestion(q, answers) && !answers.some((a) => a.questionId === q.questionId));
         if (!next) break;
-        const unknown = r() < 0.1;
+        const unknown = r() < pUnknown;
         answers.push({ questionId: next.questionId, type: type(next.questionId), state: unknown ? 'unknown' : 'answered',
-          value: unknown ? null : r() < 0.7 ? scale(next.questionId)[0] : pick(r, scale(next.questionId)), clarificationAttempted: unknown || undefined });
+          value: unknown ? null : r() < pLow ? scale(next.questionId)[0] : pick(r, scale(next.questionId)), clarificationAttempted: unknown || undefined });
       }
       if (run(answers).verdict !== 'SAFE') continue;
       safe += 1;

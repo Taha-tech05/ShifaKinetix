@@ -103,6 +103,7 @@ def test_visceral_mimics_are_flagged_explicitly(doc):
 VISCERAL_REGIONS = {
     "chest": {"diaphragm", "external_intercostals", "internal_intercostals", "innermost_intercostals"},
     "abdomen": {"rectus_abdominis", "external_oblique", "internal_oblique", "transversus_abdominis"},
+    "head": {"temporalis", "frontalis", "corrugator_supercilii", "orbicularis_oculi", "occipitalis"},
 }
 
 
