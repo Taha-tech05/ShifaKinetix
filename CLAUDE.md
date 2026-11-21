@@ -105,3 +105,9 @@ Cross-checks (repo root, after `npm ci` and server install):
 - Mobile build/release command (EAS profile names).
 - Lint command for Python beyond `ruff check .` config (no ruff config file found).
 - `docs/team-workflow.md` says PRs go into `develop`; git status shows `main` as the PR base. Confirm which applies.
+
+## Mobile Testing Rules
+- NEVER use `adb shell screencap` unless explicitly asked to inspect visual CSS/layout bugs.
+- Prefer `phonedriver` or targeted `dumpsys activity top` over full `uiautomator dump`.
+- Batch sequential UI interactions (e.g., typing text + pressing enter) into single commands rather than verifying state between every keystroke.
+- Use `adb logcat -d -T 50` filtered by app PID instead of dumping full system logs.

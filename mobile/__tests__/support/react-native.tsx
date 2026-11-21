@@ -34,3 +34,12 @@ export const LogBox = { ignoreLogs: (_l: string[]) => undefined };
 // used by the UI layer (ui/): platform check for the blur fallback and the system colour scheme
 export const Platform = { OS: 'android' as const, select: <T,>(o: { android?: T; default?: T }) => o.android ?? o.default };
 export const useColorScheme = () => 'light' as const;
+
+// list stand-in for the chat UI (src/chat): renders every row, in order
+import { Fragment } from 'react';
+export const FlatList = (props: { data?: unknown[]; renderItem: (i: { item: unknown; index: number }) => ReactNode; keyExtractor?: (i: unknown, n: number) => string } & Record<string, unknown>) =>
+  createElement(
+    'FlatList',
+    { testID: props.testID },
+    (props.data ?? []).map((item, index) => createElement(Fragment, { key: props.keyExtractor ? props.keyExtractor(item, index) : index }, props.renderItem({ item, index }))),
+  );

@@ -1,0 +1,125 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { useT } from '../../store/settings';
+import { useScene } from '../../ui/scene';
+import type { ChatDraft } from '../../ui/scene';
+import { useTheme } from '../../ui/ThemeProvider';
+import { MIN_TOUCH, font } from '../../ui/theme';
+import { SEND_MORPH_MS, duration } from '../motion';
+import { useResettableLock } from '../useOnceLock';
+import { chatLog } from '../devLog';
+import { useReduceMotion } from '../useReduceMotion';
+import { canSend } from '../WriteInChip';
+import { AiOrb } from './AiOrb';
+
+interface Props {
+  /** The answer the patient picked from the chips: it shows in the box and Send saves it. */
+  draft: ChatDraft | null;
+  /** Typing is allowed (dev flag, and never on a red-flag question without its own flag). Otherwise the box only shows the picked answer. */
+  canType: boolean;
+  /** Send the picked answer (saves it, exactly as the old screen did). */
+  onSendDraft: () => void;
+  /** Send typed text (dev only: shown as a bubble and recorded as Not sure). */
+  onSendText: (rawText: string) => void;
+  /** The assistant is working on the last answer: the orb animates. */
+  processing?: boolean;
+  /** Compact state: one line, smaller. */
+  compact?: boolean;
+  /** Something in front of the box, in the same row (the "See the body" button). */
+  leading?: React.ReactNode;
+  reduceMotion?: boolean;
+}
+
+/**
+ * The message box at the bottom of the chat. It is where an answer is composed: tap a chip and the answer appears here; press Send to send
+ * it. Where typing is allowed the placeholder invites "Write in your own words…"; where it is not, it points at the chips. No attach icon.
+ * At its end sits the assistant's orb, which animates while the assistant is working; once there is something to send it turns into Send.
+ */
+export function LiveComposer({ draft, canType, onSendDraft, onSendText, processing = false, compact = false, leading, reduceMotion }: Props) {
+  const { colors } = useTheme();
+  const t = useT();
+  const phoneReduce = useReduceMotion();
+  const reduce = reduceMotion ?? phoneReduce;
+  const [text, setText] = useState('');
+  const lock = useResettableLock();
+  const ready = !!draft || (canType && canSend(text));
+
+  // a new pick or new typing arms the next send (a stale second tap on the same one does nothing)
+  const draftId = draft?.id ?? null;
+  useEffect(() => {
+    if (draftId !== null || text !== '') lock.reset(); // (clearing the box after a send must not re-arm it)
+  }, [draftId, text, lock]);
+
+  // orb <-> Send: opacity and a small scale only
+  const p = useSharedValue(0);
+  useEffect(() => {
+    p.value = withTiming(ready ? 1 : 0, { duration: duration(SEND_MORPH_MS, reduce) });
+  }, [ready, reduce, p]);
+  const orbStyle = useAnimatedStyle(() => ({ opacity: 1 - p.value, transform: [{ scale: 1 - 0.2 * p.value }] }));
+  const sendStyle = useAnimatedStyle(() => ({ opacity: p.value, transform: [{ scale: 0.8 + 0.2 * p.value }] }));
+
+  const submit = () => {
+    if (processing || !ready) return chatLog('send ignored:', processing ? 'the assistant is still working (processing)' : 'nothing to send');
+    if (!lock.take()) return chatLog('send ignored: already sent (double tap)');
+    if (draft) onSendDraft();
+    else {
+      onSendText(text);
+      setText('');
+    }
+  };
+
+  const value = draft ? draft.label : text;
+  const placeholder = canType ? `${t('chat.writeIn')}…` : `${t('chat.chooseAnswer')}…`;
+  return (
+    <View style={[styles.row, { minHeight: compact ? 44 : MIN_TOUCH + 8 }]}>
+      {leading}
+      <View style={[styles.box, { backgroundColor: colors.sheetFallback, borderColor: colors.lineStrong }]}>
+        <TextInput
+          value={value}
+          onChangeText={(v) => {
+            if (!canType) return;
+            if (draft) useScene.getState().setDraft(null); // typing over a picked answer takes the pick out of the box
+            setText(v);
+          }}
+          editable={canType && !processing}
+          multiline={canType && !compact}
+          blurOnSubmit={compact}
+          returnKeyType={compact ? 'send' : 'default'}
+          onSubmitEditing={compact ? submit : undefined}
+          placeholder={placeholder}
+          placeholderTextColor={colors.muted}
+          accessibilityLabel={canType ? t('chat.writeIn') : t('chat.chooseAnswer')}
+          style={[font.body, styles.input, { color: colors.text }]}
+        />
+      </View>
+      <View style={styles.action}>
+        <Animated.View pointerEvents="none" style={[styles.layer, orbStyle]}>
+          <AiOrb processing={processing} size={40} reduceMotion={reduce} />
+        </Animated.View>
+        <Animated.View pointerEvents={ready ? 'auto' : 'none'} style={[styles.layer, sendStyle]}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('chat.send')}
+            accessibilityState={{ disabled: processing }}
+            disabled={processing}
+            onPress={submit}
+            style={[styles.send, { backgroundColor: colors.accentFill }]}
+          >
+            <Ionicons name="send" size={18} color={colors.onAccent} />
+          </Pressable>
+        </Animated.View>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  box: { flex: 1, borderWidth: 1.5, borderRadius: 26, paddingHorizontal: 16, paddingVertical: 2, justifyContent: 'center' },
+  input: { maxHeight: 120, paddingVertical: 8 },
+  action: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
+  layer: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
+  send: { width: MIN_TOUCH - 4, height: MIN_TOUCH - 4, borderRadius: (MIN_TOUCH - 4) / 2, alignItems: 'center', justifyContent: 'center' },
+});
