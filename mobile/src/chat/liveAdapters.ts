@@ -143,5 +143,26 @@ export function movementFeelLive(m: { id: string; name: string }, labels: { titl
   };
 }
 
+/**
+ * "Where did you feel it?" after Pain. The options come from the movement's pain_zones (data), several can be picked then Done; Not sure and Skip
+ * answer at once. UI-side only: nothing here touches the movement result or the gate.
+ */
+export function painZoneLive(m: { id: string; name: string }, zones: readonly { id: string; label: string }[], title: string, opts: Base & { label?: string } = {}): LiveQuestion {
+  return {
+    chat: {
+      id: `${m.id}:where`,
+      type: 'movement',
+      text: `${m.name}
+${title}`,
+      options: zones.map((z) => ({ id: z.id, label: z.label })),
+      input: 'multi',
+      ...resolveFlags({ type: 'movement' }),
+      needs_body: opts.needsBody ?? true,
+      label: opts.label,
+    },
+    valueOf: idValue,
+  };
+}
+
 /** The yes/no question asked after a movement (a discriminator or structure question). Same as a narrowing question. */
 export const movementQuestionLive = narrowingLive;
