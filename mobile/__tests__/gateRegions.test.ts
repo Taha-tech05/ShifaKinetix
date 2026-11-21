@@ -125,19 +125,17 @@ describe.each(REGIONS)('%s bank, draft, awaiting clinician review', (region) => 
   test('every questionnaire path to SAFE has answered or closed every hard-stop question', () => {
     const r = rng(17);
     let safe = 0;
-    // A bank with many always-asked hard stops rarely reaches SAFE by chance, so the sampler leans harder on the
-    // safe answers there; the safety assertion below is the same for every bank.
-    const big = bank.questions.length > 25;
-    const pUnknown = big ? 0.05 : 0.1;
-    const pLow = big ? 0.93 : 0.7;
     for (let i = 0; i < SAMPLES; i += 1) {
+      // Each path draws its own danger rate, so paths range from almost all safe answers to many worrying ones.
+      // That keeps SAFE paths plentiful whatever the size of the bank, with no per-bank tuning.
+      const danger = r() * 0.3;
       const answers: SafetyAnswer[] = [];
       for (let step = 0; step < bank.questions.length; step += 1) {
         const next = bank.questions.find((q) => isAskedQuestion(q, answers) && !answers.some((a) => a.questionId === q.questionId));
         if (!next) break;
-        const unknown = r() < pUnknown;
+        const unknown = r() < danger / 2;
         answers.push({ questionId: next.questionId, type: type(next.questionId), state: unknown ? 'unknown' : 'answered',
-          value: unknown ? null : r() < pLow ? scale(next.questionId)[0] : pick(r, scale(next.questionId)), clarificationAttempted: unknown || undefined });
+          value: unknown ? null : r() < danger ? pick(r, scale(next.questionId)) : scale(next.questionId)[0], clarificationAttempted: unknown || undefined });
       }
       if (run(answers).verdict !== 'SAFE') continue;
       safe += 1;

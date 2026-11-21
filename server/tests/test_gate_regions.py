@@ -147,19 +147,18 @@ def test_a_hard_stop_always_wins_over_the_points(region):
 def test_every_path_to_safe_covers_every_hard_stop_question(region):
     bank, rng = BANKS[region], random.Random(17)
     safe = 0
-    # A bank with many always-asked hard stops rarely reaches SAFE by chance, so the sampler leans harder on the
-    # safe answers there; the safety assertion below is the same for every bank.
-    big = len(bank.questions) > 25
-    p_unknown, p_low = (0.05, 0.93) if big else (0.1, 0.7)
     for _ in range(1500):
+        # Each path draws its own danger rate, so paths range from almost all safe answers to many worrying ones.
+        # That keeps SAFE paths plentiful whatever the size of the bank, with no per-bank tuning.
+        danger = rng.random() * 0.3
         given = []
         for _ in range(len(bank.questions)):
             nxt = next((q for q in bank.questions
                         if is_asked_question(q, given) and all(a["questionId"] != q["questionId"] for a in given)), None)
             if nxt is None:
                 break
-            unknown = rng.random() < p_unknown
-            value = None if unknown else (scale(nxt)[0] if rng.random() < p_low else rng.choice(scale(nxt)))
+            unknown = rng.random() < danger / 2
+            value = None if unknown else (rng.choice(scale(nxt)) if rng.random() < danger else scale(nxt)[0])
             given.append(record(bank, nxt["questionId"], value, clarified=unknown))
         if evaluate(given, bank)["verdict"] != "SAFE":
             continue
