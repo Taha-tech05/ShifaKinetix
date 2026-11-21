@@ -19,7 +19,8 @@ import { useSession } from '../../store/session';
 import type { HistoryEntry } from '../../store/session';
 import { useT } from '../../store/settings';
 import { chatUiEnabled } from '../../chat/config';
-import { narrowingLive } from '../../chat/liveAdapters';
+import { feelFromIds, movementFeelLive, movementTryLive, narrowingLive } from '../../chat/liveAdapters';
+import { MovementNote } from '../../chat/MovementNote';
 import { NOT_SURE_ID, QuestionBlock } from '../../chat/live/QuestionBlock';
 import { BotBubble, ChipRow } from '../../ui/chat';
 import { Chip } from '../../ui/Chip';
@@ -258,6 +259,13 @@ function LiveScreenBody() {
 
   // new chat UI: the yes/no question after a movement (a narrowing or structure question), drawn as a chat question. Same saves.
   const qLive = chatUiEnabled() && !finished && step.kind !== 'movement' && question ? narrowingLive(question, { yes: t('answer.yes'), no: t('answer.no') }) : null;
+  // new chat UI: the two movement steps. Try: "I tried it" or Skip. Feel: what was felt (several can be picked), Not sure, Skip. Same saves.
+  const onMove = chatUiEnabled() && !finished && step.kind === 'movement' && !lieDown;
+  const tryLive = onMove && phase === 'try' ? movementTryLive({ id: current.id, name: localized(current.name), instruction: localized(current.instruction) }, { tried: t('movement.tried') }, { label: t('followUp.placeholderTag') }) : null;
+  const feelLive = onMove && phase !== 'try' ? movementFeelLive({ id: current.id, name: localized(current.name) }, { title: t('movement.feelTitle'), noPain: t('movement.noPain'), pain: t('movement.pain'), weak: t('movement.weak'), couldNot: t('movement.couldNot') }) : null;
+  const feelMany = (ids: string[]) => {
+    return void answerMovement(feelFromIds(ids), ids.join('+')); // "noPain" alone gives no pain, not weak, could do it, as before
+  };
   const qSelected = selected('yes') ? 'yes' : selected('no') ? 'no' : selected('unsure') ? NOT_SURE_ID : null;
 
   return (
@@ -265,7 +273,15 @@ function LiveScreenBody() {
       contentKey={stepKey}
       ownIds={[step.id]}
       onBack={previous}
-      chat={qLive ? { question: qLive.chat, onFreeText: (text) => { answerQuestion('unsure'); useScene.getState().addFreeText(text); } } : undefined}
+      chat={
+        qLive
+          ? { question: qLive.chat, onFreeText: (text) => { answerQuestion('unsure'); useScene.getState().addFreeText(text); } }
+          : feelLive
+            ? { question: feelLive.chat, onFreeText: (text) => { void answerMovement({ kind: 'unsure' }, 'unsure'); useScene.getState().addFreeText(text); } }
+            : tryLive
+              ? { question: tryLive.chat }
+              : undefined
+      }
     >
       {finished ? (
         <>
@@ -277,6 +293,28 @@ function LiveScreenBody() {
           <BotBubble tone="caution">{t('scene.lieDown')}</BotBubble>
           <Button label={t('common.continue')} onPress={() => setLieDownOk(current.id)} />
         </>
+      ) : tryLive ? (
+        <>
+          <MovementNote />
+          <QuestionBlock key={`${stepKey}-try`} lq={tryLive} onChoose={(_id, source) => (source === 'chip' ? setPhase('feel') : skipMovement())} />
+          <AppText variant="secondary" color={colors.caution}>
+            {t('moveSafely')}
+          </AppText>
+          {current.cameraMeasurable ? (
+            <ChipRow>
+              <Chip label={cameraNote ? t('movement.cameraNote') : t('movement.camera')} onPress={() => setCameraNote(true)} />
+            </ChipRow>
+          ) : null}
+        </>
+      ) : feelLive ? (
+        <QuestionBlock
+          key={`${stepKey}-feel`}
+          lq={feelLive}
+          selectedIds={[...picked].filter((k) => k !== 'unsure')}
+          selectedId={picked.has('unsure') ? NOT_SURE_ID : null}
+          onChoose={(_id, source) => (source === 'skip' ? skipMovement() : void answerMovement({ kind: 'unsure' }, 'unsure'))}
+          onChooseMany={feelMany}
+        />
       ) : step.kind === 'movement' && phase === 'try' ? (
         <>
           <BotBubble>

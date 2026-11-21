@@ -29,6 +29,10 @@ interface Props {
    * Inside the shared sheet it is called when the patient presses Send; with no message box around (older screens, tests) at once on the tap.
    */
   onChoose: (optionId: string | null, source: ChooseSource) => void;
+  /** Questions that take several answers at once (what the patient felt in a movement): the picked ids, saved by Send. */
+  onChooseMany?: (ids: string[]) => void;
+  /** The saved answers of a multiple-answer question, shown as selected (back navigation). */
+  selectedIds?: string[];
   /** Stream the question in word by word. Default: yes, except for red-flag questions and with reduce motion. */
   stream?: boolean;
   reduceMotion?: boolean;
@@ -39,7 +43,7 @@ interface Props {
  * Tapping a chip puts that answer into the message box (it is not saved yet); Send saves it. Not sure and Skip are quieter chips at the
  * end of the same row. Only the options the question really has are drawn (plus Not sure, plus Skip where allowed): see liveAdapters.
  */
-export function QuestionBlock({ lq, selectedId = null, changeable = false, disabled = false, onChoose, stream, reduceMotion }: Props) {
+export function QuestionBlock({ lq, selectedId = null, changeable = false, disabled = false, onChoose, onChooseMany, selectedIds = [], stream, reduceMotion }: Props) {
   const t = useT();
   const { colors } = useTheme();
   const host = useContext(SceneHostContext);
@@ -57,8 +61,26 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
 
   const showSkip = q.allow_skip && q.type !== 'red_flag';
   const mine = draft && draft.questionId === q.id ? draft : null;
+  const multi = q.input === 'multi';
   const current = host ? (mine?.id ?? selectedId) : selectedId;
+  // several answers: the picks are kept in the draft as 'a+b' (no clinical meaning, only the ids the screen gave)
+  const pickedIds = mine && mine.source === 'chip' ? mine.id.split('+') : mine ? [] : selectedIds;
+  const isOn = (id: string) => (multi ? pickedIds.includes(id) : current === id);
   const labelOf = (id: string | null) => (id === NOT_SURE_ID ? t('answer.notSure') : id === SKIP_ID ? t('movement.skip') : (q.options.find((o) => o.id === id)?.label ?? ''));
+
+  const pickMany = (id: string) => {
+    if (disabled) return;
+    if (!host) {
+      if (lock.take()) (onChooseMany ?? ((ids: string[]) => onChoose(ids[0], 'chip')))([id]); // no message box around: answer at once
+      return;
+    }
+    // "No pain" stands alone; any other feeling takes it out
+    const base = pickedIds.filter((x) => (id === 'noPain' ? false : x !== 'noPain'));
+    const ids = base.includes(id) ? base.filter((x) => x !== id) : [...base, id];
+    if (ids.length === 0) return setDraft(null);
+    const label = ids.map((x) => q.options.find((o) => o.id === x)?.label ?? x).join(', ');
+    setDraft({ questionId: q.id, id: ids.join('+'), optionId: ids.join('+'), source: 'chip', label, commit: () => (onChooseMany ? onChooseMany(ids) : onChoose(ids[0], 'chip')) });
+  };
 
   const pick = (id: string, optionId: string | null, source: ChooseSource) => {
     if (disabled) return;
@@ -79,7 +101,7 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
       {showChips ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.chips} accessibilityLabel={q.text}>
           {q.options.map((o) => (
-            <Chip key={o.id} compact emphasis="primary" label={o.label} selected={current === o.id} disabled={disabled} onPress={() => pick(o.id, o.id, 'chip')} />
+            <Chip key={o.id} compact emphasis="primary" label={o.label} selected={isOn(o.id)} disabled={disabled} onPress={() => (multi ? pickMany(o.id) : pick(o.id, o.id, 'chip'))} />
           ))}
           {q.allow_not_sure === false ? null : <Chip compact emphasis="quiet" label={t('answer.notSure')} selected={current === NOT_SURE_ID} disabled={disabled} onPress={() => pick(NOT_SURE_ID, null, 'not_sure')} />}
           {showSkip ? <Chip compact emphasis="quiet" label={t('movement.skip')} selected={current === SKIP_ID} disabled={disabled} onPress={() => pick(SKIP_ID, null, 'skip')} /> : null}

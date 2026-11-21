@@ -1,3 +1,4 @@
+import type { Feel } from '../movement/result';
 import { answered, unknown } from '../questions/answer';
 import type { Question, QuestionResult } from '../questions/types';
 import { resolveFlags } from './adapters';
@@ -114,6 +115,14 @@ export function movementTryLive(m: { id: string; name: string; instruction: stri
     },
     valueOf: idValue,
   };
+}
+
+/**
+ * The movement answer for the feelings picked (the same value the old screen built: "No pain" alone = felt nothing; otherwise pain / weak / could not
+ * are set by what was picked). Not sure and Skip are not here: they are { kind: 'unsure' } and { kind: 'skip' }, both state unknown.
+ */
+export function feelFromIds(ids: readonly string[]): Feel {
+  return { kind: 'felt', pain: ids.includes('pain'), weak: ids.includes('weak'), couldNot: ids.includes('couldNot') };
 }
 
 /** What the patient felt during a movement: several can be picked at once (then Done); Not sure and Skip answer at once. */
