@@ -21,7 +21,7 @@ Red flags and narrowing are written together, region by region, so one doctor se
 | Abdominal wall | abdomen-1 (23 q, 17 rules) | 39 | 9 q, 5 movements, 4 muscles (all routed to a doctor) | `feature/A-abdominal-wall` |
 | Calf | calf-1 (14 q, 10 rules) | 27 | 11 q, 6 movements, 8 muscles | `feature/A-calf-forearm` |
 | Forearm | forearm-1 (15 q, 10 rules) | 27 | 12 q, 6 movements, 18 muscles | `feature/A-calf-forearm` |
-| Head and jaw | to do | | | |
+| Head and jaw | head-1 (31 q, 27 rules) | 48 | 12 q, 6 movements, 12 muscles, 5 flagged visceral mimics | `feature/A-head-jaw` |
 
 Still open inside the done regions:
 

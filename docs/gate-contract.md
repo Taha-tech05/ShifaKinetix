@@ -183,6 +183,15 @@ checks every region in `BANKS`.
   breathing are EMERGENCY; arm pain on effort, severe pain that is hard to move, numbness or sudden weakness, a snap or changed shape after an
   injury, and swelling with a high temperature are URGENT. Cases: `scripts/build_forearm_cases.py` (27).
 
+- **Head and jaw (`head-1`).** 31 questions, 27 rules (21 hard stops, 6 weighted). Twenty-one questions are always asked; a blow, fall or injury opens
+  seven more about the head injury. Sources are the NHS headaches, head injury, TMD, stroke symptoms and meningitis pages. Every NHS 999 or A&E sign
+  is EMERGENCY because a headache can come from the brain or its blood vessels (sudden extremely painful, seizure, face or body weakness or trouble
+  speaking, loss of vision, drowsy or confused, a rash that does not fade, very high temperature or stiff neck, a head injury in the last 3 months, and
+  the NHS head-injury 999 signs). The NHS 111 and urgent-GP signs are URGENT (vision problems, worse on coughing or bending, being sick, jaw pain when
+  eating or a tender scalp, cannot eat or drink, sick or dizzy or on blood thinners after an injury). The TMD page puts ordinary jaw symptoms under
+  'urgent GP appointment', so locking and frequent severe headaches are 2 points and clicking is 1 point, flagged for the doctor. The scalp, temple and
+  eye muscles are flagged `visceralMimic` in `narrowing_head.json`. Cases: `scripts/build_head_cases.py` (48).
+
 All regions are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
 `mobile/__tests__/gateRegions.test.ts` run the cases and the four safety properties for every region in `BANKS`.
 

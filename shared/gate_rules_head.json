@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "head-1",
+  "region": "head",
+  "label": "draft, awaiting clinician review",
+  "policySource": "docs/gate-contract.md",
+  "note": "Same policy as gate_rules.json. The NHS 999 or A&E headache and head-injury signs are EMERGENCY; NHS 111 and urgent GP signs are URGENT; the TMD symptoms and see-a-GP signs are worth 1 or 2. All points need clinician sign-off.",
+  "levels": {
+    "SOON": 2,
+    "URGENT": 4
+  },
+  "rules": [
+    {
+      "ruleId": "E_chest",
+      "description": "Chest pain or pressure (jaw pain can be a heart attack): call emergency help now.",
+      "all": [
+        {
+          "questionId": "chest",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_breathing",
+      "description": "Struggling to breathe: call emergency help now.",
+      "all": [
+        {
+          "questionId": "breathing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_sudden_severe",
+      "description": "Sudden, extremely painful headache: call emergency help now.",
+      "all": [
+        {
+          "questionId": "sudden_severe",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_seizure",
+      "description": "A seizure with a headache: call emergency help now.",
+      "all": [
+        {
+          "questionId": "seizure",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_stroke_signs",
+      "description": "Numbness or weakness of the face or body, or trouble speaking, balancing, walking or remembering: call emergency help now.",
+      "all": [
+        {
+          "questionId": "stroke_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_vision_loss",
+      "description": "Loss of vision with a headache: call emergency help now.",
+      "all": [
+        {
+          "questionId": "vision_loss",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_drowsy_confused",
+      "description": "Drowsy or confused with a headache: call emergency help now.",
+      "all": [
+        {
+          "questionId": "drowsy_confused",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_rash",
+      "description": "A rash that does not fade under a glass with a headache: call emergency help now.",
+      "all": [
+        {
+          "questionId": "rash",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_fever_stiff_neck",
+      "description": "Very high temperature, stiff neck or dislike of bright light with a headache: call emergency help now.",
+      "all": [
+        {
+          "questionId": "fever_stiff_neck",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_head_injury_3m",
+      "description": "A headache after a head injury in the last 3 months: call emergency help now.",
+      "all": [
+        {
+          "questionId": "head_injury_3m",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_inj_conscious",
+      "description": "Knocked out, or cannot stay awake after a head injury: call emergency help now.",
+      "all": [
+        {
+          "questionId": "inj_conscious",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_inj_mechanism",
+      "description": "A fall from over 1 metre or 5 stairs, or a high-speed head injury: call emergency help now.",
+      "all": [
+        {
+          "questionId": "inj_mechanism",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_inj_skull",
+      "description": "Clear fluid or bleeding from the ears or nose, bruising behind the ears, a black eye without a blow to it, a dent or wound with something in it: call emergency help now.",
+      "all": [
+        {
+          "questionId": "inj_skull",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_inj_senses",
+      "description": "New vision or hearing problems after a head injury: call emergency help now.",
+      "all": [
+        {
+          "questionId": "inj_senses",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_inj_behaviour",
+      "description": "A change in behaviour after a head injury: call emergency help now.",
+      "all": [
+        {
+          "questionId": "inj_behaviour",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_inj_111",
+      "description": "Being sick, dizzy, on blood thinners, or drinking or taking drugs when the head injury happened: see a doctor today.",
+      "all": [
+        {
+          "questionId": "inj_111",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_vision_problems",
+      "description": "Vision or eye problems with a headache: see a doctor today.",
+      "all": [
+        {
+          "questionId": "vision_problems",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_worse_on_strain",
+      "description": "A headache triggered or made worse by coughing, sneezing, bending or exercise: see a doctor today.",
+      "all": [
+        {
+          "questionId": "worse_on_strain",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_sick_vomiting",
+      "description": "A headache with being sick: see a doctor today.",
+      "all": [
+        {
+          "questionId": "sick_vomiting",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_jaw_eating_scalp",
+      "description": "Jaw pain when eating, or a sore or tender scalp or temple: see a doctor today.",
+      "all": [
+        {
+          "questionId": "jaw_eating_scalp",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_cannot_eat_drink",
+      "description": "Unable to eat or drink because of the pain: see a doctor today.",
+      "all": [
+        {
+          "questionId": "cannot_eat_drink",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_jaw_locking",
+      "description": "Difficulty opening the mouth fully, or the jaw locking.",
+      "all": [
+        {
+          "questionId": "jaw_locking",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_frequent_severe",
+      "description": "Frequent, severe headaches.",
+      "all": [
+        {
+          "questionId": "frequent_severe",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_clicking",
+      "description": "Clicking, popping or grinding noises when moving the jaw.",
+      "all": [
+        {
+          "questionId": "clicking",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_not_improving",
+      "description": "A headache that is not getting better or is getting worse with self-treatment.",
+      "all": [
+        {
+          "questionId": "not_improving",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_regular",
+      "description": "Regular headaches.",
+      "all": [
+        {
+          "questionId": "regular",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_inj_weeks",
+      "description": "Head-injury symptoms lasting more than 2 weeks.",
+      "all": [
+        {
+          "questionId": "inj_weeks",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}
