@@ -10,6 +10,13 @@ import json
 from typing import Any
 
 from app.gate import SHARED_DIR
+from app.pain_zones import (
+    CAP,
+    MUSCLE_ZONES,
+    ZONE_LABELS,
+    location_bonus,
+    reported_zones,
+)
 
 with open(SHARED_DIR / "narrowing_shoulder.json", encoding="utf-8") as _f:
     SPEC: dict[str, Any] = json.load(_f)
@@ -23,6 +30,13 @@ MAX_CANDIDATES: int = SPEC["scoring"]["maxCandidates"]
 CONTENT_VERSION: str = SPEC["contentVersion"]
 
 _FLAGS = ("painful", "weak", "unableToDo")
+
+# Pain location (docs/pain-location-format.md) may only refine; it must never overturn a clear lead.
+if CAP >= CLUSTER_MARGIN:
+    raise ValueError(f"pain location cap {CAP} must stay below clusterMargin {CLUSTER_MARGIN}")
+_unknown_muscles = set(MUSCLE_ZONES) - {m["id"] for m in MUSCLES}
+if _unknown_muscles:
+    raise ValueError(f"muscle_pain_zones.json lists unknown muscles {sorted(_unknown_muscles)}")
 
 
 def _validate(results: Any) -> None:
@@ -143,10 +157,20 @@ def narrow(results: list[dict[str, Any]]) -> dict[str, Any]:
     if cluster:
         label = _cluster_label([s["muscleId"] for s in chosen])
         note = f"Cannot be separated by the movements tested ({label or 'unlabelled group'}). "
-    return {
-        "candidates": [
-            {"muscleId": s["muscleId"], "confidence": round(s["score"], 2), "reason": _reason(s, note)}
-            for s in chosen
-        ],
-        "cluster": cluster,
-    }
+
+    # Pain location: a small capped bonus AFTER the ratio, only for muscles already chosen above.
+    # Candidates and clusters were decided on movement scores alone, so location only re-orders
+    # them. Absent or unknown location adds exactly zero, so it never counts as a "no".
+    zones = reported_zones(results)
+    bonuses = {s["muscleId"]: location_bonus(s["muscleId"], zones) for s in chosen}
+    if any(bonus for bonus, _ in bonuses.values()):
+        chosen = sorted(chosen, key=lambda s: (-(s["score"] + bonuses[s["muscleId"]][0]), s["muscleId"]))
+
+    candidates = []
+    for s in chosen:
+        bonus, matched = bonuses[s["muscleId"]]
+        reason = _reason(s, note)
+        if bonus:
+            reason += f" Pain location fits: {', '.join(ZONE_LABELS[z] for z in matched)}."
+        candidates.append({"muscleId": s["muscleId"], "confidence": round(min(1.0, s["score"] + bonus), 2), "reason": reason})
+    return {"candidates": candidates, "cluster": cluster}
