@@ -148,9 +148,11 @@ function Scene({ pack, layer, sex, highlightNames, onPick, onFirstFrame, control
       pivot.current.rotation.x = c.pitch;
     }
     // focus: slide the camera sideways and move it closer, so the focus point sits in the middle of the free area
+    /* eslint-disable react-hooks/immutability -- the camera control is a mutable ref shared with the gesture handler and the frame loop */
     if (focus) c.lastFocus = focus;
     c.focusAmt += ((focus ? 1 : 0) - c.focusAmt) * Math.min(1, dt * 6);
     if (c.focusAmt < 0.001) c.focusAmt = 0;
+    /* eslint-enable react-hooks/immutability */
     let px = 0;
     let py = 0;
     let zoomK = 1;
