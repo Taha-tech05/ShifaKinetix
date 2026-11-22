@@ -1,6 +1,6 @@
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, BackHandler } from 'react-native';
+import { AccessibilityInfo, Alert, BackHandler } from 'react-native';
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
 import type { TKey } from '../../i18n';
@@ -8,7 +8,10 @@ import { activeHistory, firstOpenStep, goBackDurable, seedLiveState, LIVE_RESULT
 import type { LiveOutcome } from '../../flow/live';
 import { SafeGuard } from '../../flow/SafeGuard';
 import { MOVEMENTS, localized, movementById } from '../../movement/movements';
-import { painZoneAnswer, recordPainZones, shouldAskPainZones } from '../../movement/painZones';
+import { canPinpoint, elsewhereId, newPin, painZoneAnswer, pinAnswer, pinReduce, recordPainZones, shouldAskPainZones, zoneForPick } from '../../movement/painZones';
+import type { PainZoneAnswer, PinAction, PinState } from '../../movement/painZones';
+import type { PickResult } from '../../components/body3d/Body3D';
+import { jointsFor } from '../../regions/subregion';
 import { buildMovementResult } from '../../movement/result';
 import type { Feel } from '../../movement/result';
 import { discriminatorQuestions } from '../../narrowing/bank';
@@ -20,7 +23,7 @@ import { useSession } from '../../store/session';
 import type { HistoryEntry } from '../../store/session';
 import { useT } from '../../store/settings';
 import { chatUiEnabled } from '../../chat/config';
-import { feelFromIds, movementFeelLive, movementTryLive, narrowingLive, painZoneLive } from '../../chat/liveAdapters';
+import { feelFromIds, movementFeelLive, movementTryLive, narrowingLive, painPinLive, painZoneLive } from '../../chat/liveAdapters';
 import { MovementNote } from '../../chat/MovementNote';
 import { NOT_SURE_ID, QuestionBlock } from '../../chat/live/QuestionBlock';
 import { BotBubble, ChipRow } from '../../ui/chat';
@@ -93,6 +96,17 @@ function LiveScreenBody() {
   const [phase, setPhase] = useState<'try' | 'feel' | 'where'>('try');
   // the feelings picked while the dev-only "Where did you feel it?" step is shown: the movement answer is saved after it, unchanged
   const [pendingFeel, setPendingFeel] = useState<string[] | null>(null);
+  // "Where did you feel it?": the spots tapped on the body (dev-only, UI-side). `showList` = the chips fallback, asked for; a screen reader gets the chips at once.
+  const [pin, setPin] = useState<PinState>(newPin);
+  const [pinVersion, setPinVersion] = useState(0);
+  const [showList, setShowList] = useState(false);
+  const [screenReader, setScreenReader] = useState(false);
+  const whereSaved = useRef(false); // the zone step saves the movement answer once, however often Done is tapped
+  useEffect(() => {
+    void AccessibilityInfo.isScreenReaderEnabled().then(setScreenReader);
+    const sub = AccessibilityInfo.addEventListener('screenReaderChanged', setScreenReader);
+    return () => sub.remove();
+  }, []);
   const [picked, setPicked] = useState<Set<Key>>(new Set());
   const [prefill, setPrefill] = useState<HistoryEntry | null>(() => (reviewIndex >= 0 ? activeHistory().find((h) => h.id === params.review) ?? null : null));
   const [finished, setFinished] = useState(() => reviewIndex < 0 && useSession.getState().liveState?.stop === true);
@@ -138,6 +152,9 @@ function LiveScreenBody() {
     setPhase(entry?.kind === 'movement' ? 'feel' : 'try');
     setCameraNote(false);
     setPendingFeel(null);
+    setPin(newPin());
+    setShowList(false);
+    whereSaved.current = false;
   };
 
   const handle = (out: LiveOutcome) => {
@@ -237,17 +254,27 @@ function LiveScreenBody() {
   const n = Math.min(asked, total);
   // ---- presentation only: how the shared scene (3D body + sheet) should look for this step ----
   const lieDown = onMovement && needsLieDown(current.id) && lieDownOk !== current.id;
-  const sceneMode = finished || step.kind !== 'movement' ? 'questions' : phase === 'try' ? 'moving' : 'feel';
+  const sex = useSession((s) => s.sex) ?? 'male';
+  // pointing on the body: possible when the movement's zones say which sub-regions they cover; a screen reader or "show a list" gets the chips instead
+  const pinMode = onMovement && phase === 'where' && canPinpoint(current, { screenReader, showList });
+  const sceneMode = finished || step.kind !== 'movement' ? 'questions' : phase === 'try' || pinMode ? 'moving' : 'feel';
   const stepKey = `${finished ? 'done' : step.kind}-${step.id}${reviewing ? '-review' : ''}`;
   // how likely each muscle is, shown on the body itself: a strong highlight and a High label, down to a dull one with a Low label.
   // Only once there are enough answers for the narrowing to say anything (the same rule the strip used for its bands).
   const levels = useMemo(() => (!showBones && liveState?.bandsVisible ? Object.fromEntries(liveState.candidates.map((c) => [c.muscleId, c.band])) : undefined), [liveState, showBones]);
+  const onPinPick = (r: PickResult) => {
+    const zoneId = zoneForPick(current, side, r);
+    if (zoneId) dispatchPin({ type: 'tap', zoneId, point: r.type === 'selection' ? r.selection.point : null });
+  };
+  const pinpoint = pinMode
+    ? { focus: { point: jointsFor(sex)[side], zoom: 2.2, yaw: 0 }, markers: [...pin.points, ...(pin.candidate ? [pin.candidate] : [])].flatMap((p) => (p.point ? [p.point] : [])), onPick: onPinPick }
+    : undefined;
   useSceneStep({
     stepKey,
     mode: lieDown ? 'questions' : sceneMode,
     instruction: onMovement && phase === 'try' && !lieDown ? localized(current.instruction) : null,
     progress: { label: t('scene.phaseMove', { n, total }), value: n / total },
-    stage: { movement: current, side, paused: !onMovement || lieDown, highlightIds, autoFocus: !onMovement, levels, labelIds: !onMovement ? highlightIds : undefined },
+    stage: { movement: current, side, paused: !onMovement || lieDown, highlightIds, autoFocus: !onMovement, levels, labelIds: !onMovement ? highlightIds : undefined, pinpoint },
   });
   // the animation has played once: show the answers (the sheet opens by itself unless the patient has moved it)
   const played = useScene((st) => st.playedNonce);
@@ -267,13 +294,50 @@ function LiveScreenBody() {
   const onMove = chatUiEnabled() && !finished && step.kind === 'movement' && !lieDown;
   const tryLive = onMove && phase === 'try' ? movementTryLive({ id: current.id, name: localized(current.name), instruction: localized(current.instruction) }, { tried: t('movement.tried') }, { label: t('followUp.placeholderTag') }) : null;
   const feelLive = onMove && phase === 'feel' ? movementFeelLive({ id: current.id, name: localized(current.name) }, { title: t('movement.feelTitle'), noPain: t('movement.noPain'), pain: t('movement.pain'), weak: t('movement.weak'), couldNot: t('movement.couldNot') }) : null;
-  const whereLive = onMove && phase === 'where' && current.pain_zones?.length ? painZoneLive({ id: current.id, name: localized(current.name) }, current.pain_zones.map((z) => ({ id: z.id, label: localized(z.label) })), t('movement.whereTitle'), { label: t('followUp.placeholderTag') }) : null;
+  const whereLive = onMove && phase === 'where' && !pinMode && current.pain_zones?.length ? painZoneLive({ id: current.id, name: localized(current.name) }, current.pain_zones.map((z) => ({ id: z.id, label: localized(z.label) })), t('movement.whereTitle'), { label: t('followUp.placeholderTag') }) : null;
   /** After "Where?": remember the zones (UI-side only; Not sure and Skip = unknown), then save the SAME movement answer as without this step. */
-  const finishWhere = (ids: string[] | null) => {
+  const finishWithAnswer = (answer: PainZoneAnswer) => {
+    if (whereSaved.current) return; // a second tap on Done saves nothing more
+    whereSaved.current = true;
     const feelIds = pendingFeel ?? ['pain'];
-    recordPainZones(current.id, painZoneAnswer(ids));
+    recordPainZones(current.id, answer);
     setPendingFeel(null);
     void answerMovement(feelFromIds(feelIds), feelIds.join('+'));
+  };
+  const finishWhere = (ids: string[] | null) => finishWithAnswer(painZoneAnswer(ids));
+  /** One step of the pointing: the pure state machine decides; when it finishes (Done, or "I cannot point to it" = unknown) the answer is saved. */
+  const dispatchPin = (action: PinAction) => {
+    const next = pinReduce(pin, action);
+    if (next === pin) return;
+    setPin(next);
+    setPinVersion((v) => v + 1);
+    const answer = pinAnswer(next);
+    if (answer) finishWithAnswer(answer);
+  };
+  const zoneLabel = (id: string) => (id === elsewhereId(current.region) ? t('movement.whereElsewhere') : localized(current.pain_zones?.find((z) => z.id === id)?.label ?? { en: id, ur: id, roman: id }));
+  const pinLive = onMove && pinMode
+    ? painPinLive(
+        { id: current.id, name: localized(current.name) },
+        pin.candidate ? 'confirm' : pin.points.length > 0 || pin.spreads ? 'more' : 'tap',
+        pinVersion,
+        pin.candidate ? `${zoneLabel(pin.candidate.zoneId)}
+${t('movement.whereConfirm')}` : pin.points.length > 0 || pin.spreads ? t('movement.whereMore') : t('movement.whereTap'),
+        pin.candidate
+          ? [{ id: 'yes', label: t('movement.whereYes') }, { id: 'adjust', label: t('movement.whereAdjust') }]
+          : pin.points.length > 0 || pin.spreads
+            ? [...(pin.spreads ? [] : [{ id: 'spreads', label: t('movement.whereSpreads') }]), { id: 'done', label: t('live.done') }]
+            : [{ id: 'cant', label: t('movement.whereCant') }, { id: 'list', label: t('movement.whereList') }],
+        { label: t('followUp.placeholderTag') },
+      )
+    : null;
+  const onPinChoose = (id: string | null, source: string) => {
+    if (source !== 'chip') return dispatchPin({ type: 'cant' }); // Not sure / Skip: unknown, never "none"
+    if (id === 'yes') return dispatchPin({ type: 'confirm' });
+    if (id === 'adjust') return dispatchPin({ type: 'adjust' });
+    if (id === 'spreads') return dispatchPin({ type: 'spreads' });
+    if (id === 'done') return dispatchPin({ type: 'done' });
+    if (id === 'cant') return dispatchPin({ type: 'cant' });
+    if (id === 'list') setShowList(true);
   };
   const feelMany = (ids: string[]) => {
     if (shouldAskPainZones(current, ids)) {
@@ -293,7 +357,9 @@ function LiveScreenBody() {
       chat={
         qLive
           ? { question: qLive.chat, onFreeText: (text) => { answerQuestion('unsure'); useScene.getState().addFreeText(text); } }
-          : whereLive
+          : pinLive
+            ? { question: pinLive.chat, onFreeText: (text) => { dispatchPin({ type: 'cant' }); useScene.getState().addFreeText(text); } }
+            : whereLive
             ? { question: whereLive.chat, onFreeText: (text) => { finishWhere(null); useScene.getState().addFreeText(text); } }
             : feelLive
             ? { question: feelLive.chat, onFreeText: (text) => { void answerMovement({ kind: 'unsure' }, 'unsure'); useScene.getState().addFreeText(text); } }
@@ -325,6 +391,8 @@ function LiveScreenBody() {
             </ChipRow>
           ) : null}
         </>
+      ) : pinLive ? (
+        <QuestionBlock key={`${stepKey}-pin-${pinLive.chat.id}`} lq={pinLive} onChoose={onPinChoose} />
       ) : whereLive ? (
         <QuestionBlock key={`${stepKey}-where`} lq={whereLive} onChoose={() => finishWhere(null)} onChooseMany={finishWhere} />
       ) : feelLive ? (

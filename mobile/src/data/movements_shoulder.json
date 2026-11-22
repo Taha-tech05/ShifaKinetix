@@ -6,7 +6,7 @@
   "conventions": "elevation: angle of the upper arm from the model's rest pose, positive = up, negative = backward. plane: direction of elevation, 0 = side, 90 = forward, 30 = scapular plane. rotation: about the long axis of the upper arm, positive = external. elbow: flexion, 0 = straight. t: fraction of the loop. Hold = two frames with equal values.",
   "scapulaRule": "scapula = (elevation - 30) / 3 above 30 degrees, else 0",
   "defaultLoopSeconds": 6,
-  "painZonesNote": "Placeholder pain zones (plain surface locations), the same for every shoulder movement for now. TODO: a clinician decides the zones per movement. Urdu and Roman Urdu are machine-written and need a native speaker. Adding or changing a zone needs data only.",
+  "painZonesNote": "Placeholder pain zones (plain surface locations; subRegions are the picker's shoulder sub-regions that a tap on the body resolves to), the same for every shoulder movement for now. TODO: a clinician decides the zones per movement. Urdu and Roman Urdu are machine-written and need a native speaker. Adding or changing a zone needs data only.",
   "movements": [
     {
       "id": "sideways_raise",
@@ -14,6 +14,9 @@
       "pain_zones": [
         {
           "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
           "label": {
             "en": "Front of the shoulder",
             "ur": "کندھے کا اگلا حصہ",
@@ -23,6 +26,9 @@
         },
         {
           "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
           "label": {
             "en": "Side of the shoulder",
             "ur": "کندھے کا پہلو",
@@ -32,6 +38,9 @@
         },
         {
           "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
           "label": {
             "en": "Top of the shoulder",
             "ur": "کندھے کا اوپری حصہ",
@@ -41,6 +50,9 @@
         },
         {
           "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
           "label": {
             "en": "Back of the shoulder",
             "ur": "کندھے کا پچھلا حصہ",
@@ -49,11 +61,14 @@
           "review": "draft, awaiting clinician review"
         },
         {
-          "id": "upper_arm",
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
           "label": {
-            "en": "Upper arm",
-            "ur": "بازو کا اوپری حصہ",
-            "roman": "Bazu ka upri hissa"
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
           },
           "review": "draft, awaiting clinician review"
         }
@@ -157,6 +172,9 @@
       "pain_zones": [
         {
           "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
           "label": {
             "en": "Front of the shoulder",
             "ur": "کندھے کا اگلا حصہ",
@@ -166,6 +184,9 @@
         },
         {
           "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
           "label": {
             "en": "Side of the shoulder",
             "ur": "کندھے کا پہلو",
@@ -175,6 +196,9 @@
         },
         {
           "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
           "label": {
             "en": "Top of the shoulder",
             "ur": "کندھے کا اوپری حصہ",
@@ -184,6 +208,9 @@
         },
         {
           "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
           "label": {
             "en": "Back of the shoulder",
             "ur": "کندھے کا پچھلا حصہ",
@@ -192,11 +219,14 @@
           "review": "draft, awaiting clinician review"
         },
         {
-          "id": "upper_arm",
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
           "label": {
-            "en": "Upper arm",
-            "ur": "بازو کا اوپری حصہ",
-            "roman": "Bazu ka upri hissa"
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
           },
           "review": "draft, awaiting clinician review"
         }
@@ -297,6 +327,9 @@
       "pain_zones": [
         {
           "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
           "label": {
             "en": "Front of the shoulder",
             "ur": "کندھے کا اگلا حصہ",
@@ -306,6 +339,9 @@
         },
         {
           "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
           "label": {
             "en": "Side of the shoulder",
             "ur": "کندھے کا پہلو",
@@ -315,6 +351,9 @@
         },
         {
           "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
           "label": {
             "en": "Top of the shoulder",
             "ur": "کندھے کا اوپری حصہ",
@@ -324,6 +363,9 @@
         },
         {
           "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
           "label": {
             "en": "Back of the shoulder",
             "ur": "کندھے کا پچھلا حصہ",
@@ -332,11 +374,14 @@
           "review": "draft, awaiting clinician review"
         },
         {
-          "id": "upper_arm",
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
           "label": {
-            "en": "Upper arm",
-            "ur": "بازو کا اوپری حصہ",
-            "roman": "Bazu ka upri hissa"
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
           },
           "review": "draft, awaiting clinician review"
         }
@@ -444,6 +489,9 @@
       "pain_zones": [
         {
           "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
           "label": {
             "en": "Front of the shoulder",
             "ur": "کندھے کا اگلا حصہ",
@@ -453,6 +501,9 @@
         },
         {
           "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
           "label": {
             "en": "Side of the shoulder",
             "ur": "کندھے کا پہلو",
@@ -462,6 +513,9 @@
         },
         {
           "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
           "label": {
             "en": "Top of the shoulder",
             "ur": "کندھے کا اوپری حصہ",
@@ -471,6 +525,9 @@
         },
         {
           "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
           "label": {
             "en": "Back of the shoulder",
             "ur": "کندھے کا پچھلا حصہ",
@@ -479,11 +536,14 @@
           "review": "draft, awaiting clinician review"
         },
         {
-          "id": "upper_arm",
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
           "label": {
-            "en": "Upper arm",
-            "ur": "بازو کا اوپری حصہ",
-            "roman": "Bazu ka upri hissa"
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
           },
           "review": "draft, awaiting clinician review"
         }
@@ -601,6 +661,9 @@
       "pain_zones": [
         {
           "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
           "label": {
             "en": "Front of the shoulder",
             "ur": "کندھے کا اگلا حصہ",
@@ -610,6 +673,9 @@
         },
         {
           "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
           "label": {
             "en": "Side of the shoulder",
             "ur": "کندھے کا پہلو",
@@ -619,6 +685,9 @@
         },
         {
           "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
           "label": {
             "en": "Top of the shoulder",
             "ur": "کندھے کا اوپری حصہ",
@@ -628,6 +697,9 @@
         },
         {
           "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
           "label": {
             "en": "Back of the shoulder",
             "ur": "کندھے کا پچھلا حصہ",
@@ -636,11 +708,14 @@
           "review": "draft, awaiting clinician review"
         },
         {
-          "id": "upper_arm",
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
           "label": {
-            "en": "Upper arm",
-            "ur": "بازو کا اوپری حصہ",
-            "roman": "Bazu ka upri hissa"
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
           },
           "review": "draft, awaiting clinician review"
         }
@@ -756,6 +831,9 @@
       "pain_zones": [
         {
           "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
           "label": {
             "en": "Front of the shoulder",
             "ur": "کندھے کا اگلا حصہ",
@@ -765,6 +843,9 @@
         },
         {
           "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
           "label": {
             "en": "Side of the shoulder",
             "ur": "کندھے کا پہلو",
@@ -774,6 +855,9 @@
         },
         {
           "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
           "label": {
             "en": "Top of the shoulder",
             "ur": "کندھے کا اوپری حصہ",
@@ -783,6 +867,9 @@
         },
         {
           "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
           "label": {
             "en": "Back of the shoulder",
             "ur": "کندھے کا پچھلا حصہ",
@@ -791,11 +878,14 @@
           "review": "draft, awaiting clinician review"
         },
         {
-          "id": "upper_arm",
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
           "label": {
-            "en": "Upper arm",
-            "ur": "بازو کا اوپری حصہ",
-            "roman": "Bazu ka upri hissa"
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
           },
           "review": "draft, awaiting clinician review"
         }

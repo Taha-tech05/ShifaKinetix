@@ -2,12 +2,18 @@
 // not sent to the gate, the store, the server or the report. It lives in memory only, until the answer format is agreed with Zaid and Saud.
 // TODO: agree the location format, then move this into the answer model and both evaluators' tests.
 import { PAIN_ZONE_STEP } from '../chat/config';
+import type { PickResult } from '../components/body3d/Body3D';
+import type { Point3D } from '../regions/types';
 import type { Movement, PainZone } from './movements';
+import type { Side } from './rig';
 
 export interface PainZoneAnswer {
-  /** "unknown" = Not sure. The zones are then empty because there is no answer, never because the patient said "nowhere". */
+  /** "unknown" = Not sure / "I can't point to it". The zones are then empty because there is no answer, never because the patient said "nowhere". */
   state: 'answered' | 'unknown';
+  /** Zone ids only (never muscle names). May include "<region>.elsewhere". */
   zones: string[];
+  /** The patient said the pain spreads or travels. */
+  spreads?: boolean;
 }
 
 const answers = new Map<string, PainZoneAnswer>();
@@ -33,4 +39,89 @@ export function painZonesOf(movementId: string): PainZoneAnswer | undefined {
 /** For tests. */
 export function clearPainZones(): void {
   answers.clear();
+}
+
+// ---- pointing on the body ----
+
+/** The zone id for a tap outside the region (another shoulder, the neck, the arm, ...). One id per region, for every movement of it. */
+export const elsewhereId = (region: string): string => `${region}.elsewhere`;
+
+/** Up to this many points can be given. */
+export const MAX_POINTS = 3;
+
+/**
+ * Which zone a tap on the body means for this movement, or null when nothing was touched (a miss on the background: nothing is recorded).
+ * Uses the existing picker's result: a tap on the moved shoulder resolves to the zone whose subRegions hold the tapped sub-region; anything
+ * else (the other shoulder, a zone without a match, another body area) is "<region>.elsewhere".
+ */
+export function zoneForPick(m: Pick<Movement, 'region' | 'pain_zones'>, side: Side, r: PickResult): string | null {
+  if (r.type === 'none') return null;
+  const elsewhere = elsewhereId(m.region);
+  if (r.type === 'outOfScope') return elsewhere;
+  const s = r.selection;
+  if (s.regionId !== `${m.region}_${side}`) return elsewhere;
+  return (m.pain_zones ?? []).find((z) => z.subRegions?.includes(s.subRegionId))?.id ?? elsewhere;
+}
+
+/**
+ * Pointing on the body, or the chips? The chips are the fallback: automatically when a screen reader is on (pointing at a 3D body cannot be done
+ * with one), when the patient asked for the list, and when the movement's zones do not say which sub-regions they cover.
+ */
+export function canPinpoint(m: Pick<Movement, 'pain_zones'>, o: { screenReader: boolean; showList: boolean }): boolean {
+  return !o.screenReader && !o.showList && !!m.pain_zones?.some((z) => (z.subRegions?.length ?? 0) > 0);
+}
+
+export interface PinPoint {
+  zoneId: string;
+  /** Model-space point, for the highlighted patch only (not stored anywhere else). Null when the tap was on another body area and has no point. */
+  point: Point3D | null;
+}
+
+/** The state of the pointing step. `candidate` is the last tap, waiting for Confirm or Adjust: nothing is saved from it until it is confirmed. */
+export interface PinState {
+  candidate: PinPoint | null;
+  points: PinPoint[];
+  spreads: boolean;
+  /** Set once the step is finished: 'done' (answered) or 'unknown' ("I can't point to it"). The answer is final. */
+  outcome: 'done' | 'unknown' | null;
+}
+
+export type PinAction =
+  | { type: 'tap'; zoneId: string; point: Point3D | null }
+  | { type: 'confirm' }
+  | { type: 'adjust' }
+  | { type: 'spreads' }
+  | { type: 'cant' }
+  | { type: 'done' };
+
+export const newPin = (): PinState => ({ candidate: null, points: [], spreads: false, outcome: null });
+
+export function pinReduce(s: PinState, a: PinAction): PinState {
+  if (s.outcome) return s; // finished: a second tap on Done / the body does nothing
+  switch (a.type) {
+    case 'tap':
+      return s.points.length >= MAX_POINTS ? s : { ...s, candidate: { zoneId: a.zoneId, point: a.point } };
+    case 'confirm': {
+      if (!s.candidate) return s;
+      if (s.points.length >= MAX_POINTS) return { ...s, candidate: null };
+      return { ...s, candidate: null, points: [...s.points, s.candidate] };
+    }
+    case 'adjust':
+      return { ...s, candidate: null };
+    case 'spreads':
+      return s.candidate ? s : { ...s, spreads: !s.spreads };
+    case 'cant':
+      return { candidate: null, points: [], spreads: false, outcome: 'unknown' };
+    case 'done':
+      // an unconfirmed tap must be confirmed (or adjusted) first; and there must be something to save
+      return s.candidate || (s.points.length === 0 && !s.spreads) ? s : { ...s, outcome: 'done' };
+  }
+}
+
+/** The answer of a finished pointing step. "I can't point to it" is unknown, never an empty "none". */
+export function pinAnswer(s: PinState): PainZoneAnswer | null {
+  if (s.outcome === 'unknown') return { state: 'unknown', zones: [] };
+  if (s.outcome !== 'done') return null;
+  const zones = [...new Set(s.points.map((p) => p.zoneId))];
+  return { state: 'answered', zones, ...(s.spreads ? { spreads: true } : {}) };
 }
