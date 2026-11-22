@@ -37,6 +37,40 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "ruleId": "E_numb_injury",
+      "description": "Numbness or tingling in the leg or foot after an injury: go to A&E now.",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "numb_injury",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_colour_injury",
+      "description": "Blue, grey or cold skin on the leg or foot after an injury: go to A&E now.",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "colour_injury",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
       "ruleId": "H_weight_bearing",
       "description": "Cannot take 4 steps on this leg: see a doctor today.",
       "all": [

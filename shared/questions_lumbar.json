@@ -3,7 +3,7 @@
   "contentVersion": "lumbar-1",
   "region": "lumbar",
   "label": "draft, awaiting clinician review",
-  "note": "Lumbar spine safety questions (gate contract v2). Built from the NHS back-pain page (999, urgent 111 and see-a-GP lists, page last reviewed 5 March 2026); the Finucane et al. (2020) framework https://pubmed.ncbi.nlm.nih.gov/32438853/ is background for the serious-pathology signs. The 999 list (cauda equina signs, chest pain, serious accident) are hard stops at EMERGENCY. History of cancer and other Finucane items are left out until a page-level source is recorded.",
+  "note": "Lumbar spine safety questions (gate contract v2). Built from the NHS back-pain page (999, urgent 111 and see-a-GP lists, page last reviewed 5 March 2026); the Finucane et al. (2020) framework https://pubmed.ncbi.nlm.nih.gov/32438853/ is background for the serious-pathology signs. The 999 list (cauda equina signs, chest pain, serious accident) are hard stops at EMERGENCY. The Leicestershire Partnership NHS Trust low back pain leaflet (April 2026) adds severe leg weakness (A&E now) and, as urgent GP or 111 signs, a history of cancer, HIV, TB or inflammatory arthritis and night sweats or loss of appetite. That leaflet also lists unexplained weight loss as urgent while the NHS page says see a GP; weight loss is kept at 1 point and flagged for the doctor.",
   "questions": [
     {
       "questionId": "chest",
@@ -169,6 +169,29 @@
       ]
     },
     {
+      "questionId": "leg_weakness",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is there severe weakness in your legs, or is your ankle not moving properly when you walk?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "nerve",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (go to Accident & Emergency now)",
+      "adaptation": "Leicestershire Partnership NHS Trust low back pain leaflet (A&E now): 'severe weakness in your legs or your ankle is not moving properly when walking'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if a leg gives way or your foot drags or slaps when you walk. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
       "questionId": "worsening",
       "type": "yesno",
       "tier": "weighted",
@@ -182,10 +205,23 @@
       "dangerAnswers": []
     },
     {
+      "questionId": "history_serious",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have you ever had cancer, HIV, TB (tuberculosis) or inflammatory arthritis?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire Partnership NHS Trust leaflet: contact your GP or call 111 urgently for 'new, unexplained lower back pain, accompanied by a history of' cancer, HIV, TB or inflammatory arthritis. Draft, requires clinician review.",
+      "clarification": "Answer Yes if a doctor has ever told you that you had any of these. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
       "questionId": "illness",
       "type": "yesno",
       "tier": "gateway",
-      "wording": "Do you feel hot, cold, shivery or generally unwell, or have you lost weight without trying?",
+      "wording": "Do you feel hot, cold, shivery or generally unwell, or have you lost weight without trying, or have night sweats or loss of appetite?",
       "required": true,
       "source": "https://www.nhs.uk/conditions/back-pain/",
       "label": "draft, awaiting clinician review",
@@ -212,6 +248,27 @@
       "label": "draft, awaiting clinician review",
       "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from 111",
       "adaptation": "NHS urgent sign, NHS wording. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "sweats_appetite",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have night sweats or a loss of appetite?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "illness",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire Partnership NHS Trust leaflet: lower back pain combined with 'a loss of appetite' or 'night sweats' is a reason to contact your GP or call 111 urgently. Draft, requires clinician review.",
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
     },

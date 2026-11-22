@@ -1,6 +1,6 @@
 {
   "label": "draft, awaiting clinician review",
-  "checkedOn": "2026-11-18",
+  "checkedOn": "2026-11-21",
   "sources": [
     {
       "url": "https://www.nhs.uk/symptoms/shoulder-pain/",
@@ -115,6 +115,54 @@
       "title": "NHS: Hip pain",
       "use": "Hip 999 signs (severe pain after a fall or injury; unable to walk or bear weight; tingling or loss of feeling after an injury), urgent signs (sudden severe pain without a fall; swollen and hot; skin colour change; unwell with a high temperature) and see-a-GP signs. Checked 2026-11-19; page last reviewed 20 November 2025.",
       "limitation": "The NHS groin-pain page was not found (404), so groin red flags rely on this page. Points and the severe-pain cutoff are software policy awaiting clinician review."
+    },
+    {
+      "url": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+      "title": "Leicestershire Partnership NHS Trust: Low Back Pain patient information leaflet (MSK physiotherapy), PDF dated 20 April 2026",
+      "use": "A&E-now list (including severe weakness in the legs or an ankle not moving properly) and urgent GP or 111 signs: new unexplained back pain with a history of cancer, HIV, TB or inflammatory arthritis; back pain with feeling unwell, loss of appetite, fever, unexplained weight loss or night sweats. Checked 2026-11-21.",
+      "limitation": "Patient leaflet from one trust, not a national rule. It lists unexplained weight loss as urgent while the NHS back-pain page says see a GP; the bank keeps the milder 1 point and flags it for the doctor."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/hernia/",
+      "title": "NHS: Hernia",
+      "use": "Urgent 111 signs for a groin lump (pain in or around the hernia, bloated tummy, sickness or vomiting, vomiting blood, constipation, high temperature, sudden confusion). Checked 2026-11-21; page last reviewed 19 May 2026.",
+      "limitation": "No 999 list on this page. Used for groin lumps because there is no NHS groin-pain page."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/testicle-pain/",
+      "title": "NHS: Testicle pain",
+      "use": "999 signs (sudden severe pain; pain with sickness or tummy pain; pain lasting over an hour or at rest) and urgent signs (lump, swelling, change in shape or feel, one bigger than the other). Checked 2026-11-21; page last reviewed 26 June 2025.",
+      "limitation": "Asked only of people who have testicles; the app answers No to the gateway otherwise."
+    },
+    {
+      "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/gluteus-minimus-muscle/23974",
+      "title": "Elsevier Complete Anatomy: Gluteus Minimus Muscle",
+      "use": "Action text for the gluteus minimus: medially rotates and abducts the thigh at the hip joint; helps steady the pelvis when the opposite foot is raised. Checked 2026-11-21 (no page date shown).",
+      "limitation": "Used because the OpenStax table entry for the gluteus minimus looks like a copy error. Textbook anatomy, not a clinical rule."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17601462/",
+      "title": "Rabin et al. (2007) The sensitivity of the seated straight-leg raise test compared with the supine straight-leg raise test. Arch Phys Med Rehabil 88(7):840-3",
+      "use": "Traditional supine straight leg raise is more sensitive than the seated version (0.67 vs 0.41).",
+      "limitation": "Abstract only; does not give the lifting angle."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10788860/",
+      "title": "Devillé et al. (2000) The test of Lasègue: systematic review of the accuracy in diagnosing herniated discs. Spine 25(9):1140-7",
+      "use": "Pooled sensitivity 0.91 and specificity 0.26 of the straight leg raise.",
+      "limitation": "Surgical case series at non-primary care level; abstract only."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23220802/",
+      "title": "Scaia et al. (2012) The pain provocation-based straight leg raise test for diagnosis of lumbar disc herniation, lumbar radiculopathy, and/or sciatica: a systematic review. J Back Musculoskelet Rehabil 25(4):215-23",
+      "use": "A positive test is pain felt during the test; pain from hamstring tightness may give false positives.",
+      "limitation": "Abstract only."
+    },
+    {
+      "url": "https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+      "title": "NICE NG59: Low back pain and sciatica in over 16s, recommendation 1.1.1",
+      "use": "Background: exclude specific causes of low back pain such as cancer, infection, trauma or inflammatory disease. Checked 2026-11-21.",
+      "limitation": "Does not list a history of cancer as a specific question; the lumbar question cites the Leicestershire leaflet."
     }
   ]
 }

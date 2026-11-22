@@ -39,6 +39,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -116,6 +128,18 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -204,6 +228,18 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -307,6 +343,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -347,6 +395,360 @@
             ],
             "source": "https://www.nhs.uk/symptoms/hip-pain/",
             "reason": "Tingling or loss of feeling in the hip or leg after an injury: go to A&E now.",
+            "level": "EMERGENCY"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "emergency_testicle_severe",
+      "description": "Sudden, severe pain in a testicle: go to A&E immediately (NHS testicle-pain page)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_severe",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_sick",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_lasting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_change",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limits_activity",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "morning_stiffness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_testicle_severe",
+            "matchedAnswers": [
+              "testicle_severe"
+            ],
+            "source": "https://www.nhs.uk/conditions/testicle-pain/",
+            "reason": "Sudden, severe pain in a testicle: go to A&E immediately.",
+            "level": "EMERGENCY"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "emergency_testicle_sick",
+      "description": "Testicle pain with sickness or tummy pain: go to A&E immediately",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_sick",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_lasting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_change",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limits_activity",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "morning_stiffness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_testicle_sick",
+            "matchedAnswers": [
+              "testicle_sick"
+            ],
+            "source": "https://www.nhs.uk/conditions/testicle-pain/",
+            "reason": "Testicle pain with sickness or tummy pain: go to A&E immediately.",
+            "level": "EMERGENCY"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "emergency_testicle_lasting",
+      "description": "Testicle pain lasting over an hour or continuing at rest: go to A&E immediately",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_sick",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_lasting",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_change",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limits_activity",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "morning_stiffness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_testicle_lasting",
+            "matchedAnswers": [
+              "testicle_lasting"
+            ],
+            "source": "https://www.nhs.uk/conditions/testicle-pain/",
+            "reason": "Testicle pain lasting over an hour or continuing at rest: go to A&E immediately.",
             "level": "EMERGENCY"
           }
         ]
@@ -403,6 +805,18 @@
         },
         {
           "questionId": "fever_unwell",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -508,6 +922,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -608,6 +1034,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -656,6 +1094,336 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "caseId": "urgent_painful_groin_lump",
+      "description": "A painful groin lump (possible hernia): see a doctor today (NHS hernia page)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump_painful",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump_other",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limits_activity",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "morning_stiffness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "URGENT",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "URGENT",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "H_lump_painful",
+            "matchedAnswers": [
+              "lump_painful"
+            ],
+            "source": "https://www.nhs.uk/conditions/hernia/",
+            "reason": "A painful groin lump (possible hernia): see a doctor today.",
+            "level": "URGENT"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "urgent_lump_with_sickness",
+      "description": "A groin lump with a bloated tummy, sickness or fever: see a doctor today",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump_painful",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump_other",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limits_activity",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "morning_stiffness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "URGENT",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "URGENT",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "H_lump_other",
+            "matchedAnswers": [
+              "lump_other"
+            ],
+            "source": "https://www.nhs.uk/conditions/hernia/",
+            "reason": "A groin lump with a bloated tummy, sickness, constipation, fever or confusion: see a doctor today.",
+            "level": "URGENT"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "urgent_testicle_change",
+      "description": "A testicle lump, swelling or change in shape: see a doctor today",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_sick",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_lasting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_change",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "limits_activity",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "morning_stiffness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "URGENT",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "URGENT",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "H_testicle_change",
+            "matchedAnswers": [
+              "testicle_change"
+            ],
+            "source": "https://www.nhs.uk/conditions/testicle-pain/",
+            "reason": "A testicle lump, swelling or change in shape or feel: see a doctor today.",
+            "level": "URGENT"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
       "caseId": "urgent_points_add_up",
       "description": "Very bad pain that stops activities and is getting worse adds up to urgent",
       "answers": [
@@ -685,6 +1453,18 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -808,6 +1588,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -883,6 +1675,18 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -973,6 +1777,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -1053,6 +1869,18 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1155,6 +1983,22 @@
             "reason": "Required safety answer is missing."
           },
           {
+            "ruleId": "M_groin_lump",
+            "matchedAnswers": [
+              "groin_lump"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_testicle_issue",
+            "matchedAnswers": [
+              "testicle_issue"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
             "ruleId": "M_limits_activity",
             "matchedAnswers": [
               "limits_activity"
@@ -1222,6 +2066,18 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1314,6 +2170,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -1391,6 +2259,18 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1477,6 +2357,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -1540,6 +2432,341 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "caseId": "groin_lump_opens_details",
+      "description": "A groin bulge opens the two hernia questions; missing ones block",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limits_activity",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "morning_stiffness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "M_lump_painful",
+            "matchedAnswers": [
+              "lump_painful"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_lump_other",
+            "matchedAnswers": [
+              "lump_other"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "testicle_issue_opens_details",
+      "description": "A testicle problem opens the four testicle questions; missing ones block",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "limits_activity",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "morning_stiffness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "M_testicle_severe",
+            "matchedAnswers": [
+              "testicle_severe"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_testicle_sick",
+            "matchedAnswers": [
+              "testicle_sick"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_testicle_lasting",
+            "matchedAnswers": [
+              "testicle_lasting"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_testicle_change",
+            "matchedAnswers": [
+              "testicle_change"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "unknown_testicle_severe_first",
+      "description": "Not sure about sudden severe testicle pain asks the fixed clarification",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_severe",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "testicle_sick",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_lasting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_change",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limits_activity",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "morning_stiffness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_testicle_severe",
+            "matchedAnswers": [
+              "testicle_severe"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
       "caseId": "unknown_fever_unwell_first",
       "description": "Not sure about fever and feeling unwell asks the fixed clarification",
       "answers": [
@@ -1590,6 +2817,18 @@
           "type": "yesno",
           "value": null,
           "state": "unknown"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         },
         {
           "questionId": "limits_activity",
@@ -1673,6 +2912,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -1749,6 +3000,18 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1839,6 +3102,18 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1943,6 +3218,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -2020,6 +3307,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -2086,6 +3385,18 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2181,6 +3492,18 @@
           "state": "answered"
         },
         {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "limits_activity",
           "type": "yesno",
           "value": false,
@@ -2228,6 +3551,101 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "caseId": "routine_groin_lump_painless",
+      "description": "A painless groin lump with no other sign carries no points (still worth a GP visit)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_bearing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump_painful",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump_other",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limits_activity",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "morning_stiffness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 0,
+        "firedRules": []
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
       "caseId": "routine_context_answers",
       "description": "Duration and side never change the result",
       "answers": [
@@ -2257,6 +3675,18 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "groin_lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "testicle_issue",
           "type": "yesno",
           "value": false,
           "state": "answered"

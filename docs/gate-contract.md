@@ -101,18 +101,21 @@ Both evaluators list the regions in `BANKS` and take the bank as an optional arg
 a question from another region's bank is invalid and fails closed (`INPUT_INVALID`). `scripts/check_gate_parity.py`
 checks every region in `BANKS`.
 
-- **Knee (`knee-1`).** 19 questions, 20 rules (13 hard stops, 7 weighted). Ten questions are always asked; an injury
-  opens the three Ottawa Knee Rule questions (age 55 or older, fibula-head and kneecap tenderness), and the
-  swelling/redness/fever gateway opens its details. Sources: NHS knee pain (111 list), NHS DVT, Stiell et al. 1995
+- **Knee (`knee-1`).** 21 questions, 22 rules (15 hard stops, 7 weighted). Ten questions are always asked; an injury
+  opens the three Ottawa Knee Rule questions (age 55 or older, fibula-head and kneecap tenderness) and the two NHS
+  sprains 999 questions (numbness or tingling, blue or cold skin), which are EMERGENCY. The swelling/redness/fever
+  gateway opens its details. Sources: NHS knee pain (111 list), NHS DVT, NHS sprains and strains, Stiell et al. 1995
   and 1996. An injury alone carries no points; the Ottawa findings after an injury are hard stops. The tenderness
-  items are examiner findings adapted to self-pressing and are not validated as self-assessment. Neurological items
-  are left out until a source is recorded. Cases: `scripts/build_knee_cases.py` (36, danger first).
-- **Lumbar spine (`lumbar-1`).** 19 questions, 16 rules (7 hard stops, 9 weighted). Ten questions are always asked.
-  The NHS back-pain 999 list is EMERGENCY: chest pain, a serious accident, bladder or bowel change, and (opened by
-  the leg/saddle gateway) symptoms in both legs, saddle numbness and sexual change. NHS urgent signs (feeling unwell,
-  severe sudden or quickly worsening pain, very bad pain) are worth 2; see-a-GP signs (weight loss, worse at night,
-  worse on coughing, a lump, upper-back pain) are worth 1. Finucane et al. 2020 is background only. History of
-  cancer is left out until a page-level source is recorded. Cases: `scripts/build_lumbar_cases.py` (30).
+  items are examiner findings adapted to self-pressing and are not validated as self-assessment. Weakness or foot
+  drop has no recorded source and is not asked. Cases: `scripts/build_knee_cases.py` (39, danger first).
+- **Lumbar spine (`lumbar-1`).** 22 questions, 19 rules (8 hard stops, 11 weighted). Eleven questions are always
+  asked. The NHS back-pain 999 list is EMERGENCY: chest pain, a serious accident, bladder or bowel change, and (opened
+  by the leg/saddle gateway) symptoms in both legs, saddle numbness and sexual change; the Leicestershire Partnership
+  NHS Trust leaflet adds severe leg weakness. NHS urgent signs (feeling unwell, severe sudden or quickly worsening
+  pain, very bad pain) and the leaflet's urgent signs (a history of cancer, HIV, TB or inflammatory arthritis; night
+  sweats or loss of appetite) are worth 2; see-a-GP signs (weight loss, worse at night, worse on coughing, a lump,
+  upper-back pain) are worth 1. Weight loss is 1 on the NHS page but urgent in the leaflet; the milder value is kept
+  and flagged for the doctor. Finucane et al. 2020 is background only. Cases: `scripts/build_lumbar_cases.py` (33).
 - **Ankle and foot (`ankle-1`).** 18 questions, 19 rules (12 hard stops, 7 weighted). Thirteen questions are always
   asked; an injury opens the crack question and the two Ottawa Ankle Rule tenderness questions. After an injury the
   NHS sprains 999 signs (crack, changed shape, numbness, blue or cold skin) are EMERGENCY; without one, changed shape
@@ -125,11 +128,14 @@ checks every region in `BANKS`.
   painful headache) as EMERGENCY. The pain score carries no points, because no neck source gives one. Cases:
   `scripts/build_neck_cases.py` (27).
 
-- **Hip and groin (`hip-1`).** 15 questions, 13 rules (8 hard stops, 5 weighted). Nine questions are always asked. The
-  NHS hip-pain 999 signs are EMERGENCY: unable to walk or bear weight, severe pain (score 8 or more) after a fall or
-  injury, and tingling or loss of feeling after an injury. The NHS urgent signs about the hip (swollen and hot, skin
-  colour change, unwell with a high temperature) are URGENT; severe pain without a fall is worth 2 and each see-a-GP
-  sign 1. The NHS groin-pain page was not found, so the hip page covers the groin. Cases: `scripts/build_hip_cases.py` (26).
+- **Hip and groin (`hip-1`).** 23 questions, 19 rules (14 hard stops, 5 weighted). Eleven questions are always asked.
+  The NHS hip-pain 999 signs are EMERGENCY: unable to walk or bear weight, severe pain (score 8 or more) after a fall
+  or injury, and tingling or loss of feeling after an injury. The NHS urgent signs about the hip (swollen and hot,
+  skin colour change, unwell with a high temperature) are URGENT; severe pain without a fall is worth 2 and each
+  see-a-GP sign 1. There is no NHS groin-pain page, so the groin signs come from the NHS hernia page (a painful groin
+  lump, or a lump with a bloated tummy, sickness, constipation, fever or confusion: URGENT) and the NHS testicle-pain
+  page (sudden severe pain, pain with sickness or tummy pain, pain over an hour or at rest: EMERGENCY; a lump,
+  swelling or change: URGENT). Cases: `scripts/build_hip_cases.py` (36).
 
 All regions are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
 `mobile/__tests__/gateRegions.test.ts` run the cases and the four safety properties for every region in `BANKS`.

@@ -27,8 +27,10 @@ translation task.
 - `subRegion` and `depth` are textbook values; Taha's model script generates the geometric skeleton, and the two are
   to be reconciled.
 - No region here has a visceral mimic yet (`visceralMimic: false`); chest wall, diaphragm and intercostals will set it.
-- The Straight Leg Raise (lumbar) is not included yet: it is a nerve test, not a muscle test, and needs its original
-  description from a recorded source.
+- The Straight Leg Raise (lumbar) is a nerve-root tension test, not a muscle test, so it sits in a separate `nerveTests`
+  entry in `narrowing_lumbar.json`: the traditional supine form, done by an examiner, not self-administered and not run by
+  the app. Only what three PubMed abstracts state is recorded (positive = pain during the test; accuracy); the lifting
+  angle and exact criterion are an open item for the clinician.
 
 ## Checks
 
@@ -43,10 +45,10 @@ every question and movement are in a labelled cluster.
 | Lumbar spine | 10 | 6 | 9 | paraspinal extensors, iliopsoas |
 | Ankle and foot | 12 | 6 | 10 | fibularis |
 | Neck | 10 | 6 | 5 | posterior neck extensors (splenius and longissimus capitis) |
-| Hip and groin | 12 | 6 | 14 | iliopsoas, lateral rotators (piriformis and deep rotators), adductor longus and brevis |
+| Hip and groin | 12 | 6 | 15 | iliopsoas, lateral rotators (piriformis and deep rotators), adductor longus and brevis |
 
 Neck: semispinalis capitis is not in the 3D model and levator scapulae has no OpenStax action, so both are left out.
 
-Hip: the OpenStax table gives gluteus minimus the adductors' wording ('brings the thighs back together'), which looks like a copy error, so gluteus minimus is left out until a clinician confirms it.
+Hip: the OpenStax table gives gluteus minimus the adductors' wording ('brings the thighs back together'), which looks like a copy error, so its action is taken from Elsevier Complete Anatomy instead ('medially rotates and abducts thigh at hip joint').
 
 Server and phone loaders for these files are not written yet (Saud and Taha); the shoulder code is unchanged.

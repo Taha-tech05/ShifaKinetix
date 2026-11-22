@@ -3,7 +3,7 @@
   "contentVersion": "knee-1",
   "region": "knee",
   "label": "draft, awaiting clinician review",
-  "note": "Knee safety questions (gate contract v2, same tiers and fields as questions_shoulder.json). Built from the NHS knee-pain urgent list, the NHS DVT page and the Ottawa Knee Rule (Stiell et al. 1995, validated 1996, https://pubmed.ncbi.nlm.nih.gov/8594242/). The Ottawa tenderness items are examiner findings adapted to self-pressing and are not validated as self-assessment. Neurological items are left out until a source is recorded.",
+  "note": "Knee safety questions (gate contract v2, same tiers and fields as questions_shoulder.json). Built from the NHS knee-pain urgent list, the NHS DVT page and the Ottawa Knee Rule (Stiell et al. 1995, validated 1996, https://pubmed.ncbi.nlm.nih.gov/8594242/). The Ottawa tenderness items are examiner findings adapted to self-pressing and are not validated as self-assessment. After an injury the NHS sprains page (999: numbness or tingling, blue, grey or cold skin) is also asked, because that page applies to any injured body part. Weakness or foot drop has no recorded source and is not asked.",
   "questions": [
     {
       "questionId": "chest",
@@ -213,6 +213,52 @@
       "sourceSection": "Results: isolated tenderness of the patella",
       "adaptation": "Self-pressed version of an examiner finding (isolated tenderness of the patella). Not validated as self-assessment; needs clinician review.",
       "clarification": "Press gently on the kneecap only. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "numb_injury",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Since the injury, is your leg or foot numb, tingling or full of pins and needles?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS sprains page (999): 'the injured body part is numb, tingling or has pins and needles'; the page applies to any injured body part, here the knee and leg. Draft, requires clinician review.",
+      "clarification": "Answer Yes for any new numbness or tingling since the injury. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "colour_injury",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Since the injury, has the skin of your leg or foot turned blue or grey, or does it feel cold to touch?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS sprains page (999): 'the skin around the injury has changed colour, such as looking blue or grey, or is cold to touch'. Draft, requires clinician review.",
+      "clarification": "Compare with the other leg. Colour changes may be harder to see on brown or black skin. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
         true
       ]

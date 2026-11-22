@@ -45,6 +45,12 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": false,
@@ -133,6 +139,12 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": false,
@@ -216,6 +228,12 @@
         },
         {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -321,7 +339,19 @@
           "state": "answered"
         },
         {
+          "questionId": "leg_weakness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -427,7 +457,19 @@
           "state": "answered"
         },
         {
+          "questionId": "leg_weakness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -533,7 +575,19 @@
           "state": "answered"
         },
         {
+          "questionId": "leg_weakness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -627,6 +681,12 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": false,
@@ -693,6 +753,124 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "caseId": "emergency_leg_weakness",
+      "description": "Severe leg weakness or a foot that does not move properly: call emergency help (Leicestershire NHS leaflet)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "bladder_bowel",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "nerve",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_legs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "saddle",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sexual",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "leg_weakness",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "illness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pattern",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "location",
+          "type": "choice",
+          "value": "lower",
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_leg_weakness",
+            "matchedAnswers": [
+              "leg_weakness"
+            ],
+            "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+            "reason": "Severe leg weakness or an ankle not moving properly when walking: call emergency help now.",
+            "level": "EMERGENCY"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
       "caseId": "urgent_fever_and_worsening",
       "description": "Feeling unwell and quickly worsening pain: two urgent signs add up to urgent",
       "answers": [
@@ -733,6 +911,12 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": true,
@@ -742,6 +926,12 @@
           "questionId": "fever",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "sweats_appetite",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         },
         {
@@ -842,6 +1032,12 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": true,
@@ -849,6 +1045,12 @@
         },
         {
           "questionId": "fever",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sweats_appetite",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -987,6 +1189,12 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": false,
@@ -1068,6 +1276,12 @@
         },
         {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1164,6 +1378,12 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": false,
@@ -1250,6 +1470,12 @@
         },
         {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1360,6 +1586,14 @@
             "reason": "Required safety answer is missing."
           },
           {
+            "ruleId": "M_history_serious",
+            "matchedAnswers": [
+              "history_serious"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
             "ruleId": "M_illness",
             "matchedAnswers": [
               "illness"
@@ -1433,6 +1667,12 @@
         },
         {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1538,7 +1778,19 @@
           "state": "answered"
         },
         {
+          "questionId": "leg_weakness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1631,6 +1883,12 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": false,
@@ -1679,7 +1937,7 @@
     },
     {
       "caseId": "nerve_yes_opens_details",
-      "description": "Leg or saddle symptoms open the three nerve questions; missing ones block",
+      "description": "Leg or saddle symptoms open the four nerve questions; missing ones block",
       "answers": [
         {
           "questionId": "chest",
@@ -1713,6 +1971,12 @@
         },
         {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1770,6 +2034,14 @@
             "ruleId": "M_sexual",
             "matchedAnswers": [
               "sexual"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_leg_weakness",
+            "matchedAnswers": [
+              "leg_weakness"
             ],
             "source": "docs/gate-contract.md",
             "reason": "Required safety answer is missing."
@@ -1821,6 +2093,12 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": false,
@@ -1876,6 +2154,14 @@
             ],
             "source": "docs/gate-contract.md",
             "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_leg_weakness",
+            "matchedAnswers": [
+              "leg_weakness"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
           }
         ]
       },
@@ -1885,7 +2171,7 @@
     },
     {
       "caseId": "illness_opens_details",
-      "description": "Feeling unwell or weight loss opens its two questions",
+      "description": "Feeling unwell, weight loss, night sweats or loss of appetite opens its three questions",
       "answers": [
         {
           "questionId": "chest",
@@ -1919,6 +2205,12 @@
         },
         {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1960,6 +2252,14 @@
             "ruleId": "M_fever",
             "matchedAnswers": [
               "fever"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_sweats_appetite",
+            "matchedAnswers": [
+              "sweats_appetite"
             ],
             "source": "docs/gate-contract.md",
             "reason": "Required safety answer is missing."
@@ -2016,6 +2316,12 @@
           "questionId": "worsening",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         },
         {
@@ -2106,6 +2412,12 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": true,
@@ -2115,6 +2427,12 @@
           "questionId": "fever",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "sweats_appetite",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         },
         {
@@ -2165,6 +2483,210 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "caseId": "soon_history_of_cancer",
+      "description": "New back pain with a history of cancer, HIV, TB or inflammatory arthritis: see a doctor soon",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "bladder_bowel",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "nerve",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "illness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pattern",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "location",
+          "type": "choice",
+          "value": "lower",
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "SOON",
+      "expectedScore": 2,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "SOON",
+        "score": 2,
+        "firedRules": [
+          {
+            "ruleId": "P_history_serious",
+            "matchedAnswers": [
+              "history_serious"
+            ],
+            "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+            "reason": "A history of cancer, HIV, TB or inflammatory arthritis with new back pain.",
+            "points": 2
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "soon_night_sweats_appetite",
+      "description": "Night sweats or loss of appetite with back pain: see a doctor soon",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "bladder_bowel",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "nerve",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "illness",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "fever",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sweats_appetite",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pattern",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "location",
+          "type": "choice",
+          "value": "lower",
+          "state": "answered"
+        },
+        {
+          "questionId": "pain_score",
+          "type": "number",
+          "value": 3,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "SOON",
+      "expectedScore": 2,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "SOON",
+        "score": 2,
+        "firedRules": [
+          {
+            "ruleId": "P_sweats_appetite",
+            "matchedAnswers": [
+              "sweats_appetite"
+            ],
+            "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+            "reason": "Night sweats or loss of appetite with back pain.",
+            "points": 2
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
       "caseId": "soon_very_bad_pain",
       "description": "Very bad pain alone: see a doctor soon",
       "answers": [
@@ -2200,6 +2722,12 @@
         },
         {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2287,6 +2815,12 @@
         },
         {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2406,6 +2940,12 @@
           "state": "unknown"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": false,
@@ -2502,6 +3042,12 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "illness",
           "type": "yesno",
           "value": false,
@@ -2574,6 +3120,12 @@
         },
         {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2668,7 +3220,19 @@
           "state": "answered"
         },
         {
+          "questionId": "leg_weakness",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2746,6 +3310,12 @@
         },
         {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2851,6 +3421,12 @@
         },
         {
           "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
           "type": "yesno",
           "value": false,
           "state": "answered"

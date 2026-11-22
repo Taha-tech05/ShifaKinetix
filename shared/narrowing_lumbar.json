@@ -821,5 +821,27 @@
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
     }
+  ],
+  "nerveTests": [
+    {
+      "id": "straight_leg_raise",
+      "name": "Straight leg raise (test of Lasegue), original supine form",
+      "form": "Traditional supine straight leg raise, done by an examiner. It is not self-administered and the app does not run it.",
+      "tests": "Nerve-root irritation in suspected lumbar disc herniation or radiculopathy; it does not test a muscle.",
+      "positiveWhen": "The patient feels pain during the test (Scaia 2012: 'a positive straight leg raise test was one in which the subject felt pain during the administration of the test').",
+      "evidence": [
+        "Rabin 2007 (PMID 17601462): the traditional supine test was more sensitive than the seated version (0.67 vs 0.41) in patients with MRI evidence of nerve root compression.",
+        "Devillé 2000 (PMID 10788860): pooled sensitivity 0.91 and specificity 0.26 for herniated discs; accuracy is limited by low specificity.",
+        "Scaia 2012 (PMID 23220802): pain not specific to radiculopathy, such as hamstring tightness, may give false positives."
+      ],
+      "openItems": "The lifting angle and the exact positive criterion are not recorded; a clinician or a verified full-text source must supply them.",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/17601462/",
+        "https://pubmed.ncbi.nlm.nih.gov/10788860/",
+        "https://pubmed.ncbi.nlm.nih.gov/23220802/"
+      ],
+      "source": "https://pubmed.ncbi.nlm.nih.gov/17601462/",
+      "label": "draft, awaiting clinician review"
+    }
   ]
 }

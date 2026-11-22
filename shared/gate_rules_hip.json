@@ -84,6 +84,45 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "ruleId": "E_testicle_severe",
+      "description": "Sudden, severe pain in a testicle: go to A&E immediately.",
+      "all": [
+        {
+          "questionId": "testicle_severe",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_testicle_sick",
+      "description": "Testicle pain with sickness or tummy pain: go to A&E immediately.",
+      "all": [
+        {
+          "questionId": "testicle_sick",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_testicle_lasting",
+      "description": "Testicle pain lasting over an hour or continuing at rest: go to A&E immediately.",
+      "all": [
+        {
+          "questionId": "testicle_lasting",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
       "ruleId": "H_swollen_hot",
       "description": "Swollen, hot hip: see a doctor today.",
       "all": [
@@ -120,6 +159,45 @@
       ],
       "level": "URGENT",
       "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_lump_painful",
+      "description": "A painful groin lump (possible hernia): see a doctor today.",
+      "all": [
+        {
+          "questionId": "lump_painful",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/hernia/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_lump_other",
+      "description": "A groin lump with a bloated tummy, sickness, constipation, fever or confusion: see a doctor today.",
+      "all": [
+        {
+          "questionId": "lump_other",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/hernia/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_testicle_change",
+      "description": "A testicle lump, swelling or change in shape or feel: see a doctor today.",
+      "all": [
+        {
+          "questionId": "testicle_change",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/testicle-pain/",
       "label": "draft, awaiting clinician review"
     },
     {

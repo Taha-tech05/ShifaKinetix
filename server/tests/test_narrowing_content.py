@@ -96,6 +96,13 @@ def test_visceral_mimics_are_flagged_explicitly(doc):
         assert isinstance(m["visceralMimic"], bool)
 
 
+def test_nerve_tests_are_sourced_and_not_muscle_movements(doc):
+    for t in doc.get("nerveTests", []):
+        assert t["source"].strip() and t["label"] == LABEL
+        assert t["id"] not in {mv["id"] for mv in doc["movements"]}
+        assert t["sources"] and t["openItems"].strip()
+
+
 def test_movements_are_honest_adaptations(doc):
     for mv in doc["movements"]:
         assert mv["adaptation"].strip()

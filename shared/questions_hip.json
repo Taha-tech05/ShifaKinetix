@@ -3,7 +3,7 @@
   "contentVersion": "hip-1",
   "region": "hip",
   "label": "draft, awaiting clinician review",
-  "note": "Hip and groin safety questions (gate contract v2), built from the NHS hip-pain page (999, urgent and see-a-GP lists, last reviewed 20 November 2025). The NHS groin-pain page could not be found, so the hip page covers the groin red flags. Severe pain is a pain score of 8 or more (draft cutoff).",
+  "note": "Hip and groin safety questions (gate contract v2), built from the NHS hip-pain page (999, urgent and see-a-GP lists, last reviewed 20 November 2025). There is no NHS groin-pain page, so the groin signs come from the NHS hernia page (urgent 111 list, last reviewed 19 May 2026) and the NHS testicle-pain page (999 and urgent lists, last reviewed 26 June 2025). Severe pain is a pain score of 8 or more (draft cutoff).",
   "questions": [
     {
       "questionId": "chest",
@@ -185,6 +185,170 @@
       "label": "draft, awaiting clinician review",
       "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
       "adaptation": "NHS urgent sign: 'you have hip pain, feel generally unwell and have a high temperature (or feel hot, cold or shivery)'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "groin_lump",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Do you have a bulge or lump in your groin?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/hernia/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111 (you have a hernia and)",
+      "adaptation": "Opening question for the NHS hernia signs; a Yes or Not sure opens them. A groin bulge may be a hernia. Draft, requires clinician review.",
+      "clarification": "Answer Yes if you can see or feel a bulge or lump in the groin. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "lump_painful",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is the lump painful, or is there pain around it?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "groin_lump",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/hernia/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111 (you have a hernia and)",
+      "adaptation": "NHS hernia urgent sign: 'pain in or around the hernia'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "lump_other",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "With the lump, do you have a bloated tummy, feel sick or are being sick, are constipated, have a high temperature or feel hot, cold or shivery, or have suddenly become confused?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "groin_lump",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/hernia/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111 (you have a hernia and)",
+      "adaptation": "NHS hernia urgent signs, combined because each leads to the same advice: bloated tummy; feeling or being sick; vomiting blood; constipated; high temperature or hot, cold or shivery; suddenly confused. Draft, requires clinician review.",
+      "clarification": "Answer Yes if any one applies. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "testicle_issue",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Do you have pain, a lump or swelling in a testicle? (Answer No if this does not apply to you.)",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Go to A&E immediately or call 999",
+      "adaptation": "Opening question for the NHS testicle-pain signs; a Yes or Not sure opens them. Draft, requires clinician review.",
+      "clarification": "Answer No if you do not have testicles. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "testicle_severe",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is the pain in a testicle sudden and severe?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "testicle_issue",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Go to A&E immediately or call 999",
+      "adaptation": "NHS 999 sign: 'sudden, severe pain in a testicle'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "testicle_sick",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Along with the testicle pain, do you feel sick, are you being sick, or do you have tummy pain?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "testicle_issue",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Go to A&E immediately or call 999",
+      "adaptation": "NHS 999 sign: 'testicle pain along with feeling sick, being sick or pain in your tummy'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "testicle_lasting",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has the testicle pain lasted more than an hour, or does it continue when you are resting?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "testicle_issue",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Go to A&E immediately or call 999",
+      "adaptation": "NHS 999 sign: 'testicle pain that has lasted more than an hour or continues when you're resting'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "testicle_change",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is there a lump, swelling, a change in shape or feel, or is one testicle bigger than the other?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "testicle_issue",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS urgent signs (urgent GP appointment or NHS 111): lump, swollen, change in shape, change in feel, one bigger than the other. Draft, requires clinician review.",
       "clarification": "If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
         true
