@@ -1,0 +1,26 @@
+{
+  "label": "draft, awaiting clinician review",
+  "note": "Maps a 3D body region to ICD-10-CM codes. A separate artifact from the RAG keywords. Zaid and the doctor must validate every row. Demo only, not for real patients.",
+  "source": "ICD-10-CM, chapter 13 (M00-M99) and chapter 19 (S40-S49), CDC/NCHS public domain code set",
+  "regions": {
+    "shoulder": {
+      "codes": [
+        { "code": "M75.0", "term": "Adhesive capsulitis of shoulder" },
+        { "code": "M75.1", "term": "Rotator cuff tear or rupture, not specified as traumatic" },
+        { "code": "M75.2", "term": "Bicipital tendinitis" },
+        { "code": "M75.3", "term": "Calcific tendinitis of shoulder" },
+        { "code": "M75.4", "term": "Impingement syndrome of shoulder" },
+        { "code": "M75.5", "term": "Bursitis of shoulder" },
+        { "code": "M75.8", "term": "Other shoulder lesions" },
+        { "code": "M25.51", "term": "Pain in shoulder" },
+        { "code": "M25.31", "term": "Other instability, shoulder" },
+        { "code": "M24.41", "term": "Recurrent dislocation of shoulder" },
+        { "code": "M19.01", "term": "Primary osteoarthritis, shoulder" },
+        { "code": "S43", "term": "Dislocation and sprain of shoulder girdle (injury)" }
+      ],
+      "referred_from": [
+        { "code": "M54.2", "term": "Cervicalgia (neck pain can refer to the shoulder)" }
+      ]
+    }
+  }
+}
