@@ -1,0 +1,933 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "ankle-narrowing-1",
+  "region": "ankle",
+  "label": "draft, awaiting clinician review",
+  "note": "Demo only, not for real patients. Output is 'muscles that may be involved', never a diagnosis. Expected answers follow the muscle actions quoted from OpenStax Anatomy and Physiology 2e (section 11.6) and textbook location; weights and thresholds are engineering choices, not clinical measurements. The movements are self-administered adaptations of manual muscle tests and are not validated. Referral zones (Travell and Simons) are left empty until entered with the clinician. 'Not sure' adds no evidence and never counts as No. Urdu and Roman Urdu wording is Taha's translation task.",
+  "scoring": {
+    "minConfidence": 0.4,
+    "clusterMargin": 0.1,
+    "maxCandidates": 3
+  },
+  "questions": [
+    {
+      "questionId": "Q_AN_FRONT",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the front of the ankle or shin?"
+      },
+      "supports": [
+        "tibialis_anterior",
+        "extensor_digitorum_longus",
+        "extensor_hallucis_longus"
+      ],
+      "basis": "location: front",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_INNER",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the inner side of the ankle?"
+      },
+      "supports": [
+        "tibialis_posterior",
+        "flexor_digitorum_longus",
+        "flexor_hallucis_longus"
+      ],
+      "basis": "location: inner side",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_OUTER",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the outer side of the ankle?"
+      },
+      "supports": [
+        "fibularis_longus",
+        "fibularis_brevis"
+      ],
+      "basis": "location: outer side",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_BACK",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the back of the ankle or in the calf?"
+      },
+      "supports": [
+        "gastrocnemius",
+        "soleus"
+      ],
+      "basis": "location: back",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_HEELS",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift the front of your foot up, as when walking on your heels?"
+      },
+      "supports": [
+        "tibialis_anterior",
+        "extensor_digitorum_longus",
+        "extensor_hallucis_longus"
+      ],
+      "basis": "action: raises the sole of the foot off the ground",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_TIPTOE",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you rise up on your toes?"
+      },
+      "supports": [
+        "tibialis_posterior",
+        "flexor_digitorum_longus",
+        "fibularis_longus",
+        "fibularis_brevis",
+        "gastrocnemius",
+        "soleus"
+      ],
+      "basis": "action: lowers the sole of the foot to the ground",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_KNEE_STRAIGHT",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Does rising on your toes hurt more with your knee straight than with your knee bent?"
+      },
+      "supports": [
+        "gastrocnemius"
+      ],
+      "basis": "the gastrocnemius also acts at the knee; the soleus does not",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_SOLE_OUT",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn the sole of your foot outward?"
+      },
+      "supports": [
+        "fibularis_longus",
+        "fibularis_brevis"
+      ],
+      "basis": "action: bends the inside of the foot downward (fibularis longus and brevis)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_SOLE_IN",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn the sole of your foot inward?"
+      },
+      "supports": [
+        "tibialis_anterior",
+        "flexor_digitorum_longus"
+      ],
+      "basis": "action: bends the inside of the foot upward",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_BIG_TOE_UP",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your big toe up?"
+      },
+      "supports": [
+        "extensor_hallucis_longus"
+      ],
+      "basis": "action: extends the big toe",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_TOES_UP",
+      "order": 11,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your other toes up?"
+      },
+      "supports": [
+        "extensor_digitorum_longus"
+      ],
+      "basis": "action: extends the toes",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_TOES_CURL",
+      "order": 12,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you curl your toes down?"
+      },
+      "supports": [
+        "flexor_digitorum_longus",
+        "flexor_hallucis_longus"
+      ],
+      "basis": "action: flexes the toes / flexes the big toe",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "movements": [
+    {
+      "id": "heel_walk",
+      "description": "Hold a wall and walk a few steps on your heels.",
+      "positiveWhen": [
+        "painful",
+        "weak",
+        "unableToDo"
+      ],
+      "adaptation": "Adapted ankle dorsiflexion (raises the sole of the foot off the ground).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "standing_calf_raise",
+      "description": "Hold a wall and rise up on your toes with your knees straight, then lower slowly.",
+      "positiveWhen": [
+        "painful",
+        "weak",
+        "unableToDo"
+      ],
+      "adaptation": "Adapted plantarflexion with the knee straight (gastrocnemius and the other plantarflexors).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "seated_calf_raise",
+      "description": "Sit with your knees bent and lift your heels off the floor, then lower slowly.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted plantarflexion with the knee bent (soleus and the deep plantarflexors; gastrocnemius slack).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "sole_out_against_hand",
+      "description": "Sit and turn the sole of your foot outward against gentle pressure from your hand.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted resisted eversion (fibularis longus and brevis).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "sole_in_against_hand",
+      "description": "Sit and turn the sole of your foot inward against gentle pressure from your hand.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted resisted inversion (tibialis anterior, flexor digitorum longus).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "toe_curl",
+      "description": "Sit and curl your toes down against the floor, then lift them up.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted toe flexion (flexor digitorum longus, flexor hallucis longus).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "muscles": [
+    {
+      "id": "tibialis_anterior",
+      "name": "Tibialis anterior",
+      "subRegion": "front",
+      "depth": "superficial",
+      "action": "The tibialis anterior raises the sole of the foot off the ground, as when preparing to foot-tap; it also bends the inside of the foot upwards.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Sprains and strains"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_AN_FRONT": "yes",
+        "Q_AN_INNER": "no",
+        "Q_AN_OUTER": "no",
+        "Q_AN_BACK": "no",
+        "Q_AN_HEELS": "yes",
+        "Q_AN_TIPTOE": "no",
+        "Q_AN_KNEE_STRAIGHT": "no",
+        "Q_AN_SOLE_OUT": "no",
+        "Q_AN_SOLE_IN": "yes",
+        "Q_AN_BIG_TOE_UP": "no",
+        "Q_AN_TOES_UP": "no",
+        "Q_AN_TOES_CURL": "no"
+      },
+      "profile": {
+        "heel_walk": {
+          "expect": true,
+          "w": 2
+        },
+        "standing_calf_raise": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_calf_raise": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_out_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in_against_hand": {
+          "expect": true,
+          "w": 2
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "tibialis_anterior_muscle_right"
+        ],
+        "left": [
+          "tibialis_anterior_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "extensor_digitorum_longus",
+      "name": "Extensor digitorum longus",
+      "subRegion": "front",
+      "depth": "superficial",
+      "action": "The extensor digitorum longus raises the sole of the foot off the ground, as when preparing to foot-tap; it also extends the toes.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Sprains and strains"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_AN_FRONT": "yes",
+        "Q_AN_INNER": "no",
+        "Q_AN_OUTER": "no",
+        "Q_AN_BACK": "no",
+        "Q_AN_HEELS": "yes",
+        "Q_AN_TIPTOE": "no",
+        "Q_AN_KNEE_STRAIGHT": "no",
+        "Q_AN_SOLE_OUT": "no",
+        "Q_AN_SOLE_IN": "no",
+        "Q_AN_BIG_TOE_UP": "no",
+        "Q_AN_TOES_UP": "yes",
+        "Q_AN_TOES_CURL": "no"
+      },
+      "profile": {
+        "heel_walk": {
+          "expect": true,
+          "w": 2
+        },
+        "standing_calf_raise": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_calf_raise": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_out_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "extensor_digitorum_longus_right"
+        ],
+        "left": [
+          "extensor_digitorum_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "extensor_hallucis_longus",
+      "name": "Extensor hallucis longus",
+      "subRegion": "front",
+      "depth": "deep",
+      "action": "The extensor hallucis longus raises the sole of the foot off the ground, as when preparing to foot-tap; it also extends the big toe.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Sprains and strains"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_AN_FRONT": "yes",
+        "Q_AN_INNER": "no",
+        "Q_AN_OUTER": "no",
+        "Q_AN_BACK": "no",
+        "Q_AN_HEELS": "yes",
+        "Q_AN_TIPTOE": "no",
+        "Q_AN_KNEE_STRAIGHT": "no",
+        "Q_AN_SOLE_OUT": "no",
+        "Q_AN_SOLE_IN": "no",
+        "Q_AN_BIG_TOE_UP": "yes",
+        "Q_AN_TOES_UP": "no",
+        "Q_AN_TOES_CURL": "no"
+      },
+      "profile": {
+        "heel_walk": {
+          "expect": true,
+          "w": 2
+        },
+        "standing_calf_raise": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_calf_raise": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_out_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "extensor_hallucis_longus_right"
+        ],
+        "left": [
+          "extensor_hallucis_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "tibialis_posterior",
+      "name": "Tibialis posterior",
+      "subRegion": "inner",
+      "depth": "deep",
+      "action": "The tibialis posterior lowers the sole of the foot to the ground, as when foot-tapping or jumping.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Sprains and strains"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_AN_FRONT": "no",
+        "Q_AN_INNER": "yes",
+        "Q_AN_OUTER": "no",
+        "Q_AN_BACK": "no",
+        "Q_AN_HEELS": "no",
+        "Q_AN_TIPTOE": "yes",
+        "Q_AN_KNEE_STRAIGHT": "no",
+        "Q_AN_SOLE_OUT": "no",
+        "Q_AN_SOLE_IN": "no",
+        "Q_AN_BIG_TOE_UP": "no",
+        "Q_AN_TOES_UP": "no",
+        "Q_AN_TOES_CURL": "no"
+      },
+      "profile": {
+        "heel_walk": {
+          "expect": false,
+          "w": 1
+        },
+        "standing_calf_raise": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_calf_raise": {
+          "expect": true,
+          "w": 2
+        },
+        "sole_out_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "tibialis_posterior_muscle_right"
+        ],
+        "left": [
+          "tibialis_posterior_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "flexor_digitorum_longus",
+      "name": "Flexor digitorum longus",
+      "subRegion": "inner",
+      "depth": "deep",
+      "action": "The flexor digitorum longus lowers the sole of the foot to the ground, as when foot-tapping or jumping; it also bends the inside of the foot upward and flexes the toes.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Sprains and strains"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_AN_FRONT": "no",
+        "Q_AN_INNER": "yes",
+        "Q_AN_OUTER": "no",
+        "Q_AN_BACK": "no",
+        "Q_AN_HEELS": "no",
+        "Q_AN_TIPTOE": "yes",
+        "Q_AN_KNEE_STRAIGHT": "no",
+        "Q_AN_SOLE_OUT": "no",
+        "Q_AN_SOLE_IN": "yes",
+        "Q_AN_BIG_TOE_UP": "no",
+        "Q_AN_TOES_UP": "no",
+        "Q_AN_TOES_CURL": "yes"
+      },
+      "profile": {
+        "heel_walk": {
+          "expect": false,
+          "w": 1
+        },
+        "standing_calf_raise": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_calf_raise": {
+          "expect": true,
+          "w": 2
+        },
+        "sole_out_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in_against_hand": {
+          "expect": true,
+          "w": 2
+        },
+        "toe_curl": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "flexor_digitorum_longus_right"
+        ],
+        "left": [
+          "flexor_digitorum_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "flexor_hallucis_longus",
+      "name": "Flexor hallucis longus",
+      "subRegion": "inner",
+      "depth": "deep",
+      "action": "The flexor hallicis longus flexes the big toe.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Sprains and strains"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_AN_FRONT": "no",
+        "Q_AN_INNER": "yes",
+        "Q_AN_OUTER": "no",
+        "Q_AN_BACK": "no",
+        "Q_AN_HEELS": "no",
+        "Q_AN_TIPTOE": "no",
+        "Q_AN_KNEE_STRAIGHT": "no",
+        "Q_AN_SOLE_OUT": "no",
+        "Q_AN_SOLE_IN": "no",
+        "Q_AN_BIG_TOE_UP": "no",
+        "Q_AN_TOES_UP": "no",
+        "Q_AN_TOES_CURL": "yes"
+      },
+      "profile": {
+        "heel_walk": {
+          "expect": false,
+          "w": 1
+        },
+        "standing_calf_raise": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_calf_raise": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_out_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "toe_curl": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "flexor_hallucis_longus_right"
+        ],
+        "left": [
+          "flexor_hallucis_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "fibularis_longus",
+      "name": "Fibularis (peroneus) longus",
+      "subRegion": "outer",
+      "depth": "superficial",
+      "action": "The fibularis longus lowers the sole of the foot to the ground, as when foot-tapping or jumping; it also bends the inside of the foot downwards.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Sprains and strains"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_AN_FRONT": "no",
+        "Q_AN_INNER": "no",
+        "Q_AN_OUTER": "yes",
+        "Q_AN_BACK": "no",
+        "Q_AN_HEELS": "no",
+        "Q_AN_TIPTOE": "yes",
+        "Q_AN_KNEE_STRAIGHT": "no",
+        "Q_AN_SOLE_OUT": "yes",
+        "Q_AN_SOLE_IN": "no",
+        "Q_AN_BIG_TOE_UP": "no",
+        "Q_AN_TOES_UP": "no",
+        "Q_AN_TOES_CURL": "no"
+      },
+      "profile": {
+        "heel_walk": {
+          "expect": false,
+          "w": 1
+        },
+        "standing_calf_raise": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_calf_raise": {
+          "expect": true,
+          "w": 2
+        },
+        "sole_out_against_hand": {
+          "expect": true,
+          "w": 2
+        },
+        "sole_in_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "fibularis_longus_right"
+        ],
+        "left": [
+          "fibularis_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "fibularis_brevis",
+      "name": "Fibularis (peroneus) brevis",
+      "subRegion": "outer",
+      "depth": "deep",
+      "action": "The fibularis (peroneus) brevis lowers the side of the foot to the ground, as when foot-tapping or jumping; it also bends the inside of the foot downward.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Sprains and strains"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_AN_FRONT": "no",
+        "Q_AN_INNER": "no",
+        "Q_AN_OUTER": "yes",
+        "Q_AN_BACK": "no",
+        "Q_AN_HEELS": "no",
+        "Q_AN_TIPTOE": "yes",
+        "Q_AN_KNEE_STRAIGHT": "no",
+        "Q_AN_SOLE_OUT": "yes",
+        "Q_AN_SOLE_IN": "no",
+        "Q_AN_BIG_TOE_UP": "no",
+        "Q_AN_TOES_UP": "no",
+        "Q_AN_TOES_CURL": "no"
+      },
+      "profile": {
+        "heel_walk": {
+          "expect": false,
+          "w": 1
+        },
+        "standing_calf_raise": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_calf_raise": {
+          "expect": true,
+          "w": 2
+        },
+        "sole_out_against_hand": {
+          "expect": true,
+          "w": 2
+        },
+        "sole_in_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "fibularis_brevis_right"
+        ],
+        "left": [
+          "fibularis_brevis_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "gastrocnemius",
+      "name": "Gastrocnemius",
+      "subRegion": "back",
+      "depth": "superficial",
+      "action": "The gastrocnemius lowers the sole of the foot to the ground, as when foot-tapping or jumping; it also assists in moving the back of the lower legs up and back toward the buttocks.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Sprains and strains"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_AN_FRONT": "no",
+        "Q_AN_INNER": "no",
+        "Q_AN_OUTER": "no",
+        "Q_AN_BACK": "yes",
+        "Q_AN_HEELS": "no",
+        "Q_AN_TIPTOE": "yes",
+        "Q_AN_KNEE_STRAIGHT": "yes",
+        "Q_AN_SOLE_OUT": "no",
+        "Q_AN_SOLE_IN": "no",
+        "Q_AN_BIG_TOE_UP": "no",
+        "Q_AN_TOES_UP": "no",
+        "Q_AN_TOES_CURL": "no"
+      },
+      "profile": {
+        "heel_walk": {
+          "expect": false,
+          "w": 1
+        },
+        "standing_calf_raise": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_calf_raise": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_out_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "medial_head_of_gastrocnemius_right",
+          "lateral_head_of_gastrocnemius_right"
+        ],
+        "left": [
+          "medial_head_of_gastrocnemius_left",
+          "lateral_head_of_gastrocnemius_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "soleus",
+      "name": "Soleus",
+      "subRegion": "back",
+      "depth": "deep",
+      "action": "The soleus lowers the sole of the foot the ground, as when foot-tapping or jumping; it also maintains posture while walking.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Sprains and strains"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_AN_FRONT": "no",
+        "Q_AN_INNER": "no",
+        "Q_AN_OUTER": "no",
+        "Q_AN_BACK": "yes",
+        "Q_AN_HEELS": "no",
+        "Q_AN_TIPTOE": "yes",
+        "Q_AN_KNEE_STRAIGHT": "no",
+        "Q_AN_SOLE_OUT": "no",
+        "Q_AN_SOLE_IN": "no",
+        "Q_AN_BIG_TOE_UP": "no",
+        "Q_AN_TOES_UP": "no",
+        "Q_AN_TOES_CURL": "no"
+      },
+      "profile": {
+        "heel_walk": {
+          "expect": false,
+          "w": 1
+        },
+        "standing_calf_raise": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_calf_raise": {
+          "expect": true,
+          "w": 2
+        },
+        "sole_out_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in_against_hand": {
+          "expect": false,
+          "w": 1
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "soleus_muscle_right"
+        ],
+        "left": [
+          "soleus_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "fibularis_group",
+      "members": [
+        "fibularis_longus",
+        "fibularis_brevis"
+      ],
+      "reason": "Same actions in OpenStax (lower the sole or side of the foot, bend the inside of the foot downward) and the same outer location.",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}
