@@ -1,0 +1,38 @@
+{
+  "label": "draft, awaiting clinician review",
+  "note": "Three-layer keyword filter for the shoulder region. Zaid and the doctor validate the content. Demo only, not for real patients.",
+  "layers": {
+    "official": {
+      "description": "Terms taken from the ICD-10-CM category names.",
+      "terms": [
+        "adhesive capsulitis", "rotator cuff", "bicipital tendinitis", "calcific tendinitis",
+        "impingement syndrome", "shoulder bursitis", "shoulder instability",
+        "recurrent dislocation of shoulder", "osteoarthritis of shoulder", "pain in shoulder"
+      ]
+    },
+    "clinical": {
+      "description": "Confirmed clinical terms used in textbooks and guidelines.",
+      "terms": [
+        "frozen shoulder", "supraspinatus", "infraspinatus", "subscapularis", "teres minor",
+        "subacromial", "glenohumeral", "acromioclavicular", "painful arc", "empty can",
+        "shoulder impingement", "labral tear", "biceps tendon", "deltoid"
+      ]
+    },
+    "colloquial": {
+      "description": "Words patients use. English first, Roman Urdu after. Doctor to confirm.",
+      "terms": [
+        "shoulder pain", "stiff shoulder", "can't lift my arm", "cannot raise arm",
+        "pain when reaching", "pain at night lying on shoulder", "shoulder clicking",
+        "kandhe mein dard", "kandha jam gaya", "kandhe mein akrahat", "bazu uthane mein dard"
+      ]
+    }
+  },
+  "ambiguous": {
+    "ganglion": {
+      "description": "Could mean a ganglion cyst (wrist/hand, M67.4) or nerve/brain ganglia. Only count it when a nearby context word agrees.",
+      "require_any_context": ["cyst", "wrist", "hand", "tendon", "joint", "swelling", "lump"],
+      "reject_if_context": ["basal", "dorsal root", "sympathetic", "autonomic", "retinal", "spinal"],
+      "region_hint": "not shoulder unless a shoulder word is also present"
+    }
+  }
+}

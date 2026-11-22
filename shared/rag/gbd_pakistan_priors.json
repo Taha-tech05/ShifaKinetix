@@ -1,0 +1,36 @@
+{
+  "label": "draft, awaiting clinician review",
+  "note": "Used for TIE-BREAKING ONLY when two conditions score equally. Never shown to patients as evidence. null means not filled in yet. Fill from the IHME GBD Results Tool, do not guess. Demo only, not for real patients.",
+  "source": "Global Burden of Disease Study 2021 (IHME), Pakistan",
+  "metric": "age-standardised prevalence per 100,000",
+  "priors": [
+    {
+      "condition": "low_back_pain",
+      "year": 2021,
+      "value": 7462,
+      "uncertainty_interval": [6300, 8763],
+      "citation": "Burden and Trends of Low Back Pain in Pakistan: A GBD Study 1990-2021, Cureus 2025, DOI 10.7759/cureus.93105 (PMC12553505)"
+    },
+    {
+      "condition": "osteoarthritis",
+      "year": 2021,
+      "value": null,
+      "uncertainty_interval": null,
+      "citation": "Burden of Osteoarthritis in Pakistan and Its Provinces 1990-2021, Cureus 2025 (PMC12459870). Number not copied yet. Note: GBD counts spinal OA under low back pain."
+    },
+    {
+      "condition": "neck_pain",
+      "year": 2021,
+      "value": null,
+      "uncertainty_interval": null,
+      "citation": "To fill from IHME GBD Results Tool"
+    },
+    {
+      "condition": "shoulder_disorders",
+      "year": 2021,
+      "value": null,
+      "uncertainty_interval": null,
+      "citation": "GBD has no separate shoulder category (falls under other musculoskeletal). Ask Zaid/doctor whether a proxy is acceptable."
+    }
+  ]
+}
