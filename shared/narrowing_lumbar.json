@@ -173,7 +173,46 @@
       ],
       "adaptation": "Adapted active trunk extension (erector spinae: primary extensor of the vertebral column).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.low_back_centre",
+          "label": "Low back, in the middle",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.low_back_side",
+          "label": "Low back, on the painful side",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.buttock",
+          "label": "Buttock",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.back_thigh",
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Lean back only a little.",
+        "reason": "Spinal extension while standing. The lumbar red-flag questions come first, but a doctor should confirm this is safe for people with leg symptoms.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "standing_side_bend",
@@ -183,7 +222,46 @@
       ],
       "adaptation": "Adapted active lateral flexion (quadratus lumborum, erector spinae, multifidus).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.low_back_centre",
+          "label": "Low back, in the middle",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.low_back_side",
+          "label": "Low back, on the painful side",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.buttock",
+          "label": "Buttock",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.outer_hip",
+          "label": "Outer hip",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_with_support",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Slide your hand down only as far as is comfortable.",
+        "reason": "Gentle standing side bend.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "seated_knee_lift",
@@ -194,7 +272,41 @@
       ],
       "adaptation": "Adapted resisted hip flexion (iliopsoas: raises the knee at the hip).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.groin_front_hip",
+          "label": "Groin or front of the hip",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.front_thigh",
+          "label": "Front of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.low_back_side",
+          "label": "Low back, on the painful side",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, no load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "bridge",
@@ -206,7 +318,41 @@
       ],
       "adaptation": "Adapted hip extension (gluteus maximus: moves the thigh back).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.buttock",
+          "label": "Buttock",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.low_back_centre",
+          "label": "Low back, in the middle",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.back_thigh",
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Lift only a little way and lower slowly.",
+        "reason": "Loaded spine position. A doctor should confirm it is safe for people with back pain.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "side_lying_leg_lift",
@@ -217,7 +363,41 @@
       ],
       "adaptation": "Adapted hip abduction (gluteus medius: opens the thigh).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.outer_hip",
+          "label": "Outer hip",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.buttock",
+          "label": "Buttock",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.low_back_side",
+          "label": "Low back, on the painful side",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Lying on the side, no load other than the leg.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "seated_leg_turn_out",
@@ -227,7 +407,46 @@
       ],
       "adaptation": "Adapted resisted hip lateral rotation (piriformis; iliopsoas assists).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.buttock",
+          "label": "Buttock",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.groin_front_hip",
+          "label": "Groin or front of the hip",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.back_thigh",
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.outer_hip",
+          "label": "Outer hip",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     }
   ],
   "muscles": [
@@ -841,7 +1060,45 @@
         "https://pubmed.ncbi.nlm.nih.gov/23220802/"
       ],
       "source": "https://pubmed.ncbi.nlm.nih.gov/17601462/",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "lumbar.slr_low_back",
+          "label": "Low back",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.slr_back_thigh",
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.slr_below_knee",
+          "label": "Below the knee",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.slr_foot",
+          "label": "Foot or toes",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.slr_spreads",
+          "label": "It spreads or travels down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "lumbar.slr_elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "reason": "The straight leg raise is done by an examiner and the app does not run it. Whether any self-performed version is safe is a clinician decision; until then the app should not offer it."
+      }
     }
-  ]
+  ],
+  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). The closed list of all zone ids is shared/pain_zones_<region>.json; which muscle hurts where is shared/muscle_pain_zones.json (regions section). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
 }

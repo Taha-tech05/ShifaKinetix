@@ -206,7 +206,36 @@
       ],
       "adaptation": "Adapted ankle dorsiflexion (raises the sole of the foot off the ground).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "ankle.shin_front",
+          "label": "Front of the shin",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.ankle_front",
+          "label": "Front of the ankle",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.top_of_foot",
+          "label": "Top of the foot",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_with_support",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Do not do this if you feel unsteady.",
+        "reason": "Weight-bearing, a few steps beside a wall. A SAFE gate result already rules out being unable to bear weight.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "standing_calf_raise",
@@ -218,7 +247,46 @@
       ],
       "adaptation": "Adapted plantarflexion with the knee straight (gastrocnemius and the other plantarflexors).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "ankle.calf_back",
+          "label": "Back of the calf",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.achilles",
+          "label": "Back of the heel or Achilles tendon",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.inner_ankle",
+          "label": "Inside of the ankle",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.outer_ankle",
+          "label": "Outside of the ankle",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.sole_of_foot",
+          "label": "Sole of the foot",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_with_support",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall.",
+        "reason": "Weight-bearing, both feet, holding a wall.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "seated_calf_raise",
@@ -229,7 +297,46 @@
       ],
       "adaptation": "Adapted plantarflexion with the knee bent (soleus and the deep plantarflexors; gastrocnemius slack).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "ankle.calf_back",
+          "label": "Back of the calf",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.achilles",
+          "label": "Back of the heel or Achilles tendon",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.inner_ankle",
+          "label": "Inside of the ankle",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.outer_ankle",
+          "label": "Outside of the ankle",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.sole_of_foot",
+          "label": "Sole of the foot",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated heel lift.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "sole_out_against_hand",
@@ -240,7 +347,36 @@
       ],
       "adaptation": "Adapted resisted eversion (fibularis longus and brevis).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "ankle.outer_lower_leg",
+          "label": "Outer side of the lower leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.outer_ankle",
+          "label": "Outside of the ankle",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.outer_foot",
+          "label": "Outer edge of the foot",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "sole_in_against_hand",
@@ -251,7 +387,41 @@
       ],
       "adaptation": "Adapted resisted inversion (tibialis anterior, flexor digitorum longus).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "ankle.shin_front",
+          "label": "Front of the shin",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.inner_lower_leg",
+          "label": "Inner side of the lower leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.inner_ankle",
+          "label": "Inside of the ankle",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.arch_of_foot",
+          "label": "Arch of the foot",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "toe_curl",
@@ -261,7 +431,41 @@
       ],
       "adaptation": "Adapted toe flexion (flexor digitorum longus, flexor hallucis longus).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "ankle.sole_of_foot",
+          "label": "Sole of the foot",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.arch_of_foot",
+          "label": "Arch of the foot",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.toes_underside",
+          "label": "Underside of the toes",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.inner_lower_leg",
+          "label": "Inner side of the lower leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "ankle.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, no load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     }
   ],
   "muscles": [
@@ -929,5 +1133,6 @@
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
     }
-  ]
+  ],
+  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). The closed list of all zone ids is shared/pain_zones_<region>.json; which muscle hurts where is shared/muscle_pain_zones.json (regions section). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
 }

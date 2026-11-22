@@ -33,6 +33,13 @@ Still open inside the done regions:
 - `subRegion` and `depth` are textbook values; Taha's model script will generate the geometric skeleton to reconcile against.
 - Keep the clinician review log and write a one-page summary per region for each doctor session.
 
+## 1b. Mode B movement zones (Taha's request, knee, ankle, lumbar)
+
+Done as a draft on `feature/A-movement-zones`: pain zones per movement, expected zones per muscle, safety notes and a safe-to-self-perform proposal, in the three narrowing files. See `docs/movement-zones.md`.
+
+Waiting on the doctor: weakness and inability in the first question, numbness or tingling as a red flag (gate change, needs Saud), which movements are safe to self-perform, safety note wording, the zone lists themselves.
+Waiting on all three owners: the format of a zone answer, together with the `source` and `rawText` change.
+
 ## 2. Question content and the matching test set (new)
 
 For the free-text (write-in) answer design. The matcher maps typed text to one of a question's own option IDs; it never decides safety.

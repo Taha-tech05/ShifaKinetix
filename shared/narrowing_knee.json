@@ -218,7 +218,46 @@
       ],
       "adaptation": "Adapted resisted knee extension (quadriceps action: 'as when kicking').",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "knee.front_thigh",
+          "label": "Front of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.outer_thigh",
+          "label": "Outer thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.inner_thigh",
+          "label": "Inner thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.knee_front",
+          "label": "Front of the knee",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand-and-ankle resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "seated_heel_pull",
@@ -229,7 +268,46 @@
       ],
       "adaptation": "Adapted resisted knee flexion (hamstring action: 'up and back toward the buttocks').",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "knee.back_thigh",
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.inner_thigh",
+          "label": "Inner thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.knee_back",
+          "label": "Back of the knee",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.calf",
+          "label": "Calf",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light resistance from the other foot.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "sit_to_stand",
@@ -241,7 +319,46 @@
       ],
       "adaptation": "Functional loaded knee extension. Adapted, not a validated test.",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "knee.front_thigh",
+          "label": "Front of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.outer_thigh",
+          "label": "Outer thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.inner_thigh",
+          "label": "Inner thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.knee_front",
+          "label": "Front of the knee",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_with_support",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Do not do this if you feel dizzy or cannot stand safely.",
+        "reason": "Weight-bearing. A SAFE gate result already rules out 'cannot put weight on the leg' and severe pain after an injury.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "calf_raise",
@@ -253,7 +370,41 @@
       ],
       "adaptation": "Adapted resisted plantarflexion (gastrocnemius action: 'as when foot-tapping or jumping').",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "knee.calf",
+          "label": "Calf",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.knee_back",
+          "label": "Back of the knee",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.ankle_heel",
+          "label": "Ankle or heel",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_with_support",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall.",
+        "reason": "Weight-bearing, both feet, holding a wall.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "seated_turn_in",
@@ -263,7 +414,46 @@
       ],
       "adaptation": "Adapted resisted internal rotation of the lower leg (medial hamstrings, popliteus).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "knee.knee_inner",
+          "label": "Inside of the knee",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.knee_back",
+          "label": "Back of the knee",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.inner_thigh",
+          "label": "Inner thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.back_thigh",
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "seated_turn_out",
@@ -273,7 +463,41 @@
       ],
       "adaptation": "Adapted resisted external rotation of the lower leg (biceps femoris).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "painZones": [
+        {
+          "id": "knee.knee_outer",
+          "label": "Outside of the knee",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.outer_thigh",
+          "label": "Outer thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.back_thigh",
+          "label": "Back of the thigh",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.spreads",
+          "label": "It spreads or travels up or down the leg",
+          "source": "unsourced, doctor to confirm"
+        },
+        {
+          "id": "knee.elsewhere",
+          "label": "Somewhere else",
+          "source": "unsourced, doctor to confirm"
+        }
+      ],
+      "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     }
   ],
   "muscles": [
@@ -1089,5 +1313,6 @@
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
     }
-  ]
+  ],
+  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). The closed list of all zone ids is shared/pain_zones_<region>.json; which muscle hurts where is shared/muscle_pain_zones.json (regions section). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
 }
