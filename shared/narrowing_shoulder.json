@@ -26,7 +26,7 @@
         "painful",
         "weak"
       ],
-      "source": "Michener 2009, Arch Phys Med Rehabil 90(11):1898-1903; Hegedus 2012, Br J Sports Med 46(14):964-978; Physiopedia 'Empty Can Test' page (TO VERIFY exact page)",
+      "source": "Michener 2009, Arch Phys Med Rehabil 90(11):1898-1903; Hegedus 2012, Br J Sports Med 46(14):964-978; empty can test description TO VERIFY",
       "label": "draft, awaiting clinician review",
       "clinicalTest": "empty can"
     },
@@ -49,7 +49,7 @@
         "weak",
         "unableToDo"
       ],
-      "source": "Hegedus 2012, Br J Sports Med 46(14):964-978; Physiopedia 'Lift-Off Test' page (TO VERIFY exact page)",
+      "source": "Hegedus 2012, Br J Sports Med 46(14):964-978; lift-off test description TO VERIFY",
       "label": "draft, awaiting clinician review",
       "clinicalTest": "lift-off (self-administered adaptation)"
     },
@@ -171,7 +171,7 @@
           "w": 1
         }
       },
-      "source": "Hegedus 2012, Br J Sports Med 46(14):964-978; Physiopedia 'Lift-Off Test' page (TO VERIFY exact page); belly press TO VERIFY",
+      "source": "Hegedus 2012, Br J Sports Med 46(14):964-978; lift-off and belly press test descriptions TO VERIFY",
       "label": "draft, awaiting clinician review",
       "structureIds": {
         "right": "subscapular_muscle_right",

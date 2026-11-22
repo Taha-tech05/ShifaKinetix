@@ -35,7 +35,7 @@ Run on 2026-11-22 with `scripts/verify_sources.py`. Row-by-row results: `source-
    - The leaflets say "contact your GP or call 111 **urgently**" for a history of cancer, HIV, TB or inflammatory arthritis, feeling unwell, and worsening leg weakness. The lumbar and calf rules give these 2 points, which is SOON, not URGENT. This matches the project's "ordinary symptoms" convention but not the word "urgently".
    - Please ask the doctor which level each of these should have.
 6. **Ankle "4 steps".** The ankle weight-bearing question cites NHS ("you are not able to walk") and says the 4-step wording follows the Ottawa Ankle Rule. The cited 1992 abstract only says "unable to bear weight both immediately after the injury and in the ED". The number 4 is not in anything we cite. A source for it is needed, or the wording should say "take steps" without the number. I have not confirmed the number myself.
-7. **Shoulder movement sources marked "TO VERIFY" (7 items), including Physiopedia pages.** The project rule is no scraping of Physiopedia. Citing is not scraping, but these pages were never opened and cannot be checked. Michener 2009 and Hegedus 2012 are real and still cited next to them. Fix: drop the Physiopedia mentions, or replace them with a citable source.
+7. **Shoulder movement sources marked "TO VERIFY" (7 items), including Physiopedia pages.** The project rule is no scraping of Physiopedia. Citing is not scraping, but these pages were never opened and cannot be checked. Michener 2009 and Hegedus 2012 are real and still cited next to them. Fix: drop the Physiopedia mentions, or replace them with a citable source (done, see the end of this report).
 8. **Muscle text notes.** Three notes are our own remarks and are not page text: hip `deep_lateral_rotators`, chest `innermost_intercostals` ("the page gives no movement of its own") and the supinator note about a figure description. Real text differences: head `temporalis`, `geniohyoid`, `frontalis`, `occipitalis` are paraphrases of table cells (the wording is in the page's table, split across cells).
 
 ## What this pass did not check
@@ -50,3 +50,17 @@ Run on 2026-11-22 with `scripts/verify_sources.py`. Row-by-row results: `source-
 1. Fix findings 1, 3 and 7 in the data files (wording and labels only, no gate change). The forearm change touches PR #26's branch, so it needs a decision on where it goes.
 2. Ask Saud about finding 2.
 3. Put findings 5 and 6 on the doctor's list.
+
+## Fixes made after this pass (branch `feature/A-source-fixes`)
+
+Wording and labels only. No rule, level, question wording shown to patients, or answer format changed.
+
+| Finding | What was changed |
+|---|---|
+| 1. Altered quotes | `questions_forearm.json` (5 notes) and the elbow and forearm `pain_score` notes now quote the NHS and Leicestershire text as written ("arm", "elbow") and say it is applied to the forearm because no forearm page exists. The calf `pain_score` note quoted "severe after an injury"; the leaflet says "severe pain after an injury", so it now does too. |
+| 3. Shoulder headings | `questions_shoulder.json`: `sourceSection` now holds the pages' real headings: "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:" (12 questions), "When should I seek urgent medical advice? (contact your GP or call 111 urgently)" (3) and "Context" for `duration` and `side`. `questions_shoulder.json` is frozen core, so Saud needs to approve this label change. |
+| Physiopedia (finding 7 above) | `narrowing_shoulder.json`: the three Physiopedia mentions are gone. The three test descriptions that were never checked stay marked "TO VERIFY". Four other shoulder sources are still "TO VERIFY" (belly press, forward raise, teres minor, posterior cuff group). |
+
+Rerun of `scripts/verify_sources.py` after the fixes: headings not found fell from 22 to 5 (all five are the calf leaflet's own typo "medial"); quotes not found fell from 24 to 18 (all 18 are quotes taken from a second page named in the note, or a shortened heading, as described in finding 2).
+
+Not fixed here: findings 2, 4, 5 and 6 above (second source field, severity levels, the "4 steps" number). They need Saud or the doctor.
