@@ -11,6 +11,9 @@ export const ENTER_MS = 260;
 export const ENTER_OFFSET = 12;
 export const CHIP_FADE_MS = 180;
 export const SEND_MORPH_MS = 140;
+/** The sent answer lifting out of the message box into the chat: fast. */
+export const SEND_FLY_MS = 240;
+export const SEND_FLY_RISE = 64;
 export const PROGRESS_MS = 450;
 export const DOT_PULSE_MS = 480;
 
