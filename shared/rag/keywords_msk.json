@@ -1,0 +1,32 @@
+{
+  "label": "draft, awaiting clinician review",
+  "note": "Stage 1 of the RAG filter: is this text about bones, muscles, joints, tendons or the spine at all? Layer 1 (official ICD-10-CM category titles) is built from shared/rag/msk_icd_category_titles.tsv at load time, so it stays traceable. This file holds layers 2 and 3 and the ambiguous-term rules. Based on the team's build_msk_filter.py. Demo only, not for real patients.",
+  "source": "ICD-10-CM, chapter 13 (M00-M99); M26-M27 (jaw) excluded as out of scope",
+  "layers": {
+    "clinical": {
+      "description": "Layer 2: terms confirmed to appear in ICD-10-CM subcode text.",
+      "terms": [
+        "rotator cuff", "plantar fasciitis", "adhesive capsulitis", "sciatica",
+        "trigger finger", "de quervain", "impingement syndrome", "stress fracture",
+        "compartment syndrome", "fibromyalgia", "spinal stenosis", "epicondylitis",
+        "cystic meniscus", "anterior cruciate ligament", "posterior cruciate ligament",
+        "dupuytren", "tarsal tunnel", "bursitis", "tendinitis", "tenosynovitis", "synovitis"
+      ]
+    },
+    "colloquial": {
+      "description": "Layer 3: lay and textbook terms that ICD does not use.",
+      "terms": [
+        "carpal tunnel", "tennis elbow", "golfer's elbow", "frozen shoulder",
+        "acl tear", "acl injury", "mcl tear", "meniscus tear", "slipped disc",
+        "herniated disc", "shin splints", "whiplash"
+      ]
+    }
+  },
+  "ambiguous": {
+    "ganglion": {
+      "description": "Ganglion cyst (M67.4) is MSK, but 'ganglion' also means nerve or eye cells. Counts as MSK only with a nearby cyst/wrist/hand/tendon word and no nerve word.",
+      "require_any_context": ["cyst", "wrist", "hand", "tendon sheath"],
+      "reject_if_context": ["basal", "dorsal root", "sympathetic", "autonomic", "retinal", "spinal"]
+    }
+  }
+}

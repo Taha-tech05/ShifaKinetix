@@ -2,10 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { ComponentRef } from 'react';
 import { BlurTargetView } from 'expo-blur';
 import { StatusBar } from 'expo-status-bar';
-import { AccessibilityInfo, FlatList, I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';
-import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent, View as RNView } from 'react-native';
+import { AccessibilityInfo, FlatList, I18nManager, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
@@ -13,6 +14,12 @@ import { BodyViewer } from '../components/BodyViewer';
 import { MovementStage } from '../components/movement/MovementStage';
 import type { MovementStageHandle } from '../components/movement/MovementStage';
 import { SosButton } from '../components/SosButton';
+import { chatUiEnabled } from '../chat/config';
+import { EarlierHandle } from '../chat/live/EarlierHandle';
+import { BOTTOM_ANCHOR, composerAllowed, composerBottomOffset, isCompact, isImmediate, selectRows } from '../chat/live/helpers';
+import { LiveComposer } from '../chat/live/LiveComposer';
+import { SeeBodyPill } from '../chat/live/SeeBodyPill';
+import { useKeyboardHeight } from '../chat/live/useKeyboardHeight';
 import { highlightNamesFor } from '../regions/regionMap';
 import { regionLabel, selectionKey } from '../regions/shoulder';
 import type { BodyLayer } from '../regions/types';
@@ -22,7 +29,7 @@ import { useT } from '../store/settings';
 import { Callout } from './Callout';
 import { PairView, useChatPairs } from './ChatHistory';
 import type { Pair } from './ChatHistory';
-import { BotBubble, TypingDots, useTypingDelay } from './chat';
+import { BotBubble, TypingDots, UserBubble, useTypingDelay } from './chat';
 import { Chip } from './Chip';
 import { FloatingControl } from './FloatingControl';
 import { GlassCard } from './GlassCard';
@@ -55,19 +62,23 @@ function useReduceMotion() {
   return reduce;
 }
 
-type Row = { key: string; pair: Pair } | { key: 'demo' } | { key: 'current' } | { key: 'typing' };
+type Row = { key: string; pair: Pair } | { key: string; free: { text: string } } | { key: 'demo' } | { key: 'current' } | { key: 'typing' };
 
 /**
  * The one persistent chat list. Answered questions come from the saved answers (read-only), the question being asked is the last row,
  * and a new question is APPENDED (after the typing dots): nothing above it is rebuilt. Near the bottom the list follows the new
  * question; if the patient has scrolled up it stays exactly where it is and a small "Current question" pill offers the way down.
  */
-function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurrentHeight }: { afterConfirm: boolean; reduceMotion: boolean; bottomPad: number; onScrollUser: () => void; onCurrentHeight: (h: number) => void }) {
+function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurrentHeight, chatUi, compact }: { afterConfirm: boolean; reduceMotion: boolean; bottomPad: number; onScrollUser: () => void; onCurrentHeight: (h: number) => void; chatUi: boolean; compact: boolean }) {
   const { colors } = useTheme();
   const t = useT();
   const sheet = useScene((s) => s.sheet);
   const [last, setLast] = useState<typeof sheet>(null);
-  const typing = useTypingDelay(sheet?.contentKey ?? '', reduceMotion);
+  const mode = useScene((s) => s.mode);
+  // new chat UI: escalation and verdict screens (red flag, unclear) appear at once, without the typing dots
+  const immediate = chatUi && isImmediate(mode);
+  // new chat: no dots row and no waiting on the old question here; each question shows its own dots, in its own bubble (QuestionBlock)
+  const typing = useTypingDelay(sheet?.contentKey ?? '', reduceMotion) && !immediate && !chatUi;
   if (sheet && !typing && last !== sheet) setLast(sheet);
   // while the dots show, the previous message stays where it was. The same when the screen is briefly gone: after every answer the safety
   // guard unmounts it for a moment while it re-checks the saved answers, and the chat must not blink or jump.
@@ -75,10 +86,21 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
   const live = sheet !== null && !typing;
   const pairs = useChatPairs((typing ? last : (sheet ?? last))?.ownIds ?? [], afterConfirm);
   const demoDismissed = useScene((st) => st.demoDismissed);
-  const rows = useMemo<Row[]>(
-    () => [...(demoDismissed ? [] : [{ key: 'demo' as const }]), ...pairs.map((p) => ({ key: `p-${p.key}`, pair: p })), { key: 'current' as const }, ...(typing ? [{ key: 'typing' as const }] : [])],
-    [pairs, typing, demoDismissed],
+  const freeTexts = useScene((st) => st.freeTexts);
+  const [earlierOpen, setEarlierOpen] = useState(false);
+  const allRows = useMemo<Row[]>(
+    () => [
+      ...(demoDismissed ? [] : [{ key: 'demo' as const }]),
+      ...pairs.map((p) => ({ key: `p-${p.key}`, pair: p })),
+      ...(chatUi ? freeTexts.map((f) => ({ key: `free-${f.id}`, free: { text: f.text } })) : []),
+      { key: 'current' as const },
+      ...(typing ? [{ key: 'typing' as const }] : []),
+    ],
+    [pairs, typing, demoDismissed, chatUi, freeTexts],
   );
+  // compact: only the current question and its options, with the earlier answers behind a handle
+  const rows = useMemo(() => (chatUi ? selectRows(allRows, compact, earlierOpen) : allRows), [allRows, chatUi, compact, earlierOpen]);
+
 
   const list = useRef<FlatList<Row>>(null);
   const viewH = useRef(0);
@@ -121,9 +143,9 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
     }
     setPill(false);
     // a question added inside the same screen (the basics) is at the end of the block; a short one fits, a new tall screen is read from its start
-    if (currentH.current <= viewH.current - 8 || sameRoute.current) toEnd();
+    if (chatUi || currentH.current <= viewH.current - 8 || sameRoute.current) toEnd(); // new chat: always the options, never only the top of a tall question
     else toCurrent();
-  }, [toCurrent, toEnd]);
+  }, [toCurrent, toEnd, chatUi]);
   // the content and the sheet change size in steps (a new question, the sheet settling on its fit height): follow once, after the last change
   const followRef = useRef(follow);
   followRef.current = follow; // eslint-disable-line react-hooks/refs
@@ -160,6 +182,11 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
         renderItem={({ item }) =>
           'pair' in item ? (
             <PairView pair={item.pair} />
+          ) : 'free' in item ? (
+            <View style={styles.current}>
+              <UserBubble text={item.free.text} />
+              <BotBubble tone="caution">{t('chat.demoFreeText')}</BotBubble>
+            </View>
           ) : item.key === 'demo' ? (
             <BotBubble tone="caution">
               <Text style={[font.body, { color: colors.text, fontWeight: '700' }]} accessibilityRole="alert">
@@ -186,7 +213,8 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
           )
         }
         ItemSeparatorComponent={Gap}
-        contentContainerStyle={[styles.listContent, { paddingBottom: bottomPad }]}
+        contentContainerStyle={[styles.listContent, { paddingBottom: bottomPad }, chatUi && styles.bottomAnchor]}
+        ListHeaderComponent={chatUi && compact ? <EarlierHandle count={pairs.length} open={earlierOpen} onToggle={() => setEarlierOpen((o) => !o)} /> : undefined}
         keyboardShouldPersistTaps="handled"
         maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
         onLayout={(e: LayoutChangeEvent) => {
@@ -241,6 +269,16 @@ function ProgressFill({ value, color }: { value: number; color: string }) {
 
 const Gap = () => <View style={styles.gap} />;
 
+/** New chat UI only: a full-size box the sheet is anchored to, lifted above the keyboard on iOS. Without the flag the sheet is exactly where it was. */
+function SheetLayer({ enabled, lift, children }: { enabled: boolean; lift: number; children: React.ReactNode }) {
+  if (!enabled) return <>{children}</>;
+  return (
+    <View style={[styles.sheetLayer, { bottom: lift }]} pointerEvents="box-none">
+      {children}
+    </View>
+  );
+}
+
 /**
  * The persistent layers of the symptom flow, mounted once by report/_layout: the 3D body (full screen, original studio background,
  * no box), floating controls, the tap callout and the one chat sheet. Where the 3D body is not shown (the red-flag questions and the
@@ -267,12 +305,14 @@ export function SceneHost({ leaf }: { leaf: string }) {
   // the sheet's real height in px (the body is framed above it) and the height of the current question with its options (for the fit height)
   const [sheetH, setSheetH] = useState(0);
   const [fitContent, setFitContent] = useState(0);
+  // the height of the message box under the list (new chat): the sheet's fit height must have room for it, or the options are pushed out of view
+  const [boxH, setBoxH] = useState(0);
   const [status, setStatus] = useState<'loading' | 'ready' | 'plain'>('loading');
   const [message, setMessage] = useState<'none' | 'miss' | 'outOfScope'>('none');
   const [legend, setLegend] = useState(false);
   const sheetRef = useRef<GlassSheetHandle>(null);
   // what the sheet blurs: the body and its background
-  const blurTarget = useRef<RNView>(null);
+  const blurTarget = useRef<ComponentRef<typeof View>>(null);
   const stageRef = useRef<MovementStageHandle>(null);
 
   // the "tap your shoulder" note goes away by itself
@@ -363,6 +403,18 @@ export function SceneHost({ leaf }: { leaf: string }) {
     if (leaf === 'body') setSelection(null); // a spot chosen in one layer is cleared when the layer changes
   };
   const topPad = insets.top + 8;
+  // ---- new chat UI (flag): compact state, composer, "See the body", keyboard ----
+  const chatUi = chatUiEnabled();
+  const sheetChat = useScene((s) => s.sheet?.chat ?? null);
+  const keyboard = useKeyboardHeight();
+  const lift = chatUi ? composerBottomOffset(Platform.OS, keyboard) : 0;
+  const compact = chatUi && isCompact(bodyVisible, snap, sheetH, screenH);
+  // the message box is where a picked answer is sent from, so it is there for every question; typing in it is a separate permission
+  const showComposer = chatUi && !!sheetChat;
+  const canType = !!sheetChat?.onFreeText && composerAllowed(sheetChat.question);
+  const draft = useScene((s) => s.draft);
+  const processing = useScene((s) => s.processing);
+  const showSeeBody = chatUi && bodyVisible && !!sheetChat?.question.needs_body && snap !== 'min';
   const progressValue = Math.round(Math.min(1, Math.max(0.04, scene.progress?.value ?? 0.1)) * 100);
 
   return (
@@ -380,7 +432,20 @@ export function SceneHost({ leaf }: { leaf: string }) {
 
         {bodyVisible && screenH > 0 ? (
           <View style={[styles.stage, { top: insets.top + 8 + TOP_ROW + 4, bottom: 0 }]}>
-            {movementStage && stage ? (
+            {movementStage && stage?.pinpoint ? (
+              <BodyViewer
+                bare
+                layer={layer}
+                frameInset={stageBottom}
+                highlightedIds={[]}
+                onSelect={() => undefined}
+                onRawPick={stage.pinpoint.onPick}
+                focus={stage.pinpoint.focus}
+                tintNames={stage.pinpoint.tintNames}
+                markers={stage.pinpoint.markers}
+                onStatus={setStatus}
+              />
+            ) : movementStage && stage ? (
               <MovementStage
                 ref={stageRef}
                 bare
@@ -471,11 +536,12 @@ export function SceneHost({ leaf }: { leaf: string }) {
       ) : null}
 
       {screenH > 0 ? (
+        <SheetLayer enabled={chatUi} lift={lift}>
         <GlassSheet
           ref={sheetRef}
-          screenHeight={screenH}
+          screenHeight={screenH - lift}
           topInset={topPad + TOP_ROW + (fullChat && label ? 60 : 8)}
-          fitContent={fitContent}
+          fitContent={fitContent + (chatUi ? boxH : 0)}
           allowPeek={moving}
           fullScreen={fullChat}
           alert={redFlag}
@@ -516,8 +582,41 @@ export function SceneHost({ leaf }: { leaf: string }) {
             </View>
           }
         >
-          <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} reduceMotion={reduceMotion} bottomPad={Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} />
+          {chatUi ? (
+            <View style={styles.fill}>
+              <View style={styles.fill}>
+                <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} reduceMotion={reduceMotion} bottomPad={showComposer ? 8 : Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} chatUi compact={compact} />
+              </View>
+              {showComposer && sheetChat ? (
+                <View style={[styles.composer, { paddingBottom: lift > 0 ? 8 : Math.max(insets.bottom, 12) }]} onLayout={(e: LayoutChangeEvent) => setBoxH(Math.round(e.nativeEvent.layout.height))}>
+                  <LiveComposer
+                    compact={compact}
+                    leading={
+                      showSeeBody ? (
+                        <SeeBodyPill
+                          iconOnly
+                          onPress={() => {
+                            mark(); // the patient asked for this: the sheet's own automation must not move it back
+                            sheetRef.current?.snapTo('min');
+                          }}
+                        />
+                      ) : null
+                    }
+                    draft={draft}
+                    canType={canType}
+                    processing={processing}
+                    onSendDraft={() => useScene.getState().sendDraft()}
+                    onSendText={(text) => sheetChat.onFreeText?.(text)}
+                    reduceMotion={reduceMotion}
+                  />
+                </View>
+              ) : null}
+            </View>
+          ) : (
+            <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} reduceMotion={reduceMotion} bottomPad={Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} chatUi={false} compact={false} />
+          )}
         </GlassSheet>
+        </SheetLayer>
       ) : null}
       <Legend visible={legend} onClose={() => setLegend(false)} />
     </View>
@@ -526,6 +625,10 @@ export function SceneHost({ leaf }: { leaf: string }) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  bottomAnchor: BOTTOM_ANCHOR,
+  sheetLayer: { position: 'absolute', top: 0, start: 0, end: 0 },
+  seeBody: { paddingHorizontal: 16, paddingTop: 6 },
+  composer: { paddingHorizontal: 16, paddingTop: 6 },
   gap: { height: 10 },
   current: { gap: 10 },
   listContent: { paddingHorizontal: 16, paddingTop: 4 },

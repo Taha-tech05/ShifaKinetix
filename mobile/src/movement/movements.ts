@@ -4,6 +4,7 @@
 import { getLanguage } from '../i18n';
 import type { Language } from '../i18n';
 import type { CameraPreset } from '../components/body3d/cameraRig';
+import type { SubRegionId } from '../regions/types';
 import data from '../data/movements_shoulder.json';
 
 type Localized = { en: string; ur: string; roman: string };
@@ -27,6 +28,16 @@ export interface ResistArrow {
   direction: 'down' | 'inward' | 'toward trunk';
   /** Loop fractions during which the arrow shows. */
   during: [number, number];
+}
+
+/** One place the patient can say they felt pain during a movement. Data only: a new zone needs no code. */
+export interface PainZone {
+  id: string;
+  label: Localized;
+  /** The picker's shoulder sub-regions a tap on the body counts as this zone (placeholder, awaiting clinician review). Without it the zone is chips-only. */
+  subRegions?: SubRegionId[];
+  /** Review status, "draft, awaiting clinician review" until a named clinician has checked the zone. */
+  review: string;
 }
 
 export interface Movement {
@@ -56,6 +67,8 @@ export interface Movement {
   /** Why the angles are what they are, and what a physiotherapist must confirm. */
   kinematicsNote?: string;
   timing?: { outSeconds: number; holdSeconds: number; returnSeconds: number };
+  /** Optional zones for the dev-only "Where did you feel it?" step. No zones = the step is skipped for this movement. */
+  pain_zones?: PainZone[];
   valuesLabel: string;
   instruction: Localized;
   caution: Localized;
@@ -74,6 +87,20 @@ export const CAUTION_EN = 'Move only as far as comfortable. Stop if pain is shar
 
 export function localized(text: Localized, lang: Language = getLanguage()): string {
   return text[lang] ?? text.en;
+}
+
+/** Problems in the pain zones of a movement (empty = fine): duplicate ids, empty labels, a missing language or review tag. */
+export function painZoneProblems(m: Pick<Movement, 'id' | 'pain_zones'>): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const z of m.pain_zones ?? []) {
+    if (!z.id?.trim()) out.push(`${m.id}: a zone has no id`);
+    else if (seen.has(z.id)) out.push(`${m.id}: duplicate zone id ${z.id}`);
+    seen.add(z.id);
+    for (const lang of ['en', 'ur', 'roman'] as const) if (!z.label?.[lang]?.trim()) out.push(`${m.id}/${z.id}: empty ${lang} label`);
+    if (!z.review?.trim()) out.push(`${m.id}/${z.id}: no review status`);
+  }
+  return out;
 }
 
 export function movementById(id: string): Movement | undefined {

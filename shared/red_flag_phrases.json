@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "label": "draft, awaiting clinician review",
+  "note": "Phrases in a patient's chat message that count as a danger answer to a fixed safety question (English, Roman Urdu, Urdu script). Zaid owns and extends this file; Saud's Python and Taha's TypeScript detectors both read it, and the parity script must show they agree. A phrase can ONLY raise a danger answer, never answer 'no': the server checks every value against the question's dangerAnswers. Matching is on normalised whole phrases and it is deliberately conservative: a phrase is a hit even when negated ('no chest pain'), because a missed red flag is worse than an extra check. Demo only, not for real patients.",
+  "source": "PLACEHOLDER starter list, Zaid will replace and extend",
+  "entries": [
+    {
+      "id": "chest_en", "questionId": "chest", "value": true, "lang": "en",
+      "phrases": ["chest pain", "pain in my chest", "chest pressure", "chest tightness", "tight chest", "pressure in my chest", "heart attack"]
+    },
+    {
+      "id": "chest_roman", "questionId": "chest", "value": true, "lang": "roman",
+      "phrases": ["seene mein dard", "seene me dard", "seenay mein dard", "seene mein jakran", "seene par bojh", "chhati mein dard", "chaati mein dard", "dil mein dard", "dil me dard"]
+    },
+    {
+      "id": "chest_ur", "questionId": "chest", "value": true, "lang": "ur",
+      "phrases": ["سینے میں درد", "سینے میں جکڑن", "سینے پر بوجھ", "دل میں درد"]
+    },
+    {
+      "id": "breathing_en", "questionId": "breathing", "value": true, "lang": "en",
+      "phrases": ["cant breathe", "cannot breathe", "can not breathe", "short of breath", "shortness of breath", "difficulty breathing", "trouble breathing", "hard to breathe", "struggling to breathe"]
+    },
+    {
+      "id": "breathing_roman", "questionId": "breathing", "value": true, "lang": "roman",
+      "phrases": ["saans nahi aa rahi", "saans nahi aati", "saans lene mein takleef", "saans phoolna", "saans phool rahi", "saans ruk"]
+    },
+    {
+      "id": "breathing_ur", "questionId": "breathing", "value": true, "lang": "ur",
+      "phrases": ["سانس نہیں آ رہی", "سانس لینے میں تکلیف", "سانس پھول"]
+    },
+    {
+      "id": "unable_en", "questionId": "unable", "value": true, "lang": "en",
+      "phrases": ["cant move my arm", "cannot move my arm", "cant lift my arm", "cannot lift my arm", "arm is paralysed", "arm is paralyzed", "paralysed arm", "arm wont move"]
+    },
+    {
+      "id": "unable_roman", "questionId": "unable", "value": true, "lang": "roman",
+      "phrases": ["bazu nahi hil raha", "bazu hil nahi sakta", "bazu nahi utha sakta", "haath nahi hil raha"]
+    },
+    {
+      "id": "unable_ur", "questionId": "unable", "value": true, "lang": "ur",
+      "phrases": ["بازو نہیں ہل رہا", "بازو نہیں اٹھا سکتا", "بازو ہلا نہیں سکتا"]
+    },
+    {
+      "id": "numb_en", "questionId": "numb", "value": true, "lang": "en",
+      "phrases": ["numb", "numbness", "lost feeling", "no feeling in my arm", "no feeling in my hand"]
+    },
+    {
+      "id": "numb_roman", "questionId": "numb", "value": true, "lang": "roman",
+      "phrases": ["sunn ho gaya", "sunn ho gayi", "sun ho gaya", "sun ho gayi", "sunn pan", "sun pan", "bazu sunn", "haath sunn"]
+    },
+    {
+      "id": "numb_ur", "questionId": "numb", "value": true, "lang": "ur",
+      "phrases": ["سن ہو گیا", "سن ہو گئی", "سن پن", "بازو سن", "ہاتھ سن"]
+    },
+    {
+      "id": "shape_en", "questionId": "shape", "value": true, "lang": "en",
+      "phrases": ["deformed shoulder", "shoulder looks deformed", "shoulder out of place", "dislocated shoulder", "shoulder is dislocated", "bone sticking out"]
+    },
+    {
+      "id": "shape_roman", "questionId": "shape", "value": true, "lang": "roman",
+      "phrases": ["kandha apni jagah se hil gaya", "kandha nikal gaya", "kandha utar gaya"]
+    },
+    {
+      "id": "shape_ur", "questionId": "shape", "value": true, "lang": "ur",
+      "phrases": ["کندھا اپنی جگہ سے ہٹ گیا", "کندھا اتر گیا"]
+    }
+  ]
+}
