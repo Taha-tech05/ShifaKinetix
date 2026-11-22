@@ -511,3 +511,19 @@ sync (waits for the answer-format agreement); migrations for the three new table
 | Real login, hosted URL, doctor-to-patient assignment | Not implemented |
 | Old-version (`shoulder-1`) event handling | 409 today; archive option to agree with A |
 | One narrowing for the patient: app's live bank or the server's | Not agreed; needs B and C |
+
+## Email and password sign-in
+
+Draft, awaiting clinician review. Demo only. Sign-in only issues the same bearer token as `/auth/dev-login`; every other route is unchanged, and `dev-login` stays off unless `SHIFA_DEV_LOGIN=1`.
+
+| Route | Body | Result |
+|---|---|---|
+| `POST /auth/register` | `{email, password, displayName?}` | Patient account and a session token. The role is **never** read from the request. |
+| `POST /auth/login` | `{email, password}` | Session token (patient or doctor). |
+| `POST /auth/logout` | (bearer token) | Ends that session only. |
+
+- **Passwords:** 8 to 128 characters, not equal to the email. Stored only as a salted scrypt hash (Python standard library; no new dependency).
+- **Doctors:** cannot sign up through the API. Create one with `python -m app.accounts create-doctor <email> [display name]` (asks for the password, never echoed).
+- **Same error for unknown email and wrong password** (`401 BAD_CREDENTIALS`); an unknown email still costs one password check, so timing does not reveal which emails exist. Registering an existing email does say `409 EMAIL_TAKEN` (a demo trade-off).
+- **Lockout:** 5 wrong passwords in a row lock that account for 15 minutes (`429 ACCOUNT_LOCKED`, even for the right password). A correct sign-in resets the count.
+- **Not done:** email verification and password reset (demo scope). Table: `credentials`, migration `0003`.
