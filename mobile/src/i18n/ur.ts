@@ -227,6 +227,7 @@ export const ur: Translations = {
     tried: 'میں نے کوشش کی',
     skip: 'چھوڑ دیں',
     feelTitle: 'آپ نے کیا محسوس کیا؟',
+    whereTitle: 'آپ نے یہ کہاں محسوس کیا؟',
     feelSub: 'حرکت {{n}}: {{name}}۔ جو لاگو ہوں سب چنیں۔',
     noPain: 'درد نہیں',
     pain: 'درد',

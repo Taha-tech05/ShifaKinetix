@@ -227,6 +227,7 @@ export const roman: Translations = {
     tried: 'Maine koshish ki',
     skip: 'Chhor dein',
     feelTitle: 'Aap ne kya mehsoos kiya?',
+    whereTitle: 'Aap ne ise kahan mehsoos kiya?',
     feelSub: 'Harkat {{n}}: {{name}}. Jo lagu hon sab chunein.',
     noPain: 'Dard nahi',
     pain: 'Dard',
