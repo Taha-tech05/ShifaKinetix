@@ -22,7 +22,7 @@ import { sideOfRegion } from '../../regions/shoulder';
 import { useSession } from '../../store/session';
 import type { HistoryEntry } from '../../store/session';
 import { useT } from '../../store/settings';
-import { chatUiEnabled } from '../../chat/config';
+import { PAIN_ZONE_STEP, chatUiEnabled } from '../../chat/config';
 import { feelFromIds, movementFeelLive, movementTryLive, narrowingLive, painPinLive, painZoneLive } from '../../chat/liveAdapters';
 import { MovementNote } from '../../chat/MovementNote';
 import { NOT_SURE_ID, QuestionBlock } from '../../chat/live/QuestionBlock';
@@ -103,9 +103,11 @@ function LiveScreenBody() {
   const [screenReader, setScreenReader] = useState(false);
   const whereSaved = useRef(false); // the zone step saves the movement answer once, however often Done is tapped
   useEffect(() => {
-    void AccessibilityInfo.isScreenReaderEnabled().then(setScreenReader);
-    const sub = AccessibilityInfo.addEventListener('screenReaderChanged', setScreenReader);
-    return () => sub.remove();
+    // only needed for the dev-only zone step; tolerate an environment without these (the test mocks of AccessibilityInfo)
+    if (!PAIN_ZONE_STEP) return;
+    void AccessibilityInfo.isScreenReaderEnabled?.()?.then(setScreenReader);
+    const sub = AccessibilityInfo.addEventListener?.('screenReaderChanged', setScreenReader);
+    return () => sub?.remove();
   }, []);
   const [picked, setPicked] = useState<Set<Key>>(new Set());
   const [prefill, setPrefill] = useState<HistoryEntry | null>(() => (reviewIndex >= 0 ? activeHistory().find((h) => h.id === params.review) ?? null : null));
