@@ -137,6 +137,14 @@ checks every region in `BANKS`.
   page (sudden severe pain, pain with sickness or tummy pain, pain over an hour or at rest: EMERGENCY; a lump,
   swelling or change: URGENT). Cases: `scripts/build_hip_cases.py` (36).
 
+- **Elbow (`elbow-1`).** 17 questions, 12 rules (7 hard stops, 5 weighted). Ten questions are always asked. The NHS has
+  no elbow-only page, so the sources are the NHS elbow-and-arm-pain page and the Leicestershire Partnership NHS Trust
+  elbow leaflet. Only the chest-pressure sign is EMERGENCY (a 999 sign); the NHS 111 and A&E or urgent-treatment-centre
+  signs (pain on effort that eases at rest, severe pain that is hard to move, tingling or numbness, a snap or changed
+  shape after an injury, swelling with a high temperature) are URGENT. Pain or difficulty moving after a fall, feeling
+  unwell, a history of cancer, HIV, TB or inflammatory arthritis, and both elbows stiff in the morning are worth 2; pain
+  lasting weeks is worth 1. Cases: `scripts/build_elbow_cases.py` (30).
+
 All regions are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
 `mobile/__tests__/gateRegions.test.ts` run the cases and the four safety properties for every region in `BANKS`.
 

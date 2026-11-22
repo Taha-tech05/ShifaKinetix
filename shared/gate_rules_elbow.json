@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "elbow-1",
+  "region": "elbow",
+  "label": "draft, awaiting clinician review",
+  "policySource": "docs/gate-contract.md",
+  "note": "Same policy as gate_rules.json. The NHS 999 chest sign is EMERGENCY; NHS 111 and A&E or urgent-treatment-centre signs are URGENT; Leicestershire urgent GP or 111 signs and pain or difficulty moving after an injury are worth 2; the see-a-GP sign is worth 1. All points need clinician sign-off.",
+  "levels": {
+    "SOON": 2,
+    "URGENT": 4
+  },
+  "rules": [
+    {
+      "ruleId": "E_chest",
+      "description": "Arm pain with chest pressure or heaviness: call emergency help now.",
+      "all": [
+        {
+          "questionId": "chest",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_breathing",
+      "description": "Struggling to breathe: call emergency help now.",
+      "all": [
+        {
+          "questionId": "breathing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_exertion_pain",
+      "description": "Arm pain that comes on with effort and eases at rest: see a doctor today.",
+      "all": [
+        {
+          "questionId": "exertion_pain",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_severe_move",
+      "description": "Severe arm pain that is difficult to move: see a doctor today.",
+      "all": [
+        {
+          "questionId": "severe_move",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_numb_arm",
+      "description": "Tingling, numbness or sudden weakness in the arm: see a doctor today.",
+      "all": [
+        {
+          "questionId": "numb_arm",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_snap_shape",
+      "description": "A snapping noise at injury, or the elbow or arm has changed shape: see a doctor today.",
+      "all": [
+        {
+          "questionId": "snap_shape",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_swelling_fever",
+      "description": "Swollen elbow or arm with a very high temperature or shivers: see a doctor today.",
+      "all": [
+        {
+          "questionId": "swelling_fever",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_move_after_injury",
+      "description": "Pain or difficulty moving the elbow after a fall or injury.",
+      "all": [
+        {
+          "questionId": "move_after_injury",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_systemic",
+      "description": "Feeling unwell, loss of appetite, weight loss or night sweats with elbow pain.",
+      "all": [
+        {
+          "questionId": "systemic",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_history_serious",
+      "description": "A history of cancer, HIV, TB or inflammatory arthritis with new elbow pain.",
+      "all": [
+        {
+          "questionId": "history_serious",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_both_elbows",
+      "description": "Both elbows painful with a lot of morning stiffness.",
+      "all": [
+        {
+          "questionId": "both_elbows",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_weeks",
+      "description": "Pain that has lasted more than a few weeks.",
+      "all": [
+        {
+          "questionId": "weeks",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}
