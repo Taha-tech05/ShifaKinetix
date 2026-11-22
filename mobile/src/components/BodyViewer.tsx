@@ -8,7 +8,7 @@ import { useT } from '../store/settings';
 import { gradients, MIN_TAP, shadows, spacing } from '../theme';
 import { AppText } from './AppText';
 import { Body3D } from './body3d/Body3D';
-import type { ProjectedPoint } from './body3d/Body3D';
+import type { BodyFocus, PickResult, ProjectedPoint } from './body3d/Body3D';
 import { usePack } from './body3d/usePack';
 import { useScreenFocused } from './body3d/useScreenFocused';
 import { BodyPicker } from './BodyPicker';
@@ -38,6 +38,11 @@ export interface BodyViewerProps {
   /** A model-space point to follow on screen, and the callback that receives its screen position (see Body3D). */
   anchor?: BodySelection['point'] | null;
   onProject?: (p: ProjectedPoint | null) => void;
+  /** Receives every tap as the picker resolved it (a shoulder selection, another body area, or nothing), instead of onSelect and the hint. */
+  onRawPick?: (r: PickResult) => void;
+  /** Camera focus and marker points (see Body3D). */
+  focus?: BodyFocus | null;
+  markers?: BodySelection['point'][];
   /** Reports what the last tap did, so the host can show a hint. */
   onMessage?: (m: 'none' | 'miss' | 'outOfScope') => void;
   /** Reports that the 3D body is drawing, or that it is unavailable and the plain picker is shown. */
@@ -102,7 +107,7 @@ function LayerMenu({ layer, onChange }: { layer: BodyLayer; onChange: (l: BodyLa
  * A tap on another body area (neck, chest, upper arm, ...) shows a "Full project" message and selects nothing.
  * Nothing else in the app depends on this component working.
  */
-export function BodyViewer({ highlightedIds = [], highlightNames = [], layer: initialLayer = 'muscle', onLayerChange, onSelect, bare = false, readOnly = false, anchor, onProject, onMessage, onStatus, frameInset }: BodyViewerProps) {
+export function BodyViewer({ highlightedIds = [], highlightNames = [], layer: initialLayer = 'muscle', onLayerChange, onSelect, bare = false, readOnly = false, anchor, onProject, onMessage, onStatus, frameInset, onRawPick, focus, markers }: BodyViewerProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
@@ -175,10 +180,15 @@ export function BodyViewer({ highlightedIds = [], highlightNames = [], layer: in
             anchor={anchor}
             onProject={onProject}
             frameInset={frameInset}
+            focus={focus}
+            markers={markers}
+            markerColor={colors.accent}
             accessibilityLabel={t('body.tapHint')}
             onFirstFrame={() => setFirstFrame(true)}
             onPick={
-              readOnly
+              onRawPick
+                ? onRawPick
+                : readOnly
                 ? undefined
                 : (r) => {
                     if (r.type === 'selection') {
