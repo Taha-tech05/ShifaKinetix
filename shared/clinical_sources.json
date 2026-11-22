@@ -175,6 +175,18 @@
       "title": "Leicestershire Partnership NHS Trust: Elbow Pain patient information leaflet (MSK physiotherapy), April 2026",
       "use": "A&E or Urgent Care Centre now: pain or difficulty moving after a fall or injury, visible deformity, significant swelling, redness or heat with a fever, sudden loss of power or sensation. Urgent GP or 111: history of cancer, HIV, TB or inflammatory arthritis; feeling unwell, loss of appetite, fever, weight loss or night sweats; both elbows with morning stiffness. Checked 2026-11-21.",
       "limitation": "Patient leaflet from one trust. 'Pain or difficulty moving after a fall' is taken as 2 points (Soon), not a hard stop, because almost every injury hurts; the doctor decides."
+    },
+    {
+      "url": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "title": "NHS: Wrist pain (with the back-of-hand and palm pages)",
+      "use": "111 signs (severe pain; faint, dizzy or sick from the pain, or unwell, hot, cold or shivery; snap, grinding or popping at injury; cannot move the wrist or hold things; changed shape or colour; a very painful, hot or red lump; lost feeling in part or all of the hand) and see-a-GP signs (tingling or loss of sensation, diabetes, painful warm swollen stiff wrist, not improved after 2 weeks). Checked 2026-11-21; wrist and back-of-hand pages reviewed 5 November 2025, palm page 16 December 2025.",
+      "limitation": "No 999 or A&E list on these pages, so no wrist sign is EMERGENCY. The back-of-hand and palm pages repeat the same signs for the hand."
+    },
+    {
+      "url": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "title": "Leicestershire Partnership NHS Trust: Wrist and Hand Pain patient information leaflet (MSK physiotherapy), April 2026",
+      "use": "A&E or Urgent Care Centre now: pain or difficulty moving after a fall or injury, visible deformity, significant swelling, redness or heat with a fever, sudden loss of power or sensation, reduced sensation in both hands with increasing clumsiness. Urgent GP or 111: history of cancer, HIV, TB or inflammatory arthritis; feeling unwell, loss of appetite, fever, weight loss or night sweats; both hands with morning stiffness. Checked 2026-11-21.",
+      "limitation": "Patient leaflet from one trust. 'Pain or difficulty moving after a fall' is taken as 2 points (Soon), not a hard stop, because almost every injury hurts; the doctor decides."
     }
   ]
 }

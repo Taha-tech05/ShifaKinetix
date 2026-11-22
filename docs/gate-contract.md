@@ -145,6 +145,14 @@ checks every region in `BANKS`.
   unwell, a history of cancer, HIV, TB or inflammatory arthritis, and both elbows stiff in the morning are worth 2; pain
   lasting weeks is worth 1. Cases: `scripts/build_elbow_cases.py` (30).
 
+- **Wrist and hand (`wrist-1`).** 24 questions, 19 rules (10 hard stops, 9 weighted). Fourteen questions are always
+  asked. The NHS wrist, back-of-hand and palm pages have a 111 list but no 999 list, so only the universal chest and
+  breathing signs are EMERGENCY. The NHS 111 signs (severe pain, cannot move or hold things, lost feeling, changed shape
+  or colour, a very painful hot or red lump, a snap at injury) and the Leicestershire leaflet's A&E signs (reduced
+  feeling in both hands with increasing clumsiness, swelling with fever) are URGENT. Feeling faint or unwell, the leaflet's
+  urgent GP or 111 signs and pain or difficulty moving after a fall are worth 2; the NHS see-a-GP signs are worth 1.
+  Cases: `scripts/build_wrist_cases.py` (37).
+
 All regions are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
 `mobile/__tests__/gateRegions.test.ts` run the cases and the four safety properties for every region in `BANKS`.
 
