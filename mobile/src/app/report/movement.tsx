@@ -266,12 +266,6 @@ function LiveScreenBody() {
   const levels = useMemo(() => (!showBones && liveState?.bandsVisible ? Object.fromEntries(liveState.candidates.map((c) => [c.muscleId, c.band])) : undefined), [liveState, showBones]);
   // the stage is handed to the scene host only when its key changes, so the tap handler must not capture this render's state: it goes through a ref
   const pinPickRef = useRef<(r: PickResult) => void>(() => undefined);
-  useEffect(() => {
-    pinPickRef.current = (r: PickResult) => {
-      const zoneId = zoneForPick(current, side, r);
-      if (zoneId) dispatchPin({ type: 'tap', zoneId, point: r.type === 'selection' ? r.selection.point : null });
-    };
-  });
   const onPinPick = useCallback((r: PickResult) => pinPickRef.current(r), []);
   const pinpoint = pinMode
     ? { focus: { point: jointsFor(sex)[side], zoom: 2.2, yaw: 0 }, markers: [...pin.points, ...(pin.candidate ? [pin.candidate] : [])].flatMap((p) => (p.point ? [p.point] : [])), onPick: onPinPick }
@@ -321,6 +315,12 @@ function LiveScreenBody() {
     const answer = pinAnswer(next);
     if (answer) finishWithAnswer(answer);
   };
+  useEffect(() => {
+    pinPickRef.current = (r: PickResult) => {
+      const zoneId = zoneForPick(current, side, r);
+      if (zoneId) dispatchPin({ type: 'tap', zoneId, point: r.type === 'selection' ? r.selection.point : null });
+    };
+  });
   const zoneLabel = (id: string) => (id === elsewhereId(current.region) ? t('movement.whereElsewhere') : localized(current.pain_zones?.find((z) => z.id === id)?.label ?? { en: id, ur: id, roman: id }));
   const pinLive = onMove && pinMode
     ? painPinLive(
