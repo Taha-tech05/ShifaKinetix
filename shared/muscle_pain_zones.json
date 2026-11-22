@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "label": "draft, awaiting clinician review",
+  "note": "Zaid and the doctor own this file. 'muscles' maps a muscle id (from narrowing_shoulder.json) to the pain zones (from pain_zones_shoulder.json) where pain is typical for it. It is EMPTY on purpose: no clinical content is guessed, so until it is filled in, location adds exactly zero and changes nothing. 'scoring' are proposed starting numbers for discussion, not clinical measurements. cap must stay below narrowing clusterMargin (0.1). Demo only, not for real patients.",
+  "source": "PLACEHOLDER, Zaid and the doctor will fill in",
+  "scoring": { "step": 0.02, "cap": 0.05 },
+  "muscles": {}
+}
