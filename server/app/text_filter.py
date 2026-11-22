@@ -6,11 +6,32 @@ fallback sentence and the event is logged. Deterministic code: no LLM decides
 what a patient may read.
 """
 
+import json
 import logging
 import re
+import unicodedata
+from pathlib import Path
 from typing import Any
 
 logger = logging.getLogger("shifakinetix.text_filter")
+
+SHARED_DIR = Path(__file__).resolve().parents[2] / "shared"
+
+# Text is folded before matching so hidden characters, letter variants and other digit scripts cannot hide a
+# blocked word. Characters are given as code points so this file stays plain ASCII.
+_LETTER_MAP = {0x064A: 0x06CC, 0x0649: 0x06CC, 0x0643: 0x06A9, 0x06C0: 0x06C1, 0x0629: 0x06C1}  # Arabic to Urdu letters
+_DIGIT_MAP = {**{0x0660 + i: 0x30 + i for i in range(10)}, **{0x06F0 + i: 0x30 + i for i in range(10)}}  # to 0-9
+_FOLD = str.maketrans({**_LETTER_MAP, **_DIGIT_MAP})
+_HIDDEN_RANGES = ((0x00AD, 0x00AD), (0x064B, 0x065F), (0x0670, 0x0670), (0x0640, 0x0640), (0x200B, 0x200F),
+                  (0x202A, 0x202E), (0x2060, 0x2060), (0x2066, 0x2069), (0xFEFF, 0xFEFF))
+_HIDDEN = re.compile("[" + "".join(
+    re.escape(chr(a)) + ("-" + re.escape(chr(b)) if b != a else "") for a, b in _HIDDEN_RANGES) + "]")
+
+
+def fold(text: str) -> str:
+    """Lower-case and normalise: Unicode form, Arabic/Urdu letter variants, Arabic-Indic digits to 0-9, and drop
+    diacritics, soft hyphens, zero-width and direction marks. Punctuation and spaces are kept."""
+    return _HIDDEN.sub("", unicodedata.normalize("NFKC", text).casefold().translate(_FOLD))
 
 DRUGS = (
     "ibuprofen|diclofenac|naproxen|paracetamol|acetaminophen|aspirin|tramadol|codeine|morphine|"
@@ -39,13 +60,37 @@ BLOCK: dict[str, re.Pattern[str]] = {
 FALLBACK = "We could not show this message. Please talk to a doctor about your shoulder."
 
 
+def _words(terms: list[str]) -> str:
+    """Regex alternation of whole folded words/phrases, longest first, spaces matching any run of spaces."""
+    folded = sorted({fold(t).strip() for t in terms if fold(t).strip()}, key=len, reverse=True)
+    return "|".join(r"\s+".join(re.escape(w) for w in t.split()) for t in folded)
+
+
+def _load_urdu() -> dict[str, re.Pattern[str]]:
+    """Urdu and Roman Urdu patterns from shared/blocked_wording_ur.json, one per blocking reason."""
+    data = json.loads((SHARED_DIR / "blocked_wording_ur.json").read_text(encoding="utf-8"))
+    word = r"(?<!\w)(?:{})(?!\w)"
+    return {
+        "dose": re.compile(rf"(?<!\w)\d+(?:\.\d+)?\s?(?:{_words(data['dose_units'])})(?!\w)"),
+        "drug": re.compile(word.format(_words(data["drug"]))),
+        "definite_diagnosis": re.compile(word.format(_words(data["definite_diagnosis"]))),
+        "condition_name": re.compile(word.format(_words(data["condition_name"]))),
+        "injury_wording": re.compile(word.format(_words(data["injury_wording"]))),
+    }
+
+
+URDU: dict[str, re.Pattern[str]] = _load_urdu()
+
+
 def blocked_reasons(text: str) -> list[str]:
-    """Names of every block pattern the text matches. Empty means the text is allowed."""
-    return [name for name, pattern in BLOCK.items() if pattern.search(text)]
+    """Names of every block pattern the text matches (English, Urdu or Roman Urdu). Empty means allowed."""
+    folded = fold(text)
+    return [name for name, pattern in BLOCK.items() if pattern.search(folded) or URDU[name].search(folded)]
 
 
 def contains_medication(text: str) -> bool:
-    return bool(BLOCK["dose"].search(text) or BLOCK["drug"].search(text))
+    folded = fold(text)
+    return any(BLOCK[name].search(folded) or URDU[name].search(folded) for name in ("dose", "drug"))
 
 
 def safe_patient_text(text: Any, fallback: str = FALLBACK) -> str:
