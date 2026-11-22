@@ -79,7 +79,8 @@ Run: `uvicorn app.main:app --reload` from `server/`. Test: `pytest -q`. Lint: `r
 | `report.py` | Builds the two reports: patient report (no ranking, no scores, passes through the text filter) and doctor report (ranking + write-up). Holds banner/guidance strings. |
 | `text_filter.py` | Blocks drug names, doses, definite diagnoses and "injured/torn" wording in any patient-facing text; replaces with a fixed fallback. |
 | `llm.py` | Thin Groq wrapper (`chat()`); only used to pick the next agent tool and to write up a ranking. `python -m app.llm` checks your key. |
-| `agent.py` | LangGraph supervisor agent. The gate is a graph node that runs at the start of every turn and after every tool, so the planner cannot skip it. **Note: not wired into `api.py`; currently used only by `demo.py` and tests.** |
+| `chat.py`, `chat_api.py`, `threads.py`, `phrase_detector.py` | Patient chat, doctor thread (SOAP draft, edit, approve) and the red-flag phrase detector. See `docs/server-api.md`. |
+| `agent.py` | LangGraph supervisor agent. The gate is a graph node that runs at the start of every turn and after every tool, so the planner cannot skip it. Wired into the HTTP API through `chat.py` (patient chat); also used by `demo.py` and tests. |
 | `config.py` | Reads `server/.env` into the environment. |
 | `seed.py` | `python -m app.seed` creates demo patient/doctor users and prints tokens. |
 | `seed_cases.py` | `python -m app.seed_cases` creates three fake demo cases (danger / safe / unsure) for the doctor screens. |
@@ -221,13 +222,12 @@ Rules: no hard-coded colours, Red only for red-flag/SOS, 44pt targets, accessibi
 | Change upload/sync | `storage/`, `server/` (mobile), `server/app/api.py` + `store.py`. |
 | Add a server endpoint | `server/app/api.py` (keep auth + gate-first rules), document in `docs/server-api.md`. |
 | Change doctor report | `server/app/ranking.py`, `writeup.py`, `report.py`; client `reports/`. |
-| Wire the LLM agent into the API | `server/app/agent.py` is built and tested but not called by `api.py` yet. |
+| Wire the LLM agent into the API | Done for patient chat (`chat.py`, `chat_api.py`). Not yet used by the sync endpoints. |
 
 ## 8. Before you finish any task
 Run the relevant tests (mobile `npm test`, server `pytest -q`, `ruff check .`, the parity scripts if you touched a gate) and show `git diff --stat`. Docs worth reading next: `docs/gate-contract.md`, `docs/safety-integration.md`, `docs/server-api.md`, `docs/intake-flow.md`, `docs/team-workflow.md`.
 
 ## 9. Open questions / caveats
-- `agent.py` (LangGraph) not connected to the HTTP API.
 - pgvector is not used (not in requirements); default DB is SQLite, PostgreSQL via `DATABASE_URL`.
 - `dev/narrowingStub.ts` is named a stub but is the live narrowing on the phone; the server's `narrowing.py` is separate (shared data, separate implementations).
 - `docs/team-workflow.md` says PRs go to `develop`; git shows `main`. Confirm which.
