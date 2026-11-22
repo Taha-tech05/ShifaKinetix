@@ -85,7 +85,7 @@ export function useSceneStep(step: { stepKey: string; mode: SceneMode; instructi
     if (!hosted) return;
     useScene.getState().setProgress(progress);
   }, [hosted, progressKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  const stageKey = stage ? `${stage.movement.id}|${stage.side}|${stage.paused}|${stage.autoFocus}|${stage.highlightIds.join(',')}|${JSON.stringify(stage.levels ?? {})}` : '';
+  const stageKey = stage ? `${stage.movement.id}|${stage.side}|${stage.paused}|${stage.autoFocus}|${stage.highlightIds.join(',')}|${JSON.stringify(stage.levels ?? {})}|${stage.pinpoint ? `pin:${JSON.stringify(stage.pinpoint.markers)}` : ''}` : '';
   useEffect(() => {
     if (!hosted) return;
     useScene.getState().setStage(stage);
