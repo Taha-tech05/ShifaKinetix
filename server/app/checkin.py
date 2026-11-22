@@ -87,19 +87,6 @@ def check_ins(c: Connection, intake_id: str) -> list[dict[str, Any]]:
     ]
 
 
-def _escalate_if_open(c: Connection, intake_id: str, patient_id: str, gate: dict[str, Any], trigger: dict[str, Any]) -> str:
-    """Escalate the chat thread once, exactly as chat does. Returns the thread status."""
-    thread = threads.ensure_thread(c, intake_id, patient_id)
-    if thread["status"] == threads.OPEN:
-        reason = {"verdict": gate["verdict"], "level": gate.get("level"),
-                  "firedRules": [r["ruleId"] for r in gate["firedRules"]], "trigger": trigger}
-        if threads.escalate(c, intake_id, reason):
-            soap, reply = threads.build_soap(c, intake_id, threads.get_thread(c, intake_id))  # type: ignore[arg-type]
-            threads.add_draft(c, intake_id, "ai", "draft", soap, reply)
-            threads.add_message(c, intake_id, "assistant", "escalation", REFERRAL, {"gate": gate["verdict"], "checkIn": True})
-    return threads.get_thread(c, intake_id)["status"]  # type: ignore[index]
-
-
 def handle_check_in(c: Connection, intake_id: str, patient_id: str, body: dict[str, Any]) -> dict[str, Any]:
     client_id, status, note = body["checkInId"].strip(), body["status"], body.get("note", "")
     answers = body.get("answers", [])
@@ -129,7 +116,7 @@ def handle_check_in(c: Connection, intake_id: str, patient_id: str, body: dict[s
     c.execute(insert(db.check_ins).values(
         intake_id=intake_id, client_id=client_id, status=status, note=note, request_hash=request,
         gate_verdict=gate["verdict"]))
-    thread_status = (_escalate_if_open(c, intake_id, patient_id, gate, {"checkIn": client_id, "detected": [h.question_id for h in hits]})
+    thread_status = (threads.escalate_open_thread(c, intake_id, patient_id, gate, {"checkIn": client_id, "detected": [h.question_id for h in hits]}, {"checkIn": True})
                      if gate["verdict"] == "RED_FLAG" else (threads.get_thread(c, intake_id) or {"status": threads.OPEN})["status"])
     return _result("stored", client_id, status, gate, thread_status, answers)
 

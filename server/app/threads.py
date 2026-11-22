@@ -14,6 +14,7 @@ from typing import Any
 from sqlalchemy import Connection, func, insert, select, update
 
 from app import db, store
+from app.report import REFERRAL
 from app.text_filter import blocked_reasons
 
 OPEN, ESCALATED, DOCTOR_REPLIED = "open", "escalated", "doctor_replied"
@@ -189,3 +190,21 @@ def approve(c: Connection, intake_id: str, doctor_id: str, version: int) -> dict
                 {"draftVersion": approved["version"], "approvedBy": doctor_id})
     c.execute(update(db.threads).where(db.threads.c.intake_id == intake_id).values(status=DOCTOR_REPLIED))
     return approved
+
+
+def escalate_open_thread(c: Connection, intake_id: str, patient_id: str, gate: dict[str, Any],
+                         trigger: dict[str, Any], message_meta: dict[str, Any] | None = None) -> str:
+    """Escalate the intake's thread once (referral text, AI draft for the doctor). Returns the thread status.
+
+    Shared by chat-style entry points: check-in and the write-in matcher. A thread that is already
+    escalated is left exactly as it is.
+    """
+    thread = ensure_thread(c, intake_id, patient_id)
+    if thread["status"] == OPEN:
+        reason = {"verdict": gate["verdict"], "level": gate.get("level"),
+                  "firedRules": [r["ruleId"] for r in gate["firedRules"]], "trigger": trigger}
+        if escalate(c, intake_id, reason):
+            soap, reply = build_soap(c, intake_id, get_thread(c, intake_id))  # type: ignore[arg-type]
+            add_draft(c, intake_id, "ai", "draft", soap, reply)
+            add_message(c, intake_id, "assistant", "escalation", REFERRAL, {"gate": gate["verdict"], **(message_meta or {})})
+    return get_thread(c, intake_id)["status"]  # type: ignore[index]
