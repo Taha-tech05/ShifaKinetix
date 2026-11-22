@@ -431,7 +431,19 @@ export function SceneHost({ leaf }: { leaf: string }) {
 
         {bodyVisible && screenH > 0 ? (
           <View style={[styles.stage, { top: insets.top + 8 + TOP_ROW + 4, bottom: 0 }]}>
-            {movementStage && stage ? (
+            {movementStage && stage?.pinpoint ? (
+              <BodyViewer
+                bare
+                layer={layer}
+                frameInset={stageBottom}
+                highlightedIds={[]}
+                onSelect={() => undefined}
+                onRawPick={stage.pinpoint.onPick}
+                focus={stage.pinpoint.focus}
+                markers={stage.pinpoint.markers}
+                onStatus={setStatus}
+              />
+            ) : movementStage && stage ? (
               <MovementStage
                 ref={stageRef}
                 bare
