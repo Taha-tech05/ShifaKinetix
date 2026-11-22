@@ -3,6 +3,7 @@
 // TODO: agree the location format, then move this into the answer model and both evaluators' tests.
 import { PAIN_ZONE_STEP } from '../chat/config';
 import type { PickResult } from '../components/body3d/Body3D';
+import { structuresIn } from '../regions/regionMap';
 import type { Point3D } from '../regions/types';
 import type { Movement, PainZone } from './movements';
 import type { Side } from './rig';
@@ -69,6 +70,26 @@ export function zoneForPick(m: Pick<Movement, 'region' | 'pain_zones'>, side: Si
  */
 export function canPinpoint(m: Pick<Movement, 'pain_zones'>, o: { screenReader: boolean; showList: boolean }): boolean {
   return !o.screenReader && !o.showList && !!m.pain_zones?.some((z) => (z.subRegions?.length ?? 0) > 0);
+}
+
+/** The meshes to light up for the zones pointed at: every structure of the sub-regions each zone covers, on the moved side. "elsewhere" lights nothing. */
+export function zoneMeshNames(m: Pick<Movement, 'region' | 'pain_zones'>, side: Side, zoneIds: readonly string[]): string[] {
+  const names = new Set<string>();
+  for (const id of zoneIds) {
+    const zone = (m.pain_zones ?? []).find((z) => z.id === id);
+    for (const sub of zone?.subRegions ?? []) for (const x of structuresIn(`${m.region}_${side}`, sub)) for (const n of x.structure.meshNames) names.add(n);
+  }
+  return [...names];
+}
+
+/**
+ * What the body shows for the pointing step: the zone tint (meshes of every pointed zone, the unconfirmed one included) and a small marker at each
+ * tapped point. Nothing once the step is over or when it is not active, so every highlight is cleared when the step ends.
+ */
+export function pinVisuals(m: Pick<Movement, 'region' | 'pain_zones'>, side: Side, s: PinState, active: boolean): { tintNames: string[]; markers: Point3D[] } {
+  if (!active || s.outcome) return { tintNames: [], markers: [] };
+  const spots = [...s.points, ...(s.candidate ? [s.candidate] : [])];
+  return { tintNames: zoneMeshNames(m, side, spots.map((p) => p.zoneId)), markers: spots.flatMap((p) => (p.point ? [p.point] : [])) };
 }
 
 export interface PinPoint {

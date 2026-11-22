@@ -8,7 +8,7 @@ import { activeHistory, firstOpenStep, goBackDurable, seedLiveState, LIVE_RESULT
 import type { LiveOutcome } from '../../flow/live';
 import { SafeGuard } from '../../flow/SafeGuard';
 import { MOVEMENTS, localized, movementById } from '../../movement/movements';
-import { canPinpoint, elsewhereId, newPin, painZoneAnswer, pinAnswer, pinReduce, recordPainZones, shouldAskPainZones, zoneForPick } from '../../movement/painZones';
+import { canPinpoint, elsewhereId, newPin, painZoneAnswer, pinAnswer, pinReduce, recordPainZones, pinVisuals, shouldAskPainZones, zoneForPick } from '../../movement/painZones';
 import type { PainZoneAnswer, PinAction, PinState } from '../../movement/painZones';
 import type { PickResult } from '../../components/body3d/Body3D';
 import { jointsFor } from '../../regions/subregion';
@@ -293,7 +293,7 @@ function LiveScreenBody() {
   // the stage is handed to the scene host only when its key changes, so the tap handler must not capture this render's state: it goes through a ref
   const onPinPick = useCallback((r: PickResult) => pinPickRef.current(r), []);
   const pinpoint = pinMode
-    ? { focus: { point: jointsFor(sex)[side], zoom: 2.2, yaw: 0 }, markers: [...pin.points, ...(pin.candidate ? [pin.candidate] : [])].flatMap((p) => (p.point ? [p.point] : [])), onPick: onPinPick }
+    ? { focus: { point: jointsFor(sex)[side], zoom: 2.2, yaw: 0 }, ...pinVisuals(current, side, pin, pinMode), onPick: onPinPick }
     : undefined;
   useSceneStep({
     stepKey,

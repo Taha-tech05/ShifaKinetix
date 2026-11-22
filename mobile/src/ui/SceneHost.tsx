@@ -440,6 +440,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
                 onSelect={() => undefined}
                 onRawPick={stage.pinpoint.onPick}
                 focus={stage.pinpoint.focus}
+                tintNames={stage.pinpoint.tintNames}
                 markers={stage.pinpoint.markers}
                 onStatus={setStatus}
               />
