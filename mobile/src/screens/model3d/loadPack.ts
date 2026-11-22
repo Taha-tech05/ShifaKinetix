@@ -140,8 +140,16 @@ export async function loadPack(binModule: number, meta: PackMeta): Promise<Loade
 }
 
 
-/** Recolors only that mesh's vertex range (cyan blend). */
-export function highlightMesh(part: PackPart, i: number) {
+/** A softer, uniform tint for "the zone you pointed at": one colour blended part way into the original, no outline. Linear rgb 0..1 and the share of the tint. */
+export interface Tint {
+  rgb: readonly [number, number, number];
+  mix: number;
+}
+
+/** Recolors only that mesh's vertex range (cyan blend, or the given tint). */
+export function highlightMesh(part: PackPart, i: number, tint?: Tint) {
+  const rgb = tint?.rgb ?? HIGHLIGHT_LINEAR;
+  const mix = tint?.mix ?? MIX;
   const attr = part.mesh.geometry.getAttribute('color') as THREE.BufferAttribute;
   const arr = attr.array as Uint8Array;
   const start = part.vStart[i] * 3;
@@ -149,7 +157,7 @@ export function highlightMesh(part: PackPart, i: number) {
   for (let k = start; k < end; k += 3) {
     for (let a = 0; a < 3; a++) {
       const base = part.originalColors[k + a] / 255;
-      arr[k + a] = Math.round((base * (1 - MIX) + HIGHLIGHT_LINEAR[a] * MIX) * 255);
+      arr[k + a] = Math.round((base * (1 - mix) + rgb[a] * mix) * 255);
     }
   }
   // full re-upload of this part's color buffer: partial update ranges are not reliable on expo-gl

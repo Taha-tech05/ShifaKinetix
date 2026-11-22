@@ -16,7 +16,7 @@ import { Button } from './Button';
 import { Card } from './Card';
 import { useMemo } from 'react';
 import { useTheme } from '../ui/ThemeProvider';
-import { lightPalette } from '../ui/theme';
+import { darkPalette, lightPalette } from '../ui/theme';
 import type { Palette } from '../ui/theme';
 
 export type { BodyLayer, BodySelection } from '../regions/types';
@@ -26,6 +26,8 @@ export interface BodyViewerProps {
   highlightedIds?: string[];
   /** Mesh names to highlight in the 3D body: one structure (exact mode) or a whole area (region mode). */
   highlightNames?: string[];
+  /** The pointed zone's meshes, shaded with one uniform tint (see Body3D). */
+  tintNames?: string[];
   /** Layer to start with. Default "muscle". The user can switch between "muscle" and "bone" in the viewer. */
   layer?: BodyLayer;
   onLayerChange?: (layer: BodyLayer) => void;
@@ -107,7 +109,7 @@ function LayerMenu({ layer, onChange }: { layer: BodyLayer; onChange: (l: BodyLa
  * A tap on another body area (neck, chest, upper arm, ...) shows a "Full project" message and selects nothing.
  * Nothing else in the app depends on this component working.
  */
-export function BodyViewer({ highlightedIds = [], highlightNames = [], layer: initialLayer = 'muscle', onLayerChange, onSelect, bare = false, readOnly = false, anchor, onProject, onMessage, onStatus, frameInset, onRawPick, focus, markers }: BodyViewerProps) {
+export function BodyViewer({ highlightedIds = [], highlightNames = [], tintNames, layer: initialLayer = 'muscle', onLayerChange, onSelect, bare = false, readOnly = false, anchor, onProject, onMessage, onStatus, frameInset, onRawPick, focus, markers }: BodyViewerProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
@@ -177,6 +179,8 @@ export function BodyViewer({ highlightedIds = [], highlightNames = [], layer: in
             layer={layer}
             sex={sex}
             highlightNames={highlightNames}
+            tintNames={tintNames}
+            tintColor={darkPalette.accent}
             anchor={anchor}
             onProject={onProject}
             frameInset={frameInset}

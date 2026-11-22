@@ -3,8 +3,9 @@ import { en } from '../src/i18n/en';
 import { roman } from '../src/i18n/roman';
 import { ur } from '../src/i18n/ur';
 import { MOVEMENTS } from '../src/movement/movements';
-import { MAX_POINTS, canPinpoint, elsewhereId, newPin, pinAnswer, pinReduce, zoneForPick } from '../src/movement/painZones';
+import { MAX_POINTS, canPinpoint, elsewhereId, newPin, pinAnswer, pinReduce, pinVisuals, zoneForPick, zoneMeshNames } from '../src/movement/painZones';
 import type { PinAction, PinState } from '../src/movement/painZones';
+import { REGION_MAP, structuresIn } from '../src/regions/regionMap';
 import type { SubRegionId } from '../src/regions/types';
 
 const m = MOVEMENTS[0];
@@ -111,5 +112,77 @@ describe('the pointing strings are in English, Urdu and Roman Urdu', () => {
   it('every movement.where* key exists and is not empty', () => {
     const keys = ['whereTitle', 'whereTap', 'whereConfirm', 'whereYes', 'whereAdjust', 'whereMore', 'whereSpreads', 'whereCant', 'whereList', 'whereElsewhere'];
     for (const d of [en, ur, roman] as unknown as { movement: Record<string, string> }[]) for (const k of keys) expect((d.movement[k] ?? '').trim().length).toBeGreaterThan(0);
+  });
+});
+
+describe('the pointed zone is lit up on the body', () => {
+  it('a zone lights the meshes of the structures in its sub-regions, on the moved side only', () => {
+    const front = zoneMeshNames(m, 'right', ['front_shoulder']);
+    expect(front.length).toBeGreaterThan(0);
+    expect(front).toEqual(structuresIn('shoulder_right', 'front').flatMap((x) => x.structure.meshNames).filter((n, i, a) => a.indexOf(n) === i));
+    expect(zoneMeshNames(m, 'left', ['front_shoulder'])).toEqual(structuresIn('shoulder_left', 'front').flatMap((x) => x.structure.meshNames).filter((n, i, a) => a.indexOf(n) === i));
+  });
+
+  it('several zones are joined without repeats; "elsewhere" and unknown ids light nothing; nothing pointed lights nothing', () => {
+    const both = zoneMeshNames(m, 'right', ['front_shoulder', 'top_shoulder']);
+    expect(new Set(both).size).toBe(both.length);
+    expect(zoneMeshNames(m, 'right', ['shoulder.elsewhere', 'nope'])).toEqual([]);
+    expect(zoneMeshNames(m, 'right', [])).toEqual([]);
+  });
+});
+
+const meshesOf = (side: 'right' | 'left', sub: SubRegionId) => [...new Set(structuresIn(`shoulder_${side}`, sub).flatMap((x) => x.structure.meshNames))];
+const visuals = (s: PinState, active = true) => pinVisuals(m, 'right', s, active);
+
+describe('the pointed zone is tinted as one patch, with a small marker as a secondary cue', () => {
+  it('tap -> the tinted meshes are exactly those of the zone sub-regions, and the marker is at the tapped point', () => {
+    const s = run([{ type: 'tap', zoneId: 'front_shoulder', point: P }]);
+    expect(visuals(s).tintNames).toEqual(meshesOf('right', 'front'));
+    expect(visuals(s).markers).toEqual([P]);
+  });
+
+  it('outside any zone -> elsewhere: nothing is tinted and there is no point to mark (the text confirmation names it)', () => {
+    const s = run([{ type: 'tap', zoneId: 'shoulder.elsewhere', point: null }]);
+    expect(visuals(s)).toEqual({ tintNames: [], markers: [] });
+  });
+
+  it('Adjust takes the tint of the candidate away; the next tap replaces it', () => {
+    const tapped = run([{ type: 'tap', zoneId: 'front_shoulder', point: P }]);
+    expect(visuals(pinReduce(tapped, { type: 'adjust' })).tintNames).toEqual([]);
+    expect(visuals(pinReduce(tapped, { type: 'tap', zoneId: 'top_shoulder', point: P })).tintNames).toEqual(meshesOf('right', 'top'));
+  });
+
+  it('up to 3 points, each shaded; the fourth tap changes nothing', () => {
+    const three = run(['front_shoulder', 'top_shoulder', 'back_shoulder'].flatMap(tapConfirm));
+    expect(visuals(three).tintNames).toEqual([...new Set([...meshesOf('right', 'front'), ...meshesOf('right', 'top'), ...meshesOf('right', 'back')])]);
+    expect(visuals(pinReduce(three, { type: 'tap', zoneId: 'side_shoulder', point: P }))).toEqual(visuals(three));
+  });
+
+  it('everything is cleared when the step ends (Done or "cannot point"), and when it is not active (another movement, leaving the screen)', () => {
+    const confirmed = run(tapConfirm('front_shoulder'));
+    expect(visuals(confirmed).tintNames.length).toBeGreaterThan(0);
+    expect(visuals(pinReduce(confirmed, { type: 'done' }))).toEqual({ tintNames: [], markers: [] });
+    expect(visuals(run([...tapConfirm('front_shoulder'), { type: 'cant' }]))).toEqual({ tintNames: [], markers: [] });
+    expect(visuals(confirmed, false)).toEqual({ tintNames: [], markers: [] });
+    expect(visuals(newPin())).toEqual({ tintNames: [], markers: [] }); // a fresh step (restart, new movement) starts with nothing
+  });
+
+  it('a double tap on Done saves once: the second Done is the same state, so no second answer is made', () => {
+    const done = run([...tapConfirm('front_shoulder'), { type: 'done' }]);
+    expect(pinReduce(done, { type: 'done' })).toBe(done);
+  });
+});
+
+describe('only the zone label is shown, never a muscle name', () => {
+  it('no zone label (English, Urdu, Roman) contains the name of any mapped structure', () => {
+    const labels = MOVEMENTS.flatMap((mv) => (mv.pain_zones ?? []).flatMap((z) => [z.label.en, z.label.ur, z.label.roman])).map((x) => x.toLowerCase());
+    const names = Object.values(REGION_MAP.structures).flatMap((st) => [st.label, st.name]).map((x) => x.toLowerCase().replace(/\s*muscle$/, '').trim()).filter((x) => x.length > 3);
+    expect(names.length).toBeGreaterThan(10);
+    for (const l of labels) for (const n of names) expect(l.includes(n)).toBe(false);
+  });
+
+  it('what the chat shows for a tap is built from the zone label only (see painPinLive in the screen): the question text carries no structure name', () => {
+    const shown = MOVEMENTS[0].pain_zones!.map((z) => z.label.en.toLowerCase()).join(' ');
+    for (const st of Object.values(REGION_MAP.structures)) expect(shown.includes(st.name.toLowerCase().replace(/\s*muscle$/, '').trim())).toBe(false);
   });
 });

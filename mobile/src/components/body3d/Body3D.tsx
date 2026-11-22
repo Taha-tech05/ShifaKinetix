@@ -17,6 +17,8 @@ import { VIEWER_FOV as FOV } from './viewerSetup';
 
 /** More outlines than this is too many extra meshes for a phone; the fill highlight still shows. */
 const MAX_OUTLINES = 60;
+/** Share of the zone tint blended into the original colours: translucent, the muscle shading still shows through. */
+const TINT_MIX = 0.55;
 
 type Control = {
   yaw: number;
@@ -67,6 +69,9 @@ export interface Body3DProps {
   sex?: BodySex;
   /** Mesh names to show highlighted (cyan fill and outline). */
   highlightNames?: string[];
+  /** Mesh names of a zone to shade with ONE uniform translucent tint (tintColor, a hex colour from the theme). No outline meshes, so it is cheap. Cleared when the list is empty or the body unmounts. */
+  tintNames?: string[];
+  tintColor?: string;
   /** Turn the body at the start, in radians. 0 faces the viewer. */
   initialYaw?: number;
   /** Omit for a read-only view (result screen): taps then do nothing. */
@@ -76,7 +81,7 @@ export interface Body3DProps {
 
 type Highlighted = { part: LoadedPack['parts'][number]; index: number; outline: THREE.Mesh | null };
 
-function Scene({ pack, layer, sex, highlightNames, onPick, onFirstFrame, control, anchor, onProject, frameInset = 0, focus, markers, markerColor }: Body3DProps & { control: React.MutableRefObject<Control> }) {
+function Scene({ pack, layer, sex, highlightNames, tintNames, tintColor, onPick, onFirstFrame, control, anchor, onProject, frameInset = 0, focus, markers, markerColor }: Body3DProps & { control: React.MutableRefObject<Control> }) {
   const framing = useMemo(() => newFraming(), []);
   const projectTmp = useMemo(() => ({ p: new THREE.Vector3(), cam: new THREE.Vector3() }), []);
   const pivot = useRef<THREE.Group>(null);
@@ -139,6 +144,32 @@ function Scene({ pack, layer, sex, highlightNames, onPick, onFirstFrame, control
     highlighted.current = next;
   }, [pack, layer, key, meshIndex]);
   useEffect(() => clearHighlight, []);
+
+  // The pointed zone: one uniform translucent tint over every mesh of its sub-regions (reuses the loaded meshes, only recolours vertex ranges)
+  const tinted = useRef<Highlighted[]>([]);
+  const tintKey = `${tintColor ?? ''}|${(tintNames ?? []).join('|')}`;
+  useEffect(() => {
+    for (const h of tinted.current) restoreMesh(h.part, h.index);
+    tinted.current = [];
+    if (!tintNames || tintNames.length === 0 || !tintColor) return; // the colour always comes from the theme
+    const c = new THREE.Color(tintColor); // Color works in linear space, like the vertex colours
+    const tint = { rgb: [c.r, c.g, c.b] as const, mix: TINT_MIX };
+    const next: Highlighted[] = [];
+    for (const n of tintNames) {
+      const e = meshIndex.get(n);
+      if (!e || !e.part.mesh.visible) continue;
+      highlightMesh(e.part, e.index, tint);
+      next.push({ part: e.part, index: e.index, outline: null });
+    }
+    tinted.current = next;
+  }, [pack, layer, tintKey, meshIndex]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(
+    () => () => {
+      for (const h of tinted.current) restoreMesh(h.part, h.index);
+      tinted.current = [];
+    },
+    [],
+  );
 
   // eslint-disable-next-line react-hooks/immutability -- imperative three.js highlight bookkeeping kept in a ref
   useFrame(({ camera, size }, dt) => {
@@ -226,7 +257,7 @@ function Scene({ pack, layer, sex, highlightNames, onPick, onFirstFrame, control
         <primitive object={pack.root} />
         {(markers ?? []).map((m, i) => (
           <mesh key={i} position={[m.x, m.y, m.z]} renderOrder={10}>
-            <sphereGeometry args={[0.03, 20, 14]} />
+            <sphereGeometry args={[0.016, 16, 12]} />
             <meshBasicMaterial color={markerColor ?? '#ffffff'} transparent opacity={0.55} depthTest={false} />
           </mesh>
         ))}

@@ -47,7 +47,7 @@ export interface StageProps {
   /** How likely each highlighted muscle is (from the narrowing so far): a strong highlight and a label for "higher", a dull one for "low". Undefined until there are enough answers. */
   levels?: Record<string, 'low' | 'moderate' | 'higher'>;
   /** Dev-only "Where did you feel it?": the static body is shown instead of the moving one, framed on `focus`, with the pointed spots marked; every tap goes to onPick. */
-  pinpoint?: { focus: BodyFocus; markers: Point3D[]; onPick: (r: PickResult) => void };
+  pinpoint?: { focus: BodyFocus; /** Meshes of the pointed zone(s), shaded as one uniform tint. */ tintNames: string[]; /** Small marker at each tapped point (a secondary cue). */ markers: Point3D[]; onPick: (r: PickResult) => void };
 }
 
 /**
