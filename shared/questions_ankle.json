@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "ankle-1",
+  "region": "ankle",
+  "label": "draft, awaiting clinician review",
+  "note": "Ankle and foot safety questions (gate contract v2). Built from the NHS ankle-pain page (111 and see-a-GP lists, last reviewed 20 November 2025), the NHS sprains and strains page (999 and 111 lists after an injury, last reviewed 23 April 2024), the NHS DVT page and the Ottawa Ankle Rule (Stiell et al. 1992, refined and validated 1993, https://pubmed.ncbi.nlm.nih.gov/8433468/). The Ottawa tenderness items are examiner findings adapted to self-pressing and are not validated as self-assessment.",
+  "questions": [
+    {
+      "questionId": "chest",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have chest pain, pressure or tightness now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "breathing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you struggling to breathe or suddenly short of breath now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "onset",
+      "type": "choice",
+      "tier": "hardStop",
+      "wording": "How did the ankle or foot pain start?",
+      "required": true,
+      "options": [
+        {
+          "value": "gradual",
+          "label": "Gradually"
+        },
+        {
+          "value": "sudden",
+          "label": "Suddenly, without an injury"
+        },
+        {
+          "value": "injury",
+          "label": "After an injury, like a twist, fall or knock"
+        }
+      ],
+      "prefillFrom": {
+        "questionId": "Q_BASICS_HOW",
+        "map": {
+          "slowly": "gradual",
+          "suddenly": "sudden",
+          "after_injury": "injury"
+        }
+      },
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "Asks whether the pain followed an injury, which decides whether the Ottawa Ankle Rule and the NHS injury questions apply. Carries no points on its own. Draft, requires clinician review.",
+      "clarification": "Choose the option closest to how it began. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "weight_bearing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you unable to take 4 steps on this foot, even with a limp?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "NHS: 'you are not able to walk'; the 4-step wording follows the Ottawa Ankle Rule (unable to bear weight both immediately and in the ED). Self-reported, not an examiner finding.",
+      "clarification": "Answer Yes if you cannot take 4 steps on your own, even limping. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "shape",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has your ankle or foot changed shape, or is it at an odd angle?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "NHS ankle page (111) and sprains page (999 after an injury). Draft, requires clinician review.",
+      "clarification": "Compare with the other ankle. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "crack",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did you hear a crack, snap or popping noise when you were injured?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS sprains page (999): 'you heard a crack when you had your injury'; the ankle page adds snap, grinding or popping. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "malleolus_tender",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Press gently on the back edge or tip of the bony bump on either side of your ankle. Is that spot very sore?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/1554175/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Main results: localized bone tenderness of the posterior edge or tip of either malleolus",
+      "adaptation": "Self-pressed version of an examiner finding of the Ottawa Ankle Rule. Not validated as self-assessment; needs clinician review.",
+      "clarification": "Press gently with two fingers on the bone itself, not the soft part. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "midfoot_tender",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Press gently on the bony bump halfway along the outer edge of your foot, and on the bony bump on the inner side of your foot in front of the ankle. Is either spot very sore?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/1554175/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Main results: bone tenderness at the base of the fifth metatarsal ... or the navicular",
+      "adaptation": "Self-pressed version of the Ottawa midfoot findings (base of the fifth metatarsal, navicular). Not validated as self-assessment; needs clinician review.",
+      "clarification": "Press gently with two fingers on the bone itself. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "numb",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is your foot numb, tingling or full of pins and needles?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS sprains page (999 after an injury): 'numb, tingling or has pins and needles'; NHS ankle page (see a GP) without an injury. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "colour",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has the skin of your foot turned blue or grey, or is it cold to touch?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS sprains page (999 after an injury), NHS wording. Draft, requires clinician review.",
+      "clarification": "Compare with the other foot. Colour changes may be harder to see on brown or black skin. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "calf",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is your calf or lower leg on this side swollen, throbbing, or red, blue or darker than the other side?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms of DVT; Urgent advice",
+      "adaptation": "NHS DVT symptoms. Draft, requires clinician review.",
+      "clarification": "Compare both legs. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "swelling_bruising",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Is there a large amount of swelling or bruising, or is it getting worse?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111",
+      "adaptation": "NHS sprains urgent sign, NHS wording. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "faint",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you feel faint, dizzy or sick from the pain?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "NHS ankle urgent sign, NHS wording. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "fever",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have a very high temperature, or feel hot, cold or shivery?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111",
+      "adaptation": "NHS sprains urgent sign ('this could be an infection'). Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "diabetes",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have diabetes?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign: 'you have diabetes and foot pain'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "pain_score",
+      "type": "number",
+      "tier": "weighted",
+      "wording": "On a scale from 0 to 10, how much does your ankle or foot hurt?",
+      "required": true,
+      "min": 0,
+      "max": 10,
+      "unit": "score",
+      "prefillFrom": {
+        "questionId": "Q_BASICS_PAIN_NOW"
+      },
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "NHS: 'you have severe ankle pain'. Graded score filled from the basics pain score; thresholds are draft software weighting, not validated cutoffs.",
+      "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "duration",
+      "type": "duration",
+      "tier": "context",
+      "wording": "For how many days have you had this pain?",
+      "required": false,
+      "min": 0,
+      "max": 36500,
+      "unit": "days",
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only; no diagnostic threshold. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "side",
+      "type": "choice",
+      "tier": "context",
+      "wording": "Which ankle or foot is affected?",
+      "required": false,
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    }
+  ]
+}

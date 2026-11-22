@@ -29,8 +29,8 @@
     {
       "url": "https://pubmed.ncbi.nlm.nih.gov/32438853/",
       "title": "Finucane et al. (2020), doi:10.2519/jospt.2020.9971",
-      "use": "Background only: serious spinal pathology red-flag framework.",
-      "limitation": "Not shoulder validation; no shoulder rule attributed to this paper."
+      "use": "Background for the lumbar serious-pathology signs (IFOMPT framework). The lumbar rules themselves cite the NHS back-pain page.",
+      "limitation": "The abstract states that most red flags lack high-quality evidence of diagnostic accuracy; no rule wording is copied from this paper."
     },
     {
       "url": "https://cks.nice.org.uk/topics/shoulder-pain/diagnosis/red-flags/",
@@ -61,6 +61,36 @@
       "title": "Stiell et al. (1996) Prospective validation of a decision rule for the use of radiography in acute knee injuries. JAMA 275(8):611-5",
       "use": "Validation of the Ottawa Knee Rule (sensitivity 1.0 for 63 clinically important fractures).",
       "limitation": "Validated for physician use in adults with acute knee injury, not for self-report."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/back-pain/",
+      "title": "NHS: Back pain",
+      "use": "Lumbar 999 signs (both legs, saddle numbness, bladder or bowel change, sexual change, chest pain, serious accident), urgent 111 signs (feeling unwell; severe sudden or quickly worsening pain) and see-a-GP signs. Checked 2026-11-18; page last reviewed 5 March 2026.",
+      "limitation": "Not a validated questionnaire. Points and thresholds are software policy awaiting clinician review."
+    },
+    {
+      "url": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "title": "NHS: Ankle pain",
+      "use": "Ankle urgent 111 signs (severe pain, faint or sick from the pain, changed shape, snap or pop at injury, unable to walk) and see-a-GP signs (tingling, diabetes). Checked 2026-11-18; page last reviewed 20 November 2025.",
+      "limitation": "No 999 list on this page; the 999 injury signs come from the sprains page."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "title": "NHS: Sprains and strains",
+      "use": "999 signs after an injury (crack, changed shape or odd angle, numbness or pins and needles, blue, grey or cold skin) and urgent 111 signs (large or worsening swelling or bruising, unable to bear weight, high temperature). Checked 2026-11-18; page last reviewed 23 April 2024.",
+      "limitation": "Written for any injured body part, applied here to the ankle and foot."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1554175/",
+      "title": "Stiell et al. (1992) A study to develop clinical decision rules for the use of radiography in acute ankle injuries. Ann Emerg Med 21(4):384-90, doi:10.1016/s0196-0644(05)82656-3",
+      "use": "Ottawa Ankle Rule findings: bone tenderness of the posterior edge or tip of either malleolus; bone tenderness at the base of the fifth metatarsal or the navicular; unable to bear weight immediately and in the ED.",
+      "limitation": "Derived for physician examination. The tenderness findings are adapted to self-pressing and are not validated as self-assessment. The 1992 age and cuboid findings are not used."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8433468/",
+      "title": "Stiell et al. (1993) Decision rules for the use of radiography in acute ankle injuries: refinement and prospective validation. JAMA 269(9):1127-32",
+      "use": "Refinement and validation of the Ottawa Ankle Rules (sensitivity 1.0 for malleolar and midfoot fractures).",
+      "limitation": "Validated for physician use in adults with acute ankle injury, not for self-report."
     }
   ]
 }
