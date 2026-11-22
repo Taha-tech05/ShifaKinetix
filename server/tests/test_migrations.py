@@ -104,7 +104,7 @@ def test_an_existing_database_is_adopted_by_stamping_not_rebuilt(tmp_path):
     command.upgrade(config, "head")  # would fail with "table already exists" if it tried to rebuild
     with engine.connect() as c:
         assert c.execute(text("SELECT COUNT(*) FROM users WHERE id = 'keep'")).scalar() == 1
-        assert c.execute(text("SELECT version_num FROM alembic_version")).scalar() == "0001"
+        assert c.execute(text("SELECT version_num FROM alembic_version")).scalar() == ScriptDirectory.from_config(config).get_current_head()
     engine.dispose()
 
 
@@ -127,3 +127,24 @@ def test_postgres_migration_builds_the_same_tables():
     engine.dispose()
     assert names == set(db.metadata.tables)
     assert {f"{t}_append_only" for t in db.APPEND_ONLY} <= found
+
+
+def test_the_new_history_tables_are_append_only_after_migrating_but_free_text_can_be_purged(tmp_path):
+    url = f"sqlite:///{tmp_path / 'n.db'}"
+    command.upgrade(alembic_config(url), "head")
+    engine = create_engine(url)
+    with engine.begin() as c:
+        c.execute(text("INSERT INTO users (id, role, display_name) VALUES ('u', 'patient', '')"))
+        c.execute(text("INSERT INTO intakes (id, patient_id, content_version) VALUES ('i', 'u', 'v')"))
+        c.execute(text("INSERT INTO chat_messages (intake_id, role, kind, text) VALUES ('i', 'patient', 'message', 'hi')"))
+        c.execute(text(
+            "INSERT INTO answer_matches (id, intake_id, question_id, text_sha256, text_length, lang, confidence, "
+            "needs_confirm, red_flag_hit, result, reason, model) VALUES (1, 'i', 'q', 'h', 2, 'en', 0, 0, 0, "
+            "'unknown', 'r', 'none')"))
+        c.execute(text("INSERT INTO free_text_store (match_id, text, expires_at) VALUES (1, 'x', '2030-01-01')"))
+    for statement in ("DELETE FROM chat_messages", "UPDATE answer_matches SET lang = 'ur'"):
+        with pytest.raises(Exception, match="append-only"), engine.begin() as c:
+            c.execute(text(statement))
+    with engine.begin() as c:
+        c.execute(text("DELETE FROM free_text_store"))  # the raw text must stay deletable
+    engine.dispose()
