@@ -1,6 +1,6 @@
 {
   "label": "draft, awaiting clinician review",
-  "checkedOn": "2026-10-10",
+  "checkedOn": "2026-11-18",
   "sources": [
     {
       "url": "https://www.nhs.uk/symptoms/shoulder-pain/",
@@ -37,6 +37,30 @@
       "title": "NICE CKS: Shoulder pain red flags",
       "use": "Pending verification; not used for rules.",
       "limitation": "Inaccessible during source checking."
+    },
+    {
+      "url": "https://www.nhs.uk/symptoms/knee-pain/",
+      "title": "NHS: Knee pain",
+      "use": "Knee urgent signs under 'Urgent advice: Get advice from 111 now' (very painful; cannot move or bear weight; badly swollen or changed shape; locks, gives way or painfully clicks; high temperature with redness or heat). Checked 2026-11-18; page last reviewed 21 December 2023.",
+      "limitation": "Not a validated questionnaire. The page has no 999/A&E list for the knee. Points, thresholds and the SOON level are software policy awaiting clinician review."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "title": "NHS: Deep vein thrombosis (DVT)",
+      "use": "Calf symptoms (urgent GP/111) and leg symptoms with shortness of breath or chest pain (999). Checked 2026-11-18.",
+      "limitation": "Referral only; does not establish a diagnosis."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7574120/",
+      "title": "Stiell et al. (1995) Derivation of a decision rule for the use of radiography in acute knee injuries. Ann Emerg Med 26(4):405-13, doi:10.1016/s0196-0644(95)70106-0",
+      "use": "Ottawa Knee Rule findings after an injury: age 55 or older, tenderness at the head of the fibula, isolated tenderness of the patella, inability to flex to 90 degrees, inability to bear weight for four steps.",
+      "limitation": "Derived for physician examination in the emergency department to decide on X-ray. The tenderness findings are adapted to self-pressing in the app and are not validated as self-assessment."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8594242/",
+      "title": "Stiell et al. (1996) Prospective validation of a decision rule for the use of radiography in acute knee injuries. JAMA 275(8):611-5",
+      "use": "Validation of the Ottawa Knee Rule (sensitivity 1.0 for 63 clinically important fractures).",
+      "limitation": "Validated for physician use in adults with acute knee injury, not for self-report."
     }
   ]
 }

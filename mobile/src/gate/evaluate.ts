@@ -1,5 +1,7 @@
 // Draft, awaiting clinician review. See docs/gate-contract.md (v2, weighted triage with linked questions).
 import gateRules from '../../../shared/gate_rules.json';
+import kneeRules from '../../../shared/gate_rules_knee.json';
+import kneeQuestions from '../../../shared/questions_knee.json';
 import questionBank from '../../../shared/questions_shoulder.json';
 
 export type Verdict = 'RED_FLAG' | 'SAFE' | 'CLARIFY';
@@ -74,10 +76,27 @@ export interface GateOutput {
   score: number;
   firedRules: FiredRule[];
 }
-export const questions: Question[] = questionBank.questions as unknown as Question[];
-export const rules: Rule[] = gateRules.rules as unknown as Rule[];
-export const THRESHOLDS: { SOON: number; URGENT: number } = gateRules.levels;
-export const CONTENT_VERSION = questionBank.contentVersion;
+/** One region's question bank and rule file. Every region uses the same contract and the same evaluator. */
+export interface Bank {
+  region: string;
+  contentVersion: string;
+  questions: Question[];
+  rules: Rule[];
+  thresholds: { SOON: number; URGENT: number };
+}
+function makeBank(region: string, qFile: { contentVersion: string; questions: unknown }, rFile: { levels: unknown; rules: unknown }): Bank {
+  return { region, contentVersion: qFile.contentVersion, questions: qFile.questions as Question[],
+    rules: rFile.rules as Rule[], thresholds: rFile.levels as { SOON: number; URGENT: number } };
+}
+export const SHOULDER: Bank = makeBank('shoulder', questionBank, gateRules);
+/** Regions with a safety bank. A region missing here has no guided assessment yet. */
+export const BANKS: Record<string, Bank> = { shoulder: SHOULDER, knee: makeBank('knee', kneeQuestions, kneeRules) };
+
+// The shoulder bank under its original names, for existing callers.
+export const questions: Question[] = SHOULDER.questions;
+export const rules: Rule[] = SHOULDER.rules;
+export const THRESHOLDS: { SOON: number; URGENT: number } = SHOULDER.thresholds;
+export const CONTENT_VERSION = SHOULDER.contentVersion;
 const POLICY = 'docs/gate-contract.md';
 const record = (x: unknown): x is Record<string, unknown> =>
   typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -107,15 +126,20 @@ export function isAskedQuestion(q: Question, answers: readonly Answer[]): boolea
 export const isRequiredQuestion = isAskedQuestion;
 
 /** Points an uncertain weighted answer adds: half of the largest single-sign points for that question. */
-export function halfPoints(questionId: string): number {
-  const top = Math.max(0, ...rules.filter((r) => r.points !== undefined && r.all.length === 1
+export function halfPoints(questionId: string, bank: Bank = SHOULDER): number {
+  const top = Math.max(0, ...bank.rules.filter((r) => r.points !== undefined && r.all.length === 1
     && r.all[0].questionId === questionId).map((r) => r.points!));
   return top / 2;
 }
 
+/** Shoulder bank. Safe to pass as an array callback (it takes one argument). */
 export function isValidAnswer(input: unknown): input is SafetyAnswer {
+  return isValidAnswerFor(input, SHOULDER);
+}
+
+export function isValidAnswerFor(input: unknown, bank: Bank): input is SafetyAnswer {
   if (!record(input)) return false;
-  const q = questions.find((item) => item.questionId === input.questionId);
+  const q = bank.questions.find((item) => item.questionId === input.questionId);
   if (!q || input.type !== q.type) return false;
   if (input.clarificationAttempted !== undefined && typeof input.clarificationAttempted !== 'boolean') return false;
   if (input.state === 'unknown') return input.value === null;
@@ -132,8 +156,8 @@ export function isValidAnswer(input: unknown): input is SafetyAnswer {
 
 const RANK: Record<Level, number> = { ROUTINE: 0, SOON: 1, URGENT: 2, EMERGENCY: 3 };
 
-export function evaluate(input: unknown): GateOutput {
-  if (!Array.isArray(input) || !input.every(isValidAnswer)
+export function evaluate(input: unknown, bank: Bank = SHOULDER): GateOutput {
+  if (!Array.isArray(input) || !input.every((a) => isValidAnswerFor(a, bank))
     || new Set(input.map((a) => a.questionId)).size !== input.length) {
     return { verdict: 'RED_FLAG', level: 'URGENT', score: 0, firedRules: [{ ruleId: 'INPUT_INVALID', matchedAnswers: [],
       source: POLICY, reason: 'Invalid or conflicting answers; clinical review required.' }] };
@@ -143,7 +167,7 @@ export function evaluate(input: unknown): GateOutput {
   let hardStop: Level | null = null;
   let score = 0;
   // 1. Hard stops and weighted signals, in rule order. Any saved answer counts, asked or not.
-  for (const rule of rules) {
+  for (const rule of bank.rules) {
     if (!rule.all.every((clause) => clauseMatches(clause, input, false))) continue;
     const fired: FiredRule = { ruleId: rule.ruleId, matchedAnswers: rule.all.map((c) => c.questionId),
       source: rule.source, reason: rule.description };
@@ -157,10 +181,10 @@ export function evaluate(input: unknown): GateOutput {
     firedRules.push(fired);
   }
   // 2. An uncertain weighted answer counts half: uncertainty never scores lower than No.
-  for (const q of questions) {
+  for (const q of bank.questions) {
     const a = answers.get(q.questionId);
     if (q.tier !== 'weighted' || a?.state !== 'unknown') continue;
-    const points = halfPoints(q.questionId);
+    const points = halfPoints(q.questionId, bank);
     if (points <= 0) continue;
     score += points;
     firedRules.push({ ruleId: `W_${q.questionId}`, matchedAnswers: [q.questionId], source: POLICY,
@@ -168,7 +192,7 @@ export function evaluate(input: unknown): GateOutput {
   }
   // 3. Completeness of the linked questions that apply to these answers.
   let incomplete = false;
-  for (const q of questions.filter((item) => isAskedQuestion(item, input))) {
+  for (const q of bank.questions.filter((item) => isAskedQuestion(item, input))) {
     const a = answers.get(q.questionId);
     if (!a) {
       incomplete = true;
@@ -182,25 +206,25 @@ export function evaluate(input: unknown): GateOutput {
     }
   }
   // 4. Danger first, then uncertainty, then the care level from the points.
-  if (hardStop || score >= THRESHOLDS.URGENT) {
+  if (hardStop || score >= bank.thresholds.URGENT) {
     const level: Level = hardStop && RANK[hardStop] >= RANK.URGENT ? hardStop : 'URGENT';
     return { verdict: 'RED_FLAG', level, score, firedRules };
   }
   if (incomplete) return { verdict: 'CLARIFY', level: null, score, firedRules };
-  return { verdict: 'SAFE', level: score >= THRESHOLDS.SOON ? 'SOON' : 'ROUTINE', score, firedRules };
+  return { verdict: 'SAFE', level: score >= bank.thresholds.SOON ? 'SOON' : 'ROUTINE', score, firedRules };
 }
 
 /**
  * The question's answer, or what it counts as when it was not asked: if every answer that would open it was given and none
  * opened it (a gateway No, or a gradual onset for "changed shape"), it counts as its deniedValue. Null when not known.
  */
-export function impliedAnswer(answers: readonly Answer[], questionId: string): Answer | null {
+export function impliedAnswer(answers: readonly Answer[], questionId: string, bank: Bank = SHOULDER): Answer | null {
   const own = answers.find((a) => a.questionId === questionId);
   if (own) return own;
-  const q = questions.find((x) => x.questionId === questionId);
+  const q = bank.questions.find((x) => x.questionId === questionId);
   if (!q || q.deniedValue === undefined || !q.askWhen?.length) return null;
   const closed = q.askWhen.every((clause) => {
-    const trigger = impliedAnswer(answers, clause.questionId);
+    const trigger = impliedAnswer(answers, clause.questionId, bank);
     return trigger?.state === 'answered' && !valueMatches(clause, trigger.value);
   });
   return closed ? { questionId, type: q.type, value: q.deniedValue, state: 'answered' } : null;

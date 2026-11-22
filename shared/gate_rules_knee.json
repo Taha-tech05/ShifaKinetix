@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "knee-1",
+  "region": "knee",
+  "label": "draft, awaiting clinician review",
+  "policySource": "docs/gate-contract.md",
+  "note": "Same policy as gate_rules.json: a 'level' rule is a hard stop; 'points' add to the score; SOON at 2, URGENT at 4. Every single sign on the NHS knee-pain 111 list is worth at least SOON on its own. An injury alone carries no points; the Ottawa Knee Rule findings after an injury are hard stops. All points need clinician sign-off.",
+  "levels": {
+    "SOON": 2,
+    "URGENT": 4
+  },
+  "rules": [
+    {
+      "ruleId": "E_chest",
+      "description": "Chest pressure or tightness: call emergency help now.",
+      "all": [
+        {
+          "questionId": "chest",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_breathing",
+      "description": "Struggling to breathe or suddenly short of breath: call emergency help now.",
+      "all": [
+        {
+          "questionId": "breathing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_weight_bearing",
+      "description": "Cannot take 4 steps on this leg: see a doctor today.",
+      "all": [
+        {
+          "questionId": "weight_bearing",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_bend",
+      "description": "Cannot bend the knee to a right angle: see a doctor today.",
+      "all": [
+        {
+          "questionId": "bend",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/7574120/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_locked",
+      "description": "The knee is locked and cannot be straightened: see a doctor today.",
+      "all": [
+        {
+          "questionId": "mechanical",
+          "equals": "locks"
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_shape",
+      "description": "The knee has changed shape: see a doctor today.",
+      "all": [
+        {
+          "questionId": "shape",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_ottawa_age",
+      "description": "Knee injury at age 55 or older: see a doctor today (Ottawa Knee Rule).",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "ottawa_age",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/7574120/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_ottawa_fibula",
+      "description": "Knee injury with a very sore bony bump below the outer knee: see a doctor today (Ottawa Knee Rule).",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "fibula_tender",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/7574120/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_ottawa_patella",
+      "description": "Knee injury with a very sore kneecap: see a doctor today (Ottawa Knee Rule).",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "patella_tender",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/7574120/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_swelling_severe",
+      "description": "The knee is badly swollen: see a doctor today.",
+      "all": [
+        {
+          "questionId": "swelling",
+          "equals": "severe"
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_fever_redness",
+      "description": "Fever or shivers with a red or hot knee: see a doctor today.",
+      "all": [
+        {
+          "questionId": "fever",
+          "equals": true
+        },
+        {
+          "questionId": "redness",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_infection_risk_redness",
+      "description": "Joint infection risk with a red or hot knee: see a doctor today.",
+      "all": [
+        {
+          "questionId": "infection_risk",
+          "equals": true
+        },
+        {
+          "questionId": "redness",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.ncbi.nlm.nih.gov/sites/books/NBK538176/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_calf",
+      "description": "Swollen, throbbing or discoloured calf on one side: see a doctor today.",
+      "all": [
+        {
+          "questionId": "calf",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_gives_way",
+      "description": "The knee gives way.",
+      "all": [
+        {
+          "questionId": "mechanical",
+          "equals": "gives_way"
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_clicks_painful",
+      "description": "The knee clicks painfully.",
+      "all": [
+        {
+          "questionId": "mechanical",
+          "equals": "clicks_painful"
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_pain_very_bad",
+      "description": "Very bad pain (8 to 10 out of 10).",
+      "all": [
+        {
+          "questionId": "pain_score",
+          "atLeast": 8
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_pain_moderate",
+      "description": "Strong pain (6 or 7 out of 10).",
+      "all": [
+        {
+          "questionId": "pain_score",
+          "atLeast": 6,
+          "below": 8
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_fever",
+      "description": "A very high temperature, or feeling hot, cold or shivery.",
+      "all": [
+        {
+          "questionId": "fever",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_redness",
+      "description": "Redness or heat around the knee.",
+      "all": [
+        {
+          "questionId": "redness",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_swelling_mild",
+      "description": "A little swelling.",
+      "all": [
+        {
+          "questionId": "swelling",
+          "equals": "mild"
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

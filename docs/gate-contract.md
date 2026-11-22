@@ -91,6 +91,23 @@ evidence). New evidence needs a new answer.
 - 51 canonical and 22 app-signal fixtures give identical complete outputs in TypeScript and Python; a second
   hand-written restatement of the contract matches 3000 random intakes.
 
+## Regions
+
+Every region uses this same contract and the same two evaluators; only the data differs. A region has
+`shared/questions_<region>.json`, `shared/gate_rules_<region>.json` and `shared/gate_test_cases_<region>.json`
+(the shoulder keeps its original names `questions_shoulder.json`, `gate_rules.json`, `gate_test_cases.json`).
+Both evaluators list the regions in `BANKS` and take the bank as an optional argument
+(`evaluate(answers, bank)`); without it they use the shoulder, so existing callers are unchanged. An answer to
+a question from another region's bank is invalid and fails closed (`INPUT_INVALID`). `scripts/check_gate_parity.py`
+checks every region in `BANKS`.
+
+- **Knee (`knee-1`).** 19 questions, 20 rules (13 hard stops, 7 weighted). Ten questions are always asked; an injury
+  opens the three Ottawa Knee Rule questions (age 55 or older, fibula-head and kneecap tenderness), and the
+  swelling/redness/fever gateway opens its details. Sources: NHS knee pain (111 list), NHS DVT, Stiell et al. 1995
+  and 1996. An injury alone carries no points; the Ottawa findings after an injury are hard stops. The tenderness
+  items are examiner findings adapted to self-pressing and are not validated as self-assessment. Neurological items
+  are left out until a source is recorded. Cases: `scripts/build_knee_cases.py` (36, danger first).
+
 ## Content version
 
 Older intakes (shoulder-2) fail closed (`INPUT_INVALID`) under shoulder-3 and need a new assessment. Their

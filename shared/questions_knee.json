@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "knee-1",
+  "region": "knee",
+  "label": "draft, awaiting clinician review",
+  "note": "Knee safety questions (gate contract v2, same tiers and fields as questions_shoulder.json). Built from the NHS knee-pain urgent list, the NHS DVT page and the Ottawa Knee Rule (Stiell et al. 1995, validated 1996, https://pubmed.ncbi.nlm.nih.gov/8594242/). The Ottawa tenderness items are examiner findings adapted to self-pressing and are not validated as self-assessment. Neurological items are left out until a source is recorded.",
+  "questions": [
+    {
+      "questionId": "chest",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have chest pressure or tightness now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question; also covers chest pain with a swollen, painful leg (NHS DVT page: call 999). Draft, requires clinician review.",
+      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "breathing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you struggling to breathe or suddenly short of breath now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "Universal question; NHS lists shortness of breath with leg pain and swelling as a 999 sign. Draft, requires clinician review.",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "onset",
+      "type": "choice",
+      "tier": "hardStop",
+      "wording": "How did the knee pain start?",
+      "required": true,
+      "options": [
+        {
+          "value": "gradual",
+          "label": "Gradually"
+        },
+        {
+          "value": "sudden",
+          "label": "Suddenly, without an injury"
+        },
+        {
+          "value": "injury",
+          "label": "After an accident, fall, twist or knock"
+        }
+      ],
+      "prefillFrom": {
+        "questionId": "Q_BASICS_HOW",
+        "map": {
+          "slowly": "gradual",
+          "suddenly": "sudden",
+          "after_injury": "injury"
+        }
+      },
+      "source": "https://pubmed.ncbi.nlm.nih.gov/7574120/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Participants: adults with acute knee injuries",
+      "adaptation": "Asks whether the pain followed an injury, which decides whether the Ottawa Knee Rule questions apply. Carries no points on its own. Draft, requires clinician review.",
+      "clarification": "Choose the option closest to how it began. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "weight_bearing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you unable to take 4 steps on this leg, even with a limp?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get advice from 111 now",
+      "adaptation": "NHS: 'you cannot move your knee or put any weight on it'; the 4-step wording follows the Ottawa Knee Rule (inability to bear weight for four steps). Self-reported, not an examiner finding.",
+      "clarification": "Answer Yes if you cannot take 4 steps on your own, even limping. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "bend",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you unable to bend this knee to a right angle, as when sitting on a chair?",
+      "required": true,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/7574120/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Results: inability to flex to 90 degrees",
+      "adaptation": "Self-reported version of the Ottawa finding 'inability to flex to 90 degrees', which the rule applies after an injury; also matches NHS 'you cannot move your knee'. Draft, requires clinician review.",
+      "clarification": "A right angle is the bend of your knee when you sit on a normal chair. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "mechanical",
+      "type": "choice",
+      "tier": "hardStop",
+      "wording": "Does your knee lock, give way or click painfully?",
+      "required": true,
+      "options": [
+        {
+          "value": "none",
+          "label": "No, or only painless clicking"
+        },
+        {
+          "value": "clicks_painful",
+          "label": "It clicks and the click hurts"
+        },
+        {
+          "value": "gives_way",
+          "label": "It gives way (buckles)"
+        },
+        {
+          "value": "locks",
+          "label": "It gets stuck and I cannot straighten it"
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get advice from 111 now",
+      "adaptation": "NHS: 'your knee locks, gives way or painfully clicks – painless clicking is normal'. Choose the most serious one that applies. Graded draft adaptation, requires clinician review.",
+      "clarification": "Locking means the knee gets stuck and you cannot straighten it. Giving way means it suddenly buckles. Painless clicking counts as No. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        "locks"
+      ]
+    },
+    {
+      "questionId": "shape",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has your knee changed shape?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get advice from 111 now",
+      "adaptation": "NHS: 'your knee is badly swollen or has changed shape'. Draft, requires clinician review.",
+      "clarification": "Changed shape means it looks out of place or a different shape from the other knee. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "ottawa_age",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you 55 years old or older?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/7574120/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Results: age 55 years or older",
+      "adaptation": "Ottawa Knee Rule finding; asked only after an injury, as the rule applies to acute knee injuries. Draft, requires clinician review.",
+      "clarification": "If you are not sure of your age, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "fibula_tender",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Press gently on the bony bump on the outer side of your leg, just below the knee. Is that spot very sore?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/7574120/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Results: tenderness at the head of the fibula",
+      "adaptation": "Self-pressed version of an examiner finding (tenderness at the head of the fibula). Not validated as self-assessment; needs clinician review.",
+      "clarification": "Press gently with two fingers. If it is hard to find or you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "patella_tender",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Press gently on your kneecap. Is the kneecap itself very sore, while the rest of the knee is not?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/7574120/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Results: isolated tenderness of the patella",
+      "adaptation": "Self-pressed version of an examiner finding (isolated tenderness of the patella). Not validated as self-assessment; needs clinician review.",
+      "clarification": "Press gently on the kneecap only. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "inflammation",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Is your knee swollen, red or hot, or do you feel feverish or unwell?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get advice from 111 now",
+      "adaptation": "Opening question for swelling, redness and fever; a Yes or Not sure opens the detail questions. Draft, requires clinician review.",
+      "clarification": "Answer Yes if any one of these applies. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "swelling",
+      "type": "choice",
+      "tier": "hardStop",
+      "wording": "How swollen is your knee?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "Not swollen"
+        },
+        {
+          "value": "mild",
+          "label": "A little swollen"
+        },
+        {
+          "value": "severe",
+          "label": "Badly swollen"
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get advice from 111 now",
+      "adaptation": "Graded answer; only bad swelling is an urgent sign ('your knee is badly swollen'). Draft adaptation, requires clinician review.",
+      "clarification": "Badly swollen means clearly bigger than the other knee. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        "severe"
+      ]
+    },
+    {
+      "questionId": "redness",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Is the skin around your knee red or hot to touch?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get advice from 111 now",
+      "adaptation": "NHS: 'redness or heat around your knee' with a high temperature can be a sign of infection. Draft, requires clinician review.",
+      "clarification": "Compare with the other knee. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "fever",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have a very high temperature, or feel hot, cold or shivery?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get advice from 111 now",
+      "adaptation": "NHS wording ('a very high temperature (or feel hot, cold or shivery)'). Draft, requires clinician review.",
+      "clarification": "If you have not measured it, answer from how you feel. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "infection_risk",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Have you had surgery or an injection in this knee, or do you have diabetes or reduced immunity?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "redness",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.ncbi.nlm.nih.gov/sites/books/NBK538176/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "History and Physical / Epidemiology",
+      "adaptation": "Asked when redness is reported or uncertain, so an unresolved combination rule cannot grant clearance. This completeness policy is not a validated diagnostic rule.",
+      "clarification": "Answer Yes if any one of these applies to you. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "calf",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is your calf or lower leg on this side swollen, throbbing, or red, blue or darker than the other side?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms of DVT; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS DVT symptoms ('throbbing pain in 1 leg', 'swelling in 1 leg', 'red, blue or darkened skin around the painful area'). Draft, requires clinician review.",
+      "clarification": "Compare both legs. Darker skin may be harder to see on brown or black skin. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "pain_score",
+      "type": "number",
+      "tier": "weighted",
+      "wording": "On a scale from 0 to 10, how much does your knee hurt?",
+      "required": true,
+      "min": 0,
+      "max": 10,
+      "unit": "score",
+      "prefillFrom": {
+        "questionId": "Q_BASICS_PAIN_NOW"
+      },
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get advice from 111 now",
+      "adaptation": "NHS: 'your knee is very painful'. Graded score filled from the basics pain score; thresholds are draft software weighting, not validated cutoffs.",
+      "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "duration",
+      "type": "duration",
+      "tier": "context",
+      "wording": "For how many days have you had this pain?",
+      "required": false,
+      "min": 0,
+      "max": 36500,
+      "unit": "days",
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP if",
+      "adaptation": "Context capture only; no diagnostic threshold. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "side",
+      "type": "choice",
+      "tier": "context",
+      "wording": "Which knee is affected?",
+      "required": false,
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    }
+  ]
+}

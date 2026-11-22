@@ -8,6 +8,9 @@ require.extensions['.ts'] = (module, filename) => {
   }).outputText;
   module._compile(source, filename);
 };
-const { evaluate } = require('../src/gate/evaluate.ts');
-const { cases } = require('../../shared/gate_test_cases.json');
-process.stdout.write(JSON.stringify(cases.map((item) => ({ caseId: item.caseId, output: evaluate(item.answers) }))));
+const { evaluate, BANKS } = require('../src/gate/evaluate.ts');
+// Usage: node export-gate.cjs [region]. The shoulder cases keep their original file name.
+const region = process.argv[2] || 'shoulder';
+const file = region === 'shoulder' ? 'gate_test_cases.json' : `gate_test_cases_${region}.json`;
+const { cases } = require(`../../shared/${file}`);
+process.stdout.write(JSON.stringify(cases.map((item) => ({ caseId: item.caseId, output: evaluate(item.answers, BANKS[region]) }))));
