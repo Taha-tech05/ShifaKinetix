@@ -4,6 +4,7 @@
 import { getLanguage } from '../i18n';
 import type { Language } from '../i18n';
 import type { CameraPreset } from '../components/body3d/cameraRig';
+import type { SubRegionId } from '../regions/types';
 import data from '../data/movements_shoulder.json';
 
 type Localized = { en: string; ur: string; roman: string };
@@ -33,6 +34,8 @@ export interface ResistArrow {
 export interface PainZone {
   id: string;
   label: Localized;
+  /** The picker's shoulder sub-regions a tap on the body counts as this zone (placeholder, awaiting clinician review). Without it the zone is chips-only. */
+  subRegions?: SubRegionId[];
   /** Review status, "draft, awaiting clinician review" until a named clinician has checked the zone. */
   review: string;
 }
