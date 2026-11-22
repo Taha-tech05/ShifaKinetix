@@ -17,7 +17,7 @@ export async function readFileChunked(file: File): Promise<ArrayBuffer> {
   try {
     let pos = 0;
     while (pos < size) {
-      const chunk = handle.readBytes(Math.min(CHUNK, size - pos));
+      const chunk = handle.readBytesSync(Math.min(CHUNK, size - pos));
       out.set(chunk, pos);
       pos += chunk.length;
       if (chunk.length === 0) break;

@@ -2,10 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { ComponentRef } from 'react';
 import { BlurTargetView } from 'expo-blur';
 import { StatusBar } from 'expo-status-bar';
 import { AccessibilityInfo, FlatList, I18nManager, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent, View as RNView } from 'react-native';
+import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
@@ -213,7 +214,7 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
         }
         ItemSeparatorComponent={Gap}
         contentContainerStyle={[styles.listContent, { paddingBottom: bottomPad }, chatUi && styles.bottomAnchor]}
-        ListHeaderComponent={chatUi && compact ? <EarlierHandle count={pairs.length} open={earlierOpen} onToggle={() => setEarlierOpen((o) => !o)} /> : null}
+        ListHeaderComponent={chatUi && compact ? <EarlierHandle count={pairs.length} open={earlierOpen} onToggle={() => setEarlierOpen((o) => !o)} /> : undefined}
         keyboardShouldPersistTaps="handled"
         maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
         onLayout={(e: LayoutChangeEvent) => {
@@ -311,7 +312,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
   const [legend, setLegend] = useState(false);
   const sheetRef = useRef<GlassSheetHandle>(null);
   // what the sheet blurs: the body and its background
-  const blurTarget = useRef<RNView>(null);
+  const blurTarget = useRef<ComponentRef<typeof View>>(null);
   const stageRef = useRef<MovementStageHandle>(null);
 
   // the "tap your shoulder" note goes away by itself
