@@ -15,7 +15,7 @@ interface Props {
 
 /**
  * The assistant's orb: a soft gradient disc that wobbles like a liquid drop (it squashes and stretches while it turns), with a second disc and a
- * small glint orbiting inside it. Built only from the app's green theme colours (accent and safe). Only transform is animated (rotate, scale, translate), so it costs nothing next
+ * small glint orbiting inside it. Built only from the same accent colours as the Send button (accentFill/accentFrom, with onAccent for the inner disc and glint), so it matches and stays visible in light and dark mode. Only transform is animated (rotate, scale, translate), so it costs nothing next
  * to the 3D scene. While the assistant is working it moves faster and further. With reduce motion it is a still disc.
  */
 export function AiOrb({ processing = false, size = 40, reduceMotion }: Props) {
@@ -63,15 +63,15 @@ export function AiOrb({ processing = false, size = 40, reduceMotion }: Props) {
       style={{ width: size, height: size }}
     >
       <Animated.View style={[styles.fill, outer]}>
-        <LinearGradient colors={[colors.accentFrom, colors.safe]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ width: size, height: size, borderRadius: size / 2 }} />
+        <LinearGradient colors={[colors.accentFill, colors.accentFrom]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ width: size, height: size, borderRadius: size / 2 }} />
       </Animated.View>
       <View style={styles.center}>
         <Animated.View style={inner}>
-          <LinearGradient colors={[colors.safe, colors.accentFrom]} start={{ x: 0, y: 1 }} end={{ x: 1, y: 0 }} style={{ width: half, height: half, borderRadius: half / 2 }} />
+          <LinearGradient colors={[colors.onAccent, colors.safe]} start={{ x: 0, y: 1 }} end={{ x: 1, y: 0 }} style={{ width: half, height: half, borderRadius: half / 2, opacity: 0.3 }} />
         </Animated.View>
       </View>
       <View style={styles.center}>
-        <Animated.View style={[{ width: dot, height: dot, borderRadius: dot / 2, backgroundColor: colors.glassBorder }, glint]} />
+        <Animated.View style={[{ width: dot, height: dot, borderRadius: dot / 2, backgroundColor: colors.onAccent }, glint]} />
       </View>
     </View>
   );

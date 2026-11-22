@@ -1,10 +1,10 @@
 import { BlurView } from 'expo-blur';
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { ComponentRef, RefObject } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useBlurGuard } from './blur';
 import { useTheme } from './ThemeProvider';
 import { corner } from './theme';
@@ -53,6 +53,8 @@ interface Props {
 }
 
 const HANDLE = 36;
+/** How long the sheet takes to shrink from full screen to its half height when the body appears. */
+export const OPEN_MS = 480;
 
 /**
  * The chat sheet. It is always anchored to the bottom edge: only its HEIGHT changes, so it can never float, move sideways or leave a gap.
@@ -79,6 +81,13 @@ export const GlassSheet = forwardRef<GlassSheetHandle, Props>(function GlassShee
   const h = useSharedValue(fullScreen ? expanded : fit);
   const dragStart = useSharedValue(0);
   const duration = reduceMotion ? 0 : 240;
+  // leaving the full-screen state (red-flag questions -> body): the sheet shrinks slowly and evenly, so the chat is seen compressing
+  const openingUntil = useRef(0);
+  const wasFull = useRef(fullScreen);
+  useEffect(() => {
+    if (wasFull.current && !fullScreen) openingUntil.current = Date.now() + OPEN_MS + 150;
+    wasFull.current = fullScreen;
+  }, [fullScreen]);
 
   useEffect(() => {
     onFitChange?.(fit);
@@ -93,11 +102,12 @@ export const GlassSheet = forwardRef<GlassSheetHandle, Props>(function GlassShee
       const name = snap === 'peek' && !allowPeek ? 'compressed' : snap;
       const target = fullScreen ? expanded : heights[name];
       // eslint-disable-next-line react-hooks/immutability -- shared value: animated on the UI thread
-      h.value = withTiming(target, { duration }, (done) => {
+      const opening = !reduceMotion && Date.now() < openingUntil.current;
+      h.value = withTiming(target, opening ? { duration: OPEN_MS, easing: Easing.inOut(Easing.cubic) } : { duration }, (done) => {
         if (done && onSettle) runOnJS(onSettle)(name, byUser, target);
       });
     },
-    [allowPeek, duration, expanded, fullScreen, h, heights, onSettle],
+    [allowPeek, duration, reduceMotion, expanded, fullScreen, h, heights, onSettle],
   );
   useImperativeHandle(ref, () => ({ snapTo: (snap) => goTo(snap, false) }), [goTo]);
 

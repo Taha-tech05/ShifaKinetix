@@ -1,13 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import Animated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useT } from '../../store/settings';
 import { useScene } from '../../ui/scene';
 import type { ChatDraft } from '../../ui/scene';
 import { useTheme } from '../../ui/ThemeProvider';
 import { MIN_TOUCH, font } from '../../ui/theme';
-import { SEND_MORPH_MS, duration } from '../motion';
+import { SEND_FLY_MS, SEND_FLY_RISE, SEND_MORPH_MS, duration } from '../motion';
 import { useResettableLock } from '../useOnceLock';
 import { chatLog } from '../devLog';
 import { useReduceMotion } from '../useReduceMotion';
@@ -60,11 +60,30 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
   const orbStyle = useAnimatedStyle(() => ({ opacity: 1 - p.value, transform: [{ scale: 1 - 0.2 * p.value }] }));
   const sendStyle = useAnimatedStyle(() => ({ opacity: p.value, transform: [{ scale: 0.8 + 0.2 * p.value }] }));
 
+  // the sent answer lifts out of the box and settles into the chat above it (a ghost copy: the real bubble appears in the list as usual)
+  const [flying, setFlying] = useState<string | null>(null);
+  const fly = useSharedValue(0);
+  const flyStyle = useAnimatedStyle(() => ({
+    opacity: 1 - 0.85 * fly.value,
+    transform: [{ translateY: -SEND_FLY_RISE * fly.value }, { scale: 1 - 0.06 * fly.value }],
+  }));
+  const startFly = (label: string) => {
+    if (reduce || !label.trim()) return;
+    setFlying(label);
+    fly.value = 0;
+    fly.value = withTiming(1, { duration: SEND_FLY_MS, easing: Easing.out(Easing.cubic) }, (done) => {
+      if (done) runOnJS(setFlying)(null);
+    });
+  };
+
   const submit = () => {
     if (processing || !ready) return chatLog('send ignored:', processing ? 'the assistant is still working (processing)' : 'nothing to send');
     if (!lock.take()) return chatLog('send ignored: already sent (double tap)');
-    if (draft) onSendDraft();
-    else {
+    if (draft) {
+      startFly(draft.label);
+      onSendDraft();
+    } else {
+      startFly(text);
       onSendText(text);
       setText('');
     }
@@ -74,6 +93,13 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
   const placeholder = canType ? `${t('chat.writeIn')}…` : `${t('chat.chooseAnswer')}…`;
   return (
     <View style={[styles.row, { minHeight: compact ? 44 : MIN_TOUCH + 8 }]}>
+      {flying ? (
+        <Animated.View pointerEvents="none" style={[styles.ghost, { backgroundColor: colors.accentFill }, flyStyle]}>
+          <Text numberOfLines={2} style={[font.body, { color: colors.onAccent }]}>
+            {flying}
+          </Text>
+        </Animated.View>
+      ) : null}
       {leading}
       <View style={[styles.box, { backgroundColor: colors.sheetFallback, borderColor: colors.lineStrong }]}>
         <TextInput
@@ -116,6 +142,7 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
 }
 
 const styles = StyleSheet.create({
+  ghost: { position: 'absolute', end: MIN_TOUCH + 8, bottom: 0, maxWidth: '75%', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 20, zIndex: 5 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   box: { flex: 1, borderWidth: 1.5, borderRadius: 26, paddingHorizontal: 16, paddingVertical: 2, justifyContent: 'center' },
   input: { maxHeight: 120, paddingVertical: 8 },
