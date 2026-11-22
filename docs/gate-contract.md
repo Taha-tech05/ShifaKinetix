@@ -162,6 +162,16 @@ checks every region in `BANKS`.
   SAFE, the muscles of this region are flagged `visceralMimic` in `narrowing_chest.json` so the app routes them to a
   doctor instead of narrowing them as muscular. Cases: `scripts/build_chest_cases.py` (28).
 
+- **Abdominal wall (`abdomen-1`).** 23 questions, 17 rules (14 hard stops, 3 weighted). Twelve questions are always asked,
+  with three gateways (blood, blocked, pregnant or vaginal bleeding) opening their details. Every NHS stomach-ache 999
+  sign is EMERGENCY (sudden severe pain, vomiting blood, a lot of blood from the bottom or black sticky poo, cannot pee,
+  cannot poo or fart, a rash that does not fade, confusion or pale skin, difficulty breathing). The NHS urgent GP or 111
+  signs (blood in the poo, pregnant, vaginal bleeding, suddenly much worse, diarrhoea or vomiting for days, pain that has
+  moved to the lower right, a lump with pain, a bloated tummy, sickness or fever) are URGENT. Pain that is gradually
+  getting worse or does not go away is 2 points (the appendicitis page says urgent, the stomach-ache page says see a GP;
+  the doctor decides); persistent pain and a lump are 1 point each (a gateway answer can carry points). The abdominal
+  wall muscles are flagged `visceralMimic` in `narrowing_abdomen.json`. Cases: `scripts/build_abdomen_cases.py` (39).
+
 All regions are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
 `mobile/__tests__/gateRegions.test.ts` run the cases and the four safety properties for every region in `BANKS`.
 

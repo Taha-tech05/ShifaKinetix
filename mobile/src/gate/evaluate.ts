@@ -1,5 +1,6 @@
 // Draft, awaiting clinician review. See docs/gate-contract.md (v2, weighted triage with linked questions).
 import gateRules from '../../../shared/gate_rules.json';
+import abdomenRules from '../../../shared/gate_rules_abdomen.json';
 import ankleRules from '../../../shared/gate_rules_ankle.json';
 import chestRules from '../../../shared/gate_rules_chest.json';
 import elbowRules from '../../../shared/gate_rules_elbow.json';
@@ -8,6 +9,7 @@ import kneeRules from '../../../shared/gate_rules_knee.json';
 import lumbarRules from '../../../shared/gate_rules_lumbar.json';
 import neckRules from '../../../shared/gate_rules_neck.json';
 import wristRules from '../../../shared/gate_rules_wrist.json';
+import abdomenQuestions from '../../../shared/questions_abdomen.json';
 import ankleQuestions from '../../../shared/questions_ankle.json';
 import chestQuestions from '../../../shared/questions_chest.json';
 import elbowQuestions from '../../../shared/questions_elbow.json';
@@ -114,6 +116,7 @@ export const BANKS: Record<string, Bank> = {
   elbow: makeBank('elbow', elbowQuestions, elbowRules),
   wrist: makeBank('wrist', wristQuestions, wristRules),
   chest: makeBank('chest', chestQuestions, chestRules),
+  abdomen: makeBank('abdomen', abdomenQuestions, abdomenRules),
 };
 
 // The shoulder bank under its original names, for existing callers.

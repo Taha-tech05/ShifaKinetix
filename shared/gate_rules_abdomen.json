@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "abdomen-1",
+  "region": "abdomen",
+  "label": "draft, awaiting clinician review",
+  "policySource": "docs/gate-contract.md",
+  "note": "Same policy as gate_rules.json. NHS 999 signs are EMERGENCY; NHS urgent GP or 111 signs are URGENT hard stops; pain that is gradually getting worse or does not go away is worth 2; the see-a-GP signs are worth 1. All points need clinician sign-off.",
+  "levels": {
+    "SOON": 2,
+    "URGENT": 4
+  },
+  "rules": [
+    {
+      "ruleId": "E_sudden_severe",
+      "description": "Sudden, severe tummy pain: call emergency help now.",
+      "all": [
+        {
+          "questionId": "sudden_severe",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_breathing",
+      "description": "Struggling to breathe: call emergency help now.",
+      "all": [
+        {
+          "questionId": "breathing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_sepsis_signs",
+      "description": "A rash that does not fade, confusion, or blotchy or pale skin: call emergency help now.",
+      "all": [
+        {
+          "questionId": "sepsis_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_vomit_blood",
+      "description": "Vomiting blood, or green or coffee-ground vomit: call emergency help now.",
+      "all": [
+        {
+          "questionId": "vomit_blood",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_bottom_blood",
+      "description": "A lot of blood from the bottom, or black sticky poo: call emergency help now.",
+      "all": [
+        {
+          "questionId": "bottom_blood",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_cannot_pee",
+      "description": "Cannot pee at all: call emergency help now.",
+      "all": [
+        {
+          "questionId": "cannot_pee",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_cannot_poo_fart",
+      "description": "Cannot poo or fart at all: call emergency help now.",
+      "all": [
+        {
+          "questionId": "cannot_poo_fart",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_blood_in_poo",
+      "description": "Blood in the poo: see a doctor today.",
+      "all": [
+        {
+          "questionId": "blood_in_poo",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_pregnant",
+      "description": "Tummy pain while pregnant: see a doctor today.",
+      "all": [
+        {
+          "questionId": "pregnant",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_vaginal_bleeding",
+      "description": "Unusual vaginal bleeding or discharge with tummy pain: see a doctor today.",
+      "all": [
+        {
+          "questionId": "vaginal_bleeding",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_worse_suddenly",
+      "description": "Tummy pain that has suddenly got much worse: see a doctor today.",
+      "all": [
+        {
+          "questionId": "worse_suddenly",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_moves_lower_right",
+      "description": "Pain that has moved to the lower right of the tummy (possible appendicitis): see a doctor today.",
+      "all": [
+        {
+          "questionId": "moves_lower_right",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/appendicitis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_diarrhoea_vomiting",
+      "description": "Diarrhoea or vomiting that has not gone away after a few days: see a doctor today.",
+      "all": [
+        {
+          "questionId": "diarrhoea_vomiting",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_lump_symptoms",
+      "description": "A lump with pain, a bloated tummy, sickness, constipation, fever or confusion (possible hernia): see a doctor today.",
+      "all": [
+        {
+          "questionId": "lump_symptoms",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/hernia/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_gradually_worse",
+      "description": "Pain that is gradually getting worse or does not go away.",
+      "all": [
+        {
+          "questionId": "gradually_worse",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/conditions/appendicitis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_persists",
+      "description": "Stomach pain, bloating or indigestion that does not go away or keeps coming back.",
+      "all": [
+        {
+          "questionId": "persists",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_lump",
+      "description": "A lump in the tummy.",
+      "all": [
+        {
+          "questionId": "lump",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}
