@@ -264,10 +264,15 @@ function LiveScreenBody() {
   // how likely each muscle is, shown on the body itself: a strong highlight and a High label, down to a dull one with a Low label.
   // Only once there are enough answers for the narrowing to say anything (the same rule the strip used for its bands).
   const levels = useMemo(() => (!showBones && liveState?.bandsVisible ? Object.fromEntries(liveState.candidates.map((c) => [c.muscleId, c.band])) : undefined), [liveState, showBones]);
-  const onPinPick = (r: PickResult) => {
-    const zoneId = zoneForPick(current, side, r);
-    if (zoneId) dispatchPin({ type: 'tap', zoneId, point: r.type === 'selection' ? r.selection.point : null });
-  };
+  // the stage is handed to the scene host only when its key changes, so the tap handler must not capture this render's state: it goes through a ref
+  const pinPickRef = useRef<(r: PickResult) => void>(() => undefined);
+  useEffect(() => {
+    pinPickRef.current = (r: PickResult) => {
+      const zoneId = zoneForPick(current, side, r);
+      if (zoneId) dispatchPin({ type: 'tap', zoneId, point: r.type === 'selection' ? r.selection.point : null });
+    };
+  });
+  const onPinPick = useCallback((r: PickResult) => pinPickRef.current(r), []);
   const pinpoint = pinMode
     ? { focus: { point: jointsFor(sex)[side], zoom: 2.2, yaw: 0 }, markers: [...pin.points, ...(pin.candidate ? [pin.candidate] : [])].flatMap((p) => (p.point ? [p.point] : [])), onPick: onPinPick }
     : undefined;
