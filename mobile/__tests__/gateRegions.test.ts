@@ -3,10 +3,12 @@
 import ankleCases from '../../shared/gate_test_cases_ankle.json';
 import kneeCases from '../../shared/gate_test_cases_knee.json';
 import lumbarCases from '../../shared/gate_test_cases_lumbar.json';
+import neckCases from '../../shared/gate_test_cases_neck.json';
 import { Answer, Bank, BANKS, GateOutput, isAskedQuestion, impliedAnswer, evaluate, SafetyAnswer } from '../src/gate/evaluate';
 
 type Case = (typeof kneeCases.cases)[number];
-const CASES: Record<string, Case[]> = { knee: kneeCases.cases, lumbar: lumbarCases.cases as Case[], ankle: ankleCases.cases as Case[] };
+const CASES: Record<string, Case[]> = { knee: kneeCases.cases, lumbar: lumbarCases.cases as Case[], ankle: ankleCases.cases as Case[],
+  neck: neckCases.cases as Case[] };
 const REGIONS = Object.keys(BANKS).filter((r) => r !== 'shoulder');
 
 test('every region in BANKS has a case file', () => {

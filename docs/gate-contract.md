@@ -118,7 +118,14 @@ checks every region in `BANKS`.
   NHS sprains 999 signs (crack, changed shape, numbness, blue or cold skin) are EMERGENCY; without one, changed shape
   and blue or cold skin are URGENT and numbness is worth 1. Cases: `scripts/build_ankle_cases.py` (32).
 
-All three are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
+- **Neck (`neck-1`).** 17 questions, 14 rules (10 hard stops, 4 weighted). Six questions are always asked. An injury
+  opens the Canadian C-Spine Rule questions (age 65 or older, dangerous accident, tingling in the limbs, unable to turn
+  the head halfway each way), which are URGENT; the low-risk factors of the rule are not used. The illness gateway opens
+  the NHS meningitis 999 signs (stiff neck with light hurting the eyes, non-fading rash, confusion, fever with a very
+  painful headache) as EMERGENCY. The pain score carries no points, because no neck source gives one. Cases:
+  `scripts/build_neck_cases.py` (27).
+
+All regions are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
 `mobile/__tests__/gateRegions.test.ts` run the cases and the four safety properties for every region in `BANKS`.
 
 ## Content version

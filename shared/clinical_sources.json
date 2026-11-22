@@ -91,6 +91,24 @@
       "title": "Stiell et al. (1993) Decision rules for the use of radiography in acute ankle injuries: refinement and prospective validation. JAMA 269(9):1127-32",
       "use": "Refinement and validation of the Ottawa Ankle Rules (sensitivity 1.0 for malleolar and midfoot fractures).",
       "limitation": "Validated for physician use in adults with acute ankle injury, not for self-report."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "title": "Stiell et al. (2001) The Canadian C-spine rule for radiography in alert and stable trauma patients. JAMA 286(15):1841-8, doi:10.1001/jama.286.15.1841",
+      "use": "High-risk factors after a neck injury (age 65 or older, dangerous mechanism, paresthesias in extremities) and the 45-degree rotation step.",
+      "limitation": "Derived for physicians assessing alert, stable trauma patients in the ED; the low-risk factors are not used and the rotation step is self-tried, not validated as self-assessment."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/meningitis/",
+      "title": "NHS: Meningitis",
+      "use": "999 signs used in the neck bank: stiff neck with eyes that cannot bear bright light, a non-fading rash, confusion or very sleepy, fever with a very painful headache. Checked 2026-11-18; page last reviewed 12 June 2026.",
+      "limitation": "Referral only; adult wording only (the baby and child list is not used)."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/neck-pain/",
+      "title": "NHS: Neck pain",
+      "use": "See-a-GP signs (pins and needles or a cold arm; painkillers not working). Checked 2026-11-18; page last reviewed 27 April 2023, past its stated review date of 27 April 2026.",
+      "limitation": "The page has no urgent or 999 list; re-check when it is reviewed."
     }
   ]
 }
