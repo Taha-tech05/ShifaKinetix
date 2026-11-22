@@ -264,8 +264,33 @@ function LiveScreenBody() {
   // how likely each muscle is, shown on the body itself: a strong highlight and a High label, down to a dull one with a Low label.
   // Only once there are enough answers for the narrowing to say anything (the same rule the strip used for its bands).
   const levels = useMemo(() => (!showBones && liveState?.bandsVisible ? Object.fromEntries(liveState.candidates.map((c) => [c.muscleId, c.band])) : undefined), [liveState, showBones]);
-  // the stage is handed to the scene host only when its key changes, so the tap handler must not capture this render's state: it goes through a ref
   const pinPickRef = useRef<(r: PickResult) => void>(() => undefined);
+  /** After "Where?": remember the zones (UI-side only), then save the SAME movement answer as without this step. */
+  const finishWithAnswer = (answer: PainZoneAnswer) => {
+    if (whereSaved.current) return; // a second tap on Done saves nothing more
+    whereSaved.current = true;
+    const feelIds = pendingFeel ?? ['pain'];
+    recordPainZones(current.id, answer);
+    setPendingFeel(null);
+    void answerMovement(feelFromIds(feelIds), feelIds.join('+'));
+  };
+  const finishWhere = (ids: string[] | null) => finishWithAnswer(painZoneAnswer(ids));
+  /** One step of the pointing: the pure state machine decides; when it finishes (Done, or "I cannot point to it" = unknown) the answer is saved. */
+  const dispatchPin = (action: PinAction) => {
+    const next = pinReduce(pin, action);
+    if (next === pin) return;
+    setPin(next);
+    setPinVersion((v) => v + 1);
+    const answer = pinAnswer(next);
+    if (answer) finishWithAnswer(answer);
+  };
+  useEffect(() => {
+    pinPickRef.current = (r: PickResult) => {
+      const zoneId = zoneForPick(current, side, r);
+      if (zoneId) dispatchPin({ type: 'tap', zoneId, point: r.type === 'selection' ? r.selection.point : null });
+    };
+  });
+  // the stage is handed to the scene host only when its key changes, so the tap handler must not capture this render's state: it goes through a ref
   const onPinPick = useCallback((r: PickResult) => pinPickRef.current(r), []);
   const pinpoint = pinMode
     ? { focus: { point: jointsFor(sex)[side], zoom: 2.2, yaw: 0 }, markers: [...pin.points, ...(pin.candidate ? [pin.candidate] : [])].flatMap((p) => (p.point ? [p.point] : [])), onPick: onPinPick }
@@ -297,30 +322,6 @@ function LiveScreenBody() {
   const feelLive = onMove && phase === 'feel' ? movementFeelLive({ id: current.id, name: localized(current.name) }, { title: t('movement.feelTitle'), noPain: t('movement.noPain'), pain: t('movement.pain'), weak: t('movement.weak'), couldNot: t('movement.couldNot') }) : null;
   const whereLive = onMove && phase === 'where' && !pinMode && current.pain_zones?.length ? painZoneLive({ id: current.id, name: localized(current.name) }, current.pain_zones.map((z) => ({ id: z.id, label: localized(z.label) })), t('movement.whereTitle'), { label: t('followUp.placeholderTag') }) : null;
   /** After "Where?": remember the zones (UI-side only; Not sure and Skip = unknown), then save the SAME movement answer as without this step. */
-  const finishWithAnswer = (answer: PainZoneAnswer) => {
-    if (whereSaved.current) return; // a second tap on Done saves nothing more
-    whereSaved.current = true;
-    const feelIds = pendingFeel ?? ['pain'];
-    recordPainZones(current.id, answer);
-    setPendingFeel(null);
-    void answerMovement(feelFromIds(feelIds), feelIds.join('+'));
-  };
-  const finishWhere = (ids: string[] | null) => finishWithAnswer(painZoneAnswer(ids));
-  /** One step of the pointing: the pure state machine decides; when it finishes (Done, or "I cannot point to it" = unknown) the answer is saved. */
-  const dispatchPin = (action: PinAction) => {
-    const next = pinReduce(pin, action);
-    if (next === pin) return;
-    setPin(next);
-    setPinVersion((v) => v + 1);
-    const answer = pinAnswer(next);
-    if (answer) finishWithAnswer(answer);
-  };
-  useEffect(() => {
-    pinPickRef.current = (r: PickResult) => {
-      const zoneId = zoneForPick(current, side, r);
-      if (zoneId) dispatchPin({ type: 'tap', zoneId, point: r.type === 'selection' ? r.selection.point : null });
-    };
-  });
   const zoneLabel = (id: string) => (id === elsewhereId(current.region) ? t('movement.whereElsewhere') : localized(current.pain_zones?.find((z) => z.id === id)?.label ?? { en: id, ur: id, roman: id }));
   const pinLive = onMove && pinMode
     ? painPinLive(
