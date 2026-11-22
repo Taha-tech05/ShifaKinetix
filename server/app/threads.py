@@ -34,6 +34,9 @@ def _iso(value: datetime | None) -> str | None:
     return (value if value.tzinfo else value.replace(tzinfo=UTC)).astimezone(UTC).isoformat()
 
 
+iso = _iso  # public name for other modules
+
+
 # ---------------------------------------------------------------- threads and messages
 
 
