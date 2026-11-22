@@ -578,6 +578,7 @@ def test_safe_gate_runs_are_logged_too(api, patient, doctor):
 def test_history_tables_reject_update_and_delete(api, patient, doctor, table, statement):
     safe_case(api, patient)
     api.get("/intakes/intake-1/doctor-report", headers=doctor)
+    api.post("/intakes/intake-1/chat", json={"text": "I have chest pain"}, headers=patient)  # fills chat_messages, reply_drafts
     engine = api.app.state.engine
     with engine.connect() as c:
         before = c.execute(text(f"SELECT COUNT(*) FROM {table}")).scalar()
