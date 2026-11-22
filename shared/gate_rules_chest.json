@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "chest-1",
+  "region": "chest",
+  "label": "draft, awaiting clinician review",
+  "policySource": "docs/gate-contract.md",
+  "note": "Same policy as gate_rules.json. Every NHS 999 chest sign is an EMERGENCY hard stop; unexplained pain that has not gone away and a chest-infection sign are worth 2; the NHS see-a-GP signs and the shingles sign are worth 1. All points need clinician sign-off.",
+  "levels": {
+    "SOON": 2,
+    "URGENT": 4
+  },
+  "rules": [
+    {
+      "ruleId": "E_sudden_pressure",
+      "description": "Sudden chest pain or discomfort that does not go away: call emergency help now.",
+      "all": [
+        {
+          "questionId": "sudden_pressure",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_spreads",
+      "description": "Chest pain that spreads to the arm, neck, jaw, stomach or back: call emergency help now.",
+      "all": [
+        {
+          "questionId": "spreads",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_sweaty_sick",
+      "description": "Chest pain with sweating, sickness, light-headedness or shortness of breath: call emergency help now.",
+      "all": [
+        {
+          "questionId": "sweaty_sick",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_breathing",
+      "description": "Chest pain with difficulty breathing: call emergency help now.",
+      "all": [
+        {
+          "questionId": "breathing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_pe_signs",
+      "description": "Chest pain with a fast heartbeat or coughing up blood: call emergency help now.",
+      "all": [
+        {
+          "questionId": "pe_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_tearing",
+      "description": "Sudden tearing chest or back pain with breathlessness or problems walking, seeing or speaking: call emergency help now.",
+      "all": [
+        {
+          "questionId": "tearing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_persistent",
+      "description": "Unexplained chest pain that has not gone away.",
+      "all": [
+        {
+          "questionId": "persistent",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_chest_infection",
+      "description": "Coughing up yellow or green mucus, or a high temperature, with chest pain.",
+      "all": [
+        {
+          "questionId": "chest_infection",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_comes_goes",
+      "description": "Chest pain that comes and goes.",
+      "all": [
+        {
+          "questionId": "comes_goes",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_worried",
+      "description": "Chest pain that goes away quickly but you are still worried.",
+      "all": [
+        {
+          "questionId": "worried",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_rash",
+      "description": "Tingling skin or a blistering rash with chest pain.",
+      "all": [
+        {
+          "questionId": "rash",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

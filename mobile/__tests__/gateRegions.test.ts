@@ -2,6 +2,7 @@
 // Adding a region to BANKS (and its case file below) adds it here. Draft, awaiting clinician review.
 import ankleCases from '../../shared/gate_test_cases_ankle.json';
 import elbowCases from '../../shared/gate_test_cases_elbow.json';
+import chestCases from '../../shared/gate_test_cases_chest.json';
 import hipCases from '../../shared/gate_test_cases_hip.json';
 import kneeCases from '../../shared/gate_test_cases_knee.json';
 import lumbarCases from '../../shared/gate_test_cases_lumbar.json';
@@ -14,7 +15,8 @@ const CASES: Record<string, Case[]> = { knee: kneeCases.cases, lumbar: lumbarCas
   neck: neckCases.cases as Case[],
   hip: hipCases.cases as Case[],
   elbow: elbowCases.cases as Case[],
-  wrist: wristCases.cases as Case[] };
+  wrist: wristCases.cases as Case[],
+  chest: chestCases.cases as Case[] };
 const REGIONS = Object.keys(BANKS).filter((r) => r !== 'shoulder');
 
 test('every region in BANKS has a case file', () => {

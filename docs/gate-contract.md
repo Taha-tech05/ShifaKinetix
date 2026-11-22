@@ -153,6 +153,15 @@ checks every region in `BANKS`.
   urgent GP or 111 signs and pain or difficulty moving after a fall are worth 2; the NHS see-a-GP signs are worth 1.
   Cases: `scripts/build_wrist_cases.py` (37).
 
+- **Chest wall (`chest-1`).** 14 questions, 11 rules (6 hard stops, 5 weighted). Eleven questions are always asked.
+  Chest pain can come from the heart or lungs, so this is the strictest bank: every NHS 999 sign is EMERGENCY (sudden
+  pain or discomfort that does not go away, pain spreading to the arm, neck, jaw, stomach or back, sweating, sickness,
+  light-headedness or shortness of breath, difficulty breathing, a fast heartbeat or coughing up blood, sudden tearing
+  pain with breathlessness or problems walking, seeing or speaking). Unexplained pain that has not gone away and
+  chest-infection signs are worth 2; the NHS see-a-GP signs and a blistering rash are worth 1. Even when the gate is
+  SAFE, the muscles of this region are flagged `visceralMimic` in `narrowing_chest.json` so the app routes them to a
+  doctor instead of narrowing them as muscular. Cases: `scripts/build_chest_cases.py` (28).
+
 All regions are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
 `mobile/__tests__/gateRegions.test.ts` run the cases and the four safety properties for every region in `BANKS`.
 

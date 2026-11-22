@@ -48,6 +48,7 @@ every question and movement are in a labelled cluster.
 | Hip and groin | 12 | 6 | 15 | iliopsoas, lateral rotators (piriformis and deep rotators), adductor longus and brevis |
 | Elbow | 12 | 6 | 14 | wrist flexors (three), extensor carpi radialis longus and ulnaris |
 | Wrist and hand | 12 | 6 | 16 | wrist flexors (FCR and palmaris longus), thumb extensors |
+| Chest wall | 10 | 6 | 8 | internal and innermost intercostals |
 
 Neck: semispinalis capitis is not in the 3D model and levator scapulae has no OpenStax action, so both are left out.
 
@@ -56,5 +57,13 @@ Hip: the OpenStax table gives gluteus minimus the adductors' wording ('brings th
 Elbow: the model has only the lateral head of the triceps, so the triceps record names only that head. The OpenStax supinator figure description contradicts its body text; the body text is used.
 
 Wrist and hand: the abductor pollicis longus and the adductor pollicis are left out because the model stores them under unclear names ('adductor pollicis longus', 'transverse head of adductor pollicis brevis'). The thenar muscles, the hypothenar muscles and the two interossei groups are each one record that lists several model structures.
+
+Chest wall (visceral mimics): the diaphragm, the three intercostal groups and the pectoralis major and minor are flagged
+`visceralMimic: true` with `routeToDoctor: true` and a `visceralReason`, because chest pain can come from the heart or
+lungs and the NHS says unexplained chest pain that does not go away always needs medical advice. The loaders must show
+"see a doctor" for these muscles and never list them as muscle candidates. The serratus anterior and subclavius are not
+flagged; a clinician should confirm that. The diaphragm is a single midline structure, so its `structureIds` use the same
+name for left and right. The internal intercostal muscles have no mesh in the model (only a membrane plane), so their
+`structureIds` are empty. The transversus thoracis is left out because OpenStax gives it no action.
 
 Server and phone loaders for these files are not written yet (Saud and Taha); the shoulder code is unchanged.
