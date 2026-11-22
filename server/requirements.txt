@@ -1,9 +1,14 @@
-fastapi
-uvicorn
-pytest
-ruff
-httpx
-langgraph
-groq
-sqlalchemy
-psycopg[binary]
+# Direct dependencies, pinned to the exact versions CI resolves on Python 3.11 (the version CI and Docker use).
+# requirements.lock lists every package, direct and indirect, for a fully reproducible install.
+# To upgrade: change a version here, regenerate requirements.lock (see docs/migrations.md, "Dependencies"),
+# then run ruff and pytest on Python 3.11 before opening a PR.
+fastapi==0.165.0
+uvicorn==0.54.0
+pytest==9.2.0
+ruff==0.17.6
+httpx==0.28.1
+langgraph==1.2.24
+groq==1.7.0
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+alembic==1.20.1
