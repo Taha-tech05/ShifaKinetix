@@ -1,4 +1,4 @@
-"""Checks the Mode B movement zones, expected zones and self-perform safety notes (knee, ankle, lumbar).
+"""Checks the Mode B movement zones, the zone data for the scorer and self-perform safety notes (knee, ankle, lumbar).
 
 Draft by Person A, awaiting clinician review. Synthetic checks only; the zone lists are proposals for the doctor.
 """
@@ -37,26 +37,57 @@ def test_the_same_zone_id_always_has_the_same_label(doc):
             assert seen.setdefault(z["id"], z["label"]) == z["label"], z["id"]
 
 
-def test_expected_zones_belong_to_the_movement_and_exist_when_pain_is_expected(doc):
-    zones = {mv["id"]: {z["id"] for z in mv["painZones"]} for mv in doc["movements"]}
+def _pain():
+    return json.loads((SHARED_DIR / "muscle_pain_zones.json").read_text(encoding="utf-8"))
+
+
+def test_every_offered_zone_is_in_the_regions_closed_list_with_the_same_label(doc):
+    closed = json.loads((SHARED_DIR / f"pain_zones_{doc['region']}.json").read_text(encoding="utf-8"))
+    labels = {z["id"]: z["label"] for z in closed["zones"]}
+    assert len(labels) == len(closed["zones"])
+    assert closed["maxZones"] >= max(len(mv["painZones"]) for mv in doc["movements"])
+    for mv in doc["movements"]:
+        for z in mv["painZones"]:
+            assert labels[z["id"]] == z["label"], z["id"]
+    for t in doc.get("nerveTests", []):
+        for z in t.get("painZones", []):
+            assert labels[z["id"]] == z["label"], z["id"]
+    assert all(i.startswith(doc["region"] + ".") for i in labels)
+
+
+def test_muscle_pain_zones_has_one_section_per_region_and_keeps_the_shoulder_alone():
+    data = _pain()
+    assert data["muscles"] == {}  # the shoulder: still empty until the doctor fills it in
+    assert set(data["regions"]) == set(REGIONS)
+    assert data["scoring"] == {"step": 0.02, "cap": 0.05}
+
+
+def test_each_regions_muscles_and_zones_exist_and_are_real_locations(doc):
+    section = _pain()["regions"][doc["region"]]
+    closed = {z["id"] for z in json.loads((SHARED_DIR / section["zoneList"]).read_text(encoding="utf-8"))["zones"]}
+    assert section["label"] == LABEL and section["source"].strip()
+    assert set(section["muscles"]) == {m["id"] for m in doc["muscles"]}
+    for muscle, zones in section["muscles"].items():
+        assert zones and set(zones) <= closed, muscle
+        assert not any(z.endswith((".elsewhere", ".spreads")) for z in zones), muscle  # never a typical zone
+
+
+def test_a_typical_zone_is_offered_by_at_least_one_movement_the_muscle_expects_pain_in(doc):
+    section = _pain()["regions"][doc["region"]]["muscles"]
+    offered = {mid: {z["id"] for z in mv["painZones"]} for mid, mv in ((mv["id"], mv) for mv in doc["movements"])}
     for m in doc["muscles"]:
-        assert set(m["profile"]) == set(zones), m["id"]
-        for mid, entry in m["profile"].items():
-            assert set(entry["expectedZones"]) <= zones[mid], (m["id"], mid)
-            assert bool(entry["expectedZones"]) == entry["expect"], (m["id"], mid)
+        expecting = [mid for mid, entry in m["profile"].items() if entry["expect"]]
+        if expecting:  # a muscle no movement expects pain in (for example the knee's tensor fasciae latae) has nothing to reach
+            assert set(section[m["id"]]) & set().union(*(offered[mid] for mid in expecting)), m["id"]
 
 
-def test_expected_zones_never_include_the_elsewhere_or_spreads_zone(doc):
-    for m in doc["muscles"]:
-        for entry in m["profile"].values():
-            assert not any(z.endswith((".elsewhere", ".spreads")) for z in entry["expectedZones"]), m["id"]
+def test_the_bonus_cap_stays_below_every_regions_cluster_margin(doc):
+    assert _pain()["scoring"]["cap"] < doc["scoring"]["clusterMargin"]
 
 
-def test_every_zone_and_expected_location_names_a_source(doc):
+def test_every_zone_names_a_source(doc):
     for mv in doc["movements"]:
         assert all(z["source"].strip() for z in mv["painZones"]), mv["id"]
-    for m in doc["muscles"]:
-        assert m["expectedZonesSource"].strip(), m["id"]
 
 
 def test_knee_and_lumbar_movements_offer_a_spreads_zone():
@@ -75,10 +106,8 @@ def test_the_new_fields_are_optional_and_nothing_else_changes_without_them():
                 mv.pop(k)
             assert {"id", "description", "positiveWhen", "source", "label"} <= set(mv)
         for m in d["muscles"]:
-            m.pop("expectedZonesSource")
             for entry in m["profile"].values():
-                entry.pop("expectedZones")
-                assert set(entry) == {"expect", "w"}
+                assert set(entry) == {"expect", "w"}  # the narrowing files carry no zone data of their own
 
 
 def test_every_movement_has_a_safety_note_and_a_proposal(doc):
