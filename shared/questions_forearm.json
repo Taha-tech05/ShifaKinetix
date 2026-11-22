@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "forearm-1",
+  "region": "forearm",
+  "label": "draft, awaiting clinician review",
+  "note": "Forearm safety questions (gate contract v2). There is no NHS forearm page, so this bank applies the NHS elbow-and-arm pain page (arm pain: 999 chest sign, 111 and A&E signs) and the Leicestershire elbow leaflet urgent GP or 111 signs to the forearm. This is an adaptation for the clinician to confirm. Pain or difficulty moving after an injury and both-elbow stiffness are elbow-specific and were left out.",
+  "questions": [
+    {
+      "questionId": "chest",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have chest pressure, heaviness or squeezing now?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999",
+      "adaptation": "NHS 999 sign: arm pain that 'has come on suddenly and it occurs with pressure, heaviness or squeezing across your chest' (a possible heart attack). Draft, requires clinician review.",
+      "clarification": "Chest pressure means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "breathing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you struggling to breathe or suddenly short of breath now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "onset",
+      "type": "choice",
+      "tier": "hardStop",
+      "wording": "How did the forearm pain start?",
+      "required": true,
+      "options": [
+        {
+          "value": "gradual",
+          "label": "Gradually, or after overuse"
+        },
+        {
+          "value": "sudden",
+          "label": "Suddenly, without an injury"
+        },
+        {
+          "value": "injury",
+          "label": "After a fall or injury"
+        }
+      ],
+      "prefillFrom": {
+        "questionId": "Q_BASICS_HOW",
+        "map": {
+          "slowly": "gradual",
+          "suddenly": "sudden",
+          "after_injury": "injury"
+        }
+      },
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Go to an urgent treatment centre or A&E",
+      "adaptation": "Asks whether the pain followed an injury, which decides whether the injury questions apply. Carries no points on its own. Draft, requires clinician review.",
+      "clarification": "Choose the option closest to how it began. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "snap_shape",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did you hear a snapping noise when you were injured, or has your forearm changed shape or look out of place?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Go to an urgent treatment centre or A&E",
+      "adaptation": "NHS: 'you've injured your forearm and you heard a snapping noise or your forearm has changed shape'; the Leicestershire Partnership NHS Trust leaflet adds 'a visible deformity of the forearm'. Draft, requires clinician review. Applied to the forearm from the arm-pain and elbow sources; the Leicestershire leaflet for the elbow is the nearest published source, flagged for the clinician.",
+      "clarification": "Compare with the other arm. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "exertion_pain",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Does your forearm hurt when you exercise or walk, and does the pain go away when you rest?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111",
+      "adaptation": "NHS 111 sign: arm that 'hurts when you exercise but the pain goes away when you rest' (it can be a heart problem). Draft, requires clinician review.",
+      "clarification": "Answer Yes if the pain comes on with effort and eases when you stop. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "severe_move",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is the pain in your forearm severe, and is it difficult to move?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Go to an urgent treatment centre or A&E",
+      "adaptation": "NHS urgent treatment centre or A&E sign: 'you have severe pain in your forearm and it's difficult to move'. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if both apply. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "numb_arm",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Does your forearm tingle or feel numb, or have you suddenly lost strength or feeling in it?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Go to an urgent treatment centre or A&E",
+      "adaptation": "NHS: 'your forearm tingles or feels numb'; the Leicestershire leaflet adds 'a sudden loss of power or sensation affecting the arm'. Draft, requires clinician review.",
+      "clarification": "Answer Yes for any tingling, numbness or sudden weakness. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "inflammation",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Is your forearm swollen, red or hot, or do you feel feverish, shivery or unwell, or have night sweats, loss of appetite or weight loss?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111",
+      "adaptation": "Opening question for the NHS and Leicestershire infection and general-illness signs; a Yes or Not sure opens them. Draft, requires clinician review.",
+      "clarification": "Answer Yes if any one applies. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "swelling_fever",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is your forearm swollen, and do you have a very high temperature or feel hot, cold or shivery?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111",
+      "adaptation": "NHS 111 sign: arm 'is swollen and you have a very high temperature, or feel hot, cold or shivery'; the Leicestershire leaflet (A&E) lists 'a significant swelling, redness or heat around the forearm with a fever'. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if both apply. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "systemic",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you feel unwell, or have a loss of appetite, unexplained weight loss or night sweats?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire leaflet: forearm pain combined with 'feeling unwell', 'a loss of appetite', 'fever', 'unexplained weight loss' or 'night sweats' is a reason to contact your GP or call 111 urgently. Draft, requires clinician review. Applied to the forearm from the arm-pain and elbow sources; the Leicestershire leaflet for the elbow is the nearest published source, flagged for the clinician.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "history_serious",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have you ever had cancer, HIV, TB (tuberculosis) or inflammatory arthritis?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire leaflet: urgent GP or 111 for 'new, unexplained forearm pain with a history of' cancer, HIV, TB or inflammatory arthritis. Draft, requires clinician review. Applied to the forearm from the arm-pain and elbow sources; the Leicestershire leaflet for the elbow is the nearest published source, flagged for the clinician.",
+      "clarification": "Answer Yes if a doctor has ever told you that you had any of these. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "weeks",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Has the pain lasted more than a few weeks without getting better?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign: 'forearm pain does not go away after a few weeks'. Draft, requires clinician review. Applied to the forearm from the arm-pain and elbow sources; the Leicestershire leaflet for the elbow is the nearest published source, flagged for the clinician.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "pain_score",
+      "type": "number",
+      "tier": "context",
+      "wording": "On a scale from 0 to 10, how much does your forearm hurt?",
+      "required": false,
+      "min": 0,
+      "max": 10,
+      "unit": "score",
+      "prefillFrom": {
+        "questionId": "Q_BASICS_PAIN_NOW"
+      },
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context only: the NHS pages give no forearm pain-level cutoff apart from 'severe and difficult to move', so the score carries no points.",
+      "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "duration",
+      "type": "duration",
+      "tier": "context",
+      "wording": "For how many days have you had this pain?",
+      "required": false,
+      "min": 0,
+      "max": 36500,
+      "unit": "days",
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "side",
+      "type": "choice",
+      "tier": "context",
+      "wording": "Which forearm is affected?",
+      "required": false,
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    }
+  ]
+}

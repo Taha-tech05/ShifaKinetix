@@ -217,6 +217,12 @@
       "title": "NHS: Appendicitis",
       "use": "999 signs (severe abdominal pain; confusion, blotchy or paler skin or difficulty breathing, possible sepsis) and urgent signs (pain gradually getting worse or not going away; pain that moves to the lower right). Checked 2026-11-21; page last reviewed 9 August 2024.",
       "limitation": "The post-operative wound signs on the page are not used."
+    },
+    {
+      "url": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "title": "Leicestershire Partnership NHS Trust: Leg pain (thigh and calf), CHS MSK 19",
+      "use": "Calf and leg A&E signs (sudden swelling, redness, heat and pain in the calf; severe pain after an injury; cannot put any weight on the leg; new bladder, bowel, saddle-area or sexual symptoms in the last 4 weeks) and urgent GP or 111 signs (worsening leg weakness; history of cancer, HIV, TB or inflammatory arthritis; feeling unwell, fever, weight loss or night sweats). Checked 2026-11-21.",
+      "limitation": "Patient leaflet, not a validated questionnaire. The NHS has no leg-pain page (404). Points and levels are software policy awaiting clinician review."
     }
   ]
 }

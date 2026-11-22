@@ -1,0 +1,779 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "calf-narrowing-1",
+  "region": "calf",
+  "label": "draft, awaiting clinician review",
+  "note": "Demo only, not for real patients. Output is 'muscles that may be involved', never a diagnosis. Expected answers follow the muscle actions quoted from OpenStax Anatomy and Physiology 2e (section 11.6) and textbook location; weights and thresholds are engineering choices, not clinical measurements. The movements are self-administered adaptations of manual muscle tests and are not validated. Referral zones (Travell and Simons) are left empty until entered with the clinician. 'Not sure' adds no evidence and never counts as No. Urdu and Roman Urdu wording is Taha's translation task.",
+  "scoring": {
+    "minConfidence": 0.4,
+    "clusterMargin": 0.1,
+    "maxCandidates": 3
+  },
+  "questions": [
+    {
+      "questionId": "Q_CF_BACK",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in the fleshy back of your calf?"
+      },
+      "supports": [
+        "gastrocnemius",
+        "soleus"
+      ],
+      "basis": "location: back of the calf (superficial posterior compartment)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CF_DEEP",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Does the pain feel deep inside the calf rather than just under the skin?"
+      },
+      "supports": [
+        "soleus",
+        "tibialis_posterior",
+        "flexor_digitorum_longus",
+        "flexor_hallucis_longus",
+        "fibularis_brevis"
+      ],
+      "basis": "location: deep posterior and lateral compartment",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CF_INNER",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the inner side of your lower leg?"
+      },
+      "supports": [
+        "tibialis_posterior",
+        "flexor_digitorum_longus",
+        "flexor_hallucis_longus"
+      ],
+      "basis": "location: inner (medial) side",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CF_OUTER",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the outer side of your lower leg?"
+      },
+      "supports": [
+        "fibularis_longus",
+        "fibularis_brevis"
+      ],
+      "basis": "location: outer (lateral) side",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CF_KNEE",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly just behind the knee?"
+      },
+      "supports": [
+        "gastrocnemius",
+        "popliteus"
+      ],
+      "basis": "location: back of the knee",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CF_TIPTOE",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you rise up on your toes?"
+      },
+      "supports": [
+        "gastrocnemius",
+        "soleus",
+        "tibialis_posterior",
+        "flexor_digitorum_longus",
+        "fibularis_longus",
+        "fibularis_brevis"
+      ],
+      "basis": "action: lowers the sole of the foot to the ground",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CF_STRAIGHT",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Does rising on your toes hurt more with your knee straight than with your knee bent?"
+      },
+      "supports": [
+        "gastrocnemius"
+      ],
+      "basis": "the gastrocnemius also acts at the knee; the soleus does not",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CF_TOES_CURL",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you curl your toes down?"
+      },
+      "supports": [
+        "flexor_digitorum_longus",
+        "flexor_hallucis_longus"
+      ],
+      "basis": "action: flexes the toes / flexes the big toe",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CF_SOLE_OUT",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn the sole of your foot outward?"
+      },
+      "supports": [
+        "fibularis_longus",
+        "fibularis_brevis"
+      ],
+      "basis": "action: bends the inside of the foot downward(s)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CF_SOLE_IN",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn the sole of your foot inward?"
+      },
+      "supports": [
+        "flexor_digitorum_longus"
+      ],
+      "basis": "action: bends the inside of the foot upward",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CF_KNEE_TWIST",
+      "order": 11,
+      "type": "yesno",
+      "text": {
+        "en": "With your knee bent, does it hurt behind the knee when you turn your lower leg?"
+      },
+      "supports": [
+        "popliteus"
+      ],
+      "basis": "action: assists in rotation of the leg at the knee",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "movements": [
+    {
+      "id": "raise_knee_straight",
+      "description": "Hold a wall and rise up on your toes with your knees straight, then lower slowly.",
+      "positiveWhen": [
+        "painful",
+        "weak",
+        "unableToDo"
+      ],
+      "adaptation": "Adapted plantarflexion with the knee straight (gastrocnemius and the other plantarflexors).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "raise_knee_bent",
+      "description": "Sit with your knees bent and lift your heels off the floor, then lower slowly.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted plantarflexion with the knee bent (soleus and the deep plantarflexors; gastrocnemius slack).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "toe_curl",
+      "description": "Sit and curl your toes down against the floor, then lift them up.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted toe flexion (flexor digitorum longus, flexor hallucis longus).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "sole_out",
+      "description": "Sit and turn the sole of your foot outward against gentle pressure from your hand.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted resisted eversion (fibularis longus and brevis).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "sole_in",
+      "description": "Sit and turn the sole of your foot inward against gentle pressure from your hand.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted resisted inversion (flexor digitorum longus).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "knee_twist",
+      "description": "Sit with your knee bent and turn your foot and lower leg slowly in and out at the knee.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted rotation of the leg at the knee (popliteus).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "muscles": [
+    {
+      "id": "gastrocnemius",
+      "name": "Gastrocnemius (medial and lateral heads)",
+      "subRegion": "back",
+      "depth": "superficial",
+      "action": "The gastrocnemius lowers the sole of the foot to the ground, as when foot-tapping or jumping; it also assists in moving the back of the lower legs up and back toward the buttocks.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Calf strain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_CF_BACK": "yes",
+        "Q_CF_DEEP": "no",
+        "Q_CF_INNER": "no",
+        "Q_CF_OUTER": "no",
+        "Q_CF_KNEE": "yes",
+        "Q_CF_TIPTOE": "yes",
+        "Q_CF_STRAIGHT": "yes",
+        "Q_CF_TOES_CURL": "no",
+        "Q_CF_SOLE_OUT": "no",
+        "Q_CF_SOLE_IN": "no",
+        "Q_CF_KNEE_TWIST": "no"
+      },
+      "profile": {
+        "raise_knee_straight": {
+          "expect": true,
+          "w": 2
+        },
+        "raise_knee_bent": {
+          "expect": false,
+          "w": 1
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_out": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_twist": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "medial_head_of_gastrocnemius_right",
+          "lateral_head_of_gastrocnemius_right"
+        ],
+        "left": [
+          "medial_head_of_gastrocnemius_left",
+          "lateral_head_of_gastrocnemius_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "soleus",
+      "name": "Soleus",
+      "subRegion": "back",
+      "depth": "deep",
+      "action": "The soleus lowers the sole of the foot the ground, as when foot-tapping or jumping; it also maintains posture while walking.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Calf strain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_CF_BACK": "yes",
+        "Q_CF_DEEP": "yes",
+        "Q_CF_INNER": "no",
+        "Q_CF_OUTER": "no",
+        "Q_CF_KNEE": "no",
+        "Q_CF_TIPTOE": "yes",
+        "Q_CF_STRAIGHT": "no",
+        "Q_CF_TOES_CURL": "no",
+        "Q_CF_SOLE_OUT": "no",
+        "Q_CF_SOLE_IN": "no",
+        "Q_CF_KNEE_TWIST": "no"
+      },
+      "profile": {
+        "raise_knee_straight": {
+          "expect": true,
+          "w": 2
+        },
+        "raise_knee_bent": {
+          "expect": true,
+          "w": 2
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_out": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_twist": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "soleus_muscle_right"
+        ],
+        "left": [
+          "soleus_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "tibialis_posterior",
+      "name": "Tibialis posterior",
+      "subRegion": "inner",
+      "depth": "deep",
+      "action": "The tibialis posterior lowers the sole of the foot to the ground, as when foot-tapping or jumping.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Calf strain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_CF_BACK": "no",
+        "Q_CF_DEEP": "yes",
+        "Q_CF_INNER": "yes",
+        "Q_CF_OUTER": "no",
+        "Q_CF_KNEE": "no",
+        "Q_CF_TIPTOE": "yes",
+        "Q_CF_STRAIGHT": "no",
+        "Q_CF_TOES_CURL": "no",
+        "Q_CF_SOLE_OUT": "no",
+        "Q_CF_SOLE_IN": "no",
+        "Q_CF_KNEE_TWIST": "no"
+      },
+      "profile": {
+        "raise_knee_straight": {
+          "expect": true,
+          "w": 2
+        },
+        "raise_knee_bent": {
+          "expect": true,
+          "w": 2
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_out": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_twist": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "tibialis_posterior_muscle_right"
+        ],
+        "left": [
+          "tibialis_posterior_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "flexor_digitorum_longus",
+      "name": "Flexor digitorum longus",
+      "subRegion": "inner",
+      "depth": "deep",
+      "action": "The flexor digitorum longus lowers the sole of the foot to the ground, as when foot-tapping or jumping; it also bends the inside of the foot upward and flexes the toes.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Calf strain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_CF_BACK": "no",
+        "Q_CF_DEEP": "yes",
+        "Q_CF_INNER": "yes",
+        "Q_CF_OUTER": "no",
+        "Q_CF_KNEE": "no",
+        "Q_CF_TIPTOE": "yes",
+        "Q_CF_STRAIGHT": "no",
+        "Q_CF_TOES_CURL": "yes",
+        "Q_CF_SOLE_OUT": "no",
+        "Q_CF_SOLE_IN": "yes",
+        "Q_CF_KNEE_TWIST": "no"
+      },
+      "profile": {
+        "raise_knee_straight": {
+          "expect": true,
+          "w": 2
+        },
+        "raise_knee_bent": {
+          "expect": true,
+          "w": 2
+        },
+        "toe_curl": {
+          "expect": true,
+          "w": 2
+        },
+        "sole_out": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in": {
+          "expect": true,
+          "w": 2
+        },
+        "knee_twist": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "flexor_digitorum_longus_right"
+        ],
+        "left": [
+          "flexor_digitorum_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "flexor_hallucis_longus",
+      "name": "Flexor hallucis longus",
+      "subRegion": "inner",
+      "depth": "deep",
+      "action": "The flexor hallicis longus flexes the big toe.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Calf strain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_CF_BACK": "no",
+        "Q_CF_DEEP": "yes",
+        "Q_CF_INNER": "yes",
+        "Q_CF_OUTER": "no",
+        "Q_CF_KNEE": "no",
+        "Q_CF_TIPTOE": "no",
+        "Q_CF_STRAIGHT": "no",
+        "Q_CF_TOES_CURL": "yes",
+        "Q_CF_SOLE_OUT": "no",
+        "Q_CF_SOLE_IN": "no",
+        "Q_CF_KNEE_TWIST": "no"
+      },
+      "profile": {
+        "raise_knee_straight": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_knee_bent": {
+          "expect": false,
+          "w": 1
+        },
+        "toe_curl": {
+          "expect": true,
+          "w": 2
+        },
+        "sole_out": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_twist": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "flexor_hallucis_longus_right"
+        ],
+        "left": [
+          "flexor_hallucis_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "fibularis_longus",
+      "name": "Fibularis (peroneus) longus",
+      "subRegion": "outer",
+      "depth": "superficial",
+      "action": "The fibularis longus lowers the sole of the foot to the ground, as when foot-tapping or jumping; it also bends the inside of the foot downwards.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Calf strain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_CF_BACK": "no",
+        "Q_CF_DEEP": "no",
+        "Q_CF_INNER": "no",
+        "Q_CF_OUTER": "yes",
+        "Q_CF_KNEE": "no",
+        "Q_CF_TIPTOE": "yes",
+        "Q_CF_STRAIGHT": "no",
+        "Q_CF_TOES_CURL": "no",
+        "Q_CF_SOLE_OUT": "yes",
+        "Q_CF_SOLE_IN": "no",
+        "Q_CF_KNEE_TWIST": "no"
+      },
+      "profile": {
+        "raise_knee_straight": {
+          "expect": true,
+          "w": 2
+        },
+        "raise_knee_bent": {
+          "expect": true,
+          "w": 2
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_out": {
+          "expect": true,
+          "w": 2
+        },
+        "sole_in": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_twist": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "fibularis_longus_right"
+        ],
+        "left": [
+          "fibularis_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "fibularis_brevis",
+      "name": "Fibularis (peroneus) brevis",
+      "subRegion": "outer",
+      "depth": "deep",
+      "action": "The fibularis (peroneus) brevis lowers the side of the foot to the ground, as when foot-tapping or jumping; it also bends the inside of the foot downward.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Calf strain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_CF_BACK": "no",
+        "Q_CF_DEEP": "yes",
+        "Q_CF_INNER": "no",
+        "Q_CF_OUTER": "yes",
+        "Q_CF_KNEE": "no",
+        "Q_CF_TIPTOE": "yes",
+        "Q_CF_STRAIGHT": "no",
+        "Q_CF_TOES_CURL": "no",
+        "Q_CF_SOLE_OUT": "yes",
+        "Q_CF_SOLE_IN": "no",
+        "Q_CF_KNEE_TWIST": "no"
+      },
+      "profile": {
+        "raise_knee_straight": {
+          "expect": true,
+          "w": 2
+        },
+        "raise_knee_bent": {
+          "expect": true,
+          "w": 2
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_out": {
+          "expect": true,
+          "w": 2
+        },
+        "sole_in": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_twist": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "fibularis_brevis_right"
+        ],
+        "left": [
+          "fibularis_brevis_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "popliteus",
+      "name": "Popliteus",
+      "subRegion": "behind_knee",
+      "depth": "deep",
+      "action": "The popliteus moves the back of the lower legs up and back toward the buttocks; it also assists in rotation of the leg at the knee and thigh.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Calf strain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_CF_BACK": "no",
+        "Q_CF_DEEP": "no",
+        "Q_CF_INNER": "no",
+        "Q_CF_OUTER": "no",
+        "Q_CF_KNEE": "yes",
+        "Q_CF_TIPTOE": "no",
+        "Q_CF_STRAIGHT": "no",
+        "Q_CF_TOES_CURL": "no",
+        "Q_CF_SOLE_OUT": "no",
+        "Q_CF_SOLE_IN": "no",
+        "Q_CF_KNEE_TWIST": "yes"
+      },
+      "profile": {
+        "raise_knee_straight": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_knee_bent": {
+          "expect": false,
+          "w": 1
+        },
+        "toe_curl": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_out": {
+          "expect": false,
+          "w": 1
+        },
+        "sole_in": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_twist": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "popliteus_muscle_right"
+        ],
+        "left": [
+          "popliteus_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "fibularis_group",
+      "members": [
+        "fibularis_longus",
+        "fibularis_brevis"
+      ],
+      "reason": "Same actions in OpenStax (lower the sole or side of the foot, bend the inside of the foot downward) and the same outer location.",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}
