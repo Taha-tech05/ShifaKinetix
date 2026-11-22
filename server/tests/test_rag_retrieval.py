@@ -212,3 +212,23 @@ def test_a_marker_for_an_unretrieved_chunk_is_reported(retrieved):
     assert [p.chunk_id for p in problems] == ["sp:acl:0", "ghost"]
     assert check_markers("See [[sp:rc:0]].", retrieved) == []
     assert check_markers("No markers at all.", retrieved) == []
+
+
+# ---------------------------------------------------------------- building the local file from a MedRAG-style JSONL
+
+def test_the_build_step_keeps_only_chunks_of_the_region_and_the_command_works(tmp_path, capsys):
+    import json as _json
+    source = tmp_path / "in.jsonl"
+    records = [
+        {"id": "a:1", "title": "Rotator cuff tear", "content": "Supraspinatus tear causes shoulder pain with overhead lifting."},
+        {"id": "a:2", "title": "Malaria", "content": "Plasmodium causes fever and chills in tropical regions."},
+        {"id": "a:3", "title": "ACL injury", "content": "The anterior cruciate ligament tears with a pivoting knee twist."},
+    ]
+    source.write_text(chr(10).join(_json.dumps(r) for r in records) + chr(10), encoding="utf-8")
+    out = tmp_path / "out.jsonl"
+    assert retrieval.build_region_file(source, out, "shoulder") == (3, 1)
+    assert [c.chunk_id for c in retrieval.load_chunks_jsonl(out)] == ["a:1"]
+    assert retrieval.main(["build", str(source), str(out), "shoulder"]) == 0
+    assert retrieval.main(["search", str(out), "shoulder", "overhead", "lifting"]) == 0
+    assert "a:1" in capsys.readouterr().out
+    assert retrieval.main([]) == 2

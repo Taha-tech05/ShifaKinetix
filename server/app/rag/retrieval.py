@@ -224,3 +224,53 @@ def check_markers(text: str, retrieved: Iterable[Passage]) -> list[CitationProbl
 def attribution_for(passages: Iterable[Passage]) -> list[str]:
     """The credit lines to show beside any retrieved text, one per source, in a stable order."""
     return sorted({p.attribution for p in passages if p.attribution})
+
+
+# ---------------------------------------------------------------- building the local chunk file
+
+
+def build_region_file(source_jsonl: Path, out_path: Path, region: str, source: str = "statpearls") -> tuple[int, int]:
+    """(records read, chunks kept): tag each record of a local MedRAG-style JSONL with `region` and keep those that match.
+
+    Uses the same MSK and region keyword filter as the rest of the pipeline. The output stays on this machine.
+    """
+    # imported here: loading the keyword lists is slow
+    from app.rag.msk_filter import MskClassifier
+
+    classifier = MskClassifier(region, only_region=False)
+    kept: list[Chunk] = []
+    read = 0
+    with Path(source_jsonl).open(encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            read += 1
+            rec = json.loads(line)
+            title = rec.get("title", "")
+            text = rec.get("content") or rec.get("contents") or ""
+            if classifier.classify(f"{title} {text}").region == region:
+                kept.append(Chunk(str(rec.get("id", title)), text, source, title, region))
+    return read, save_chunks_jsonl(kept, out_path)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """python -m app.rag.retrieval build <source.jsonl> <out.jsonl> <region>   |   search <chunks.jsonl> <region> <query...>"""
+    import sys
+
+    args = list(sys.argv[1:] if argv is None else argv)
+    if len(args) == 4 and args[0] == "build":
+        read, kept = build_region_file(Path(args[1]), Path(args[2]), args[3])
+        print(f"read {read} records, kept {kept} {args[3]} chunks -> {args[2]} (keep this file out of git)")
+        return 0
+    if len(args) >= 4 and args[0] == "search":
+        index = BM25Index(load_chunks_jsonl(Path(args[1])))
+        for p in index.search(" ".join(args[3:]), args[2]):
+            print(f"{p.score:7.2f}  {p.chunk_id}  {p.title}")
+            print(f"         {p.text[:160]}")
+        return 0
+    print(main.__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

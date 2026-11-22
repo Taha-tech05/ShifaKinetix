@@ -99,3 +99,13 @@ In simple words: when the doctor-side write-up quotes a book, code checks the qu
 - **BM25 now, pgvector later.** The index is lexical and needs no new dependency. A pgvector store can replace it behind the same `search(query, region, k)` interface once the database and embedding model are chosen.
 
 Not wired into the write-up yet: connecting retrieval to `writeup.py` is a separate change, because it alters what the doctor sees.
+
+### Try it (local only)
+
+```
+python -m app.rag.retrieval build statpearls_msk.jsonl statpearls_shoulder_chunks.jsonl shoulder
+python -m app.rag.retrieval search statpearls_shoulder_chunks.jsonl shoulder painful arc test
+set RAG_CHUNKS_PATH=statpearls_shoulder_chunks.jsonl     (PowerShell: $env:RAG_CHUNKS_PATH = "...")
+```
+
+On the real MSK extract (12,883 records) the shoulder filter keeps 2,402 chunks. "painful arc test" returns the Shoulder Impingement chapter first; a knee query on the shoulder index returns nothing. The output files stay out of git (CC BY-NC-ND).
