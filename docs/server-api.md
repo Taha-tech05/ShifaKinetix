@@ -511,3 +511,18 @@ sync (waits for the answer-format agreement); migrations for the three new table
 | Real login, hosted URL, doctor-to-patient assignment | Not implemented |
 | Old-version (`shoulder-1`) event handling | 409 today; archive option to agree with A |
 | One narrowing for the patient: app's live bank or the server's | Not agreed; needs B and C |
+
+## Reference text in the doctor report (`evidence`)
+
+Draft, awaiting clinician review. Doctor-only: `GET /intakes/{id}/doctor-report` gains an `evidence` field; the patient report never has it.
+
+```
+"evidence": {"label": "...", "attribution": ["StatPearls ... CC BY-NC-ND 4.0 ..."],
+             "items": [{"conditionId": "...", "passages": [{"chunkId", "title", "source", "quote"}]}]}
+```
+
+- **Code only, no model.** For each of the first 3 ranked conditions, the server searches the StatPearls chunks of the intake's own region (`shoulder_right_top` -> `shoulder`) and copies one sentence word for word. The write-up model never sees or changes it.
+- **Every quote is checked** by `retrieval.check_citations` against the chunk it came from; one that does not hold is dropped, not shown.
+- **The ranking is untouched.** Evidence follows the ranking's order and never changes it or the write-up (a test compares the whole report with and without it).
+- **No corpus, no problem:** with `RAG_CHUNKS_PATH` unset, `evidence.items` is `[]`. When the gate is not SAFE, `evidence` is `null`, like the rest of the downstream output.
+- The credit line (CC BY-NC-ND: credit the source, quote, never reword) travels with the text and must be shown wherever it is shown.

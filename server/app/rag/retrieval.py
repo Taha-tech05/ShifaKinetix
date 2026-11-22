@@ -52,7 +52,7 @@ def tokenize(text: str) -> list[str]:
     return [t for t in _TOKEN.findall(_fold(text)) if t not in _STOPWORDS]
 
 
-def _words(text: str) -> list[str]:
+def words(text: str) -> list[str]:
     """Words for quote matching: folded, punctuation ignored, so line breaks and spacing do not matter."""
     return _TOKEN.findall(_fold(text))
 
@@ -192,14 +192,14 @@ def check_citations(citations: Iterable[Citation], retrieved: Iterable[Passage])
     problems: list[CitationProblem] = []
     for citation in citations:
         passage = by_id.get(citation.chunk_id)
-        quote = _words(citation.quote)
+        quote = words(citation.quote)
         if passage is None:
             problems.append(CitationProblem(citation.chunk_id, "not_retrieved"))
         elif not quote:
             problems.append(CitationProblem(citation.chunk_id, "empty_quote"))
         elif len(quote) < MIN_QUOTE_WORDS:
             problems.append(CitationProblem(citation.chunk_id, "quote_too_short"))
-        elif not _contains_words(_words(passage.text), quote):
+        elif not _contains_words(words(passage.text), quote):
             problems.append(CitationProblem(citation.chunk_id, "quote_not_verbatim"))
     return problems
 
