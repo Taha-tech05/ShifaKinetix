@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "label": "draft, awaiting clinician review",
+  "note": "PLACEHOLDER zone list so the server pipeline can be tested. Taha owns this file and replaces it with the ids from the 3D model. Closed list: the server drops any painZones id that is not here. Demo only, not for real patients.",
+  "source": "PLACEHOLDER, Taha will replace with the 3D model zone ids",
+  "maxZones": 5,
+  "zones": [
+    { "id": "front_shoulder", "label": "front of the shoulder" },
+    { "id": "side_shoulder", "label": "side of the shoulder" },
+    { "id": "back_shoulder", "label": "back of the shoulder" },
+    { "id": "shoulder_blade", "label": "shoulder blade" },
+    { "id": "upper_arm", "label": "upper arm" },
+    { "id": "neck_side", "label": "side of the neck" }
+  ]
+}

@@ -8,7 +8,7 @@ import { useTheme } from './ThemeProvider';
 import { font } from './theme';
 
 /** The small "ShifaKinetix" avatar and name above a bot message, so bot and patient are told apart by more than colour. */
-function BotLabel() {
+export function BotLabel() {
   const { colors } = useTheme();
   return (
     <View style={styles.botLabel}>
@@ -43,14 +43,28 @@ export function BotBubble({ children, tone = 'normal', label }: { children: Reac
 }
 
 /** The patient's answer: right-aligned solid accent bubble, with a small check so it reads as "you" without relying on colour. */
-export function UserBubble({ text }: { text: string }) {
+export function UserBubble({ text, avatar = false }: { text: string; avatar?: boolean }) {
   const { colors } = useTheme();
   return (
-    <View style={styles.userRow}>
-      <View style={[styles.bubble, styles.userBubble, { backgroundColor: colors.accentFill, borderColor: colors.accentFill, flexDirection: 'row', alignItems: 'center' }]}>
-        <Ionicons name="checkmark-circle" size={18} color={colors.onAccent} />
-        <Text style={[font.body, { color: colors.onAccent, fontWeight: '700', flexShrink: 1 }]}>{text}</Text>
+    <View style={[styles.userRow, avatar && styles.userRowAvatar]}>
+      {/* the tick sits inline in the one Text: a row with a shrinking Text made Android cut the second word off ("After an") */}
+      <View style={[styles.bubble, styles.userBubble, { backgroundColor: colors.accentFill, borderColor: colors.accentFill }]}>
+        <Text style={[font.body, { color: colors.onAccent, fontWeight: '700' }]}>
+          <Ionicons name="checkmark-circle" size={18} color={colors.onAccent} />
+          {` ${text}`}
+        </Text>
       </View>
+      {avatar ? <UserAvatar /> : null}
+    </View>
+  );
+}
+
+/** The patient's avatar, at the end of their message: a plain person disc in theme colours. */
+export function UserAvatar() {
+  const { colors } = useTheme();
+  return (
+    <View style={[styles.userAvatar, { backgroundColor: colors.controlFill, borderColor: colors.lineStrong }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <Ionicons name="person" size={16} color={colors.text} />
     </View>
   );
 }
@@ -104,6 +118,8 @@ export function ChipRow({ children }: { children: React.ReactNode }) {
 const styles = StyleSheet.create({
   botRow: { flexDirection: 'row', justifyContent: 'flex-start' },
   userRow: { flexDirection: 'row', justifyContent: 'flex-end' },
+  userRowAvatar: { alignItems: 'flex-end', gap: 8 },
+  userAvatar: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   bubble: { maxWidth: '88%', borderRadius: 22, borderWidth: 1, paddingHorizontal: 16, paddingVertical: 12, gap: 6 },
   botLabel: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   avatar: { width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },

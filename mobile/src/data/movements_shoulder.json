@@ -6,10 +6,73 @@
   "conventions": "elevation: angle of the upper arm from the model's rest pose, positive = up, negative = backward. plane: direction of elevation, 0 = side, 90 = forward, 30 = scapular plane. rotation: about the long axis of the upper arm, positive = external. elbow: flexion, 0 = straight. t: fraction of the loop. Hold = two frames with equal values.",
   "scapulaRule": "scapula = (elevation - 30) / 3 above 30 degrees, else 0",
   "defaultLoopSeconds": 6,
+  "painZonesNote": "Placeholder pain zones (plain surface locations; subRegions are the picker's shoulder sub-regions that a tap on the body resolves to), the same for every shoulder movement for now. TODO: a clinician decides the zones per movement. Urdu and Roman Urdu are machine-written and need a native speaker. Adding or changing a zone needs data only.",
   "movements": [
     {
       "id": "sideways_raise",
       "order": 1,
+      "pain_zones": [
+        {
+          "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
+          "label": {
+            "en": "Front of the shoulder",
+            "ur": "کندھے کا اگلا حصہ",
+            "roman": "Kandhe ka agla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
+          "label": {
+            "en": "Side of the shoulder",
+            "ur": "کندھے کا پہلو",
+            "roman": "Kandhe ka pehlu"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
+          "label": {
+            "en": "Top of the shoulder",
+            "ur": "کندھے کا اوپری حصہ",
+            "roman": "Kandhe ka upri hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
+          "label": {
+            "en": "Back of the shoulder",
+            "ur": "کندھے کا پچھلا حصہ",
+            "roman": "Kandhe ka pichla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
+          "label": {
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        }
+      ],
       "region": "shoulder",
       "name": {
         "en": "Raise your arm sideways",
@@ -106,6 +169,68 @@
     {
       "id": "forward_raise",
       "order": 2,
+      "pain_zones": [
+        {
+          "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
+          "label": {
+            "en": "Front of the shoulder",
+            "ur": "کندھے کا اگلا حصہ",
+            "roman": "Kandhe ka agla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
+          "label": {
+            "en": "Side of the shoulder",
+            "ur": "کندھے کا پہلو",
+            "roman": "Kandhe ka pehlu"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
+          "label": {
+            "en": "Top of the shoulder",
+            "ur": "کندھے کا اوپری حصہ",
+            "roman": "Kandhe ka upri hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
+          "label": {
+            "en": "Back of the shoulder",
+            "ur": "کندھے کا پچھلا حصہ",
+            "roman": "Kandhe ka pichla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
+          "label": {
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        }
+      ],
       "region": "shoulder",
       "name": {
         "en": "Raise your arm forward",
@@ -199,6 +324,68 @@
     {
       "id": "can_position_hold",
       "order": 3,
+      "pain_zones": [
+        {
+          "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
+          "label": {
+            "en": "Front of the shoulder",
+            "ur": "کندھے کا اگلا حصہ",
+            "roman": "Kandhe ka agla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
+          "label": {
+            "en": "Side of the shoulder",
+            "ur": "کندھے کا پہلو",
+            "roman": "Kandhe ka pehlu"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
+          "label": {
+            "en": "Top of the shoulder",
+            "ur": "کندھے کا اوپری حصہ",
+            "roman": "Kandhe ka upri hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
+          "label": {
+            "en": "Back of the shoulder",
+            "ur": "کندھے کا پچھلا حصہ",
+            "roman": "Kandhe ka pichla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
+          "label": {
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        }
+      ],
       "region": "shoulder",
       "name": {
         "en": "Hold your arm in the can position",
@@ -299,6 +486,68 @@
     {
       "id": "outward_push_elbow_at_side",
       "order": 4,
+      "pain_zones": [
+        {
+          "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
+          "label": {
+            "en": "Front of the shoulder",
+            "ur": "کندھے کا اگلا حصہ",
+            "roman": "Kandhe ka agla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
+          "label": {
+            "en": "Side of the shoulder",
+            "ur": "کندھے کا پہلو",
+            "roman": "Kandhe ka pehlu"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
+          "label": {
+            "en": "Top of the shoulder",
+            "ur": "کندھے کا اوپری حصہ",
+            "roman": "Kandhe ka upri hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
+          "label": {
+            "en": "Back of the shoulder",
+            "ur": "کندھے کا پچھلا حصہ",
+            "roman": "Kandhe ka pichla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
+          "label": {
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        }
+      ],
       "region": "shoulder",
       "name": {
         "en": "Push outward with your elbow at your side",
@@ -409,6 +658,68 @@
     {
       "id": "belly_press",
       "order": 5,
+      "pain_zones": [
+        {
+          "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
+          "label": {
+            "en": "Front of the shoulder",
+            "ur": "کندھے کا اگلا حصہ",
+            "roman": "Kandhe ka agla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
+          "label": {
+            "en": "Side of the shoulder",
+            "ur": "کندھے کا پہلو",
+            "roman": "Kandhe ka pehlu"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
+          "label": {
+            "en": "Top of the shoulder",
+            "ur": "کندھے کا اوپری حصہ",
+            "roman": "Kandhe ka upri hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
+          "label": {
+            "en": "Back of the shoulder",
+            "ur": "کندھے کا پچھلا حصہ",
+            "roman": "Kandhe ka pichla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
+          "label": {
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        }
+      ],
       "region": "shoulder",
       "name": {
         "en": "Press your hand into your belly",
@@ -517,6 +828,68 @@
     {
       "id": "hand_behind_back",
       "order": 6,
+      "pain_zones": [
+        {
+          "id": "front_shoulder",
+          "subRegions": [
+            "front"
+          ],
+          "label": {
+            "en": "Front of the shoulder",
+            "ur": "کندھے کا اگلا حصہ",
+            "roman": "Kandhe ka agla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "side_shoulder",
+          "subRegions": [
+            "side"
+          ],
+          "label": {
+            "en": "Side of the shoulder",
+            "ur": "کندھے کا پہلو",
+            "roman": "Kandhe ka pehlu"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "top_shoulder",
+          "subRegions": [
+            "top"
+          ],
+          "label": {
+            "en": "Top of the shoulder",
+            "ur": "کندھے کا اوپری حصہ",
+            "roman": "Kandhe ka upri hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "back_shoulder",
+          "subRegions": [
+            "back"
+          ],
+          "label": {
+            "en": "Back of the shoulder",
+            "ur": "کندھے کا پچھلا حصہ",
+            "roman": "Kandhe ka pichla hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        },
+        {
+          "id": "shoulder_blade",
+          "subRegions": [
+            "scapular"
+          ],
+          "label": {
+            "en": "Shoulder blade area",
+            "ur": "کندھے کے بلیڈ کا حصہ",
+            "roman": "Kandhe ke blade ka hissa"
+          },
+          "review": "draft, awaiting clinician review"
+        }
+      ],
       "region": "shoulder",
       "name": {
         "en": "Reach your hand behind your back",
