@@ -86,3 +86,26 @@ The script reads the archive directly (nothing is unpacked to disk), cuts each a
 - MedRAG textbooks: https://huggingface.co/datasets/MedRAG/textbooks
 - DDXPlus (CC-BY): https://github.com/mila-iqia/ddxplus
 - GBD low back pain, Pakistan: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12553505/
+
+## Retrieval and citation checking (`server/app/rag/retrieval.py`)
+
+In simple words: when the doctor-side write-up quotes a book, code checks the quote. The model never gets to invent a source.
+
+- **Region-scoped.** `search(query, region)` only returns chunks of that one region (a shoulder question can never get a knee chunk). A chunk with no region is never indexed.
+- **Only allowed sources.** The index refuses anything that is not a licence-confirmed retrieval source (textbooks, DDXPlus and the GBD priors are refused).
+- **Attribution travels with the text.** Every passage carries its source credit (StatPearls is CC BY-NC-ND: credit it, quote it word for word, never reword it).
+- **Citations are checked by code.** `check_citations` accepts a citation only if (1) its chunk id was retrieved for that question and (2) its quote appears word for word in that chunk (case, punctuation and spacing ignored; quotes under 4 words prove nothing). An invented id, a paraphrase, or a quote from a chunk that was not retrieved is reported. `check_markers` does the same for `[[chunk-id]]` markers in a write-up.
+- **Local corpus only.** The chunk file is read from the path in `RAG_CHUNKS_PATH` and is never committed. With no file configured, retrieval is simply absent (no error).
+- **BM25 now, pgvector later.** The index is lexical and needs no new dependency. A pgvector store can replace it behind the same `search(query, region, k)` interface once the database and embedding model are chosen.
+
+Not wired into the write-up yet: connecting retrieval to `writeup.py` is a separate change, because it alters what the doctor sees.
+
+### Try it (local only)
+
+```
+python -m app.rag.retrieval build statpearls_msk.jsonl statpearls_shoulder_chunks.jsonl shoulder
+python -m app.rag.retrieval search statpearls_shoulder_chunks.jsonl shoulder painful arc test
+set RAG_CHUNKS_PATH=statpearls_shoulder_chunks.jsonl     (PowerShell: $env:RAG_CHUNKS_PATH = "...")
+```
+
+On the real MSK extract (12,883 records) the shoulder filter keeps 2,402 chunks. "painful arc test" returns the Shoulder Impingement chapter first; a knee query on the shoulder index returns nothing. The output files stay out of git (CC BY-NC-ND).
