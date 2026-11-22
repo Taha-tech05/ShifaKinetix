@@ -413,6 +413,32 @@ period. That needs a documented exception to the append-only rule.
 negated phrases ("no chest pain") on purpose, because an extra safety check is better than a missed red flag.
 The phrase list is a starter set; Zaid extends it, and Taha's TypeScript detector must read the same file.
 
+## Follow-up check-in (Saud)
+
+Draft, awaiting clinician review. Demo only, not for real patients. Code: `app/checkin.py`. Zaid wrote no spec, so
+this design is Saud's and needs Zaid and the doctor to confirm it.
+
+The patient says **better / same / worse** and re-answers the fixed safety questions. There is **no second safety
+path**: each answer goes into the same answer store as `/sync/answers`, and the gate that runs is the same
+`run_gate` (audit cause `check_in`). A free-text note is read by the same phrase detector as chat; a danger in it is
+saved as a danger answer, written last, so it wins over an explicit "no". A `RED_FLAG` escalates the chat thread once,
+exactly as chat does (fixed referral text, AI draft for the doctor).
+
+| Method and path | Who | Purpose |
+| --- | --- | --- |
+| `POST /intakes/{id}/check-in` `{checkInId, status, answers[], note?}` | patient (owner) | Returns `{status: stored or duplicate, gate{verdict,level}, escalated, threadStatus, message, askAgain[]}`. `askAgain` lists the always-asked hard-stop questions not answered in this check-in, so the app asks them. 422 for a bad status, a non-canonical or invalid answer, a repeated question, more than 30 answers or a note over 1000 characters. 409 if `checkInId` is reused with different content. |
+| `GET /intakes/{id}/check-ins` | owner or doctor | Every check-in, oldest first. A doctor's read is recorded. |
+
+- **Idempotent:** the app chooses `checkInId`; a retry returns the same result and stores nothing twice.
+- **A calm check-in does not close an escalation.** A thread only moves forward; the doctor decides. The gate result can
+  be `SAFE` again while the thread stays `escalated`.
+- **Replies are fixed sentences**, filtered like all patient text.
+- Table `check_ins` is append-only, like the audit log.
+
+**Decisions for Zaid and the doctor** (the server enforces none of them yet): when a check-in is offered and how
+often; whether "worse" with a calm gate should alert a doctor (today it tells the patient to talk to one and shows in
+the doctor's check-in list); which questions to re-ask (today the always-asked hard stops: chest, breathing, unable).
+
 ## Implemented and not implemented
 
 | Item from the request | State |
@@ -430,6 +456,7 @@ The phrase list is a starter set; Zaid extends it, and Taha's TypeScript detecto
 | Append-only audit and history | Implemented on the server; app-side history upload proposed |
 | Patient chat with the gate on every message, auto-escalation, no new AI content once escalated | Implemented |
 | Doctor thread: history kept, SOAP-style AI draft, doctor edit and approve | Implemented |
+| Follow-up check-in that re-runs the same gate | Implemented; timing and alert rules to agree with Zaid |
 | Real login, hosted URL, doctor-to-patient assignment | Not implemented |
 | Old-version (`shoulder-1`) event handling | 409 today; archive option to agree with A |
 | One narrowing for the patient: app's live bank or the server's | Not agreed; needs B and C |

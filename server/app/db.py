@@ -31,7 +31,7 @@ from sqlalchemy import (
 )
 
 DEFAULT_URL = f"sqlite:///{Path(__file__).resolve().parents[1] / 'shifakinetix.db'}"
-APPEND_ONLY = ("audit_log", "answer_events", "context_events", "doctor_actions", "chat_messages", "reply_drafts")
+APPEND_ONLY = ("audit_log", "answer_events", "context_events", "doctor_actions", "chat_messages", "reply_drafts", "check_ins")
 
 metadata = MetaData()
 
@@ -147,6 +147,21 @@ reply_drafts = Table(
     Column("reply_text", Text, nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     UniqueConstraint("intake_id", "version", name="reply_drafts_version"),
+)
+
+
+# One row per follow-up check-in ("how are you now?"). Its answers go to answer_events like any other answer.
+check_ins = Table(
+    "check_ins", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("intake_id", String(200), ForeignKey("intakes.id"), nullable=False, index=True),
+    Column("client_id", String(100), nullable=False),  # chosen by the app; makes a retry idempotent
+    Column("status", String(10), nullable=False),  # better | same | worse
+    Column("note", Text, nullable=False, server_default=""),  # the patient's raw words: personal data
+    Column("request_hash", String(64), nullable=False),
+    Column("gate_verdict", String(20), nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    UniqueConstraint("intake_id", "client_id", name="check_ins_client_id"),
 )
 
 
