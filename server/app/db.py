@@ -13,9 +13,11 @@ import os
 from pathlib import Path
 
 from sqlalchemy import (
+    Boolean,
     Column,
     DateTime,
     Engine,
+    Float,
     ForeignKey,
     Integer,
     MetaData,
@@ -31,7 +33,8 @@ from sqlalchemy import (
 )
 
 DEFAULT_URL = f"sqlite:///{Path(__file__).resolve().parents[1] / 'shifakinetix.db'}"
-APPEND_ONLY = ("audit_log", "answer_events", "context_events", "doctor_actions", "chat_messages", "reply_drafts", "check_ins")
+APPEND_ONLY = ("audit_log", "answer_events", "context_events", "doctor_actions", "chat_messages", "reply_drafts", "check_ins",
+               "answer_matches", "answer_match_confirmations")
 
 metadata = MetaData()
 
@@ -162,6 +165,47 @@ check_ins = Table(
     Column("gate_verdict", String(20), nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     UniqueConstraint("intake_id", "client_id", name="check_ins_client_id"),
+)
+
+
+# One row per write-in the matcher read. Append-only. The patient's raw words are NOT here (only a hash and the
+# length): they live in free_text_store, which can be deleted on schedule.
+answer_matches = Table(
+    "answer_matches", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("intake_id", String(200), ForeignKey("intakes.id"), nullable=False, index=True),
+    Column("question_id", String(200), nullable=False),
+    Column("text_sha256", String(64), nullable=False),
+    Column("text_length", Integer, nullable=False),
+    Column("lang", String(10), nullable=False),
+    Column("option_id", String(100), nullable=True),  # the matched option, or null for "unknown"
+    Column("confidence", Float, nullable=False),
+    Column("needs_confirm", Boolean, nullable=False),
+    Column("red_flag_hit", Boolean, nullable=False),
+    Column("result", String(10), nullable=False),  # matched | unknown
+    Column("reason", String(60), nullable=False),  # why: phrase_detector, model, instruction_like_text, llm_error, ...
+    Column("model", String(100), nullable=False),  # which model read it, or "none"
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+# The patient's answer to "did we understand you?". Append-only; at most one per match.
+answer_match_confirmations = Table(
+    "answer_match_confirmations", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("match_id", Integer, ForeignKey("answer_matches.id"), nullable=False, unique=True),
+    Column("intake_id", String(200), nullable=False, index=True),
+    Column("confirmed", Boolean, nullable=False),
+    Column("final_option_id", String(100), nullable=True),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+# The raw write-in text. NOT append-only on purpose: it may hold personal details, so it is deleted when expires_at
+# passes (see app/matches.py purge_expired_free_text). The audit row above keeps only a hash and the length.
+free_text_store = Table(
+    "free_text_store", metadata,
+    Column("match_id", Integer, ForeignKey("answer_matches.id"), primary_key=True),
+    Column("text", Text, nullable=False),
+    Column("expires_at", DateTime(timezone=True), nullable=False),
 )
 
 
