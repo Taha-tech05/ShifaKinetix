@@ -1,6 +1,6 @@
 import { BlurView } from 'expo-blur';
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useState } from 'react';
-import type { RefObject } from 'react';
+import type { ComponentRef, RefObject } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -44,7 +44,7 @@ interface Props {
   onUserInteract?: () => void;
   reduceMotion?: boolean;
   /** The view that holds what is behind the sheet (the body). On Android the blur needs it; without it the sheet is nearly solid. */
-  blurTarget?: RefObject<View | null>;
+  blurTarget?: RefObject<ComponentRef<typeof View> | null>;
   /** Red-flag state: a red border. Nothing animates. */
   alert?: boolean;
   /** Pinned under the handle. */

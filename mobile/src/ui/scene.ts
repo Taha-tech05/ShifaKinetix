@@ -2,7 +2,9 @@
 // wants shown in the shared sheet and stage, so the 3D body and the sheet can stay mounted while the route changes.
 import { createContext } from 'react';
 import { create } from 'zustand';
+import type { BodyFocus, PickResult } from '../components/body3d/Body3D';
 import type { CameraPreset } from '../components/body3d/cameraRig';
+import type { Point3D } from '../regions/types';
 import { chatLog } from '../chat/devLog';
 import type { ChatQuestion } from '../chat/types';
 import type { Movement } from '../movement/movements';
@@ -44,6 +46,8 @@ export interface StageProps {
   cameraPreset?: CameraPreset;
   /** How likely each highlighted muscle is (from the narrowing so far): a strong highlight and a label for "higher", a dull one for "low". Undefined until there are enough answers. */
   levels?: Record<string, 'low' | 'moderate' | 'higher'>;
+  /** Dev-only "Where did you feel it?": the static body is shown instead of the moving one, framed on `focus`, with the pointed spots marked; every tap goes to onPick. */
+  pinpoint?: { focus: BodyFocus; /** Meshes of the pointed zone(s), shaded as one uniform tint. */ tintNames: string[]; /** Small marker at each tapped point (a secondary cue). */ markers: Point3D[]; onPick: (r: PickResult) => void };
 }
 
 /**

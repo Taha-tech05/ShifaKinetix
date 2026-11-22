@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import type { BottomTabBarProps } from 'expo-router/build/react-navigation/bottom-tabs';
+import type { BottomTabBarProps } from 'expo-router/tabs';
 import { useT } from '../../store/settings';
 import { GlassNav } from '../../ui/GlassNav';
 import type { NavItem } from '../../ui/GlassNav';
@@ -12,7 +12,7 @@ const ICONS: Record<string, { icon: NavItem['icon']; active: NavItem['icon']; la
 };
 
 /** Floating bottom bar (shared component): round icon buttons, the selected tab a labelled pill. */
-function TabBar({ state, navigation }: BottomTabBarProps) {
+function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const t = useT();
   const items: NavItem[] = state.routes.map((route, i) => {
     const meta = ICONS[route.name];
@@ -23,8 +23,8 @@ function TabBar({ state, navigation }: BottomTabBarProps) {
       activeIcon: meta.active,
       active: state.index === i,
       onPress: () => {
-        const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-        if (state.index !== i && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+        const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+        if (state.index !== i && !event.defaultPrevented) navigateToTab(route.key);
       },
     };
   });
