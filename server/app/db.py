@@ -22,6 +22,7 @@ from sqlalchemy import (
     String,
     Table,
     Text,
+    UniqueConstraint,
     create_engine,
     func,
     inspect,
@@ -30,7 +31,7 @@ from sqlalchemy import (
 )
 
 DEFAULT_URL = f"sqlite:///{Path(__file__).resolve().parents[1] / 'shifakinetix.db'}"
-APPEND_ONLY = ("audit_log", "answer_events", "context_events", "doctor_actions")
+APPEND_ONLY = ("audit_log", "answer_events", "context_events", "doctor_actions", "chat_messages", "reply_drafts")
 
 metadata = MetaData()
 
@@ -107,6 +108,45 @@ doctor_actions = Table(
     Column("doctor_id", String(100), nullable=False),
     Column("action", String(50), nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+
+# One conversation per intake. The row only moves forward: open -> escalated -> doctor_replied.
+threads = Table(
+    "threads", metadata,
+    Column("intake_id", String(200), ForeignKey("intakes.id"), primary_key=True),
+    Column("patient_id", String(100), ForeignKey("users.id"), nullable=False),
+    Column("status", String(20), nullable=False, default="open"),  # open | escalated | doctor_replied
+    Column("escalated_at", DateTime(timezone=True), nullable=True),
+    Column("escalation_json", Text, nullable=True),  # why: gate verdict, fired rule ids, triggering message
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+# Every chat message, kept for good (append-only), so escalation never loses history.
+# Everything here is visible to the patient and the doctor; the doctor's working notes live in reply_drafts.
+chat_messages = Table(
+    "chat_messages", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("intake_id", String(200), ForeignKey("intakes.id"), nullable=False, index=True),
+    Column("role", String(20), nullable=False),  # patient | assistant | doctor
+    Column("kind", String(20), nullable=False),  # message | escalation | notice | reply
+    Column("text", Text, nullable=False),  # the patient's raw words: personal data, see docs/server-api.md
+    Column("meta_json", Text, nullable=False, server_default="{}"),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+# The doctor-thread draft. A new row per version (AI draft, each doctor edit, the approval); nothing is overwritten.
+reply_drafts = Table(
+    "reply_drafts", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("intake_id", String(200), ForeignKey("intakes.id"), nullable=False, index=True),
+    Column("version", Integer, nullable=False),
+    Column("author", String(100), nullable=False),  # "ai" or the doctor's user id
+    Column("status", String(20), nullable=False),  # draft | edited | approved
+    Column("soap_json", Text, nullable=False),
+    Column("reply_text", Text, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    UniqueConstraint("intake_id", "version", name="reply_drafts_version"),
 )
 
 

@@ -366,6 +366,53 @@ What this does not cover yet:
   Proposed: include it in the context snapshot under a `history` key; the
   server already stores whatever the snapshot contains.
 
+## Patient chat and doctor thread (Saud)
+
+Draft, awaiting clinician review. Demo only, not for real patients. Code: `app/chat.py`, `app/chat_api.py`,
+`app/threads.py`, `app/phrase_detector.py`. Phrases: `shared/red_flag_phrases.json` (Zaid owns it).
+
+For every patient message, in this order:
+
+1. the message is stored (append-only);
+2. the **phrase detector** runs before any model. A hit is saved as a real canonical **danger** answer
+   (`chest`, `breathing`, `unable`, `numb`, `shape`) through the same answer store as the app's own answers.
+   A phrase can never answer "no": the loader rejects any value that is not in the question's `dangerAnswers`;
+3. if the thread is already escalated, the evidence is recorded and the gate re-runs (audited), but **nothing new
+   is generated**: a fixed notice only (no agent, no model, no suggestions);
+4. otherwise the LangGraph agent runs. Its gate runs first and again after every tool; every gate run is audited;
+5. a `RED_FLAG` **escalates the thread once**: fixed referral text and an AI draft for the doctor. The whole
+   conversation is kept.
+
+Replies are fixed sentences or the question bank's own wording, then passed through the patient text filter.
+A configured language model can only choose the next tool; it never writes a reply.
+
+| Method and path | Who | Purpose |
+| --- | --- | --- |
+| `POST /intakes/{id}/chat` `{text, lang?}` | patient (owner) | One message in, one reply out: `{threadStatus, escalated, reply{text,kind}, gate{verdict,level}, next, detected}`. 422 for empty, over 2000 characters, or `lang` not `en`/`ur`/`roman`. |
+| `GET /intakes/{id}/chat` | owner or doctor | The whole conversation, oldest first. |
+| `GET /doctor/threads?status=` | doctor | `open`, `escalated` or `doctor_replied`. |
+| `GET /doctor/threads/{id}` | doctor | History, escalation reason, latest draft, every draft version. |
+| `POST /doctor/threads/{id}/draft` | doctor | New AI draft as a new version. 409 unless escalated. |
+| `PUT /doctor/threads/{id}/draft` `{baseVersion, soap?, replyText?}` | doctor | Doctor edit as a new version. 409 if `baseVersion` is not the latest, so edits never overwrite each other. Returns `warnings` if the wording would be blocked by the patient text filter (drug, dose, diagnosis, injury wording): visible, the doctor's call. |
+| `POST /doctor/threads/{id}/approve` `{version}` | doctor | Approves the latest version; its reply text becomes a doctor message the patient can read. Only an approved draft ever reaches the patient. |
+
+The SOAP draft (`subjective`, `objective`, `assessment`, `plan`) is built by code from the patient's words and
+the gate result. It carries no ranking or differential for a patient the gate has stopped. It is labelled
+`generatedBy: "code"`; a model can be added later behind the same text filter.
+
+Tables: `threads` (status moves forward only: open, escalated, doctor_replied), `chat_messages` and
+`reply_drafts` (both append-only with the same database triggers as the audit log). Every doctor read, edit and
+approval is written to `doctor_actions`.
+
+**Free-text retention (decision needed from the doctor and A).** `chat_messages.text` holds the patient's raw words,
+which can contain personal details. Today it is kept as long as the intake. Proposed: keep it for the care
+episode, restrict reads to the owner and doctors (already enforced), and delete or anonymise after an agreed
+period. That needs a documented exception to the append-only rule.
+
+**Known limits.** The detector matches phrases, so it can miss a danger described in other words; it also hits on
+negated phrases ("no chest pain") on purpose, because an extra safety check is better than a missed red flag.
+The phrase list is a starter set; Zaid extends it, and Taha's TypeScript detector must read the same file.
+
 ## Implemented and not implemented
 
 | Item from the request | State |
@@ -381,6 +428,8 @@ What this does not cover yet:
 | Doctor-only report endpoint, 401 and 403 tests | Implemented |
 | Server recomputes safety before narrowing and ranking | Implemented |
 | Append-only audit and history | Implemented on the server; app-side history upload proposed |
+| Patient chat with the gate on every message, auto-escalation, no new AI content once escalated | Implemented |
+| Doctor thread: history kept, SOAP-style AI draft, doctor edit and approve | Implemented |
 | Real login, hosted URL, doctor-to-patient assignment | Not implemented |
 | Old-version (`shoulder-1`) event handling | 409 today; archive option to agree with A |
 | One narrowing for the patient: app's live bank or the server's | Not agreed; needs B and C |
