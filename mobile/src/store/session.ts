@@ -8,6 +8,7 @@ import type { NarrowingInput } from '../dev/narrowingStub';
 import { isDiscriminator } from '../narrowing/bank';
 import { isStructureQuestion } from '../narrowing/structureBank';
 import { safetyNarrowingFacts } from '../narrowing/safetyFacts';
+import { isSelectionBlocked } from '../regions/guard';
 import type { IntakeMode } from '../regions/regionMap';
 import type { BodySelection, BodySex } from '../regions/types';
 
@@ -137,7 +138,13 @@ export const useSession = create<SessionState>((set, get) => ({
 
   runGate: () => {
     // The gate sees the answers plus the structured onset and unable-to-move inputs derived from them (flow/gateInputs.ts).
-    const { answers, movementResults } = get();
+    const { answers, movementResults, selection } = get();
+    // The gate callers still use the shoulder bank only (see docs/review/region-wiring-change-request.md). For a region that is not
+    // enabled that verdict would mean nothing, so it is never computed: no output, and the verdict is CLARIFY, never SAFE.
+    if (isSelectionBlocked(selection)) {
+      set({ gateOutput: null, gateVerdict: null });
+      return 'CLARIFY';
+    }
     const output = evaluateStub([...answers, ...structuredGateInputs(answers, movementResults)]);
     set({ gateOutput: output, gateVerdict: output.verdict,
       ...(output.verdict === 'SAFE' ? { movementsBlocked: output.level === 'SOON' } : {}) });
@@ -199,6 +206,8 @@ export function narrowingInputFrom(
   s: Pick<SessionState, 'selection' | 'answers' | 'movementResults'>,
 ): NarrowingInput | null {
   if (!s.selection) return null;
+  // The one way into narrowing (and so into the live chat): a region that is not enabled gets nothing, whatever the verdict says.
+  if (isSelectionBlocked(s.selection)) return null;
   return {
     layer: s.selection.layer,
     regionId: s.selection.regionId,

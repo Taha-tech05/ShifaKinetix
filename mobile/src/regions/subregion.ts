@@ -1,4 +1,5 @@
 import { formatMeshLabel } from '../screens/model3d/meshNameUtils';
+import { regionIdFor } from './registry';
 import type { HitStructure, BodyLayer, BodySex, Point3D, Side, SubRegionId } from './types';
 
 // Approximate centre of each humeral head, taken from the top 4.5 cm of the humerus mesh in body-lite.json
@@ -54,7 +55,7 @@ export function subRegionFromPoint(p: Point3D, sex: BodySex = 'male'): SubRegion
     ['scapular', scapular],
   ];
   const best = scores.reduce((b, s) => (s[1] > b[1] ? s : b), scores[0]);
-  return { side, regionId: `shoulder_${side}`, subRegionId: best[0] };
+  return { side, regionId: regionIdFor('shoulder', side), subRegionId: best[0] };
 }
 
 /** Rough 3D point for the figure and list fallbacks, which have no real hit point. */

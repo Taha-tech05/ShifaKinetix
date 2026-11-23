@@ -9,7 +9,7 @@ import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
 import { useTheme } from '../../ui/ThemeProvider';
 
 /**
- * P6 (design): "You selected: right shoulder, front" as a confirm bubble with chips: Yes, that's right / Change.
+ * P6 (design): "You selected: <side and region>, <area>" as a confirm bubble with chips: Yes, that's right / Change.
  * The label is the region name only. The small line names the closest structure under the finger as a hint, and the note says
  * this is where the patient tapped, not a diagnosis.
  */
