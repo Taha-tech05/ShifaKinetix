@@ -20,8 +20,9 @@ from app.rag.retrieval import Citation, Passage, Retriever
 LABEL = "Reference text from StatPearls, shown as quoted. Not a diagnosis; draft, awaiting clinician review."
 PER_CONDITION = 2  # excerpts shown per condition
 TOP_CONDITIONS = 3  # only the first few ranked conditions get evidence
-FACTS_IN_QUERY = 5
 MAX_EXCERPT_CHARS = 400
+# words too common to show that a sentence is about THIS condition (they name the region or the symptom, not the cause)
+GENERIC = frozenset({"shoulder", "pain", "related", "syndrome", "injury", "disorder", "disease"})
 _SENTENCE = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -33,13 +34,19 @@ def region_of(region_id: Any) -> str | None:
 
 
 def _query(item: dict[str, Any]) -> str:
-    facts = [str(f) for f in (item.get("matchedFacts") or [])[:FACTS_IN_QUERY]]
-    return " ".join([str(item.get("name", "")), *facts])
+    """The condition's name. The matched facts are the app's own labels ("Movement sideways_raise painful"), not words
+    a textbook uses, so they would only add noise to a text search."""
+    return str(item.get("name", ""))
 
 
 def best_excerpt(passage: Passage, query: str) -> str | None:
-    """The sentence of the passage that shares the most words with the query, copied unchanged. None if none fits."""
+    """The sentence of the passage that shares the most words with the query, copied unchanged. None if none fits.
+
+    A sentence qualifies only if it contains a DISTINCTIVE word of the query (for "Subacromial impingement" that is
+    "subacromial" or "impingement", not "shoulder"), so a loosely related sentence is never shown just to fill a slot.
+    """
     wanted = set(retrieval.tokenize(query))
+    distinctive = wanted - GENERIC or wanted
     best, best_score = None, 0
     for sentence in _SENTENCE.split(passage.text.strip()):
         sentence = sentence.strip()
@@ -47,9 +54,18 @@ def best_excerpt(passage: Passage, query: str) -> str | None:
         if len(retrieval.words(sentence)) < retrieval.MIN_QUOTE_WORDS or len(sentence) > MAX_EXCERPT_CHARS:
             continue
         score = len(wanted.intersection(words))
-        if score > best_score:
+        if distinctive.intersection(words) and score > best_score:
             best, best_score = sentence, score
     return best
+
+
+def _candidates(index: Retriever, query: str, region: str) -> list[Passage]:
+    """The best passages overall, plus the best of each source, so one big source cannot crowd the others out."""
+    found = {p.chunk_id: p for p in index.search(query, region, k=PER_CONDITION * 3)}
+    for source in getattr(index, "sources", list)():
+        for p in index.search(query, region, k=PER_CONDITION, source=source):
+            found.setdefault(p.chunk_id, p)
+    return sorted(found.values(), key=lambda p: (-p.score, p.chunk_id))
 
 
 def evidence_for(ranking: list[dict[str, Any]], region_id: Any, index: Retriever | None) -> dict[str, Any]:
@@ -65,16 +81,24 @@ def evidence_for(ranking: list[dict[str, Any]], region_id: Any, index: Retriever
     shown: list[Passage] = []
     for item in ranking[:TOP_CONDITIONS]:
         query = _query(item)
-        passages = []
-        for passage in index.search(query, region, k=PER_CONDITION * 3):
+        usable: list[tuple[Passage, str]] = []
+        for passage in _candidates(index, query, region):
             quote = best_excerpt(passage, query)
             if quote is None or retrieval.check_citations([Citation(passage.chunk_id, quote)], [passage]):
                 continue  # no usable sentence, or the check did not hold: it is not shown
-            passages.append({"chunkId": passage.chunk_id, "title": passage.title, "source": passage.source,
-                             "quote": quote})
-            shown.append(passage)
-            if len(passages) == PER_CONDITION:
-                break
+            usable.append((passage, quote))
+        # one passage per source first (so a second book is not crowded out by the best-ranked one), then fill up
+        chosen: list[tuple[Passage, str]] = []
+        for pass_number in (1, 2):
+            for passage, quote in usable:
+                if len(chosen) == PER_CONDITION or (passage, quote) in chosen:
+                    continue
+                if pass_number == 1 and any(passage.source == c[0].source for c in chosen):
+                    continue
+                chosen.append((passage, quote))
+        chosen.sort(key=lambda pq: usable.index(pq))  # keep the search ranking order inside the condition
+        passages = [{"chunkId": p.chunk_id, "title": p.title, "source": p.source, "quote": q} for p, q in chosen]
+        shown.extend(p for p, _ in chosen)
         if passages:
             items.append({"conditionId": item["conditionId"], "passages": passages})
     return {"label": LABEL, "attribution": retrieval.attribution_for(shown), "items": items}

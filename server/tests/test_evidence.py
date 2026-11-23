@@ -205,3 +205,52 @@ def test_the_corpus_is_loaded_from_the_environment_once(api, patient, doctor, tm
     safe_case(api, patient)
     report = api.get("/intakes/intake-1/doctor-report", headers=doctor).json()
     assert report["evidence"]["items"]
+
+
+def test_a_condition_shows_one_passage_per_source_when_both_have_something_relevant():
+    corpus = [
+        Chunk("sp:1", "Subacromial impingement causes shoulder pain on overhead lifting and a painful arc.", "statpearls", "SP one", "shoulder"),
+        Chunk("sp:2", "Subacromial impingement pain is worse at night and on overhead lifting of the arm.", "statpearls", "SP two", "shoulder"),
+        Chunk("tb:1", "The subacromial space lies under the acromion and contains the supraspinatus tendon and bursa.", "textbooks", "Anatomy_Gray", "shoulder"),
+    ]
+    ranking = [{"conditionId": "subacromial_impingement", "name": "Subacromial impingement",
+                "matchedFacts": ["overhead lifting", "painful arc"]}]
+    result = evidence.evidence_for(ranking, "shoulder_x", BM25Index(corpus))
+    sources = [p["source"] for p in result["items"][0]["passages"]]
+    assert sorted(sources) == ["statpearls", "textbooks"]
+    assert len(result["attribution"]) == 2 and any("MedRAG/textbooks" in a for a in result["attribution"])
+
+
+def test_when_only_one_source_has_text_both_slots_come_from_it(index):
+    result = evidence.evidence_for(RANKING[:1], "shoulder_x", index)
+    passages = result["items"][0]["passages"]
+    assert len({p["source"] for p in passages}) == 1 and 1 <= len(passages) <= evidence.PER_CONDITION
+
+
+def test_a_big_source_cannot_crowd_a_smaller_one_out_of_the_report():
+    crowd = [Chunk(f"sp:{n}", f"Subacromial impingement causes shoulder pain on overhead lifting and painful arc number {n}.",
+                   "statpearls", f"SP {n}", "shoulder") for n in range(12)]
+    book = Chunk("tb:1", "The subacromial space lies under the acromion and holds the supraspinatus tendon and bursa.",
+                 "textbooks", "Anatomy_Gray", "shoulder")
+    ranking = [{"conditionId": "subacromial_impingement", "name": "Subacromial impingement",
+                "matchedFacts": ["overhead lifting", "painful arc", "shoulder pain"]}]
+    result = evidence.evidence_for(ranking, "shoulder_x", BM25Index([*crowd, book]))
+    assert "textbooks" in {p["source"] for p in result["items"][0]["passages"]}
+
+
+def test_a_sentence_that_barely_matches_the_query_is_not_shown_even_to_fill_a_source_slot():
+    corpus = [
+        Chunk("sp:1", "Subacromial impingement causes shoulder pain on overhead lifting and a painful arc.", "statpearls", "SP", "shoulder"),
+        Chunk("tb:1", "Diabetic patients can have a painless syndrome of proximal leg weakness in the shoulder girdle.", "textbooks", "Neurology_Adams", "shoulder"),
+    ]
+    ranking = [{"conditionId": "subacromial_impingement", "name": "Subacromial impingement", "matchedFacts": ["overhead lifting", "painful arc"]}]
+    result = evidence.evidence_for(ranking, "shoulder_x", BM25Index(corpus))
+    assert [p["source"] for p in result["items"][0]["passages"]] == ["statpearls"]
+
+
+def test_a_generic_word_alone_never_makes_a_sentence_relevant():
+    corpus = [Chunk("tb:1", "Shoulder pain is common after a fall onto an outstretched hand in older adults.", "textbooks", "Book", "shoulder"),
+              Chunk("tb:2", "The rotator cuff holds the humeral head in the socket during elevation of the arm.", "textbooks", "Book", "shoulder")]
+    ranking = [{"conditionId": "rotator_cuff_related_pain", "name": "Rotator cuff related pain", "matchedFacts": []}]
+    result = evidence.evidence_for(ranking, "shoulder_x", BM25Index(corpus))
+    assert [p["chunkId"] for p in result["items"][0]["passages"]] == ["tb:2"]  # "shoulder pain" alone does not qualify

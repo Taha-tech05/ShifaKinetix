@@ -69,7 +69,7 @@ class Passage:
 
 
 class Retriever(Protocol):
-    def search(self, query: str, region: str, k: int = DEFAULT_K) -> list[Passage]: ...
+    def search(self, query: str, region: str, k: int = DEFAULT_K, source: str | None = None) -> list[Passage]: ...
 
 
 class BM25Index:
@@ -93,12 +93,19 @@ class BM25Index:
     def regions(self) -> set[str]:
         return {c.region for c in self._chunks if c.region}
 
-    def search(self, query: str, region: str, k: int = DEFAULT_K) -> list[Passage]:
-        """The k best passages for `query` inside `region` only. Empty for an unknown region or no match."""
+    def sources(self) -> list[str]:
+        """The sources present in the index, in a stable order."""
+        return sorted({c.source for c in self._chunks})
+
+    def search(self, query: str, region: str, k: int = DEFAULT_K, source: str | None = None) -> list[Passage]:
+        """The k best passages for `query` inside `region` only (and inside `source`, if given).
+
+        Empty for an unknown region or no match.
+        """
         terms = tokenize(query)
         if not terms or k <= 0 or not region:
             return []
-        candidates = [i for i, c in enumerate(self._chunks) if c.region == region]
+        candidates = [i for i, c in enumerate(self._chunks) if c.region == region and source in (None, c.source)]
         if not candidates:
             return []
         n = len(self._chunks)
@@ -253,19 +260,34 @@ def build_region_file(source_jsonl: Path, out_path: Path, region: str, source: s
     return read, save_chunks_jsonl(kept, out_path)
 
 
+def merge_chunk_files(paths: list[Path], out_path: Path) -> int:
+    """Combine local chunk files (for example StatPearls and textbooks) into one. Every chunk is re-checked on the way."""
+    chunks: list[Chunk] = []
+    for path in paths:
+        chunks.extend(load_chunks_jsonl(path))
+    BM25Index(chunks)  # refuses a duplicate id or a source that is not allowed, before anything is written
+    return save_chunks_jsonl(chunks, out_path)
+
+
 def main(argv: list[str] | None = None) -> int:
-    """python -m app.rag.retrieval build <source.jsonl> <out.jsonl> <region>   |   search <chunks.jsonl> <region> <query...>"""
+    """python -m app.rag.retrieval build <source.jsonl> <out.jsonl> <region> [source-key]
+    python -m app.rag.retrieval merge <out.jsonl> <chunks.jsonl> [<chunks.jsonl> ...]
+    python -m app.rag.retrieval search <chunks.jsonl> <region> <query...>"""
     import sys
 
     args = list(sys.argv[1:] if argv is None else argv)
-    if len(args) == 4 and args[0] == "build":
-        read, kept = build_region_file(Path(args[1]), Path(args[2]), args[3])
+    if args[:1] == ["build"] and len(args) in (4, 5):
+        read, kept = build_region_file(Path(args[1]), Path(args[2]), args[3], *args[4:])
         print(f"read {read} records, kept {kept} {args[3]} chunks -> {args[2]} (keep this file out of git)")
         return 0
-    if len(args) >= 4 and args[0] == "search":
+    if args[:1] == ["merge"] and len(args) >= 3:
+        total = merge_chunk_files([Path(a) for a in args[2:]], Path(args[1]))
+        print(f"merged {len(args) - 2} files, {total} chunks -> {args[1]} (keep this file out of git)")
+        return 0
+    if args[:1] == ["search"] and len(args) >= 4:
         index = BM25Index(load_chunks_jsonl(Path(args[1])))
         for p in index.search(" ".join(args[3:]), args[2]):
-            print(f"{p.score:7.2f}  {p.chunk_id}  {p.title}")
+            print(f"{p.score:7.2f}  {p.chunk_id}  [{p.source}] {p.title}")
             print(f"         {p.text[:160]}")
         return 0
     print(main.__doc__)

@@ -11,7 +11,7 @@ from app.rag.retrieval import (
     check_citations,
     check_markers,
 )
-from app.rag.sources import SOURCES, SourceNotAllowed
+from app.rag.sources import SOURCES, Source, SourceNotAllowed
 
 
 def chunk(chunk_id, text, region="shoulder", source="statpearls", title="T"):
@@ -36,9 +36,16 @@ def index():
 
 # ---------------------------------------------------------------- what may be indexed
 
-def test_a_source_without_a_confirmed_licence_cannot_be_indexed():
+def test_a_source_with_no_licence_and_no_team_decision_cannot_be_indexed(monkeypatch):
+    monkeypatch.setitem(SOURCES, "unreviewed", Source("unreviewed", "retrieval", "unknown", False, "x"))
     with pytest.raises(SourceNotAllowed):
-        BM25Index([chunk("tb:1", "shoulder pain text", source="textbooks")])
+        BM25Index([chunk("u:1", "shoulder pain text", source="unreviewed")])
+
+
+def test_textbook_chunks_can_be_indexed_and_carry_their_own_citation():
+    index = BM25Index([chunk("tb:1", "The supraspinatus tendon passes under the acromion.", source="textbooks")])
+    passage = index.search("supraspinatus acromion", "shoulder")[0]
+    assert passage.source == "textbooks" and "MedRAG/textbooks" in passage.attribution
 
 
 @pytest.mark.parametrize("source", ["ddxplus", "gbd_pakistan"])
@@ -112,7 +119,7 @@ def test_chunks_round_trip_through_the_local_file(tmp_path):
 
 def test_saving_refuses_a_forbidden_source(tmp_path):
     with pytest.raises(SourceNotAllowed):
-        retrieval.save_chunks_jsonl([chunk("x", "text", source="textbooks")], tmp_path / "c.jsonl")
+        retrieval.save_chunks_jsonl([chunk("x", "text", source="ddxplus")], tmp_path / "c.jsonl")
 
 
 def test_a_chunk_line_missing_a_field_is_rejected(tmp_path):
@@ -232,3 +239,40 @@ def test_the_build_step_keeps_only_chunks_of_the_region_and_the_command_works(tm
     assert retrieval.main(["search", str(out), "shoulder", "overhead", "lifting"]) == 0
     assert "a:1" in capsys.readouterr().out
     assert retrieval.main([]) == 2
+
+
+def test_chunk_files_from_two_sources_can_be_merged_and_searched(tmp_path, capsys):
+    a, b, out = tmp_path / "a.jsonl", tmp_path / "b.jsonl", tmp_path / "all.jsonl"
+    retrieval.save_chunks_jsonl([chunk("sp:1", "Rotator cuff tears cause shoulder pain with overhead lifting.")], a)
+    retrieval.save_chunks_jsonl([chunk("tb:1", "The supraspinatus tendon passes under the acromion.", source="textbooks")], b)
+    assert retrieval.main(["merge", str(out), str(a), str(b)]) == 0
+    assert {c.source for c in retrieval.load_chunks_jsonl(out)} == {"statpearls", "textbooks"}
+    capsys.readouterr()
+    assert retrieval.main(["search", str(out), "shoulder", "supraspinatus", "acromion"]) == 0
+    assert "[textbooks]" in capsys.readouterr().out
+
+
+def test_merging_refuses_duplicate_ids_and_writes_nothing(tmp_path):
+    a, out = tmp_path / "a.jsonl", tmp_path / "all.jsonl"
+    retrieval.save_chunks_jsonl([chunk("same", "shoulder text one")], a)
+    with pytest.raises(ValueError, match="duplicate"):
+        retrieval.merge_chunk_files([a, a], out)
+    assert not out.exists()
+
+
+def test_building_with_a_source_key_tags_the_chunks_with_it(tmp_path):
+    import json as _json
+    src, out = tmp_path / "tb.jsonl", tmp_path / "out.jsonl"
+    src.write_text(_json.dumps({"id": "Anatomy_Gray_1", "title": "Anatomy_Gray",
+                                "content": "The supraspinatus tendon passes under the acromion of the shoulder."}), encoding="utf-8")
+    assert retrieval.main(["build", str(src), str(out), "shoulder", "textbooks"]) == 0
+    assert [(c.source, c.region) for c in retrieval.load_chunks_jsonl(out)] == [("textbooks", "shoulder")]
+
+
+def test_a_search_can_be_limited_to_one_source():
+    index = BM25Index([chunk("sp:1", "Shoulder pain with overhead lifting."),
+                       chunk("tb:1", "The shoulder joint is a ball and socket joint.", source="textbooks")])
+    assert index.sources() == ["statpearls", "textbooks"]
+    assert [p.chunk_id for p in index.search("shoulder", "shoulder", source="textbooks")] == ["tb:1"]
+    assert {p.chunk_id for p in index.search("shoulder", "shoulder")} == {"sp:1", "tb:1"}
+    assert index.search("shoulder", "shoulder", source="ddxplus") == []
