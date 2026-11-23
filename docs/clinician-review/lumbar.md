@@ -9,7 +9,7 @@ Content version: `lumbar-1`. Review date, reviewer and decisions: **pending** (s
 - **Muscle narrowing:** 9 muscles, 6 movements, 2 cluster(s), 10 location and pattern questions.
 
 ## Sources
-- 60 cited, 9 cited (action) / unsourced (zones) (item counts).
+- 69 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author
@@ -24,7 +24,7 @@ Lumbar spine safety questions (gate contract v2). Built from the NHS back-pain p
 | gate question (1) | `pain_score` | NHS: 'it's severe pain'. Graded score filled from the basics pain score; thresholds are draft software weighting, not validated cutoffs. |
 | movement (6) | `standing_back_arch`, `standing_side_bend`, `seated_knee_lift`, `bridge`, `side_lying_leg_lift`, `seated_leg_turn_out` | Zones, self-perform proposal and safety note are unsourced proposals. |
 | nerve test (1) | `straight_leg_raise` | Recorded as a nerve test, not offered as a self-test. |
-| muscle (9) | `multifidus`, `iliocostalis_lumborum`, `longissimus_thoracis`, `quadratus_lumborum`, `psoas_major`, `iliacus`, `gluteus_maximus`, `gluteus_medius`, `piriformis` | Referral zone not entered. Expected pain zones are an unsourced proposal. |
+| muscle (9) | `multifidus`, `iliocostalis_lumborum`, `longissimus_thoracis`, `quadratus_lumborum`, `psoas_major`, `iliacus`, `gluteus_maximus`, `gluteus_medius`, `piriformis` | Referral zone not entered. |
 
 ## Please decide
 1. Are any danger signs missing for this region (omissions are the worst error)?

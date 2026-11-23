@@ -9,7 +9,7 @@ Content version: `knee-1`. Review date, reviewer and decisions: **pending** (see
 - **Muscle narrowing:** 12 muscles, 6 movements, 2 cluster(s), 12 location and pattern questions.
 
 ## Sources
-- 63 cited, 12 cited (action) / unsourced (zones) (item counts).
+- 75 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author
@@ -25,7 +25,7 @@ Knee safety questions (gate contract v2, same tiers and fields as questions_shou
 | gate question (1) | `pain_score` | NHS: 'your knee is very painful'. Graded score filled from the basics pain score; thresholds are draft software weighting, not validated cutoffs. |
 | gate question (1) | `side` | Context capture only. Not asked by the safety check. |
 | movement (6) | `seated_knee_straighten`, `seated_heel_pull`, `sit_to_stand`, `calf_raise`, `seated_turn_in`, `seated_turn_out` | Zones, self-perform proposal and safety note are unsourced proposals. |
-| muscle (12) | `rectus_femoris`, `vastus_lateralis`, `vastus_medialis`, `vastus_intermedius`, `biceps_femoris`, `semitendinosus`, `semimembranosus`, `sartorius`, `gracilis`, `gastrocnemius`, `popliteus`, `tensor_fasciae_latae` | Referral zone not entered. Expected pain zones are an unsourced proposal. |
+| muscle (12) | `rectus_femoris`, `vastus_lateralis`, `vastus_medialis`, `vastus_intermedius`, `biceps_femoris`, `semitendinosus`, `semimembranosus`, `sartorius`, `gracilis`, `gastrocnemius`, `popliteus`, `tensor_fasciae_latae` | Referral zone not entered. |
 
 ## Please decide
 1. Are any danger signs missing for this region (omissions are the worst error)?

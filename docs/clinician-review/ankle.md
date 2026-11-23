@@ -9,7 +9,7 @@ Content version: `ankle-1`. Review date, reviewer and decisions: **pending** (se
 - **Muscle narrowing:** 10 muscles, 6 movements, 1 cluster(s), 12 location and pattern questions.
 
 ## Sources
-- 56 cited, 10 cited (action) / unsourced (zones) (item counts).
+- 66 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author
@@ -23,7 +23,7 @@ Ankle and foot safety questions (gate contract v2). Built from the NHS ankle-pai
 | gate question (1) | `pain_score` | NHS: 'you have severe ankle pain'. Graded score filled from the basics pain score; thresholds are draft software weighting, not validated cutoffs. |
 | gate question (1) | `side` | Context capture only. Not asked by the safety check. |
 | movement (6) | `heel_walk`, `standing_calf_raise`, `seated_calf_raise`, `sole_out_against_hand`, `sole_in_against_hand`, `toe_curl` | Zones, self-perform proposal and safety note are unsourced proposals. |
-| muscle (10) | `tibialis_anterior`, `extensor_digitorum_longus`, `extensor_hallucis_longus`, `tibialis_posterior`, `flexor_digitorum_longus`, `flexor_hallucis_longus`, `fibularis_longus`, `fibularis_brevis`, `gastrocnemius`, `soleus` | Referral zone not entered. Expected pain zones are an unsourced proposal. |
+| muscle (10) | `tibialis_anterior`, `extensor_digitorum_longus`, `extensor_hallucis_longus`, `tibialis_posterior`, `flexor_digitorum_longus`, `flexor_hallucis_longus`, `fibularis_longus`, `fibularis_brevis`, `gastrocnemius`, `soleus` | Referral zone not entered. |
 
 ## Please decide
 1. Are any danger signs missing for this region (omissions are the worst error)?
