@@ -1,7 +1,7 @@
 import bank from '../../../shared/questions_shoulder.json';
 import rules from '../../../shared/gate_rules.json';
-import { SafetyAnswer as Answer, bankFor, CONTENT_VERSION, evaluate, isValidAnswer, isValidAnswerFor, Question, GateOutput, unsupportedRegionOutput } from '../gate/evaluate';
-import { gateRegion, regionName } from '../gate/region';
+import { SafetyAnswer as Answer, Bank, bankFor, BANKS, CONTENT_VERSION, evaluate, isValidAnswer, isValidAnswerFor, Question, GateOutput, unsupportedRegionOutput } from '../gate/evaluate';
+import { gateRegion, LEGACY_REGION, regionName } from '../gate/region';
 import { SavedContext, uploadContext, UploadContext } from './syncContext';
 
 type Bind = string | number | null;
@@ -37,6 +37,22 @@ export const REGION_NOT_SYNCABLE_MESSAGE =
 export const UNRECOGNISED_REGION_MESSAGE =
   'This assessment\'s body region is not recognised, so it was not uploaded. Your answers are saved on this phone.';
 
+/** What the app bundles for a region, in the form it is cached: the shoulder keeps its original files, every other bank is its own. */
+function bundled(region: string): { version: string; questionsJson: string; rulesJson: string; questions: Question[] } | null {
+  if (region === LEGACY_REGION) {
+    return { version: CONTENT_VERSION, questionsJson: JSON.stringify(bank), rulesJson: JSON.stringify(rules),
+      questions: bank.questions as unknown as Question[] };
+  }
+  const b: Bank | null = bankFor(region);
+  if (!b) return null;
+  return { version: b.contentVersion, questionsJson: JSON.stringify({ contentVersion: b.contentVersion, questions: b.questions }),
+    rulesJson: JSON.stringify({ levels: b.thresholds, rules: b.rules }), questions: b.questions };
+}
+
+/** The content version an intake of this region must have: the shoulder's (old rows too), or its own bank's. Null: no bank. */
+const expectedVersion = (region: string | null): string | null => (region === null || region === LEGACY_REGION ? CONTENT_VERSION
+  : bankFor(region)?.contentVersion ?? null);
+
 export class IntakeStore {
   private syncing = false;
   constructor(private readonly db: SqlDatabase) {}
@@ -70,17 +86,22 @@ export class IntakeStore {
     const columns = await this.db.getAllAsync<{ name: string }>('PRAGMA table_info(intake_sessions)');
     if (!columns.some((c) => c.name === 'region')) await this.db.execAsync('ALTER TABLE intake_sessions ADD COLUMN region TEXT');
     // Bundle is the only trusted content source until signed remote updates exist.
-    await this.db.runAsync('INSERT OR REPLACE INTO intake_content VALUES (?, ?, ?)',
-      CONTENT_VERSION, JSON.stringify(bank), JSON.stringify(rules));
+    for (const region of Object.keys(BANKS)) {
+      const content = bundled(region)!;
+      await this.db.runAsync('INSERT OR REPLACE INTO intake_content VALUES (?, ?, ?)', content.version, content.questionsJson, content.rulesJson);
+    }
   }
 
-  async cachedQuestions(): Promise<Question[]> {
+  /** The cached questions of a region (default: the shoulder), checked against what the app bundles. No bank: an error. */
+  async cachedQuestions(region: string = LEGACY_REGION): Promise<Question[]> {
+    const content = bundled(region);
+    if (!content) throw new Error('No safety questions for this region. Clinical review required.');
     const row = await this.db.getFirstAsync<{ questions_json: string; rules_json: string }>(
-      'SELECT questions_json, rules_json FROM intake_content WHERE version = ?', CONTENT_VERSION);
-    if (!row || row.questions_json !== JSON.stringify(bank) || row.rules_json !== JSON.stringify(rules)) {
+      'SELECT questions_json, rules_json FROM intake_content WHERE version = ?', content.version);
+    if (!row || row.questions_json !== content.questionsJson || row.rules_json !== content.rulesJson) {
       throw new Error('Safety content is unavailable. Please restart the app.');
     }
-    return (JSON.parse(row.questions_json) as typeof bank).questions as unknown as Question[];
+    return (JSON.parse(row.questions_json) as { questions: unknown }).questions as Question[];
   }
 
   /**
@@ -91,7 +112,9 @@ export class IntakeStore {
   async createIntake(id: string, region?: string) {
     if (!id.trim()) throw new Error('Intake ID is required.');
     await this.db.withExclusiveTransactionAsync(async (tx) => {
-      await tx.runAsync('INSERT INTO intake_sessions (id, content_version, region) VALUES (?, ?, ?)', id, CONTENT_VERSION, region ?? null);
+      // an unregistered region has no version of its own: it keeps the shoulder's marker and fails closed everywhere else
+      await tx.runAsync('INSERT INTO intake_sessions (id, content_version, region) VALUES (?, ?, ?)', id,
+        (region === undefined ? CONTENT_VERSION : expectedVersion(region)) ?? CONTENT_VERSION, region ?? null);
       // Only newly created intakes have a provable ordered history. Do not
       // invent ordering for old answer-only queues during schema migration.
       await tx.runAsync('INSERT INTO intake_sync_state (intake_id) VALUES (?)', id);
@@ -99,27 +122,28 @@ export class IntakeStore {
     return id;
   }
 
+  /** The newest intake whose content version is the one its own region requires (an old-version intake is never resumed). */
   async latestIntake(): Promise<string | null> {
-    const row = await this.db.getFirstAsync<{ id: string }>(
-      'SELECT id FROM intake_sessions WHERE content_version = ? ORDER BY rowid DESC LIMIT 1', CONTENT_VERSION);
-    return row?.id ?? null;
+    const rows = await this.db.getAllAsync<{ id: string; content_version: string; region: string | null }>(
+      'SELECT id, content_version, region FROM intake_sessions ORDER BY rowid DESC');
+    return rows.find((r) => expectedVersion(r.region) === r.content_version)?.id ?? null;
   }
 
   async saveContext(intakeId: string, context: SavedContext, gate?: GateOutput) {
     await this.db.withExclusiveTransactionAsync(async (tx) => {
-      await this.checkIntake(tx, intakeId);
-      await this.writeContext(tx, intakeId, context, gate);
+      const version = await this.checkIntake(tx, intakeId);
+      await this.writeContext(tx, intakeId, context, version, gate);
     });
   }
 
-  private async writeContext(tx: SqlConnection, id: string, context: SavedContext, gate?: GateOutput) {
+  private async writeContext(tx: SqlConnection, id: string, context: SavedContext, version: string, gate?: GateOutput) {
     const snapshot = JSON.stringify(uploadContext(context, gate));
     const sync = await tx.getFirstAsync<{ last_context: string | null }>(
       'SELECT last_context FROM intake_sync_state WHERE intake_id = ?', id);
     await tx.runAsync('INSERT OR REPLACE INTO intake_context VALUES (?, ?)', id, JSON.stringify(context));
     if (sync && sync.last_context !== snapshot) {
       await this.enqueue(tx, id,
-        JSON.stringify({ contentVersion: CONTENT_VERSION, kind: 'context',
+        JSON.stringify({ contentVersion: version, kind: 'context',
           context: { ...JSON.parse(snapshot), recordedAt: new Date().toISOString() } }));
       await tx.runAsync('UPDATE intake_sync_state SET last_context = ? WHERE intake_id = ?', snapshot, id);
     }
@@ -144,9 +168,12 @@ export class IntakeStore {
     return JSON.parse(row.payload);
   }
 
-  private async checkIntake(db: SqlConnection, id: string) {
-    const row = await db.getFirstAsync<{ content_version: string }>('SELECT content_version FROM intake_sessions WHERE id = ?', id);
-    if (row?.content_version !== CONTENT_VERSION) throw new Error('Start a new intake for this safety content version.');
+  /** The intake's content version, if it is the one its region requires. Otherwise an error: never judge old or foreign content. */
+  private async checkIntake(db: SqlConnection, id: string): Promise<string> {
+    const row = await db.getFirstAsync<{ content_version: string; region: string | null }>(
+      'SELECT content_version, region FROM intake_sessions WHERE id = ?', id);
+    if (!row || expectedVersion(row.region) !== row.content_version) throw new Error('Start a new intake for this safety content version.');
+    return row.content_version;
   }
 
   /**
@@ -180,15 +207,15 @@ export class IntakeStore {
     const bank = bankFor(stored ?? named ?? await this.region(intakeId));
     if (!bank || !isValidAnswerFor(answer, bank)) throw new Error('Invalid answer. Nothing was saved.');
     await this.db.withExclusiveTransactionAsync(async (tx) => {
-      await this.checkIntake(tx, intakeId);
+      const version = await this.checkIntake(tx, intakeId);
       // Evidence and its reviewing answer are enqueued in the SAME transaction.
-      if (context) await this.writeContext(tx, intakeId, context);
+      if (context) await this.writeContext(tx, intakeId, context, version);
       await tx.runAsync(`INSERT INTO intake_answers VALUES (?, ?, ?, ?, ?, ?)
         ON CONFLICT(intake_id, question_id) DO UPDATE SET type=excluded.type,
         state=excluded.state, value_json=excluded.value_json, clarified=excluded.clarified`,
       intakeId, answer.questionId, answer.type, answer.state, JSON.stringify(answer.value), answer.clarificationAttempted ? 1 : 0);
       await this.enqueue(tx, intakeId,
-        JSON.stringify({ contentVersion: CONTENT_VERSION, answer, recordedAt: new Date().toISOString() }));
+        JSON.stringify({ contentVersion: version, answer, recordedAt: new Date().toISOString() }));
     });
     return this.savedGate(intakeId);
   }
@@ -209,10 +236,10 @@ export class IntakeStore {
 
   /** The gate for the saved answers, under the intake's region (or the region given). A region with no bank fails closed. */
   async savedGate(intakeId: string, ...rest: [region?: unknown]) {
-    await this.cachedQuestions();
     const region = rest.length ? rest[0] : await this.region(intakeId);
     const bank = bankFor(region);
     if (!bank) return unsupportedRegionOutput();
+    await this.cachedQuestions(bank.region);               // the bundled content of THIS region must match what is cached
     return evaluate(await this.answers(intakeId, region), bank);
   }
 
@@ -228,10 +255,12 @@ export class IntakeStore {
     const region = await this.region(intakeId);
     if (!bankFor(region)) throw new Error(UNRECOGNISED_REGION_MESSAGE);
     if (!SYNCABLE_REGIONS.includes(region)) throw new Error(REGION_NOT_SYNCABLE_MESSAGE);
+    const regionBank = bankFor(region)!;
+    let version = '';
     this.syncing = true;
     try {
       await this.db.withExclusiveTransactionAsync(async (tx) => {
-        await this.checkIntake(tx, intakeId);
+        version = await this.checkIntake(tx, intakeId);
         const sync = await tx.getFirstAsync<{ identity: string | null }>(
           'SELECT identity FROM intake_sync_state WHERE intake_id = ?', intakeId);
         if (!sync) throw new Error('This older assessment has no ordered upload history. Start a new assessment; its data is retained.');
@@ -241,9 +270,9 @@ export class IntakeStore {
       let sent = 0;
       for (const item of await this.pending(intakeId)) {
         const payload = JSON.parse(item.payload);
-        if (payload.contentVersion !== CONTENT_VERSION || (payload.kind === 'context'
+        if (payload.contentVersion !== version || (payload.kind === 'context'
           ? !payload.context || !Array.isArray(payload.context.appAnswers) || !Array.isArray(payload.context.movements)
-          : !isValidAnswer(payload.answer))) throw new Error('Queued content is invalid. Sync stopped; data retained.');
+          : !isValidAnswerFor(payload.answer, regionBank))) throw new Error('Queued content is invalid. Sync stopped; data retained.');
         await this.db.runAsync('UPDATE intake_outbox SET attempts = attempts + 1 WHERE id = ?', item.id);
         await send({ ...payload, kind: payload.kind === 'context' ? 'context' : 'answer',
           intakeId, idempotencyKey: `${intakeId}:${item.id}` });
