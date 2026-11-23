@@ -1,5 +1,6 @@
 import type { TKey } from '../i18n';
 import { t } from '../i18n';
+import { regionIdFor } from './registry';
 import { SUB_REGIONS } from './subregion';
 import type { Side, SubRegionId } from './types';
 
@@ -12,7 +13,7 @@ export interface ShoulderRegion {
 
 /** Every side and sub-region, for the plain list shown when the 3D body is not available. */
 export const SHOULDER_REGIONS: ShoulderRegion[] = (['right', 'left'] as Side[]).flatMap((side) =>
-  SUB_REGIONS.map((subRegionId) => ({ regionId: `shoulder_${side}`, side, subRegionId })),
+  SUB_REGIONS.map((subRegionId) => ({ regionId: regionIdFor('shoulder', side), side, subRegionId })),
 );
 
 /** Id used to highlight a choice in the figure and the list: side and sub-region together. */
@@ -36,7 +37,9 @@ export function regionLabel(regionId: string, subRegionId: SubRegionId): string 
   return t('regions.label', { region: t(key), sub: t(SUB_KEYS[subRegionId]) });
 }
 
-/** The side of a region id: "shoulder_left" is left, anything else right. */
-export function sideOfRegion(regionId: string | null | undefined): Side {
-  return regionId === 'shoulder_left' ? 'left' : 'right';
+/** The side of a shoulder region id: "shoulder_left" is left, "shoulder_right" is right. Null for anything else (unknown region, null): no guessing a side. */
+export function sideOfRegion(regionId: string | null | undefined): Side | null {
+  if (regionId === 'shoulder_left') return 'left';
+  if (regionId === 'shoulder_right') return 'right';
+  return null;
 }

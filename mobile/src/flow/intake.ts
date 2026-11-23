@@ -8,6 +8,7 @@ import { narrow } from '../dev/narrowingStub';
 import type { NarrowingOutput } from '../dev/narrowingStub';
 import { narrowingInputFrom } from '../store/session';
 import type { SessionState } from '../store/session';
+import { isSelectionBlocked } from '../regions/guard';
 import type { IntakeMode } from '../regions/regionMap';
 
 export type ForkChoice = 'exact' | 'region' | 'unsure';
@@ -54,11 +55,12 @@ export function routeAfterMovement(i: number): string {
 }
 
 /**
- * The only way to run the narrowing step: returns null unless the verdict is SAFE and a spot was chosen.
+ * The only way to run the narrowing step: returns null unless the verdict is SAFE, a spot was chosen and its region is enabled.
  * Screens call this, never narrow() directly.
  */
 export function runNarrowing(state: Pick<SessionState, 'gateVerdict' | 'selection' | 'answers' | 'movementResults'>): NarrowingOutput | null {
   if (!isSafe(state.gateVerdict)) return null;
+  if (isSelectionBlocked(state.selection)) return null; // belt and braces: narrowingInputFrom refuses too
   const input = narrowingInputFrom(state);
   return input ? narrow(input) : null;
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { BodyLayer, BodySelection } from '../regions/types';
+import { outOfScopeMessage } from '../regions/messages';
 import { useSession } from '../store/session';
 import { useT } from '../store/settings';
 import { gradients, MIN_TAP, shadows, spacing } from '../theme';
@@ -224,7 +225,7 @@ export function BodyViewer({ highlightedIds = [], highlightNames = [], tintNames
         {canvas}
       </LinearGradient>
       <AppText variant="secondary" color={message === 'none' ? colors.muted : colors.text} style={styles.hint}>
-        {message === 'outOfScope' ? t('body.outOfScope') : message === 'miss' ? t('body.tapShoulder') : t('body.tapHint')}
+        {message === 'outOfScope' ? outOfScopeMessage() : message === 'miss' ? t('body.tapArea') : t('body.tapHint')}
       </AppText>
       <Button variant="text" label={t('body.useList')} onPress={() => setUsePlain(true)} />
     </View>

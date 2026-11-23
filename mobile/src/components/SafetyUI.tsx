@@ -17,7 +17,7 @@ export function Page({ children }: { children: ReactNode }) {
   return <SafeAreaView style={styles.page}>
     <GradientBackground />
     <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-    <Text style={styles.brand}>SHIFAKINETIX · SHOULDER</Text>
+    <Text style={styles.brand}>SHIFAKINETIX · SAFETY CHECK</Text>
     <View style={styles.banner}><Text style={styles.bannerText}>Demo only, not for real patients.</Text>
       <Text style={styles.bannerText}>Draft, awaiting clinician review.</Text></View>
     {children}
