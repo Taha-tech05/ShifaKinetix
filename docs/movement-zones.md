@@ -14,7 +14,7 @@ In `shared/narrowing_knee.json`, `narrowing_ankle.json` and `narrowing_lumbar.js
 | `pain_zones_<region>.json` (new, `shared/`) | one per region | The closed list of every zone id the region can offer (`id`, `label`, `source`), same shape as `pain_zones_shoulder.json`. The server drops any id not in it. `maxZones` is 6 (the shoulder's is 5) because a knee movement offers up to 6 chips. |
 | `regions` in `muscle_pain_zones.json` (new) | one section per region | Which muscle hurts where: `muscles: {muscleId: [zone ids]}`, with a `zoneList` pointer and a source. Replaces the earlier per-movement `expectedZones`, which are removed from the narrowing files. Never contains `spreads` or `elsewhere`. The shoulder's top-level `muscles` is untouched (still empty). |
 | `selfPerform` | each movement | `proposal` (`safe_seated`, `safe_with_support` or `doctor_to_confirm`), the `safetyNote` text to show, and the `reason`. |
-| `nerveTests[].painZones` and `selfPerform` | lumbar straight leg raise | Zones `slr_low_back`, `slr_buttock`, `slr_back_thigh`, `slr_below_knee`, `slr_foot`, `slr_elsewhere`. Proposal `doctor_to_confirm`. |
+| `nerveTests[].painZones` and `selfPerform` | lumbar straight leg raise | Zones `slr_low_back`, `slr_back_thigh`, `slr_below_knee`, `slr_foot`, `slr_spreads`, `slr_elsewhere` (ids are `lumbar.slr_...`). Proposal `doctor_to_confirm`. |
 
 Rules for the app (from Taha's request and `CLAUDE.md`):
 
@@ -30,6 +30,8 @@ Rules for the app (from Taha's request and `CLAUDE.md`):
 | Knee | 6 | 4 to 5 |
 | Ankle | 6 | 4 to 6 |
 | Lumbar | 6 | 4 to 6 (SLR: 6) |
+
+The 3D model has a body-pointing map for the shoulder only. Until sub-region maps exist for the knee, ankle and lumbar, these zones are chips only: the patient taps a chip, not the body (Taha's check of the zone ids against the model, #40).
 
 ## Sources and compatibility
 
