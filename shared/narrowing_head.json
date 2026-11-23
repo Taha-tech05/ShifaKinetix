@@ -202,7 +202,13 @@
       ],
       "adaptation": "Adapted jaw closing (masseter, temporalis, medial pterygoid).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "open_wide",
@@ -212,7 +218,13 @@
       ],
       "adaptation": "Adapted jaw opening (lateral pterygoid, digastric, geniohyoid).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Stop if your jaw catches or locks.",
+        "reason": "Jaw movement, no load. The jaw-locking wording is for the doctor to confirm.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "jaw_side_to_side",
@@ -222,7 +234,13 @@
       ],
       "adaptation": "Adapted side-to-side jaw movement (pterygoids).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "tongue_press",
@@ -232,7 +250,13 @@
       ],
       "adaptation": "Adapted tongue press (mylohyoid).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "raise_brows",
@@ -242,7 +266,13 @@
       ],
       "adaptation": "Adapted eyebrow raise (frontalis).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "frown",
@@ -252,7 +282,13 @@
       ],
       "adaptation": "Adapted eyebrow lowering (corrugator supercilii).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     }
   ],
   "muscles": [

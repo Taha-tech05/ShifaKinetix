@@ -152,7 +152,13 @@
       ],
       "adaptation": "Adapted sit-up or crunch (rectus abdominis).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Lifting the head and shoulders strains the abdominal wall; a doctor should confirm it is safe for people with abdominal pain or a possible hernia.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "trunk_twist",
@@ -162,7 +168,13 @@
       ],
       "adaptation": "Adapted trunk rotation (external and internal obliques).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "side_bend",
@@ -172,7 +184,13 @@
       ],
       "adaptation": "Adapted lateral flexion (external and internal obliques).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_with_support",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall.",
+        "reason": "Gentle standing side bend.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "forceful_breath_out",
@@ -182,7 +200,13 @@
       ],
       "adaptation": "Adapted forceful exhalation (transversus abdominis).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "A firm breath out raises the pressure in the abdomen; a doctor should confirm it is safe for people with abdominal pain or a possible hernia.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "draw_in_belly",
@@ -192,7 +216,13 @@
       ],
       "adaptation": "Adapted abdominal compression (transversus abdominis).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     }
   ],
   "muscles": [
