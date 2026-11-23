@@ -5,6 +5,7 @@ import type { IntakeStore } from '../storage/intakeStore';
 import { structuredGateInputs } from '../flow/gateInputs';
 import { withMovementUncertainty } from './sessionEvaluator';
 import { evaluateSessionGate, REVIEW_PREFIX, safetyReviewToken } from './sessionAdapter';
+import { gateRegion } from './region';
 
 const ids = new Set(questions.map((q) => q.questionId));
 type Context = Pick<SessionState, 'mode' | 'selection' | 'answers' | 'movementResults' | 'reaskDone'>
@@ -136,7 +137,7 @@ export class SafetySession {
         type: a.type, state: a.state, value: a.value,
         clarificationAttempted: a.clarificationAttempted === true })).sort((a, b) => a.questionId.localeCompare(b.questionId)));
       if (stable(stored) !== stable(inMemory)) throw new Error('Saved answers do not match this assessment.');
-      await this.store.saveContext(id, safetySnapshot(s), evaluateSessionGate(reviewInput(s)));
+      await this.store.saveContext(id, safetySnapshot(s), evaluateSessionGate(reviewInput(s), gateRegion(s.selection?.regionId)));
       if (this.activeId !== id || safetyFingerprint(useSession.getState()) !== fingerprint) throw new Error('Answers changed. Please retry.');
       useSession.getState().runGate();
       if (useSession.getState().gateVerdict === 'SAFE' && useSession.getState().escalation?.verdict === 'CLARIFY') {

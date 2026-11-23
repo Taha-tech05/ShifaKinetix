@@ -30,9 +30,17 @@ import math
 from collections.abc import Collection
 from typing import Any
 
-from app.gate import QUESTIONS, _same, evaluate, is_valid_answer
+from app.gate import (
+    QUESTIONS,
+    SHOULDER,
+    Bank,
+    _same,
+    bank_for,
+    evaluate,
+    is_valid_answer,
+)
 
-CANONICAL_IDS = {q["questionId"] for q in QUESTIONS}
+CANONICAL_IDS = {q["questionId"] for q in QUESTIONS}  # the shoulder bank's; canonical_ids(bank) for any other
 BASICS_HOW = "Q_BASICS_HOW"
 BASICS_VALUES = ("after_injury", "suddenly", "slowly")
 MOVEMENT_SET_SIZE = 6  # the app's six guided movements; a contradiction is checked once, after the whole set
@@ -71,11 +79,15 @@ def _well_formed(answers: Any, movements: Any) -> bool:
     )
 
 
+def canonical_ids(bank: Bank = SHOULDER) -> set[str]:
+    return set(bank.by_id)
+
+
 def _find(answers: list[dict[str, Any]], question_id: str) -> dict[str, Any] | None:
     return next((a for a in answers if a["questionId"] == question_id), None)
 
 
-def prefill_value(answers: list[dict[str, Any]], question: dict[str, Any]) -> Any:
+def prefill_value(answers: list[dict[str, Any]], question: dict[str, Any], bank: Bank = SHOULDER) -> Any:
     """The value an earlier app answer gives for this canonical question (prefillFrom), or _MISSING."""
     source = question.get("prefillFrom")
     if not source:
@@ -90,7 +102,7 @@ def prefill_value(answers: list[dict[str, Any]], question: dict[str, Any]) -> An
             return _MISSING
         value = mapping[value]
     candidate = {"questionId": question["questionId"], "type": question["type"], "value": value, "state": "answered"}
-    return value if is_valid_answer(candidate) else _MISSING
+    return value if is_valid_answer(candidate, bank) else _MISSING
 
 
 def unable_movements(movements: list[dict[str, Any]]) -> list[str]:
@@ -100,28 +112,28 @@ def unable_movements(movements: list[dict[str, Any]]) -> list[str]:
     return sorted({m["movementId"] for m in movements if m.get("state") != "unknown" and m.get("unableToDo") is True})
 
 
-def signals(answers: list[dict[str, Any]], movements: list[dict[str, Any]]) -> dict[str, Any]:
+def signals(answers: list[dict[str, Any]], movements: list[dict[str, Any]], bank: Bank = SHOULDER) -> dict[str, Any]:
     """For each canonical question an app answer speaks about: that evidence. Needs no canonical answer.
 
     The basics answer that fills a question (prefillFrom), and, after the whole
     movement set, any movement the patient could not do (for "unable").
     """
     out: dict[str, Any] = {}
-    for q in QUESTIONS:
-        pre = prefill_value(answers, q)
+    for q in bank.questions:
+        pre = prefill_value(answers, q, bank)
         if pre is not _MISSING:
             out[q["questionId"]] = {"from": q["prefillFrom"]["questionId"], "value": pre}
     failed = unable_movements(movements)
-    if failed:
+    if failed and "unable" in bank.by_id:  # only a bank that has the "can you move it" question can be contradicted
         out["unable"] = {"movements": failed}
     return out
 
 
-def conflicts(answers: list[dict[str, Any]], movements: list[dict[str, Any]]) -> list[tuple[str, Any]]:
+def conflicts(answers: list[dict[str, Any]], movements: list[dict[str, Any]], bank: Bank = SHOULDER) -> list[tuple[str, Any]]:
     """(canonical question, evidence) for each given answer that the app evidence contradicts, in question order."""
-    evidence = signals(answers, movements)
+    evidence = signals(answers, movements, bank)
     out = []
-    for q in QUESTIONS:
+    for q in bank.questions:
         qid = q["questionId"]
         own = next((a for a in answers if a["questionId"] == qid), None)
         if qid not in evidence or own is None or own.get("state") != "answered":
@@ -132,7 +144,7 @@ def conflicts(answers: list[dict[str, Any]], movements: list[dict[str, Any]]) ->
     return out
 
 
-def followup_evidence(answers: Any, movements: Any) -> dict[str, str]:
+def followup_evidence(answers: Any, movements: Any, bank: Bank = SHOULDER) -> dict[str, str]:
     """For each canonical question app evidence speaks about: a fingerprint of that evidence.
 
     Used by the server to decide whether a follow-up was answered after the
@@ -141,20 +153,23 @@ def followup_evidence(answers: Any, movements: Any) -> dict[str, str]:
     """
     if not _well_formed(answers, movements):
         return {}
-    return {qid: json.dumps(evidence, sort_keys=True) for qid, evidence in signals(answers, movements).items()}
+    return {qid: json.dumps(evidence, sort_keys=True) for qid, evidence in signals(answers, movements, bank).items()}
 
 
-def pending_followups(answers: list[dict[str, Any]], movements: list[dict[str, Any]], reviewed: Collection[str] = ()) -> list[str]:
+def pending_followups(
+    answers: list[dict[str, Any]], movements: list[dict[str, Any]], reviewed: Collection[str] = (), bank: Bank = SHOULDER
+) -> list[str]:
     """Contradicted canonical questions not yet answered again for the current evidence."""
-    return [qid for qid, _ in conflicts(answers, movements) if qid not in reviewed]
+    return [qid for qid, _ in conflicts(answers, movements, bank) if qid not in reviewed]
 
 
-def safety_answers_from(combined: Any) -> list[dict[str, Any]] | None:
+def safety_answers_from(combined: Any, bank: Bank = SHOULDER) -> list[dict[str, Any]] | None:
     """The canonical safety answers among all app answers. None means the input cannot be trusted."""
     if not _well_formed(combined, []):
         return None
-    canonical = [a for a in combined if a["questionId"] in CANONICAL_IDS]
-    if not all(is_valid_answer(a) for a in canonical) or len({a["questionId"] for a in canonical}) != len(canonical):
+    ids = canonical_ids(bank)
+    canonical = [a for a in combined if a["questionId"] in ids]
+    if not all(is_valid_answer(a, bank) for a in canonical) or len({a["questionId"] for a in canonical}) != len(canonical):
         return None
     for a in combined:
         question_id, state, value = a["questionId"], a.get("state"), a.get("value", ...)
@@ -164,25 +179,33 @@ def safety_answers_from(combined: Any) -> list[dict[str, Any]] | None:
         ):
             return None
         # An unmapped safety input must not silently disappear as the app evolves.
-        if question_id not in CANONICAL_IDS and (question_id.startswith("Q_DANGER_") or _js_truthy(a.get("flagged"))):
+        if question_id not in ids and (question_id.startswith("Q_DANGER_") or _js_truthy(a.get("flagged"))):
             return None
     return canonical
 
 
-def evaluate_session_gate(answers: Any, movements: Any = None, reviewed: Collection[str] = ()) -> dict[str, Any]:
+def evaluate_session_gate(
+    answers: Any, movements: Any = None, reviewed: Collection[str] = (), region: Any = "shoulder"
+) -> dict[str, Any]:
     """Gate output for the app's canonical and raw answers and raw movement results.
+
+    `region` names the safety bank (default: the shoulder). A region with no registered bank fails closed
+    (REGION_UNSUPPORTED, never SAFE), exactly like mobile/src/gate/sessionAdapter.ts.
 
     reviewed lists the canonical questions already answered for the current
     evidence. It must come from server-held history, never from the client.
     """
+    bank = bank_for(region)
+    if bank is None:
+        return evaluate(None, None)  # fails closed: REGION_UNSUPPORTED
     movements = [] if movements is None else movements
     if not _well_formed(answers, movements):
-        return evaluate(None)
-    canonical = safety_answers_from(answers)
-    output = evaluate(canonical)
+        return evaluate(None, bank)
+    canonical = safety_answers_from(answers, bank)
+    output = evaluate(canonical, bank)
     if canonical is None:
         return output
-    pending = pending_followups(answers, movements, reviewed)
+    pending = pending_followups(answers, movements, reviewed, bank)
     if not pending:
         return output
     fired = [*output["firedRules"], *(

@@ -16,7 +16,8 @@ import { SceneSheetContent, useSceneStep } from '../ui/SceneSheetContent';
 import { useTheme } from '../ui/ThemeProvider';
 import { useSession } from '../store/session';
 import { structuredGateInputs } from '../flow/gateInputs';
-import { Answer, isValidAnswer, Question, questions, SafetyAnswer } from './evaluate';
+import { Answer, bankFor, isValidAnswer, Question, questions, SafetyAnswer } from './evaluate';
+import { gateRegion } from './region';
 import { followUpPrompt, questionHelp } from './questionHelp';
 import { nextSafetyStep, safetyProgress } from './safetyFlow';
 import { openSafetySession } from './safetySession';
@@ -25,6 +26,11 @@ import { AssessmentSync } from './AssessmentSync';
 
 type Reason = 'new' | 'clarify' | 'followup' | 'review';
 const MAX_PREFILLS = questions.length;
+
+/** The region the patient selected, for the gate: no selection is the legacy shoulder, an unregistered region fails closed. */
+function sessionRegion(): string {
+  return gateRegion(useSession.getState().selection?.regionId);
+}
 
 function sessionInput(): Answer[] {
   const state = useSession.getState();
@@ -56,13 +62,13 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
     if (!session.activeId) { setEntry(true); setQuestion(null); return; }
     setEntry(false);
     let output = await session.checkpoint();
-    const requested = questions.find((q) => q.questionId === review);
+    const requested = bankFor(sessionRegion())?.questions.find((q) => q.questionId === review);
     if (requested && reviewed.current !== review) {
       setQuestion(requested); setReason('review'); setUnsure(false); setInput(''); return;
     }
     const filled: string[] = [];
     for (let i = 0; i <= MAX_PREFILLS; i += 1) {
-      const step = nextSafetyStep(sessionInput(), output);
+      const step = nextSafetyStep(sessionInput(), output, sessionRegion());
       if (step.kind === 'prefill') {
         // Already answered earlier in the app: save it from there instead of asking again.
         output = await session.save(step.answer);
@@ -108,7 +114,7 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
   }
   const numeric = input.trim() && /^\d+(\.\d+)?$/.test(input.trim()) ? Number(input) : NaN;
   const validNumber = question && isValidAnswer({ questionId: question.questionId, type: question.type, value: numeric, state: 'answered' });
-  const progress = question ? safetyProgress(sessionInput(), question) : { n: 1, total: questions.filter((q) => q.required).length };
+  const progress = question ? safetyProgress(sessionInput(), question, sessionRegion()) : { n: 1, total: questions.filter((q) => q.required).length };
   const key = `safety-${clarify ? 'clarify-' : ''}${question?.questionId ?? (entry ? 'entry' : 'wait')}`;
   useSceneStep({ stepKey: key, mode: 'questions',
     progress: { label: t('scene.phaseSafety', { n: progress.n, total: progress.total }), value: question ? progress.n / progress.total : 0.05 } });

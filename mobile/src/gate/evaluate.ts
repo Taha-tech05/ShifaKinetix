@@ -192,7 +192,33 @@ export function isValidAnswerFor(input: unknown, bank: Bank): input is SafetyAns
 
 const RANK: Record<Level, number> = { ROUTINE: 0, SOON: 1, URGENT: 2, EMERGENCY: 3 };
 
-export function evaluate(input: unknown, bank: Bank = SHOULDER): GateOutput {
+/** Fail closed: no safety bank for this region. Never SAFE. Same output in server/app/gate.py. */
+const UNSUPPORTED_REGION: GateOutput = {
+  verdict: 'RED_FLAG', level: 'URGENT', score: 0,
+  firedRules: [{ ruleId: 'REGION_UNSUPPORTED', matchedAnswers: [], source: POLICY,
+    reason: 'No safety questions for this region; clinical review required.' }],
+};
+export const unsupportedRegionOutput = (): GateOutput => JSON.parse(JSON.stringify(UNSUPPORTED_REGION)) as GateOutput;
+
+/** The registered bank of a region, or null. Never falls back to another region's bank (own keys only: 'constructor' is not a region). */
+export function bankFor(region: unknown): Bank | null {
+  return typeof region === 'string' && Object.prototype.hasOwnProperty.call(BANKS, region) ? BANKS[region] : null;
+}
+
+const isRegisteredBank = (bank: unknown): bank is Bank => Object.values(BANKS).some((registered) => registered === bank);
+
+/** Run the gate for a region by name. A region with no registered bank fails closed (REGION_UNSUPPORTED). */
+export function evaluateRegion(input: unknown, region: unknown): GateOutput {
+  return evaluate(input, bankFor(region));
+}
+
+/**
+ * With no bank argument this is the shoulder gate. An argument that is NOT a registered bank (undefined from a failed
+ * lookup such as BANKS[region], null, a made-up object) fails closed: it must never be read as "use the shoulder".
+ */
+export function evaluate(input: unknown, ...rest: [bank?: Bank | null]): GateOutput {
+  const bank = rest.length === 0 ? SHOULDER : rest[0];
+  if (!isRegisteredBank(bank)) return unsupportedRegionOutput();
   if (!Array.isArray(input) || !input.every((a) => isValidAnswerFor(a, bank))
     || new Set(input.map((a) => a.questionId)).size !== input.length) {
     return { verdict: 'RED_FLAG', level: 'URGENT', score: 0, firedRules: [{ ruleId: 'INPUT_INVALID', matchedAnswers: [],

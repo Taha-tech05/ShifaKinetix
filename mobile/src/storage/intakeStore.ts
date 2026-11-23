@@ -1,6 +1,7 @@
 import bank from '../../../shared/questions_shoulder.json';
 import rules from '../../../shared/gate_rules.json';
-import { SafetyAnswer as Answer, CONTENT_VERSION, evaluate, isValidAnswer, Question, GateOutput } from '../gate/evaluate';
+import { SafetyAnswer as Answer, bankFor, CONTENT_VERSION, evaluate, isValidAnswer, isValidAnswerFor, Question, GateOutput, unsupportedRegionOutput } from '../gate/evaluate';
+import { gateRegion } from '../gate/region';
 import { SavedContext, uploadContext, UploadContext } from './syncContext';
 
 type Bind = string | number | null;
@@ -129,8 +130,21 @@ export class IntakeStore {
     if (row?.content_version !== CONTENT_VERSION) throw new Error('Start a new intake for this safety content version.');
   }
 
+  /**
+   * The region this intake is judged under, from its saved context: the recorded region's name, or the shoulder when
+   * nothing was recorded (a legacy shoulder-only intake). An unreadable context is not a registered region, so it fails closed.
+   */
+  async region(intakeId: string): Promise<string> {
+    const row = await this.db.getFirstAsync<{ payload: string }>('SELECT payload FROM intake_context WHERE intake_id = ?', intakeId);
+    if (!row) return gateRegion(null);
+    try {
+      return gateRegion((JSON.parse(row.payload) as { selection?: { regionId?: unknown } | null }).selection?.regionId);
+    } catch { return ''; }
+  }
+
   async saveAnswer(intakeId: string, answer: Answer, context?: SavedContext) {
-    if (!isValidAnswer(answer)) throw new Error('Invalid answer. Nothing was saved.');
+    const bank = bankFor(context ? gateRegion(context.selection?.regionId) : await this.region(intakeId));
+    if (!bank || !isValidAnswerFor(answer, bank)) throw new Error('Invalid answer. Nothing was saved.');
     await this.db.withExclusiveTransactionAsync(async (tx) => {
       await this.checkIntake(tx, intakeId);
       // Evidence and its reviewing answer are enqueued in the SAME transaction.
@@ -145,20 +159,27 @@ export class IntakeStore {
     return this.savedGate(intakeId);
   }
 
-  async answers(intakeId: string): Promise<Answer[]> {
+  /** The saved answers, checked against the bank of the intake's region (or the region given). No bank: an error, never a guess. */
+  async answers(intakeId: string, ...rest: [region?: unknown]): Promise<Answer[]> {
     await this.checkIntake(this.db, intakeId);
+    const bank = bankFor(rest.length ? rest[0] : await this.region(intakeId));
+    if (!bank) throw new Error('No safety questions for this region. Clinical review required.');
     const rows = await this.db.getAllAsync<{
       question_id: string; type: Answer['type']; state: Answer['state']; value_json: string; clarified: number;
     }>('SELECT * FROM intake_answers WHERE intake_id = ? ORDER BY rowid', intakeId);
     const answers = rows.map((r) => ({ questionId: r.question_id, type: r.type,
       state: r.state, value: JSON.parse(r.value_json), clarificationAttempted: r.clarified === 1 }));
-    if (!answers.every(isValidAnswer)) throw new Error('Saved safety answers are invalid. Clinical review required.');
+    if (!answers.every((a) => isValidAnswerFor(a, bank))) throw new Error('Saved safety answers are invalid. Clinical review required.');
     return answers;
   }
 
-  async savedGate(intakeId: string) {
+  /** The gate for the saved answers, under the intake's region (or the region given). A region with no bank fails closed. */
+  async savedGate(intakeId: string, ...rest: [region?: unknown]) {
     await this.cachedQuestions();
-    return evaluate(await this.answers(intakeId));
+    const region = rest.length ? rest[0] : await this.region(intakeId);
+    const bank = bankFor(region);
+    if (!bank) return unsupportedRegionOutput();
+    return evaluate(await this.answers(intakeId, region), bank);
   }
 
   async pending(intakeId?: string): Promise<QueueItem[]> {
