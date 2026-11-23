@@ -393,9 +393,9 @@
       ],
       "painZonesSource": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
       "selfPerform": {
-        "proposal": "safe_seated",
+        "proposal": "doctor_to_confirm",
         "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
-        "reason": "Lying on the side, no load other than the leg.",
+        "reason": "Getting down to and up from lying on the side can be hard with back pain; a doctor should confirm.",
         "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
       }
     },

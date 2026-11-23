@@ -172,7 +172,13 @@
       ],
       "adaptation": "Adapted isometric neck flexion (sternocleidomastoid, scalenes).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Pressing the head against the hand; a doctor should confirm it is safe for neck pain.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "resisted_head_back",
@@ -183,7 +189,13 @@
       ],
       "adaptation": "Adapted isometric neck extension (splenius capitis, longissimus capitis, upper trapezius).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Pressing the head back into the hands; a doctor should confirm it is safe for neck pain.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "head_turn_toward",
@@ -193,7 +205,13 @@
       ],
       "adaptation": "Adapted active rotation to the same side (splenius, longissimus, scalenes).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Turning the head. Neck movement is not a safe self-test after an injury (see the audit); a doctor should confirm it is safe here.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "head_turn_away",
@@ -203,7 +221,13 @@
       ],
       "adaptation": "Adapted active rotation to the opposite side (sternocleidomastoid).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Turning the head. Neck movement is not a safe self-test after an injury (see the audit); a doctor should confirm it is safe here.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "shoulder_shrug",
@@ -214,7 +238,13 @@
       ],
       "adaptation": "Adapted shoulder elevation (upper trapezius).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "side_tilt",
@@ -224,7 +254,13 @@
       ],
       "adaptation": "Adapted active lateral flexion.",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Tilting the head; a doctor should confirm it is safe for neck pain.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     }
   ],
   "muscles": [

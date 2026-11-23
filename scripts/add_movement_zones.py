@@ -119,7 +119,7 @@ SAFETY = {
     "seated_knee_lift": ("safe_seated", BASE, "Seated, no load."),
     "bridge": ("doctor_to_confirm", BASE + " Lift only a little way and lower slowly.",
                "Loaded spine position. A doctor should confirm it is safe for people with back pain."),
-    "side_lying_leg_lift": ("safe_seated", BASE, "Lying on the side, no load other than the leg."),
+    "side_lying_leg_lift": ("doctor_to_confirm", BASE, "Getting down to and up from lying on the side can be hard with back pain; a doctor should confirm."),
     "seated_leg_turn_out": ("safe_seated", BASE, "Seated, light hand resistance."),
 }
 NOTE = ("Zaid and the doctor own this file. Which muscle hurts where. The top-level 'muscles' is the shoulder (ids from narrowing_shoulder.json, zones "
