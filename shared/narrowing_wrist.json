@@ -224,7 +224,13 @@
       ],
       "adaptation": "Adapted resisted wrist extension (wrist extensors).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "wrist_curl",
@@ -235,7 +241,13 @@
       ],
       "adaptation": "Adapted resisted wrist flexion (wrist flexors).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "make_fist",
@@ -246,7 +258,13 @@
       ],
       "adaptation": "Adapted finger flexion (flexor digitorum muscles, lumbricals, interossei).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "open_fingers",
@@ -257,7 +275,13 @@
       ],
       "adaptation": "Adapted resisted finger extension (extensor digitorum, lumbricals, interossei).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "thumb_tip_bend",
@@ -268,7 +292,13 @@
       ],
       "adaptation": "Adapted thumb flexion (flexor pollicis longus, thenar muscles).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     },
     {
       "id": "thumb_to_little_finger",
@@ -279,7 +309,13 @@
       ],
       "adaptation": "Adapted opposition (thenar and hypothenar muscles).",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
     }
   ],
   "muscles": [
