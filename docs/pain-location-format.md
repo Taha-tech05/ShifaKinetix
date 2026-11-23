@@ -94,3 +94,13 @@ What the gate does today (verified by tests in `test_pain_zones.py`):
 | Taha | Accept the fields; replace the placeholder `shared/pain_zones_shoulder.json` with the 3D model ids; mirror in TypeScript: the same bonus in `mobile/src/narrowing/scoring.ts`, the same validation, a parity case in `scripts/check_gate_parity.py`/`check_app_signal_parity.py`; re-answer `sensation` when numbness is reported mid-movement. |
 | Zaid + doctor | Fill `shared/muscle_pain_zones.json` (muscle to typical zones; empty on purpose until then), confirm `step` 0.02 and `cap` 0.05 (the server refuses to start if cap >= clusterMargin), decide the `numb` "not sure" edge above. |
 | Saud | DONE on the server: `app/pain_zones.py` (validation), `store.usable_movements` carries it, `narrowing.py` applies the capped bonus, doctor facts show it, 28 tests + 256 gate-parity cases. |
+
+## 5. Other regions and `not_asked` (server, after Zaid's #28)
+
+Draft, awaiting clinician review. Nothing here changes `shared/formats.md` or the gate.
+
+- **One zone list per region.** The shoulder keeps `pain_zones_shoulder.json` and its ids (`front_shoulder`). Knee, ankle and lumbar read `pain_zones_<region>.json` (ids start with the region: `knee.front_thigh`), listed in `muscle_pain_zones.json` under `regions`. A location is checked against the list of ITS region only, so a knee id is never accepted as a shoulder or ankle location, and no id may belong to two regions (checked when the server starts).
+- **`painZonesState` has a third value, `not_asked`.** It behaves exactly like `unknown`: it keeps no zones, scores nothing, and never lowers a muscle. Zones sent together with `unknown` or `not_asked` are dropped. (Agreed by Zaid and Saud; Taha still to confirm.)
+- **Narrowing is region-aware.** `narrow(results, region="shoulder")` reads `narrowing_<region>.json` for every region that has one (13 regions today) with the same scoring code. An unknown region, or a movement id from another region, is a `ValueError`. The default is the shoulder, so every existing caller is unchanged.
+- **The cap still holds for every region:** the bonus (step 0.02, cap 0.05) stays below each region's `clusterMargin`, is added after the ratio, and only to muscles already chosen. A test checks that the chosen set and the cluster flag are identical with and without location in every region.
+- **Not yet reachable end to end:** the server's gate and answer sync are still the shoulder bank only, so a knee intake fails closed at the gate before it reaches narrowing. Making the gate path region-aware is a separate, safety-critical change (it touches the frozen core) and needs both A and C to approve.
