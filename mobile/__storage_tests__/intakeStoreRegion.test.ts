@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import kneeCases from '../../shared/gate_test_cases_knee.json';
-import { IntakeStore, SqlDatabase } from '../src/storage/intakeStore';
+import { IntakeStore, REGION_NOT_SYNCABLE_MESSAGE, SqlDatabase, SYNCABLE_REGIONS, UNRECOGNISED_REGION_MESSAGE } from '../src/storage/intakeStore';
 import { SafetyAnswer as Answer, GateOutput } from '../src/gate/evaluate';
 import { lowRiskAnswers } from '../__tests__/support/safetyAnswers';
 import { SafetySession } from '../src/gate/safetySession';
@@ -127,4 +127,109 @@ test('resuming for a different location says so without naming a body part', asy
   useSession.getState().setSelection({ regionId: 'shoulder_left', subRegionId: 'top', layer: 'muscle',
     point: { x: 0, y: 1, z: 0 }, hitStructure: null });
   await expect(new SafetySession(store).resumeLatest()).rejects.toThrow('different body location');
+});
+
+// ---------------------------------------------------------------- a new intake keeps its own region (Taha, point 1)
+
+const kneeSafe = () => (kneeCases.cases as { answers: Answer[]; expectedOutput: GateOutput }[]).find((c) => c.expectedOutput.verdict === 'SAFE')!.answers;
+const regionRow = (id: string) => (db.prepare('SELECT region FROM intake_sessions WHERE id = ?').get(id) as { region: string | null }).region;
+
+test('a new intake stores its region when it is created', async () => {
+  await store.createIntake('k', 'knee');
+  await store.createIntake('plain');                       // no region given: an old-style row
+  expect(regionRow('k')).toBe('knee');
+  expect(regionRow('plain')).toBeNull();
+  expect(await store.storedRegion('k')).toBe('knee');
+});
+
+test('a knee intake that LOSES its saved context is still judged under the knee bank, never the shoulder', async () => {
+  await store.createIntake('k', 'knee');
+  recordRegion('knee_left');
+  for (const a of kneeSafe()) await store.saveAnswer('k', a);
+  db.prepare('DELETE FROM intake_context WHERE intake_id = ?').run('k');          // the context is gone
+  expect(await store.region('k')).toBe('knee');
+  expect((await store.savedGate('k')).verdict).toBe('SAFE');                    // judged by the knee bank
+  expect((await store.answers('k')).length).toBeGreaterThan(5);                 // and its answers are still valid
+});
+
+test('an OLD row with no stored region and no context still falls back to the shoulder (legacy data only)', async () => {
+  await store.createIntake('old');
+  expect(await store.region('old')).toBe('shoulder');
+});
+
+test('a context that names a different region than the stored one fails closed', async () => {
+  await store.createIntake('k', 'knee');
+  db.prepare('INSERT OR REPLACE INTO intake_context VALUES (?, ?)').run('k', JSON.stringify({ selection: { regionId: 'shoulder_right' } }));
+  expect(await store.region('k')).toBe('');
+  expect(ruleIds(await store.savedGate('k'))).toEqual([UNSUPPORTED]);
+});
+
+test('a context with no selection does not contradict the stored region', async () => {
+  await store.createIntake('k', 'knee');
+  db.prepare('INSERT OR REPLACE INTO intake_context VALUES (?, ?)').run('k', JSON.stringify({ selection: null }));
+  expect(await store.region('k')).toBe('knee');
+});
+
+test('saving an answer with a context for another region than the stored one is refused', async () => {
+  await store.createIntake('k', 'knee');
+  const shoulderContext = { mode: 'region', selection: { regionId: 'shoulder_right', subRegionId: 'top', layer: 'muscle',
+    point: { x: 0, y: 1, z: 0 }, hitStructure: null }, answers: [], movementResults: [], reaskDone: false };
+  await expect(store.saveAnswer('k', kneeSafe()[0], shoulderContext as never)).rejects.toThrow('different body region');
+});
+
+test('starting a safety session stores the selected region on the new intake', async () => {
+  useSession.getState().reset();
+  useSession.getState().setMode('region');
+  useSession.getState().setSelection({ regionId: 'shoulder_left', subRegionId: 'front', point: { x: 0, y: 1, z: 0 },
+    layer: 'muscle', hitStructure: null });
+  await new SafetySession(store).start('started');
+  expect(regionRow('started')).toBe('shoulder');
+});
+
+test('a database made before the region column existed is upgraded and keeps its rows', async () => {
+  db.close();
+  directory = mkdtempSync(join(tmpdir(), 'shifakinetix-old-'));
+  db = new DatabaseSync(join(directory, 'old.db'));
+  db.exec(`CREATE TABLE intake_sessions (id TEXT PRIMARY KEY, content_version TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')));`);
+  db.prepare('INSERT INTO intake_sessions (id, content_version) VALUES (?, ?)').run('legacy', 'shoulder-3');
+  store = new IntakeStore(adapter());
+  await store.initialize();
+  expect((db.prepare('PRAGMA table_info(intake_sessions)').all() as { name: string }[]).some((c) => c.name === 'region')).toBe(true);
+  expect(regionRow('legacy')).toBeNull();
+  await store.initialize();                                  // running it twice is harmless
+});
+
+// ---------------------------------------------------------------- the queue says why it did not upload (Taha, point 3)
+
+test('only the shoulder is syncable today', () => {
+  expect(SYNCABLE_REGIONS).toEqual(['shoulder']);
+});
+
+test('a non-shoulder intake is not uploaded: nothing is sent, the data stays, and the message says why', async () => {
+  await store.createIntake('k', 'knee');
+  for (const a of kneeSafe()) await store.saveAnswer('k', a);
+  const before = (await store.pending('k')).length;
+  expect(before).toBeGreaterThan(0);
+  const send = jest.fn();
+  await expect(store.syncOrdered('k', 'who', send)).rejects.toThrow(REGION_NOT_SYNCABLE_MESSAGE);
+  expect(send).not.toHaveBeenCalled();
+  expect((await store.pending('k')).length).toBe(before);                      // data retained
+  expect(REGION_NOT_SYNCABLE_MESSAGE).toMatch(/saved on this phone/);
+});
+
+test('an intake whose region is not recognised is not uploaded either, with its own message', async () => {
+  await store.createIntake('odd', 'hand');
+  const send = jest.fn();
+  await expect(store.syncOrdered('odd', 'who', send)).rejects.toThrow(UNRECOGNISED_REGION_MESSAGE);
+  expect(send).not.toHaveBeenCalled();
+});
+
+test('a shoulder intake still uploads as before', async () => {
+  await store.createIntake('s', 'shoulder');
+  for (const a of lowRiskAnswers()) await store.saveAnswer('s', a);
+  const send = jest.fn(async () => undefined);
+  const result = await store.syncOrdered('s', 'who', send);
+  expect(result.remaining).toBe(0);
+  expect(send).toHaveBeenCalled();
 });

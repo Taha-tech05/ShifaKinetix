@@ -78,7 +78,7 @@ export class SafetySession {
   async start(id: string) {
     const s = useSession.getState();
     readContext(safetySnapshot(s));
-    await this.store.createIntake(id);
+    await this.store.createIntake(id, gateRegion(s.selection?.regionId));
     // New intake explicitly discards prior clinical clearance.
     const ids = idsOf(s.selection);
     useSession.setState({ answers: s.answers.filter((a) => !ids.has(a.questionId) && !a.questionId.startsWith(REVIEW_PREFIX)),
