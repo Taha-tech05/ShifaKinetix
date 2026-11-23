@@ -1,0 +1,54 @@
+# Change request for Saud: wire the gate callers by region
+
+Status: request only. Nothing in `mobile/src/gate/`, `shared/` or `server/` was edited for this. Everything is draft, awaiting clinician review.
+Source: `docs/review/region-audit-2026-11.md` (headline 1 and problem 1 and 2).
+
+## Why
+
+The 12 new region banks are registered in both evaluators (`BANKS` in `mobile/src/gate/evaluate.ts`, `BANKS` in `server/app/gate.py`), but every runtime caller uses the default shoulder bank. A knee or hip user would be asked the shoulder questions, and a SAFE would mean nothing for their region.
+
+## What the UI side now does (branch `feature/region-registry`)
+
+- `mobile/src/regions/registry.ts` lists the 13 regions. Only `shoulder` has `enabled: true`.
+- A chosen spot in any other region (or an unknown id) goes to `/report/region-unavailable` and can never reach SAFE-only screens, narrowing, the movements or the AI chat. This is checked in `SafeGuard`, `runNarrowing`, `narrowingInputFrom`, `flow/live.ts`, `store/session.ts` (`runGate` never computes a verdict for such a region) and the `report/_layout.tsx` (deep links).
+- Because of this, nothing breaks while the callers below still use the shoulder bank.
+
+## Callers that still hard-code the shoulder bank
+
+| # | File and place | What is hard-coded | What is needed |
+|---|---|---|---|
+| 1 | `mobile/src/gate/evaluate.ts:195` `evaluate(input, bank = SHOULDER)`, also `isValidAnswer` (173), `halfPoints` (165), `impliedAnswer` (257) | Default bank is the shoulder. The module-level `questions`, `rules`, `THRESHOLDS`, `CONTENT_VERSION` (131 to 135) are the shoulder bank under the old names. | Callers pass `BANKS[regionKey]`. Decide whether the default should go away. |
+| 2 | `mobile/src/gate/evaluate.ts` `BANKS[...]` lookup | An unregistered region: `BANKS['typo']` is `undefined`, and `evaluate(answers, undefined)` silently uses the shoulder bank. A full set of shoulder answers could give SAFE. Python raises `KeyError` (fails closed). | Make TS throw or return a RED_FLAG/`INPUT_INVALID` for an unknown region, like Python, and add a test in both evaluators (audit check 1). |
+| 3 | `mobile/src/gate/safetyFlow.ts:7,20,39` | Imports `questions` (the shoulder alias) and uses it in the follow-up lookup, the asked-question filter and `safetyProgress`. | Take the region's bank (questions) as a parameter. |
+| 4 | `mobile/src/gate/sessionAdapter.ts:8,10,98-100` | `evaluateSessionGate` calls `evaluate(canonical)` with the default bank. `ids` and `safetyAnswersFrom` use the shoulder `questions`. | `evaluateSessionGate(input, regionKey)` and a bank-aware `safetyAnswersFrom`. |
+| 5 | `mobile/src/storage/intakeStore.ts:1,59,65,68,161` | Imports `questions_shoulder.json`. `cachedQuestions` writes and compares the shoulder bank. `evaluate(await this.answers(intakeId))` uses the default bank. | Cache per region (key the cached bank by region) and evaluate with that region's bank. Needs a storage migration decision. |
+| 6 | `mobile/src/gate/safetySession.ts:1,9,24,85` | `ids` is built from the shoulder questions. `readContext` accepts only `shoulder_left` and `shoulder_right`. The resume error text says "shoulder location". | Region-aware question ids, accept the registry's enabled region ids, and generic error text. Today a saved intake for another region is refused here (fail closed); keep that for regions that are not enabled. |
+| 7 | `mobile/src/store/session.ts` `runGate` (the call to `evaluateStoredSessionGate`) | Calls the shoulder gate with no region. The UI side now refuses to call it for a region that is not enabled. | Pass the selection's region to `evaluateStoredSessionGate` / `sessionEvaluator.ts`, then the UI-side early return can stay as a second layer. |
+| 8 | `server/app/session_gate.py:180-182` | `evaluate(canonical)` with the default shoulder bank (`gate.py:166`, `bank: Bank = SHOULDER`). | Select `BANKS[region]` from the saved session and fail closed if the region is missing. |
+| 9 | `server/app/gate.py:51,109,122,166` | Same default-bank pattern as the TS side. | Same decision as #1 for the Python evaluator, and mirror it so `scripts/check_gate_parity.py` still passes. |
+
+## Copy in the gate folder that says "shoulder" (not editable from the UI side)
+
+- `mobile/src/gate/SafetyQuestionnaire.tsx:136` "Shoulder safety check" and `:143` "Choose shoulder location".
+- `mobile/src/gate/safetySession.ts:85` "different shoulder location".
+- `mobile/src/gate/questionHelp.ts:14` "Compare with your other shoulder." (a per-question help text. This may be correct for the shoulder bank. It needs a per-region help table.)
+
+`mobile/__tests__/noHardcodedShoulder.test.ts` lists these three files. When they are fixed, that test (which expects them to still say "shoulder") has to be updated in the same PR.
+
+## Tests to add with the wiring
+
+- An unregistered region cannot return SAFE in either evaluator, with the same behaviour on both sides (audit check 1).
+- The TS test "a shoulder answer is not valid in the knee bank" (`INPUT_INVALID`) that was dropped in #21 (audit section 10).
+- `gateRegions.test.ts` should check `INPUT_INVALID` for cross-region answers.
+- For each region you wire: the resume path, the storage cache and `session_gate.py` use that region's bank end to end.
+
+## Do not enable a region until all of these are done
+
+`REGIONS.<key>.enabled` in `mobile/src/regions/registry.ts` is a one-line flag. Flip it for a region only after:
+
+1. The callers above use that region's bank (this request).
+2. The doctor has reviewed the region's red-flag bank and the missing dangers from the audit (problems 3 to 6: for example neck myelopathy and dissection, chest pneumothorax and the trauma question, wrist scaphoid, the pain-score cutoff, the missing universal flags).
+3. The region has its own picker geometry, movements, pain zones and narrowing data, and the movement safety note ("Move only as far as comfortable. Stop if pain is sharp or severe.") is shown on its movement steps. Zaid confirms the zone ids against the model.
+4. Both the male and the female model resolve to the same region ids (`regionRegistry.test.ts` checks this for every enabled region).
+
+The registry flag is data, so enabling a region needs no other UI change once the above is true. The tests iterate the registry; update the "enabled set equals exactly `['shoulder']`" test in the same PR as the flag.
