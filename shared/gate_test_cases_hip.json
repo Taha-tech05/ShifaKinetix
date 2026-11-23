@@ -511,7 +511,7 @@
             "matchedAnswers": [
               "testicle_severe"
             ],
-            "source": "https://www.nhs.uk/conditions/testicle-pain/",
+            "source": "https://www.nhs.uk/symptoms/testicle-pain/",
             "reason": "Sudden, severe pain in a testicle: go to A&E immediately.",
             "level": "EMERGENCY"
           }
@@ -629,7 +629,7 @@
             "matchedAnswers": [
               "testicle_sick"
             ],
-            "source": "https://www.nhs.uk/conditions/testicle-pain/",
+            "source": "https://www.nhs.uk/symptoms/testicle-pain/",
             "reason": "Testicle pain with sickness or tummy pain: go to A&E immediately.",
             "level": "EMERGENCY"
           }
@@ -747,7 +747,7 @@
             "matchedAnswers": [
               "testicle_lasting"
             ],
-            "source": "https://www.nhs.uk/conditions/testicle-pain/",
+            "source": "https://www.nhs.uk/symptoms/testicle-pain/",
             "reason": "Testicle pain lasting over an hour or continuing at rest: go to A&E immediately.",
             "level": "EMERGENCY"
           }
@@ -1413,7 +1413,7 @@
             "matchedAnswers": [
               "testicle_change"
             ],
-            "source": "https://www.nhs.uk/conditions/testicle-pain/",
+            "source": "https://www.nhs.uk/symptoms/testicle-pain/",
             "reason": "A testicle lump, swelling or change in shape or feel: see a doctor today.",
             "level": "URGENT"
           }

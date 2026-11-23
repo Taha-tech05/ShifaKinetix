@@ -196,7 +196,7 @@
         }
       ],
       "points": 1,
-      "source": "https://www.nhs.uk/conditions/neck-pain/",
+      "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -209,7 +209,7 @@
         }
       ],
       "points": 1,
-      "source": "https://www.nhs.uk/conditions/neck-pain/",
+      "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
       "label": "draft, awaiting clinician review"
     }
   ]

@@ -456,7 +456,7 @@
             "matchedAnswers": [
               "sudden_severe"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "Sudden, extremely painful headache: call emergency help now.",
             "level": "EMERGENCY"
           }
@@ -610,7 +610,7 @@
             "matchedAnswers": [
               "seizure"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "A seizure with a headache: call emergency help now.",
             "level": "EMERGENCY"
           }
@@ -918,7 +918,7 @@
             "matchedAnswers": [
               "vision_loss"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "Loss of vision with a headache: call emergency help now.",
             "level": "EMERGENCY"
           }
@@ -1072,7 +1072,7 @@
             "matchedAnswers": [
               "drowsy_confused"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "Drowsy or confused with a headache: call emergency help now.",
             "level": "EMERGENCY"
           }
@@ -1534,7 +1534,7 @@
             "matchedAnswers": [
               "head_injury_3m"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "A headache after a head injury in the last 3 months: call emergency help now.",
             "level": "EMERGENCY"
           }
@@ -2668,7 +2668,7 @@
             "matchedAnswers": [
               "seizure"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "A seizure with a headache: call emergency help now.",
             "level": "EMERGENCY"
           },
@@ -2834,7 +2834,7 @@
             "matchedAnswers": [
               "seizure"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "A seizure with a headache: call emergency help now.",
             "level": "EMERGENCY"
           },
@@ -3192,7 +3192,7 @@
             "matchedAnswers": [
               "vision_problems"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "Vision or eye problems with a headache: see a doctor today.",
             "level": "URGENT"
           }
@@ -3346,7 +3346,7 @@
             "matchedAnswers": [
               "worse_on_strain"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "A headache triggered or made worse by coughing, sneezing, bending or exercise: see a doctor today.",
             "level": "URGENT"
           }
@@ -3500,7 +3500,7 @@
             "matchedAnswers": [
               "sick_vomiting"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "A headache with being sick: see a doctor today.",
             "level": "URGENT"
           }
@@ -3654,7 +3654,7 @@
             "matchedAnswers": [
               "jaw_eating_scalp"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "Jaw pain when eating, or a sore or tender scalp or temple: see a doctor today.",
             "level": "URGENT"
           }
@@ -6905,7 +6905,7 @@
             "matchedAnswers": [
               "not_improving"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "A headache that is not getting better or is getting worse with self-treatment.",
             "points": 1
           },
@@ -6914,7 +6914,7 @@
             "matchedAnswers": [
               "regular"
             ],
-            "source": "https://www.nhs.uk/conditions/headaches/",
+            "source": "https://www.nhs.uk/symptoms/headaches/",
             "reason": "Regular headaches.",
             "points": 1
           }
