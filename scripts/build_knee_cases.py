@@ -9,79 +9,20 @@ shared rule file. Synthetic cases only. Danger cases come first.
 Run from the repository root: python scripts/build_knee_cases.py
 """
 
-import json
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-RULES = {r["ruleId"]: r for r in json.loads((ROOT / "shared/gate_rules_knee.json").read_text(encoding="utf-8"))["rules"]}
-QUESTIONS = {q["questionId"]: q for q in json.loads((ROOT / "shared/questions_knee.json").read_text(encoding="utf-8"))["questions"]}
-POLICY = "docs/gate-contract.md"
-LABEL = "draft, awaiting clinician review"
-REASONS = {
-    "M": "Required safety answer is missing.",
-    "U": "Safety answer is uncertain; ask the fixed clarification.",
-    "U!": "Uncertainty persists after clarification; clinical review required.",
-    "W": "Answer is uncertain; counted at half weight.",
-    "INPUT_INVALID": "Invalid or conflicting answers; clinical review required.",
-}
-CASES: list[dict] = []
-
-
-def ans(question_id, value):
-    """One saved answer. value None means 'Not sure'; '?!' means 'Not sure' again after the clarification."""
-    q = QUESTIONS[question_id]
-    if value in (None, "?!"):
-        record = {"questionId": question_id, "type": q["type"], "value": None, "state": "unknown"}
-        if value == "?!":
-            record["clarificationAttempted"] = True
-        return record
-    return {"questionId": question_id, "type": q["type"], "value": value, "state": "answered"}
-
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from region_cases import Region  # noqa: E402
 
 # The low-risk complete path: the 10 always-asked knee questions.
 BASE = {"chest": False, "breathing": False, "onset": "gradual", "weight_bearing": False, "bend": False,
         "mechanical": "none", "shape": False, "inflammation": False, "calf": False, "pain_score": 3}
-# After an injury the three Ottawa questions are asked too.
-INJURY = {"onset": "injury", "ottawa_age": False, "fibula_tender": False, "patella_tender": False}
-
-
-def answers(drop=(), **changed):
-    """The low-risk complete path, with changes. Keys are added in question-bank order."""
-    values = {**BASE, **changed}
-    return [ans(qid, values[qid]) for qid in QUESTIONS if qid in values and qid not in drop]
-
-
-def fired(rule_id):
-    """Expected fired-rule entry. M_x, U_x (first 'Not sure'), U!_x (after clarification), W_x:points."""
-    if rule_id == "INPUT_INVALID":
-        return {"ruleId": rule_id, "matchedAnswers": [], "source": POLICY, "reason": REASONS[rule_id]}
-    if rule_id.startswith("W_"):
-        qid, points = rule_id[2:].split(":")
-        return {"ruleId": f"W_{qid}", "matchedAnswers": [qid], "source": POLICY, "reason": REASONS["W"],
-                "points": float(points) if "." in points else int(points)}
-    for prefix in ("U!", "M", "U"):
-        if rule_id.startswith(prefix + "_"):
-            qid = rule_id[len(prefix) + 1:]
-            return {"ruleId": f"{prefix[0]}_{qid}", "matchedAnswers": [qid], "source": POLICY, "reason": REASONS[prefix]}
-    rule = RULES[rule_id]
-    item = {"ruleId": rule_id, "matchedAnswers": [c["questionId"] for c in rule["all"]],
-            "source": rule["source"], "reason": rule["description"]}
-    if "level" in rule:
-        item["level"] = rule["level"]
-    else:
-        item["points"] = rule["points"]
-    return item
-
-
-def case(case_id, description, given, verdict, level, score, rule_ids):
-    CASES.append({
-        "caseId": case_id, "description": description, "answers": given,
-        "expectedVerdict": verdict, "expectedLevel": level, "expectedScore": score,
-        "expectedOutput": {"verdict": verdict, "level": level, "score": score, "firedRules": [fired(r) for r in rule_ids]},
-        **({"mustNotBe": "SAFE"} if verdict != "SAFE" else {}),
-        "source": POLICY, "label": LABEL,
-    })
-
+# After an injury the three Ottawa questions and the two NHS injury questions (numbness, skin colour) are asked too.
+INJURY = {"onset": "injury", "ottawa_age": False, "fibula_tender": False, "patella_tender": False,
+          "numb_injury": False, "colour_injury": False}
+R = Region("knee", BASE)
+answers, case = R.answers, R.case
 
 INFL = {"inflammation": True, "swelling": "none", "redness": False, "fever": False}
 
@@ -90,6 +31,10 @@ case("emergency_chest", "Chest pressure with knee pain: call emergency help",
      answers(chest=True), "RED_FLAG", "EMERGENCY", 0, ["E_chest"])
 case("emergency_breathing_with_calf", "Short of breath with a swollen, throbbing calf: call emergency help (NHS DVT 999 advice)",
      answers(breathing=True, calf=True), "RED_FLAG", "EMERGENCY", 0, ["E_breathing", "H_calf"])
+case("emergency_numb_after_injury", "Numbness or tingling in the leg after an injury: go to A&E (NHS sprains 999 advice)",
+     answers(**{**INJURY, "numb_injury": True}), "RED_FLAG", "EMERGENCY", 0, ["E_numb_injury"])
+case("emergency_cold_foot_after_injury", "Blue, grey or cold skin on the leg after an injury: go to A&E (NHS sprains 999 advice)",
+     answers(**{**INJURY, "colour_injury": True}), "RED_FLAG", "EMERGENCY", 0, ["E_colour_injury"])
 case("urgent_cannot_bear_weight", "Cannot take 4 steps on the leg: see a doctor today",
      answers(weight_bearing=True), "RED_FLAG", "URGENT", 0, ["H_weight_bearing"])
 case("urgent_cannot_bend", "Cannot bend the knee to a right angle: see a doctor today",
@@ -138,9 +83,13 @@ case("unknown_weight_bearing_persistent", "Still not sure after the clarificatio
 case("unknown_calf_persistent", "Still not sure about the calf after the clarification goes to the unclear screen",
      answers(calf="?!"), "CLARIFY", None, 0, ["U!_calf"])
 case("unknown_onset_clarifies", "Not sure whether there was an injury asks the clarification and opens the Ottawa questions",
-     answers(onset=None, ottawa_age=False, fibula_tender=False, patella_tender=False), "CLARIFY", None, 0, ["U_onset"])
-case("injury_asks_ottawa", "An injury opens the three Ottawa questions; missing ones block",
-     answers(onset="injury"), "CLARIFY", None, 0, ["M_ottawa_age", "M_fibula_tender", "M_patella_tender"])
+     answers(onset=None, ottawa_age=False, fibula_tender=False, patella_tender=False, numb_injury=False, colour_injury=False),
+     "CLARIFY", None, 0, ["U_onset"])
+case("injury_asks_ottawa", "An injury opens the three Ottawa questions and the two NHS injury questions; missing ones block",
+     answers(onset="injury"), "CLARIFY", None, 0,
+     ["M_ottawa_age", "M_fibula_tender", "M_patella_tender", "M_numb_injury", "M_colour_injury"])
+case("unknown_numb_after_injury", "Not sure about numbness after an injury asks the fixed clarification",
+     answers(**{**INJURY, "numb_injury": None}), "CLARIFY", None, 0, ["U_numb_injury"])
 case("unknown_fibula_tender", "Not sure whether the fibula head is sore after an injury is never safe",
      answers(**{**INJURY, "fibula_tender": None}), "CLARIFY", None, 0, ["U_fibula_tender"])
 case("gateway_yes_opens_details", "Swollen, red or feverish opens its detail questions; missing ones block",
@@ -169,17 +118,5 @@ case("routine_context_answers", "Duration and side never change the result",
      answers(duration=30, side="both"), "SAFE", "ROUTINE", 0, [])
 
 
-def main():
-    out = {
-        "schemaVersion": 2,
-        "region": "knee",
-        "label": LABEL,
-        "note": "Generated by scripts/build_knee_cases.py. Expected outputs are stated by hand; edit that script, not this file.",
-        "cases": CASES,
-    }
-    (ROOT / "shared/gate_test_cases_knee.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Wrote {len(CASES)} cases.")
-
-
 if __name__ == "__main__":
-    main()
+    R.write("build_knee_cases.py")

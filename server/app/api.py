@@ -18,9 +18,10 @@ from fastapi import Body, Depends, FastAPI, Header, HTTPException
 from sqlalchemy import Engine
 from sqlalchemy.exc import IntegrityError
 
-from app import accounts_api, chat_api, checkin, db, matcher_api, store
+from app import accounts_api, chat_api, checkin, db, evidence, matcher_api, store
 from app.gate import CONTENT_VERSION, is_valid_answer
 from app.narrowing import narrow
+from app.rag import retrieval
 from app.ranking import rank
 from app.report import BANNER, REFERRAL, build_patient_report
 from app.writeup import LABEL, LLM, write_doctor_summary
@@ -53,6 +54,15 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     allow_dev_login = os.environ.get("SHIFA_DEV_LOGIN") == "1" if dev_login is None else dev_login
     app = FastAPI(title="ShifaKinetix server", description="Demo only, not for real patients.")
     app.state.engine = engine
+    app.state.rag_index = None  # tests set this; otherwise the local corpus named by RAG_CHUNKS_PATH, if any
+    rag_loaded: list[bool] = [False]
+
+    def reference_index():
+        """The retrieval index, loaded once and only when first needed. None when no corpus is configured."""
+        if app.state.rag_index is None and not rag_loaded[0]:
+            rag_loaded[0] = True
+            app.state.rag_index = retrieval.load_index_from_env()
+        return app.state.rag_index
 
     # ------------------------------------------------------------ identity
 
@@ -216,6 +226,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             "narrowing": None,
             "muscleNote": None,
             "movementsNotUsed": [],
+            "evidence": None,
         }
         if gate_output["verdict"] != "SAFE":
             return report  # no narrowing, ranking or model output for a patient the gate has stopped
@@ -234,6 +245,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             muscleNote=write_up["muscleNote"],
             movementsNotUsed=ignored,
             writeUpBy=write_up["generatedBy"],
+            evidence=evidence.evidence_for(ranking, context.get("regionId"), reference_index()),
             differential=[
                 {
                     "condition": item["name"],

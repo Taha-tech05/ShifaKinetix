@@ -48,7 +48,7 @@ def load_bank(region: str) -> Bank:
 
 SHOULDER = load_bank("shoulder")
 #: Regions with a safety bank. A region missing here has no guided assessment yet.
-BANKS: dict[str, Bank] = {"shoulder": SHOULDER, "knee": load_bank("knee")}
+BANKS: dict[str, Bank] = {"shoulder": SHOULDER, **{r: load_bank(r) for r in ("knee", "lumbar", "ankle", "neck", "hip", "elbow", "wrist", "chest", "abdomen", "calf", "forearm", "head")}}
 
 # The shoulder bank under its original names, for existing callers.
 RULES: list[dict[str, Any]] = SHOULDER.rules
@@ -163,14 +163,49 @@ def _invalid() -> dict[str, Any]:
     }
 
 
+def _unsupported_region() -> dict[str, Any]:
+    """Fail closed: no safety bank for this region. Never SAFE. Same output in mobile/src/gate/evaluate.ts."""
+    return {
+        "verdict": "RED_FLAG",
+        "level": "URGENT",
+        "score": 0,
+        "firedRules": [
+            {
+                "ruleId": "REGION_UNSUPPORTED",
+                "matchedAnswers": [],
+                "source": POLICY,
+                "reason": "No safety questions for this region; clinical review required.",
+            }
+        ],
+    }
+
+
+def bank_for(region: Any) -> Bank | None:
+    """The registered bank of a region, or None. Never raises and never falls back to another region's bank."""
+    return BANKS.get(region) if isinstance(region, str) else None
+
+
+def _is_registered(bank: Any) -> bool:
+    return any(bank is registered for registered in BANKS.values())
+
+
+def evaluate_region(answers: Any, region: Any) -> dict[str, Any]:
+    """Run the gate for a region by name. A region with no registered bank fails closed (REGION_UNSUPPORTED)."""
+    return evaluate(answers, bank_for(region))  # type: ignore[arg-type]
+
+
 def evaluate(answers: Any, bank: Bank = SHOULDER) -> dict[str, Any]:
     """Run the gate on the complete saved answers of one intake.
+
+    A bank that is not one of the registered banks (None, or a made-up object) fails closed: never SAFE.
 
     Hard stops set EMERGENCY or URGENT whatever the points. Weighted signals add
     points; an uncertain weighted answer counts half. Missing linked answers, or
     "Not sure" on a hard-stop question, give CLARIFY unless danger already
     stands. Otherwise the score gives SOON or ROUTINE (both SAFE).
     """
+    if not _is_registered(bank):
+        return _unsupported_region()
     if (
         not isinstance(answers, list)
         or not all(is_valid_answer(a, bank) for a in answers)

@@ -1,0 +1,1331 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "hip-narrowing-1",
+  "region": "hip",
+  "label": "draft, awaiting clinician review",
+  "note": "Demo only, not for real patients. Output is 'muscles that may be involved', never a diagnosis. Expected answers follow the muscle actions quoted from OpenStax Anatomy and Physiology 2e (section 11.6) and textbook location; weights and thresholds are engineering choices, not clinical measurements. The movements are self-administered adaptations of manual muscle tests and are not validated. Referral zones (Travell and Simons) are left empty until entered with the clinician. 'Not sure' adds no evidence and never counts as No. Urdu and Roman Urdu wording is Taha's translation task.",
+  "scoring": {
+    "minConfidence": 0.4,
+    "clusterMargin": 0.1,
+    "maxCandidates": 3
+  },
+  "questions": [
+    {
+      "questionId": "Q_HP_GROIN",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in the groin or at the front of the hip?"
+      },
+      "supports": [
+        "psoas_major",
+        "iliacus",
+        "pectineus",
+        "rectus_femoris",
+        "sartorius",
+        "adductor_longus"
+      ],
+      "basis": "location: groin and front of the hip",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_INNER",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the inner side of the thigh?"
+      },
+      "supports": [
+        "adductor_longus",
+        "adductor_brevis",
+        "adductor_magnus",
+        "pectineus",
+        "gracilis"
+      ],
+      "basis": "location: inner thigh (adductors, gracilis)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_BUTTOCK",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in the buttock?"
+      },
+      "supports": [
+        "gluteus_maximus",
+        "piriformis",
+        "deep_lateral_rotators"
+      ],
+      "basis": "location: buttock",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_OUTER",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the outer side of the hip?"
+      },
+      "supports": [
+        "gluteus_medius",
+        "gluteus_minimus",
+        "tensor_fasciae_latae"
+      ],
+      "basis": "location: outer hip",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_KNEE_UP",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your knee up toward your chest?"
+      },
+      "supports": [
+        "psoas_major",
+        "iliacus",
+        "rectus_femoris",
+        "tensor_fasciae_latae",
+        "adductor_longus",
+        "adductor_brevis",
+        "adductor_magnus",
+        "pectineus"
+      ],
+      "basis": "action: raises the knee at the hip; the adductors and pectineus assist",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_LEG_BACK",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you push your leg backward, as when climbing stairs?"
+      },
+      "supports": [
+        "gluteus_maximus",
+        "adductor_magnus"
+      ],
+      "basis": "action: moves the thigh back",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_LEG_OUT",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your leg out to the side?"
+      },
+      "supports": [
+        "gluteus_medius",
+        "gluteus_minimus",
+        "tensor_fasciae_latae"
+      ],
+      "basis": "action: opens the thigh; abducts the thigh at the hip joint",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_SQUEEZE",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you squeeze your knees together against resistance?"
+      },
+      "supports": [
+        "adductor_longus",
+        "adductor_brevis",
+        "adductor_magnus",
+        "pectineus",
+        "gracilis"
+      ],
+      "basis": "action: brings the thighs back together / adducts",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_TURN_OUT",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn your leg outward from the hip?"
+      },
+      "supports": [
+        "piriformis",
+        "deep_lateral_rotators",
+        "psoas_major",
+        "iliacus"
+      ],
+      "basis": "action: twists the thigh (and lower leg) outward",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_TURN_IN",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn your leg inward from the hip?"
+      },
+      "supports": [
+        "pectineus",
+        "gluteus_minimus"
+      ],
+      "basis": "action: turning the thigh (and lower leg) inward; medially rotates the thigh",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_KICK",
+      "order": 11,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt at the front of the thigh when you straighten your knee hard, as when kicking?"
+      },
+      "supports": [
+        "rectus_femoris"
+      ],
+      "basis": "action: moves the lower leg out in front of the body, as when kicking",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_BIKE",
+      "order": 12,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your leg up and out, as when getting onto a bike?"
+      },
+      "supports": [
+        "sartorius"
+      ],
+      "basis": "action: moving the thigh diagonally upward and outward as when mounting a bike",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "movements": [
+    {
+      "id": "seated_knee_lift",
+      "description": "Sit on a chair and lift the knee of the painful side toward your chest, then lower it.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted resisted hip flexion (iliopsoas, rectus femoris; adductors assist).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "bridge",
+      "description": "Lie on your back with knees bent and lift your hips off the floor, then lower slowly.",
+      "positiveWhen": [
+        "painful",
+        "weak",
+        "unableToDo"
+      ],
+      "adaptation": "Adapted hip extension (gluteus maximus; adductor magnus assists).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Lift only a little way and lower slowly.",
+        "reason": "Loaded spine and hip position; a doctor should confirm it is safe for people with hip or back pain.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "side_lying_leg_lift",
+      "description": "Lie on your side with the painful side up and lift the top leg straight up, then lower slowly.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted hip abduction (gluteus medius and minimus, tensor fasciae latae).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Getting down to and up from lying on the side can be hard with hip pain; a doctor should confirm.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "knee_squeeze",
+      "description": "Sit with a cushion between your knees and squeeze it for three seconds.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted resisted adduction (adductors, pectineus, gracilis).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "seated_leg_turn_out",
+      "description": "Sit on a chair and turn your foot inward so your thigh turns outward against your hand's pressure on the knee.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted resisted hip lateral rotation (piriformis, deep lateral rotators; iliopsoas assists).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "seated_leg_turn_in",
+      "description": "Sit on a chair and turn your foot outward so your thigh turns inward against your hand's pressure on the knee.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted resisted hip medial rotation (pectineus, gluteus minimus).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated, light hand resistance.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    }
+  ],
+  "muscles": [
+    {
+      "id": "gluteus_maximus",
+      "name": "Gluteus maximus",
+      "subRegion": "buttock",
+      "depth": "superficial",
+      "action": "The gluteous maximus lowers the knee and moves the thigh back, as when getting ready to kick a ball.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "no",
+        "Q_HP_INNER": "no",
+        "Q_HP_BUTTOCK": "yes",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "no",
+        "Q_HP_LEG_BACK": "yes",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "no",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "bridge": {
+          "expect": true,
+          "w": 2
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "gluteus_maximus_muscle_right"
+        ],
+        "left": [
+          "gluteus_maximus_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "gluteus_medius",
+      "name": "Gluteus medius",
+      "subRegion": "outer",
+      "depth": "deep",
+      "action": "The gluteus medius opens the thigh, as when doing a split.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "no",
+        "Q_HP_INNER": "no",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "yes",
+        "Q_HP_KNEE_UP": "no",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "yes",
+        "Q_HP_SQUEEZE": "no",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "knee_squeeze": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "gluteus_medius_muscle_right"
+        ],
+        "left": [
+          "gluteus_medius_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "gluteus_minimus",
+      "name": "Gluteus minimus",
+      "subRegion": "outer",
+      "depth": "deep",
+      "action": "Action: Medially rotates and abducts thigh at hip joint. It also helps steady the pelvis when the opposite foot is raised off the ground during walking and running.",
+      "actionSource": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/gluteus-minimus-muscle/23974",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "no",
+        "Q_HP_INNER": "no",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "yes",
+        "Q_HP_KNEE_UP": "no",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "yes",
+        "Q_HP_SQUEEZE": "no",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "yes",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "knee_squeeze": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "gluteus_minimus_muscle_right"
+        ],
+        "left": [
+          "gluteus_minimus_muscle_left"
+        ]
+      },
+      "source": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/gluteus-minimus-muscle/23974",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "tensor_fasciae_latae",
+      "name": "Tensor fasciae latae",
+      "subRegion": "outer",
+      "depth": "superficial",
+      "action": "The tensor fascia lata assists with raising the knee at the hip and opening the thighs; it also maintains posture by stabilizing the iliotibial track, which connects to the knee.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "no",
+        "Q_HP_INNER": "no",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "yes",
+        "Q_HP_KNEE_UP": "yes",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "yes",
+        "Q_HP_SQUEEZE": "no",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "knee_squeeze": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "tensor_fasciae_latae_right"
+        ],
+        "left": [
+          "tensor_fasciae_latae_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "piriformis",
+      "name": "Piriformis",
+      "subRegion": "buttock",
+      "depth": "deep",
+      "action": "The piriformis twists the thigh (and lower leg) outward; it also maintains posture by stabilizing the hip joint.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "no",
+        "Q_HP_INNER": "no",
+        "Q_HP_BUTTOCK": "yes",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "no",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "no",
+        "Q_HP_TURN_OUT": "yes",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_out": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "piriformis_muscle_right"
+        ],
+        "left": [
+          "piriformis_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "deep_lateral_rotators",
+      "name": "Obturator internus, gemelli and quadratus femoris",
+      "subRegion": "buttock",
+      "depth": "deep",
+      "action": "The obturator internus twists the thigh (and lower leg) outward; it also maintains posture by stabilizing the hip joint. (The gemelli and quadratus femoris have the same entry.)",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "no",
+        "Q_HP_INNER": "no",
+        "Q_HP_BUTTOCK": "yes",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "no",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "no",
+        "Q_HP_TURN_OUT": "yes",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_out": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "obturator_internus_right",
+          "superior_gemellus_muscle_right",
+          "inferior_gemellus_muscle_right",
+          "quadratus_femoris_muscle_right"
+        ],
+        "left": [
+          "obturator_internus_left",
+          "superior_gemellus_muscle_left",
+          "inferior_gemellus_muscle_left",
+          "quadratus_femoris_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "psoas_major",
+      "name": "Psoas major",
+      "subRegion": "groin",
+      "depth": "deep",
+      "action": "The psoas major raises the knee at the hip, as if performing a knee attack; it also assists the lateral rotators in twisting the thigh (and lower leg) outward and assists with bending over and maintaining posture.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "yes",
+        "Q_HP_INNER": "no",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "yes",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "no",
+        "Q_HP_TURN_OUT": "yes",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_out": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "psoas_muscle_right"
+        ],
+        "left": [
+          "psoas_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "iliacus",
+      "name": "Iliacus",
+      "subRegion": "groin",
+      "depth": "deep",
+      "action": "The iliacus raises the knee at the hip, as if performing a knee attack; it also assists the lateral rotators in twisting the thigh (and lower leg) outward and assists with bending over and maintaining posture.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "yes",
+        "Q_HP_INNER": "no",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "yes",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "no",
+        "Q_HP_TURN_OUT": "yes",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_out": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "iliacus_muscle_right"
+        ],
+        "left": [
+          "iliacus_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "rectus_femoris",
+      "name": "Rectus femoris",
+      "subRegion": "front",
+      "depth": "superficial",
+      "action": "The rectus femoris moves the lower leg out in front of the body, as when kicking; it also assists in raising the knee.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "yes",
+        "Q_HP_INNER": "no",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "yes",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "no",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "yes",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "rectus_femoris_muscle_right"
+        ],
+        "left": [
+          "rectus_femoris_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "sartorius",
+      "name": "Sartorius",
+      "subRegion": "front",
+      "depth": "superficial",
+      "action": "The sartorius moves the back of the lower legs up and back toward the buttocks, as when kneeling; it also assists in moving the thigh diagonally upward and outward as when mounting a bike.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "yes",
+        "Q_HP_INNER": "no",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "no",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "no",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "yes"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "sartorius_muscle_right"
+        ],
+        "left": [
+          "sartorius_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "adductor_longus",
+      "name": "Adductor longus",
+      "subRegion": "inner",
+      "depth": "superficial",
+      "action": "The adductor longus brings the thighs back together; it also assists with raising the knee.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "yes",
+        "Q_HP_INNER": "yes",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "yes",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "yes",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "adductor_longus_right"
+        ],
+        "left": [
+          "adductor_longus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "adductor_brevis",
+      "name": "Adductor brevis",
+      "subRegion": "inner",
+      "depth": "deep",
+      "action": "The adductor brevis brings the thighs back together; it also assists with raising the knee.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "no",
+        "Q_HP_INNER": "yes",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "yes",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "yes",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "adductor_brevis_right"
+        ],
+        "left": [
+          "adductor_brevis_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "adductor_magnus",
+      "name": "Adductor magnus",
+      "subRegion": "inner",
+      "depth": "deep",
+      "action": "The adductor magnus brings the thighs back together; it also assists with raising the knee and moving the thigh back.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "no",
+        "Q_HP_INNER": "yes",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "yes",
+        "Q_HP_LEG_BACK": "yes",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "yes",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "bridge": {
+          "expect": true,
+          "w": 2
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "adductor_magnus_right"
+        ],
+        "left": [
+          "adductor_magnus_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "pectineus",
+      "name": "Pectineus",
+      "subRegion": "groin",
+      "depth": "deep",
+      "action": "The pectineus adducts and flexes the femur at the hip as well. (Table: it also assists with raising the knee and turning the thigh (and lower leg) inward.)",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "yes",
+        "Q_HP_INNER": "yes",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "yes",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "yes",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "yes",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": true,
+          "w": 2
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "pectineus_muscle_right"
+        ],
+        "left": [
+          "pectineus_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "gracilis",
+      "name": "Gracilis",
+      "subRegion": "inner",
+      "depth": "superficial",
+      "action": "the strap-like gracilis adducts the thigh in addition to flexing the leg at the knee.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Hip pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/symptoms/hip-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HP_GROIN": "no",
+        "Q_HP_INNER": "yes",
+        "Q_HP_BUTTOCK": "no",
+        "Q_HP_OUTER": "no",
+        "Q_HP_KNEE_UP": "no",
+        "Q_HP_LEG_BACK": "no",
+        "Q_HP_LEG_OUT": "no",
+        "Q_HP_SQUEEZE": "yes",
+        "Q_HP_TURN_OUT": "no",
+        "Q_HP_TURN_IN": "no",
+        "Q_HP_KICK": "no",
+        "Q_HP_BIKE": "no"
+      },
+      "profile": {
+        "seated_knee_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "bridge": {
+          "expect": false,
+          "w": 1
+        },
+        "side_lying_leg_lift": {
+          "expect": false,
+          "w": 1
+        },
+        "knee_squeeze": {
+          "expect": true,
+          "w": 2
+        },
+        "seated_leg_turn_out": {
+          "expect": false,
+          "w": 1
+        },
+        "seated_leg_turn_in": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "gracilis_muscle_right"
+        ],
+        "left": [
+          "gracilis_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "iliopsoas_group",
+      "members": [
+        "psoas_major",
+        "iliacus"
+      ],
+      "reason": "OpenStax: 'The psoas major and iliacus make up the iliopsoas group', with the same action.",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "lateral_rotators_group",
+      "members": [
+        "piriformis",
+        "deep_lateral_rotators"
+      ],
+      "reason": "The piriformis, obturator internus, gemelli and quadratus femoris share the action 'twists the thigh (and lower leg) outward' and the same deep buttock location.",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "adductor_group",
+      "members": [
+        "adductor_longus",
+        "adductor_brevis"
+      ],
+      "reason": "Same OpenStax action and the same inner-thigh location.",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "wrist-1",
+  "region": "wrist",
+  "label": "draft, awaiting clinician review",
+  "note": "Wrist and hand safety questions (gate contract v2), from the NHS wrist-pain page (last reviewed 5 November 2025) with the NHS back-of-hand and palm pages (5 November and 16 December 2025) for hand signs, and the Leicestershire Partnership NHS Trust wrist and hand leaflet (April 2026) for the A&E list and the urgent GP or 111 signs. The NHS pages have a 111 list but no 999 list, so only the universal chest and breathing signs are EMERGENCY; NHS 111 and A&E or urgent-treatment-centre signs are URGENT.",
+  "questions": [
+    {
+      "questionId": "chest",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have chest pain, pressure or tightness now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "breathing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you struggling to breathe or suddenly short of breath now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "onset",
+      "type": "choice",
+      "tier": "hardStop",
+      "wording": "How did the wrist or hand pain start?",
+      "required": true,
+      "options": [
+        {
+          "value": "gradual",
+          "label": "Gradually, or after repeated use"
+        },
+        {
+          "value": "sudden",
+          "label": "Suddenly, without an injury"
+        },
+        {
+          "value": "injury",
+          "label": "After a fall or injury"
+        }
+      ],
+      "prefillFrom": {
+        "questionId": "Q_BASICS_HOW",
+        "map": {
+          "slowly": "gradual",
+          "suddenly": "sudden",
+          "after_injury": "injury"
+        }
+      },
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "Asks whether the pain followed a fall or injury, which decides whether the injury questions apply. Carries no points on its own. Draft, requires clinician review.",
+      "clarification": "Choose the option closest to how it began. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "snap",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did you hear a snap, grinding or popping noise when you were injured?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "NHS 111 sign: 'you heard a snap, grinding or popping noise at the time of the injury'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "move_after_injury",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Since the fall or injury, is it painful or difficult to move your wrist, hand, fingers or thumb?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (go to Accident & Emergency or an Urgent Care Centre now)",
+      "adaptation": "The Leicestershire leaflet says to go to A&E or an Urgent Care Centre for 'pain or difficulty moving the wrist, hand or fingers/thumb following a fall or injury'. Taken here as a weighted sign (Soon) because almost every injury hurts; the doctor decides whether it should be a hard stop. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "severe_pain",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is the pain in your wrist or hand severe?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "NHS 111 sign: 'you have severe wrist pain' (and severe hand pain on the back-of-hand and palm pages). Draft, requires clinician review.",
+      "clarification": "Answer Yes if the pain is very bad and you cannot ignore it. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "cannot_move",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you unable to move your wrist, thumb or fingers, or to hold things?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "NHS 111 sign: 'you are not able to move your wrist or hold things' (hand, thumb on the other NHS pages). Draft, requires clinician review.",
+      "clarification": "Answer Yes if you cannot do it, not if it only hurts. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "lost_feeling",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Have you lost the feeling in part or all of your hand, or suddenly lost strength or feeling in it?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "NHS 111 sign: 'you have lost the feeling in part or all of your hand'; the Leicestershire leaflet (A&E) adds 'a sudden loss of power or sensation affecting the hand'. Draft, requires clinician review.",
+      "clarification": "Answer Yes for a complete loss of feeling, or a sudden loss of strength. Tingling alone is a different question. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "shape_colour",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has your wrist, hand, finger or thumb changed shape or colour?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "NHS 111 sign: 'your wrist has changed shape or colour'; the Leicestershire leaflet adds 'a visible deformity'. Draft, requires clinician review.",
+      "clarification": "Compare with the other hand. Colour changes may be harder to see on brown or black skin. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "both_hands_clumsy",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is the feeling reduced in both hands, with increasing clumsiness, such as trouble with buttons or handling money?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (go to Accident & Emergency or an Urgent Care Centre now)",
+      "adaptation": "Leicestershire leaflet (A&E): 'a loss of or reduced sensation in both hands, associated with increasing clumsiness or difficulty performing finer tasks or activities (e.g. doing up buttons / handling money)'. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if both hands are affected. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "inflammation",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Is your wrist or hand swollen, warm, red or stiff, or is there a lump; or do you feel faint, dizzy, sick, feverish or unwell, or have night sweats, loss of appetite or weight loss?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "Opening question for the NHS and Leicestershire infection and general-illness signs; a Yes or Not sure opens them. Draft, requires clinician review.",
+      "clarification": "Answer Yes if any one applies. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "lump_painful",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is there a lump on your wrist that is very painful, hot or red?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "NHS 111 sign: 'you have a lump on your wrist that's very painful, hot or red'. Redness may be harder to see on brown or black skin. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "swelling_fever",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is there a lot of swelling, redness or heat around a joint, together with a fever?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (go to Accident & Emergency or an Urgent Care Centre now)",
+      "adaptation": "Leicestershire leaflet (A&E): 'significant swelling, redness or heat around the joint with a fever'. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if both apply. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "faint_sick",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you feel faint, dizzy or sick from the pain, or unwell, hot, cold or shivery?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Contact NHS 111",
+      "adaptation": "NHS 111 sign: 'you feel faint, dizzy or sick from the pain, or you feel unwell, hot, cold or shivery'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "systemic",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have a loss of appetite, unexplained weight loss or night sweats?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire leaflet: hand or wrist pain with 'feeling unwell, a loss of appetite, fever, unexplained weight loss or night sweats' is a reason to contact your GP or call 111 urgently. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "warm_swollen",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Is your wrist or hand painful, warm, swollen and stiff?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "inflammation",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign: 'your wrist is painful, warm, swollen and stiff'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "history_serious",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have you ever had cancer, HIV, TB (tuberculosis) or inflammatory arthritis?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire leaflet: urgent GP or 111 for 'new, unexplained wrist or hand pain, with a history of cancer, HIV, TB or inflammatory arthritis'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if a doctor has ever told you that you had any of these. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "both_hands_stiff",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Are both hands painful, with a lot of stiffness in the morning?",
+      "required": true,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
+      "adaptation": "Leicestershire leaflet: 'pain affecting both of your hands with a lot of stiffness in the morning' is a reason to contact your GP or call 111 urgently. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if both apply. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "tingling",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have any tingling or loss of sensation in your hand or wrist?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign: 'you have any tingling or loss of sensation in your hand or wrist'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "diabetes",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have diabetes?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign: 'you have diabetes: hand problems can be more serious if you have diabetes'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "weeks",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Has the pain not improved after treating it at home for 2 weeks?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign: 'the pain has not improved after treating it at home for 2 weeks'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "pain_score",
+      "type": "number",
+      "tier": "context",
+      "wording": "On a scale from 0 to 10, how much does your wrist or hand hurt?",
+      "required": false,
+      "min": 0,
+      "max": 10,
+      "unit": "score",
+      "prefillFrom": {
+        "questionId": "Q_BASICS_PAIN_NOW"
+      },
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context only: the NHS pages give no pain-level cutoff apart from 'severe', which has its own question, so the score carries no points.",
+      "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "duration",
+      "type": "duration",
+      "tier": "context",
+      "wording": "For how many days have you had this pain?",
+      "required": false,
+      "min": 0,
+      "max": 36500,
+      "unit": "days",
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "side",
+      "type": "choice",
+      "tier": "context",
+      "wording": "Which wrist or hand is affected?",
+      "required": false,
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    }
+  ]
+}

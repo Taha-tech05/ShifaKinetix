@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "wrist-1",
+  "region": "wrist",
+  "label": "draft, awaiting clinician review",
+  "policySource": "docs/gate-contract.md",
+  "note": "Same policy as gate_rules.json. NHS 111 and A&E signs are URGENT hard stops; faint or unwell, the Leicestershire urgent GP or 111 signs and pain or difficulty moving after an injury are worth 2; the NHS see-a-GP signs are worth 1. All points need clinician sign-off.",
+  "levels": {
+    "SOON": 2,
+    "URGENT": 4
+  },
+  "rules": [
+    {
+      "ruleId": "E_chest",
+      "description": "Chest pain or pressure: call emergency help now.",
+      "all": [
+        {
+          "questionId": "chest",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_breathing",
+      "description": "Struggling to breathe: call emergency help now.",
+      "all": [
+        {
+          "questionId": "breathing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_snap",
+      "description": "A snap, grinding or popping noise at the time of injury: see a doctor today.",
+      "all": [
+        {
+          "questionId": "snap",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_severe_pain",
+      "description": "Severe wrist or hand pain: see a doctor today.",
+      "all": [
+        {
+          "questionId": "severe_pain",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_cannot_move",
+      "description": "Cannot move the wrist, thumb or fingers, or hold things: see a doctor today.",
+      "all": [
+        {
+          "questionId": "cannot_move",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_lost_feeling",
+      "description": "Lost the feeling in part or all of the hand, or sudden loss of strength: see a doctor today.",
+      "all": [
+        {
+          "questionId": "lost_feeling",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_shape_colour",
+      "description": "The wrist, hand, finger or thumb has changed shape or colour: see a doctor today.",
+      "all": [
+        {
+          "questionId": "shape_colour",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_both_hands_clumsy",
+      "description": "Reduced feeling in both hands with increasing clumsiness: see a doctor today.",
+      "all": [
+        {
+          "questionId": "both_hands_clumsy",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_lump_painful",
+      "description": "A very painful, hot or red lump on the wrist: see a doctor today.",
+      "all": [
+        {
+          "questionId": "lump_painful",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_swelling_fever",
+      "description": "A lot of swelling, redness or heat around a joint with a fever: see a doctor today.",
+      "all": [
+        {
+          "questionId": "swelling_fever",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_move_after_injury",
+      "description": "Pain or difficulty moving after a fall or injury.",
+      "all": [
+        {
+          "questionId": "move_after_injury",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_faint_sick",
+      "description": "Feeling faint, dizzy or sick from the pain, or unwell, hot, cold or shivery.",
+      "all": [
+        {
+          "questionId": "faint_sick",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_systemic",
+      "description": "Loss of appetite, weight loss or night sweats with hand or wrist pain.",
+      "all": [
+        {
+          "questionId": "systemic",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_history_serious",
+      "description": "A history of cancer, HIV, TB or inflammatory arthritis with new pain.",
+      "all": [
+        {
+          "questionId": "history_serious",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_both_hands_stiff",
+      "description": "Both hands painful with a lot of morning stiffness.",
+      "all": [
+        {
+          "questionId": "both_hands_stiff",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_warm_swollen",
+      "description": "Painful, warm, swollen and stiff wrist or hand.",
+      "all": [
+        {
+          "questionId": "warm_swollen",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_tingling",
+      "description": "Tingling or loss of sensation in the hand or wrist.",
+      "all": [
+        {
+          "questionId": "tingling",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_diabetes",
+      "description": "Hand or wrist pain with diabetes.",
+      "all": [
+        {
+          "questionId": "diabetes",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_weeks",
+      "description": "Pain not improved after 2 weeks of home treatment.",
+      "all": [
+        {
+          "questionId": "weeks",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

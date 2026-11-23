@@ -7,7 +7,7 @@ import { BlurTargetView } from 'expo-blur';
 import { StatusBar } from 'expo-status-bar';
 import { AccessibilityInfo, FlatList, I18nManager, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
 import { BodyViewer } from '../components/BodyViewer';
@@ -21,6 +21,7 @@ import { LiveComposer } from '../chat/live/LiveComposer';
 import { SeeBodyPill } from '../chat/live/SeeBodyPill';
 import { useKeyboardHeight } from '../chat/live/useKeyboardHeight';
 import { highlightNamesFor } from '../regions/regionMap';
+import { outOfScopeMessage } from '../regions/messages';
 import { regionLabel, selectionKey } from '../regions/shoulder';
 import type { BodyLayer } from '../regions/types';
 import { useChrome } from '../store/chrome';
@@ -33,7 +34,7 @@ import { BotBubble, TypingDots, UserBubble, useTypingDelay } from './chat';
 import { Chip } from './Chip';
 import { FloatingControl } from './FloatingControl';
 import { GlassCard } from './GlassCard';
-import { GlassSheet } from './GlassSheet';
+import { GlassSheet, OPEN_MS } from './GlassSheet';
 import { GradientBackground } from './GradientBackground';
 import type { GlassSheetHandle, SnapName } from './GlassSheet';
 import { LanguageMenu } from './LanguageMenu';
@@ -50,6 +51,8 @@ const BODY_ROUTES = new Set(['fork', 'body', 'confirm', 'movement', 'result']);
 const MOVEMENT_STAGE_ROUTES = new Set(['movement', 'result']);
 /** Height of the one row of floating controls at the top (back, Muscle/Bone, SOS). The expanded sheet stops just below it. */
 const TOP_ROW = 56;
+/** The body is drawn this long after the sheet starts to shrink from full screen, so the sheet animation is not interrupted by the 3D mount. */
+const BODY_MOUNT_DELAY_MS = OPEN_MS - 120;
 
 /** The phone's "reduce motion" setting, kept up to date. */
 function useReduceMotion() {
@@ -315,7 +318,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
   const blurTarget = useRef<ComponentRef<typeof View>>(null);
   const stageRef = useRef<MovementStageHandle>(null);
 
-  // the "tap your shoulder" note goes away by itself
+  // the "tap the area" note goes away by itself
   useEffect(() => {
     if (message === 'none') return;
     const id = setTimeout(() => setMessage('none'), 3500);
@@ -350,6 +353,9 @@ export function SceneHost({ leaf }: { leaf: string }) {
   const highlightNames = useMemo(() => (mode ? highlightNamesFor(selection, mode) : []), [mode, selection]);
 
   // ---- sheet automation: manual control always wins for the current step ----
+  // while the sheet shrinks from full screen, the list re-measures and reports new fit heights: they must not restart the animation
+  const openingUntil = useRef(0);
+  const wasBody = useRef(bodyVisible);
   const userOverride = useRef(false);
   const dragging = useRef(false);
   const played = useRef(false);
@@ -366,6 +372,8 @@ export function SceneHost({ leaf }: { leaf: string }) {
     userOverride.current = false;
     dragging.current = false;
     played.current = false;
+    if (bodyVisible && !wasBody.current) openingUntil.current = Date.now() + OPEN_MS + 250;
+    wasBody.current = bodyVisible;
     if (!bodyVisible) return;
     move(scene.mode === 'moving' ? 'peek' : 'compressed');
   }, [scene.stepKey, scene.mode, bodyVisible, move]);
@@ -381,6 +389,19 @@ export function SceneHost({ leaf }: { leaf: string }) {
     stageRef.current?.replay();
     sheetRef.current?.snapTo('peek');
   };
+
+  // The 3D canvas is heavy to mount. Mounting it in the same frame the sheet starts to shrink made the screen stutter, so the sheet animates
+  // first and the body is drawn (and fades in) a moment later. Moving between body routes keeps it mounted: no delay then.
+  const [delayDone, setDelayDone] = useState(false);
+  useEffect(() => {
+    if (!bodyVisible || reduceMotion) return;
+    const id = setTimeout(() => setDelayDone(true), BODY_MOUNT_DELAY_MS);
+    return () => {
+      clearTimeout(id);
+      setDelayDone(false);
+    };
+  }, [bodyVisible, reduceMotion]);
+  const bodyReady = bodyVisible && (reduceMotion || delayDone);
 
   const redFlag = scene.mode === 'redflag';
   // the movement stage stays mounted through the brief gaps between steps (the route unmounts and mounts again): a new 3D canvas for every
@@ -430,8 +451,8 @@ export function SceneHost({ leaf }: { leaf: string }) {
           <GradientBackground />
         )}
 
-        {bodyVisible && screenH > 0 ? (
-          <View style={[styles.stage, { top: insets.top + 8 + TOP_ROW + 4, bottom: 0 }]}>
+        {bodyVisible && bodyReady && screenH > 0 ? (
+          <Animated.View entering={reduceMotion ? undefined : FadeIn.duration(320)} style={[styles.stage, { top: insets.top + 8 + TOP_ROW + 4, bottom: 0 }]}>
             {movementStage && stage?.pinpoint ? (
               <BodyViewer
                 bare
@@ -481,7 +502,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
             )}
             {/* the tap callout lives in the body's own coordinate space: the projected point is relative to the 3D view */}
             {showCallout && label ? <Callout label={label} x={px} y={py} facing={facing} width={box.w} height={Math.max(0, screenH - (insets.top + 8 + TOP_ROW + 4))} topInset={8} bottomInset={stageBottom + 8} reduceMotion={reduceMotion} /> : null}
-          </View>
+          </Animated.View>
         ) : null}
       </BlurTargetView>
 
@@ -507,7 +528,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
       </View>
       {bodyVisible && !movementStage && message !== 'none' ? (
         <View style={[styles.note, { backgroundColor: colors.controlFill, top: topH }]} pointerEvents="none">
-          <Text style={[font.caption, { color: colors.text }]}>{message === 'outOfScope' ? t('body.outOfScope') : t('body.tapShoulder')}</Text>
+          <Text style={[font.caption, { color: colors.text }]}>{message === 'outOfScope' ? outOfScopeMessage() : t('body.tapArea')}</Text>
         </View>
       ) : null}
 
@@ -550,7 +571,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
           onUserInteract={mark}
           onFitChange={() => {
             // a new question changes how tall the sheet must be to show it and its options at one glance
-            if (bodyVisible) move(scene.mode === 'moving' ? 'peek' : 'compressed');
+            if (bodyVisible && Date.now() > openingUntil.current) move(scene.mode === 'moving' ? 'peek' : 'compressed');
           }}
           onSettle={(s, byUser, height) => {
             setSnap(s);

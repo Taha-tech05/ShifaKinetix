@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "head-1",
+  "region": "head",
+  "label": "draft, awaiting clinician review",
+  "note": "Head and jaw safety questions (gate contract v2), from the NHS headaches page (last reviewed 17 April 2024), the head injury and concussion page (29 May 2025), the temporomandibular disorder page (20 June 2023), the stroke symptoms page (12 September 2024) and the meningitis page (12 June 2026). Every NHS 999 or A&E sign is an EMERGENCY hard stop because a headache can come from the brain or its blood vessels; NHS 111 and urgent-GP signs are URGENT. The TMD page lists ordinary jaw symptoms under 'urgent GP appointment', so those are weighted signs here and flagged for the clinician.",
+  "questions": [
+    {
+      "questionId": "chest",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have chest pain, pressure or tightness now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Jaw pain can be a sign of a heart attack. Draft, requires clinician review.",
+      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "breathing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you struggling to breathe or suddenly short of breath now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "onset",
+      "type": "choice",
+      "tier": "hardStop",
+      "wording": "How did the head or jaw pain start?",
+      "required": true,
+      "options": [
+        {
+          "value": "gradual",
+          "label": "Gradually, or after chewing, clenching or stress"
+        },
+        {
+          "value": "sudden",
+          "label": "Suddenly, without an injury"
+        },
+        {
+          "value": "injury",
+          "label": "After a blow, fall or injury to the head or face"
+        }
+      ],
+      "prefillFrom": {
+        "questionId": "Q_BASICS_HOW",
+        "map": {
+          "slowly": "gradual",
+          "suddenly": "sudden",
+          "after_injury": "injury"
+        }
+      },
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if (head injury)",
+      "adaptation": "Asks whether the pain followed a blow to the head or face, which decides whether the head-injury questions apply. Carries no points on its own. Draft, requires clinician review.",
+      "clarification": "Choose the option closest to how it began. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "sudden_severe",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did the pain start suddenly and is it extremely painful?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E if (headache)",
+      "adaptation": "NHS 999 or A&E sign: a headache that 'started suddenly and is extremely painful'. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if both apply. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "seizure",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Have you had a seizure (fit) with this pain?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E if (headache)",
+      "adaptation": "NHS 999 or A&E sign: headache and 'has had a seizure (fit)'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "stroke_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have numbness or weakness in your face or body, or trouble speaking, balancing, walking or remembering things?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E if (headache)",
+      "adaptation": "NHS 999 or A&E signs with a headache: 'numbness or weakness in the body or face' and 'difficult to speak, balance, walk or remember things'; the NHS stroke page says to call 999 for any sign of a stroke, even if it has stopped. Draft, requires clinician review.",
+      "clarification": "Answer Yes for any of these now, or in the last 24 hours even if they have gone. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "vision_loss",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Have you lost vision, in one eye or both?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E if (headache)",
+      "adaptation": "NHS 999 or A&E sign: headache and 'loss of vision'. Draft, requires clinician review.",
+      "clarification": "Answer Yes for any loss of sight. Blurring or double vision is a different question. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "drowsy_confused",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you feel drowsy or confused?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E if (headache)",
+      "adaptation": "NHS 999 or A&E sign: headache and 'drowsy or confused'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if you are unusually sleepy or cannot think clearly. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "rash",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have a rash that does not fade when a glass is rolled over it?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E if (headache)",
+      "adaptation": "NHS 999 or A&E sign: headache and 'a rash that does not fade when a glass is rolled over it'. The rash may be harder to see on brown or black skin; check the palms, soles and inside the eyelids. Draft, requires clinician review.",
+      "clarification": "Press a clear glass on the rash: if you can still see it through the glass, answer Yes. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "fever_stiff_neck",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have a very high temperature, a stiff neck, or are bright lights bothering you?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E if (headache)",
+      "adaptation": "NHS 999 or A&E sign: headache and 'a very high temperature, a stiff neck, or bright lights are bothering you'; the meningitis page lists a very painful headache with a stiff neck and dislike of bright lights as a 999 sign. Draft, requires clinician review.",
+      "clarification": "Answer Yes if any one applies. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "head_injury_3m",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have a headache and have you had a head injury in the last 3 months, such as a fall or an accident?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E if (headache)",
+      "adaptation": "NHS 999 or A&E sign: headache and 'had a head injury within the last 3 months'. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if you have a headache and had a head injury. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "inj_conscious",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Since the injury, were you knocked out and not woken up, or can you not stay awake or keep your eyes open?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if (head injury)",
+      "adaptation": "NHS 999 signs: 'has been knocked out and has not woken up' and 'cannot stay awake or keep their eyes open'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "inj_mechanism",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did you fall from higher than 1 metre or 5 stairs, or hit your head at high speed, such as in a road accident?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if (head injury)",
+      "adaptation": "NHS 999 signs: 'has fallen from a height of more than 1 metre or 5 stairs' and 'hit their head at high speed, such as in a road accident'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "inj_skull",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have clear fluid from your ears or nose, bleeding from your ears, bruising behind your ears, a black eye though you did not hit your eye, a dent in your head, or a head wound with something in it?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if (head injury)",
+      "adaptation": "NHS 999 signs: 'clear fluid coming from their ears or nose', 'bleeding from their ears or has bruising behind their ears', 'a black eye, but did not hit their eye', 'a head wound with something inside it or has a dent in their head', combined because each leads to the same advice. Bruising may be harder to see on brown or black skin. Draft, requires clinician review.",
+      "clarification": "Answer Yes for any one of these. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "inj_senses",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Since the injury, do you have new problems with your vision or hearing?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if (head injury)",
+      "adaptation": "NHS 999 sign: 'has problems with their vision or hearing'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "inj_behaviour",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Since the injury, has your behaviour changed, such as being more irritable or distracted, or losing interest in things around you?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 if (head injury)",
+      "adaptation": "NHS 999 sign: 'their behaviour has changed, like being more irritable or distracted, or losing interest in things around them'. Someone else may notice this better than you. Draft, requires clinician review.",
+      "clarification": "Answer Yes if you or someone near you has noticed a change. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "inj_111",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Since the injury, have you been sick (vomited) or felt dizzy, do you take blood-thinning medicine or have a blood-thinning condition, or were you drinking alcohol or taking drugs at the time?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111 if (head injury)",
+      "adaptation": "NHS 111 signs after a head injury: 'being sick (vomiting)', 'feel dizzy', 'a condition that thins your blood or take medicine that thins your blood', 'drinking alcohol or taking drugs at the time of the injury', combined because each leads to the same advice. Draft, requires clinician review.",
+      "clarification": "Answer Yes for any one of these. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "vision_problems",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have vision or eye problems, such as blurred or double vision?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if (headache)",
+      "adaptation": "NHS urgent sign: headache and 'vision or eye problems'; the TMD page adds 'vision problems, such as double vision'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "worse_on_strain",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is the pain triggered or made worse by coughing, sneezing, bending down or exercising?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if (headache)",
+      "adaptation": "NHS urgent sign: headache 'triggered or made worse by coughing, sneezing, bending down or exercising'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "sick_vomiting",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have a headache and are you being sick (vomiting)?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if (headache)",
+      "adaptation": "NHS urgent sign: headache and 'is being sick (vomiting)'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "jaw_eating_scalp",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have jaw pain when eating, or a sore or tender scalp or temple?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if (headache)",
+      "adaptation": "NHS urgent sign: 'a headache and jaw pain when eating or a sore or tender scalp'; the TMD page lists 'pain or tenderness at the side of your head or on the scalp' (possible temporal arteritis, which can lead to stroke and blindness). Draft, requires clinician review.",
+      "clarification": "Answer Yes for jaw pain that comes on when you chew, or a scalp that hurts to touch. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "cannot_eat_drink",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you unable to eat or drink because of the pain?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from 111 now if (TMD)",
+      "adaptation": "NHS TMD urgent sign: 'you're unable to eat or drink'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if you cannot eat or drink at all. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "jaw_locking",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have difficulty opening your mouth fully, or does your jaw lock?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from 111 now if (TMD)",
+      "adaptation": "NHS TMD sign under 'urgent GP appointment or 111': 'difficulty opening your mouth fully or your jaw is locking'. Taken here as a weighted sign (Soon) because it is also an ordinary symptom of TMD; the doctor decides whether it should be a hard stop. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "frequent_severe",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have frequent, severe headaches?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from 111 now if (TMD)",
+      "adaptation": "NHS TMD sign under 'urgent GP appointment or 111': 'frequent, severe headaches'. Taken here as a weighted sign (Soon); the doctor decides. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "clicking",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have clicking, popping or grinding noises when you move your jaw?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from 111 now if (TMD)",
+      "adaptation": "NHS TMD sign under 'urgent GP appointment or 111': 'clicking, popping or grinding noises when you move your jaw'. It is also the commonest TMD symptom, so it carries 1 point; the doctor decides. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "not_improving",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have you tried treating the headache yourself and is it not getting better, or getting worse?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP if (headache)",
+      "adaptation": "NHS see-a-GP sign: 'you've tried treating a headache yourself and it's not getting better or is getting worse'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "regular",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you regularly get headaches?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP if (headache)",
+      "adaptation": "NHS see-a-GP sign: 'you regularly get headaches'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "inj_weeks",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have the symptoms of the head injury lasted more than 2 weeks?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP if (head injury)",
+      "adaptation": "NHS see-a-GP sign: 'symptoms of a head injury last more than 2 weeks'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "pain_score",
+      "type": "number",
+      "tier": "context",
+      "wording": "On a scale from 0 to 10, how much does your head or jaw hurt?",
+      "required": false,
+      "min": 0,
+      "max": 10,
+      "unit": "score",
+      "prefillFrom": {
+        "questionId": "Q_BASICS_PAIN_NOW"
+      },
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context only: the NHS pages give no pain-level cutoff apart from 'extremely painful', which has its own question, so the score carries no points.",
+      "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "duration",
+      "type": "duration",
+      "tier": "context",
+      "wording": "For how many days have you had this pain?",
+      "required": false,
+      "min": 0,
+      "max": 36500,
+      "unit": "days",
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "side",
+      "type": "choice",
+      "tier": "context",
+      "wording": "Which side is the pain on?",
+      "required": false,
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "both",
+          "label": "Both sides"
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/headaches/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    }
+  ]
+}

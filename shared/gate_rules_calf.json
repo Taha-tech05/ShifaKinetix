@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "calf-1",
+  "region": "calf",
+  "label": "draft, awaiting clinician review",
+  "policySource": "docs/gate-contract.md",
+  "note": "Same policy as gate_rules.json. Leg symptoms with chest pain or breathlessness and the new nerve-compression signs are EMERGENCY; the leaflet's A&E signs and the NHS DVT sign are URGENT; the leaflet's urgent GP or 111 signs are worth 2. All points need clinician sign-off.",
+  "levels": {
+    "SOON": 2,
+    "URGENT": 4
+  },
+  "rules": [
+    {
+      "ruleId": "E_chest",
+      "description": "Leg symptoms with chest pain (a possible clot in the lung): call emergency help now.",
+      "all": [
+        {
+          "questionId": "chest",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_breathing",
+      "description": "Leg symptoms with shortness of breath (a possible clot in the lung): call emergency help now.",
+      "all": [
+        {
+          "questionId": "breathing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_saddle_bladder",
+      "description": "New bladder, bowel, saddle-area or sexual change with leg pain: call emergency help now.",
+      "all": [
+        {
+          "questionId": "saddle_bladder",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_severe_after_injury",
+      "description": "Severe leg pain after an injury: see a doctor today.",
+      "all": [
+        {
+          "questionId": "severe_after_injury",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_cannot_bear_weight",
+      "description": "Cannot put any weight on the leg: see a doctor today.",
+      "all": [
+        {
+          "questionId": "cannot_bear_weight",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_sudden_hot_swollen",
+      "description": "Sudden swelling, redness, heat and pain in the calf: see a doctor today.",
+      "all": [
+        {
+          "questionId": "sudden_hot_swollen",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_dvt_signs",
+      "description": "Throbbing pain or swelling in one leg, or red, blue or darkened skin (possible DVT): see a doctor today.",
+      "all": [
+        {
+          "questionId": "dvt_signs",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_leg_weakness_worse",
+      "description": "Weakness in the leg that is getting worse.",
+      "all": [
+        {
+          "questionId": "leg_weakness_worse",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_history_serious",
+      "description": "A history of cancer, HIV, TB or inflammatory arthritis with new leg pain.",
+      "all": [
+        {
+          "questionId": "history_serious",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_systemic",
+      "description": "Feeling unwell, loss of appetite, fever, weight loss or night sweats with leg pain.",
+      "all": [
+        {
+          "questionId": "systemic",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

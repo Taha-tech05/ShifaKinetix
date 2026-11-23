@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "abdomen-1",
+  "region": "abdomen",
+  "label": "draft, awaiting clinician review",
+  "note": "Abdominal wall safety questions (gate contract v2), from the NHS stomach-ache page (999, urgent and see-a-GP lists; last reviewed 20 October 2026), the NHS appendicitis page (999 and urgent lists; 9 August 2024) and the NHS hernia page (urgent list for a lump; 19 May 2026). Tummy pain has many non-muscle causes, so every muscle in this region is flagged to route to a doctor (see narrowing_abdomen.json). Where the stomach-ache and appendicitis pages differ (pain that does not go away: see a GP versus urgent), the stricter reading is a 2-point sign and the doctor decides.",
+  "questions": [
+    {
+      "questionId": "sudden_severe",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did the tummy pain start suddenly, and is it severe?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E now",
+      "adaptation": "NHS 999 sign: 'it started suddenly and is severe'; the NHS appendicitis page (999) lists 'severe pain in your abdomen (tummy)'. Draft, requires clinician review.",
+      "clarification": "Answer Yes only if it came on suddenly and is very bad. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "breathing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you struggling to breathe now?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E now",
+      "adaptation": "NHS 999 sign: 'you're struggling to breathe'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "sepsis_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have spots or a rash that does not fade when you press a glass on it, or are you confused, or is your skin blotchy or paler than usual?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E now",
+      "adaptation": "NHS 999 signs, combined because they lead to the same advice: 'spots or a rash that does not fade when you press it' (stomach ache page) and 'confusion, blotchy or paler than usual skin' (appendicitis page: possible signs of sepsis). The rash and skin colour may be harder to see on brown or black skin. Draft, requires clinician review.",
+      "clarification": "Answer Yes if any one applies. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "blood",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Have you vomited blood, or vomit that looks green or like ground coffee, or have you had blood from your bottom, black sticky poo, or blood in your poo?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E now",
+      "adaptation": "Opening question for the NHS bleeding signs; a Yes or Not sure opens them. Draft, requires clinician review.",
+      "clarification": "Answer Yes if any one applies. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "vomit_blood",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you vomiting blood, or does your vomit look green or like ground coffee?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "blood",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E now",
+      "adaptation": "NHS 999 sign: 'you're vomiting blood or your vomit looks green or like ground coffee'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "bottom_blood",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is there a lot of blood coming from your bottom, or is your poo black and sticky?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "blood",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E now",
+      "adaptation": "NHS 999 sign: 'there is a lot of blood coming from your bottom or your poo is black and sticky'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "blood_in_poo",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is there blood in your poo?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "blood",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS urgent sign: 'blood in your poo'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "blocked",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Are you unable to pee at all, or unable to poo or fart at all?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E now",
+      "adaptation": "Opening question for the NHS blockage signs; a Yes or Not sure opens them. Draft, requires clinician review.",
+      "clarification": "Answer Yes if you cannot do either at all. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "cannot_pee",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Can you not pee at all?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "blocked",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E now",
+      "adaptation": "NHS 999 sign: 'you cannot pee at all'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "cannot_poo_fart",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Can you not poo or fart at all?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "blocked",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E now",
+      "adaptation": "NHS 999 sign: 'you cannot poo or fart at all'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "pregnant_or_bleeding",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Are you pregnant, or do you have unusual bleeding or abnormal discharge from your vagina? (Answer No if this does not apply to you.)",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "Opening question for the NHS pregnancy and vaginal-bleeding signs; a Yes or Not sure opens them. Draft, requires clinician review.",
+      "clarification": "Answer No if this does not apply to you. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "pregnant",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you pregnant?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "pregnant_or_bleeding",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS urgent sign: stomach ache and 'you're pregnant'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "vaginal_bleeding",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have unusual bleeding or abnormal discharge from your vagina?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "pregnant_or_bleeding",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS urgent sign: 'unusual bleeding or abnormal discharge from your vagina'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "worse_suddenly",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has the tummy pain suddenly got much worse?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS urgent sign: stomach ache that 'suddenly gets much worse'. Draft, requires clinician review.",
+      "clarification": "Answer Yes if it was manageable and suddenly became much worse. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "moves_lower_right",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has the pain moved to the lower right side of your tummy?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/appendicitis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS appendicitis urgent sign: pain that 'moves to the lower right side of your abdomen'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "diarrhoea_vomiting",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Have you had diarrhoea or vomiting that has not gone away after a few days?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS urgent sign: 'diarrhoea or vomiting that has not gone away after a few days'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "gradually_worse",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Is the pain gradually getting worse, or does it not go away?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/appendicitis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
+      "adaptation": "NHS appendicitis urgent sign: pain that 'is gradually getting worse or does not go away'. The stomach ache page treats pain that does not go away as see-a-GP only, so it is worth 2 points here and the doctor decides which page applies. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "persists",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have stomach pain, bloating or indigestion that does not go away or keeps coming back?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign, NHS wording. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "lump",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Do you have a lump in your tummy?",
+      "required": true,
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign: 'you have a lump in your tummy'. It also opens the hernia question. A Yes adds 1 point. Draft, requires clinician review.",
+      "clarification": "Answer Yes if you can feel a lump or bulge. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "lump_symptoms",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "With the lump, do you have pain in or around it, a bloated tummy, sickness, constipation, a high temperature, or sudden confusion?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "lump",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/hernia/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice: Get help from NHS 111 (you have a hernia and)",
+      "adaptation": "NHS hernia urgent signs, combined because each leads to the same advice: pain in or around the hernia; bloated tummy; feeling or being sick; vomiting blood; constipated; high temperature; suddenly confused. Draft, requires clinician review.",
+      "clarification": "Answer Yes if any one applies. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "pain_score",
+      "type": "number",
+      "tier": "context",
+      "wording": "On a scale from 0 to 10, how much does your tummy hurt?",
+      "required": false,
+      "min": 0,
+      "max": 10,
+      "unit": "score",
+      "prefillFrom": {
+        "questionId": "Q_BASICS_PAIN_NOW"
+      },
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context only: the NHS stomach ache page gives no pain-level cutoff other than 'severe', which has its own question, so the score carries no points.",
+      "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "duration",
+      "type": "duration",
+      "tier": "context",
+      "wording": "For how many days have you had this pain?",
+      "required": false,
+      "min": 0,
+      "max": 36500,
+      "unit": "days",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "side",
+      "type": "choice",
+      "tier": "context",
+      "wording": "Where is the pain mostly?",
+      "required": false,
+      "options": [
+        {
+          "value": "upper",
+          "label": "Upper tummy"
+        },
+        {
+          "value": "lower",
+          "label": "Lower tummy"
+        },
+        {
+          "value": "left",
+          "label": "Left side"
+        },
+        {
+          "value": "right",
+          "label": "Right side"
+        },
+        {
+          "value": "all",
+          "label": "All over"
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    }
+  ]
+}

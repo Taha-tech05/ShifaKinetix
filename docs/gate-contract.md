@@ -55,6 +55,9 @@ weighting is our software policy and needs clinician sign-off. See [triage-scena
 
 ## Order of evaluation and output
 
+0. A region with no registered bank (or a bank argument that is not a registered bank): `RED_FLAG`, level `URGENT`, rule
+   `REGION_UNSUPPORTED`, reason "No safety questions for this region; clinical review required.", `matchedAnswers`
+   empty, source `docs/gate-contract.md`. This is checked first, so it never depends on the answers. It is never `SAFE`.
 1. Malformed input, duplicate or unknown ids, wrong types or values: `RED_FLAG`, level `URGENT`, rule `INPUT_INVALID`.
 2. Rules in file order: hard stops record their level, weighted signs add points.
 3. Each uncertain weighted answer adds `W_<id>` at half points, in question order.
@@ -101,12 +104,116 @@ Both evaluators list the regions in `BANKS` and take the bank as an optional arg
 a question from another region's bank is invalid and fails closed (`INPUT_INVALID`). `scripts/check_gate_parity.py`
 checks every region in `BANKS`.
 
-- **Knee (`knee-1`).** 19 questions, 20 rules (13 hard stops, 7 weighted). Ten questions are always asked; an injury
-  opens the three Ottawa Knee Rule questions (age 55 or older, fibula-head and kneecap tenderness), and the
-  swelling/redness/fever gateway opens its details. Sources: NHS knee pain (111 list), NHS DVT, Stiell et al. 1995
+**Region lookup and failing closed (both evaluators, identical behaviour).** `bank_for(region)` (Python) and `bankFor(region)`
+(TypeScript) return the registered bank or nothing; they never raise and never fall back to another region's bank (the
+TypeScript lookup uses own keys only, so `constructor` or `__proto__` is not a region). `evaluate_region(answers, region)` /
+`evaluateRegion(answers, region)` run the gate by region name. An explicit bank argument that is not a registered bank
+(`None`/`null`/`undefined` from a failed `BANKS[region]` lookup, a name, or a made-up object) fails closed with
+`REGION_UNSUPPORTED`; only calling with NO bank argument means the shoulder. The session gate takes the same region
+argument (`evaluate_session_gate(..., region)` / `evaluateSessionGate(input, region)`): no argument is the shoulder, an
+unregistered region fails closed before any input is read. A failed-movement follow-up (`F_unable`) exists only for a bank
+that has the `unable` question. `scripts/check_gate_parity.py` checks that the session gate agrees with the gate on every
+case of every region and that a list of unregistered regions fails closed identically in both languages.
+
+**How an intake gets its region (app).** The region is the first part of the recorded region id (`shoulder_right_top` ->
+`shoulder`, `mobile/src/gate/region.ts`). Nothing recorded at all is a legacy shoulder-only intake and gives the shoulder;
+anything else that is not a registered region fails closed. **Server:** answer events do not yet carry a region and question
+ids overlap between banks (`chest`, `breathing`, `onset`, `pain_score` ...), so the server cannot infer one; it still judges
+every intake under the shoulder bank. Adding a region to the sync events is a format change that needs A, B and C to agree.
+
+- **Knee (`knee-1`).** 21 questions, 22 rules (15 hard stops, 7 weighted). Ten questions are always asked; an injury
+  opens the three Ottawa Knee Rule questions (age 55 or older, fibula-head and kneecap tenderness) and the two NHS
+  sprains 999 questions (numbness or tingling, blue or cold skin), which are EMERGENCY. The swelling/redness/fever
+  gateway opens its details. Sources: NHS knee pain (111 list), NHS DVT, NHS sprains and strains, Stiell et al. 1995
   and 1996. An injury alone carries no points; the Ottawa findings after an injury are hard stops. The tenderness
-  items are examiner findings adapted to self-pressing and are not validated as self-assessment. Neurological items
-  are left out until a source is recorded. Cases: `scripts/build_knee_cases.py` (36, danger first).
+  items are examiner findings adapted to self-pressing and are not validated as self-assessment. Weakness or foot
+  drop has no recorded source and is not asked. Cases: `scripts/build_knee_cases.py` (39, danger first).
+- **Lumbar spine (`lumbar-1`).** 22 questions, 19 rules (8 hard stops, 11 weighted). Eleven questions are always
+  asked. The NHS back-pain 999 list is EMERGENCY: chest pain, a serious accident, bladder or bowel change, and (opened
+  by the leg/saddle gateway) symptoms in both legs, saddle numbness and sexual change; the Leicestershire Partnership
+  NHS Trust leaflet adds severe leg weakness. NHS urgent signs (feeling unwell, severe sudden or quickly worsening
+  pain, very bad pain) and the leaflet's urgent signs (a history of cancer, HIV, TB or inflammatory arthritis; night
+  sweats or loss of appetite) are worth 2; see-a-GP signs (weight loss, worse at night, worse on coughing, a lump,
+  upper-back pain) are worth 1. Weight loss is 1 on the NHS page but urgent in the leaflet; the milder value is kept
+  and flagged for the doctor. Finucane et al. 2020 is background only. Cases: `scripts/build_lumbar_cases.py` (33).
+- **Ankle and foot (`ankle-1`).** 18 questions, 19 rules (12 hard stops, 7 weighted). Thirteen questions are always
+  asked; an injury opens the crack question and the two Ottawa Ankle Rule tenderness questions. After an injury the
+  NHS sprains 999 signs (crack, changed shape, numbness, blue or cold skin) are EMERGENCY; without one, changed shape
+  and blue or cold skin are URGENT and numbness is worth 1. Cases: `scripts/build_ankle_cases.py` (32).
+
+- **Neck (`neck-1`).** 17 questions, 14 rules (10 hard stops, 4 weighted). Six questions are always asked. An injury
+  opens the Canadian C-Spine Rule questions (age 65 or older, dangerous accident, tingling in the limbs, unable to turn
+  the head halfway each way), which are URGENT; the low-risk factors of the rule are not used. The illness gateway opens
+  the NHS meningitis 999 signs (stiff neck with light hurting the eyes, non-fading rash, confusion, fever with a very
+  painful headache) as EMERGENCY. The pain score carries no points, because no neck source gives one. Cases:
+  `scripts/build_neck_cases.py` (27).
+
+- **Hip and groin (`hip-1`).** 23 questions, 19 rules (14 hard stops, 5 weighted). Eleven questions are always asked.
+  The NHS hip-pain 999 signs are EMERGENCY: unable to walk or bear weight, severe pain (score 8 or more) after a fall
+  or injury, and tingling or loss of feeling after an injury. The NHS urgent signs about the hip (swollen and hot,
+  skin colour change, unwell with a high temperature) are URGENT; severe pain without a fall is worth 2 and each
+  see-a-GP sign 1. There is no NHS groin-pain page, so the groin signs come from the NHS hernia page (a painful groin
+  lump, or a lump with a bloated tummy, sickness, constipation, fever or confusion: URGENT) and the NHS testicle-pain
+  page (sudden severe pain, pain with sickness or tummy pain, pain over an hour or at rest: EMERGENCY; a lump,
+  swelling or change: URGENT). Cases: `scripts/build_hip_cases.py` (36).
+
+- **Elbow (`elbow-1`).** 17 questions, 12 rules (7 hard stops, 5 weighted). Ten questions are always asked. The NHS has
+  no elbow-only page, so the sources are the NHS elbow-and-arm-pain page and the Leicestershire Partnership NHS Trust
+  elbow leaflet. Only the chest-pressure sign is EMERGENCY (a 999 sign); the NHS 111 and A&E or urgent-treatment-centre
+  signs (pain on effort that eases at rest, severe pain that is hard to move, tingling or numbness, a snap or changed
+  shape after an injury, swelling with a high temperature) are URGENT. Pain or difficulty moving after a fall, feeling
+  unwell, a history of cancer, HIV, TB or inflammatory arthritis, and both elbows stiff in the morning are worth 2; pain
+  lasting weeks is worth 1. Cases: `scripts/build_elbow_cases.py` (30).
+
+- **Wrist and hand (`wrist-1`).** 24 questions, 19 rules (10 hard stops, 9 weighted). Fourteen questions are always
+  asked. The NHS wrist, back-of-hand and palm pages have a 111 list but no 999 list, so only the universal chest and
+  breathing signs are EMERGENCY. The NHS 111 signs (severe pain, cannot move or hold things, lost feeling, changed shape
+  or colour, a very painful hot or red lump, a snap at injury) and the Leicestershire leaflet's A&E signs (reduced
+  feeling in both hands with increasing clumsiness, swelling with fever) are URGENT. Feeling faint or unwell, the leaflet's
+  urgent GP or 111 signs and pain or difficulty moving after a fall are worth 2; the NHS see-a-GP signs are worth 1.
+  Cases: `scripts/build_wrist_cases.py` (37).
+
+- **Chest wall (`chest-1`).** 14 questions, 11 rules (6 hard stops, 5 weighted). Eleven questions are always asked.
+  Chest pain can come from the heart or lungs, so this is the strictest bank: every NHS 999 sign is EMERGENCY (sudden
+  pain or discomfort that does not go away, pain spreading to the arm, neck, jaw, stomach or back, sweating, sickness,
+  light-headedness or shortness of breath, difficulty breathing, a fast heartbeat or coughing up blood, sudden tearing
+  pain with breathlessness or problems walking, seeing or speaking). Unexplained pain that has not gone away and
+  chest-infection signs are worth 2; the NHS see-a-GP signs and a blistering rash are worth 1. Even when the gate is
+  SAFE, the muscles of this region are flagged `visceralMimic` in `narrowing_chest.json` so the app routes them to a
+  doctor instead of narrowing them as muscular. Cases: `scripts/build_chest_cases.py` (28).
+
+- **Abdominal wall (`abdomen-1`).** 23 questions, 17 rules (14 hard stops, 3 weighted). Twelve questions are always asked,
+  with three gateways (blood, blocked, pregnant or vaginal bleeding) opening their details. Every NHS stomach-ache 999
+  sign is EMERGENCY (sudden severe pain, vomiting blood, a lot of blood from the bottom or black sticky poo, cannot pee,
+  cannot poo or fart, a rash that does not fade, confusion or pale skin, difficulty breathing). The NHS urgent GP or 111
+  signs (blood in the poo, pregnant, vaginal bleeding, suddenly much worse, diarrhoea or vomiting for days, pain that has
+  moved to the lower right, a lump with pain, a bloated tummy, sickness or fever) are URGENT. Pain that is gradually
+  getting worse or does not go away is 2 points (the appendicitis page says urgent, the stomach-ache page says see a GP;
+  the doctor decides); persistent pain and a lump are 1 point each (a gateway answer can carry points). The abdominal
+  wall muscles are flagged `visceralMimic` in `narrowing_abdomen.json`. Cases: `scripts/build_abdomen_cases.py` (39).
+
+- **Calf (`calf-1`).** 14 questions, 10 rules (7 hard stops, 3 weighted). There is no NHS leg-pain page, so the sources are the NHS DVT page
+  and the Leicestershire leg pain leaflet (CHS MSK 19). Leg symptoms with chest pain or breathlessness (a possible clot in the lung) and new
+  bladder, bowel, saddle-area or sexual symptoms are EMERGENCY. The leaflet's A&E signs (sudden hot, red, swollen calf; cannot bear weight; severe
+  pain after an injury) and the NHS DVT sign are URGENT. Worsening weakness, a history of cancer, HIV, TB or inflammatory arthritis, and feeling
+  unwell are 2 points each. Nothing is asked about a calf tear or Achilles rupture (no recorded source). Cases: `scripts/build_calf_cases.py` (27).
+
+- **Forearm (`forearm-1`).** 15 questions, 10 rules (5 hard stops, 3 weighted). There is no NHS forearm page, so the NHS elbow-and-arm pain
+  page and the Leicestershire elbow leaflet signs are applied to the forearm (an adaptation flagged for the clinician). Chest pressure and
+  breathing are EMERGENCY; arm pain on effort, severe pain that is hard to move, numbness or sudden weakness, a snap or changed shape after an
+  injury, and swelling with a high temperature are URGENT. Cases: `scripts/build_forearm_cases.py` (27).
+
+- **Head and jaw (`head-1`).** 31 questions, 27 rules (21 hard stops, 6 weighted). Twenty-one questions are always asked; a blow, fall or injury opens
+  seven more about the head injury. Sources are the NHS headaches, head injury, TMD, stroke symptoms and meningitis pages. Every NHS 999 or A&E sign
+  is EMERGENCY because a headache can come from the brain or its blood vessels (sudden extremely painful, seizure, face or body weakness or trouble
+  speaking, loss of vision, drowsy or confused, a rash that does not fade, very high temperature or stiff neck, a head injury in the last 3 months, and
+  the NHS head-injury 999 signs). The NHS 111 and urgent-GP signs are URGENT (vision problems, worse on coughing or bending, being sick, jaw pain when
+  eating or a tender scalp, cannot eat or drink, sick or dizzy or on blood thinners after an injury). The TMD page puts ordinary jaw symptoms under
+  'urgent GP appointment', so locking and frequent severe headaches are 2 points and clicking is 1 point, flagged for the doctor. The scalp, temple and
+  eye muscles are flagged `visceralMimic` in `narrowing_head.json`. Cases: `scripts/build_head_cases.py` (48).
+
+All regions are built with `scripts/region_cases.py`; `server/tests/test_gate_regions.py` and
+`mobile/__tests__/gateRegions.test.ts` run the cases and the four safety properties for every region in `BANKS`.
 
 ## Content version
 

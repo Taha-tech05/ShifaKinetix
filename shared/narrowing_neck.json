@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "neck-narrowing-1",
+  "region": "neck",
+  "label": "draft, awaiting clinician review",
+  "note": "Demo only, not for real patients. Output is 'muscles that may be involved', never a diagnosis. Expected answers follow the muscle actions quoted from OpenStax Anatomy and Physiology 2e (sections 11.3 and 11.5) and textbook location; weights and thresholds are engineering choices, not clinical measurements. The movements are self-administered adaptations of manual muscle tests and are not validated. Referral zones (Travell and Simons) are left empty until entered with the clinician. 'Not sure' adds no evidence and never counts as No. Urdu and Roman Urdu wording is Taha's translation task.",
+  "scoring": {
+    "minConfidence": 0.4,
+    "clusterMargin": 0.1,
+    "maxCandidates": 3
+  },
+  "questions": [
+    {
+      "questionId": "Q_NK_FRONT_SIDE",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the front or side of your neck?"
+      },
+      "supports": [
+        "sternocleidomastoid",
+        "scalenes"
+      ],
+      "basis": "location: front and side",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_BACK",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the back of your neck?"
+      },
+      "supports": [
+        "splenius_capitis",
+        "longissimus_capitis",
+        "trapezius_upper"
+      ],
+      "basis": "location: back",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_SHOULDER_TOP",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Does the pain spread along the top of your shoulder?"
+      },
+      "supports": [
+        "trapezius_upper"
+      ],
+      "basis": "location: top of the shoulder",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_TURN_AWAY",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn your head away from the painful side?"
+      },
+      "supports": [
+        "sternocleidomastoid"
+      ],
+      "basis": "action: rotates head to opposite side",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_TURN_TOWARD",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn your head toward the painful side?"
+      },
+      "supports": [
+        "splenius_capitis",
+        "longissimus_capitis",
+        "scalenes"
+      ],
+      "basis": "action: rotates head to same side (splenius, longissimus); scalenes rotate the head",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_CHIN_DOWN",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you bring your chin down to your chest against your hand?"
+      },
+      "supports": [
+        "sternocleidomastoid",
+        "scalenes"
+      ],
+      "basis": "action: flexion",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_HEAD_BACK",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you tilt your head back against your hand?"
+      },
+      "supports": [
+        "splenius_capitis",
+        "longissimus_capitis",
+        "trapezius_upper"
+      ],
+      "basis": "action: extension; trapezius tilts head backwards",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_SHRUG",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you shrug your shoulders up toward your ears?"
+      },
+      "supports": [
+        "trapezius_upper"
+      ],
+      "basis": "action: elevates shoulders (shrugging)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_DEEP_BREATH",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Does the neck pain get worse when you take a deep breath in?"
+      },
+      "supports": [
+        "scalenes"
+      ],
+      "basis": "action: contribute to deep inhalation",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_EAR_SHOULDER",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you tilt your ear toward your shoulder on the painful side?"
+      },
+      "supports": [
+        "sternocleidomastoid",
+        "scalenes",
+        "splenius_capitis",
+        "longissimus_capitis"
+      ],
+      "basis": "action: laterally flexes / tilts head to the side",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "movements": [
+    {
+      "id": "resisted_chin_tuck",
+      "description": "Sit tall. Put your palm on your forehead and gently press your head forward into it without moving.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted isometric neck flexion (sternocleidomastoid, scalenes).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Pressing the head against the hand; a doctor should confirm it is safe for neck pain.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "resisted_head_back",
+      "description": "Sit tall. Clasp your hands behind your head and gently press your head back into them without moving.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted isometric neck extension (splenius capitis, longissimus capitis, upper trapezius).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Pressing the head back into the hands; a doctor should confirm it is safe for neck pain.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "head_turn_toward",
+      "description": "Slowly turn your head to look over the shoulder on the painful side, then return.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted active rotation to the same side (splenius, longissimus, scalenes).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Turning the head. Neck movement is not a safe self-test after an injury (see the audit); a doctor should confirm it is safe here.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "head_turn_away",
+      "description": "Slowly turn your head to look over the other shoulder, then return.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted active rotation to the opposite side (sternocleidomastoid).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Turning the head. Neck movement is not a safe self-test after an injury (see the audit); a doctor should confirm it is safe here.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "shoulder_shrug",
+      "description": "Lift both shoulders up toward your ears, hold for two seconds, then lower.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted shoulder elevation (upper trapezius).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "side_tilt",
+      "description": "Slowly tilt your ear toward the shoulder on the painful side, then return.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted active lateral flexion.",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "doctor_to_confirm",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Tilting the head; a doctor should confirm it is safe for neck pain.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    }
+  ],
+  "muscles": [
+    {
+      "id": "sternocleidomastoid",
+      "name": "Sternocleidomastoid",
+      "subRegion": "front_side",
+      "depth": "superficial",
+      "action": "Movement: Rotates and tilts head to the side; tilts head forward. Target motion direction: Individually: rotates head to opposite side; bilaterally: flexion.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Neck pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/neck-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_NK_FRONT_SIDE": "yes",
+        "Q_NK_BACK": "no",
+        "Q_NK_SHOULDER_TOP": "no",
+        "Q_NK_TURN_AWAY": "yes",
+        "Q_NK_TURN_TOWARD": "no",
+        "Q_NK_CHIN_DOWN": "yes",
+        "Q_NK_HEAD_BACK": "no",
+        "Q_NK_SHRUG": "no",
+        "Q_NK_DEEP_BREATH": "no",
+        "Q_NK_EAR_SHOULDER": "yes"
+      },
+      "profile": {
+        "resisted_chin_tuck": {
+          "expect": true,
+          "w": 2
+        },
+        "resisted_head_back": {
+          "expect": false,
+          "w": 1
+        },
+        "head_turn_toward": {
+          "expect": false,
+          "w": 1
+        },
+        "head_turn_away": {
+          "expect": true,
+          "w": 2
+        },
+        "shoulder_shrug": {
+          "expect": false,
+          "w": 1
+        },
+        "side_tilt": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "sternocleidomastoid_muscle_right"
+        ],
+        "left": [
+          "sternocleidomastoid_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "scalenes",
+      "name": "Scalenes (anterior, middle, posterior)",
+      "subRegion": "side",
+      "depth": "deep",
+      "action": "the scalene muscles work together to flex, laterally flex, and rotate the head. They also contribute to deep inhalation.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Neck pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/neck-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_NK_FRONT_SIDE": "yes",
+        "Q_NK_BACK": "no",
+        "Q_NK_SHOULDER_TOP": "no",
+        "Q_NK_TURN_AWAY": "no",
+        "Q_NK_TURN_TOWARD": "yes",
+        "Q_NK_CHIN_DOWN": "yes",
+        "Q_NK_HEAD_BACK": "no",
+        "Q_NK_SHRUG": "no",
+        "Q_NK_DEEP_BREATH": "yes",
+        "Q_NK_EAR_SHOULDER": "yes"
+      },
+      "profile": {
+        "resisted_chin_tuck": {
+          "expect": true,
+          "w": 2
+        },
+        "resisted_head_back": {
+          "expect": false,
+          "w": 1
+        },
+        "head_turn_toward": {
+          "expect": true,
+          "w": 2
+        },
+        "head_turn_away": {
+          "expect": false,
+          "w": 1
+        },
+        "shoulder_shrug": {
+          "expect": false,
+          "w": 1
+        },
+        "side_tilt": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "scalene_anterior_muscle_right",
+          "scalenus_medius_and_posterior_right",
+          "scalenus_posterior_right"
+        ],
+        "left": [
+          "scalene_anterior_muscle_left",
+          "scalenus_medius_and_posterior_left",
+          "scalenus_posterior_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "splenius_capitis",
+      "name": "Splenius capitis",
+      "subRegion": "back",
+      "depth": "superficial",
+      "action": "Movement: Rotates and tilts head to the side; tilts head backward. Target motion direction: Individually: laterally flexes and rotates head to same side; bilaterally: extension.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Neck pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/neck-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_NK_FRONT_SIDE": "no",
+        "Q_NK_BACK": "yes",
+        "Q_NK_SHOULDER_TOP": "no",
+        "Q_NK_TURN_AWAY": "no",
+        "Q_NK_TURN_TOWARD": "yes",
+        "Q_NK_CHIN_DOWN": "no",
+        "Q_NK_HEAD_BACK": "yes",
+        "Q_NK_SHRUG": "no",
+        "Q_NK_DEEP_BREATH": "no",
+        "Q_NK_EAR_SHOULDER": "yes"
+      },
+      "profile": {
+        "resisted_chin_tuck": {
+          "expect": false,
+          "w": 1
+        },
+        "resisted_head_back": {
+          "expect": true,
+          "w": 2
+        },
+        "head_turn_toward": {
+          "expect": true,
+          "w": 2
+        },
+        "head_turn_away": {
+          "expect": false,
+          "w": 1
+        },
+        "shoulder_shrug": {
+          "expect": false,
+          "w": 1
+        },
+        "side_tilt": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "splenius_capitis_muscle_right"
+        ],
+        "left": [
+          "splenius_capitis_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "longissimus_capitis",
+      "name": "Longissimus capitis",
+      "subRegion": "back",
+      "depth": "deep",
+      "action": "Movement: Rotates and tilts head to the side; tilts head backward. Target motion direction: Individually: laterally flexes and rotates head to same side; bilaterally: extension.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Neck pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/neck-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_NK_FRONT_SIDE": "no",
+        "Q_NK_BACK": "yes",
+        "Q_NK_SHOULDER_TOP": "no",
+        "Q_NK_TURN_AWAY": "no",
+        "Q_NK_TURN_TOWARD": "yes",
+        "Q_NK_CHIN_DOWN": "no",
+        "Q_NK_HEAD_BACK": "yes",
+        "Q_NK_SHRUG": "no",
+        "Q_NK_DEEP_BREATH": "no",
+        "Q_NK_EAR_SHOULDER": "yes"
+      },
+      "profile": {
+        "resisted_chin_tuck": {
+          "expect": false,
+          "w": 1
+        },
+        "resisted_head_back": {
+          "expect": true,
+          "w": 2
+        },
+        "head_turn_toward": {
+          "expect": true,
+          "w": 2
+        },
+        "head_turn_away": {
+          "expect": false,
+          "w": 1
+        },
+        "shoulder_shrug": {
+          "expect": false,
+          "w": 1
+        },
+        "side_tilt": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "longissimus_capitis_right"
+        ],
+        "left": [
+          "longissimus_capitis_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "trapezius_upper",
+      "name": "Trapezius (upper, descending part)",
+      "subRegion": "back_top",
+      "depth": "superficial",
+      "action": "Movement: Elevates shoulders (shrugging); pulls shoulder blades together; tilts head backwards.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Neck pain (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/neck-pain/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_NK_FRONT_SIDE": "no",
+        "Q_NK_BACK": "yes",
+        "Q_NK_SHOULDER_TOP": "yes",
+        "Q_NK_TURN_AWAY": "no",
+        "Q_NK_TURN_TOWARD": "no",
+        "Q_NK_CHIN_DOWN": "no",
+        "Q_NK_HEAD_BACK": "yes",
+        "Q_NK_SHRUG": "yes",
+        "Q_NK_DEEP_BREATH": "no",
+        "Q_NK_EAR_SHOULDER": "no"
+      },
+      "profile": {
+        "resisted_chin_tuck": {
+          "expect": false,
+          "w": 1
+        },
+        "resisted_head_back": {
+          "expect": true,
+          "w": 2
+        },
+        "head_turn_toward": {
+          "expect": false,
+          "w": 1
+        },
+        "head_turn_away": {
+          "expect": false,
+          "w": 1
+        },
+        "shoulder_shrug": {
+          "expect": true,
+          "w": 2
+        },
+        "side_tilt": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "descending_part_of_trapezius_muscle_right"
+        ],
+        "left": [
+          "descending_part_of_trapezius_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "posterior_neck_extensors_group",
+      "members": [
+        "splenius_capitis",
+        "longissimus_capitis"
+      ],
+      "reason": "OpenStax gives both the same movement and target motion; no self-test separates them.",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

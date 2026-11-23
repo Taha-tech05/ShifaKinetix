@@ -1,6 +1,6 @@
 {
   "label": "draft, awaiting clinician review",
-  "checkedOn": "2026-11-18",
+  "checkedOn": "2026-11-21",
   "sources": [
     {
       "url": "https://www.nhs.uk/symptoms/shoulder-pain/",
@@ -29,8 +29,8 @@
     {
       "url": "https://pubmed.ncbi.nlm.nih.gov/32438853/",
       "title": "Finucane et al. (2020), doi:10.2519/jospt.2020.9971",
-      "use": "Background only: serious spinal pathology red-flag framework.",
-      "limitation": "Not shoulder validation; no shoulder rule attributed to this paper."
+      "use": "Background for the lumbar serious-pathology signs (IFOMPT framework). The lumbar rules themselves cite the NHS back-pain page.",
+      "limitation": "The abstract states that most red flags lack high-quality evidence of diagnostic accuracy; no rule wording is copied from this paper."
     },
     {
       "url": "https://cks.nice.org.uk/topics/shoulder-pain/diagnosis/red-flags/",
@@ -61,6 +61,192 @@
       "title": "Stiell et al. (1996) Prospective validation of a decision rule for the use of radiography in acute knee injuries. JAMA 275(8):611-5",
       "use": "Validation of the Ottawa Knee Rule (sensitivity 1.0 for 63 clinically important fractures).",
       "limitation": "Validated for physician use in adults with acute knee injury, not for self-report."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/back-pain/",
+      "title": "NHS: Back pain",
+      "use": "Lumbar 999 signs (both legs, saddle numbness, bladder or bowel change, sexual change, chest pain, serious accident), urgent 111 signs (feeling unwell; severe sudden or quickly worsening pain) and see-a-GP signs. Checked 2026-11-18; page last reviewed 5 March 2026.",
+      "limitation": "Not a validated questionnaire. Points and thresholds are software policy awaiting clinician review."
+    },
+    {
+      "url": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "title": "NHS: Ankle pain",
+      "use": "Ankle urgent 111 signs (severe pain, faint or sick from the pain, changed shape, snap or pop at injury, unable to walk) and see-a-GP signs (tingling, diabetes). Checked 2026-11-18; page last reviewed 20 November 2025.",
+      "limitation": "No 999 list on this page; the 999 injury signs come from the sprains page."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "title": "NHS: Sprains and strains",
+      "use": "999 signs after an injury (crack, changed shape or odd angle, numbness or pins and needles, blue, grey or cold skin) and urgent 111 signs (large or worsening swelling or bruising, unable to bear weight, high temperature). Checked 2026-11-18; page last reviewed 23 April 2024.",
+      "limitation": "Written for any injured body part, applied here to the ankle and foot."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1554175/",
+      "title": "Stiell et al. (1992) A study to develop clinical decision rules for the use of radiography in acute ankle injuries. Ann Emerg Med 21(4):384-90, doi:10.1016/s0196-0644(05)82656-3",
+      "use": "Ottawa Ankle Rule findings: bone tenderness of the posterior edge or tip of either malleolus; bone tenderness at the base of the fifth metatarsal or the navicular; unable to bear weight immediately and in the ED.",
+      "limitation": "Derived for physician examination. The tenderness findings are adapted to self-pressing and are not validated as self-assessment. The 1992 age and cuboid findings are not used."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8433468/",
+      "title": "Stiell et al. (1993) Decision rules for the use of radiography in acute ankle injuries: refinement and prospective validation. JAMA 269(9):1127-32",
+      "use": "Refinement and validation of the Ottawa Ankle Rules (sensitivity 1.0 for malleolar and midfoot fractures).",
+      "limitation": "Validated for physician use in adults with acute ankle injury, not for self-report."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "title": "Stiell et al. (2001) The Canadian C-spine rule for radiography in alert and stable trauma patients. JAMA 286(15):1841-8, doi:10.1001/jama.286.15.1841",
+      "use": "High-risk factors after a neck injury (age 65 or older, dangerous mechanism, paresthesias in extremities) and the 45-degree rotation step.",
+      "limitation": "Derived for physicians assessing alert, stable trauma patients in the ED; the low-risk factors are not used and the rotation step is self-tried, not validated as self-assessment."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/meningitis/",
+      "title": "NHS: Meningitis",
+      "use": "999 signs used in the neck bank: stiff neck with eyes that cannot bear bright light, a non-fading rash, confusion or very sleepy, fever with a very painful headache. Checked 2026-11-18; page last reviewed 12 June 2026.",
+      "limitation": "Referral only; adult wording only (the baby and child list is not used)."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/neck-pain/",
+      "title": "NHS: Neck pain",
+      "use": "See-a-GP signs (pins and needles or a cold arm; painkillers not working). Checked 2026-11-18; page last reviewed 27 April 2023, past its stated review date of 27 April 2026.",
+      "limitation": "The page has no urgent or 999 list; re-check when it is reviewed."
+    },
+    {
+      "url": "https://www.nhs.uk/symptoms/hip-pain/",
+      "title": "NHS: Hip pain",
+      "use": "Hip 999 signs (severe pain after a fall or injury; unable to walk or bear weight; tingling or loss of feeling after an injury), urgent signs (sudden severe pain without a fall; swollen and hot; skin colour change; unwell with a high temperature) and see-a-GP signs. Checked 2026-11-19; page last reviewed 20 November 2025.",
+      "limitation": "The NHS groin-pain page was not found (404), so groin red flags rely on this page. Points and the severe-pain cutoff are software policy awaiting clinician review."
+    },
+    {
+      "url": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+      "title": "Leicestershire Partnership NHS Trust: Low Back Pain patient information leaflet (MSK physiotherapy), PDF dated 20 April 2026",
+      "use": "A&E-now list (including severe weakness in the legs or an ankle not moving properly) and urgent GP or 111 signs: new unexplained back pain with a history of cancer, HIV, TB or inflammatory arthritis; back pain with feeling unwell, loss of appetite, fever, unexplained weight loss or night sweats. Checked 2026-11-21.",
+      "limitation": "Patient leaflet from one trust, not a national rule. It lists unexplained weight loss as urgent while the NHS back-pain page says see a GP; the bank keeps the milder 1 point and flags it for the doctor."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/hernia/",
+      "title": "NHS: Hernia",
+      "use": "Urgent 111 signs for a groin lump (pain in or around the hernia, bloated tummy, sickness or vomiting, vomiting blood, constipation, high temperature, sudden confusion). Checked 2026-11-21; page last reviewed 19 May 2026.",
+      "limitation": "No 999 list on this page. Used for groin lumps because there is no NHS groin-pain page."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/testicle-pain/",
+      "title": "NHS: Testicle pain",
+      "use": "999 signs (sudden severe pain; pain with sickness or tummy pain; pain lasting over an hour or at rest) and urgent signs (lump, swelling, change in shape or feel, one bigger than the other). Checked 2026-11-21; page last reviewed 26 June 2025.",
+      "limitation": "Asked only of people who have testicles; the app answers No to the gateway otherwise."
+    },
+    {
+      "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/gluteus-minimus-muscle/23974",
+      "title": "Elsevier Complete Anatomy: Gluteus Minimus Muscle",
+      "use": "Action text for the gluteus minimus: medially rotates and abducts the thigh at the hip joint; helps steady the pelvis when the opposite foot is raised. Checked 2026-11-21 (no page date shown).",
+      "limitation": "Used because the OpenStax table entry for the gluteus minimus looks like a copy error. Textbook anatomy, not a clinical rule."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17601462/",
+      "title": "Rabin et al. (2007) The sensitivity of the seated straight-leg raise test compared with the supine straight-leg raise test. Arch Phys Med Rehabil 88(7):840-3",
+      "use": "Traditional supine straight leg raise is more sensitive than the seated version (0.67 vs 0.41).",
+      "limitation": "Abstract only; does not give the lifting angle."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10788860/",
+      "title": "Devillé et al. (2000) The test of Lasègue: systematic review of the accuracy in diagnosing herniated discs. Spine 25(9):1140-7",
+      "use": "Pooled sensitivity 0.91 and specificity 0.26 of the straight leg raise.",
+      "limitation": "Surgical case series at non-primary care level; abstract only."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23220802/",
+      "title": "Scaia et al. (2012) The pain provocation-based straight leg raise test for diagnosis of lumbar disc herniation, lumbar radiculopathy, and/or sciatica: a systematic review. J Back Musculoskelet Rehabil 25(4):215-23",
+      "use": "A positive test is pain felt during the test; pain from hamstring tightness may give false positives.",
+      "limitation": "Abstract only."
+    },
+    {
+      "url": "https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+      "title": "NICE NG59: Low back pain and sciatica in over 16s, recommendation 1.1.1",
+      "use": "Background: exclude specific causes of low back pain such as cancer, infection, trauma or inflammatory disease. Checked 2026-11-21.",
+      "limitation": "Does not list a history of cancer as a specific question; the lumbar question cites the Leicestershire leaflet."
+    },
+    {
+      "url": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "title": "NHS: Elbow and arm pain",
+      "use": "999 sign (arm pain with chest pressure or heaviness), 111 signs (pain on effort that eases at rest; swollen with a very high temperature or shivers), urgent treatment centre or A&E signs (severe pain and difficult to move; snap or changed shape after an injury; tingling or numbness) and the see-a-GP sign. Checked 2026-11-21; page last reviewed 26 January 2024.",
+      "limitation": "There is no NHS elbow-only page (404). The 'urgent treatment centre or A&E' signs are mapped to URGENT, not EMERGENCY, because they are not 999 signs."
+    },
+    {
+      "url": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+      "title": "Leicestershire Partnership NHS Trust: Elbow Pain patient information leaflet (MSK physiotherapy), April 2026",
+      "use": "A&E or Urgent Care Centre now: pain or difficulty moving after a fall or injury, visible deformity, significant swelling, redness or heat with a fever, sudden loss of power or sensation. Urgent GP or 111: history of cancer, HIV, TB or inflammatory arthritis; feeling unwell, loss of appetite, fever, weight loss or night sweats; both elbows with morning stiffness. Checked 2026-11-21.",
+      "limitation": "Patient leaflet from one trust. 'Pain or difficulty moving after a fall' is taken as 2 points (Soon), not a hard stop, because almost every injury hurts; the doctor decides."
+    },
+    {
+      "url": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "title": "NHS: Wrist pain (with the back-of-hand and palm pages)",
+      "use": "111 signs (severe pain; faint, dizzy or sick from the pain, or unwell, hot, cold or shivery; snap, grinding or popping at injury; cannot move the wrist or hold things; changed shape or colour; a very painful, hot or red lump; lost feeling in part or all of the hand) and see-a-GP signs (tingling or loss of sensation, diabetes, painful warm swollen stiff wrist, not improved after 2 weeks). Checked 2026-11-21; wrist and back-of-hand pages reviewed 5 November 2025, palm page 16 December 2025.",
+      "limitation": "No 999 or A&E list on these pages, so no wrist sign is EMERGENCY. The back-of-hand and palm pages repeat the same signs for the hand."
+    },
+    {
+      "url": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "title": "Leicestershire Partnership NHS Trust: Wrist and Hand Pain patient information leaflet (MSK physiotherapy), April 2026",
+      "use": "A&E or Urgent Care Centre now: pain or difficulty moving after a fall or injury, visible deformity, significant swelling, redness or heat with a fever, sudden loss of power or sensation, reduced sensation in both hands with increasing clumsiness. Urgent GP or 111: history of cancer, HIV, TB or inflammatory arthritis; feeling unwell, loss of appetite, fever, weight loss or night sweats; both hands with morning stiffness. Checked 2026-11-21.",
+      "limitation": "Patient leaflet from one trust. 'Pain or difficulty moving after a fall' is taken as 2 points (Soon), not a hard stop, because almost every injury hurts; the doctor decides."
+    },
+    {
+      "url": "https://www.nhs.uk/symptoms/chest-pain/",
+      "title": "NHS: Chest pain",
+      "use": "999 signs (sudden pain or discomfort that does not go away; pain spreading to the arm, neck, jaw, stomach or back; chest pain with sweating, sickness, light-headedness or shortness of breath), see-a-GP signs (comes and goes; goes away quickly but you are still worried) and the common-causes table (chest sprain or strain; chest infection; shingles; heartburn). Checked 2026-11-21; page last reviewed 8 August 2023.",
+      "limitation": "Past its stated review date (8 August 2026). There is no 111 list. The causes table is not an urgency list."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/costochondritis/",
+      "title": "NHS: Costochondritis",
+      "use": "999 signs (sudden chest pain or tightness spreading to the arm, neck or jaw; chest pain with difficulty breathing, a fast heartbeat or coughing up blood, possible pulmonary embolism; sudden tearing chest or back pain with breathlessness or problems walking, vision and speaking) and the advice to get help from NHS 111 even if you think you have costochondritis. Checked 2026-11-21; page last reviewed 14 August 2026.",
+      "limitation": "Used to justify routing every chest-wall muscle to a doctor: the NHS says unexplained chest pain that does not go away always needs medical advice."
+    },
+    {
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "title": "OpenStax Anatomy and Physiology 2e, section 11.4: Axial muscles of the abdominal wall and thorax",
+      "use": "Muscle actions for the diaphragm and the intercostal muscles (Table 11.7 and body text). Checked 2026-11-21.",
+      "limitation": "Textbook anatomy, not a clinical rule. The transversus thoracis action is not stated on the page."
+    },
+    {
+      "url": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "title": "NHS: Stomach ache",
+      "use": "999 signs (sudden and severe; vomiting blood or green or coffee-ground vomit; a lot of blood from the bottom or black sticky poo; cannot pee at all; cannot poo or fart at all; a rash that does not fade; struggling to breathe), urgent GP or 111 signs (suddenly much worse; pregnant; blood in the poo; unusual vaginal bleeding or discharge; diarrhoea or vomiting for days), see-a-GP signs (does not go away or keeps coming back; a lump) and the common-causes table. Checked 2026-11-21; page last reviewed 20 October 2026.",
+      "limitation": "The causes table (trapped wind, indigestion, constipation, stomach bug) is not an urgency list. Where the page differs from the appendicitis page on pain that does not go away, the stricter reading is a 2-point sign."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/appendicitis/",
+      "title": "NHS: Appendicitis",
+      "use": "999 signs (severe abdominal pain; confusion, blotchy or paler skin or difficulty breathing, possible sepsis) and urgent signs (pain gradually getting worse or not going away; pain that moves to the lower right). Checked 2026-11-21; page last reviewed 9 August 2024.",
+      "limitation": "The post-operative wound signs on the page are not used."
+    },
+    {
+      "url": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "title": "Leicestershire Partnership NHS Trust: Leg pain (thigh and calf), CHS MSK 19",
+      "use": "Calf and leg A&E signs (sudden swelling, redness, heat and pain in the calf; severe pain after an injury; cannot put any weight on the leg; new bladder, bowel, saddle-area or sexual symptoms in the last 4 weeks) and urgent GP or 111 signs (worsening leg weakness; history of cancer, HIV, TB or inflammatory arthritis; feeling unwell, fever, weight loss or night sweats). Checked 2026-11-21.",
+      "limitation": "Patient leaflet, not a validated questionnaire. The NHS has no leg-pain page (404). Points and levels are software policy awaiting clinician review."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/headaches/",
+      "title": "NHS: Headaches",
+      "use": "999 or A&E headache signs (seizure, numbness or weakness, sudden extremely painful, head injury within 3 months, trouble speaking or balancing, drowsy or confused, loss of vision, non-fading rash, very high temperature or stiff neck), urgent signs (vision or eye problems, worse on coughing or bending, being sick, jaw pain when eating or tender scalp) and see-a-GP signs. Page last reviewed 17 April 2024. Checked 2026-11-21.",
+      "limitation": "Referral only; does not establish a diagnosis. Points, levels and the SOON level are software policy awaiting clinician review. The child-only signs are not used."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "title": "NHS: Head injury and concussion",
+      "use": "999 signs after a head injury, NHS 111 signs (sick, dizzy, blood thinners, alcohol or drugs) and see-a-GP signs. Page last reviewed 29 May 2025. Checked 2026-11-21.",
+      "limitation": "Referral only; does not establish a diagnosis. Points, levels and the SOON level are software policy awaiting clinician review. The under-1-year sign is not used."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "title": "NHS: Temporomandibular disorder (TMD)",
+      "use": "Urgent-GP list (cannot eat or drink, clicking, difficulty opening, locking, jaw or ear pain, frequent severe headaches, scalp tenderness, vision problems), symptoms and causes. Page last reviewed 20 June 2023. Checked 2026-11-21.",
+      "limitation": "Referral only; does not establish a diagnosis. Points, levels and the SOON level are software policy awaiting clinician review. The page puts ordinary TMD symptoms under 'urgent', so they are weighted signs here."
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "title": "NHS: Stroke symptoms",
+      "use": "Call 999 for any sign of a stroke, even if it has stopped. Page last reviewed 12 September 2024. Checked 2026-11-21.",
+      "limitation": "Referral only; does not establish a diagnosis. Points, levels and the SOON level are software policy awaiting clinician review."
     }
   ]
 }

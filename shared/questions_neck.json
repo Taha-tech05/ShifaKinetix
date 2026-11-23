@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "neck-1",
+  "region": "neck",
+  "label": "draft, awaiting clinician review",
+  "note": "Neck safety questions (gate contract v2). Built from the Canadian C-Spine Rule (Stiell et al. 2001, https://pubmed.ncbi.nlm.nih.gov/11597285/) for neck injuries, the NHS meningitis page (999 list, last reviewed 12 June 2026) and the NHS neck-pain page (see-a-GP list only, last reviewed 27 April 2023, past its stated review date). The low-risk factors of the rule are not used; the rotation step is asked after any injury, which is more cautious. The pain score carries no points because no neck source gives one.",
+  "questions": [
+    {
+      "questionId": "chest",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have chest pain, pressure or tightness now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question; heart attack pain can spread to the neck and jaw. Draft, requires clinician review.",
+      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "breathing",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you struggling to breathe or suddenly short of breath now?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "onset",
+      "type": "choice",
+      "tier": "hardStop",
+      "wording": "How did the neck pain start?",
+      "required": true,
+      "options": [
+        {
+          "value": "gradual",
+          "label": "Gradually, or after sleeping awkwardly"
+        },
+        {
+          "value": "sudden",
+          "label": "Suddenly, without an injury"
+        },
+        {
+          "value": "injury",
+          "label": "After a fall, accident or blow to the head or neck"
+        }
+      ],
+      "prefillFrom": {
+        "questionId": "Q_BASICS_HOW",
+        "map": {
+          "slowly": "gradual",
+          "suddenly": "sudden",
+          "after_injury": "injury"
+        }
+      },
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Patients: blunt trauma to the head/neck",
+      "adaptation": "Asks whether the pain followed an injury, which decides whether the Canadian C-Spine Rule questions apply. Carries no points on its own. Draft, requires clinician review.",
+      "clarification": "Choose the option closest to how it began. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "age65",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you 65 years old or older?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Results: high-risk factor present that mandates radiography; able to actively rotate neck 45 degrees",
+      "adaptation": "Canadian C-Spine Rule high-risk factor; asked only after an injury. Draft, requires clinician review.",
+      "clarification": "If you are not sure of your age, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "dangerous_mechanism",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Was it a dangerous accident, such as a fall from a height or down stairs, a fast car crash or rollover, or a diving injury?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Results: high-risk factor present that mandates radiography; able to actively rotate neck 45 degrees",
+      "adaptation": "Canadian C-Spine Rule high-risk factor ('dangerous mechanism'); the examples are a plain-language adaptation. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "limb_tingling",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Since the injury, have you had pins and needles or tingling in your arms or legs?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Results: high-risk factor present that mandates radiography; able to actively rotate neck 45 degrees",
+      "adaptation": "Canadian C-Spine Rule high-risk factor ('paresthesias in extremities'). Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "cannot_turn",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you unable to turn your head halfway to look over your shoulder, to the left and to the right?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "onset",
+          "equals": "injury",
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Results: high-risk factor present that mandates radiography; able to actively rotate neck 45 degrees",
+      "adaptation": "Self-tried version of the rule's last step ('actively rotate neck 45 degrees to the left and right'). In the rule this is done only after a low-risk factor; here it is asked after any injury, which is more cautious. Not validated as self-assessment.",
+      "clarification": "Turn gently and stop if it hurts sharply. If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "illness",
+      "type": "yesno",
+      "tier": "gateway",
+      "wording": "Do you feel feverish, shivery or very unwell, or do you have a very bad headache or a rash?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E (meningitis)",
+      "adaptation": "Opening question for the meningitis signs; a Yes or Not sure opens them. Draft, requires clinician review.",
+      "clarification": "Answer Yes if any one applies. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "light",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is your neck stiff and does bright light hurt your eyes?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "illness",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E (meningitis)",
+      "adaptation": "NHS meningitis 999 sign: 'has a stiff neck and cannot look at bright lights'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "rash",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have spots or a rash that does not fade when you press a glass on it?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "illness",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E (meningitis)",
+      "adaptation": "NHS meningitis 999 sign. The rash may be harder to see on brown or black skin. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "confused",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are you confused, is your speech slurred, or are you very sleepy and hard to wake?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "illness",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E (meningitis)",
+      "adaptation": "NHS meningitis 999 signs, NHS wording combined. A family member may answer. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure again.",
+      "dangerAnswers": [
+        true
+      ]
+    },
+    {
+      "questionId": "fever",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have a very high temperature, or feel hot, cold or shivery?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "illness",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E (meningitis)",
+      "adaptation": "NHS meningitis sign. On its own here it is worth points; with a very painful headache it is a hard stop. Draft, requires clinician review.",
+      "clarification": "If you have not measured it, answer from how you feel. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "headache",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have a very painful headache?",
+      "required": false,
+      "askWhen": [
+        {
+          "questionId": "illness",
+          "equals": true,
+          "orUnknown": true
+        }
+      ],
+      "deniedValue": false,
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E (meningitis)",
+      "adaptation": "NHS meningitis sign ('has a very painful headache'). Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "arm_signs",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Do you have pins and needles or a cold arm?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/neck-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS: 'you have other symptoms, like pins and needles or a cold arm – this could be something more serious'. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "painkillers_failed",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have painkillers like paracetamol or ibuprofen not helped?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/neck-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Non-urgent advice: See a GP",
+      "adaptation": "NHS see-a-GP sign. Draft, requires clinician review.",
+      "clarification": "Answer No if you have not tried them. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "pain_score",
+      "type": "number",
+      "tier": "context",
+      "wording": "On a scale from 0 to 10, how much does your neck hurt?",
+      "required": false,
+      "min": 0,
+      "max": 10,
+      "unit": "score",
+      "prefillFrom": {
+        "questionId": "Q_BASICS_PAIN_NOW"
+      },
+      "source": "https://www.nhs.uk/conditions/neck-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context only: the NHS neck page gives no pain-level sign, so the score carries no points here.",
+      "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    },
+    {
+      "questionId": "duration",
+      "type": "duration",
+      "tier": "context",
+      "wording": "For how many days have you had this pain?",
+      "required": false,
+      "min": 0,
+      "max": 36500,
+      "unit": "days",
+      "source": "https://www.nhs.uk/conditions/neck-pain/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Context",
+      "adaptation": "Context capture only. Not asked by the safety check.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": []
+    }
+  ]
+}

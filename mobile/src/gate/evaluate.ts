@@ -1,7 +1,29 @@
 // Draft, awaiting clinician review. See docs/gate-contract.md (v2, weighted triage with linked questions).
 import gateRules from '../../../shared/gate_rules.json';
+import abdomenRules from '../../../shared/gate_rules_abdomen.json';
+import headRules from '../../../shared/gate_rules_head.json';
+import calfRules from '../../../shared/gate_rules_calf.json';
+import forearmRules from '../../../shared/gate_rules_forearm.json';
+import ankleRules from '../../../shared/gate_rules_ankle.json';
+import chestRules from '../../../shared/gate_rules_chest.json';
+import elbowRules from '../../../shared/gate_rules_elbow.json';
+import hipRules from '../../../shared/gate_rules_hip.json';
 import kneeRules from '../../../shared/gate_rules_knee.json';
+import lumbarRules from '../../../shared/gate_rules_lumbar.json';
+import neckRules from '../../../shared/gate_rules_neck.json';
+import wristRules from '../../../shared/gate_rules_wrist.json';
+import abdomenQuestions from '../../../shared/questions_abdomen.json';
+import headQuestions from '../../../shared/questions_head.json';
+import calfQuestions from '../../../shared/questions_calf.json';
+import forearmQuestions from '../../../shared/questions_forearm.json';
+import ankleQuestions from '../../../shared/questions_ankle.json';
+import chestQuestions from '../../../shared/questions_chest.json';
+import elbowQuestions from '../../../shared/questions_elbow.json';
+import hipQuestions from '../../../shared/questions_hip.json';
 import kneeQuestions from '../../../shared/questions_knee.json';
+import lumbarQuestions from '../../../shared/questions_lumbar.json';
+import neckQuestions from '../../../shared/questions_neck.json';
+import wristQuestions from '../../../shared/questions_wrist.json';
 import questionBank from '../../../shared/questions_shoulder.json';
 
 export type Verdict = 'RED_FLAG' | 'SAFE' | 'CLARIFY';
@@ -90,7 +112,21 @@ function makeBank(region: string, qFile: { contentVersion: string; questions: un
 }
 export const SHOULDER: Bank = makeBank('shoulder', questionBank, gateRules);
 /** Regions with a safety bank. A region missing here has no guided assessment yet. */
-export const BANKS: Record<string, Bank> = { shoulder: SHOULDER, knee: makeBank('knee', kneeQuestions, kneeRules) };
+export const BANKS: Record<string, Bank> = {
+  shoulder: SHOULDER,
+  knee: makeBank('knee', kneeQuestions, kneeRules),
+  lumbar: makeBank('lumbar', lumbarQuestions, lumbarRules),
+  ankle: makeBank('ankle', ankleQuestions, ankleRules),
+  neck: makeBank('neck', neckQuestions, neckRules),
+  hip: makeBank('hip', hipQuestions, hipRules),
+  elbow: makeBank('elbow', elbowQuestions, elbowRules),
+  wrist: makeBank('wrist', wristQuestions, wristRules),
+  chest: makeBank('chest', chestQuestions, chestRules),
+  abdomen: makeBank('abdomen', abdomenQuestions, abdomenRules),
+  calf: makeBank('calf', calfQuestions, calfRules),
+  forearm: makeBank('forearm', forearmQuestions, forearmRules),
+  head: makeBank('head', headQuestions, headRules),
+};
 
 // The shoulder bank under its original names, for existing callers.
 export const questions: Question[] = SHOULDER.questions;
@@ -156,7 +192,33 @@ export function isValidAnswerFor(input: unknown, bank: Bank): input is SafetyAns
 
 const RANK: Record<Level, number> = { ROUTINE: 0, SOON: 1, URGENT: 2, EMERGENCY: 3 };
 
-export function evaluate(input: unknown, bank: Bank = SHOULDER): GateOutput {
+/** Fail closed: no safety bank for this region. Never SAFE. Same output in server/app/gate.py. */
+const UNSUPPORTED_REGION: GateOutput = {
+  verdict: 'RED_FLAG', level: 'URGENT', score: 0,
+  firedRules: [{ ruleId: 'REGION_UNSUPPORTED', matchedAnswers: [], source: POLICY,
+    reason: 'No safety questions for this region; clinical review required.' }],
+};
+export const unsupportedRegionOutput = (): GateOutput => JSON.parse(JSON.stringify(UNSUPPORTED_REGION)) as GateOutput;
+
+/** The registered bank of a region, or null. Never falls back to another region's bank (own keys only: 'constructor' is not a region). */
+export function bankFor(region: unknown): Bank | null {
+  return typeof region === 'string' && Object.prototype.hasOwnProperty.call(BANKS, region) ? BANKS[region] : null;
+}
+
+const isRegisteredBank = (bank: unknown): bank is Bank => Object.values(BANKS).some((registered) => registered === bank);
+
+/** Run the gate for a region by name. A region with no registered bank fails closed (REGION_UNSUPPORTED). */
+export function evaluateRegion(input: unknown, region: unknown): GateOutput {
+  return evaluate(input, bankFor(region));
+}
+
+/**
+ * With no bank argument this is the shoulder gate. An argument that is NOT a registered bank (undefined from a failed
+ * lookup such as BANKS[region], null, a made-up object) fails closed: it must never be read as "use the shoulder".
+ */
+export function evaluate(input: unknown, ...rest: [bank?: Bank | null]): GateOutput {
+  const bank = rest.length === 0 ? SHOULDER : rest[0];
+  if (!isRegisteredBank(bank)) return unsupportedRegionOutput();
   if (!Array.isArray(input) || !input.every((a) => isValidAnswerFor(a, bank))
     || new Set(input.map((a) => a.questionId)).size !== input.length) {
     return { verdict: 'RED_FLAG', level: 'URGENT', score: 0, firedRules: [{ ruleId: 'INPUT_INVALID', matchedAnswers: [],

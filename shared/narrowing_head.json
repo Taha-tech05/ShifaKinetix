@@ -1,0 +1,1106 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "head-narrowing-1",
+  "region": "head",
+  "label": "draft, awaiting clinician review",
+  "note": "Demo only, not for real patients. Output is 'muscles that may be involved', never a diagnosis. Expected answers follow the muscle actions quoted from OpenStax Anatomy and Physiology 2e (section 11.3) and textbook location; weights and thresholds are engineering choices, not clinical measurements. The movements are self-administered adaptations of manual muscle tests and are not validated. Referral zones (Travell and Simons) are left empty until entered with the clinician. 'Not sure' adds no evidence and never counts as No. Urdu and Roman Urdu wording is Taha's translation task.",
+  "scoring": {
+    "minConfidence": 0.4,
+    "clusterMargin": 0.1,
+    "maxCandidates": 3
+  },
+  "questions": [
+    {
+      "questionId": "Q_HJ_CHEEK",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in the cheek or at the angle of your jaw?"
+      },
+      "supports": [
+        "masseter"
+      ],
+      "basis": "location: cheek and angle of the jaw (masseter)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_TEMPLE",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at your temple, at the side of your head?"
+      },
+      "supports": [
+        "temporalis"
+      ],
+      "basis": "location: temple (temporalis)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_UNDER",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly under your chin or jaw, or in the floor of your mouth?"
+      },
+      "supports": [
+        "digastric",
+        "geniohyoid",
+        "mylohyoid",
+        "stylohyoid"
+      ],
+      "basis": "location: under the chin, between the jaw and the hyoid bone",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_FOREHEAD",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in your forehead or around your eyebrows or eyes?"
+      },
+      "supports": [
+        "frontalis",
+        "corrugator_supercilii",
+        "orbicularis_oculi"
+      ],
+      "basis": "location: forehead, eyebrows and around the eye",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_BACK",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the back of your head?"
+      },
+      "supports": [
+        "occipitalis"
+      ],
+      "basis": "location: back of the head (occipital belly)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_CLENCH",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you clench your teeth together?"
+      },
+      "supports": [
+        "masseter",
+        "temporalis",
+        "medial_pterygoid"
+      ],
+      "basis": "action: closes mouth",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_OPEN",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you open your mouth wide?"
+      },
+      "supports": [
+        "lateral_pterygoid",
+        "digastric",
+        "geniohyoid"
+      ],
+      "basis": "action: opens mouth; depresses the mandible",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_SIDE",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you slide your lower jaw from side to side?"
+      },
+      "supports": [
+        "medial_pterygoid",
+        "lateral_pterygoid"
+      ],
+      "basis": "action: moves lower jaw side-to-side",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_SWALLOW",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you swallow?"
+      },
+      "supports": [
+        "digastric",
+        "geniohyoid",
+        "mylohyoid",
+        "stylohyoid"
+      ],
+      "basis": "action: raises the hyoid bone during swallowing (deglutition)",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_TONGUE",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you press your tongue up against the roof of your mouth?"
+      },
+      "supports": [
+        "mylohyoid"
+      ],
+      "basis": "action: presses the tongue against the roof of the mouth",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_RAISE",
+      "order": 11,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you raise your eyebrows?"
+      },
+      "supports": [
+        "frontalis"
+      ],
+      "basis": "action: raises the eyebrows",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_FROWN",
+      "order": 12,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you frown or scowl?"
+      },
+      "supports": [
+        "corrugator_supercilii"
+      ],
+      "basis": "action: lowers the eyebrows",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "movements": [
+    {
+      "id": "clench_teeth",
+      "description": "Close your teeth together gently and hold for 2 seconds, then relax.",
+      "positiveWhen": [
+        "painful",
+        "weak"
+      ],
+      "adaptation": "Adapted jaw closing (masseter, temporalis, medial pterygoid).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "open_wide",
+      "description": "Open your mouth slowly as wide as is comfortable, then close it.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted jaw opening (lateral pterygoid, digastric, geniohyoid).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Stop if your jaw catches or locks.",
+        "reason": "Jaw movement, no load. The jaw-locking wording is for the doctor to confirm.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "jaw_side_to_side",
+      "description": "With your mouth slightly open, slide your lower jaw gently to the left and then to the right.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted side-to-side jaw movement (pterygoids).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "tongue_press",
+      "description": "Press your tongue up against the roof of your mouth for 2 seconds, then relax.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted tongue press (mylohyoid).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "raise_brows",
+      "description": "Raise your eyebrows as if you were surprised, then relax.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted eyebrow raise (frontalis).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    },
+    {
+      "id": "frown",
+      "description": "Pull your eyebrows down and together as if you were frowning, then relax.",
+      "positiveWhen": [
+        "painful"
+      ],
+      "adaptation": "Adapted eyebrow lowering (corrugator supercilii).",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review",
+      "selfPerform": {
+        "proposal": "safe_seated",
+        "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "reason": "Seated or at a table, light load.",
+        "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
+      }
+    }
+  ],
+  "muscles": [
+    {
+      "id": "masseter",
+      "name": "Masseter",
+      "subRegion": "cheek",
+      "depth": "superficial",
+      "action": "Table 11.4 (muscles that move the lower jaw): Closes mouth; aids chewing. Body text: the main muscle used for chewing because it elevates the mandible (lower jaw) to close the mouth.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Temporomandibular disorder (TMD)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "yes",
+        "Q_HJ_TEMPLE": "no",
+        "Q_HJ_UNDER": "no",
+        "Q_HJ_FOREHEAD": "no",
+        "Q_HJ_BACK": "no",
+        "Q_HJ_CLENCH": "yes",
+        "Q_HJ_OPEN": "no",
+        "Q_HJ_SIDE": "no",
+        "Q_HJ_SWALLOW": "no",
+        "Q_HJ_TONGUE": "no",
+        "Q_HJ_RAISE": "no",
+        "Q_HJ_FROWN": "no"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": true,
+          "w": 2
+        },
+        "open_wide": {
+          "expect": false,
+          "w": 1
+        },
+        "jaw_side_to_side": {
+          "expect": false,
+          "w": 1
+        },
+        "tongue_press": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_brows": {
+          "expect": false,
+          "w": 1
+        },
+        "frown": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "superficial_part_of_masseter_right",
+          "deep_part_of_masseter_right"
+        ],
+        "left": [
+          "superficial_part_of_masseter_left",
+          "deep_part_of_masseter_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "temporalis",
+      "name": "Temporalis",
+      "subRegion": "temple",
+      "depth": "superficial",
+      "action": "Table 11.4 (muscles that move the lower jaw): Closes mouth; pulls lower jaw in under upper jaw. Body text: assists the masseter and retracts the mandible.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Headache (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": true,
+      "routeToDoctor": true,
+      "visceralReason": "Headache can come from the brain, its blood vessels or the eyes, and the NHS gives 999, 111 and urgent-GP signs for it (headaches page). Pain at the temple or scalp, or jaw pain when eating, can also be temporal arteritis, which can lead to stroke or blindness if not treated quickly (NHS temporal arteritis and TMD pages). Self-tests cannot tell these causes apart from muscle pain, so these muscles are routed to a doctor instead of being narrowed as muscular.",
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "no",
+        "Q_HJ_TEMPLE": "yes",
+        "Q_HJ_UNDER": "no",
+        "Q_HJ_FOREHEAD": "no",
+        "Q_HJ_BACK": "no",
+        "Q_HJ_CLENCH": "yes",
+        "Q_HJ_OPEN": "no",
+        "Q_HJ_SIDE": "no",
+        "Q_HJ_SWALLOW": "no",
+        "Q_HJ_TONGUE": "no",
+        "Q_HJ_RAISE": "no",
+        "Q_HJ_FROWN": "no"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": true,
+          "w": 2
+        },
+        "open_wide": {
+          "expect": false,
+          "w": 1
+        },
+        "jaw_side_to_side": {
+          "expect": false,
+          "w": 1
+        },
+        "tongue_press": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_brows": {
+          "expect": false,
+          "w": 1
+        },
+        "frown": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "temporalis_muscle_right"
+        ],
+        "left": [
+          "temporalis_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "medial_pterygoid",
+      "name": "Medial pterygoid",
+      "subRegion": "inside_jaw",
+      "depth": "deep",
+      "action": "Table 11.4 (muscles that move the lower jaw): Closes mouth; pushes lower jaw out under upper jaw; moves lower jaw side-to-side.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Temporomandibular disorder (TMD)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "no",
+        "Q_HJ_TEMPLE": "no",
+        "Q_HJ_UNDER": "no",
+        "Q_HJ_FOREHEAD": "no",
+        "Q_HJ_BACK": "no",
+        "Q_HJ_CLENCH": "yes",
+        "Q_HJ_OPEN": "no",
+        "Q_HJ_SIDE": "yes",
+        "Q_HJ_SWALLOW": "no",
+        "Q_HJ_TONGUE": "no",
+        "Q_HJ_RAISE": "no",
+        "Q_HJ_FROWN": "no"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": true,
+          "w": 2
+        },
+        "open_wide": {
+          "expect": false,
+          "w": 1
+        },
+        "jaw_side_to_side": {
+          "expect": true,
+          "w": 2
+        },
+        "tongue_press": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_brows": {
+          "expect": false,
+          "w": 1
+        },
+        "frown": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "medial_pterygoid_muscle_right"
+        ],
+        "left": [
+          "medial_pterygoid_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "lateral_pterygoid",
+      "name": "Lateral pterygoid",
+      "subRegion": "inside_jaw",
+      "depth": "deep",
+      "action": "Table 11.4 (muscles that move the lower jaw): Opens mouth; pushes lower jaw out under upper jaw; moves lower jaw side-to-side.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Temporomandibular disorder (TMD)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "no",
+        "Q_HJ_TEMPLE": "no",
+        "Q_HJ_UNDER": "no",
+        "Q_HJ_FOREHEAD": "no",
+        "Q_HJ_BACK": "no",
+        "Q_HJ_CLENCH": "no",
+        "Q_HJ_OPEN": "yes",
+        "Q_HJ_SIDE": "yes",
+        "Q_HJ_SWALLOW": "no",
+        "Q_HJ_TONGUE": "no",
+        "Q_HJ_RAISE": "no",
+        "Q_HJ_FROWN": "no"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": false,
+          "w": 1
+        },
+        "open_wide": {
+          "expect": true,
+          "w": 2
+        },
+        "jaw_side_to_side": {
+          "expect": true,
+          "w": 2
+        },
+        "tongue_press": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_brows": {
+          "expect": false,
+          "w": 1
+        },
+        "frown": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "superior_head_of_lateral_pterygoid_muscle_right",
+          "inferior_head_of_lateral_pterygoid_muscle_right"
+        ],
+        "left": [
+          "superior_head_of_lateral_pterygoid_muscle_left",
+          "inferior_head_of_lateral_pterygoid_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "digastric",
+      "name": "Digastric",
+      "subRegion": "under_chin",
+      "depth": "superficial",
+      "action": "Figure 11.12 table (image description): raises the hyoid bone in a way that also raises the larynx; it also assists in opening the mouth by depressing the mandible.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Temporomandibular disorder (TMD)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "no",
+        "Q_HJ_TEMPLE": "no",
+        "Q_HJ_UNDER": "yes",
+        "Q_HJ_FOREHEAD": "no",
+        "Q_HJ_BACK": "no",
+        "Q_HJ_CLENCH": "no",
+        "Q_HJ_OPEN": "yes",
+        "Q_HJ_SIDE": "no",
+        "Q_HJ_SWALLOW": "yes",
+        "Q_HJ_TONGUE": "no",
+        "Q_HJ_RAISE": "no",
+        "Q_HJ_FROWN": "no"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": false,
+          "w": 1
+        },
+        "open_wide": {
+          "expect": true,
+          "w": 2
+        },
+        "jaw_side_to_side": {
+          "expect": false,
+          "w": 1
+        },
+        "tongue_press": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_brows": {
+          "expect": false,
+          "w": 1
+        },
+        "frown": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "anterior_belly_of_digastric_muscle_right",
+          "posterior_belly_of_digastric_muscle_right"
+        ],
+        "left": [
+          "anterior_belly_of_digastric_muscle_left",
+          "posterior_belly_of_digastric_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "geniohyoid",
+      "name": "Geniohyoid",
+      "subRegion": "under_chin",
+      "depth": "deep",
+      "action": "Figure 11.12 table (image description): raises and moves the hyoid bone forward, widening the pharynx during deglutition. Body text: depresses the mandible in addition to raising the hyoid bone.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Temporomandibular disorder (TMD)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "no",
+        "Q_HJ_TEMPLE": "no",
+        "Q_HJ_UNDER": "yes",
+        "Q_HJ_FOREHEAD": "no",
+        "Q_HJ_BACK": "no",
+        "Q_HJ_CLENCH": "no",
+        "Q_HJ_OPEN": "yes",
+        "Q_HJ_SIDE": "no",
+        "Q_HJ_SWALLOW": "yes",
+        "Q_HJ_TONGUE": "no",
+        "Q_HJ_RAISE": "no",
+        "Q_HJ_FROWN": "no"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": false,
+          "w": 1
+        },
+        "open_wide": {
+          "expect": true,
+          "w": 2
+        },
+        "jaw_side_to_side": {
+          "expect": false,
+          "w": 1
+        },
+        "tongue_press": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_brows": {
+          "expect": false,
+          "w": 1
+        },
+        "frown": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "geniohyoid_muscle_right"
+        ],
+        "left": [
+          "geniohyoid_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "mylohyoid",
+      "name": "Mylohyoid",
+      "subRegion": "under_chin",
+      "depth": "deep",
+      "action": "Figure 11.12 table (image description): raises the hyoid bone in a way that presses the tongue against the roof of the mouth.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Temporomandibular disorder (TMD)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "no",
+        "Q_HJ_TEMPLE": "no",
+        "Q_HJ_UNDER": "yes",
+        "Q_HJ_FOREHEAD": "no",
+        "Q_HJ_BACK": "no",
+        "Q_HJ_CLENCH": "no",
+        "Q_HJ_OPEN": "no",
+        "Q_HJ_SIDE": "no",
+        "Q_HJ_SWALLOW": "yes",
+        "Q_HJ_TONGUE": "yes",
+        "Q_HJ_RAISE": "no",
+        "Q_HJ_FROWN": "no"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": false,
+          "w": 1
+        },
+        "open_wide": {
+          "expect": false,
+          "w": 1
+        },
+        "jaw_side_to_side": {
+          "expect": false,
+          "w": 1
+        },
+        "tongue_press": {
+          "expect": true,
+          "w": 2
+        },
+        "raise_brows": {
+          "expect": false,
+          "w": 1
+        },
+        "frown": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "mylohyoid_muscle_right"
+        ],
+        "left": [
+          "mylohyoid_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "stylohyoid",
+      "name": "Stylohyoid",
+      "subRegion": "under_chin",
+      "depth": "deep",
+      "action": "Figure 11.12 table (image description): raises and retracts the hyoid bone in a way that elongates the oral cavity during deglutition.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Temporomandibular disorder (TMD)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": false,
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "no",
+        "Q_HJ_TEMPLE": "no",
+        "Q_HJ_UNDER": "yes",
+        "Q_HJ_FOREHEAD": "no",
+        "Q_HJ_BACK": "no",
+        "Q_HJ_CLENCH": "no",
+        "Q_HJ_OPEN": "no",
+        "Q_HJ_SIDE": "no",
+        "Q_HJ_SWALLOW": "yes",
+        "Q_HJ_TONGUE": "no",
+        "Q_HJ_RAISE": "no",
+        "Q_HJ_FROWN": "no"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": false,
+          "w": 1
+        },
+        "open_wide": {
+          "expect": false,
+          "w": 1
+        },
+        "jaw_side_to_side": {
+          "expect": false,
+          "w": 1
+        },
+        "tongue_press": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_brows": {
+          "expect": false,
+          "w": 1
+        },
+        "frown": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "stylohyoid_muscle_right"
+        ],
+        "left": [
+          "stylohyoid_muscle_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "frontalis",
+      "name": "Frontalis (frontal belly of occipitofrontalis)",
+      "subRegion": "forehead",
+      "depth": "superficial",
+      "action": "Figure 11.8 table (image description): to raise the eyebrows, as when showing surprise. Body text: the occipitofrontalis moves up the scalp and eyebrows.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Headache (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": true,
+      "routeToDoctor": true,
+      "visceralReason": "Headache can come from the brain, its blood vessels or the eyes, and the NHS gives 999, 111 and urgent-GP signs for it (headaches page). Pain at the temple or scalp, or jaw pain when eating, can also be temporal arteritis, which can lead to stroke or blindness if not treated quickly (NHS temporal arteritis and TMD pages). Self-tests cannot tell these causes apart from muscle pain, so these muscles are routed to a doctor instead of being narrowed as muscular.",
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "no",
+        "Q_HJ_TEMPLE": "no",
+        "Q_HJ_UNDER": "no",
+        "Q_HJ_FOREHEAD": "yes",
+        "Q_HJ_BACK": "no",
+        "Q_HJ_CLENCH": "no",
+        "Q_HJ_OPEN": "no",
+        "Q_HJ_SIDE": "no",
+        "Q_HJ_SWALLOW": "no",
+        "Q_HJ_TONGUE": "no",
+        "Q_HJ_RAISE": "yes",
+        "Q_HJ_FROWN": "no"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": false,
+          "w": 1
+        },
+        "open_wide": {
+          "expect": false,
+          "w": 1
+        },
+        "jaw_side_to_side": {
+          "expect": false,
+          "w": 1
+        },
+        "tongue_press": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_brows": {
+          "expect": true,
+          "w": 2
+        },
+        "frown": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "frontalis_right"
+        ],
+        "left": [
+          "frontalis_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "corrugator_supercilii",
+      "name": "Corrugator supercilii",
+      "subRegion": "forehead",
+      "depth": "deep",
+      "action": "Figure 11.8 table (image description): to lower the eyebrows, as when scowling or frowning.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Headache (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": true,
+      "routeToDoctor": true,
+      "visceralReason": "Headache can come from the brain, its blood vessels or the eyes, and the NHS gives 999, 111 and urgent-GP signs for it (headaches page). Pain at the temple or scalp, or jaw pain when eating, can also be temporal arteritis, which can lead to stroke or blindness if not treated quickly (NHS temporal arteritis and TMD pages). Self-tests cannot tell these causes apart from muscle pain, so these muscles are routed to a doctor instead of being narrowed as muscular.",
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "no",
+        "Q_HJ_TEMPLE": "no",
+        "Q_HJ_UNDER": "no",
+        "Q_HJ_FOREHEAD": "yes",
+        "Q_HJ_BACK": "no",
+        "Q_HJ_CLENCH": "no",
+        "Q_HJ_OPEN": "no",
+        "Q_HJ_SIDE": "no",
+        "Q_HJ_SWALLOW": "no",
+        "Q_HJ_TONGUE": "no",
+        "Q_HJ_RAISE": "no",
+        "Q_HJ_FROWN": "yes"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": false,
+          "w": 1
+        },
+        "open_wide": {
+          "expect": false,
+          "w": 1
+        },
+        "jaw_side_to_side": {
+          "expect": false,
+          "w": 1
+        },
+        "tongue_press": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_brows": {
+          "expect": false,
+          "w": 1
+        },
+        "frown": {
+          "expect": true,
+          "w": 2
+        }
+      },
+      "structureIds": {
+        "right": [
+          "corrugator_supercilii_right"
+        ],
+        "left": [
+          "corrugator_supercilii_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "orbicularis_oculi",
+      "name": "Orbicularis oculi",
+      "subRegion": "around_eye",
+      "depth": "superficial",
+      "action": "Table 11.3: Closes eyelids. Body text: a circular muscle that closes the eye.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Headache (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": true,
+      "routeToDoctor": true,
+      "visceralReason": "Headache can come from the brain, its blood vessels or the eyes, and the NHS gives 999, 111 and urgent-GP signs for it (headaches page). Pain at the temple or scalp, or jaw pain when eating, can also be temporal arteritis, which can lead to stroke or blindness if not treated quickly (NHS temporal arteritis and TMD pages). Self-tests cannot tell these causes apart from muscle pain, so these muscles are routed to a doctor instead of being narrowed as muscular.",
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "no",
+        "Q_HJ_TEMPLE": "no",
+        "Q_HJ_UNDER": "no",
+        "Q_HJ_FOREHEAD": "yes",
+        "Q_HJ_BACK": "no",
+        "Q_HJ_CLENCH": "no",
+        "Q_HJ_OPEN": "no",
+        "Q_HJ_SIDE": "no",
+        "Q_HJ_SWALLOW": "no",
+        "Q_HJ_TONGUE": "no",
+        "Q_HJ_RAISE": "no",
+        "Q_HJ_FROWN": "no"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": false,
+          "w": 1
+        },
+        "open_wide": {
+          "expect": false,
+          "w": 1
+        },
+        "jaw_side_to_side": {
+          "expect": false,
+          "w": 1
+        },
+        "tongue_press": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_brows": {
+          "expect": false,
+          "w": 1
+        },
+        "frown": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "orbital_part_of_orbicularis_oculi_right",
+          "palpebral_part_of_orbicularis_oculi_right"
+        ],
+        "left": [
+          "orbital_part_of_orbicularis_oculi_left",
+          "palpebral_part_of_orbicularis_oculi_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "occipitalis",
+      "name": "Occipitalis (occipital belly of occipitofrontalis)",
+      "subRegion": "back_of_head",
+      "depth": "superficial",
+      "action": "Figure 11.8 table (image description): to tense and retract the scalp.",
+      "actionSource": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "referralZone": null,
+      "referralZoneSource": "Travell & Simons (referral zone to be entered from the text with the clinician)",
+      "linkedConditions": [
+        "Headache (non-specific)"
+      ],
+      "linkedConditionsSource": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "visceralMimic": true,
+      "routeToDoctor": true,
+      "visceralReason": "Headache can come from the brain, its blood vessels or the eyes, and the NHS gives 999, 111 and urgent-GP signs for it (headaches page). Pain at the temple or scalp, or jaw pain when eating, can also be temporal arteritis, which can lead to stroke or blindness if not treated quickly (NHS temporal arteritis and TMD pages). Self-tests cannot tell these causes apart from muscle pain, so these muscles are routed to a doctor instead of being narrowed as muscular.",
+      "expectedAnswers": {
+        "Q_HJ_CHEEK": "no",
+        "Q_HJ_TEMPLE": "no",
+        "Q_HJ_UNDER": "no",
+        "Q_HJ_FOREHEAD": "no",
+        "Q_HJ_BACK": "yes",
+        "Q_HJ_CLENCH": "no",
+        "Q_HJ_OPEN": "no",
+        "Q_HJ_SIDE": "no",
+        "Q_HJ_SWALLOW": "no",
+        "Q_HJ_TONGUE": "no",
+        "Q_HJ_RAISE": "no",
+        "Q_HJ_FROWN": "no"
+      },
+      "profile": {
+        "clench_teeth": {
+          "expect": false,
+          "w": 1
+        },
+        "open_wide": {
+          "expect": false,
+          "w": 1
+        },
+        "jaw_side_to_side": {
+          "expect": false,
+          "w": 1
+        },
+        "tongue_press": {
+          "expect": false,
+          "w": 1
+        },
+        "raise_brows": {
+          "expect": false,
+          "w": 1
+        },
+        "frown": {
+          "expect": false,
+          "w": 1
+        }
+      },
+      "structureIds": {
+        "right": [
+          "occipitalis_right"
+        ],
+        "left": [
+          "occipitalis_left"
+        ]
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "digastric_geniohyoid_group",
+      "members": [
+        "digastric",
+        "geniohyoid"
+      ],
+      "reason": "Both raise the hyoid bone and depress the mandible (OpenStax) and lie under the chin; no self-test separates them.",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

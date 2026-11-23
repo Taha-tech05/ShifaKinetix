@@ -1,5 +1,6 @@
 // Where to point on the model for a structure type that has no mesh of its own (tendon, bursa, capsule, joint, nerve).
 // The nearest bone or muscle region is highlighted and the screens call it an "approximate area".
+import { regionIdFor } from '../regions/registry';
 import { REGION_MAP, structuresIn } from '../regions/regionMap';
 import type { BodyLayer, Side, SubRegionId } from '../regions/types';
 import type { Category } from './structureBank';
@@ -8,7 +9,7 @@ const ofSide = (side: Side) => Object.entries(REGION_MAP.structures).filter(([, 
 
 /** Structure ids to highlight for a category (right-side or left-side structures, by `side`). Empty for nothing to show. */
 export function approxAreaIds(category: Category, side: Side, sub: SubRegionId | null): string[] {
-  const regionId = `shoulder_${side}`;
+  const regionId = regionIdFor('shoulder', side); // the narrowing data (regions_shoulder.json) is shoulder-only
   switch (category) {
     case 'JOINT_CAPSULE':
       // the joint capsule and ligaments of the shoulder and the AC joint: they have meshes (kept as "muscle" kind in the map)

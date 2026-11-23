@@ -82,7 +82,7 @@ function LiveScreenBody() {
   const savedState = useSession((s) => s.liveState);
   // before the first answer the possible muscles already exist (seeded from the tapped area), so the model is highlighted at once
   const liveState = useMemo(() => savedState ?? seedLiveState(), [savedState]);
-  const side = sideOfRegion(selection?.regionId);
+  const side = sideOfRegion(selection?.regionId) ?? 'right'; // render-only default: a disabled region never gets here (SafeGuard)
   const steps = useMemo(() => liveSteps(mode ?? 'region'), [mode]);
   const total = totalSteps(mode ?? 'region');
   const questions = useMemo(() => [...structureQuestions(), ...discriminatorQuestions()], [t]);

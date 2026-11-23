@@ -527,3 +527,18 @@ Draft, awaiting clinician review. Demo only. Sign-in only issues the same bearer
 - **Same error for unknown email and wrong password** (`401 BAD_CREDENTIALS`); an unknown email still costs one password check, so timing does not reveal which emails exist. Registering an existing email does say `409 EMAIL_TAKEN` (a demo trade-off).
 - **Lockout:** 5 wrong passwords in a row lock that account for 15 minutes (`429 ACCOUNT_LOCKED`, even for the right password). A correct sign-in resets the count.
 - **Not done:** email verification and password reset (demo scope). Table: `credentials`, migration `0003`.
+
+## Reference text in the doctor report (`evidence`)
+
+Draft, awaiting clinician review. Doctor-only: `GET /intakes/{id}/doctor-report` gains an `evidence` field; the patient report never has it.
+
+```
+"evidence": {"label": "...", "attribution": ["StatPearls ... CC BY-NC-ND 4.0 ..."],
+             "items": [{"conditionId": "...", "passages": [{"chunkId", "title", "source", "quote"}]}]}
+```
+
+- **Code only, no model.** For each of the first 3 ranked conditions, the server searches the StatPearls chunks of the intake's own region (`shoulder_right_top` -> `shoulder`) and copies one sentence word for word. The write-up model never sees or changes it.
+- **Every quote is checked** by `retrieval.check_citations` against the chunk it came from; one that does not hold is dropped, not shown.
+- **The ranking is untouched.** Evidence follows the ranking's order and never changes it or the write-up (a test compares the whole report with and without it).
+- **No corpus, no problem:** with `RAG_CHUNKS_PATH` unset, `evidence.items` is `[]`. When the gate is not SAFE, `evidence` is `null`, like the rest of the downstream output.
+- The credit line (CC BY-NC-ND: credit the source, quote, never reword) travels with the text and must be shown wherever it is shown.

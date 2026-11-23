@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "neck-1",
+  "region": "neck",
+  "label": "draft, awaiting clinician review",
+  "policySource": "docs/gate-contract.md",
+  "note": "Same policy as gate_rules.json. NHS meningitis 999 signs are EMERGENCY; the Canadian C-Spine Rule high-risk factors and the rotation step after an injury are URGENT; meningitis signs alone are worth 2 and see-a-GP signs 1. All points need clinician sign-off.",
+  "levels": {
+    "SOON": 2,
+    "URGENT": 4
+  },
+  "rules": [
+    {
+      "ruleId": "E_chest",
+      "description": "Chest pain or pressure: call emergency help now.",
+      "all": [
+        {
+          "questionId": "chest",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_breathing",
+      "description": "Struggling to breathe: call emergency help now.",
+      "all": [
+        {
+          "questionId": "breathing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_stiff_neck_light",
+      "description": "Stiff neck and bright light hurts the eyes: call emergency help now.",
+      "all": [
+        {
+          "questionId": "light",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_rash",
+      "description": "A rash that does not fade under a glass: call emergency help now.",
+      "all": [
+        {
+          "questionId": "rash",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_confused",
+      "description": "Confused, slurred speech or very sleepy: call emergency help now.",
+      "all": [
+        {
+          "questionId": "confused",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_fever_headache",
+      "description": "Fever or shivers with a very painful headache: call emergency help now.",
+      "all": [
+        {
+          "questionId": "fever",
+          "equals": true
+        },
+        {
+          "questionId": "headache",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_ccr_age",
+      "description": "Neck injury at age 65 or older: see a doctor today (Canadian C-Spine Rule).",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "age65",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_ccr_mechanism",
+      "description": "Neck injury from a dangerous accident: see a doctor today (Canadian C-Spine Rule).",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "dangerous_mechanism",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_ccr_tingling",
+      "description": "Tingling in the arms or legs after a neck injury: see a doctor today (Canadian C-Spine Rule).",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "limb_tingling",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_ccr_rotation",
+      "description": "Cannot turn the head halfway each way after an injury: see a doctor today (Canadian C-Spine Rule).",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "injury"
+        },
+        {
+          "questionId": "cannot_turn",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_fever",
+      "description": "A very high temperature, or feeling hot, cold or shivery.",
+      "all": [
+        {
+          "questionId": "fever",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_headache",
+      "description": "A very painful headache.",
+      "all": [
+        {
+          "questionId": "headache",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_arm_signs",
+      "description": "Pins and needles or a cold arm.",
+      "all": [
+        {
+          "questionId": "arm_signs",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/neck-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_painkillers_failed",
+      "description": "Painkillers have not helped.",
+      "all": [
+        {
+          "questionId": "painkillers_failed",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/neck-pain/",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

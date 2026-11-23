@@ -7,8 +7,9 @@ Every corpus has a role:
   eval_only  - test set only, must never be retrieved or shown as evidence
   prior      - tie-breaking numbers only, never evidence for a diagnosis
 
-A corpus whose licence is not confirmed is disabled until someone changes
-`licence_confirmed` here, in a reviewed PR.
+A corpus is disabled until it has EITHER a confirmed licence (`licence_confirmed`) OR a written team decision
+(`team_approval`) naming who decided what it may be used for. Both are changed here, in a reviewed PR. A team
+decision is not a licence: it never sets `licence_confirmed`.
 """
 
 from dataclasses import dataclass
@@ -25,10 +26,11 @@ class Source:
     licence_confirmed: bool
     citation: str
     notes: str = ""
+    team_approval: str = ""  # who decided, when, and the limits, for a source with no licence of its own
 
     @property
     def enabled(self) -> bool:
-        return self.licence_confirmed
+        return self.licence_confirmed or bool(self.team_approval.strip())
 
 
 SOURCES: dict[str, Source] = {
@@ -56,10 +58,15 @@ SOURCES: dict[str, Source] = {
     "textbooks": Source(
         key="textbooks",
         role="retrieval",
-        licence="Unknown (MedRAG/textbooks has no licence field; books are commercial)",
+        licence="None stated (MedRAG/textbooks has no licence field; the books are copyrighted commercial texts)",
         licence_confirmed=False,
+        team_approval=(
+            "Team decision 2026-11-23 (Saud, for the team): used for the university FYP demo only, non-commercial, "
+            "on local machines. The chunk files are never committed or redistributed. The dataset states no licence, "
+            "so this is NOT a confirmed licence: ask the supervisor before any use beyond the demo."
+        ),
         citation="MedRAG/textbooks (Xiong et al. 2024), 18 medical textbooks",
-        notes="General medicine, not MSK-specific. Filter to MSK chapters if ever enabled.",
+        notes="General medicine, not MSK-specific: always filtered to MSK and the region before use. Quote it verbatim with its citation.",
     ),
     "ddxplus": Source(
         key="ddxplus",

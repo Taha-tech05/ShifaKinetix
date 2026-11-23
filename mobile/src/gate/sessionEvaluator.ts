@@ -1,5 +1,6 @@
 import type { Answer, GateOutput } from './evaluate';
 import { evaluateSessionGate, MOVEMENT_CONTEXT } from './sessionAdapter';
+import { gateRegion } from './region';
 import { useSession } from '../store/session';
 import type { MovementResult } from '../store/session';
 
@@ -13,5 +14,6 @@ export function withMovementUncertainty(answers: Answer[], movements: MovementRe
 }
 
 export function evaluateStoredSessionGate(answers: Answer[]): GateOutput {
-  return evaluateSessionGate(withMovementUncertainty(answers, useSession.getState().movementResults));
+  const state = useSession.getState();
+  return evaluateSessionGate(withMovementUncertainty(answers, state.movementResults), gateRegion(state.selection?.regionId));
 }

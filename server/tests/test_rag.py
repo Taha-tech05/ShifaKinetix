@@ -21,9 +21,30 @@ def _enable(monkeypatch, key):
 
 # --- licence and role rules ---
 
-def test_unconfirmed_corpora_are_disabled_by_default():
+def _unreviewed(monkeypatch):
+    """A source with neither a confirmed licence nor a team decision."""
+    monkeypatch.setitem(sources.SOURCES, "unreviewed", sources.Source(
+        key="unreviewed", role="retrieval", licence="unknown", licence_confirmed=False, citation="x"))
+
+
+def test_a_corpus_with_no_licence_and_no_team_decision_is_disabled(monkeypatch):
+    _unreviewed(monkeypatch)
     with pytest.raises(SourceNotAllowed):
-        require("textbooks", "retrieval")  # licence still unknown
+        require("unreviewed", "retrieval")
+
+
+def test_textbooks_are_enabled_by_a_team_decision_that_is_not_a_licence():
+    src = require("textbooks", "retrieval")
+    assert src.licence_confirmed is False, "a team decision must never be recorded as a confirmed licence"
+    assert "Team decision" in src.team_approval and "NOT a confirmed licence" in src.team_approval
+    assert "None stated" in src.licence and "Xiong" in src.citation
+
+
+def test_an_empty_team_approval_does_not_enable_a_source(monkeypatch):
+    monkeypatch.setitem(sources.SOURCES, "blank", sources.Source(
+        key="blank", role="retrieval", licence="unknown", licence_confirmed=False, citation="x", team_approval="   "))
+    with pytest.raises(SourceNotAllowed):
+        require("blank", "retrieval")
 
 
 def test_statpearls_is_enabled_but_its_nc_nd_terms_are_recorded():
@@ -83,11 +104,21 @@ def test_chunk_rejects_bad_overlap():
 
 # --- loaders ---
 
-def test_medrag_loader_blocked_until_licence_confirmed(tmp_path):
+def test_medrag_loader_blocked_for_a_source_that_is_not_enabled(tmp_path, monkeypatch):
+    _unreviewed(monkeypatch)
     f = tmp_path / "t.jsonl"
     f.write_text(json.dumps({"id": "1", "title": "t", "content": "frozen shoulder"}))
     with pytest.raises(SourceNotAllowed):
-        list(load_medrag_jsonl(f, "textbooks"))
+        list(load_medrag_jsonl(f, "unreviewed"))
+
+
+def test_the_textbooks_loader_keeps_only_msk_shoulder_chunks(tmp_path):
+    f = tmp_path / "tb.jsonl"
+    rows = [{"id": "Anatomy_Gray_1", "title": "Shoulder", "content": "The supraspinatus tendon passes under the acromion."},
+            {"id": "Path_Robbins_9", "title": "Malaria", "content": "Plasmodium infects red cells and causes fever."}]
+    f.write_text(chr(10).join(json.dumps(r) for r in rows), encoding="utf-8")
+    kept = list(load_medrag_jsonl(f, "textbooks"))
+    assert [c.chunk_id for c in kept] == ["textbooks:Anatomy_Gray_1:0"] and kept[0].source == "textbooks"
 
 
 def test_medrag_loader_keeps_only_shoulder_chunks(tmp_path, monkeypatch):

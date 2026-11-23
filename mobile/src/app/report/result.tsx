@@ -147,7 +147,7 @@ function ResultBody() {
   const candidates = state?.candidates ?? [];
   const categoryResult = state?.outcome === 'category' ? state.categoryResult : null;
   const approxCategory = categoryResult && categoryResult !== 'UNCLEAR' ? (categoryResult as Category) : null;
-  const sideNow = sideOfRegion(sel?.regionId);
+  const sideNow = sideOfRegion(sel?.regionId) ?? 'right'; // render-only default: a disabled region never gets here (SafeGuard)
   const ids = useMemo(
     () => (approxCategory ? approxAreaIds(approxCategory, sideNow, sel?.subRegionId ?? null) : candidates.map((c) => c.muscleId)),
     [state], // eslint-disable-line react-hooks/exhaustive-deps
@@ -155,7 +155,7 @@ function ResultBody() {
   const categoryName = useCategoryName();
   const leadCategories = (state?.structure.categories ?? []).filter((c) => c.strength > 0).filter((c) => (approxCategory ? c.category === approxCategory : categoryResult === 'UNCLEAR' ? true : c.category === state?.structure.leader));
   const where = sel ? regionLabel(sel.regionId, sel.subRegionId) : null;
-  const side = sideOfRegion(sel?.regionId);
+  const side = sideOfRegion(sel?.regionId) ?? 'right';
   const behind = sel?.subRegionId === 'back' || sel?.subRegionId === 'scapular';
   const doctor = suggestDoctorLive(state);
   // the same full-screen body as every other step of the flow (report/_layout draws it); this screen only says what to show on it

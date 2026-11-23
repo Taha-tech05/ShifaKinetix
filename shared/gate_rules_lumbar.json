@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "lumbar-1",
+  "region": "lumbar",
+  "label": "draft, awaiting clinician review",
+  "policySource": "docs/gate-contract.md",
+  "note": "Same policy as gate_rules.json: a 'level' rule is a hard stop; 'points' add to the score; SOON at 2, URGENT at 4. Each NHS urgent (111) sign alone is worth SOON; each see-a-GP sign is worth 1, so two give SOON. All points need clinician sign-off.",
+  "levels": {
+    "SOON": 2,
+    "URGENT": 4
+  },
+  "rules": [
+    {
+      "ruleId": "E_chest",
+      "description": "Chest pain or pressure: call emergency help now.",
+      "all": [
+        {
+          "questionId": "chest",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_breathing",
+      "description": "Struggling to breathe: call emergency help now.",
+      "all": [
+        {
+          "questionId": "breathing",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_serious_accident",
+      "description": "Back pain after a serious accident: call emergency help now.",
+      "all": [
+        {
+          "questionId": "onset",
+          "equals": "serious_accident"
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_bladder_bowel",
+      "description": "New bladder or bowel change with back pain: call emergency help now.",
+      "all": [
+        {
+          "questionId": "bladder_bowel",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_both_legs",
+      "description": "Pain, tingling, weakness or numbness in both legs: call emergency help now.",
+      "all": [
+        {
+          "questionId": "both_legs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_saddle",
+      "description": "Loss of feeling around the genitals or anus: call emergency help now.",
+      "all": [
+        {
+          "questionId": "saddle",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_sexual",
+      "description": "New change in sexual function with back pain: call emergency help now.",
+      "all": [
+        {
+          "questionId": "sexual",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_leg_weakness",
+      "description": "Severe leg weakness or an ankle not moving properly when walking: call emergency help now.",
+      "all": [
+        {
+          "questionId": "leg_weakness",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_worsening",
+      "description": "Severe pain that started suddenly or is getting worse quickly.",
+      "all": [
+        {
+          "questionId": "worsening",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_fever",
+      "description": "Feeling hot, cold, shivery or generally unwell.",
+      "all": [
+        {
+          "questionId": "fever",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_pain_very_bad",
+      "description": "Very bad pain (8 to 10 out of 10).",
+      "all": [
+        {
+          "questionId": "pain_score",
+          "atLeast": 8
+        }
+      ],
+      "points": 2,
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_pain_moderate",
+      "description": "Strong pain (6 or 7 out of 10).",
+      "all": [
+        {
+          "questionId": "pain_score",
+          "atLeast": 6,
+          "below": 8
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_weight_loss",
+      "description": "Weight loss without trying.",
+      "all": [
+        {
+          "questionId": "weight_loss",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_night",
+      "description": "Pain that does not improve with rest or is worse at night.",
+      "all": [
+        {
+          "questionId": "night",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_cough",
+      "description": "Pain worse when sneezing, coughing or pooing.",
+      "all": [
+        {
+          "questionId": "cough",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_lump",
+      "description": "A lump or swelling in the back, or a change of shape.",
+      "all": [
+        {
+          "questionId": "lump",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_upper_back",
+      "description": "Pain mostly in the upper back, between the shoulders.",
+      "all": [
+        {
+          "questionId": "location",
+          "equals": "upper"
+        }
+      ],
+      "points": 1,
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_history_serious",
+      "description": "A history of cancer, HIV, TB or inflammatory arthritis with new back pain.",
+      "all": [
+        {
+          "questionId": "history_serious",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_sweats_appetite",
+      "description": "Night sweats or loss of appetite with back pain.",
+      "all": [
+        {
+          "questionId": "sweats_appetite",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}
