@@ -18,6 +18,7 @@ from app import db
 from app.audit import build_row
 from app.gate import CONTENT_VERSION, QUESTIONS, is_valid_answer
 from app.narrowing import MOVEMENTS
+from app.pain_zones import ZONE_LABELS, clean_location
 from app.session_gate import (
     CANONICAL_IDS,
     COMPLETED_MOVEMENT_STATES,
@@ -268,6 +269,7 @@ def usable_movements(movements: Any) -> tuple[list[dict[str, Any]], list[str]]:
             **({k: v for k, v in flags.items()} if complete else {"painful": False, "weak": False, "unableToDo": False}),
             "measuredAngle": angle if isinstance(angle, (int, float)) and not isinstance(angle, bool) else None,
             "state": "answered" if complete else "unknown",
+            **clean_location(m),  # optional pain location; dropped if malformed, never a safety input
         })
     return usable, ignored
 
@@ -306,5 +308,7 @@ def facts(answers: Any, context: dict[str, Any]) -> list[dict[str, str]]:
             value = ", ".join(found) or "no pain, weakness or inability reported"
             if isinstance(m.get("measuredAngle"), (int, float)) and not isinstance(m.get("measuredAngle"), bool):
                 value += f"; measured angle {m['measuredAngle']}"
+            if (where := clean_location(m).get("painZones")):
+                value += "; pain location: " + ", ".join(ZONE_LABELS[z] for z in where)
         out.append({"label": f"Movement {m.get('movementId')}", "value": value})
     return out

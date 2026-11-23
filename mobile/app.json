@@ -24,7 +24,9 @@
     "plugins": [
       "expo-router",
       "expo-asset",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-status-bar",
+      "expo-font"
     ],
     "scheme": "shifakinetix"
   }

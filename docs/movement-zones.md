@@ -1,5 +1,7 @@
 # Mode B movement zones (knee, ankle, lumbar)
 
+Updated after Saud chose option 2: one source for "where a muscle hurts" (`shared/muscle_pain_zones.json`), one closed zone list per region.
+
 Draft by Person A, awaiting clinician review. Nothing here is doctor-validated. No change to `src/gate`, the gate rules or the frozen answer format.
 
 ## What was added
@@ -9,7 +11,8 @@ In `shared/narrowing_knee.json`, `narrowing_ankle.json` and `narrowing_lumbar.js
 | Field | Where | Meaning |
 | --- | --- | --- |
 | `painZones` | each movement | The 4 to 6 zone chips offered after "Pain": `{id, label, source}`. Ids look like `knee.front_thigh`. Knee and lumbar movements include `<region>.spreads` ("It spreads or travels ..."), so a pain that travels can be recorded. The last one is always `<region>.elsewhere`. |
-| `expectedZones` and `expectedZonesSource` | each muscle (`expectedZonesSource`), and each `profile` entry (`expectedZones`) | Zone ids where that muscle is expected to hurt in that movement. Empty when the movement does not expect pain. Always a subset of that movement's `painZones`, and never `spreads` or `elsewhere`. |
+| `pain_zones_<region>.json` (new, `shared/`) | one per region | The closed list of every zone id the region can offer (`id`, `label`, `source`), same shape as `pain_zones_shoulder.json`. The server drops any id not in it. `maxZones` is 6 (the shoulder's is 5) because a knee movement offers up to 6 chips. |
+| `regions` in `muscle_pain_zones.json` (new) | one section per region | Which muscle hurts where: `muscles: {muscleId: [zone ids]}`, with a `zoneList` pointer and a source. Replaces the earlier per-movement `expectedZones`, which are removed from the narrowing files. Never contains `spreads` or `elsewhere`. The shoulder's top-level `muscles` is untouched (still empty). |
 | `selfPerform` | each movement | `proposal` (`safe_seated`, `safe_with_support` or `doctor_to_confirm`), the `safetyNote` text to show, and the `reason`. |
 | `nerveTests[].painZones` and `selfPerform` | lumbar straight leg raise | Zones `slr_low_back`, `slr_buttock`, `slr_back_thigh`, `slr_below_knee`, `slr_foot`, `slr_elsewhere`. Proposal `doctor_to_confirm`. |
 
@@ -30,9 +33,11 @@ Rules for the app (from Taha's request and `CLAUDE.md`):
 
 ## Sources and compatibility
 
-Every zone and every muscle's expected zones carries the source `unsourced, doctor to confirm`. We found no free per-muscle pain-location source (Travell and Simons is not free; the same gap as the empty `referralZone` fields). When the doctor, or an MMT or EMG paper, confirms a zone, replace that source text with the citation.
+Every zone and every muscle's typical zones carries the source `unsourced, doctor to confirm`. We found no free per-muscle pain-location source (Travell and Simons is not free; the same gap as the empty `referralZone` fields). When the doctor, or an MMT or EMG paper, confirms a zone, replace that source text with the citation.
 
-All new fields are optional. No code reads the region narrowing files today (the Python and mobile loaders read only the shoulder, bank and config files), and `scripts/check_gate_parity.py` reads only the gate files, so they are ignored until the format is agreed. `server/tests/test_movement_zones.py` also checks that removing every new field gives back the original file. Saud, please confirm this on your side.
+The narrowing-file fields are optional, and the scorer reads only `muscle_pain_zones.json` and the zone lists. Before the single-source change, no code read the region narrowing files today (the Python and mobile loaders read only the shoulder, bank and config files), and `scripts/check_gate_parity.py` reads only the gate files, so they were ignored. `server/tests/test_movement_zones.py` also checks that removing every new field gives back the original file, that every offered zone is in the closed list with the same label, that every muscle in `regions` exists in its narrowing file, and that the bonus cap stays below `clusterMargin`.
+
+Saud's agreement (PR #29 thread): `muscle_pain_zones.json` is the single source, one section per region; region-prefixed ids for the new regions, the shoulder keeps its ids; `painZonesState` gets a third value `not_asked`, which works exactly like `unknown` (scores nothing, never lowers a muscle). Step 0.02 and cap 0.05 stay. Saud updates the scorer to load a closed list per region after Zaid and Taha agree the ids.
 
 ## Questions for the doctor
 
@@ -51,6 +56,7 @@ The zone answer, `source`, `rawText` and the weakness answer (if approved) are o
 
 ## For Taha
 
+- Zone ids are in `shared/pain_zones_<region>.json` (please check them against the 3D model, as you do for the shoulder list).
 - Read `painZones` per movement for the chips and `selfPerform.safetyNote` for the note. Both are draft.
 - The ids are placeholders until the clinician has seen them.
 - The answer format for a zone answer ("which zones") is not agreed. Please do not store it in the frozen answer format yet; hold it in the UI until Zaid, Taha and Saud agree one format together with `source` and `rawText`.

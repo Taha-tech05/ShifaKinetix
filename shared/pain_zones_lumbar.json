@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "label": "draft, awaiting clinician review",
+  "region": "lumbar",
+  "note": "Closed list of pain zone ids for this region (the server drops any id not here). Ids start with the region name so they never clash with the shoulder's ids. 'spreads' and 'elsewhere' are real chips but are never a muscle's typical zone. Taha confirms the ids against the 3D model. Person A proposal; draft, awaiting clinician review. Demo only, not for real patients.",
+  "source": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+  "maxZones": 6,
+  "zones": [
+    {
+      "id": "lumbar.low_back_centre",
+      "label": "Low back, in the middle",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.low_back_side",
+      "label": "Low back, on the painful side",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.buttock",
+      "label": "Buttock",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.back_thigh",
+      "label": "Back of the thigh",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.spreads",
+      "label": "It spreads or travels down the leg",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.elsewhere",
+      "label": "Somewhere else",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.outer_hip",
+      "label": "Outer hip",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.groin_front_hip",
+      "label": "Groin or front of the hip",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.front_thigh",
+      "label": "Front of the thigh",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.slr_low_back",
+      "label": "Low back",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.slr_back_thigh",
+      "label": "Back of the thigh",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.slr_below_knee",
+      "label": "Below the knee",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.slr_foot",
+      "label": "Foot or toes",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.slr_spreads",
+      "label": "It spreads or travels down the leg",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "lumbar.slr_elsewhere",
+      "label": "Somewhere else",
+      "source": "unsourced, doctor to confirm"
+    }
+  ]
+}

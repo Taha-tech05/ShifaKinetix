@@ -1,0 +1,130 @@
+"""Patient chat: one message in, one safe reply out. Draft, awaiting clinician review.
+
+For every patient message, in this order:
+
+  1. store the message (append-only);
+  2. run the phrase detector BEFORE any model; a hit is saved as a real canonical danger answer
+     through the same answer store as the app's own answers (never as a "no");
+  3. if the thread is already escalated: record the evidence and re-run the gate (audited), but
+     generate NOTHING new: a fixed notice only. No agent, no model, no suggestions;
+  4. otherwise run the supervisor agent. Its gate runs first and again after every tool, and every
+     gate run is written to the audit log;
+  5. a RED_FLAG escalates the thread once: fixed referral text, an AI draft for the doctor, and the
+     whole history is kept.
+
+Replies are fixed sentences or the question bank's own wording, then passed through the patient text
+filter. The language model (if one is configured) can only pick the next tool; it never writes a reply.
+"""
+
+from typing import Any
+
+from sqlalchemy import Connection
+
+from app import phrase_detector, store, threads
+from app.agent import build_agent, run_turn
+from app.gate import CONTENT_VERSION, QUESTIONS, is_valid_answer
+from app.report import REFERRAL, UNCLEAR
+from app.text_filter import safe_patient_text
+
+MAX_TEXT = phrase_detector.MAX_TEXT
+NOTICE = (
+    "A doctor has been asked to look at your messages. Please wait for their reply, "
+    "and seek urgent care if you feel worse."
+)
+NOTED = "Thank you, I have noted that. Please continue in the app, and talk to a doctor if you are worried."
+NEXT_MOVEMENT = "Next, please try the guided movement shown in the app. Move only as far as comfortable. Stop if pain is sharp or severe."
+_WORDING = {q["questionId"]: q for q in QUESTIONS}
+
+
+def _reply_text(state: dict[str, Any]) -> str:
+    """The patient-visible reply for what the agent says should happen next. Always fixed text."""
+    pending = state.get("pending") or {}
+    action = pending.get("action")
+    if action == "ask_question":
+        question = _WORDING[pending["questionId"]]
+        return (question.get("clarification") if pending.get("clarification") else None) or question["wording"]
+    if action == "ask_movement":
+        return NEXT_MOVEMENT
+    if action == "unclear":
+        return UNCLEAR
+    if action == "show_report":
+        patient = state["report"]["patient"]
+        muscles = ", ".join(m.replace("_", " ") for m in patient["musclesThatMayBeInvolved"])
+        return f"{patient['guidance']} Muscles that may be involved: {muscles}." if muscles else patient["guidance"]
+    return NOTED
+
+
+def _save_detected_answers(c: Connection, intake_id: str, message_id: int, hits: list[phrase_detector.Hit]) -> list[str]:
+    """Save each detected danger as a canonical answer. Returns the question ids written."""
+    written = []
+    for hit in hits:
+        answer = {"questionId": hit.question_id, "type": _WORDING[hit.question_id]["type"],
+                  "value": hit.value, "state": "answered"}
+        if not is_valid_answer(answer):  # cannot happen for a validated phrase file; never write a bad answer
+            continue
+        store.add_answer_event(c, {
+            "idempotencyKey": f"chat-{intake_id}-{message_id}-{hit.question_id}",
+            "intakeId": intake_id, "contentVersion": CONTENT_VERSION, "answer": answer,
+        })
+        written.append(hit.question_id)
+    return written
+
+
+def _escalate(c: Connection, intake_id: str, thread: dict[str, Any], gate: dict[str, Any], message_id: int,
+              hits: list[phrase_detector.Hit]) -> str:
+    """Escalate once: mark the thread and make the AI draft for the doctor. History is never touched."""
+    trigger = {"messageId": message_id, "detected": [h.question_id for h in hits]}
+    reason = {"verdict": gate["verdict"], "level": gate.get("level"),
+              "firedRules": [r["ruleId"] for r in gate["firedRules"]], "trigger": trigger}
+    if threads.escalate(c, intake_id, reason):
+        soap, reply = threads.build_soap(c, intake_id, threads.get_thread(c, intake_id))  # type: ignore[arg-type]
+        threads.add_draft(c, intake_id, "ai", "draft", soap, reply)
+    return REFERRAL
+
+
+def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text: str, lang: str | None = None) -> dict[str, Any]:
+    thread = threads.ensure_thread(c, intake_id, patient_id)
+    message_id = threads.add_message(c, intake_id, "patient", "message", text, {"lang": lang} if lang else {})
+    hits = phrase_detector.detect(text)
+    written = _save_detected_answers(c, intake_id, message_id, hits)
+
+    if thread["status"] != threads.OPEN:  # escalated: evidence and audit continue, new AI content does not
+        gate = store.run_gate(c, intake_id, "chat_message_after_escalation")
+        reply = NOTICE
+        threads.add_message(c, intake_id, "assistant", "notice", reply, {"gate": gate["verdict"]})
+        return _result(thread["status"], reply, "notice", gate, None, written)
+
+    answers, movements = store.gate_inputs(c, intake_id)
+    state: dict[str, Any] | None = None
+    if answers is not None:
+        try:
+            agent = build_agent(store.DbAuditLog(c, "chat_message"))
+            state = run_turn(agent, intake_id, answers, movements, store.current_context(c, intake_id).get("regionId"),
+                             message=text, reviewed=store.reviewed_followups(c, intake_id))
+        except (ValueError, TypeError):
+            state = None  # malformed movement results: fail closed below
+    if state is None:
+        gate = store.run_gate(c, intake_id, "chat_message")  # malformed stored data fails closed to RED_FLAG
+        state = {"gate": gate, "pending": {"action": "escalate"}}
+
+    gate = state["gate"]
+    if (state.get("pending") or {}).get("action") == "escalate":
+        reply = safe_patient_text(_escalate(c, intake_id, thread, gate, message_id, hits))
+        threads.add_message(c, intake_id, "assistant", "escalation", reply, {"gate": gate["verdict"]})
+        return _result(threads.ESCALATED, reply, "escalation", gate, state.get("pending"), written)
+
+    reply = safe_patient_text(_reply_text(state))
+    threads.add_message(c, intake_id, "assistant", "message", reply, {"gate": gate["verdict"]})
+    return _result(threads.OPEN, reply, "message", gate, state.get("pending"), written)
+
+
+def _result(status: str, reply: str, kind: str, gate: dict[str, Any], pending: dict[str, Any] | None,
+            detected: list[str]) -> dict[str, Any]:
+    return {
+        "threadStatus": status,
+        "escalated": status != threads.OPEN,
+        "reply": {"text": reply, "kind": kind},
+        "gate": {"verdict": gate["verdict"], "level": gate.get("level")},
+        "next": pending,
+        "detected": detected,
+    }

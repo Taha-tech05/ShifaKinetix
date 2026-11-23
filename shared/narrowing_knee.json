@@ -533,39 +533,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.front_thigh",
-            "knee.knee_front"
-          ]
+          "w": 2
         },
         "seated_heel_pull": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sit_to_stand": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.front_thigh",
-            "knee.knee_front"
-          ]
+          "w": 2
         },
         "calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_in": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_out": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -577,8 +565,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "vastus_lateralis",
@@ -612,39 +599,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.knee_front",
-            "knee.outer_thigh"
-          ]
+          "w": 2
         },
         "seated_heel_pull": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sit_to_stand": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.knee_front",
-            "knee.outer_thigh"
-          ]
+          "w": 2
         },
         "calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_in": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_out": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -656,8 +631,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "vastus_medialis",
@@ -691,39 +665,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.inner_thigh",
-            "knee.knee_front"
-          ]
+          "w": 2
         },
         "seated_heel_pull": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sit_to_stand": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.inner_thigh",
-            "knee.knee_front"
-          ]
+          "w": 2
         },
         "calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_in": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_out": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -735,8 +697,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "vastus_intermedius",
@@ -770,37 +731,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.front_thigh"
-          ]
+          "w": 2
         },
         "seated_heel_pull": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sit_to_stand": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.front_thigh"
-          ]
+          "w": 2
         },
         "calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_in": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_out": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -812,8 +763,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "biceps_femoris",
@@ -846,39 +796,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_heel_pull": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.back_thigh"
-          ]
+          "w": 2
         },
         "sit_to_stand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_in": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_out": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.back_thigh",
-            "knee.knee_outer",
-            "knee.outer_thigh"
-          ]
+          "w": 2
         }
       },
       "structureIds": {
@@ -892,8 +830,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "semitendinosus",
@@ -926,40 +863,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_heel_pull": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.back_thigh",
-            "knee.inner_thigh"
-          ]
+          "w": 2
         },
         "sit_to_stand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_in": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.back_thigh",
-            "knee.inner_thigh",
-            "knee.knee_inner"
-          ]
+          "w": 2
         },
         "seated_turn_out": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -971,8 +895,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "semimembranosus",
@@ -1005,40 +928,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_heel_pull": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.back_thigh",
-            "knee.inner_thigh"
-          ]
+          "w": 2
         },
         "sit_to_stand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_in": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.back_thigh",
-            "knee.inner_thigh",
-            "knee.knee_inner"
-          ]
+          "w": 2
         },
         "seated_turn_out": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -1050,8 +960,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "sartorius",
@@ -1084,35 +993,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_heel_pull": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.inner_thigh"
-          ]
+          "w": 2
         },
         "sit_to_stand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_in": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_out": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -1124,8 +1025,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "gracilis",
@@ -1158,35 +1058,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_heel_pull": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.inner_thigh"
-          ]
+          "w": 2
         },
         "sit_to_stand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_in": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_out": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -1198,8 +1090,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "gastrocnemius",
@@ -1232,39 +1123,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_heel_pull": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.calf",
-            "knee.knee_back"
-          ]
+          "w": 2
         },
         "sit_to_stand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.calf",
-            "knee.knee_back"
-          ]
+          "w": 2
         },
         "seated_turn_in": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_out": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -1278,8 +1157,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "popliteus",
@@ -1312,37 +1190,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_heel_pull": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.knee_back"
-          ]
+          "w": 2
         },
         "sit_to_stand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_in": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "knee.knee_back"
-          ]
+          "w": 2
         },
         "seated_turn_out": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -1354,8 +1222,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "tensor_fasciae_latae",
@@ -1388,33 +1255,27 @@
       "profile": {
         "seated_knee_straighten": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_heel_pull": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sit_to_stand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_in": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_turn_out": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -1426,8 +1287,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     }
   ],
   "clusters": [
@@ -1454,5 +1314,5 @@
       "label": "draft, awaiting clinician review"
     }
   ],
-  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). expectedZones: where each muscle is expected to hurt in that movement (expectedZonesSource says where that comes from: so far none). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
+  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). The closed list of all zone ids is shared/pain_zones_<region>.json; which muscle hurts where is shared/muscle_pain_zones.json (regions section). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
 }

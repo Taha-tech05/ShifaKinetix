@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "label": "draft, awaiting clinician review",
+  "note": "Urdu (script) and Roman Urdu wording the patient-facing text filter must block, in the same five categories as the English patterns in server/app/text_filter.py: a drug name or medicine word, a dose, a definite-diagnosis opener, a condition name, injury wording. STARTER LIST for a doctor and a native Urdu speaker to extend and correct. Matching is on normalised whole words (letter variants, diacritics and hidden characters are folded first). Demo only, not for real patients.",
+  "source": "PLACEHOLDER starter list, doctor and native speaker will extend",
+  "drug": [
+    "ایبوپروفین", "آئبوپروفین", "ڈائیکلوفینک", "ڈکلوفینک", "پیراسیٹامول", "پیناڈول", "بروفن",
+    "ڈسپرین", "اسپرین", "ٹرامیڈول", "کوڈین", "مورفین", "پریڈنیسولون", "نیپروکسن",
+    "درد کی گولی", "درد کی گولیاں", "درد کی دوا", "درد کی دوائی", "درد کش", "انجکشن", "ٹیکہ",
+    "dard ki goli", "dard ki golian", "dard ki dawa", "dard ki dawai", "dard kush", "painkiller", "painkillers",
+    "teeka", "injection", "injections"
+  ],
+  "dose_units": [
+    "ملی گرام", "ملی لیٹر", "گرام", "گولی", "گولیاں", "کیپسول", "چمچ",
+    "mg", "mcg", "ml", "goli", "golian", "golia", "capsule", "capsules", "chamach", "chammach", "tablet", "tablets"
+  ],
+  "definite_diagnosis": [
+    "آپ کی تشخیص", "تشخیص ہوئی", "تشخیص ہو چکی", "آپ کو یقینی طور پر", "آپ کو یقیناً", "یہ یقیناً",
+    "aap ki tashkhees", "aapki tashkhees", "tashkhees hui", "aap ko yaqeenan", "aapko yaqeenan", "yeh yaqeenan"
+  ],
+  "condition_name": [
+    "فریکچر", "ہڈی ٹوٹ", "ہڈی ٹوٹی", "ہڈی ٹوٹا", "گٹھیا", "جوڑوں کی سوزش", "جوڑ کی سوزش", "فروزن شولڈر",
+    "ڈسلوکیشن", "ٹینڈونائٹس", "انفیکشن", "دل کا دورہ", "انجائنا",
+    "fracture", "haddi toot", "haddi tooti", "haddi toota", "gathiya", "jorron ki soozish", "jor ki soozish",
+    "frozen shoulder", "dislocation", "tendonitis", "infection", "dil ka daura", "angina"
+  ],
+  "injury_wording": [
+    "زخمی", "پھٹ", "پھٹا", "پھٹی", "ٹوٹ گیا", "ٹوٹ گئی", "ٹوٹا", "ٹوٹی", "نقصان",
+    "zakhmi", "phat", "phata", "phati", "toot gaya", "toot gayi", "toota", "tooti", "nuqsan", "nuksan"
+  ]
+}

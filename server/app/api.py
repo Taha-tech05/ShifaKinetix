@@ -18,7 +18,7 @@ from fastapi import Body, Depends, FastAPI, Header, HTTPException
 from sqlalchemy import Engine
 from sqlalchemy.exc import IntegrityError
 
-from app import db, store
+from app import chat_api, checkin, db, matcher_api, store
 from app.gate import CONTENT_VERSION, is_valid_answer
 from app.narrowing import narrow
 from app.ranking import rank
@@ -262,4 +262,9 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             store.record_doctor_action(c, intake_id, user["id"], "viewed_audit")
             return store.history(c, intake_id)
 
+    chat_api.add_routes(app, engine, patient=patient, doctor=doctor, current_user=current_user,
+                        readable_intake=readable_intake, error=error)
+    matcher_api.add_routes(app, engine, patient=patient, error=error)
+    checkin.add_routes(app, engine, patient=patient, current_user=current_user,
+                       readable_intake=readable_intake, error=error)
     return app

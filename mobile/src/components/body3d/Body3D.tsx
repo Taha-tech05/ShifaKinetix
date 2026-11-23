@@ -17,6 +17,8 @@ import { VIEWER_FOV as FOV } from './viewerSetup';
 
 /** More outlines than this is too many extra meshes for a phone; the fill highlight still shows. */
 const MAX_OUTLINES = 60;
+/** Share of the zone tint blended into the original colours: translucent, the muscle shading still shows through. */
+const TINT_MIX = 0.55;
 
 type Control = {
   yaw: number;
@@ -24,6 +26,9 @@ type Control = {
   distance: number;
   baseDistance: number;
   tap: { x: number; y: number } | null;
+  /** 0 = whole body, 1 = fully on the focus point; eases. */
+  focusAmt: number;
+  lastFocus: BodyFocus | null;
 };
 
 /** What a tap did: a shoulder selection, a tap on another body area (full project), or nothing. */
@@ -36,7 +41,21 @@ export interface ProjectedPoint {
   facing: number;
 }
 
+/** Where the camera looks: the point glides to the middle of the free area and the view zooms in. Null/undefined = the whole body. */
+export interface BodyFocus {
+  /** Model-space point to centre. */
+  point: Point3D;
+  /** 1 = the whole-body distance, 2 = twice as close. */
+  zoom: number;
+  /** Turn the body to this angle (radians) when the focus is set; the patient can turn it again afterwards. */
+  yaw?: number;
+}
+
 export interface Body3DProps {
+  focus?: BodyFocus | null;
+  /** Model-space points to mark with a soft patch (the spots the patient pointed at), drawn on top of the body. */
+  markers?: Point3D[];
+  markerColor?: string;
   /** Pixels at the bottom of the canvas that something (the chat sheet) covers: the whole body is framed in the rest, see framing.ts. */
   frameInset?: number;
   /** A model-space point to follow on screen (the tapped point). With onProject, called about 30 times a second, never through React state. */
@@ -50,6 +69,9 @@ export interface Body3DProps {
   sex?: BodySex;
   /** Mesh names to show highlighted (cyan fill and outline). */
   highlightNames?: string[];
+  /** Mesh names of a zone to shade with ONE uniform translucent tint (tintColor, a hex colour from the theme). No outline meshes, so it is cheap. Cleared when the list is empty or the body unmounts. */
+  tintNames?: string[];
+  tintColor?: string;
   /** Turn the body at the start, in radians. 0 faces the viewer. */
   initialYaw?: number;
   /** Omit for a read-only view (result screen): taps then do nothing. */
@@ -59,7 +81,7 @@ export interface Body3DProps {
 
 type Highlighted = { part: LoadedPack['parts'][number]; index: number; outline: THREE.Mesh | null };
 
-function Scene({ pack, layer, sex, highlightNames, onPick, onFirstFrame, control, anchor, onProject, frameInset = 0 }: Body3DProps & { control: React.MutableRefObject<Control> }) {
+function Scene({ pack, layer, sex, highlightNames, tintNames, tintColor, onPick, onFirstFrame, control, anchor, onProject, frameInset = 0, focus, markers, markerColor }: Body3DProps & { control: React.MutableRefObject<Control> }) {
   const framing = useMemo(() => newFraming(), []);
   const projectTmp = useMemo(() => ({ p: new THREE.Vector3(), cam: new THREE.Vector3() }), []);
   const pivot = useRef<THREE.Group>(null);
@@ -123,6 +145,32 @@ function Scene({ pack, layer, sex, highlightNames, onPick, onFirstFrame, control
   }, [pack, layer, key, meshIndex]);
   useEffect(() => clearHighlight, []);
 
+  // The pointed zone: one uniform translucent tint over every mesh of its sub-regions (reuses the loaded meshes, only recolours vertex ranges)
+  const tinted = useRef<Highlighted[]>([]);
+  const tintKey = `${tintColor ?? ''}|${(tintNames ?? []).join('|')}`;
+  useEffect(() => {
+    for (const h of tinted.current) restoreMesh(h.part, h.index);
+    tinted.current = [];
+    if (!tintNames || tintNames.length === 0 || !tintColor) return; // the colour always comes from the theme
+    const c = new THREE.Color(tintColor); // Color works in linear space, like the vertex colours
+    const tint = { rgb: [c.r, c.g, c.b] as const, mix: TINT_MIX };
+    const next: Highlighted[] = [];
+    for (const n of tintNames) {
+      const e = meshIndex.get(n);
+      if (!e || !e.part.mesh.visible) continue;
+      highlightMesh(e.part, e.index, tint);
+      next.push({ part: e.part, index: e.index, outline: null });
+    }
+    tinted.current = next;
+  }, [pack, layer, tintKey, meshIndex]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(
+    () => () => {
+      for (const h of tinted.current) restoreMesh(h.part, h.index);
+      tinted.current = [];
+    },
+    [],
+  );
+
   // eslint-disable-next-line react-hooks/immutability -- imperative three.js highlight bookkeeping kept in a ref
   useFrame(({ camera, size }, dt) => {
     const c = control.current;
@@ -130,8 +178,26 @@ function Scene({ pack, layer, sex, highlightNames, onPick, onFirstFrame, control
       pivot.current.rotation.y = c.yaw;
       pivot.current.rotation.x = c.pitch;
     }
-    camera.position.set(0, 0, c.distance);
-    camera.lookAt(0, 0, 0);
+    // focus: slide the camera sideways and move it closer, so the focus point sits in the middle of the free area
+    /* eslint-disable react-hooks/immutability -- the camera control is a mutable ref shared with the gesture handler and the frame loop */
+    if (focus) c.lastFocus = focus;
+    c.focusAmt += ((focus ? 1 : 0) - c.focusAmt) * Math.min(1, dt * 6);
+    if (c.focusAmt < 0.001) c.focusAmt = 0;
+    /* eslint-enable react-hooks/immutability */
+    let px = 0;
+    let py = 0;
+    let zoomK = 1;
+    if (c.lastFocus && c.focusAmt > 0 && pivot.current) {
+      const f = c.lastFocus;
+      pivot.current.updateMatrixWorld(true);
+      const w = projectTmp.p.set(f.point.x, f.point.y, f.point.z).sub(fitted.center).multiplyScalar(fitted.scale);
+      pivot.current.localToWorld(w);
+      px = w.x * c.focusAmt;
+      py = w.y * c.focusAmt;
+      zoomK = 1 + (f.zoom - 1) * c.focusAmt;
+    }
+    camera.position.set(px, py, c.distance / zoomK);
+    camera.lookAt(px, py, 0);
     applyFraming(camera as THREE.PerspectiveCamera, size, frameInset, framing, dt);
 
     frames.current++;
@@ -178,10 +244,23 @@ function Scene({ pack, layer, sex, highlightNames, onPick, onFirstFrame, control
     }
   });
 
+  // turn the body to the focus angle once, when the focus is set
+  const focusYaw = focus?.yaw;
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/immutability -- the camera control is a mutable ref shared with the gesture handler and the frame loop
+    if (focusYaw !== undefined) control.current.yaw = focusYaw;
+  }, [focusYaw, control]);
+
   return (
     <group ref={pivot}>
       <group scale={fitted.scale} position={fitted.center.clone().multiplyScalar(-fitted.scale)}>
         <primitive object={pack.root} />
+        {(markers ?? []).map((m, i) => (
+          <mesh key={i} position={[m.x, m.y, m.z]} renderOrder={10}>
+            <sphereGeometry args={[0.016, 16, 12]} />
+            <meshBasicMaterial color={markerColor ?? '#ffffff'} transparent opacity={0.55} depthTest={false} />
+          </mesh>
+        ))}
       </group>
     </group>
   );
@@ -189,7 +268,7 @@ function Scene({ pack, layer, sex, highlightNames, onPick, onFirstFrame, control
 
 /** One finger turns, two fingers zoom, a short still touch is a tap. */
 export function Body3D(props: Body3DProps) {
-  const control = useRef<Control>({ yaw: props.initialYaw ?? 0, pitch: 0, distance: 5, baseDistance: 5, tap: null });
+  const control = useRef<Control>({ yaw: props.initialYaw ?? 0, pitch: 0, distance: 5, baseDistance: 5, tap: null, focusAmt: 0, lastFocus: null });
   const touch = useRef({ x0: 0, y0: 0, t0: 0, moved: 0, lastX: 0, lastY: 0, pinch: 0, multi: false });
 
   const responder = useMemo(

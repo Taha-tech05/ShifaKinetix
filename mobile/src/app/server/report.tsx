@@ -79,7 +79,7 @@ export default function ServerReport() {
           <Problem text={`Report unavailable. ${loaded.message}`} />
           <Card>
             <AppText variant="bodyStrong" color={colors.text}>This is not a result and not a clearance.</AppText>
-            <AppText>If you are unsure about your shoulder, please talk to a doctor.</AppText>
+            <AppText>If you are unsure about your pain, please talk to a doctor.</AppText>
             <Button label="Try again" variant="outline" onPress={() => { setLoaded({ kind: 'loading' }); setAttempt((n) => n + 1); }} />
           </Card>
         </>
@@ -104,7 +104,7 @@ export default function ServerReport() {
             </>
           ) : null}
           {shown.verdict === 'RED_FLAG' ? <Button label="Call 1122" icon="call-outline" onPress={() => Linking.openURL('tel:1122')} style={{ backgroundColor: colors.danger }} /> : null}
-          <AppText variant="secondary" color={colors.muted}>{`${report.banner} Please talk to a doctor about your shoulder.`}</AppText>
+          <AppText variant="secondary" color={colors.muted}>{`${report.banner} Please talk to a doctor about your pain.`}</AppText>
           <Button label="Sync status" variant="outline" onPress={() => router.replace('/server/sync' as never)} />
         </Card>
       ) : null}

@@ -500,39 +500,27 @@
       "profile": {
         "heel_walk": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.ankle_front",
-            "ankle.shin_front"
-          ]
+          "w": 2
         },
         "standing_calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_out_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_in_against_hand": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.inner_ankle",
-            "ankle.shin_front"
-          ]
+          "w": 2
         },
         "toe_curl": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -544,8 +532,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "extensor_digitorum_longus",
@@ -578,36 +565,27 @@
       "profile": {
         "heel_walk": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.shin_front",
-            "ankle.top_of_foot"
-          ]
+          "w": 2
         },
         "standing_calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_out_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_in_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "toe_curl": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -619,8 +597,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "extensor_hallucis_longus",
@@ -653,36 +630,27 @@
       "profile": {
         "heel_walk": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.shin_front",
-            "ankle.top_of_foot"
-          ]
+          "w": 2
         },
         "standing_calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_out_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_in_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "toe_curl": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -694,8 +662,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "tibialis_posterior",
@@ -728,37 +695,27 @@
       "profile": {
         "heel_walk": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "standing_calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.inner_ankle"
-          ]
+          "w": 2
         },
         "seated_calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.inner_ankle"
-          ]
+          "w": 2
         },
         "sole_out_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_in_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "toe_curl": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -770,8 +727,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "flexor_digitorum_longus",
@@ -804,46 +760,27 @@
       "profile": {
         "heel_walk": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "standing_calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.inner_ankle",
-            "ankle.sole_of_foot"
-          ]
+          "w": 2
         },
         "seated_calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.inner_ankle",
-            "ankle.sole_of_foot"
-          ]
+          "w": 2
         },
         "sole_out_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_in_against_hand": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.inner_ankle",
-            "ankle.inner_lower_leg"
-          ]
+          "w": 2
         },
         "toe_curl": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.inner_lower_leg",
-            "ankle.sole_of_foot",
-            "ankle.toes_underside"
-          ]
+          "w": 2
         }
       },
       "structureIds": {
@@ -855,8 +792,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "flexor_hallucis_longus",
@@ -889,37 +825,27 @@
       "profile": {
         "heel_walk": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "standing_calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "seated_calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_out_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_in_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "toe_curl": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.arch_of_foot",
-            "ankle.inner_lower_leg",
-            "ankle.toes_underside"
-          ]
+          "w": 2
         }
       },
       "structureIds": {
@@ -931,8 +857,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "fibularis_longus",
@@ -965,41 +890,27 @@
       "profile": {
         "heel_walk": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "standing_calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.outer_ankle"
-          ]
+          "w": 2
         },
         "seated_calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.outer_ankle"
-          ]
+          "w": 2
         },
         "sole_out_against_hand": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.outer_ankle",
-            "ankle.outer_foot",
-            "ankle.outer_lower_leg"
-          ]
+          "w": 2
         },
         "sole_in_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "toe_curl": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -1011,8 +922,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "fibularis_brevis",
@@ -1045,41 +955,27 @@
       "profile": {
         "heel_walk": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "standing_calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.outer_ankle"
-          ]
+          "w": 2
         },
         "seated_calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.outer_ankle"
-          ]
+          "w": 2
         },
         "sole_out_against_hand": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.outer_ankle",
-            "ankle.outer_foot",
-            "ankle.outer_lower_leg"
-          ]
+          "w": 2
         },
         "sole_in_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "toe_curl": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -1091,8 +987,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "gastrocnemius",
@@ -1125,36 +1020,27 @@
       "profile": {
         "heel_walk": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "standing_calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.achilles",
-            "ankle.calf_back"
-          ]
+          "w": 2
         },
         "seated_calf_raise": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_out_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_in_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "toe_curl": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -1168,8 +1054,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     },
     {
       "id": "soleus",
@@ -1202,39 +1087,27 @@
       "profile": {
         "heel_walk": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "standing_calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.achilles",
-            "ankle.calf_back"
-          ]
+          "w": 2
         },
         "seated_calf_raise": {
           "expect": true,
-          "w": 2,
-          "expectedZones": [
-            "ankle.achilles",
-            "ankle.calf_back"
-          ]
+          "w": 2
         },
         "sole_out_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "sole_in_against_hand": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         },
         "toe_curl": {
           "expect": false,
-          "w": 1,
-          "expectedZones": []
+          "w": 1
         }
       },
       "structureIds": {
@@ -1246,8 +1119,7 @@
         ]
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-      "label": "draft, awaiting clinician review",
-      "expectedZonesSource": "unsourced, doctor to confirm"
+      "label": "draft, awaiting clinician review"
     }
   ],
   "clusters": [
@@ -1262,5 +1134,5 @@
       "label": "draft, awaiting clinician review"
     }
   ],
-  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). expectedZones: where each muscle is expected to hurt in that movement (expectedZonesSource says where that comes from: so far none). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
+  "movementZonesNote": "painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). The closed list of all zone ids is shared/pain_zones_<region>.json; which muscle hurts where is shared/muscle_pain_zones.json (regions section). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review."
 }

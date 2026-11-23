@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { approximatePoint } from '../regions/subregion';
+import { regionIdFor, isRegionEnabled } from '../regions/registry';
 import { SHOULDER_REGIONS, regionLabel, selectionKey } from '../regions/shoulder';
 import type { BodyLayer, BodySelection, BodySex, Side, SubRegionId } from '../regions/types';
 import { useSession } from '../store/session';
@@ -25,7 +26,7 @@ type View3 = 'front' | 'back';
 /** Selection from the figure or list: no real hit point or structure, so the point is approximate. */
 export function fallbackSelection(side: Side, subRegionId: SubRegionId, layer: BodyLayer = 'muscle', sex: BodySex = 'male'): BodySelection {
   return {
-    regionId: `shoulder_${side}`,
+    regionId: regionIdFor('shoulder', side), // this fallback figure and list only know the shoulder; the registry decides if it is offered
     subRegionId,
     point: approximatePoint(side, subRegionId, sex),
     hitStructure: null,
@@ -39,7 +40,7 @@ function RegionList({ highlightedIds, layer, onSelect }: Required<Pick<BodyPicke
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
     <ScrollView contentContainerStyle={styles.list}>
-      {SHOULDER_REGIONS.map((r) => {
+      {SHOULDER_REGIONS.filter((r) => isRegionEnabled(r.regionId)).map((r) => {
         const label = regionLabel(r.regionId, r.subRegionId) ?? r.regionId;
         const highlighted = highlightedIds.includes(selectionKey(r.regionId, r.subRegionId));
         return (
@@ -86,9 +87,9 @@ export function BodyPicker({ highlightedIds = [], layer = 'muscle', onSelect }: 
   // Facing the viewer, the patient's right shoulder is on the viewer's left. Seen from behind it swaps.
   const rightX = view === 'front' ? 22 : 78;
   const hotspots = [
-    { id: selectionKey('shoulder_right', view), x: rightX, y: 22, label: t('body.rightShoulder'), side: 'right' as Side },
-    { id: selectionKey('shoulder_left', view), x: 100 - rightX, y: 22, label: t('body.leftShoulder'), side: 'left' as Side },
-  ];
+    { id: selectionKey(regionIdFor('shoulder', 'right'), view), x: rightX, y: 22, label: t('body.rightShoulder'), side: 'right' as Side },
+    { id: selectionKey(regionIdFor('shoulder', 'left'), view), x: 100 - rightX, y: 22, label: t('body.leftShoulder'), side: 'left' as Side },
+  ].filter((h) => isRegionEnabled(regionIdFor('shoulder', h.side)));
 
   return (
     <View style={styles.fill}>

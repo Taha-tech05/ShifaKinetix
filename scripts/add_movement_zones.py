@@ -1,6 +1,9 @@
-"""Adds pain zones, expected zones and self-perform safety notes to the Mode B movements (knee, ankle, lumbar).
+"""Adds pain zones and self-perform safety notes to the Mode B movements (knee, ankle, lumbar), and writes the zone data the scorer reads.
 
-Idempotent: reads shared/narrowing_<region>.json, rewrites the new fields, leaves everything else alone.
+Idempotent. Reads shared/narrowing_<region>.json and rewrites the new movement fields (painZones, selfPerform), leaves everything else alone.
+Also writes shared/pain_zones_<region>.json (the closed zone list per region, same shape as pain_zones_shoulder.json) and the
+"regions" section of shared/muscle_pain_zones.json (which muscle hurts where, one section per region; the shoulder's top-level
+"muscles" is left alone). Saud's scorer reads those two files, so there is one source for "where a muscle hurts".
 Draft by Person A, awaiting clinician review. There is no published source for where a muscle hurts, so every zone list here is a
 textbook-anatomy proposal for the doctor to correct.
 
@@ -11,6 +14,7 @@ import json
 from pathlib import Path
 
 SHARED = Path(__file__).resolve().parent.parent / "shared"
+LABEL = "draft, awaiting clinician review"
 UNSOURCED = "unsourced, doctor to confirm"
 SRC = "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review."
 BASE = "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling."
@@ -118,6 +122,12 @@ SAFETY = {
     "side_lying_leg_lift": ("safe_seated", BASE, "Lying on the side, no load other than the leg."),
     "seated_leg_turn_out": ("safe_seated", BASE, "Seated, light hand resistance."),
 }
+NOTE = ("Zaid and the doctor own this file. Which muscle hurts where. The top-level 'muscles' is the shoulder (ids from narrowing_shoulder.json, zones "
+        "from pain_zones_shoulder.json) and is EMPTY on purpose until the doctor fills it in. 'regions' has one section per other region (knee, ankle, "
+        "lumbar), each pointing to its closed zone list (pain_zones_<region>.json); zone ids start with the region name. Written by "
+        "scripts/add_movement_zones.py. Every entry is a textbook-anatomy proposal, unsourced, for the doctor to confirm. Where this file has no entry, "
+        "location adds exactly zero and changes nothing. 'scoring' are proposed starting numbers, not clinical measurements; cap must stay below narrowing "
+        "clusterMargin (0.1). Demo only, not for real patients.")
 PROPOSAL_NOTE = ("safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. "
                  "doctor_to_confirm: the clinician should decide. All are proposals, not approvals.")
 
@@ -126,6 +136,18 @@ SLR = {"painZones": [("low_back", "Low back"), ("back_thigh", "Back of the thigh
        "selfPerform": {"proposal": "doctor_to_confirm",
                        "reason": "The straight leg raise is done by an examiner and the app does not run it. Whether any self-performed version is safe is a "
                                  "clinician decision; until then the app should not offer it."}}
+
+
+def closed_list(region, doc):
+    """Every zone id the region can offer, once each, with its label and source (the closed list the server checks answers against)."""
+    out = {}
+    for mv in doc["movements"]:
+        for z in mv["painZones"]:
+            out.setdefault(z["id"], z)
+    for t in doc.get("nerveTests", []):
+        for z in t.get("painZones", []):
+            out.setdefault(z["id"], z)
+    return [{"id": z["id"], "label": z["label"], "source": z["source"]} for z in out.values()]
 
 
 def apply(region):
@@ -139,24 +161,40 @@ def apply(region):
         mv["painZonesSource"] = SRC
         proposal, note, reason = SAFETY[mv["id"]]
         mv["selfPerform"] = {"proposal": proposal, "safetyNote": note, "reason": reason, "proposalKey": PROPOSAL_NOTE}
-    for m in doc["muscles"]:
-        m["expectedZonesSource"] = UNSOURCED
-    zones_by_move = {mv["id"]: {z["id"] for z in mv["painZones"]} for mv in doc["movements"]}
-    for m in doc["muscles"]:
-        general = {f"{region}.{z}" for z in MUSCLE_ZONES[region][m["id"]]}
-        for mid, entry in m["profile"].items():
-            entry["expectedZones"] = sorted(general & zones_by_move[mid]) if entry["expect"] else []
-            assert entry["expect"] is False or entry["expectedZones"], (region, m["id"], mid)
     if region == "lumbar":
         for t in doc.get("nerveTests", []):
             if t["id"] == "straight_leg_raise":
                 t["painZones"] = [{"id": f"lumbar.slr_{i}", "label": label, "source": UNSOURCED} for i, label in SLR["painZones"]]
                 t["painZonesSource"] = SRC
                 t["selfPerform"] = SLR["selfPerform"]
-    doc["movementZonesNote"] = ("painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). expectedZones: where "
-                                "each muscle is expected to hurt in that movement (expectedZonesSource says where that comes from: so far none). 'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review.")
+    # Where a muscle hurts now lives in shared/muscle_pain_zones.json, not here (one source). Remove the earlier copies.
+    for m in doc["muscles"]:
+        m.pop("expectedZonesSource", None)
+        for entry in m["profile"].values():
+            entry.pop("expectedZones", None)
+    doc["movementZonesNote"] = ("painZones: the 4 to 6 zones offered after 'Pain' (multi-select plus Not sure, which is unknown, never no). The closed list of "
+                                "all zone ids is shared/pain_zones_<region>.json; which muscle hurts where is shared/muscle_pain_zones.json (regions section). "
+                                "'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review.")
     path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(region, "movements:", len(doc["movements"]), "muscles:", len(doc["muscles"]))
+
+    zones = closed_list(region, doc)
+    ids = {z["id"] for z in zones}
+    assert len(ids) == len(zones)
+    (SHARED / f"pain_zones_{region}.json").write_text(json.dumps({
+        "schemaVersion": 1, "label": LABEL, "region": region,
+        "note": ("Closed list of pain zone ids for this region (the server drops any id not here). Ids start with the region name so they never clash with "
+                 "the shoulder's ids. 'spreads' and 'elsewhere' are real chips but are never a muscle's typical zone. Taha confirms the ids against the 3D model. "
+                 "Person A proposal; draft, awaiting clinician review. Demo only, not for real patients."),
+        "source": SRC, "maxZones": 6, "zones": zones}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    muscles = {m["id"]: [f"{region}.{z}" for z in MUSCLE_ZONES[region][m["id"]]] for m in doc["muscles"]}
+    assert all(z in ids for zs in muscles.values() for z in zs)
+    mp = SHARED / "muscle_pain_zones.json"
+    mz = json.loads(mp.read_text(encoding="utf-8"))
+    mz["note"] = NOTE
+    mz.setdefault("regions", {})[region] = {"label": LABEL, "source": UNSOURCED, "zoneList": f"pain_zones_{region}.json", "muscles": muscles}
+    mp.write_text(json.dumps(mz, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(region, "movements:", len(doc["movements"]), "muscles:", len(doc["muscles"]), "zones:", len(zones))
 
 
 if __name__ == "__main__":

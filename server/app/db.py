@@ -13,15 +13,18 @@ import os
 from pathlib import Path
 
 from sqlalchemy import (
+    Boolean,
     Column,
     DateTime,
     Engine,
+    Float,
     ForeignKey,
     Integer,
     MetaData,
     String,
     Table,
     Text,
+    UniqueConstraint,
     create_engine,
     func,
     inspect,
@@ -30,7 +33,8 @@ from sqlalchemy import (
 )
 
 DEFAULT_URL = f"sqlite:///{Path(__file__).resolve().parents[1] / 'shifakinetix.db'}"
-APPEND_ONLY = ("audit_log", "answer_events", "context_events", "doctor_actions")
+APPEND_ONLY = ("audit_log", "answer_events", "context_events", "doctor_actions", "chat_messages", "reply_drafts", "check_ins",
+               "answer_matches", "answer_match_confirmations")
 
 metadata = MetaData()
 
@@ -107,6 +111,101 @@ doctor_actions = Table(
     Column("doctor_id", String(100), nullable=False),
     Column("action", String(50), nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+
+# One conversation per intake. The row only moves forward: open -> escalated -> doctor_replied.
+threads = Table(
+    "threads", metadata,
+    Column("intake_id", String(200), ForeignKey("intakes.id"), primary_key=True),
+    Column("patient_id", String(100), ForeignKey("users.id"), nullable=False),
+    Column("status", String(20), nullable=False, default="open"),  # open | escalated | doctor_replied
+    Column("escalated_at", DateTime(timezone=True), nullable=True),
+    Column("escalation_json", Text, nullable=True),  # why: gate verdict, fired rule ids, triggering message
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+# Every chat message, kept for good (append-only), so escalation never loses history.
+# Everything here is visible to the patient and the doctor; the doctor's working notes live in reply_drafts.
+chat_messages = Table(
+    "chat_messages", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("intake_id", String(200), ForeignKey("intakes.id"), nullable=False, index=True),
+    Column("role", String(20), nullable=False),  # patient | assistant | doctor
+    Column("kind", String(20), nullable=False),  # message | escalation | notice | reply
+    Column("text", Text, nullable=False),  # the patient's raw words: personal data, see docs/server-api.md
+    Column("meta_json", Text, nullable=False, server_default="{}"),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+# The doctor-thread draft. A new row per version (AI draft, each doctor edit, the approval); nothing is overwritten.
+reply_drafts = Table(
+    "reply_drafts", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("intake_id", String(200), ForeignKey("intakes.id"), nullable=False, index=True),
+    Column("version", Integer, nullable=False),
+    Column("author", String(100), nullable=False),  # "ai" or the doctor's user id
+    Column("status", String(20), nullable=False),  # draft | edited | approved
+    Column("soap_json", Text, nullable=False),
+    Column("reply_text", Text, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    UniqueConstraint("intake_id", "version", name="reply_drafts_version"),
+)
+
+
+# One row per follow-up check-in ("how are you now?"). Its answers go to answer_events like any other answer.
+check_ins = Table(
+    "check_ins", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("intake_id", String(200), ForeignKey("intakes.id"), nullable=False, index=True),
+    Column("client_id", String(100), nullable=False),  # chosen by the app; makes a retry idempotent
+    Column("status", String(10), nullable=False),  # better | same | worse
+    Column("note", Text, nullable=False, server_default=""),  # the patient's raw words: personal data
+    Column("request_hash", String(64), nullable=False),
+    Column("gate_verdict", String(20), nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    UniqueConstraint("intake_id", "client_id", name="check_ins_client_id"),
+)
+
+
+# One row per write-in the matcher read. Append-only. The patient's raw words are NOT here (only a hash and the
+# length): they live in free_text_store, which can be deleted on schedule.
+answer_matches = Table(
+    "answer_matches", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("intake_id", String(200), ForeignKey("intakes.id"), nullable=False, index=True),
+    Column("question_id", String(200), nullable=False),
+    Column("text_sha256", String(64), nullable=False),
+    Column("text_length", Integer, nullable=False),
+    Column("lang", String(10), nullable=False),
+    Column("option_id", String(100), nullable=True),  # the matched option, or null for "unknown"
+    Column("confidence", Float, nullable=False),
+    Column("needs_confirm", Boolean, nullable=False),
+    Column("red_flag_hit", Boolean, nullable=False),
+    Column("result", String(10), nullable=False),  # matched | unknown
+    Column("reason", String(60), nullable=False),  # why: phrase_detector, model, instruction_like_text, llm_error, ...
+    Column("model", String(100), nullable=False),  # which model read it, or "none"
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+# The patient's answer to "did we understand you?". Append-only; at most one per match.
+answer_match_confirmations = Table(
+    "answer_match_confirmations", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("match_id", Integer, ForeignKey("answer_matches.id"), nullable=False, unique=True),
+    Column("intake_id", String(200), nullable=False, index=True),
+    Column("confirmed", Boolean, nullable=False),
+    Column("final_option_id", String(100), nullable=True),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+# The raw write-in text. NOT append-only on purpose: it may hold personal details, so it is deleted when expires_at
+# passes (see app/matches.py purge_expired_free_text). The audit row above keeps only a hash and the length.
+free_text_store = Table(
+    "free_text_store", metadata,
+    Column("match_id", Integer, ForeignKey("answer_matches.id"), primary_key=True),
+    Column("text", Text, nullable=False),
+    Column("expires_at", DateTime(timezone=True), nullable=False),
 )
 
 

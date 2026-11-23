@@ -65,3 +65,10 @@ mobile/_web_reference/
 *.db-journal
 *.db-wal
 *.db-shm
+
+# Third-party corpora (CC BY-NC-ND: never redistribute, even as chunks)
+*.tar.gz
+statpearls*.jsonl
+/data/
+/out/
+server/out/

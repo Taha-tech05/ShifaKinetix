@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "label": "draft, awaiting clinician review",
+  "region": "ankle",
+  "note": "Closed list of pain zone ids for this region (the server drops any id not here). Ids start with the region name so they never clash with the shoulder's ids. 'spreads' and 'elsewhere' are real chips but are never a muscle's typical zone. Taha confirms the ids against the 3D model. Person A proposal; draft, awaiting clinician review. Demo only, not for real patients.",
+  "source": "Person A proposal from textbook anatomy; no published source for pain locations. Draft, awaiting clinician review.",
+  "maxZones": 6,
+  "zones": [
+    {
+      "id": "ankle.shin_front",
+      "label": "Front of the shin",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.ankle_front",
+      "label": "Front of the ankle",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.top_of_foot",
+      "label": "Top of the foot",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.elsewhere",
+      "label": "Somewhere else",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.calf_back",
+      "label": "Back of the calf",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.achilles",
+      "label": "Back of the heel or Achilles tendon",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.inner_ankle",
+      "label": "Inside of the ankle",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.outer_ankle",
+      "label": "Outside of the ankle",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.sole_of_foot",
+      "label": "Sole of the foot",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.outer_lower_leg",
+      "label": "Outer side of the lower leg",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.outer_foot",
+      "label": "Outer edge of the foot",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.inner_lower_leg",
+      "label": "Inner side of the lower leg",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.arch_of_foot",
+      "label": "Arch of the foot",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
+      "id": "ankle.toes_underside",
+      "label": "Underside of the toes",
+      "source": "unsourced, doctor to confirm"
+    }
+  ]
+}
