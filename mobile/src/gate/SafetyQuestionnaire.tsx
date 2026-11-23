@@ -139,14 +139,14 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
     {error ? <View><AppText accessibilityRole="alert" color={colors.caution}>{'⚠ '}{error}</AppText>
       <Button label="Retry" disabled={busy} onPress={() => { void perform(load); }} /></View> : null}
     {entry && <>
-      <BotBubble><AppText variant="h3">Shoulder safety check</AppText>
+      <BotBubble><AppText variant="h3">Safety check</AppText>
         <AppText>Start a new assessment for new symptoms. Resume only to continue the same saved assessment.</AppText>
         <AppText>A few quick questions check for warning signs. We only ask more about a topic when your answer calls for it.</AppText></BotBubble>
       <Button label="Start new safety check" disabled={busy || !useSession.getState().selection}
         onPress={() => { void perform(async () => { await (await openSafetySession()).start(randomUUID()); await load(); }); }} />
       <Button label="Resume saved assessment" variant="outline" disabled={busy}
         onPress={() => { void perform(async () => { await (await openSafetySession()).resumeLatest(); await load(); }); }} />
-      {!useSession.getState().selection && <Button label="Choose shoulder location" onPress={() => router.replace('/report/intro')} />}
+      {!useSession.getState().selection && <Button label="Choose a body location" onPress={() => router.replace('/report/intro')} />}
     </>}
     {question && !entry && <>
       {!chatQ && prefilledNames.length > 0 && <AppText variant="secondary" color={colors.muted}>

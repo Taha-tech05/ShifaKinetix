@@ -120,10 +120,15 @@ describe('the flow', () => {
 });
 
 describe('which region an intake has', () => {
-  test('the first part of the region id names the bank', () => {
-    expect(regionName('shoulder_right_top')).toBe('shoulder');
-    expect(regionName('  Knee_left ')).toBe('knee');
-    expect(gateRegion('lumbar')).toBe('lumbar');
+  test('the region registry decides what a region id is (paired regions need a side, midline regions must not have one)', () => {
+    expect(regionName('shoulder_right')).toBe('shoulder');
+    expect(regionName('knee_left')).toBe('knee');
+    expect(regionName('lumbar')).toBe('lumbar');
+    expect(gateRegion('neck')).toBe('neck');
+    for (const wrong of ['shoulder_right_top', '  Knee_left ', 'shoulder', 'neck_left', 'KNEE_left']) {
+      expect(regionName(wrong)).toBe('');                                  // recorded, but not a region id: fails closed
+      expect(evaluateRegion(SAFE_SHOULDER, gateRegion(wrong))).toEqual(EXPECTED);
+    }
   });
   test('nothing recorded is the legacy shoulder, but anything malformed is NOT turned into the shoulder', () => {
     expect(regionName(null)).toBeNull();

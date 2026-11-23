@@ -1,13 +1,23 @@
-import { isValidAnswer, questions, SafetyAnswer } from './evaluate';
+import { Bank, bankFor, isValidAnswerFor, SafetyAnswer } from './evaluate';
+import { isRegionEnabled } from '../regions/registry';
 import { useSession } from '../store/session';
 import type { SessionState } from '../store/session';
 import type { IntakeStore } from '../storage/intakeStore';
 import { structuredGateInputs } from '../flow/gateInputs';
 import { withMovementUncertainty } from './sessionEvaluator';
 import { evaluateSessionGate, REVIEW_PREFIX, safetyReviewToken } from './sessionAdapter';
-import { gateRegion } from './region';
+import { gateRegion, LEGACY_REGION } from './region';
+import { SUB_REGIONS } from '../regions/subregion';
 
-const ids = new Set(questions.map((q) => q.questionId));
+/** The safety bank of a selection's region. Null when the region has no bank (it then fails closed everywhere below). */
+const bankOf = (selection: { regionId: string } | null | undefined): Bank | null => bankFor(gateRegion(selection?.regionId));
+/** The canonical question ids of the selection's region (empty when it has no bank). */
+const idsOf = (selection: { regionId: string } | null | undefined) => new Set((bankOf(selection)?.questions ?? []).map((q) => q.questionId));
+/** A review token only exists for a region with a bank. */
+const tokenOf = (input: Parameters<typeof safetyReviewToken>[0], id: string, selection: { regionId: string } | null | undefined) => {
+  const bank = bankOf(selection);
+  return bank ? safetyReviewToken(input, id, bank) : null;
+};
 type Context = Pick<SessionState, 'mode' | 'selection' | 'answers' | 'movementResults' | 'reaskDone'>
   & Partial<Pick<SessionState, 'history' | 'narrowingTrail'>>;
 export const safetySnapshot = (s: Context): Context => ({ mode: s.mode, selection: s.selection,
@@ -22,8 +32,10 @@ function readContext(value: unknown): Context {
   if (!value || typeof value !== 'object') throw new Error('Invalid saved intake.');
   const s = value as Context;
   if (!['exact', 'region'].includes(s.mode ?? '') || !s.selection
-    || !['shoulder_left', 'shoulder_right'].includes(s.selection.regionId)
-    || !['front', 'back', 'top', 'side', 'scapular'].includes(s.selection.subRegionId)
+    || !isRegionEnabled(s.selection.regionId)    // fail closed: a region that is not enabled (or unknown) is not resumed
+    || (gateRegion(s.selection.regionId) === LEGACY_REGION   // the first region's sub-regions are known; others only need to be text
+      ? !SUB_REGIONS.includes(s.selection.subRegionId)
+      : typeof s.selection.subRegionId !== 'string')
     || !['bone', 'muscle'].includes(s.selection.layer)
     || !s.selection.point || ![s.selection.point.x, s.selection.point.y, s.selection.point.z].every(Number.isFinite)
     || (s.selection.hitStructure !== null && (!s.selection.hitStructure
@@ -54,8 +66,8 @@ export class SafetySession {
       // the previous value must not resurrect clearance from an earlier review.
       const answers = next.answers.filter((a) => !a.questionId.startsWith(REVIEW_PREFIX)
         || !previous.answers.some((p) => p.questionId === a.questionId && p.value === a.value)
-        || safetyReviewToken(reviewInput(next), a.questionId.slice(REVIEW_PREFIX.length))
-          === safetyReviewToken(reviewInput(previous), a.questionId.slice(REVIEW_PREFIX.length)));
+        || tokenOf(reviewInput(next), a.questionId.slice(REVIEW_PREFIX.length), next.selection)
+          === tokenOf(reviewInput(previous), a.questionId.slice(REVIEW_PREFIX.length), previous.selection));
       if (answers.length !== next.answers.length) useSession.setState({ answers });
     });
   }
@@ -68,6 +80,7 @@ export class SafetySession {
     readContext(safetySnapshot(s));
     await this.store.createIntake(id);
     // New intake explicitly discards prior clinical clearance.
+    const ids = idsOf(s.selection);
     useSession.setState({ answers: s.answers.filter((a) => !ids.has(a.questionId) && !a.questionId.startsWith(REVIEW_PREFIX)),
       movementResults: [], history: [], narrowingTrail: [], liveState: null,
       reaskDone: false, gateOutput: null, gateVerdict: null, movementsBlocked: false });
@@ -83,10 +96,11 @@ export class SafetySession {
     const current = useSession.getState();
     if (current.selection && (current.selection.regionId !== saved.selection!.regionId
       || current.selection.subRegionId !== saved.selection!.subRegionId)) {
-      throw new Error('The saved intake is for a different shoulder location. Start a new assessment.');
+      throw new Error('The saved intake is for a different body location. Start a new assessment.');
     }
     // Explicit resume restores that assessment, never combines new symptoms with old clearance.
     useSession.getState().reset();
+    const ids = idsOf(saved.selection);
     useSession.setState({ ...saved, answers: [...saved.answers.filter((a) => !ids.has(a.questionId)), ...answers],
       gateOutput: null, gateVerdict: null });
     this.active = { id, selection: saved.selection };
@@ -97,7 +111,8 @@ export class SafetySession {
   }
   private async saveAndConfirm(answer: SafetyAnswer) {
     const id = this.activeId;
-    if (!id || !isValidAnswer(answer)) throw new Error('Start or resume a safety intake first.');
+    const bank = bankOf(useSession.getState().selection);
+    if (!id || !bank || !isValidAnswerFor(answer, bank)) throw new Error('Start or resume a safety intake first.');
     const previous = useSession.getState().answers.find((a) => a.questionId === answer.questionId);
     const next = { ...answer, clarificationAttempted: answer.clarificationAttempted || previous?.clarificationAttempted || false };
     const before = safetySnapshot(useSession.getState());
@@ -110,7 +125,7 @@ export class SafetySession {
     }
     useSession.getState().recordAnswer(next);
     const state = useSession.getState();
-    const token = safetyReviewToken(reviewInput(state), answer.questionId);
+    const token = safetyReviewToken(reviewInput(state), answer.questionId, bank);
     if (token !== null) state.recordAnswer({ questionId: REVIEW_PREFIX + answer.questionId,
       type: 'safety-review', state: 'answered', value: token });
     return this.confirm();
@@ -131,6 +146,7 @@ export class SafetySession {
     try {
       await this.store.cachedQuestions();
       const stored = await this.store.answers(id);
+      const ids = idsOf(s.selection);
       const inMemory = s.answers.filter((a) => ids.has(a.questionId));
       // Do not grant SAFE from unsaved, injected or changed clinical answers.
       const stable = (values: typeof inMemory) => JSON.stringify(values.map((a) => ({ questionId: a.questionId,

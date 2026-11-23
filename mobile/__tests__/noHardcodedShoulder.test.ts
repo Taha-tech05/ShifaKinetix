@@ -53,20 +53,23 @@ const SHOULDER_ONLY = [
   'movement/movements.ts', 'components/movement/MovementPlayer.tsx', 'components/BodyPicker.tsx', 'components/body3d/cameraRig.ts', 'dev/narrowingStub.ts',
   'regions/registry.ts', 'dev/seedSession.ts',
 ];
-const GATE_FILES_FOR_SAUD = ['gate/SafetyQuestionnaire.tsx', 'gate/safetySession.ts', 'gate/questionHelp.ts'];
+const GATE_FILES_FOR_SAUD = ['gate/questionHelp.ts', 'gate/region.ts'];
+// Fixed in the region-wiring change: the gate screens and the resume path no longer hard-code the shoulder.
+const GATE_FILES_NOW_GENERIC = ['gate/SafetyQuestionnaire.tsx', 'gate/safetySession.ts', 'gate/sessionAdapter.ts', 'gate/safetyFlow.ts'];
 
 describe('no hard-coded "shoulder" in generic screens', () => {
-  it.each(GENERIC)('%s', (file) => {
+  it.each([...GENERIC, ...GATE_FILES_NOW_GENERIC])('%s', (file) => {
     expect(shoulderLiterals(read(file))).toEqual([]);
   });
 
   it('the shoulder-only list names files that exist', () => {
-    for (const f of [...SHOULDER_ONLY, ...GATE_FILES_FOR_SAUD]) expect(fs.existsSync(path.join(SRC, f))).toBe(true);
+    for (const f of [...SHOULDER_ONLY, ...GATE_FILES_FOR_SAUD, ...GATE_FILES_NOW_GENERIC]) expect(fs.existsSync(path.join(SRC, f))).toBe(true);
   });
 
   it('the gate files that still say "shoulder" are exactly the ones in the change request (so a fix there shrinks this list)', () => {
     const still = GATE_FILES_FOR_SAUD.filter((f) => shoulderLiterals(read(f)).length > 0);
-    expect(still).toEqual(['gate/SafetyQuestionnaire.tsx', 'gate/safetySession.ts', 'gate/questionHelp.ts']);
+    // questionHelp: a help table for the shoulder bank (needs a per-region table). region.ts: the legacy default region is the shoulder.
+    expect(still).toEqual(['gate/questionHelp.ts', 'gate/region.ts']);
   });
 });
 
