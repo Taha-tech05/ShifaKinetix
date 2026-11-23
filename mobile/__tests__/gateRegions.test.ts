@@ -85,6 +85,11 @@ describe.each(REGIONS)('%s bank, draft, awaiting clinician review', (region) => 
     expect(JSON.stringify(bank)).not.toMatch(/doctor-validated/i);
   });
 
+  test('a shoulder answer is not valid in this bank', () => {
+    expect(bank.questions.some((q) => q.questionId === 'sensation')).toBe(false);
+    expect(run([{ questionId: 'sensation', type: 'yesno', value: false, state: 'answered' }]).firedRules[0].ruleId).toBe('INPUT_INVALID');
+  });
+
   test('a more worrying answer never lowers the care level', () => {
     const r = rng(7);
     for (let i = 0; i < SAMPLES; i += 1) {
