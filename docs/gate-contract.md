@@ -55,6 +55,9 @@ weighting is our software policy and needs clinician sign-off. See [triage-scena
 
 ## Order of evaluation and output
 
+0. A region with no registered bank (or a bank argument that is not a registered bank): `RED_FLAG`, level `URGENT`, rule
+   `REGION_UNSUPPORTED`, reason "No safety questions for this region; clinical review required.", `matchedAnswers`
+   empty, source `docs/gate-contract.md`. This is checked first, so it never depends on the answers. It is never `SAFE`.
 1. Malformed input, duplicate or unknown ids, wrong types or values: `RED_FLAG`, level `URGENT`, rule `INPUT_INVALID`.
 2. Rules in file order: hard stops record their level, weighted signs add points.
 3. Each uncertain weighted answer adds `W_<id>` at half points, in question order.
@@ -100,6 +103,23 @@ Both evaluators list the regions in `BANKS` and take the bank as an optional arg
 (`evaluate(answers, bank)`); without it they use the shoulder, so existing callers are unchanged. An answer to
 a question from another region's bank is invalid and fails closed (`INPUT_INVALID`). `scripts/check_gate_parity.py`
 checks every region in `BANKS`.
+
+**Region lookup and failing closed (both evaluators, identical behaviour).** `bank_for(region)` (Python) and `bankFor(region)`
+(TypeScript) return the registered bank or nothing; they never raise and never fall back to another region's bank (the
+TypeScript lookup uses own keys only, so `constructor` or `__proto__` is not a region). `evaluate_region(answers, region)` /
+`evaluateRegion(answers, region)` run the gate by region name. An explicit bank argument that is not a registered bank
+(`None`/`null`/`undefined` from a failed `BANKS[region]` lookup, a name, or a made-up object) fails closed with
+`REGION_UNSUPPORTED`; only calling with NO bank argument means the shoulder. The session gate takes the same region
+argument (`evaluate_session_gate(..., region)` / `evaluateSessionGate(input, region)`): no argument is the shoulder, an
+unregistered region fails closed before any input is read. A failed-movement follow-up (`F_unable`) exists only for a bank
+that has the `unable` question. `scripts/check_gate_parity.py` checks that the session gate agrees with the gate on every
+case of every region and that a list of unregistered regions fails closed identically in both languages.
+
+**How an intake gets its region (app).** The region is the first part of the recorded region id (`shoulder_right_top` ->
+`shoulder`, `mobile/src/gate/region.ts`). Nothing recorded at all is a legacy shoulder-only intake and gives the shoulder;
+anything else that is not a registered region fails closed. **Server:** answer events do not yet carry a region and question
+ids overlap between banks (`chest`, `breathing`, `onset`, `pain_score` ...), so the server cannot infer one; it still judges
+every intake under the shoulder bank. Adding a region to the sync events is a format change that needs A, B and C to agree.
 
 - **Knee (`knee-1`).** 21 questions, 22 rules (15 hard stops, 7 weighted). Ten questions are always asked; an injury
   opens the three Ottawa Knee Rule questions (age 55 or older, fibula-head and kneecap tenderness) and the two NHS

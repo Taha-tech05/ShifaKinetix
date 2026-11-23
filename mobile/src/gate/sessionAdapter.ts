@@ -5,9 +5,9 @@
 //   - the basics answer (how it started, the pain score) now differs from the canonical answer it filled in;
 //   - the patient said they can move the arm, and after the whole movement set could not do at least one movement.
 // A weak, painful, skipped or unknown movement is never a safety signal: it goes to narrowing.
-import { Answer, evaluate, GateOutput, isValidAnswer, Question, questions, SafetyAnswer } from './evaluate';
+import { Answer, Bank, bankFor, evaluate, GateOutput, isValidAnswerFor, Question, SafetyAnswer, SHOULDER, unsupportedRegionOutput } from './evaluate';
 
-const ids = new Set(questions.map((q) => q.questionId));
+const idsOf = (bank: Bank) => new Set(bank.questions.map((q) => q.questionId));
 export const REVIEW_PREFIX = 'Q_SAFETY_REVIEW_';
 export const MOVEMENT_CONTEXT = 'Q_SAFETY_MOVEMENT_CONTEXT';
 /** The app's six guided movements: a contradiction is checked once, after the whole set. */
@@ -19,7 +19,7 @@ const BASICS_VALUES = ['after_injury', 'suddenly', 'slowly'];
 type Movement = { movementId: string; state: string; unableToDo: boolean };
 
 /** The value an earlier app answer gives for this canonical question (prefillFrom), or undefined. */
-export function prefillValue(input: readonly Answer[], q: Question): SafetyAnswer['value'] | undefined {
+export function prefillValue(input: readonly Answer[], q: Question, bank: Bank = SHOULDER): SafetyAnswer['value'] | undefined {
   const source = q.prefillFrom;
   if (!source) return undefined;
   const given = input.find((a) => a.questionId === source.questionId);
@@ -29,7 +29,7 @@ export function prefillValue(input: readonly Answer[], q: Question): SafetyAnswe
     if (typeof value !== 'string' || !Object.prototype.hasOwnProperty.call(source.map, value)) return undefined;
     value = source.map[value];
   }
-  return isValidAnswer({ questionId: q.questionId, type: q.type, value, state: 'answered' })
+  return isValidAnswerFor({ questionId: q.questionId, type: q.type, value, state: 'answered' }, bank)
     ? value as SafetyAnswer['value'] : undefined;
 }
 
@@ -50,15 +50,15 @@ export function unableMovements(movements: readonly Movement[]): string[] {
 }
 
 /** Each given canonical answer that a later app answer contradicts, with that evidence, in question order. */
-export function safetyConflicts(input: readonly Answer[]): { questionId: string; evidence: unknown }[] {
+export function safetyConflicts(input: readonly Answer[], bank: Bank = SHOULDER): { questionId: string; evidence: unknown }[] {
   const out: { questionId: string; evidence: unknown }[] = [];
-  for (const q of questions) {
+  for (const q of bank.questions) {
     const own = input.find((a) => a.questionId === q.questionId);
     if (!own || own.state !== 'answered') continue;
-    const pre = prefillValue(input, q);
+    const pre = prefillValue(input, q, bank);
     if (pre !== undefined && pre !== own.value) {
       out.push({ questionId: q.questionId, evidence: { from: q.prefillFrom!.questionId, value: pre } });
-    } else if (q.questionId === 'unable' && own.value === false) {
+    } else if (q.questionId === 'unable' && own.value === false) { // only a bank with this question can be contradicted
       const failed = unableMovements(movementsFrom(input));
       if (failed.length) out.push({ questionId: q.questionId, evidence: { movements: failed } });
     }
@@ -67,25 +67,26 @@ export function safetyConflicts(input: readonly Answer[]): { questionId: string;
 }
 
 /** A follow-up is tied to the exact evidence and answer it reviewed. Metadata is not server authorization. */
-export function safetyReviewToken(input: Answer[], id: string): string | null {
-  const conflict = safetyConflicts(input).find((c) => c.questionId === id);
+export function safetyReviewToken(input: Answer[], id: string, bank: Bank = SHOULDER): string | null {
+  const conflict = safetyConflicts(input, bank).find((c) => c.questionId === id);
   if (!conflict) return null;
   const own = input.find((a) => a.questionId === id)!;
   return JSON.stringify({ policy: 3, evidence: conflict.evidence, answer: [own.questionId, own.type, own.state, own.value] });
 }
 
-export function pendingSafetyFollowups(input: Answer[]): string[] {
-  return safetyConflicts(input).map((c) => c.questionId).filter((id) => {
-    const token = safetyReviewToken(input, id);
+export function pendingSafetyFollowups(input: Answer[], bank: Bank = SHOULDER): string[] {
+  return safetyConflicts(input, bank).map((c) => c.questionId).filter((id) => {
+    const token = safetyReviewToken(input, id, bank);
     return !input.some((a) => a.questionId === REVIEW_PREFIX + id && a.type === 'safety-review'
       && a.state === 'answered' && a.value === token);
   });
 }
 
 /** The canonical safety answers among all app answers. Null means the input cannot be trusted. */
-export function safetyAnswersFrom(input: Answer[]): SafetyAnswer[] | null {
+export function safetyAnswersFrom(input: Answer[], bank: Bank = SHOULDER): SafetyAnswer[] | null {
+  const ids = idsOf(bank);
   const canonical = input.filter((a) => ids.has(a.questionId));
-  if (!canonical.every(isValidAnswer) || new Set(canonical.map((a) => a.questionId)).size !== canonical.length) return null;
+  if (!canonical.every((a) => isValidAnswerFor(a, bank)) || new Set(canonical.map((a) => a.questionId)).size !== canonical.length) return null;
   for (const a of input) {
     if (a.questionId === 'Q_BASICS_HOW' && !((a.state === 'unknown' && a.value === null)
       || (a.state === 'answered' && typeof a.value === 'string' && BASICS_VALUES.includes(a.value)))) return null;
@@ -95,11 +96,17 @@ export function safetyAnswersFrom(input: Answer[]): SafetyAnswer[] | null {
   return canonical;
 }
 
-export function evaluateSessionGate(input: Answer[]): GateOutput {
-  const canonical = safetyAnswersFrom(input);
-  const output = evaluate(canonical);
+/**
+ * The session gate for a region. With no region argument this is the shoulder; an explicit region that is not registered
+ * (undefined, null, "hand") fails closed with REGION_UNSUPPORTED and is never SAFE. Mirrors server/app/session_gate.py.
+ */
+export function evaluateSessionGate(input: Answer[], ...rest: [region?: unknown]): GateOutput {
+  const bank = rest.length === 0 ? SHOULDER : bankFor(rest[0]);
+  if (!bank) return unsupportedRegionOutput();
+  const canonical = safetyAnswersFrom(input, bank);
+  const output = evaluate(canonical, bank);
   if (!canonical) return output;
-  const pending = pendingSafetyFollowups(input);
+  const pending = pendingSafetyFollowups(input, bank);
   if (!pending.length) return output;
   const firedRules = [...output.firedRules, ...pending.map((id) => ({
     ruleId: `F_${id}`, matchedAnswers: [id], source: FOLLOWUP_SOURCE, reason: FOLLOWUP_REASON,
