@@ -67,6 +67,8 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const mirrorX = (v: Vec3): Vec3 => [-v[0], v[1], v[2]];
 
 /**
+ * SHOULDER-SPECIFIC DATA (kept on purpose): the presets in movements_shoulder.json and the male/female shift below are both anchored on the
+ * shoulder joint height (regions/subregion.ts JOINTS). A region added to the registry needs its own presets and joint anchor before it is enabled.
  * The preset for a body. Presets are written for the male model; the female model's shoulders sit lower, so the camera moves down by the
  * same amount (the difference of the two shoulder joint heights). Automatic focus on highlighted muscles measures the real mesh and needs no shift.
  */

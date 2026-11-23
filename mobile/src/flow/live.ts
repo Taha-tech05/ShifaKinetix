@@ -23,7 +23,9 @@ import type { LiveState } from '../narrowing/live';
 import { MOVEMENTS } from '../movement/movements';
 import type { HistoryEntry, MovementResult } from '../store/session';
 import { narrowingInputFrom, useSession } from '../store/session';
+import { isSelectionBlocked } from '../regions/guard';
 import type { IntakeMode } from '../regions/regionMap';
+import { REGION_UNAVAILABLE_ROUTE } from '../regions/registry';
 import { openSafetySession } from '../gate/safetySession';
 import { isSafe, RESULT_ROUTE, routeAfterGate } from './intake';
 
@@ -74,8 +76,18 @@ export interface LiveOutcome {
   persistFailed?: boolean;
 }
 
+/**
+ * A spot in a region that is not enabled stops the flow before the gate, the narrowing or any saving: the patient goes to the
+ * neutral "not available yet" screen. The verdict is CLARIFY (never SAFE); no gate verdict is made up for a region the gate does not cover.
+ */
+function regionStop(): LiveOutcome | null {
+  return isSelectionBlocked(useSession.getState().selection) ? { verdict: 'CLARIFY', route: REGION_UNAVAILABLE_ROUTE, state: null } : null;
+}
+
 /** Waits until the newest answer and movement are saved. Resolves to a stop outcome when they could not be saved, else null. */
 async function checkpointOrStop(): Promise<LiveOutcome | null> {
+  const blocked = regionStop();
+  if (blocked) return blocked;
   try {
     await (await openSafetySession()).checkpoint();
     return null;
@@ -86,6 +98,8 @@ async function checkpointOrStop(): Promise<LiveOutcome | null> {
 }
 
 function afterAnswer(afterId: string, answerLabel: string, seq?: number): LiveOutcome {
+  const blocked = regionStop();
+  if (blocked) return blocked;
   const store = useSession.getState();
   const verdict = store.runGate();
   if (!isSafe(verdict)) {
@@ -181,6 +195,8 @@ function rewind(): BackResult | { undone: HistoryEntry } {
 }
 
 function finishBack(undone: HistoryEntry): BackResult {
+  const blocked = regionStop();
+  if (blocked) return { ok: true, undone, route: blocked.route, state: null };
   const after = useSession.getState();
   const verdict = after.runGate();
   if (!isSafe(verdict)) {

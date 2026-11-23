@@ -21,6 +21,7 @@ import { LiveComposer } from '../chat/live/LiveComposer';
 import { SeeBodyPill } from '../chat/live/SeeBodyPill';
 import { useKeyboardHeight } from '../chat/live/useKeyboardHeight';
 import { highlightNamesFor } from '../regions/regionMap';
+import { outOfScopeMessage } from '../regions/messages';
 import { regionLabel, selectionKey } from '../regions/shoulder';
 import type { BodyLayer } from '../regions/types';
 import { useChrome } from '../store/chrome';
@@ -317,7 +318,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
   const blurTarget = useRef<ComponentRef<typeof View>>(null);
   const stageRef = useRef<MovementStageHandle>(null);
 
-  // the "tap your shoulder" note goes away by itself
+  // the "tap the area" note goes away by itself
   useEffect(() => {
     if (message === 'none') return;
     const id = setTimeout(() => setMessage('none'), 3500);
@@ -527,7 +528,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
       </View>
       {bodyVisible && !movementStage && message !== 'none' ? (
         <View style={[styles.note, { backgroundColor: colors.controlFill, top: topH }]} pointerEvents="none">
-          <Text style={[font.caption, { color: colors.text }]}>{message === 'outOfScope' ? t('body.outOfScope') : t('body.tapShoulder')}</Text>
+          <Text style={[font.caption, { color: colors.text }]}>{message === 'outOfScope' ? outOfScopeMessage() : t('body.tapArea')}</Text>
         </View>
       ) : null}
 
