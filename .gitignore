@@ -72,3 +72,7 @@ statpearls*.jsonl
 /data/
 /out/
 server/out/
+
+# RAG corpora: never commit chunk files (StatPearls CC BY-NC-ND, textbooks copyrighted)
+*_chunks.jsonl
+rag_*.jsonl
