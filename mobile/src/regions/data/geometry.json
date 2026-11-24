@@ -1,0 +1,1677 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Joint anchors, search radii, sub-region boxes and camera presets of the 12 non-shoulder regions. Built by mobile/scripts/build-region-maps.mjs. The shoulder uses the older constants in src/regions/subregion.ts (kept byte-identical). Boxes are [u, v, w] ranges in metres relative to the anchor: u outward (sided) or the patient's left (midline), v up, w towards the front; null is open. Draft; software policy / to confirm.",
+ "regions": {
+  "knee": {
+   "sided": true,
+   "anchor": {
+    "male": {
+     "x": -0.0844,
+     "y": 0.4443,
+     "z": -0.0227
+    },
+    "female": {
+     "x": -0.0783,
+     "y": 0.412,
+     "z": -0.0232
+    }
+   },
+   "radius": 0.4,
+   "boxes": [
+    [
+     "knee_inner",
+     [
+      null,
+      -0.04
+     ],
+     [
+      -0.05,
+      0.05
+     ],
+     null
+    ],
+    [
+     "knee_outer",
+     [
+      0.04,
+      null
+     ],
+     [
+      -0.05,
+      0.05
+     ],
+     null
+    ],
+    [
+     "knee_front",
+     [
+      -0.04,
+      0.04
+     ],
+     [
+      -0.05,
+      0.05
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    [
+     "knee_back",
+     [
+      -0.04,
+      0.04
+     ],
+     [
+      -0.05,
+      0.05
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    [
+     "inner_thigh",
+     [
+      null,
+      -0.035
+     ],
+     [
+      0.05,
+      0.4
+     ],
+     null
+    ],
+    [
+     "outer_thigh",
+     [
+      0.035,
+      null
+     ],
+     [
+      0.05,
+      0.4
+     ],
+     null
+    ],
+    [
+     "front_thigh",
+     [
+      -0.035,
+      0.035
+     ],
+     [
+      0.05,
+      0.4
+     ],
+     [
+      0.01,
+      null
+     ]
+    ],
+    [
+     "back_thigh",
+     [
+      -0.035,
+      0.035
+     ],
+     [
+      0.05,
+      0.4
+     ],
+     [
+      null,
+      0.01
+     ]
+    ],
+    [
+     "calf",
+     null,
+     [
+      -0.3,
+      -0.05
+     ],
+     null
+    ],
+    [
+     "ankle_heel",
+     null,
+     [
+      null,
+      -0.3
+     ],
+     null
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      -0.5344,
+      0.5443,
+      1.2773
+     ],
+     "target": [
+      -0.0844,
+      0.4443,
+      -0.0227
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      -0.5283,
+      0.512,
+      1.2768
+     ],
+     "target": [
+      -0.0783,
+      0.412,
+      -0.0232
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  },
+  "ankle": {
+   "sided": true,
+   "anchor": {
+    "male": {
+     "x": -0.0747,
+     "y": 0.0676,
+     "z": -0.0366
+    },
+    "female": {
+     "x": -0.0693,
+     "y": 0.0627,
+     "z": -0.0339
+    }
+   },
+   "radius": 0.4,
+   "boxes": [
+    [
+     "inner_ankle",
+     [
+      null,
+      -0.03
+     ],
+     [
+      -0.03,
+      0.04
+     ],
+     [
+      -0.04,
+      0.04
+     ]
+    ],
+    [
+     "outer_ankle",
+     [
+      0.03,
+      null
+     ],
+     [
+      -0.03,
+      0.04
+     ],
+     [
+      -0.04,
+      0.04
+     ]
+    ],
+    [
+     "achilles",
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      -0.01,
+      0.12
+     ],
+     [
+      null,
+      -0.03
+     ]
+    ],
+    [
+     "ankle_front",
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      -0.02,
+      0.08
+     ],
+     [
+      -0.03,
+      0.04
+     ]
+    ],
+    [
+     "top_of_foot",
+     [
+      -0.04,
+      0.04
+     ],
+     [
+      -0.06,
+      0.03
+     ],
+     [
+      0.04,
+      0.2
+     ]
+    ],
+    [
+     "outer_foot",
+     [
+      0.04,
+      null
+     ],
+     [
+      -0.06,
+      0.03
+     ],
+     [
+      0,
+      0.2
+     ]
+    ],
+    [
+     "arch_of_foot",
+     [
+      null,
+      -0.02
+     ],
+     [
+      null,
+      -0.03
+     ],
+     [
+      0,
+      0.12
+     ]
+    ],
+    [
+     "toes_underside",
+     null,
+     [
+      null,
+      -0.03
+     ],
+     [
+      0.12,
+      null
+     ]
+    ],
+    [
+     "sole_of_foot",
+     null,
+     [
+      null,
+      -0.03
+     ],
+     null
+    ],
+    [
+     "outer_lower_leg",
+     [
+      0.03,
+      null
+     ],
+     [
+      0.08,
+      0.35
+     ],
+     null
+    ],
+    [
+     "inner_lower_leg",
+     [
+      null,
+      -0.03
+     ],
+     [
+      0.08,
+      0.35
+     ],
+     null
+    ],
+    [
+     "shin_front",
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      0.08,
+      0.35
+     ],
+     [
+      -0.01,
+      null
+     ]
+    ],
+    [
+     "calf_back",
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      0.1,
+      0.35
+     ],
+     [
+      null,
+      -0.01
+     ]
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      -0.4747,
+      0.2176,
+      1.0634
+     ],
+     "target": [
+      -0.0747,
+      0.0676,
+      -0.0366
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      -0.4693,
+      0.2127,
+      1.0661
+     ],
+     "target": [
+      -0.0693,
+      0.0627,
+      -0.0339
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  },
+  "lumbar": {
+   "sided": false,
+   "anchor": {
+    "male": {
+     "x": 0,
+     "y": 1.0456,
+     "z": -0.0263
+    },
+    "female": {
+     "x": 0,
+     "y": 0.9695,
+     "z": -0.0244
+    }
+   },
+   "radius": 0.45,
+   "boxes": [
+    [
+     "low_back_centre",
+     [
+      -0.04,
+      0.04
+     ],
+     [
+      -0.08,
+      0.1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    [
+     "low_back_side",
+     [
+      0.04,
+      null
+     ],
+     [
+      -0.08,
+      0.1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    [
+     "low_back_side",
+     [
+      null,
+      -0.04
+     ],
+     [
+      -0.08,
+      0.1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    [
+     "buttock",
+     null,
+     [
+      -0.22,
+      -0.08
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    [
+     "outer_hip",
+     [
+      0.09,
+      null
+     ],
+     [
+      -0.22,
+      -0.08
+     ],
+     null
+    ],
+    [
+     "outer_hip",
+     [
+      null,
+      -0.09
+     ],
+     [
+      -0.22,
+      -0.08
+     ],
+     null
+    ],
+    [
+     "groin_front_hip",
+     null,
+     [
+      -0.25,
+      -0.1
+     ],
+     [
+      0.04,
+      null
+     ]
+    ],
+    [
+     "front_thigh",
+     null,
+     [
+      null,
+      -0.25
+     ],
+     [
+      0.04,
+      null
+     ]
+    ],
+    [
+     "back_thigh",
+     null,
+     [
+      null,
+      -0.22
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      0,
+      1.1456,
+      -1.6263
+     ],
+     "target": [
+      0,
+      1.0456,
+      -0.0263
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      0,
+      1.0695,
+      -1.6244
+     ],
+     "target": [
+      0,
+      0.9695,
+      -0.0244
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  },
+  "hip": {
+   "sided": true,
+   "anchor": {
+    "male": {
+     "x": -0.0847,
+     "y": 0.8617,
+     "z": -0.0157
+    },
+    "female": {
+     "x": -0.0835,
+     "y": 0.799,
+     "z": -0.0144
+    }
+   },
+   "radius": 0.25,
+   "boxes": [
+    [
+     "inner",
+     [
+      null,
+      -0.05
+     ],
+     [
+      -0.06,
+      0.06
+     ],
+     null
+    ],
+    [
+     "outer",
+     [
+      0.05,
+      null
+     ],
+     [
+      -0.06,
+      0.06
+     ],
+     null
+    ],
+    [
+     "top",
+     null,
+     [
+      0.06,
+      null
+     ],
+     null
+    ],
+    [
+     "bottom",
+     null,
+     [
+      null,
+      -0.06
+     ],
+     null
+    ],
+    [
+     "front",
+     [
+      -0.05,
+      0.05
+     ],
+     [
+      -0.06,
+      0.06
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    [
+     "back",
+     [
+      -0.05,
+      0.05
+     ],
+     [
+      -0.06,
+      0.06
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      -0.5847,
+      0.9617,
+      1.2843
+     ],
+     "target": [
+      -0.0847,
+      0.8617,
+      -0.0157
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      -0.5835,
+      0.899,
+      1.2856
+     ],
+     "target": [
+      -0.0835,
+      0.799,
+      -0.0144
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  },
+  "elbow": {
+   "sided": true,
+   "anchor": {
+    "male": {
+     "x": -0.1966,
+     "y": 1.0936,
+     "z": -0.0267
+    },
+    "female": {
+     "x": -0.1773,
+     "y": 1.014,
+     "z": -0.0248
+    }
+   },
+   "radius": 0.2,
+   "boxes": [
+    [
+     "inner",
+     [
+      null,
+      -0.03
+     ],
+     [
+      -0.04,
+      0.04
+     ],
+     null
+    ],
+    [
+     "outer",
+     [
+      0.03,
+      null
+     ],
+     [
+      -0.04,
+      0.04
+     ],
+     null
+    ],
+    [
+     "top",
+     null,
+     [
+      0.04,
+      null
+     ],
+     null
+    ],
+    [
+     "bottom",
+     null,
+     [
+      null,
+      -0.04
+     ],
+     null
+    ],
+    [
+     "front",
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      -0.04,
+      0.04
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    [
+     "back",
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      -0.04,
+      0.04
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      -0.5966,
+      1.1436,
+      0.9733
+     ],
+     "target": [
+      -0.1966,
+      1.0936,
+      -0.0267
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      -0.5773,
+      1.064,
+      0.9752
+     ],
+     "target": [
+      -0.1773,
+      1.014,
+      -0.0248
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  },
+  "neck": {
+   "sided": false,
+   "anchor": {
+    "male": {
+     "x": 0,
+     "y": 1.4791,
+     "z": -0.0386
+    },
+    "female": {
+     "x": 0,
+     "y": 1.3715,
+     "z": -0.0358
+    }
+   },
+   "radius": 0.16,
+   "boxes": [
+    [
+     "left",
+     [
+      0.04,
+      null
+     ],
+     [
+      -0.05,
+      0.05
+     ],
+     null
+    ],
+    [
+     "right",
+     [
+      null,
+      -0.04
+     ],
+     [
+      -0.05,
+      0.05
+     ],
+     null
+    ],
+    [
+     "top",
+     null,
+     [
+      0.05,
+      null
+     ],
+     null
+    ],
+    [
+     "bottom",
+     null,
+     [
+      null,
+      -0.05
+     ],
+     null
+    ],
+    [
+     "front",
+     [
+      -0.04,
+      0.04
+     ],
+     [
+      -0.05,
+      0.05
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    [
+     "back",
+     [
+      -0.04,
+      0.04
+     ],
+     [
+      -0.05,
+      0.05
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      0,
+      1.5291,
+      0.9614
+     ],
+     "target": [
+      0,
+      1.4791,
+      -0.0386
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      0,
+      1.4215,
+      0.9642
+     ],
+     "target": [
+      0,
+      1.3715,
+      -0.0358
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  },
+  "wrist": {
+   "sided": true,
+   "anchor": {
+    "male": {
+     "x": -0.2578,
+     "y": 0.8763,
+     "z": -0.0076
+    },
+    "female": {
+     "x": -0.234,
+     "y": 0.8141,
+     "z": -0.0071
+    }
+   },
+   "radius": 0.12,
+   "boxes": [
+    [
+     "inner",
+     [
+      null,
+      -0.03
+     ],
+     [
+      -0.03,
+      0.03
+     ],
+     null
+    ],
+    [
+     "outer",
+     [
+      0.03,
+      null
+     ],
+     [
+      -0.03,
+      0.03
+     ],
+     null
+    ],
+    [
+     "top",
+     null,
+     [
+      0.03,
+      null
+     ],
+     null
+    ],
+    [
+     "bottom",
+     null,
+     [
+      null,
+      -0.03
+     ],
+     null
+    ],
+    [
+     "front",
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    [
+     "back",
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      -0.5578,
+      0.9263,
+      0.7924
+     ],
+     "target": [
+      -0.2578,
+      0.8763,
+      -0.0076
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      -0.534,
+      0.8641,
+      0.7929
+     ],
+     "target": [
+      -0.234,
+      0.8141,
+      -0.0071
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  },
+  "chest": {
+   "sided": false,
+   "anchor": {
+    "male": {
+     "x": 0,
+     "y": 1.299,
+     "z": 0.0907
+    },
+    "female": {
+     "x": 0,
+     "y": 1.2075,
+     "z": 0.0841
+    }
+   },
+   "radius": 0.3,
+   "boxes": [
+    [
+     "left",
+     [
+      0.06,
+      null
+     ],
+     [
+      -0.08,
+      0.08
+     ],
+     null
+    ],
+    [
+     "right",
+     [
+      null,
+      -0.06
+     ],
+     [
+      -0.08,
+      0.08
+     ],
+     null
+    ],
+    [
+     "top",
+     null,
+     [
+      0.08,
+      null
+     ],
+     null
+    ],
+    [
+     "bottom",
+     null,
+     [
+      null,
+      -0.08
+     ],
+     null
+    ],
+    [
+     "front",
+     [
+      -0.06,
+      0.06
+     ],
+     [
+      -0.08,
+      0.08
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    [
+     "back",
+     [
+      -0.06,
+      0.06
+     ],
+     [
+      -0.08,
+      0.08
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      0,
+      1.399,
+      1.5907
+     ],
+     "target": [
+      0,
+      1.299,
+      0.0907
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      0,
+      1.3075,
+      1.5841
+     ],
+     "target": [
+      0,
+      1.2075,
+      0.0841
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  },
+  "abdomen": {
+   "sided": false,
+   "anchor": {
+    "male": {
+     "x": 0,
+     "y": 1.2242,
+     "z": 0.031
+    },
+    "female": {
+     "x": 0,
+     "y": 1.1352,
+     "z": 0.0285
+    }
+   },
+   "radius": 0.3,
+   "boxes": [
+    [
+     "left",
+     [
+      0.07,
+      null
+     ],
+     [
+      -0.07,
+      0.07
+     ],
+     null
+    ],
+    [
+     "right",
+     [
+      null,
+      -0.07
+     ],
+     [
+      -0.07,
+      0.07
+     ],
+     null
+    ],
+    [
+     "top",
+     null,
+     [
+      0.07,
+      null
+     ],
+     null
+    ],
+    [
+     "bottom",
+     null,
+     [
+      null,
+      -0.07
+     ],
+     null
+    ],
+    [
+     "front",
+     [
+      -0.07,
+      0.07
+     ],
+     [
+      -0.07,
+      0.07
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    [
+     "back",
+     [
+      -0.07,
+      0.07
+     ],
+     [
+      -0.07,
+      0.07
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      0,
+      1.3242,
+      1.531
+     ],
+     "target": [
+      0,
+      1.2242,
+      0.031
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      0,
+      1.2352,
+      1.5285
+     ],
+     "target": [
+      0,
+      1.1352,
+      0.0285
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  },
+  "calf": {
+   "sided": true,
+   "anchor": {
+    "male": {
+     "x": -0.0847,
+     "y": 0.3562,
+     "z": -0.0623
+    },
+    "female": {
+     "x": -0.0784,
+     "y": 0.3303,
+     "z": -0.0568
+    }
+   },
+   "radius": 0.25,
+   "boxes": [
+    [
+     "inner",
+     [
+      null,
+      -0.04
+     ],
+     [
+      -0.1,
+      0.1
+     ],
+     null
+    ],
+    [
+     "outer",
+     [
+      0.04,
+      null
+     ],
+     [
+      -0.1,
+      0.1
+     ],
+     null
+    ],
+    [
+     "top",
+     null,
+     [
+      0.1,
+      null
+     ],
+     null
+    ],
+    [
+     "bottom",
+     null,
+     [
+      null,
+      -0.1
+     ],
+     null
+    ],
+    [
+     "front",
+     [
+      -0.04,
+      0.04
+     ],
+     [
+      -0.1,
+      0.1
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    [
+     "back",
+     [
+      -0.04,
+      0.04
+     ],
+     [
+      -0.1,
+      0.1
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      -0.5347,
+      0.4062,
+      1.1377
+     ],
+     "target": [
+      -0.0847,
+      0.3562,
+      -0.0623
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      -0.5284,
+      0.3803,
+      1.1432
+     ],
+     "target": [
+      -0.0784,
+      0.3303,
+      -0.0568
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  },
+  "forearm": {
+   "sided": true,
+   "anchor": {
+    "male": {
+     "x": -0.2459,
+     "y": 0.9835,
+     "z": -0.0162
+    },
+    "female": {
+     "x": -0.223,
+     "y": 0.912,
+     "z": -0.015
+    }
+   },
+   "radius": 0.22,
+   "boxes": [
+    [
+     "inner",
+     [
+      null,
+      -0.03
+     ],
+     [
+      -0.08,
+      0.08
+     ],
+     null
+    ],
+    [
+     "outer",
+     [
+      0.03,
+      null
+     ],
+     [
+      -0.08,
+      0.08
+     ],
+     null
+    ],
+    [
+     "top",
+     null,
+     [
+      0.08,
+      null
+     ],
+     null
+    ],
+    [
+     "bottom",
+     null,
+     [
+      null,
+      -0.08
+     ],
+     null
+    ],
+    [
+     "front",
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      -0.08,
+      0.08
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    [
+     "back",
+     [
+      -0.03,
+      0.03
+     ],
+     [
+      -0.08,
+      0.08
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      -0.5959,
+      1.0335,
+      0.9838
+     ],
+     "target": [
+      -0.2459,
+      0.9835,
+      -0.0162
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      -0.573,
+      0.962,
+      0.985
+     ],
+     "target": [
+      -0.223,
+      0.912,
+      -0.015
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  },
+  "head": {
+   "sided": false,
+   "anchor": {
+    "male": {
+     "x": 0,
+     "y": 1.6009,
+     "z": 0.0062
+    },
+    "female": {
+     "x": 0,
+     "y": 1.4845,
+     "z": 0.0057
+    }
+   },
+   "radius": 0.2,
+   "boxes": [
+    [
+     "left",
+     [
+      0.05,
+      null
+     ],
+     [
+      -0.06,
+      0.06
+     ],
+     null
+    ],
+    [
+     "right",
+     [
+      null,
+      -0.05
+     ],
+     [
+      -0.06,
+      0.06
+     ],
+     null
+    ],
+    [
+     "top",
+     null,
+     [
+      0.06,
+      null
+     ],
+     null
+    ],
+    [
+     "bottom",
+     null,
+     [
+      null,
+      -0.06
+     ],
+     null
+    ],
+    [
+     "front",
+     [
+      -0.05,
+      0.05
+     ],
+     [
+      -0.06,
+      0.06
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    [
+     "back",
+     [
+      -0.05,
+      0.05
+     ],
+     [
+      -0.06,
+      0.06
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   ],
+   "camera": {
+    "male": {
+     "position": [
+      0,
+      1.6509,
+      1.2062
+     ],
+     "target": [
+      0,
+      1.6009,
+      0.0062
+     ],
+     "fov": 45,
+     "zoom": 1
+    },
+    "female": {
+     "position": [
+      0,
+      1.5345,
+      1.2057
+     ],
+     "target": [
+      0,
+      1.4845,
+      0.0057
+     ],
+     "fov": 45,
+     "zoom": 1
+    }
+   },
+   "review": "draft, awaiting clinician review",
+   "source": "anchor: bounding box of the named pack meshes, measured per sex (scripts/region-defs.mjs); radius, boxes and camera offsets: software policy / to confirm"
+  }
+ }
+}

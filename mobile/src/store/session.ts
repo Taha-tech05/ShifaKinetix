@@ -139,8 +139,8 @@ export const useSession = create<SessionState>((set, get) => ({
   runGate: () => {
     // The gate sees the answers plus the structured onset and unable-to-move inputs derived from them (flow/gateInputs.ts).
     const { answers, movementResults, selection } = get();
-    // The gate callers still use the shoulder bank only (see docs/review/region-wiring-change-request.md). For a region that is not
-    // enabled that verdict would mean nothing, so it is never computed: no output, and the verdict is CLARIFY, never SAFE.
+    // The gate is judged under the selection's own region bank (sessionEvaluator.ts). A region that is not enabled still never gets a
+    // verdict here (second layer, see docs/review/region-wiring-change-request.md): no output, and the verdict is CLARIFY, never SAFE.
     if (isSelectionBlocked(selection)) {
       set({ gateOutput: null, gateVerdict: null });
       return 'CLARIFY';

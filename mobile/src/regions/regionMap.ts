@@ -1,6 +1,8 @@
 // Region map: region -> sub-region -> structure, from shared/regions_shoulder.json (built by
 // scripts/build-region-map.mjs from the structure names). Draft, awaiting clinician review.
-import data from '../../../shared/regions_shoulder.json';
+import { mapOf } from './maps';
+import { regionKeyOf } from './registry';
+import type { RegionKey } from './registry';
 import type { BodyLayer, BodySelection, SubRegionId } from './types';
 
 export interface MapStructure {
@@ -17,38 +19,54 @@ export interface MapStructure {
 
 export interface MapRegion {
   id: string;
-  side: 'left' | 'right';
+  /** Null for a midline region (no side). */
+  side: 'left' | 'right' | null;
   labels: { en: string; ur: string; roman: string };
   subRegions: Record<SubRegionId, string[]>;
 }
 
 export interface RegionMapData {
   label: string;
+  /** Absent in the shoulder file (built earlier). */
+  region?: string;
+  sided?: boolean;
   subRegions: { id: SubRegionId; labels: { en: string; ur: string; roman: string } }[];
   regions: MapRegion[];
   structures: Record<string, MapStructure>;
   unmapped: { id: string; label: string; kind: BodyLayer; packRegions: string[]; meshCount: number }[];
 }
 
-export const REGION_MAP = data as unknown as RegionMapData;
+/** The SHOULDER map (kept under its old name: the shoulder-only code paths still read it). Other regions: mapOf(key) in maps.ts. */
+export const REGION_MAP: RegionMapData = mapOf('shoulder');
 
 /** "exact": one structure is highlighted. "region": every structure of the tapped area is highlighted. */
 export type IntakeMode = 'exact' | 'region';
 
-const byMesh = new Map<string, string>();
-for (const [id, s] of Object.entries(REGION_MAP.structures)) for (const m of s.meshNames) byMesh.set(m, id);
+const byMeshCache = new Map<RegionKey, Map<string, string>>();
+function meshIndex(key: RegionKey): Map<string, string> {
+  let idx = byMeshCache.get(key);
+  if (!idx) {
+    idx = new Map();
+    for (const [id, s] of Object.entries(mapOf(key).structures)) for (const m of s.meshNames) idx.set(m, id);
+    byMeshCache.set(key, idx);
+  }
+  return idx;
+}
 
-/** The map structure a mesh belongs to, or null when the mesh is not a mapped shoulder structure. */
-export function structureIdOfMesh(meshName: string): string | null {
-  return byMesh.get(meshName) ?? null;
+/** The map structure a mesh belongs to, or null when the mesh is not in that region's map. `key` defaults to the shoulder (the older callers). */
+export function structureIdOfMesh(meshName: string, key: RegionKey = 'shoulder'): string | null {
+  return meshIndex(key).get(meshName) ?? null;
 }
 
 /** All structures of a side and sub-region, optionally only one layer. */
 export function structuresIn(regionId: string, subRegionId: SubRegionId, kind?: BodyLayer): { id: string; structure: MapStructure }[] {
-  const region = REGION_MAP.regions.find((r) => r.id === regionId);
+  const key = regionKeyOf(regionId);
+  if (!key) return [];
+  const map = mapOf(key);
+  const region = map.regions.find((r) => r.id === regionId);
   if (!region) return [];
   return (region.subRegions[subRegionId] ?? [])
-    .map((id) => ({ id, structure: REGION_MAP.structures[id] }))
+    .map((id) => ({ id, structure: map.structures[id] }))
     .filter((x) => x.structure && (!kind || x.structure.kind === kind));
 }
 
@@ -62,8 +80,9 @@ export function highlightNamesFor(selection: BodySelection | null, mode: IntakeM
   if (mode === 'exact') {
     const hit = selection.hitStructure;
     if (!hit) return [];
-    const id = structureIdOfMesh(hit.meshName);
-    return id ? [...REGION_MAP.structures[id].meshNames] : [hit.meshName];
+    const key = regionKeyOf(selection.regionId);
+    const id = key ? structureIdOfMesh(hit.meshName, key) : null;
+    return id && key ? [...mapOf(key).structures[id].meshNames] : [hit.meshName];
   }
   return structuresIn(selection.regionId, selection.subRegionId, selection.layer).flatMap((x) => x.structure.meshNames);
 }

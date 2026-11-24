@@ -1,7 +1,7 @@
 import { Redirect, router } from 'expo-router';
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
-import { regionLabel } from '../../regions/shoulder';
+import { regionLabel } from '../../regions/labels';
 import { useSession } from '../../store/session';
 import { useT } from '../../store/settings';
 import { BotBubble, ChipRow } from '../../ui/chat';

@@ -1,0 +1,1689 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Built by mobile/scripts/build-region-maps.mjs from scripts/region-defs.mjs with name rules only (no geometry). Keys on mesh and structure, never on the pack layer. A structure can belong to several sub-regions. Structures with no sub-region are in \"unmapped\", never dropped. Urdu and Roman Urdu labels need a native speaker's review.",
+ "source": "name rules in mobile/scripts/region-defs.mjs; Z-Anatomy \"Myology\" structure names (see docs/3d-model.md)",
+ "generatedFrom": "mobile/assets/models/pack/body-lite.json and body-lite-female.json (the build fails if they disagree)",
+ "region": "head",
+ "sided": false,
+ "packRegions": [
+  "head_face_jaw"
+ ],
+ "subRegions": [
+  {
+   "id": "front",
+   "labels": {
+    "en": "front",
+    "ur": "سامنے",
+    "roman": "samne"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "back",
+   "labels": {
+    "en": "back",
+    "ur": "پیچھے",
+    "roman": "peeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "left",
+   "labels": {
+    "en": "left side",
+    "ur": "بائیں طرف",
+    "roman": "bayan taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "right",
+   "labels": {
+    "en": "right side",
+    "ur": "دائیں طرف",
+    "roman": "dayan taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "top",
+   "labels": {
+    "en": "top",
+    "ur": "اوپر",
+    "roman": "upar"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "bottom",
+   "labels": {
+    "en": "bottom",
+    "ur": "نیچے",
+    "roman": "neeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "head",
+   "side": null,
+   "labels": {
+    "en": "Head and jaw",
+    "ur": "سر اور جبڑا",
+    "roman": "Sar aur jabra"
+   },
+   "subRegions": {
+    "front": [
+     "11_upper_medial_incisor_left",
+     "11_upper_medial_incisor_right",
+     "12_upper_lateral_incisor_left",
+     "12_upper_lateral_incisor_right",
+     "13_upper_canine_left",
+     "13_upper_canine_right",
+     "14_upper_first_premolar_left",
+     "14_upper_first_premolar_right",
+     "15_upper_second_premolar_left",
+     "15_upper_second_premolar_right",
+     "16_upper_first_molar_left",
+     "16_upper_first_molar_right",
+     "17_upper_second_molar_left",
+     "17_upper_second_molar_right",
+     "31_lower_medial_incisor_left",
+     "31_lower_medial_incisor_right",
+     "32_lower_lateral_incisor_left",
+     "32_lower_lateral_incisor_right",
+     "33_lower_canine_left",
+     "33_lower_canine_right",
+     "34_lower_first_premolar_left",
+     "34_lower_first_premolar_right",
+     "35_lower_second_premolar_left",
+     "35_lower_second_premolar_right",
+     "36_lower_first_molar_left",
+     "36_lower_first_molar_right",
+     "37_lower_second_molar_left",
+     "37_lower_second_molar_right",
+     "anterior_belly_of_digastric_muscle_left",
+     "anterior_belly_of_digastric_muscle_right",
+     "bucinator_left",
+     "bucinator_right",
+     "ethmoid_bone",
+     "fibrous_loop_for_intermediate_digastric_tendon_left",
+     "fibrous_loop_for_intermediate_digastric_tendon_right",
+     "frontal_bone",
+     "inferior_nasal_concha_bone_left",
+     "inferior_nasal_concha_bone_right",
+     "lacrimal_bone_left",
+     "lacrimal_bone_right",
+     "maxilla_left",
+     "maxilla_right",
+     "nasal_bone_left",
+     "nasal_bone_right",
+     "nasal_septal_cartilage",
+     "palatine_bone_left",
+     "palatine_bone_right",
+     "posterior_belly_of_digastric_muscle_left",
+     "posterior_belly_of_digastric_muscle_right",
+     "sphenoid_bone_left",
+     "vome_right",
+     "zygomatic_bone_left",
+     "zygomatic_bone_right"
+    ],
+    "back": [
+     "left_parietal_bone",
+     "occipital_bone",
+     "occipital_bone_3",
+     "occipitalis_left",
+     "occipitalis_right",
+     "parietal_bone_right",
+     "temporal_bone_left",
+     "temporal_bone_right",
+     "temporal_bonel_3",
+     "temporal_boner_3",
+     "temporoparietalis_muscle_left",
+     "temporoparietalis_muscle_right"
+    ],
+    "left": [
+     "deep_part_of_masseter_left",
+     "inferior_head_of_lateral_pterygoid_muscle_left",
+     "left_parietal_bone",
+     "mandible",
+     "medial_pterygoid_muscle_left",
+     "occipital_bone",
+     "occipital_bone_3",
+     "occipitalis_left",
+     "superficial_part_of_masseter_left",
+     "superior_head_of_lateral_pterygoid_muscle_left",
+     "temporal_bone_left",
+     "temporal_bonel_3",
+     "temporal_boner_3",
+     "temporalis_muscle_left",
+     "temporoparietalis_muscle_left"
+    ],
+    "right": [
+     "deep_part_of_masseter_right",
+     "inferior_head_of_lateral_pterygoid_muscle_right",
+     "left_parietal_bone",
+     "mandible",
+     "medial_pterygoid_muscle_right",
+     "occipital_bone",
+     "occipital_bone_3",
+     "occipitalis_right",
+     "parietal_bone_right",
+     "superficial_part_of_masseter_right",
+     "superior_head_of_lateral_pterygoid_muscle_right",
+     "temporal_bone_right",
+     "temporal_bonel_3",
+     "temporal_boner_3",
+     "temporalis_muscle_right",
+     "temporoparietalis_muscle_right"
+    ],
+    "top": [
+     "frontal_bone",
+     "left_parietal_bone",
+     "occipital_bone",
+     "occipital_bone_3",
+     "occipitalis_left",
+     "occipitalis_right",
+     "parietal_bone_right",
+     "temporal_bone_left",
+     "temporal_bone_right",
+     "temporal_bonel_3",
+     "temporal_boner_3",
+     "temporoparietalis_muscle_left",
+     "temporoparietalis_muscle_right"
+    ],
+    "bottom": [
+     "11_upper_medial_incisor_left",
+     "11_upper_medial_incisor_right",
+     "12_upper_lateral_incisor_left",
+     "12_upper_lateral_incisor_right",
+     "13_upper_canine_left",
+     "13_upper_canine_right",
+     "14_upper_first_premolar_left",
+     "14_upper_first_premolar_right",
+     "15_upper_second_premolar_left",
+     "15_upper_second_premolar_right",
+     "16_upper_first_molar_left",
+     "16_upper_first_molar_right",
+     "17_upper_second_molar_left",
+     "17_upper_second_molar_right",
+     "31_lower_medial_incisor_left",
+     "31_lower_medial_incisor_right",
+     "32_lower_lateral_incisor_left",
+     "32_lower_lateral_incisor_right",
+     "33_lower_canine_left",
+     "33_lower_canine_right",
+     "34_lower_first_premolar_left",
+     "34_lower_first_premolar_right",
+     "35_lower_second_premolar_left",
+     "35_lower_second_premolar_right",
+     "36_lower_first_molar_left",
+     "36_lower_first_molar_right",
+     "37_lower_second_molar_left",
+     "37_lower_second_molar_right",
+     "anterior_belly_of_digastric_muscle_left",
+     "anterior_belly_of_digastric_muscle_right",
+     "bucinator_left",
+     "bucinator_right",
+     "deep_part_of_masseter_left",
+     "deep_part_of_masseter_right",
+     "fibrous_loop_for_intermediate_digastric_tendon_left",
+     "fibrous_loop_for_intermediate_digastric_tendon_right",
+     "inferior_head_of_lateral_pterygoid_muscle_left",
+     "inferior_head_of_lateral_pterygoid_muscle_right",
+     "mandible",
+     "medial_pterygoid_muscle_left",
+     "medial_pterygoid_muscle_right",
+     "posterior_belly_of_digastric_muscle_left",
+     "posterior_belly_of_digastric_muscle_right",
+     "superficial_part_of_masseter_left",
+     "superficial_part_of_masseter_right",
+     "superior_head_of_lateral_pterygoid_muscle_left",
+     "superior_head_of_lateral_pterygoid_muscle_right",
+     "temporalis_muscle_left",
+     "temporalis_muscle_right"
+    ]
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "structures": {
+  "11_upper_medial_incisor_left": {
+   "label": "11 Upper Medial Incisor (Left)",
+   "name": "11 Upper Medial Incisor",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "11_Upper_medial_incisorl_Generated_Mesh_From_X3D664"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "11_upper_medial_incisor_right": {
+   "label": "11 Upper Medial Incisor (Right)",
+   "name": "11 Upper Medial Incisor",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "11_Upper_medial_incisorr_Generated_Mesh_From_X3D664"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "12_upper_lateral_incisor_left": {
+   "label": "12 Upper Lateral Incisor (Left)",
+   "name": "12 Upper Lateral Incisor",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "12_Upper_lateral_incisorl_Generated_Mesh_From_X3D663"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "12_upper_lateral_incisor_right": {
+   "label": "12 Upper Lateral Incisor (Right)",
+   "name": "12 Upper Lateral Incisor",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "12_Upper_lateral_incisorr_Generated_Mesh_From_X3D663"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "13_upper_canine_left": {
+   "label": "13 Upper Canine (Left)",
+   "name": "13 Upper Canine",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "13_Upper_caninel_Generated_Mesh_From_X3D685"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "13_upper_canine_right": {
+   "label": "13 Upper Canine (Right)",
+   "name": "13 Upper Canine",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "13_Upper_caniner_Generated_Mesh_From_X3D685"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "14_upper_first_premolar_left": {
+   "label": "14 Upper First Premolar (Left)",
+   "name": "14 Upper First Premolar",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "14_Upper_first_premolarl_Generated_Mesh_From_X3D670"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "14_upper_first_premolar_right": {
+   "label": "14 Upper First Premolar (Right)",
+   "name": "14 Upper First Premolar",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "14_Upper_first_premolarr_Generated_Mesh_From_X3D670"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "15_upper_second_premolar_left": {
+   "label": "15 Upper Second Premolar (Left)",
+   "name": "15 Upper Second Premolar",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "15_Upper_second_premolarl_Generated_Mesh_From_X3D669"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "15_upper_second_premolar_right": {
+   "label": "15 Upper Second Premolar (Right)",
+   "name": "15 Upper Second Premolar",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "15_Upper_second_premolarr_Generated_Mesh_From_X3D669"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "16_upper_first_molar_left": {
+   "label": "16 Upper First Molar (Left)",
+   "name": "16 Upper First Molar",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "16_Upper_first_molarl_Generated_Mesh_From_X3D678"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "16_upper_first_molar_right": {
+   "label": "16 Upper First Molar (Right)",
+   "name": "16 Upper First Molar",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "16_Upper_first_molarr_Generated_Mesh_From_X3D678"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "17_upper_second_molar_left": {
+   "label": "17 Upper Second Molar (Left)",
+   "name": "17 Upper Second Molar",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "17_Upper_second_molarl_Generated_Mesh_From_X3D677"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "17_upper_second_molar_right": {
+   "label": "17 Upper Second Molar (Right)",
+   "name": "17 Upper Second Molar",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "17_Upper_second_molarr_Generated_Mesh_From_X3D677"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "31_lower_medial_incisor_left": {
+   "label": "31 Lower Medial Incisor (Left)",
+   "name": "31 Lower Medial Incisor",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "31_Lower_medial_incisorl_Generated_Mesh_From_X3D689"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "31_lower_medial_incisor_right": {
+   "label": "31 Lower Medial Incisor (Right)",
+   "name": "31 Lower Medial Incisor",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "31_Lower_medial_incisorr_Generated_Mesh_From_X3D689"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "32_lower_lateral_incisor_left": {
+   "label": "32 Lower Lateral Incisor (Left)",
+   "name": "32 Lower Lateral Incisor",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "32_Lower_lateral_incisorl_Generated_Mesh_From_X3D687"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "32_lower_lateral_incisor_right": {
+   "label": "32 Lower Lateral Incisor (Right)",
+   "name": "32 Lower Lateral Incisor",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "32_Lower_lateral_incisorr_Generated_Mesh_From_X3D687"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "33_lower_canine_left": {
+   "label": "33 Lower Canine (Left)",
+   "name": "33 Lower Canine",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "33_Lower_caninel_Generated_Mesh_From_X3D667"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "33_lower_canine_right": {
+   "label": "33 Lower Canine (Right)",
+   "name": "33 Lower Canine",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "33_Lower_caniner_Generated_Mesh_From_X3D667"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "34_lower_first_premolar_left": {
+   "label": "34 Lower First Premolar (Left)",
+   "name": "34 Lower First Premolar",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "34_Lower_first_premolarl_Generated_Mesh_From_X3D675"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "34_lower_first_premolar_right": {
+   "label": "34 Lower First Premolar (Right)",
+   "name": "34 Lower First Premolar",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "34_Lower_first_premolarr_Generated_Mesh_From_X3D675"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "35_lower_second_premolar_left": {
+   "label": "35 Lower Second Premolar (Left)",
+   "name": "35 Lower Second Premolar",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "35_Lower_second_premolarl_Generated_Mesh_From_X3D676"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "35_lower_second_premolar_right": {
+   "label": "35 Lower Second Premolar (Right)",
+   "name": "35 Lower Second Premolar",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "35_Lower_second_premolarr_Generated_Mesh_From_X3D676"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "36_lower_first_molar_left": {
+   "label": "36 Lower First Molar (Left)",
+   "name": "36 Lower First Molar",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "36_Lower_first_molarl_Generated_Mesh_From_X3D683"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "36_lower_first_molar_right": {
+   "label": "36 Lower First Molar (Right)",
+   "name": "36 Lower First Molar",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "36_Lower_first_molarr_Generated_Mesh_From_X3D683"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "37_lower_second_molar_left": {
+   "label": "37 Lower Second Molar (Left)",
+   "name": "37 Lower Second Molar",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "37_Lower_second_molarl_Generated_Mesh_From_X3D684"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "37_lower_second_molar_right": {
+   "label": "37 Lower Second Molar (Right)",
+   "name": "37 Lower Second Molar",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "teeth"
+   ],
+   "meshNames": [
+    "37_Lower_second_molarr_Generated_Mesh_From_X3D684"
+   ],
+   "source": "name rule teeth: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_belly_of_digastric_muscle_left": {
+   "label": "Anterior Belly Of Digastric Muscle (Left)",
+   "name": "Anterior Belly Of Digastric Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "front"
+   ],
+   "rules": [
+    "jaw-muscles-extra"
+   ],
+   "meshNames": [
+    "Anterior_belly_of_digastric_musclel_Generated_Mesh_From_X3D1007"
+   ],
+   "source": "name rule jaw-muscles-extra: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_belly_of_digastric_muscle_right": {
+   "label": "Anterior Belly Of Digastric Muscle (Right)",
+   "name": "Anterior Belly Of Digastric Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "front"
+   ],
+   "rules": [
+    "jaw-muscles-extra"
+   ],
+   "meshNames": [
+    "Anterior_belly_of_digastric_muscler_Generated_Mesh_From_X3D1007"
+   ],
+   "source": "name rule jaw-muscles-extra: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "bucinator_left": {
+   "label": "Bucinator (Left)",
+   "name": "Bucinator",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "front"
+   ],
+   "rules": [
+    "jaw-muscles-extra"
+   ],
+   "meshNames": [
+    "Bucinatorl_Generated_Mesh_From_X3D999"
+   ],
+   "source": "name rule jaw-muscles-extra: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "bucinator_right": {
+   "label": "Bucinator (Right)",
+   "name": "Bucinator",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "front"
+   ],
+   "rules": [
+    "jaw-muscles-extra"
+   ],
+   "meshNames": [
+    "Bucinatorr_Generated_Mesh_From_X3D999"
+   ],
+   "source": "name rule jaw-muscles-extra: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "deep_part_of_masseter_left": {
+   "label": "Deep Part Of Masseter (Left)",
+   "name": "Deep Part Of Masseter",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "left",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Deep_part_of_masseterl_Generated_Mesh_From_X3D988_1",
+    "Deep_part_of_masseterl_Generated_Mesh_From_X3D988_2"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "deep_part_of_masseter_right": {
+   "label": "Deep Part Of Masseter (Right)",
+   "name": "Deep Part Of Masseter",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "right",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Deep_part_of_masseterr_Generated_Mesh_From_X3D988_1",
+    "Deep_part_of_masseterr_Generated_Mesh_From_X3D988_2"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ethmoid_bone": {
+   "label": "Ethmoid Bone",
+   "name": "Ethmoid Bone",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Ethmoid_bone_Generated_Mesh_From_X3D638"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibrous_loop_for_intermediate_digastric_tendon_left": {
+   "label": "Fibrous Loop For Intermediate Digastric Tendon (Left)",
+   "name": "Fibrous Loop For Intermediate Digastric Tendon",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "front"
+   ],
+   "rules": [
+    "jaw-muscles-extra"
+   ],
+   "meshNames": [
+    "Fibrous_loop_for_intermediate_digastric_tendon_l_Generated_Mesh_From_X3D861"
+   ],
+   "source": "name rule jaw-muscles-extra: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibrous_loop_for_intermediate_digastric_tendon_right": {
+   "label": "Fibrous Loop For Intermediate Digastric Tendon (Right)",
+   "name": "Fibrous Loop For Intermediate Digastric Tendon",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "front"
+   ],
+   "rules": [
+    "jaw-muscles-extra"
+   ],
+   "meshNames": [
+    "Fibrous_loop_for_intermediate_digastric_tendon_r_Generated_Mesh_From_X3D861"
+   ],
+   "source": "name rule jaw-muscles-extra: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "frontal_bone": {
+   "label": "Frontal Bone",
+   "name": "Frontal Bone",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "top"
+   ],
+   "rules": [
+    "frontal"
+   ],
+   "meshNames": [
+    "Frontal_bone_Generated_Mesh_From_X3D633_1",
+    "Frontal_bone_Generated_Mesh_From_X3D633_2"
+   ],
+   "source": "name rule frontal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inferior_head_of_lateral_pterygoid_muscle_left": {
+   "label": "Inferior Head Of Lateral Pterygoid Muscle (Left)",
+   "name": "Inferior Head Of Lateral Pterygoid Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "left",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Inferior_head_of_lateral_pterygoid_musclel_Generated_Mesh_From_X3D464"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inferior_head_of_lateral_pterygoid_muscle_right": {
+   "label": "Inferior Head Of Lateral Pterygoid Muscle (Right)",
+   "name": "Inferior Head Of Lateral Pterygoid Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "right",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Inferior_head_of_lateral_pterygoid_muscler_Generated_Mesh_From_X3D464"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inferior_nasal_concha_bone_left": {
+   "label": "Inferior Nasal Concha Bone (Left)",
+   "name": "Inferior Nasal Concha Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Inferior_nasal_concha_bonel_Generated_Mesh_From_X3D654"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inferior_nasal_concha_bone_right": {
+   "label": "Inferior Nasal Concha Bone (Right)",
+   "name": "Inferior Nasal Concha Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Inferior_nasal_concha_boner_Generated_Mesh_From_X3D654"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lacrimal_bone_left": {
+   "label": "Lacrimal Bone (Left)",
+   "name": "Lacrimal Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "LAcrimal_bonel_Generated_Mesh_From_X3D646_1",
+    "LAcrimal_bonel_Generated_Mesh_From_X3D646_2"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lacrimal_bone_right": {
+   "label": "Lacrimal Bone (Right)",
+   "name": "Lacrimal Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "LAcrimal_boner_Generated_Mesh_From_X3D646_1",
+    "LAcrimal_boner_Generated_Mesh_From_X3D646_2"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "left_parietal_bone": {
+   "label": "Left Parietal Bone",
+   "name": "Left Parietal Bone",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back",
+    "top",
+    "left",
+    "right"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Left_parietal_bone_Generated_Mesh_From_X3D643"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "mandible": {
+   "label": "Mandible",
+   "name": "Mandible",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "left",
+    "right",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Mandible_Generated_Mesh_From_X3D639_1",
+    "Mandible_Generated_Mesh_From_X3D639_2"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "maxilla_left": {
+   "label": "Maxilla (Left)",
+   "name": "Maxilla",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Maxillal_Generated_Mesh_From_X3D650_1",
+    "Maxillal_Generated_Mesh_From_X3D650_2"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "maxilla_right": {
+   "label": "Maxilla (Right)",
+   "name": "Maxilla",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Maxillar_Generated_Mesh_From_X3D650_1",
+    "Maxillar_Generated_Mesh_From_X3D650_2"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_pterygoid_muscle_left": {
+   "label": "Medial Pterygoid Muscle (Left)",
+   "name": "Medial Pterygoid Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "left",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Medial_pterygoid_musclel_Generated_Mesh_From_X3D351"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_pterygoid_muscle_right": {
+   "label": "Medial Pterygoid Muscle (Right)",
+   "name": "Medial Pterygoid Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "right",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Medial_pterygoid_muscler_Generated_Mesh_From_X3D351"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "nasal_bone_left": {
+   "label": "Nasal Bone (Left)",
+   "name": "Nasal Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Nasal_bonel_Generated_Mesh_From_X3D648_1",
+    "Nasal_bonel_Generated_Mesh_From_X3D648_2"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "nasal_bone_right": {
+   "label": "Nasal Bone (Right)",
+   "name": "Nasal Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Nasal_boner_Generated_Mesh_From_X3D648_1",
+    "Nasal_boner_Generated_Mesh_From_X3D648_2"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "nasal_septal_cartilage": {
+   "label": "Nasal Septal Cartilage",
+   "name": "Nasal Septal Cartilage",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Nasal_septal_cartilage_Generated_Mesh_From_X3D027"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "occipital_bone": {
+   "label": "Occipital Bone",
+   "name": "Occipital Bone",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back",
+    "top",
+    "left",
+    "right"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Occipital_bone_Generated_Mesh_From_X3D634_1",
+    "Occipital_bone_Generated_Mesh_From_X3D634_2"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "occipital_bone_3": {
+   "label": "Occipital Bone 3",
+   "name": "Occipital Bone 3",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back",
+    "top",
+    "left",
+    "right"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Occipital_bone_Generated_Mesh_From_X3D634_3"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "occipitalis_left": {
+   "label": "Occipitalis (Left)",
+   "name": "Occipitalis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "top",
+    "left"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Occipitalisl_Generated_Mesh_From_X3D322"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "occipitalis_right": {
+   "label": "Occipitalis (Right)",
+   "name": "Occipitalis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "top",
+    "right"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Occipitalisr_Generated_Mesh_From_X3D322"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palatine_bone_left": {
+   "label": "Palatine Bone (Left)",
+   "name": "Palatine Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Palatine_bonel_Generated_Mesh_From_X3D652"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palatine_bone_right": {
+   "label": "Palatine Bone (Right)",
+   "name": "Palatine Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Palatine_boner_Generated_Mesh_From_X3D652"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "parietal_bone_right": {
+   "label": "Parietal Bone (Right)",
+   "name": "Parietal Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "back",
+    "top",
+    "right"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Parietal_boner_Generated_Mesh_From_X3D642"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_belly_of_digastric_muscle_left": {
+   "label": "Posterior Belly Of Digastric Muscle (Left)",
+   "name": "Posterior Belly Of Digastric Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "front"
+   ],
+   "rules": [
+    "jaw-muscles-extra"
+   ],
+   "meshNames": [
+    "Posterior_belly_of_digastric_musclel_Generated_Mesh_From_X3D288"
+   ],
+   "source": "name rule jaw-muscles-extra: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_belly_of_digastric_muscle_right": {
+   "label": "Posterior Belly Of Digastric Muscle (Right)",
+   "name": "Posterior Belly Of Digastric Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "front"
+   ],
+   "rules": [
+    "jaw-muscles-extra"
+   ],
+   "meshNames": [
+    "Posterior_belly_of_digastric_muscler_Generated_Mesh_From_X3D288"
+   ],
+   "source": "name rule jaw-muscles-extra: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sphenoid_bone_left": {
+   "label": "Sphenoid Bone (Left)",
+   "name": "Sphenoid Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Sphenoid_bonel_Generated_Mesh_From_X3D635_1",
+    "Sphenoid_bonel_Generated_Mesh_From_X3D635_2"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_part_of_masseter_left": {
+   "label": "Superficial Part Of Masseter (Left)",
+   "name": "Superficial Part Of Masseter",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "left",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Superficial_part_of_masseterl_Generated_Mesh_From_X3D180_1",
+    "Superficial_part_of_masseterl_Generated_Mesh_From_X3D180_2"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_part_of_masseter_right": {
+   "label": "Superficial Part Of Masseter (Right)",
+   "name": "Superficial Part Of Masseter",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "right",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Superficial_part_of_masseterr_Generated_Mesh_From_X3D180_1",
+    "Superficial_part_of_masseterr_Generated_Mesh_From_X3D180_2"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superior_head_of_lateral_pterygoid_muscle_left": {
+   "label": "Superior Head Of Lateral Pterygoid Muscle (Left)",
+   "name": "Superior Head Of Lateral Pterygoid Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "left",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Superior_head_of_lateral_pterygoid_musclel_Generated_Mesh_From_X3D174"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superior_head_of_lateral_pterygoid_muscle_right": {
+   "label": "Superior Head Of Lateral Pterygoid Muscle (Right)",
+   "name": "Superior Head Of Lateral Pterygoid Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "right",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Superior_head_of_lateral_pterygoid_muscler_Generated_Mesh_From_X3D174"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "temporal_bone_left": {
+   "label": "Temporal Bone (Left)",
+   "name": "Temporal Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "back",
+    "top",
+    "left"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Temporal_bonel_Generated_Mesh_From_X3D636_1",
+    "Temporal_bonel_Generated_Mesh_From_X3D636_2"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "temporal_bone_right": {
+   "label": "Temporal Bone (Right)",
+   "name": "Temporal Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "back",
+    "top",
+    "right"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Temporal_boner_Generated_Mesh_From_X3D636_1",
+    "Temporal_boner_Generated_Mesh_From_X3D636_2"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "temporal_bonel_3": {
+   "label": "Temporal Bonel 3",
+   "name": "Temporal Bonel 3",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back",
+    "top",
+    "left",
+    "right"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Temporal_bonel_Generated_Mesh_From_X3D636_3"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "temporal_boner_3": {
+   "label": "Temporal Boner 3",
+   "name": "Temporal Boner 3",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back",
+    "top",
+    "left",
+    "right"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Temporal_boner_Generated_Mesh_From_X3D636_3"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "temporalis_muscle_left": {
+   "label": "Temporalis Muscle (Left)",
+   "name": "Temporalis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "left",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Temporalis_musclel_Generated_Mesh_From_X3D168_1",
+    "Temporalis_musclel_Generated_Mesh_From_X3D168_2"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "temporalis_muscle_right": {
+   "label": "Temporalis Muscle (Right)",
+   "name": "Temporalis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "right",
+    "bottom"
+   ],
+   "rules": [
+    "jaw"
+   ],
+   "meshNames": [
+    "Temporalis_muscler_Generated_Mesh_From_X3D168_1",
+    "Temporalis_muscler_Generated_Mesh_From_X3D168_2"
+   ],
+   "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "temporoparietalis_muscle_left": {
+   "label": "Temporoparietalis Muscle (Left)",
+   "name": "Temporoparietalis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "top",
+    "left"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Temporoparietalis_musclel_Generated_Mesh_From_X3D164_1",
+    "Temporoparietalis_musclel_Generated_Mesh_From_X3D164_2"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "temporoparietalis_muscle_right": {
+   "label": "Temporoparietalis Muscle (Right)",
+   "name": "Temporoparietalis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "top",
+    "right"
+   ],
+   "rules": [
+    "cranium"
+   ],
+   "meshNames": [
+    "Temporoparietalis_muscler_Generated_Mesh_From_X3D164_1",
+    "Temporoparietalis_muscler_Generated_Mesh_From_X3D164_2"
+   ],
+   "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "vome_right": {
+   "label": "Vome (Right)",
+   "name": "Vome",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-bones"
+   ],
+   "meshNames": [
+    "Vomer_Generated_Mesh_From_X3D905"
+   ],
+   "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "zygomatic_bone_left": {
+   "label": "Zygomatic Bone (Left)",
+   "name": "Zygomatic Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-muscles"
+   ],
+   "meshNames": [
+    "Zygomatic_bonel_Generated_Mesh_From_X3D644_1",
+    "Zygomatic_bonel_Generated_Mesh_From_X3D644_2"
+   ],
+   "source": "name rule face-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "zygomatic_bone_right": {
+   "label": "Zygomatic Bone (Right)",
+   "name": "Zygomatic Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "face-muscles"
+   ],
+   "meshNames": [
+    "Zygomatic_boner_Generated_Mesh_From_X3D644_1",
+    "Zygomatic_boner_Generated_Mesh_From_X3D644_2"
+   ],
+   "source": "name rule face-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  }
+ },
+ "unmapped": []
+}

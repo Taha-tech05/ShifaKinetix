@@ -421,6 +421,7 @@ export const ur: Translations = {
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'کندھے' },
+  regionReview: { notice: 'مسودہ، معالج کے جائزے کا منتظر' },
   regionUnavailable: {
     title: 'یہ حصہ ابھی ڈیمو میں دستیاب نہیں',
     body: 'اس حصے کی حفاظتی جانچ ابھی نہیں بنی، اس لیے ہم یہاں اس کی جانچ نہیں کر سکتے۔ براہ کرم اپنے درد کے بارے میں ڈاکٹر سے بات کریں۔',

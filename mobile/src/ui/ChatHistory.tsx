@@ -8,7 +8,7 @@ import { questions as gateQuestions } from '../gate/evaluate';
 import { MOVEMENTS, localized } from '../movement/movements';
 import { discriminatorQuestions } from '../narrowing/bank';
 import { structureQuestions } from '../narrowing/structureBank';
-import { regionLabel } from '../regions/shoulder';
+import { regionLabel } from '../regions/labels';
 import { useSession } from '../store/session';
 import { useT } from '../store/settings';
 import { BotBubble, UserBubble } from './chat';

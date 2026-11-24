@@ -1,0 +1,1074 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Built by mobile/scripts/build-region-maps.mjs from scripts/region-defs.mjs with name rules only (no geometry). Keys on mesh and structure, never on the pack layer. A structure can belong to several sub-regions. Structures with no sub-region are in \"unmapped\", never dropped. Urdu and Roman Urdu labels need a native speaker's review.",
+ "source": "name rules in mobile/scripts/region-defs.mjs; Z-Anatomy \"Myology\" structure names (see docs/3d-model.md)",
+ "generatedFrom": "mobile/assets/models/pack/body-lite.json and body-lite-female.json (the build fails if they disagree)",
+ "region": "calf",
+ "sided": true,
+ "packRegions": [
+  "lower_leg_calf_shin"
+ ],
+ "subRegions": [
+  {
+   "id": "front",
+   "labels": {
+    "en": "front",
+    "ur": "سامنے",
+    "roman": "samne"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "back",
+   "labels": {
+    "en": "back",
+    "ur": "پیچھے",
+    "roman": "peeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "inner",
+   "labels": {
+    "en": "inner side",
+    "ur": "اندرونی طرف",
+    "roman": "andar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "outer",
+   "labels": {
+    "en": "outer side",
+    "ur": "بیرونی طرف",
+    "roman": "bahar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "top",
+   "labels": {
+    "en": "top",
+    "ur": "اوپر",
+    "roman": "upar"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "bottom",
+   "labels": {
+    "en": "bottom",
+    "ur": "نیچے",
+    "roman": "neeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "calf_right",
+   "side": "right",
+   "labels": {
+    "en": "Right calf",
+    "ur": "دایاں پنڈلی",
+    "roman": "Dayan pindli"
+   },
+   "subRegions": {
+    "front": [
+     "extensor_digitorum_longus_right",
+     "fibularis_tertius_right",
+     "tibia_right",
+     "tibialis_anterior_muscle_right"
+    ],
+    "back": [
+     "flexor_digitorum_longus_right",
+     "lateral_head_of_gastrocnemius_right",
+     "medial_head_of_gastrocnemius_right",
+     "plantaris_muscle_right",
+     "popliteus_muscle_right",
+     "soleus_muscle_right",
+     "tibialis_posterior_muscle_right"
+    ],
+    "inner": [
+     "tibia_right",
+     "tibialis_posterior_muscle_right"
+    ],
+    "outer": [
+     "anterior_ligament_of_fibular_head_right",
+     "anterior_tibiofibular_ligament_right",
+     "articular_capsule_of_superior_tibiofibular_head_right",
+     "calcaneofibular_ligament_right",
+     "deep_part_of_tibial_collateral_ligament_right",
+     "fibula_right",
+     "fibular_collateral_ligament_right",
+     "fibularis_brevis_right",
+     "fibularis_longus_right",
+     "popliteofibular_ligament_right",
+     "posterior_ligament_of_fibular_head_right",
+     "superficial_part_of_tibial_collateral_ligament_right",
+     "transverse_tibiofibular_ligament_right"
+    ],
+    "top": [
+     "anterior_ligament_of_fibular_head_right",
+     "articular_capsule_of_superior_tibiofibular_head_right",
+     "deep_part_of_tibial_collateral_ligament_right",
+     "fibular_collateral_ligament_right",
+     "popliteofibular_ligament_right",
+     "popliteus_muscle_right",
+     "posterior_ligament_of_fibular_head_right",
+     "superficial_part_of_tibial_collateral_ligament_right"
+    ],
+    "bottom": [
+     "anterior_tibiofibular_ligament_right",
+     "calcaneofibular_ligament_right",
+     "transverse_tibiofibular_ligament_right"
+    ]
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "calf_left",
+   "side": "left",
+   "labels": {
+    "en": "Left calf",
+    "ur": "بایاں پنڈلی",
+    "roman": "Bayan pindli"
+   },
+   "subRegions": {
+    "front": [
+     "extensor_digitorum_longus_left",
+     "fibularis_tertius_left",
+     "tibia_left",
+     "tibialis_anterior_muscle_left"
+    ],
+    "back": [
+     "flexor_digitorum_longus_left",
+     "lateral_head_of_gastrocnemius_left",
+     "medial_head_of_gastrocnemius_left",
+     "plantaris_muscle_left",
+     "popliteus_muscle_left",
+     "soleus_muscle_left",
+     "tibialis_posterior_muscle_left"
+    ],
+    "inner": [
+     "tibia_left",
+     "tibialis_posterior_muscle_left"
+    ],
+    "outer": [
+     "anterior_ligament_of_fibular_head_left",
+     "anterior_tibiofibular_ligament_left",
+     "articular_capsule_of_superior_tibiofibular_head_left",
+     "calcaneofibular_ligament_left",
+     "deep_part_of_tibial_collateral_ligament_left",
+     "fibula_left",
+     "fibular_collateral_ligament_left",
+     "fibularis_brevis_left",
+     "fibularis_longus_left",
+     "popliteofibular_ligament_left",
+     "posterior_ligament_of_fibular_head_left",
+     "superficial_part_of_tibial_collateral_ligament_left",
+     "transverse_tibiofibular_ligament_left"
+    ],
+    "top": [
+     "anterior_ligament_of_fibular_head_left",
+     "articular_capsule_of_superior_tibiofibular_head_left",
+     "deep_part_of_tibial_collateral_ligament_left",
+     "fibular_collateral_ligament_left",
+     "popliteofibular_ligament_left",
+     "popliteus_muscle_left",
+     "posterior_ligament_of_fibular_head_left",
+     "superficial_part_of_tibial_collateral_ligament_left"
+    ],
+    "bottom": [
+     "anterior_tibiofibular_ligament_left",
+     "calcaneofibular_ligament_left",
+     "transverse_tibiofibular_ligament_left"
+    ]
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "structures": {
+  "anterior_ligament_of_fibular_head_left": {
+   "label": "Anterior Ligament Of Fibular Head (Left)",
+   "name": "Anterior Ligament Of Fibular Head",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Anterior_ligament_of_fibular_headl_Plane360"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_ligament_of_fibular_head_right": {
+   "label": "Anterior Ligament Of Fibular Head (Right)",
+   "name": "Anterior Ligament Of Fibular Head",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Anterior_ligament_of_fibular_headr_Plane360"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_tibiofibular_ligament_left": {
+   "label": "Anterior Tibiofibular Ligament (Left)",
+   "name": "Anterior Tibiofibular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-bottom"
+   ],
+   "meshNames": [
+    "Anterior_tibiofibular_ligamentl001_Plane352",
+    "Anterior_tibiofibular_ligamentl_Plane353"
+   ],
+   "source": "name rule calf-ligaments-bottom: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_tibiofibular_ligament_right": {
+   "label": "Anterior Tibiofibular Ligament (Right)",
+   "name": "Anterior Tibiofibular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-bottom"
+   ],
+   "meshNames": [
+    "Anterior_tibiofibular_ligamentr001_Plane353",
+    "Anterior_tibiofibular_ligamentr_Plane352"
+   ],
+   "source": "name rule calf-ligaments-bottom: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "articular_capsule_of_superior_tibiofibular_head_left": {
+   "label": "Articular Capsule Of Superior Tibiofibular Head (Left)",
+   "name": "Articular Capsule Of Superior Tibiofibular Head",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Articular_capsule_of_superior_tibiofibular_headl_Plane350"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "articular_capsule_of_superior_tibiofibular_head_right": {
+   "label": "Articular Capsule Of Superior Tibiofibular Head (Right)",
+   "name": "Articular Capsule Of Superior Tibiofibular Head",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Articular_capsule_of_superior_tibiofibular_headr_Plane350"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneofibular_ligament_left": {
+   "label": "Calcaneofibular Ligament (Left)",
+   "name": "Calcaneofibular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-bottom"
+   ],
+   "meshNames": [
+    "Calcaneofibular_ligamentl_Plane347"
+   ],
+   "source": "name rule calf-ligaments-bottom: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneofibular_ligament_right": {
+   "label": "Calcaneofibular Ligament (Right)",
+   "name": "Calcaneofibular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-bottom"
+   ],
+   "meshNames": [
+    "Calcaneofibular_ligamentr_Plane347"
+   ],
+   "source": "name rule calf-ligaments-bottom: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "deep_part_of_tibial_collateral_ligament_left": {
+   "label": "Deep Part Of Tibial Collateral Ligament (Left)",
+   "name": "Deep Part Of Tibial Collateral Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Deep_part_of_tibial_collateral_ligamentl_Plane340"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "deep_part_of_tibial_collateral_ligament_right": {
+   "label": "Deep Part Of Tibial Collateral Ligament (Right)",
+   "name": "Deep Part Of Tibial Collateral Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Deep_part_of_tibial_collateral_ligamentr_Plane340"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_longus_left": {
+   "label": "Extensor Digitorum Longus (Left)",
+   "name": "Extensor Digitorum Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "tibialis-anterior"
+   ],
+   "meshNames": [
+    "Extensor_digitorum_longusl_Generated_Mesh_From_X3D972_1",
+    "Extensor_digitorum_longusl_Generated_Mesh_From_X3D972_2"
+   ],
+   "source": "name rule tibialis-anterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_longus_right": {
+   "label": "Extensor Digitorum Longus (Right)",
+   "name": "Extensor Digitorum Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "tibialis-anterior"
+   ],
+   "meshNames": [
+    "Extensor_digitorum_longusr_Generated_Mesh_From_X3D972_1",
+    "Extensor_digitorum_longusr_Generated_Mesh_From_X3D972_2"
+   ],
+   "source": "name rule tibialis-anterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibula_left": {
+   "label": "Fibula (Left)",
+   "name": "Fibula",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "fibula"
+   ],
+   "meshNames": [
+    "Fibulal_Generated_Mesh_From_X3D348_1",
+    "Fibulal_Generated_Mesh_From_X3D348_2"
+   ],
+   "source": "name rule fibula: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibula_right": {
+   "label": "Fibula (Right)",
+   "name": "Fibula",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "fibula"
+   ],
+   "meshNames": [
+    "Fibular_Cone029_1",
+    "Fibular_Cone029_2"
+   ],
+   "source": "name rule fibula: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibular_collateral_ligament_left": {
+   "label": "Fibular Collateral Ligament (Left)",
+   "name": "Fibular Collateral Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Fibular_collateral_ligamentl_Plane324"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibular_collateral_ligament_right": {
+   "label": "Fibular Collateral Ligament (Right)",
+   "name": "Fibular Collateral Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Fibular_collateral_ligamentr_Plane324"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_brevis_left": {
+   "label": "Fibularis Brevis (Left)",
+   "name": "Fibularis Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "fibularis"
+   ],
+   "meshNames": [
+    "Fibularis_brevisl_Generated_Mesh_From_X3D859_1",
+    "Fibularis_brevisl_Generated_Mesh_From_X3D859_2"
+   ],
+   "source": "name rule fibularis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_brevis_right": {
+   "label": "Fibularis Brevis (Right)",
+   "name": "Fibularis Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "fibularis"
+   ],
+   "meshNames": [
+    "Fibularis_brevisr_Generated_Mesh_From_X3D859_1",
+    "Fibularis_brevisr_Generated_Mesh_From_X3D859_2"
+   ],
+   "source": "name rule fibularis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_longus_left": {
+   "label": "Fibularis Longus (Left)",
+   "name": "Fibularis Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "fibularis"
+   ],
+   "meshNames": [
+    "Fibularis_longusl_Generated_Mesh_From_X3D857_1",
+    "Fibularis_longusl_Generated_Mesh_From_X3D857_2"
+   ],
+   "source": "name rule fibularis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_longus_right": {
+   "label": "Fibularis Longus (Right)",
+   "name": "Fibularis Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "fibularis"
+   ],
+   "meshNames": [
+    "Fibularis_longusr_Generated_Mesh_From_X3D857_1",
+    "Fibularis_longusr_Generated_Mesh_From_X3D857_2"
+   ],
+   "source": "name rule fibularis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_tertius_left": {
+   "label": "Fibularis Tertius (Left)",
+   "name": "Fibularis Tertius",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "tibialis-anterior"
+   ],
+   "meshNames": [
+    "Fibularis_tertiusl_Generated_Mesh_From_X3D855_1",
+    "Fibularis_tertiusl_Generated_Mesh_From_X3D855_2"
+   ],
+   "source": "name rule tibialis-anterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_tertius_right": {
+   "label": "Fibularis Tertius (Right)",
+   "name": "Fibularis Tertius",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "tibialis-anterior"
+   ],
+   "meshNames": [
+    "Fibularis_tertiusr_Generated_Mesh_From_X3D855_1",
+    "Fibularis_tertiusr_Generated_Mesh_From_X3D855_2"
+   ],
+   "source": "name rule tibialis-anterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_longus_left": {
+   "label": "Flexor Digitorum Longus (Left)",
+   "name": "Flexor Digitorum Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "calf-muscles"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_longusl_Generated_Mesh_From_X3D502_1",
+    "Flexor_digitorum_longusl_Generated_Mesh_From_X3D502_2"
+   ],
+   "source": "name rule calf-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_longus_right": {
+   "label": "Flexor Digitorum Longus (Right)",
+   "name": "Flexor Digitorum Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "calf-muscles"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_longusr_Generated_Mesh_From_X3D502_1",
+    "Flexor_digitorum_longusr_Generated_Mesh_From_X3D502_2"
+   ],
+   "source": "name rule calf-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_head_of_gastrocnemius_left": {
+   "label": "Lateral Head Of Gastrocnemius (Left)",
+   "name": "Lateral Head Of Gastrocnemius",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "calf-muscles"
+   ],
+   "meshNames": [
+    "Lateral_head_of_gastrocnemiusl_Generated_Mesh_From_X3D405_1",
+    "Lateral_head_of_gastrocnemiusl_Generated_Mesh_From_X3D405_2"
+   ],
+   "source": "name rule calf-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_head_of_gastrocnemius_right": {
+   "label": "Lateral Head Of Gastrocnemius (Right)",
+   "name": "Lateral Head Of Gastrocnemius",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "calf-muscles"
+   ],
+   "meshNames": [
+    "Lateral_head_of_gastrocnemiusr_Generated_Mesh_From_X3D405_1",
+    "Lateral_head_of_gastrocnemiusr_Generated_Mesh_From_X3D405_2"
+   ],
+   "source": "name rule calf-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_head_of_gastrocnemius_left": {
+   "label": "Medial Head Of Gastrocnemius (Left)",
+   "name": "Medial Head Of Gastrocnemius",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "calf-muscles"
+   ],
+   "meshNames": [
+    "Medial_head_of_gastrocnemiusl_Generated_Mesh_From_X3D355_1",
+    "Medial_head_of_gastrocnemiusl_Generated_Mesh_From_X3D355_2"
+   ],
+   "source": "name rule calf-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_head_of_gastrocnemius_right": {
+   "label": "Medial Head Of Gastrocnemius (Right)",
+   "name": "Medial Head Of Gastrocnemius",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "calf-muscles"
+   ],
+   "meshNames": [
+    "Medial_head_of_gastrocnemiusr_Generated_Mesh_From_X3D355_1",
+    "Medial_head_of_gastrocnemiusr_Generated_Mesh_From_X3D355_2"
+   ],
+   "source": "name rule calf-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantaris_muscle_left": {
+   "label": "Plantaris Muscle (Left)",
+   "name": "Plantaris Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "calf-muscles"
+   ],
+   "meshNames": [
+    "Plantaris_musclel_Generated_Mesh_From_X3D294_1",
+    "Plantaris_musclel_Generated_Mesh_From_X3D294_2"
+   ],
+   "source": "name rule calf-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantaris_muscle_right": {
+   "label": "Plantaris Muscle (Right)",
+   "name": "Plantaris Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "calf-muscles"
+   ],
+   "meshNames": [
+    "Plantaris_muscler_Generated_Mesh_From_X3D294_1",
+    "Plantaris_muscler_Generated_Mesh_From_X3D294_2"
+   ],
+   "source": "name rule calf-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "popliteofibular_ligament_left": {
+   "label": "Popliteofibular Ligament (Left)",
+   "name": "Popliteofibular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Popliteofibular_ligamentl_Plane281"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "popliteofibular_ligament_right": {
+   "label": "Popliteofibular Ligament (Right)",
+   "name": "Popliteofibular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Popliteofibular_ligamentr_Plane281"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "popliteus_muscle_left": {
+   "label": "Popliteus Muscle (Left)",
+   "name": "Popliteus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "top"
+   ],
+   "rules": [
+    "popliteus"
+   ],
+   "meshNames": [
+    "Popliteus_musclel_Generated_Mesh_From_X3D290_2",
+    "Popliteus_musclel_Generated_Mesh_From_X3D290_1"
+   ],
+   "source": "name rule popliteus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "popliteus_muscle_right": {
+   "label": "Popliteus Muscle (Right)",
+   "name": "Popliteus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "top"
+   ],
+   "rules": [
+    "popliteus"
+   ],
+   "meshNames": [
+    "Popliteus_muscler_Generated_Mesh_From_X3D290_2",
+    "Popliteus_muscler_Generated_Mesh_From_X3D290_1"
+   ],
+   "source": "name rule popliteus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_ligament_of_fibular_head_left": {
+   "label": "Posterior Ligament Of Fibular Head (Left)",
+   "name": "Posterior Ligament Of Fibular Head",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Posterior_ligament_of_fibular_headl_Plane280"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_ligament_of_fibular_head_right": {
+   "label": "Posterior Ligament Of Fibular Head (Right)",
+   "name": "Posterior Ligament Of Fibular Head",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Posterior_ligament_of_fibular_headr_Plane280"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "soleus_muscle_left": {
+   "label": "Soleus Muscle (Left)",
+   "name": "Soleus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "calf-muscles"
+   ],
+   "meshNames": [
+    "Soleus_musclel_Generated_Mesh_From_X3D212_1",
+    "Soleus_musclel_Generated_Mesh_From_X3D212_2"
+   ],
+   "source": "name rule calf-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "soleus_muscle_right": {
+   "label": "Soleus Muscle (Right)",
+   "name": "Soleus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "calf-muscles"
+   ],
+   "meshNames": [
+    "Soleus_muscler_Generated_Mesh_From_X3D212_1",
+    "Soleus_muscler_Generated_Mesh_From_X3D212_2"
+   ],
+   "source": "name rule calf-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_part_of_tibial_collateral_ligament_left": {
+   "label": "Superficial Part Of Tibial Collateral Ligament (Left)",
+   "name": "Superficial Part Of Tibial Collateral Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Superficial_part_of_tibial_collateral_ligamentl_Plane262"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_part_of_tibial_collateral_ligament_right": {
+   "label": "Superficial Part Of Tibial Collateral Ligament (Right)",
+   "name": "Superficial Part Of Tibial Collateral Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-top"
+   ],
+   "meshNames": [
+    "Superficial_part_of_tibial_collateral_ligamentr_Plane262"
+   ],
+   "source": "name rule calf-ligaments-top: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibia_left": {
+   "label": "Tibia (Left)",
+   "name": "Tibia",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "tibia"
+   ],
+   "meshNames": [
+    "Tibial_Generated_Mesh_From_X3D248_1",
+    "Tibial_Generated_Mesh_From_X3D248_2"
+   ],
+   "source": "name rule tibia: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibia_right": {
+   "label": "Tibia (Right)",
+   "name": "Tibia",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "tibia"
+   ],
+   "meshNames": [
+    "Tibiar_Cone012_1",
+    "Tibiar_Cone012_2"
+   ],
+   "source": "name rule tibia: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibialis_anterior_muscle_left": {
+   "label": "Tibialis Anterior Muscle (Left)",
+   "name": "Tibialis Anterior Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "tibialis-anterior"
+   ],
+   "meshNames": [
+    "Tibialis_anterior_musclel_Generated_Mesh_From_X3D154_1",
+    "Tibialis_anterior_musclel_Generated_Mesh_From_X3D154_2"
+   ],
+   "source": "name rule tibialis-anterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibialis_anterior_muscle_right": {
+   "label": "Tibialis Anterior Muscle (Right)",
+   "name": "Tibialis Anterior Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "tibialis-anterior"
+   ],
+   "meshNames": [
+    "Tibialis_anterior_muscler_Generated_Mesh_From_X3D154_1",
+    "Tibialis_anterior_muscler_Generated_Mesh_From_X3D154_2"
+   ],
+   "source": "name rule tibialis-anterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibialis_posterior_muscle_left": {
+   "label": "Tibialis Posterior Muscle (Left)",
+   "name": "Tibialis Posterior Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "tibialis-posterior"
+   ],
+   "meshNames": [
+    "Tibialis_posterior_musclel_Generated_Mesh_From_X3D152_1",
+    "Tibialis_posterior_musclel_Generated_Mesh_From_X3D152_2"
+   ],
+   "source": "name rule tibialis-posterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibialis_posterior_muscle_right": {
+   "label": "Tibialis Posterior Muscle (Right)",
+   "name": "Tibialis Posterior Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "tibialis-posterior"
+   ],
+   "meshNames": [
+    "Tibialis_posterior_muscler_Generated_Mesh_From_X3D152_1",
+    "Tibialis_posterior_muscler_Generated_Mesh_From_X3D152_2"
+   ],
+   "source": "name rule tibialis-posterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transverse_tibiofibular_ligament_left": {
+   "label": "Transverse Tibiofibular Ligament (Left)",
+   "name": "Transverse Tibiofibular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-bottom"
+   ],
+   "meshNames": [
+    "Transverse_tibiofibular_ligamentl_Plane252"
+   ],
+   "source": "name rule calf-ligaments-bottom: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transverse_tibiofibular_ligament_right": {
+   "label": "Transverse Tibiofibular Ligament (Right)",
+   "name": "Transverse Tibiofibular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom",
+    "outer"
+   ],
+   "rules": [
+    "calf-ligaments-bottom"
+   ],
+   "meshNames": [
+    "Transverse_tibiofibular_ligamentr_Plane252"
+   ],
+   "source": "name rule calf-ligaments-bottom: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  }
+ },
+ "unmapped": []
+}

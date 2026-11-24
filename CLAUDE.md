@@ -16,7 +16,8 @@
 | `server/app/gate.py`, `session_gate.py` | Python gate evaluator | C — **FROZEN core** |
 | `server/app/audit.py` (+ audit triggers in `db.py`) | Append-only audit log | C — **FROZEN core** |
 | `mobile/src/gate/`, `flow/`, `questions/`, `storage/` | Safety flow, intake, offline SQLite | A |
-| `mobile/src/narrowing/`, `regions/`, `reports/` | Narrowing, region select, doctor report | A (TODO: confirm) |
+| `mobile/src/regions/` (registry, geometry, maps, labels, `data/`) | Region registry, region maps and geometry, region labels, pick logic | B (Taha) owns the code, geometry and maps; A (Zaid) reviews the content (sub-region ids, zone ids). Enabling a region also needs Saud's gate wiring: see `docs/review/region-wiring-change-request.md` |
+| `mobile/src/narrowing/`, `reports/` | Narrowing, doctor report | A (TODO: confirm) |
 | `mobile/src/components/body3d/`, `movement/`, `data/`, `assets/models/` | 3D body, movement/rig | B |
 | `mobile/src/app/`, `ui/`, `theme/`, `components/`, `i18n/`, `store/` | Expo Router shell, UI, theme, Urdu | B |
 | `mobile/src/server/` | Upload/connection to API | B + C (TODO: confirm) |
@@ -101,7 +102,7 @@ Cross-checks (repo root, after `npm ci` and server install):
 
 ## Could not determine from the repo
 - Whether pgvector is actually used (not in requirements; default DB is SQLite).
-- Exact owners for `shared/` non-gate JSON, `mobile/src/server/`, `mobile/src/narrowing|regions|reports`, and CI files.
+- Exact owners for `shared/` non-gate JSON, `mobile/src/server/`, `mobile/src/narrowing|reports`, and CI files.
 - Mobile build/release command (EAS profile names).
 - Lint command for Python beyond `ruff check .` config (no ruff config file found).
 - `docs/team-workflow.md` says PRs go into `develop`; git status shows `main` as the PR base. Confirm which applies.

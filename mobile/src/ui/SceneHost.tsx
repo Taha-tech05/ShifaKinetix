@@ -22,7 +22,8 @@ import { SeeBodyPill } from '../chat/live/SeeBodyPill';
 import { useKeyboardHeight } from '../chat/live/useKeyboardHeight';
 import { highlightNamesFor } from '../regions/regionMap';
 import { outOfScopeMessage } from '../regions/messages';
-import { regionLabel, selectionKey } from '../regions/shoulder';
+import { RegionReviewNotice } from '../regions/RegionReviewNotice';
+import { regionLabel, selectionKey } from '../regions/labels';
 import type { BodyLayer } from '../regions/types';
 import { useChrome } from '../store/chrome';
 import { useSession } from '../store/session';
@@ -432,7 +433,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
   const compact = chatUi && isCompact(bodyVisible, snap, sheetH, screenH);
   // the message box is where a picked answer is sent from, so it is there for every question; typing in it is a separate permission
   const showComposer = chatUi && !!sheetChat;
-  const canType = !!sheetChat?.onFreeText && composerAllowed(sheetChat.question);
+  const canType = !!sheetChat?.onFreeText && composerAllowed(sheetChat.question, selection?.regionId);
   const draft = useScene((s) => s.draft);
   const processing = useScene((s) => s.processing);
   const showSeeBody = chatUi && bodyVisible && !!sheetChat?.question.needs_body && snap !== 'min';
@@ -525,6 +526,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
             <Chip tone="region" icon="locate" label={label} />
           </View>
         ) : null}
+        {leaf !== 'urgent' && leaf !== 'region-unavailable' ? <RegionReviewNotice regionId={selection?.regionId} /> : null}
       </View>
       {bodyVisible && !movementStage && message !== 'none' ? (
         <View style={[styles.note, { backgroundColor: colors.controlFill, top: topH }]} pointerEvents="none">

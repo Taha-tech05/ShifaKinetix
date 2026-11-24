@@ -1,0 +1,489 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Built by mobile/scripts/build-region-maps.mjs from scripts/region-defs.mjs with name rules only (no geometry). Keys on mesh and structure, never on the pack layer. A structure can belong to several sub-regions. Structures with no sub-region are in \"unmapped\", never dropped. Urdu and Roman Urdu labels need a native speaker's review.",
+ "source": "name rules in mobile/scripts/region-defs.mjs; Z-Anatomy \"Myology\" structure names (see docs/3d-model.md)",
+ "generatedFrom": "mobile/assets/models/pack/body-lite.json and body-lite-female.json (the build fails if they disagree)",
+ "region": "abdomen",
+ "sided": false,
+ "packRegions": [
+  "core_abdomen"
+ ],
+ "subRegions": [
+  {
+   "id": "front",
+   "labels": {
+    "en": "front",
+    "ur": "سامنے",
+    "roman": "samne"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "back",
+   "labels": {
+    "en": "back",
+    "ur": "پیچھے",
+    "roman": "peeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "left",
+   "labels": {
+    "en": "left side",
+    "ur": "بائیں طرف",
+    "roman": "bayan taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "right",
+   "labels": {
+    "en": "right side",
+    "ur": "دائیں طرف",
+    "roman": "dayan taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "top",
+   "labels": {
+    "en": "top",
+    "ur": "اوپر",
+    "roman": "upar"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "bottom",
+   "labels": {
+    "en": "bottom",
+    "ur": "نیچے",
+    "roman": "neeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "abdomen",
+   "side": null,
+   "labels": {
+    "en": "Abdomen",
+    "ur": "پیٹ",
+    "roman": "Pait"
+   },
+   "subRegions": {
+    "front": [
+     "external_abdominal_oblique_left",
+     "external_abdominal_oblique_right",
+     "inferior_oblique_musclel_grp1",
+     "inferior_oblique_muscler_grp1",
+     "inguinal_ligament_left",
+     "inguinal_ligament_right",
+     "internal_abdominal_oblique_left",
+     "internal_abdominal_oblique_right",
+     "linea_alba",
+     "oblique_cord_left",
+     "oblique_cord_right",
+     "rectus_abdominis_muscle_left",
+     "rectus_abdominis_muscle_right",
+     "superior_oblique_musclel_grp1",
+     "superior_oblique_muscler_grp1",
+     "transversus_abdominis_muscle_left",
+     "transversus_abdominis_muscle_right",
+     "trochlea_of_superior_oblique_musclel_grp1",
+     "trochlea_of_superior_oblique_muscler_grp1"
+    ],
+    "back": [],
+    "left": [
+     "external_abdominal_oblique_left",
+     "inferior_oblique_musclel_grp1",
+     "inferior_oblique_muscler_grp1",
+     "internal_abdominal_oblique_left",
+     "oblique_cord_left",
+     "superior_oblique_musclel_grp1",
+     "superior_oblique_muscler_grp1",
+     "transversus_abdominis_muscle_left",
+     "trochlea_of_superior_oblique_musclel_grp1",
+     "trochlea_of_superior_oblique_muscler_grp1"
+    ],
+    "right": [
+     "external_abdominal_oblique_right",
+     "inferior_oblique_musclel_grp1",
+     "inferior_oblique_muscler_grp1",
+     "internal_abdominal_oblique_right",
+     "oblique_cord_right",
+     "superior_oblique_musclel_grp1",
+     "superior_oblique_muscler_grp1",
+     "transversus_abdominis_muscle_right",
+     "trochlea_of_superior_oblique_musclel_grp1",
+     "trochlea_of_superior_oblique_muscler_grp1"
+    ],
+    "top": [],
+    "bottom": [
+     "inguinal_ligament_left",
+     "inguinal_ligament_right"
+    ]
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "structures": {
+  "external_abdominal_oblique_left": {
+   "label": "External Abdominal Oblique (Left)",
+   "name": "External Abdominal Oblique",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "External_abdominal_obliquel_Generated_Mesh_From_X3D962"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "external_abdominal_oblique_right": {
+   "label": "External Abdominal Oblique (Right)",
+   "name": "External Abdominal Oblique",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "right"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "External_abdominal_obliquer_Generated_Mesh_From_X3D962"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inferior_oblique_musclel_grp1": {
+   "label": "Inferior Oblique Musclel Grp1",
+   "name": "Inferior Oblique Musclel Grp1",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left",
+    "right"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Inferior_oblique_musclel_grp1015"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inferior_oblique_muscler_grp1": {
+   "label": "Inferior Oblique Muscler Grp1",
+   "name": "Inferior Oblique Muscler Grp1",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left",
+    "right"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Inferior_oblique_muscler_grp1015"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inguinal_ligament_left": {
+   "label": "Inguinal Ligament (Left)",
+   "name": "Inguinal Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "inguinal"
+   ],
+   "meshNames": [
+    "Inguinal_ligamentl_Generated_Mesh_From_X3D460"
+   ],
+   "source": "name rule inguinal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inguinal_ligament_right": {
+   "label": "Inguinal Ligament (Right)",
+   "name": "Inguinal Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "bottom"
+   ],
+   "rules": [
+    "inguinal"
+   ],
+   "meshNames": [
+    "Inguinal_ligamentr_Generated_Mesh_From_X3D460"
+   ],
+   "source": "name rule inguinal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "internal_abdominal_oblique_left": {
+   "label": "Internal Abdominal Oblique (Left)",
+   "name": "Internal Abdominal Oblique",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Internal_abdominal_obliquel_Generated_Mesh_From_X3D456"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "internal_abdominal_oblique_right": {
+   "label": "Internal Abdominal Oblique (Right)",
+   "name": "Internal Abdominal Oblique",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "right"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Internal_abdominal_obliquer_Generated_Mesh_From_X3D456"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "linea_alba": {
+   "label": "Linea Alba",
+   "name": "Linea Alba",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "rectus"
+   ],
+   "meshNames": [
+    "Linea_alba_Generated_Mesh_From_X3D383"
+   ],
+   "source": "name rule rectus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "oblique_cord_left": {
+   "label": "Oblique Cord (Left)",
+   "name": "Oblique Cord",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Oblique_cordl_Generated_Mesh_From_X3D335"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "oblique_cord_right": {
+   "label": "Oblique Cord (Right)",
+   "name": "Oblique Cord",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "right"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Oblique_cordr_Generated_Mesh_From_X3D335"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "rectus_abdominis_muscle_left": {
+   "label": "Rectus Abdominis Muscle (Left)",
+   "name": "Rectus Abdominis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "rectus"
+   ],
+   "meshNames": [
+    "Rectus_abdominis_musclel_Generated_Mesh_From_X3D249_1",
+    "Rectus_abdominis_musclel_Generated_Mesh_From_X3D249_2"
+   ],
+   "source": "name rule rectus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "rectus_abdominis_muscle_right": {
+   "label": "Rectus Abdominis Muscle (Right)",
+   "name": "Rectus Abdominis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "rectus"
+   ],
+   "meshNames": [
+    "Rectus_abdominis_muscler_Generated_Mesh_From_X3D249_1",
+    "Rectus_abdominis_muscler_Generated_Mesh_From_X3D249_2"
+   ],
+   "source": "name rule rectus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superior_oblique_musclel_grp1": {
+   "label": "Superior Oblique Musclel Grp1",
+   "name": "Superior Oblique Musclel Grp1",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left",
+    "right"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Superior_oblique_musclel_grp1006"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superior_oblique_muscler_grp1": {
+   "label": "Superior Oblique Muscler Grp1",
+   "name": "Superior Oblique Muscler Grp1",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left",
+    "right"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Superior_oblique_muscler_grp1006"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transversus_abdominis_muscle_left": {
+   "label": "Transversus Abdominis Muscle (Left)",
+   "name": "Transversus Abdominis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Transversus_abdominis_musclel_Generated_Mesh_From_X3D140"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transversus_abdominis_muscle_right": {
+   "label": "Transversus Abdominis Muscle (Right)",
+   "name": "Transversus Abdominis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "right"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Transversus_abdominis_muscler_Generated_Mesh_From_X3D140"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "trochlea_of_superior_oblique_musclel_grp1": {
+   "label": "Trochlea Of Superior Oblique Musclel Grp1",
+   "name": "Trochlea Of Superior Oblique Musclel Grp1",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left",
+    "right"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Trochlea_of_superior_oblique_musclel_grp1004"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "trochlea_of_superior_oblique_muscler_grp1": {
+   "label": "Trochlea Of Superior Oblique Muscler Grp1",
+   "name": "Trochlea Of Superior Oblique Muscler Grp1",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left",
+    "right"
+   ],
+   "rules": [
+    "obliques"
+   ],
+   "meshNames": [
+    "Trochlea_of_superior_oblique_muscler_grp1004"
+   ],
+   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  }
+ },
+ "unmapped": []
+}

@@ -18,7 +18,7 @@ import { discriminatorQuestions } from '../../narrowing/bank';
 import { structureQuestions } from '../../narrowing/structureBank';
 import { answered, unknown } from '../../questions/answer';
 import { structureIdOfMesh, structuresIn } from '../../regions/regionMap';
-import { sideOfRegion } from '../../regions/shoulder';
+import { sideOfRegion } from '../../regions/labels';
 import { useSession } from '../../store/session';
 import type { HistoryEntry } from '../../store/session';
 import { useT } from '../../store/settings';

@@ -1,5 +1,7 @@
 import { formatMeshLabel } from '../screens/model3d/meshNameUtils';
-import { regionIdFor } from './registry';
+import { classifyPoint, geometryAnchor, geometryApproximatePoint, isGeometryKey } from './geometry';
+import { enabledRegionKeys, regionIdFor, REGIONS } from './registry';
+import type { RegionKey } from './registry';
 import type { HitStructure, BodyLayer, BodySex, Point3D, Side, SubRegionId } from './types';
 
 // Approximate centre of each humeral head, taken from the top 4.5 cm of the humerus mesh in body-lite.json
@@ -23,7 +25,8 @@ export const MAX_BELOW_JOINT = 0.12;
 export const SUB_REGIONS: SubRegionId[] = ['front', 'back', 'top', 'side', 'scapular'];
 
 export interface SubRegionResult {
-  side: Side;
+  /** Null for a midline region (lower back, neck, chest, abdomen, head): no side. */
+  side: Side | null;
   regionId: string;
   subRegionId: SubRegionId;
 }
@@ -31,12 +34,35 @@ export interface SubRegionResult {
 const dist = (a: Point3D, b: Point3D) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 /**
- * Label a tapped point by side and sub-region, or null if it is not near a shoulder.
+ * Label a tapped point by region, side and sub-region, or null if it is not near any region of `scope`.
+ * `scope` is the set of regions that may be picked; it defaults to the ENABLED regions (the registry), so today only the shoulder is
+ * picked and the result is exactly what it was. The other regions are looked up with their geometry (geometry.ts); the nearest anchor
+ * (distance divided by its radius) wins when several regions overlap. Pass `REGION_KEYS` to look at every region (tests, the map tools).
+ */
+export function subRegionFromPoint(p: Point3D, sex: BodySex = 'male', scope: readonly RegionKey[] = enabledRegionKeys()): SubRegionResult | null {
+  let best: { result: SubRegionResult; distance: number } | null = null;
+  const consider = (result: SubRegionResult | null, distance: number) => {
+    if (result && (!best || distance < best.distance)) best = { result, distance };
+  };
+  if (scope.includes('shoulder')) {
+    const sh = shoulderFromPoint(p, sex);
+    if (sh) consider(sh, dist(p, jointsFor(sex)[sh.side as Side]) / SHOULDER_RADIUS);
+  }
+  for (const key of scope) {
+    if (!isGeometryKey(key)) continue;
+    const hit = classifyPoint(key, p, sex);
+    if (hit) consider({ side: hit.side, regionId: REGIONS[key].sided && hit.side ? regionIdFor(key, hit.side) : key, subRegionId: hit.subRegionId }, hit.distance);
+  }
+  return best ? (best as { result: SubRegionResult }).result : null;
+}
+
+/**
+ * The shoulder part of the lookup: label a tapped point by side and sub-region, or null if it is not near a shoulder.
  * The body faces +z and the patient's right is at negative x. The sub-region is the direction the point lies
  * from the joint: top (up), front (+z), back (-z), side (outward) or scapular (behind and towards the midline, the
  * shoulder blade and upper back). Heuristic, not clinically reviewed.
  */
-export function subRegionFromPoint(p: Point3D, sex: BodySex = 'male'): SubRegionResult | null {
+function shoulderFromPoint(p: Point3D, sex: BodySex): SubRegionResult | null {
   const joints = jointsFor(sex);
   const side: Side = dist(p, joints.right) <= dist(p, joints.left) ? 'right' : 'left';
   const j = joints[side];
@@ -69,7 +95,24 @@ export function approximatePoint(side: Side, sub: SubRegionId, sex: BodySex = 'm
     case 'back': return { x: j.x, y: j.y, z: j.z - d };
     case 'side': return { x: j.x + out * d, y: j.y, z: j.z };
     case 'scapular': return { x: j.x - out * 0.06, y: j.y, z: j.z - d };
+    default: return { ...j };
   }
+}
+
+/** A rough point for a side-level region id and sub-region of ANY region ("knee_left", "front_thigh"; "lumbar", "buttock"), or null when the id is unknown. */
+export function approximatePointFor(regionId: string, sub: SubRegionId, sex: BodySex = 'male'): Point3D | null {
+  const cut = regionId.lastIndexOf('_');
+  const side = cut > 0 && (regionId.endsWith('_left') || regionId.endsWith('_right')) ? (regionId.slice(cut + 1) as Side) : null;
+  const key = side ? regionId.slice(0, cut) : regionId;
+  if (key === 'shoulder') return side ? approximatePoint(side, sub, sex) : null;
+  return isGeometryKey(key) ? geometryApproximatePoint(key, side, sub, sex) : null;
+}
+
+/** The joint anchor of a region for a body ("shoulder": the humeral head). Midline regions ignore the side. */
+export function anchorFor(key: RegionKey, side: Side | null, sex: BodySex = 'male'): Point3D {
+  if (key === 'shoulder') return jointsFor(sex)[side ?? 'right'];
+  if (!isGeometryKey(key)) throw new Error(`no geometry for region ${key}`);
+  return geometryAnchor(key, side, sex);
 }
 
 /** "Supraspinatus Muscle" from a raw mesh name: readable, English, side removed (the side is shown separately). */

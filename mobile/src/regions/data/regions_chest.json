@@ -1,0 +1,1586 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Built by mobile/scripts/build-region-maps.mjs from scripts/region-defs.mjs with name rules only (no geometry). Keys on mesh and structure, never on the pack layer. A structure can belong to several sub-regions. Structures with no sub-region are in \"unmapped\", never dropped. Urdu and Roman Urdu labels need a native speaker's review.",
+ "source": "name rules in mobile/scripts/region-defs.mjs; Z-Anatomy \"Myology\" structure names (see docs/3d-model.md)",
+ "generatedFrom": "mobile/assets/models/pack/body-lite.json and body-lite-female.json (the build fails if they disagree)",
+ "region": "chest",
+ "sided": false,
+ "packRegions": [
+  "chest_ribcage"
+ ],
+ "subRegions": [
+  {
+   "id": "front",
+   "labels": {
+    "en": "front",
+    "ur": "سامنے",
+    "roman": "samne"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "back",
+   "labels": {
+    "en": "back",
+    "ur": "پیچھے",
+    "roman": "peeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "left",
+   "labels": {
+    "en": "left side",
+    "ur": "بائیں طرف",
+    "roman": "bayan taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "right",
+   "labels": {
+    "en": "right side",
+    "ur": "دائیں طرف",
+    "roman": "dayan taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "top",
+   "labels": {
+    "en": "top",
+    "ur": "اوپر",
+    "roman": "upar"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "bottom",
+   "labels": {
+    "en": "bottom",
+    "ur": "نیچے",
+    "roman": "neeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "chest",
+   "side": null,
+   "labels": {
+    "en": "Chest",
+    "ur": "سینہ",
+    "roman": "Seena"
+   },
+   "subRegions": {
+    "front": [
+     "10th_rib_left",
+     "10th_rib_right",
+     "11th_rib_left",
+     "11th_rib_right",
+     "12th_rib_left",
+     "12th_rib_right",
+     "1st_rib_left",
+     "1st_rib_right",
+     "2d_rib_left",
+     "2d_rib_right",
+     "3rd_rib_left",
+     "3rd_rib_right",
+     "4th_rib_left",
+     "4th_rib_right",
+     "5th_rib_left",
+     "5th_rib_right",
+     "6th_rib_left",
+     "6th_rib_right",
+     "7th_rib_left",
+     "7th_rib_right",
+     "8th_rib_left",
+     "8th_rib_right",
+     "9th_rib_left",
+     "9th_rib_right",
+     "abdominal_part_of_pectoralis_major_muscle_left",
+     "abdominal_part_of_pectoralis_major_muscle_right",
+     "clavicular_head_of_pectoralis_major_muscle_left",
+     "clavicular_head_of_pectoralis_major_muscle_right",
+     "costal_cartilages_left",
+     "costal_cartilages_right",
+     "costotransverse_ligament_right",
+     "external_intercostal_membrane_left",
+     "external_intercostal_membrane_right",
+     "external_intercostal_muscles_left",
+     "external_intercostal_muscles_right",
+     "iliocostalis_colli_muscle_left",
+     "iliocostalis_colli_muscle_right",
+     "iliocostalis_lumborum_muscle_left",
+     "iliocostalis_lumborum_muscle_right",
+     "iliocostalis_thoracis_muscle_left",
+     "iliocostalis_thoracis_muscle_right",
+     "innermost_intercostal_muscles_left",
+     "innermost_intercostal_muscles_right",
+     "internal_intercostal_membrane_left",
+     "internal_intercostal_membrane_right",
+     "intra_articular_ligament_of_head_of_rib_left",
+     "intra_articular_ligament_of_head_of_rib_right",
+     "manubrium_of_sternum_right",
+     "pectoralis_minor_muscle_left",
+     "pectoralis_minor_muscle_right",
+     "radiate_ligament_of_head_of_rib_left",
+     "radiate_ligament_of_head_of_rib_right",
+     "sternocostal_head_of_pectoralis_major_muscle_left",
+     "sternocostal_head_of_pectoralis_major_muscle_right",
+     "sternum_right",
+     "xiphoid_process"
+    ],
+    "back": [
+     "10th_rib_left",
+     "10th_rib_right",
+     "11th_rib_left",
+     "11th_rib_right",
+     "12th_rib_left",
+     "12th_rib_right",
+     "1st_rib_left",
+     "1st_rib_right",
+     "2d_rib_left",
+     "2d_rib_right",
+     "3rd_rib_left",
+     "3rd_rib_right",
+     "4th_rib_left",
+     "4th_rib_right",
+     "5th_rib_left",
+     "5th_rib_right",
+     "6th_rib_left",
+     "6th_rib_right",
+     "7th_rib_left",
+     "7th_rib_right",
+     "8th_rib_left",
+     "8th_rib_right",
+     "9th_rib_left",
+     "9th_rib_right",
+     "costal_cartilages_left",
+     "costal_cartilages_right",
+     "costotransverse_ligament_right",
+     "external_intercostal_membrane_left",
+     "external_intercostal_membrane_right",
+     "external_intercostal_muscles_left",
+     "external_intercostal_muscles_right",
+     "iliocostalis_colli_muscle_left",
+     "iliocostalis_colli_muscle_right",
+     "iliocostalis_lumborum_muscle_left",
+     "iliocostalis_lumborum_muscle_right",
+     "iliocostalis_thoracis_muscle_left",
+     "iliocostalis_thoracis_muscle_right",
+     "innermost_intercostal_muscles_left",
+     "innermost_intercostal_muscles_right",
+     "internal_intercostal_membrane_left",
+     "internal_intercostal_membrane_right",
+     "intra_articular_ligament_of_head_of_rib_left",
+     "intra_articular_ligament_of_head_of_rib_right",
+     "radiate_ligament_of_head_of_rib_left",
+     "radiate_ligament_of_head_of_rib_right",
+     "sternocostal_head_of_pectoralis_major_muscle_left",
+     "sternocostal_head_of_pectoralis_major_muscle_right",
+     "t",
+     "t1",
+     "t2",
+     "t3",
+     "t4",
+     "t5",
+     "t6",
+     "t7",
+     "t8",
+     "t9_generated_mesh_from_x3d"
+    ],
+    "left": [
+     "10th_rib_left",
+     "11th_rib_left",
+     "12th_rib_left",
+     "1st_rib_left",
+     "2d_rib_left",
+     "3rd_rib_left",
+     "4th_rib_left",
+     "5th_rib_left",
+     "6th_rib_left",
+     "7th_rib_left",
+     "8th_rib_left",
+     "9th_rib_left",
+     "abdominal_part_of_pectoralis_major_muscle_left",
+     "clavicular_head_of_pectoralis_major_muscle_left",
+     "costal_cartilages_left",
+     "external_intercostal_membrane_left",
+     "external_intercostal_muscles_left",
+     "iliocostalis_colli_muscle_left",
+     "iliocostalis_lumborum_muscle_left",
+     "iliocostalis_thoracis_muscle_left",
+     "innermost_intercostal_muscles_left",
+     "internal_intercostal_membrane_left",
+     "intra_articular_ligament_of_head_of_rib_left",
+     "pectoralis_minor_muscle_left",
+     "radiate_ligament_of_head_of_rib_left",
+     "serratus_anterior_muscle_left",
+     "sternocostal_head_of_pectoralis_major_muscle_left"
+    ],
+    "right": [
+     "10th_rib_right",
+     "11th_rib_right",
+     "12th_rib_right",
+     "1st_rib_right",
+     "2d_rib_right",
+     "3rd_rib_right",
+     "4th_rib_right",
+     "5th_rib_right",
+     "6th_rib_right",
+     "7th_rib_right",
+     "8th_rib_right",
+     "9th_rib_right",
+     "abdominal_part_of_pectoralis_major_muscle_right",
+     "clavicular_head_of_pectoralis_major_muscle_right",
+     "costal_cartilages_right",
+     "costotransverse_ligament_right",
+     "external_intercostal_membrane_right",
+     "external_intercostal_muscles_right",
+     "iliocostalis_colli_muscle_right",
+     "iliocostalis_lumborum_muscle_right",
+     "iliocostalis_thoracis_muscle_right",
+     "innermost_intercostal_muscles_right",
+     "internal_intercostal_membrane_right",
+     "intra_articular_ligament_of_head_of_rib_right",
+     "pectoralis_minor_muscle_right",
+     "radiate_ligament_of_head_of_rib_right",
+     "serratus_anterior_muscle_right",
+     "sternocostal_head_of_pectoralis_major_muscle_right"
+    ],
+    "top": [],
+    "bottom": []
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "structures": {
+  "10th_rib_left": {
+   "label": "10th Rib (Left)",
+   "name": "10th Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "10th_ribl_Generated_Mesh_From_X3D891_1",
+    "10th_ribl_Generated_Mesh_From_X3D891_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "10th_rib_right": {
+   "label": "10th Rib (Right)",
+   "name": "10th Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "10th_ribr_Generated_Mesh_From_X3D891_1",
+    "10th_ribr_Generated_Mesh_From_X3D891_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "11th_rib_left": {
+   "label": "11th Rib (Left)",
+   "name": "11th Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "11th_ribl_Generated_Mesh_From_X3D893_1",
+    "11th_ribl_Generated_Mesh_From_X3D893_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "11th_rib_right": {
+   "label": "11th Rib (Right)",
+   "name": "11th Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "11th_ribr_Generated_Mesh_From_X3D893_1",
+    "11th_ribr_Generated_Mesh_From_X3D893_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "12th_rib_left": {
+   "label": "12th Rib (Left)",
+   "name": "12th Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "12th_ribl_Generated_Mesh_From_X3D895_1",
+    "12th_ribl_Generated_Mesh_From_X3D895_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "12th_rib_right": {
+   "label": "12th Rib (Right)",
+   "name": "12th Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "12th_ribr_Generated_Mesh_From_X3D895_1",
+    "12th_ribr_Generated_Mesh_From_X3D895_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "1st_rib_left": {
+   "label": "1st Rib (Left)",
+   "name": "1st Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "1st_ribl_Generated_Mesh_From_X3D854_1",
+    "1st_ribl_Generated_Mesh_From_X3D854_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "1st_rib_right": {
+   "label": "1st Rib (Right)",
+   "name": "1st Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "1st_ribr_Generated_Mesh_From_X3D854_1",
+    "1st_ribr_Generated_Mesh_From_X3D854_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "2d_rib_left": {
+   "label": "2d Rib (Left)",
+   "name": "2d Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "2d_ribl_Generated_Mesh_From_X3D856_1",
+    "2d_ribl_Generated_Mesh_From_X3D856_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "2d_rib_right": {
+   "label": "2d Rib (Right)",
+   "name": "2d Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "2d_ribr_Generated_Mesh_From_X3D856_1",
+    "2d_ribr_Generated_Mesh_From_X3D856_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "3rd_rib_left": {
+   "label": "3rd Rib (Left)",
+   "name": "3rd Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "3rd_ribl_Generated_Mesh_From_X3D858_1",
+    "3rd_ribl_Generated_Mesh_From_X3D858_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "3rd_rib_right": {
+   "label": "3rd Rib (Right)",
+   "name": "3rd Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "3rd_ribr_Generated_Mesh_From_X3D858_1",
+    "3rd_ribr_Generated_Mesh_From_X3D858_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "4th_rib_left": {
+   "label": "4th Rib (Left)",
+   "name": "4th Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "4th_ribl_Generated_Mesh_From_X3D860_1",
+    "4th_ribl_Generated_Mesh_From_X3D860_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "4th_rib_right": {
+   "label": "4th Rib (Right)",
+   "name": "4th Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "4th_ribr_Generated_Mesh_From_X3D860_1",
+    "4th_ribr_Generated_Mesh_From_X3D860_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "5th_rib_left": {
+   "label": "5th Rib (Left)",
+   "name": "5th Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "5th_ribl_Generated_Mesh_From_X3D870_1",
+    "5th_ribl_Generated_Mesh_From_X3D870_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "5th_rib_right": {
+   "label": "5th Rib (Right)",
+   "name": "5th Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "5th_ribr_Generated_Mesh_From_X3D870_1",
+    "5th_ribr_Generated_Mesh_From_X3D870_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "6th_rib_left": {
+   "label": "6th Rib (Left)",
+   "name": "6th Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "6th_ribl_Generated_Mesh_From_X3D876_1",
+    "6th_ribl_Generated_Mesh_From_X3D876_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "6th_rib_right": {
+   "label": "6th Rib (Right)",
+   "name": "6th Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "6th_ribr_Cone019_1",
+    "6th_ribr_Cone019_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "7th_rib_left": {
+   "label": "7th Rib (Left)",
+   "name": "7th Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "7th_ribl_Generated_Mesh_From_X3D882_1",
+    "7th_ribl_Generated_Mesh_From_X3D882_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "7th_rib_right": {
+   "label": "7th Rib (Right)",
+   "name": "7th Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "7th_ribr_Generated_Mesh_From_X3D882_1",
+    "7th_ribr_Generated_Mesh_From_X3D882_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "8th_rib_left": {
+   "label": "8th Rib (Left)",
+   "name": "8th Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "8th_ribl_Generated_Mesh_From_X3D886_1",
+    "8th_ribl_Generated_Mesh_From_X3D886_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "8th_rib_right": {
+   "label": "8th Rib (Right)",
+   "name": "8th Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "8th_ribr_Generated_Mesh_From_X3D886_1",
+    "8th_ribr_Generated_Mesh_From_X3D886_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "9th_rib_left": {
+   "label": "9th Rib (Left)",
+   "name": "9th Rib",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "9th_ribl_Generated_Mesh_From_X3D888_1",
+    "9th_ribl_Generated_Mesh_From_X3D888_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "9th_rib_right": {
+   "label": "9th Rib (Right)",
+   "name": "9th Rib",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "9th_ribr_Generated_Mesh_From_X3D888_1",
+    "9th_ribr_Generated_Mesh_From_X3D888_2"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "abdominal_part_of_pectoralis_major_muscle_left": {
+   "label": "Abdominal Part Of Pectoralis Major Muscle (Left)",
+   "name": "Abdominal Part Of Pectoralis Major Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left"
+   ],
+   "rules": [
+    "pectorals"
+   ],
+   "meshNames": [
+    "Abdominal_part_of_pectoralis_major_musclel_Generated_Mesh_From_X3D1020_1",
+    "Abdominal_part_of_pectoralis_major_musclel_Generated_Mesh_From_X3D1020_2"
+   ],
+   "source": "name rule pectorals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "abdominal_part_of_pectoralis_major_muscle_right": {
+   "label": "Abdominal Part Of Pectoralis Major Muscle (Right)",
+   "name": "Abdominal Part Of Pectoralis Major Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "right"
+   ],
+   "rules": [
+    "pectorals"
+   ],
+   "meshNames": [
+    "Abdominal_part_of_pectoralis_major_muscler_Generated_Mesh_From_X3D1020_1",
+    "Abdominal_part_of_pectoralis_major_muscler_Generated_Mesh_From_X3D1020_2"
+   ],
+   "source": "name rule pectorals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "clavicular_head_of_pectoralis_major_muscle_left": {
+   "label": "Clavicular Head Of Pectoralis Major Muscle (Left)",
+   "name": "Clavicular Head Of Pectoralis Major Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left"
+   ],
+   "rules": [
+    "pectorals"
+   ],
+   "meshNames": [
+    "Clavicular_head_of_pectoralis_major_musclel_Generated_Mesh_From_X3D997_1",
+    "Clavicular_head_of_pectoralis_major_musclel_Generated_Mesh_From_X3D997_2"
+   ],
+   "source": "name rule pectorals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "clavicular_head_of_pectoralis_major_muscle_right": {
+   "label": "Clavicular Head Of Pectoralis Major Muscle (Right)",
+   "name": "Clavicular Head Of Pectoralis Major Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "right"
+   ],
+   "rules": [
+    "pectorals"
+   ],
+   "meshNames": [
+    "Clavicular_head_of_pectoralis_major_muscler_Generated_Mesh_From_X3D997_1",
+    "Clavicular_head_of_pectoralis_major_muscler_Generated_Mesh_From_X3D997_2"
+   ],
+   "source": "name rule pectorals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "costal_cartilages_left": {
+   "label": "Costal Cartilages (Left)",
+   "name": "Costal Cartilages",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "sternum",
+    "ribs"
+   ],
+   "meshNames": [
+    "Costal_cartilagesl_Generated_Mesh_From_X3D108"
+   ],
+   "source": "name rule sternum, ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "costal_cartilages_right": {
+   "label": "Costal Cartilages (Right)",
+   "name": "Costal Cartilages",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "sternum",
+    "ribs"
+   ],
+   "meshNames": [
+    "Costal_cartilagesr_Generated_Mesh_From_X3D108"
+   ],
+   "source": "name rule sternum, ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "costotransverse_ligament_right": {
+   "label": "Costotransverse Ligament (Right)",
+   "name": "Costotransverse Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "Costotransverse_ligamentr_Plane342"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "external_intercostal_membrane_left": {
+   "label": "External Intercostal Membrane (Left)",
+   "name": "External Intercostal Membrane",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs",
+    "intercostals"
+   ],
+   "meshNames": [
+    "External_intercostal_membranel_Plane325"
+   ],
+   "source": "name rule ribs, intercostals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "external_intercostal_membrane_right": {
+   "label": "External Intercostal Membrane (Right)",
+   "name": "External Intercostal Membrane",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs",
+    "intercostals"
+   ],
+   "meshNames": [
+    "External_intercostal_membraner_Plane325"
+   ],
+   "source": "name rule ribs, intercostals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "external_intercostal_muscles_left": {
+   "label": "External Intercostal Muscles (Left)",
+   "name": "External Intercostal Muscles",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs",
+    "intercostals"
+   ],
+   "meshNames": [
+    "External_intercostal_musclesl_Generated_Mesh_From_X3D879"
+   ],
+   "source": "name rule ribs, intercostals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "external_intercostal_muscles_right": {
+   "label": "External Intercostal Muscles (Right)",
+   "name": "External Intercostal Muscles",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs",
+    "intercostals"
+   ],
+   "meshNames": [
+    "External_intercostal_musclesr_Generated_Mesh_From_X3D879"
+   ],
+   "source": "name rule ribs, intercostals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliocostalis_colli_muscle_left": {
+   "label": "Iliocostalis Colli Muscle (Left)",
+   "name": "Iliocostalis Colli Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "Iliocostalis_colli_musclel_Generated_Mesh_From_X3D474"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliocostalis_colli_muscle_right": {
+   "label": "Iliocostalis Colli Muscle (Right)",
+   "name": "Iliocostalis Colli Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "Iliocostalis_colli_muscler_Generated_Mesh_From_X3D474"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliocostalis_lumborum_muscle_left": {
+   "label": "Iliocostalis Lumborum Muscle (Left)",
+   "name": "Iliocostalis Lumborum Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "Iliocostalis_lumborum_musclel_Generated_Mesh_From_X3D472"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliocostalis_lumborum_muscle_right": {
+   "label": "Iliocostalis Lumborum Muscle (Right)",
+   "name": "Iliocostalis Lumborum Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "Iliocostalis_lumborum_muscler_Generated_Mesh_From_X3D472"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliocostalis_thoracis_muscle_left": {
+   "label": "Iliocostalis Thoracis Muscle (Left)",
+   "name": "Iliocostalis Thoracis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "Iliocostalis_thoracis_musclel_Generated_Mesh_From_X3D470"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliocostalis_thoracis_muscle_right": {
+   "label": "Iliocostalis Thoracis Muscle (Right)",
+   "name": "Iliocostalis Thoracis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "Iliocostalis_thoracis_muscler_Generated_Mesh_From_X3D470"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "innermost_intercostal_muscles_left": {
+   "label": "Innermost Intercostal Muscles (Left)",
+   "name": "Innermost Intercostal Muscles",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs",
+    "intercostals"
+   ],
+   "meshNames": [
+    "Innermost_intercostal_musclesl_Generated_Mesh_From_X3D458"
+   ],
+   "source": "name rule ribs, intercostals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "innermost_intercostal_muscles_right": {
+   "label": "Innermost Intercostal Muscles (Right)",
+   "name": "Innermost Intercostal Muscles",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs",
+    "intercostals"
+   ],
+   "meshNames": [
+    "Innermost_intercostal_musclesr_Generated_Mesh_From_X3D458"
+   ],
+   "source": "name rule ribs, intercostals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "internal_intercostal_membrane_left": {
+   "label": "Internal Intercostal Membrane (Left)",
+   "name": "Internal Intercostal Membrane",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs",
+    "intercostals"
+   ],
+   "meshNames": [
+    "Internal_intercostal_membranel_Plane318"
+   ],
+   "source": "name rule ribs, intercostals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "internal_intercostal_membrane_right": {
+   "label": "Internal Intercostal Membrane (Right)",
+   "name": "Internal Intercostal Membrane",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs",
+    "intercostals"
+   ],
+   "meshNames": [
+    "Internal_intercostal_membraner_Plane318"
+   ],
+   "source": "name rule ribs, intercostals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intra_articular_ligament_of_head_of_rib_left": {
+   "label": "Intra Articular Ligament Of Head Of Rib (Left)",
+   "name": "Intra Articular Ligament Of Head Of Rib",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "Intra_articular_ligament_of_head_of_ribl_Plane312"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intra_articular_ligament_of_head_of_rib_right": {
+   "label": "Intra Articular Ligament Of Head Of Rib (Right)",
+   "name": "Intra Articular Ligament Of Head Of Rib",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "Intra_articular_ligament_of_head_of_ribr_Plane312"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "manubrium_of_sternum_right": {
+   "label": "Manubrium Of Sternum (Right)",
+   "name": "Manubrium Of Sternum",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "manubrium"
+   ],
+   "meshNames": [
+    "Manubrium_of_sternumr_Cone020_1",
+    "Manubrium_of_sternumr_Cone020_2"
+   ],
+   "source": "name rule manubrium: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pectoralis_minor_muscle_left": {
+   "label": "Pectoralis Minor Muscle (Left)",
+   "name": "Pectoralis Minor Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left"
+   ],
+   "rules": [
+    "pectorals"
+   ],
+   "meshNames": [
+    "Pectoralis_minor_musclel_Generated_Mesh_From_X3D300"
+   ],
+   "source": "name rule pectorals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pectoralis_minor_muscle_right": {
+   "label": "Pectoralis Minor Muscle (Right)",
+   "name": "Pectoralis Minor Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "right"
+   ],
+   "rules": [
+    "pectorals"
+   ],
+   "meshNames": [
+    "Pectoralis_minor_muscler_Generated_Mesh_From_X3D300"
+   ],
+   "source": "name rule pectorals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "radiate_ligament_of_head_of_rib_left": {
+   "label": "Radiate Ligament Of Head Of Rib (Left)",
+   "name": "Radiate Ligament Of Head Of Rib",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "Radiate_ligament_of_head_of_ribl_Plane270"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "radiate_ligament_of_head_of_rib_right": {
+   "label": "Radiate Ligament Of Head Of Rib (Right)",
+   "name": "Radiate Ligament Of Head Of Rib",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "ribs"
+   ],
+   "meshNames": [
+    "Radiate_ligament_of_head_of_ribr_Plane270"
+   ],
+   "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "serratus_anterior_muscle_left": {
+   "label": "Serratus Anterior Muscle (Left)",
+   "name": "Serratus Anterior Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "left"
+   ],
+   "rules": [
+    "serratus"
+   ],
+   "meshNames": [
+    "Serratus_anterior_musclel_Generated_Mesh_From_X3D222"
+   ],
+   "source": "name rule serratus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "serratus_anterior_muscle_right": {
+   "label": "Serratus Anterior Muscle (Right)",
+   "name": "Serratus Anterior Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "right"
+   ],
+   "rules": [
+    "serratus"
+   ],
+   "meshNames": [
+    "Serratus_anterior_muscler_Generated_Mesh_From_X3D222"
+   ],
+   "source": "name rule serratus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sternocostal_head_of_pectoralis_major_muscle_left": {
+   "label": "Sternocostal Head Of Pectoralis Major Muscle (Left)",
+   "name": "Sternocostal Head Of Pectoralis Major Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "left"
+   ],
+   "rules": [
+    "sternum",
+    "ribs",
+    "pectorals"
+   ],
+   "meshNames": [
+    "Sternocostal_head_of_pectoralis_major_musclel_Generated_Mesh_From_X3D196_1",
+    "Sternocostal_head_of_pectoralis_major_musclel_Generated_Mesh_From_X3D196_2"
+   ],
+   "source": "name rule sternum, ribs, pectorals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sternocostal_head_of_pectoralis_major_muscle_right": {
+   "label": "Sternocostal Head Of Pectoralis Major Muscle (Right)",
+   "name": "Sternocostal Head Of Pectoralis Major Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "right"
+   ],
+   "rules": [
+    "sternum",
+    "ribs",
+    "pectorals"
+   ],
+   "meshNames": [
+    "Sternocostal_head_of_pectoralis_major_muscler_Generated_Mesh_From_X3D196_1",
+    "Sternocostal_head_of_pectoralis_major_muscler_Generated_Mesh_From_X3D196_2"
+   ],
+   "source": "name rule sternum, ribs, pectorals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sternum_right": {
+   "label": "Sternum (Right)",
+   "name": "Sternum",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "sternum"
+   ],
+   "meshNames": [
+    "Sternumr_Cone021_1",
+    "Sternumr_Cone021_2"
+   ],
+   "source": "name rule sternum: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "t": {
+   "label": "T",
+   "name": "T",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "thoracic-vertebrae"
+   ],
+   "meshNames": [
+    "T10_Generated_Mesh_From_X3D001_1",
+    "T10_Generated_Mesh_From_X3D001_2",
+    "T11_Generated_Mesh_From_X3D002_1",
+    "T11_Generated_Mesh_From_X3D002_2",
+    "T12_Generated_Mesh_From_X3D003_1",
+    "T12_Generated_Mesh_From_X3D003_2"
+   ],
+   "source": "name rule thoracic-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "t1": {
+   "label": "T1",
+   "name": "T1",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "thoracic-vertebrae"
+   ],
+   "meshNames": [
+    "T1_Generated_Mesh_From_X3D900_1",
+    "T1_Generated_Mesh_From_X3D900_2"
+   ],
+   "source": "name rule thoracic-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "t2": {
+   "label": "T2",
+   "name": "T2",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "thoracic-vertebrae"
+   ],
+   "meshNames": [
+    "T2_Generated_Mesh_From_X3D901_1",
+    "T2_Generated_Mesh_From_X3D901_2"
+   ],
+   "source": "name rule thoracic-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "t3": {
+   "label": "T3",
+   "name": "T3",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "thoracic-vertebrae"
+   ],
+   "meshNames": [
+    "T3_Generated_Mesh_From_X3D902_1",
+    "T3_Generated_Mesh_From_X3D902_2"
+   ],
+   "source": "name rule thoracic-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "t4": {
+   "label": "T4",
+   "name": "T4",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "thoracic-vertebrae"
+   ],
+   "meshNames": [
+    "T4_Generated_Mesh_From_X3D903_1",
+    "T4_Generated_Mesh_From_X3D903_2"
+   ],
+   "source": "name rule thoracic-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "t5": {
+   "label": "T5",
+   "name": "T5",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "thoracic-vertebrae"
+   ],
+   "meshNames": [
+    "T5_Generated_Mesh_From_X3D911_1",
+    "T5_Generated_Mesh_From_X3D911_2"
+   ],
+   "source": "name rule thoracic-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "t6": {
+   "label": "T6",
+   "name": "T6",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "thoracic-vertebrae"
+   ],
+   "meshNames": [
+    "T6_Generated_Mesh_From_X3D912_1",
+    "T6_Generated_Mesh_From_X3D912_2"
+   ],
+   "source": "name rule thoracic-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "t7": {
+   "label": "T7",
+   "name": "T7",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "thoracic-vertebrae"
+   ],
+   "meshNames": [
+    "T7_Generated_Mesh_From_X3D913_1",
+    "T7_Generated_Mesh_From_X3D913_2"
+   ],
+   "source": "name rule thoracic-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "t8": {
+   "label": "T8",
+   "name": "T8",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "thoracic-vertebrae"
+   ],
+   "meshNames": [
+    "T8_Cone015_1",
+    "T8_Cone015_2"
+   ],
+   "source": "name rule thoracic-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "t9_generated_mesh_from_x3d": {
+   "label": "T9 Generated Mesh From X3d",
+   "name": "T9 Generated Mesh From X3d",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "thoracic-vertebrae"
+   ],
+   "meshNames": [
+    "T9_Generated_Mesh_From_X3D_1",
+    "T9_Generated_Mesh_From_X3D_2"
+   ],
+   "source": "name rule thoracic-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "xiphoid_process": {
+   "label": "Xiphoid Process",
+   "name": "Xiphoid Process",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "sternum"
+   ],
+   "meshNames": [
+    "Xiphoid_process_Generated_Mesh_From_X3D840_1",
+    "Xiphoid_process_Generated_Mesh_From_X3D840_2"
+   ],
+   "source": "name rule sternum: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  }
+ },
+ "unmapped": []
+}
