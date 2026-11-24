@@ -19,6 +19,7 @@ from sqlalchemy import Engine
 from sqlalchemy.exc import IntegrityError
 
 from app import accounts_api, chat_api, checkin, db, evidence, matcher_api, store
+from app.conditions import conditions_for
 from app.gate import Bank, bank_for, is_valid_answer
 from app.narrowing import SPECS, narrow
 from app.rag import retrieval
@@ -248,9 +249,9 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
         if gate_output["verdict"] != "SAFE":
             return report  # no narrowing, ranking or model output for a patient the gate has stopped
 
-        if region != store.DEFAULT_REGION:
+        if conditions_for(region) is None or region not in SPECS:
             # No condition table exists for this region yet, so there is NO ranked differential, no write-up and no evidence:
-            # the doctor gets the gate result, the facts and the movement narrowing only.
+            # the doctor gets the gate result, the facts and the movement narrowing only. (Never another region's conditions.)
             if region in SPECS:
                 movements, ignored = store.usable_movements(context.get("movements"), region)
                 report.update(downstream="no_condition_table", narrowing=narrow(movements, region), movementsNotUsed=ignored)
@@ -258,12 +259,12 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
                 report.update(downstream="no_condition_table")
             return report
 
-        movements, ignored = store.usable_movements(context.get("movements"))
+        movements, ignored = store.usable_movements(context.get("movements"), region)
         try:
-            ranking = rank(canonical, movements, context.get("regionId"))
+            ranking = rank(canonical, movements, context.get("regionId"), region)
         except ValueError:
-            ranking = rank(canonical, movements, None)  # an unrecognised region is treated as not recorded
-        narrowing = narrow(movements)
+            ranking = rank(canonical, movements, None, region)  # an unrecognised tapped id is treated as not recorded
+        narrowing = narrow(movements, region)
         write_up = write_doctor_summary(ranking, narrowing, writer)
         explained = {item["conditionId"]: item["explanation"] for item in write_up["items"]}
         report.update(
