@@ -9,76 +9,166 @@
     {
       "id": "lumbar.low_back_centre",
       "label": "Low back, in the middle",
+      "labels": {
+        "en": "Low back, in the middle",
+        "ur": "کمر کا نچلا حصہ، بیچ میں",
+        "roman": "Kamar ka nichla hissa, beech mein"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.low_back_side",
       "label": "Low back, on the painful side",
+      "labels": {
+        "en": "Low back, on the painful side",
+        "ur": "کمر کا نچلا حصہ، دردناک طرف",
+        "roman": "Kamar ka nichla hissa, dardnaak taraf"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.buttock",
       "label": "Buttock",
+      "labels": {
+        "en": "Buttock",
+        "ur": "کولہا",
+        "roman": "Kolha"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.back_thigh",
       "label": "Back of the thigh",
+      "labels": {
+        "en": "Back of the thigh",
+        "ur": "ران کا پچھلا حصہ",
+        "roman": "Raan ka pichla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.spreads",
       "label": "It spreads or travels down the leg",
+      "labels": {
+        "en": "It spreads or travels down the leg",
+        "ur": "درد ٹانگ میں نیچے کی طرف پھیلتا ہے",
+        "roman": "Dard tang mein neeche ki taraf phailta hai"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.elsewhere",
       "label": "Somewhere else",
+      "labels": {
+        "en": "Somewhere else",
+        "ur": "کہیں اور",
+        "roman": "Kahin aur"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.outer_hip",
       "label": "Outer hip",
+      "labels": {
+        "en": "Outer hip",
+        "ur": "کولہے کا باہر والا حصہ",
+        "roman": "Kolhay ka bahar wala hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.groin_front_hip",
       "label": "Groin or front of the hip",
+      "labels": {
+        "en": "Groin or front of the hip",
+        "ur": "پیڑو یا کولہے کا اگلا حصہ",
+        "roman": "Pairoo ya kolhay ka agla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.front_thigh",
       "label": "Front of the thigh",
+      "labels": {
+        "en": "Front of the thigh",
+        "ur": "ران کا اگلا حصہ",
+        "roman": "Raan ka agla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.slr_low_back",
       "label": "Low back",
+      "labels": {
+        "en": "Low back",
+        "ur": "کمر کا نچلا حصہ",
+        "roman": "Kamar ka nichla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.slr_back_thigh",
       "label": "Back of the thigh",
+      "labels": {
+        "en": "Back of the thigh",
+        "ur": "ران کا پچھلا حصہ",
+        "roman": "Raan ka pichla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.slr_below_knee",
       "label": "Below the knee",
+      "labels": {
+        "en": "Below the knee",
+        "ur": "گھٹنے سے نیچے",
+        "roman": "Ghutnay se neeche"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.slr_foot",
       "label": "Foot or toes",
+      "labels": {
+        "en": "Foot or toes",
+        "ur": "پاؤں یا انگلیاں",
+        "roman": "Paaon ya ungliyan"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.slr_spreads",
       "label": "It spreads or travels down the leg",
+      "labels": {
+        "en": "It spreads or travels down the leg",
+        "ur": "درد ٹانگ میں نیچے کی طرف پھیلتا ہے",
+        "roman": "Dard tang mein neeche ki taraf phailta hai"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "lumbar.slr_elsewhere",
       "label": "Somewhere else",
+      "labels": {
+        "en": "Somewhere else",
+        "ur": "کہیں اور",
+        "roman": "Kahin aur"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     }
   ]

@@ -11,7 +11,10 @@ Run from the repository root: python scripts/add_movement_zones.py
 """
 
 import json
+import re
 from pathlib import Path
+
+from movement_text import MOVEMENTS, NATIVE_REVIEW, NOTE_SENTENCES, ZONE_LABELS  # noqa: E402  (same folder)
 
 SHARED = Path(__file__).resolve().parent.parent / "shared"
 LABEL = "draft, awaiting clinician review"
@@ -138,6 +141,23 @@ SLR = {"painZones": [("low_back", "Low back"), ("back_thigh", "Back of the thigh
                                  "clinician decision; until then the app should not offer it."}}
 
 
+def tri(en, ur, roman):
+    return {"en": en, "ur": ur, "roman": roman}
+
+
+def zone_entry(zone_id, label):
+    """A pain zone with its English label (`label`, read by the server) and the three-language `labels` (read by the phone)."""
+    ur, roman = ZONE_LABELS[label]
+    return {"id": zone_id, "label": label, "labels": tri(label, ur, roman), "review": LABEL, "source": UNSOURCED}
+
+
+def caution(note):
+    """The safety note in three languages. English is exactly selfPerform.safetyNote."""
+    sentences = [x for x in re.split(r"(?<=\.)\s+", note) if x]
+    assert all(x in NOTE_SENTENCES for x in sentences), [x for x in sentences if x not in NOTE_SENTENCES]
+    return tri(note, " ".join(NOTE_SENTENCES[x][0] for x in sentences), " ".join(NOTE_SENTENCES[x][1] for x in sentences))
+
+
 def closed_list(region, doc):
     """Every zone id the region can offer, once each, with its label and source (the closed list the server checks answers against)."""
     out = {}
@@ -147,7 +167,31 @@ def closed_list(region, doc):
     for t in doc.get("nerveTests", []):
         for z in t.get("painZones", []):
             out.setdefault(z["id"], z)
-    return [{"id": z["id"], "label": z["label"], "source": z["source"]} for z in out.values()]
+    return [{"id": z["id"], "label": z["label"], "labels": z["labels"], "review": z["review"], "source": z["source"]} for z in out.values()]
+
+
+def add_movement_text(doc):
+    """name, startPosition, instruction, caution (three languages), order, inPatientFlow and suggestsStructures on each movement.
+
+    A movement the proposal marks doctor_to_confirm is kept in the file but is NOT in the patient flow (inPatientFlow false, order null).
+    suggestsStructures: the right-side structure ids of the muscles that are expected to hurt in that movement (already in this file).
+    """
+    order = 0
+    for mv in doc["movements"]:
+        name, start, instruction = MOVEMENTS[mv["id"]]
+        mv["name"], mv["startPosition"], mv["instruction"] = tri(*name), tri(*start), tri(*instruction)
+        mv["caution"] = caution(mv["selfPerform"]["safetyNote"])
+        in_flow = mv["selfPerform"]["proposal"] != "doctor_to_confirm"
+        mv["inPatientFlow"] = in_flow
+        if in_flow:
+            order += 1
+        mv["order"] = order if in_flow else None
+        seen = []
+        for m in doc["muscles"]:
+            if m["profile"][mv["id"]]["expect"]:
+                seen += [x for x in m["structureIds"]["right"] if x not in seen]
+        mv["suggestsStructures"] = seen
+        mv["textReview"] = NATIVE_REVIEW
 
 
 def apply(region):
@@ -157,14 +201,15 @@ def apply(region):
     for mv in doc["movements"]:
         ids = MOVEMENT_ZONES[region][mv["id"]]
         assert 4 <= len(ids) <= 6, (region, mv["id"])
-        mv["painZones"] = [{"id": f"{region}.{i}", "label": names[i], "source": UNSOURCED} for i in ids]
+        mv["painZones"] = [zone_entry(f"{region}.{i}", names[i]) for i in ids]
         mv["painZonesSource"] = SRC
         proposal, note, reason = SAFETY[mv["id"]]
         mv["selfPerform"] = {"proposal": proposal, "safetyNote": note, "reason": reason, "proposalKey": PROPOSAL_NOTE}
+    add_movement_text(doc)
     if region == "lumbar":
         for t in doc.get("nerveTests", []):
             if t["id"] == "straight_leg_raise":
-                t["painZones"] = [{"id": f"lumbar.slr_{i}", "label": label, "source": UNSOURCED} for i, label in SLR["painZones"]]
+                t["painZones"] = [zone_entry(f"lumbar.slr_{i}", label) for i, label in SLR["painZones"]]
                 t["painZonesSource"] = SRC
                 t["selfPerform"] = SLR["selfPerform"]
     # Where a muscle hurts now lives in shared/muscle_pain_zones.json, not here (one source). Remove the earlier copies.

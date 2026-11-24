@@ -178,31 +178,67 @@
         {
           "id": "lumbar.low_back_centre",
           "label": "Low back, in the middle",
+          "labels": {
+            "en": "Low back, in the middle",
+            "ur": "کمر کا نچلا حصہ، بیچ میں",
+            "roman": "Kamar ka nichla hissa, beech mein"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.low_back_side",
           "label": "Low back, on the painful side",
+          "labels": {
+            "en": "Low back, on the painful side",
+            "ur": "کمر کا نچلا حصہ، دردناک طرف",
+            "roman": "Kamar ka nichla hissa, dardnaak taraf"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.buttock",
           "label": "Buttock",
+          "labels": {
+            "en": "Buttock",
+            "ur": "کولہا",
+            "roman": "Kolha"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.back_thigh",
           "label": "Back of the thigh",
+          "labels": {
+            "en": "Back of the thigh",
+            "ur": "ران کا پچھلا حصہ",
+            "roman": "Raan ka pichla hissa"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.spreads",
           "label": "It spreads or travels down the leg",
+          "labels": {
+            "en": "It spreads or travels down the leg",
+            "ur": "درد ٹانگ میں نیچے کی طرف پھیلتا ہے",
+            "roman": "Dard tang mein neeche ki taraf phailta hai"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
           "label": "Somewhere else",
+          "labels": {
+            "en": "Somewhere else",
+            "ur": "کہیں اور",
+            "roman": "Kahin aur"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         }
       ],
@@ -212,7 +248,35 @@
         "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Lean back only a little.",
         "reason": "Spinal extension while standing. The lumbar red-flag questions come first, but a doctor should confirm this is safe for people with leg symptoms.",
         "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
-      }
+      },
+      "name": {
+        "en": "Lean back a little",
+        "ur": "تھوڑا سا پیچھے جھکیں",
+        "roman": "Thora sa peechay jhukein"
+      },
+      "startPosition": {
+        "en": "Stand next to a wall with your feet apart and your hands on your lower back.",
+        "ur": "دیوار کے پاس پاؤں کھول کر کھڑے ہوں اور ہاتھ کمر کے نچلے حصے پر رکھیں۔",
+        "roman": "Deewar ke paas paaon khol kar khaRay hon aur haath kamar ke nichlay hissay par rakhein."
+      },
+      "instruction": {
+        "en": "Gently lean backward a little, then return.",
+        "ur": "آہستہ سے تھوڑا سا پیچھے جھکیں، پھر واپس آئیں۔",
+        "roman": "Aahista se thora sa peechay jhukein, phir wapas aayein."
+      },
+      "caution": {
+        "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Lean back only a little.",
+        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔ دیوار یا مضبوط کرسی کو پکڑیں تاکہ آپ گر نہ سکیں۔ صرف تھوڑا سا پیچھے جھکیں۔",
+        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein. Deewar ya mazboot kursi ko pakRein taake aap gir na sakein. Sirf thora sa peechay jhukein."
+      },
+      "inPatientFlow": false,
+      "order": null,
+      "suggestsStructures": [
+        "multifidus_lumborum_right",
+        "iliocostalis_lumborum_muscle_right",
+        "longissimus_thoracis_muscle_right"
+      ],
+      "textReview": "Urdu and Roman Urdu are machine-written and await a native speaker. Not reviewed."
     },
     {
       "id": "standing_side_bend",
@@ -227,31 +291,67 @@
         {
           "id": "lumbar.low_back_centre",
           "label": "Low back, in the middle",
+          "labels": {
+            "en": "Low back, in the middle",
+            "ur": "کمر کا نچلا حصہ، بیچ میں",
+            "roman": "Kamar ka nichla hissa, beech mein"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.low_back_side",
           "label": "Low back, on the painful side",
+          "labels": {
+            "en": "Low back, on the painful side",
+            "ur": "کمر کا نچلا حصہ، دردناک طرف",
+            "roman": "Kamar ka nichla hissa, dardnaak taraf"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.buttock",
           "label": "Buttock",
+          "labels": {
+            "en": "Buttock",
+            "ur": "کولہا",
+            "roman": "Kolha"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.outer_hip",
           "label": "Outer hip",
+          "labels": {
+            "en": "Outer hip",
+            "ur": "کولہے کا باہر والا حصہ",
+            "roman": "Kolhay ka bahar wala hissa"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.spreads",
           "label": "It spreads or travels down the leg",
+          "labels": {
+            "en": "It spreads or travels down the leg",
+            "ur": "درد ٹانگ میں نیچے کی طرف پھیلتا ہے",
+            "roman": "Dard tang mein neeche ki taraf phailta hai"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
           "label": "Somewhere else",
+          "labels": {
+            "en": "Somewhere else",
+            "ur": "کہیں اور",
+            "roman": "Kahin aur"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         }
       ],
@@ -261,7 +361,36 @@
         "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Slide your hand down only as far as is comfortable.",
         "reason": "Gentle standing side bend.",
         "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
-      }
+      },
+      "name": {
+        "en": "Bend to the side",
+        "ur": "ایک طرف جھکیں",
+        "roman": "Aik taraf jhukein"
+      },
+      "startPosition": {
+        "en": "Stand next to a wall or chair with your feet apart.",
+        "ur": "دیوار یا کرسی کے پاس پاؤں کھول کر کھڑے ہوں۔",
+        "roman": "Deewar ya kursi ke paas paaon khol kar khaRay hon."
+      },
+      "instruction": {
+        "en": "Slide one hand down the side of your leg, then the other side.",
+        "ur": "ایک ہاتھ کو ٹانگ کے ساتھ نیچے سرکائیں، پھر دوسری طرف۔",
+        "roman": "Aik haath ko tang ke saath neeche sarkayein, phir doosri taraf."
+      },
+      "caution": {
+        "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Slide your hand down only as far as is comfortable.",
+        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔ دیوار یا مضبوط کرسی کو پکڑیں تاکہ آپ گر نہ سکیں۔ ہاتھ کو صرف اتنا نیچے سرکائیں جتنا آرام دہ ہو۔",
+        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein. Deewar ya mazboot kursi ko pakRein taake aap gir na sakein. Haath ko sirf itna neeche sarkayein jitna araam deh ho."
+      },
+      "inPatientFlow": true,
+      "order": 1,
+      "suggestsStructures": [
+        "multifidus_lumborum_right",
+        "iliocostalis_lumborum_muscle_right",
+        "longissimus_thoracis_muscle_right",
+        "quadratus_lumborum_muscle_right"
+      ],
+      "textReview": "Urdu and Roman Urdu are machine-written and await a native speaker. Not reviewed."
     },
     {
       "id": "seated_knee_lift",
@@ -277,26 +406,56 @@
         {
           "id": "lumbar.groin_front_hip",
           "label": "Groin or front of the hip",
+          "labels": {
+            "en": "Groin or front of the hip",
+            "ur": "پیڑو یا کولہے کا اگلا حصہ",
+            "roman": "Pairoo ya kolhay ka agla hissa"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.front_thigh",
           "label": "Front of the thigh",
+          "labels": {
+            "en": "Front of the thigh",
+            "ur": "ران کا اگلا حصہ",
+            "roman": "Raan ka agla hissa"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.low_back_side",
           "label": "Low back, on the painful side",
+          "labels": {
+            "en": "Low back, on the painful side",
+            "ur": "کمر کا نچلا حصہ، دردناک طرف",
+            "roman": "Kamar ka nichla hissa, dardnaak taraf"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.spreads",
           "label": "It spreads or travels down the leg",
+          "labels": {
+            "en": "It spreads or travels down the leg",
+            "ur": "درد ٹانگ میں نیچے کی طرف پھیلتا ہے",
+            "roman": "Dard tang mein neeche ki taraf phailta hai"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
           "label": "Somewhere else",
+          "labels": {
+            "en": "Somewhere else",
+            "ur": "کہیں اور",
+            "roman": "Kahin aur"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         }
       ],
@@ -306,7 +465,34 @@
         "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
         "reason": "Seated, no load.",
         "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
-      }
+      },
+      "name": {
+        "en": "Lift your knee, seated",
+        "ur": "بیٹھ کر اپنا گھٹنا اوپر اٹھائیں",
+        "roman": "Baith kar apna ghutna oopar uthayein"
+      },
+      "startPosition": {
+        "en": "Sit upright on a chair.",
+        "ur": "کرسی پر سیدھے بیٹھیں۔",
+        "roman": "Kursi par seedhay baithein."
+      },
+      "instruction": {
+        "en": "Lift the knee of the painful side toward your chest, then lower it.",
+        "ur": "دردناک طرف کا گھٹنا سینے کی طرف اٹھائیں، پھر نیچے لائیں۔",
+        "roman": "Dardnaak taraf ka ghutna seenay ki taraf uthayein, phir neeche layein."
+      },
+      "caution": {
+        "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔",
+        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein."
+      },
+      "inPatientFlow": true,
+      "order": 2,
+      "suggestsStructures": [
+        "psoas_muscle_right",
+        "iliacus_muscle_right"
+      ],
+      "textReview": "Urdu and Roman Urdu are machine-written and await a native speaker. Not reviewed."
     },
     {
       "id": "bridge",
@@ -323,26 +509,56 @@
         {
           "id": "lumbar.buttock",
           "label": "Buttock",
+          "labels": {
+            "en": "Buttock",
+            "ur": "کولہا",
+            "roman": "Kolha"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.low_back_centre",
           "label": "Low back, in the middle",
+          "labels": {
+            "en": "Low back, in the middle",
+            "ur": "کمر کا نچلا حصہ، بیچ میں",
+            "roman": "Kamar ka nichla hissa, beech mein"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.back_thigh",
           "label": "Back of the thigh",
+          "labels": {
+            "en": "Back of the thigh",
+            "ur": "ران کا پچھلا حصہ",
+            "roman": "Raan ka pichla hissa"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.spreads",
           "label": "It spreads or travels down the leg",
+          "labels": {
+            "en": "It spreads or travels down the leg",
+            "ur": "درد ٹانگ میں نیچے کی طرف پھیلتا ہے",
+            "roman": "Dard tang mein neeche ki taraf phailta hai"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
           "label": "Somewhere else",
+          "labels": {
+            "en": "Somewhere else",
+            "ur": "کہیں اور",
+            "roman": "Kahin aur"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         }
       ],
@@ -352,7 +568,33 @@
         "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Lift only a little way and lower slowly.",
         "reason": "Loaded spine position. A doctor should confirm it is safe for people with back pain.",
         "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
-      }
+      },
+      "name": {
+        "en": "Lift your hips, lying down",
+        "ur": "لیٹ کر کولہے اوپر اٹھائیں",
+        "roman": "Late kar kolhay oopar uthayein"
+      },
+      "startPosition": {
+        "en": "Lie on your back with your knees bent and your feet flat on the floor.",
+        "ur": "پیٹھ کے بل لیٹیں، گھٹنے موڑیں اور پاؤں فرش پر سیدھے رکھیں۔",
+        "roman": "Peeth ke bal letein, ghutnay moRein aur paaon farsh par seedhay rakhein."
+      },
+      "instruction": {
+        "en": "Lift your hips off the floor, then lower slowly.",
+        "ur": "کولہے فرش سے اوپر اٹھائیں، پھر آہستہ سے نیچے لائیں۔",
+        "roman": "Kolhay farsh se oopar uthayein, phir aahista se neeche layein."
+      },
+      "caution": {
+        "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Lift only a little way and lower slowly.",
+        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔ صرف تھوڑا سا اٹھیں اور آہستہ سے نیچے آئیں۔",
+        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein. Sirf thora sa uthein aur aahista se neeche aayein."
+      },
+      "inPatientFlow": false,
+      "order": null,
+      "suggestsStructures": [
+        "gluteus_maximus_muscle_right"
+      ],
+      "textReview": "Urdu and Roman Urdu are machine-written and await a native speaker. Not reviewed."
     },
     {
       "id": "side_lying_leg_lift",
@@ -368,26 +610,56 @@
         {
           "id": "lumbar.outer_hip",
           "label": "Outer hip",
+          "labels": {
+            "en": "Outer hip",
+            "ur": "کولہے کا باہر والا حصہ",
+            "roman": "Kolhay ka bahar wala hissa"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.buttock",
           "label": "Buttock",
+          "labels": {
+            "en": "Buttock",
+            "ur": "کولہا",
+            "roman": "Kolha"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.low_back_side",
           "label": "Low back, on the painful side",
+          "labels": {
+            "en": "Low back, on the painful side",
+            "ur": "کمر کا نچلا حصہ، دردناک طرف",
+            "roman": "Kamar ka nichla hissa, dardnaak taraf"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.spreads",
           "label": "It spreads or travels down the leg",
+          "labels": {
+            "en": "It spreads or travels down the leg",
+            "ur": "درد ٹانگ میں نیچے کی طرف پھیلتا ہے",
+            "roman": "Dard tang mein neeche ki taraf phailta hai"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
           "label": "Somewhere else",
+          "labels": {
+            "en": "Somewhere else",
+            "ur": "کہیں اور",
+            "roman": "Kahin aur"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         }
       ],
@@ -397,7 +669,33 @@
         "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
         "reason": "Getting down to and up from lying on the side can be hard with back pain; a doctor should confirm.",
         "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
-      }
+      },
+      "name": {
+        "en": "Lift your top leg, lying on your side",
+        "ur": "پہلو کے بل لیٹ کر اوپر والی ٹانگ اٹھائیں",
+        "roman": "Pehlu ke bal late kar oopar wali tang uthayein"
+      },
+      "startPosition": {
+        "en": "Lie on your side with the painful side up.",
+        "ur": "پہلو کے بل لیٹیں، دردناک طرف اوپر رکھیں۔",
+        "roman": "Pehlu ke bal letein, dardnaak taraf oopar rakhein."
+      },
+      "instruction": {
+        "en": "Lift the top leg straight up, then lower slowly.",
+        "ur": "اوپر والی ٹانگ سیدھی اوپر اٹھائیں، پھر آہستہ سے نیچے لائیں۔",
+        "roman": "Oopar wali tang seedhi oopar uthayein, phir aahista se neeche layein."
+      },
+      "caution": {
+        "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔",
+        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein."
+      },
+      "inPatientFlow": false,
+      "order": null,
+      "suggestsStructures": [
+        "gluteus_medius_muscle_right"
+      ],
+      "textReview": "Urdu and Roman Urdu are machine-written and await a native speaker. Not reviewed."
     },
     {
       "id": "seated_leg_turn_out",
@@ -412,31 +710,67 @@
         {
           "id": "lumbar.buttock",
           "label": "Buttock",
+          "labels": {
+            "en": "Buttock",
+            "ur": "کولہا",
+            "roman": "Kolha"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.groin_front_hip",
           "label": "Groin or front of the hip",
+          "labels": {
+            "en": "Groin or front of the hip",
+            "ur": "پیڑو یا کولہے کا اگلا حصہ",
+            "roman": "Pairoo ya kolhay ka agla hissa"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.back_thigh",
           "label": "Back of the thigh",
+          "labels": {
+            "en": "Back of the thigh",
+            "ur": "ران کا پچھلا حصہ",
+            "roman": "Raan ka pichla hissa"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.outer_hip",
           "label": "Outer hip",
+          "labels": {
+            "en": "Outer hip",
+            "ur": "کولہے کا باہر والا حصہ",
+            "roman": "Kolhay ka bahar wala hissa"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.spreads",
           "label": "It spreads or travels down the leg",
+          "labels": {
+            "en": "It spreads or travels down the leg",
+            "ur": "درد ٹانگ میں نیچے کی طرف پھیلتا ہے",
+            "roman": "Dard tang mein neeche ki taraf phailta hai"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.elsewhere",
           "label": "Somewhere else",
+          "labels": {
+            "en": "Somewhere else",
+            "ur": "کہیں اور",
+            "roman": "Kahin aur"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         }
       ],
@@ -446,7 +780,35 @@
         "safetyNote": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
         "reason": "Seated, light hand resistance.",
         "proposalKey": "safe_seated: seated or lying, light load. safe_with_support: standing, needs a wall or chair. doctor_to_confirm: the clinician should decide. All are proposals, not approvals."
-      }
+      },
+      "name": {
+        "en": "Turn your thigh outward, seated",
+        "ur": "بیٹھ کر ران کو باہر کی طرف موڑیں",
+        "roman": "Baith kar raan ko bahar ki taraf moRein"
+      },
+      "startPosition": {
+        "en": "Sit on a chair with your hand on the outer side of your knee.",
+        "ur": "کرسی پر بیٹھیں اور ہاتھ گھٹنے کی باہر کی طرف رکھیں۔",
+        "roman": "Kursi par baithein aur haath ghutnay ki bahar ki taraf rakhein."
+      },
+      "instruction": {
+        "en": "Turn your foot inward so your thigh turns outward, against your hand's pressure on the knee.",
+        "ur": "پاؤں کو اندر کی طرف موڑیں تاکہ ران باہر کی طرف مڑے، گھٹنے پر ہاتھ کے دباؤ کے مقابل۔",
+        "roman": "Paaon ko andar ki taraf moRein taake raan bahar ki taraf moRay, ghutnay par haath ke dabao ke muqabil."
+      },
+      "caution": {
+        "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
+        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔",
+        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein."
+      },
+      "inPatientFlow": true,
+      "order": 3,
+      "suggestsStructures": [
+        "psoas_muscle_right",
+        "iliacus_muscle_right",
+        "piriformis_muscle_right"
+      ],
+      "textReview": "Urdu and Roman Urdu are machine-written and await a native speaker. Not reviewed."
     }
   ],
   "muscles": [
@@ -1065,31 +1427,67 @@
         {
           "id": "lumbar.slr_low_back",
           "label": "Low back",
+          "labels": {
+            "en": "Low back",
+            "ur": "کمر کا نچلا حصہ",
+            "roman": "Kamar ka nichla hissa"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.slr_back_thigh",
           "label": "Back of the thigh",
+          "labels": {
+            "en": "Back of the thigh",
+            "ur": "ران کا پچھلا حصہ",
+            "roman": "Raan ka pichla hissa"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.slr_below_knee",
           "label": "Below the knee",
+          "labels": {
+            "en": "Below the knee",
+            "ur": "گھٹنے سے نیچے",
+            "roman": "Ghutnay se neeche"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.slr_foot",
           "label": "Foot or toes",
+          "labels": {
+            "en": "Foot or toes",
+            "ur": "پاؤں یا انگلیاں",
+            "roman": "Paaon ya ungliyan"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.slr_spreads",
           "label": "It spreads or travels down the leg",
+          "labels": {
+            "en": "It spreads or travels down the leg",
+            "ur": "درد ٹانگ میں نیچے کی طرف پھیلتا ہے",
+            "roman": "Dard tang mein neeche ki taraf phailta hai"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         },
         {
           "id": "lumbar.slr_elsewhere",
           "label": "Somewhere else",
+          "labels": {
+            "en": "Somewhere else",
+            "ur": "کہیں اور",
+            "roman": "Kahin aur"
+          },
+          "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"
         }
       ],
