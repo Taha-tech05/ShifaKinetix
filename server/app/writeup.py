@@ -60,7 +60,10 @@ def write_doctor_summary(
     llm: LLM | None = None,
 ) -> dict[str, Any]:
     """Explain the ranking. The order and membership of items always equal the ranking's."""
+    by = "llm"
     if llm is None and groq_llm.available():
+        by = "mock" if groq_llm.mock_enabled() else "llm"
+
         def llm(system, user):
             return groq_llm.chat(system, user, json_mode=True)
 
@@ -91,7 +94,7 @@ def write_doctor_summary(
 
     return {
         "label": LABEL,
-        "generatedBy": "template" if len(replaced) == len(ranking) else "llm" if not replaced else "mixed",
+        "generatedBy": "template" if len(replaced) == len(ranking) else by if not replaced else "mixed",
         "items": items,
         "muscleNote": muscle_note.strip() if _acceptable(muscle_note) else template_muscle_note(narrowing),
         "replacedWithTemplate": replaced,
