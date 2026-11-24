@@ -160,7 +160,10 @@ All code is in `mobile/src/`. Screens use **Expo Router** (file = route).
 | `narrowing/scoring.ts`, `live.ts`, `config.ts`, `bank.ts` | On-phone narrowing: "unknown" adds nothing and never lowers a score; no list shown until enough non-unknown answers; early stop rule. Uses the shared JSON. |
 | `narrowing/structureType.ts`, `structureBank.ts`, `safetyFacts.ts`, `approxArea.ts` | Muscle vs joint vs bone vs nerve scoring, reusing safety answers; where to highlight for structures with no mesh. |
 | `dev/narrowingStub.ts`, `dev/followUpQuestions.ts` | `narrow()` entry point + follow-up questions, marked "PLACEHOLDER, Person C replaces". Real data comes from `shared/`. |
-| `regions/regionMap.ts`, `select.ts`, `shoulder.ts`, `subregion.ts` | Region -> sub-region -> structure map, which parts are visible/picked, shoulder side/region labels. |
+| `regions/registry.ts` | The 13 regions: `sided`, one `enabled` flag (shoulder only, pinned by a test), `reviewStatus` ('draft' shows "draft, awaiting clinician review"). Fail closed for unknown ids. |
+| `regions/maps.ts`, `regionMap.ts`, `data/regions_<r>.json` | Region -> sub-region -> structure maps for all 13 regions (shoulder: `shared/regions_shoulder.json`; the other 12 built by `mobile/scripts/build-region-maps.mjs` from `scripts/region-defs.mjs`). Keyed on structure, never on layer. See `docs/region-maps-report.md`. |
+| `regions/geometry.ts`, `data/geometry.json`, `subregion.ts` | Joint anchor per sex, radius and boxes: a tapped point -> region, side (none for midline regions) and sub-region. The shoulder keeps its older constants. |
+| `regions/labels.ts`, `shoulder.ts`, `select.ts` | Generic region/sub-region labels and `sideOfRegion` (`labels.ts`); the shoulder-only versions (`shoulder.ts`); which parts are visible/picked (`select.ts`). |
 | `movement/movements.ts` + `data/movements_shoulder.json` | The six guided shoulder movements (angle values are test values, not research). |
 | `movement/rig.ts`, `pose.ts`, `animationStep.ts`, `split.ts` + `data/arm_rig*.json` | Rigid-segment arm rig and animation maths (pure, testable). |
 | `movement/result.ts` | Builds the Movement result format; "Not sure"/"Skip" = `state: unknown`. |
