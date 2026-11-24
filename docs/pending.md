@@ -1,0 +1,536 @@
+# Pending work: what is left, who does it, and how
+
+DEMO_FREEZE: ____-__-__ (Taha fills in)
+CONTENT_DUE: ____-__-__ (Taha fills in)
+
+> Demo only, not for real patients. Everything here is "draft, awaiting clinician review". Nothing is validated or approved.
+> Written from the state of `develop` after PRs #29, #40, #41, #45, #49, #50, #51 and #52 were merged. Facts below were checked
+> in the repo or on GitHub unless a line says **unverified**. Re-check a line reference before you rely on it: code moves.
+
+## 1. Context (read this first)
+
+- **Project.** ShifaKinetix is a musculoskeletal (MSK) triage demo: an Expo/React Native phone app with SQLite and a FastAPI server.
+  It is a university FYP demo and not a medical device. Team: Zaid (Person A: safety, questions, content, tests), Saud (Person C:
+  server, gate wiring, ranking, chat), Taha (Person B: 3D, mobile, UI).
+- **The chain, per region.** pick the body area -> confirm -> fixed red-flag questions -> gate (RED_FLAG / SAFE / CLARIFY) -> only if
+  SAFE: narrowing questions and movements -> "where did you feel it" pain zones -> narrowing result -> ranked report for the doctor.
+  The ranked differential is doctor-only. An LLM never decides a safety outcome and never reorders the ranking.
+- **Where we are.** 13 regions have red-flag banks, gate rules, test cases and narrowing data. Only the **shoulder** is enabled and
+  has the whole chain (region map, movements with animation, pain zones, condition table, ranked report). Knee, ankle and lumbar
+  have movements (text only) and pain zones. The other nine regions stop after the gate and narrowing data.
+- **Goal.** Every region works from pinpointing to the doctor's report and differential, and the doctor verifies the content
+  afterwards. A region stays disabled for release until its whole column is done and the doctor has reviewed it.
+- **Dates.** Demo freeze is DEMO_FREEZE. Content from Zaid and the doctor is due by CONTENT_DUE. Both are placeholders until Taha fills them in.
+- **Base branch.** PRs go into `develop` (`docs/team-workflow.md`), with a merge commit and no squash.
+
+## 2. Hard rules for everyone
+
+- No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR.
+- A region is never enabled for release until its whole column is done and the doctor has reviewed it.
+- Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators.
+- Nothing is called validated, approved or clinician-approved.
+- Every number needs a source or is marked "software policy / doctor to confirm".
+- No Straight Leg Raise, back arch or bridge self-tests until the doctor decides. No self-performed movements for neck, chest,
+  abdomen or head/jaw.
+- One branch and one PR per task, reviewed by a DIFFERENT member, who reads the content before merging. Green CI is not a review.
+- Merge commit, keep branches.
+
+Also from `CLAUDE.md`, still binding: frozen core files (`shared/gate_rules*.json`, `shared/questions_*.json`, `shared/formats.md`,
+the gate test cases, `mobile/src/gate/evaluate.ts`, `server/app/gate.py`, `session_gate.py`, `audit.py`) change only in a task that is
+about them, and `python scripts/check_gate_parity.py` must pass. Never invent a medical fact, threshold, drug or dose: add a `TODO` and
+ask the doctor. Gate test-case JSON is generated: edit `scripts/build_*_cases.py`, not the JSON.
+
+**How to use this file.** Find your block, check "blocked by", open a branch from `develop`, paste the Plan-mode prompt into your own
+Claude Code, approve the plan, do the work, tick the acceptance list in the PR, and ask a different member to review the content.
+
+**Where facts below came from.** `docs/review/region-audit-2026-11.md` (the audit), `docs/open-points-for-doctor.md` (#47),
+`docs/format-change-proposal.md` (#29), `docs/format-proposal-region-and-universal-block.md` (#51), `docs/server-api.md`, and a read of the code.
+
+## 3. Tasks per person
+
+### 3A. Zaid
+
+### Z1. `shared/formats.md` schemaVersion 3 (one PR for #29 and #51)
+
+- **Priority:** DEMO-CRITICAL. **Blocked by:** nothing (all three owners answered #29 and #51). **Unblocks:** S1, S6, T6, T8.
+- **What and why.** #29 and #51 were merged as proposals only. `shared/formats.md` has no `schemaVersion` or `region` text today
+  (a grep found none). Nobody can build the region on sync events, the zone answer or the provenance keys until it is written once.
+- **Agreed decisions to write down** (from the #29 and #51 comments): the answer gets optional `source` (`chip | not_sure | skip |
+  write_in_confirmed | write_in_unmatched`) and `rawText` (kept on the phone only, never sent to the server); the sync envelope gets an
+  optional `region` (registry key, absent means shoulder); the movement result gets optional `painZones` and `painZonesState`
+  (`answered | unknown | not_asked`); questions get optional `optionIds`, `allow_free_text`, `allow_skip` (always false for red flags),
+  `allow_not_sure`, `needs_body`, `body_focus`; `schemaVersion` 2 -> 3 once; old files stay valid.
+- **Files.** `shared/formats.md` (frozen), `docs/gate-contract.md`, `scripts/build_gate_cases.py`, `scripts/build_app_signal_cases.py`,
+  `scripts/check_gate_parity.py`, `scripts/check_app_signal_parity.py`. Read `server/app/gate.py` `is_valid_answer` (line 122) to confirm
+  it ignores unknown keys (#29 section 2 says it does; **unverified here**).
+- **Acceptance (reviewer ticks):**
+  - [ ] `formats.md` documents every key above, marks each optional, and states `schemaVersion: 3`.
+  - [ ] `docs/gate-contract.md` is updated and says the new keys never change a gate decision.
+  - [ ] New generated cases prove an answer with extra keys gives the same output as one without, in BOTH evaluators.
+  - [ ] "Not sure", Skip, unmatched and unconfirmed text are all `state: "unknown"`, `value: null`, never false or 0.
+  - [ ] No evaluator code changed. If one must, Saud and Zaid both approve in the PR.
+  - [ ] Saud AND Taha reviewed it.
+- **Test:** `python scripts/check_gate_parity.py`, `python scripts/check_app_signal_parity.py`, `cd server && pytest -q`, `cd mobile && npm test`.
+- **Reviewer reads:** the whole `formats.md` diff, `#29` sections 3 to 7 and `#51` section 2, and the new fixtures.
+
+**Plan-mode prompt for your Claude Code:**
+
+```text
+Task Z1: write shared/formats.md schemaVersion 3 for the decisions in docs/format-change-proposal.md (#29) and
+docs/format-proposal-region-and-universal-block.md (#51), using the answers in the comments on those PRs. Update docs/gate-contract.md,
+add generated cases proving extra keys do not change gate output, and keep both evaluators untouched. Investigate the files named in
+docs/pending.md block Z1, then give me a plan with the exact fields, the cases to add, and the commands to run.
+
+RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
+```
+
+### Z2. Doctor decisions package and review log
+
+- **Priority:** DEMO-CRITICAL for the process (every other content task waits on a doctor answer). **Blocked by:** nothing. **Unblocks:** Z4, Z7, S6, release of any region.
+- **What and why.** The audit and #47 list decisions only the doctor can make (section 6 of this file). Zaid books the session, brings
+  the checklist, and records the answers. No answer is invented: an undecided item stays marked "doctor to confirm".
+- **Files.** `docs/open-points-for-doctor.md` (#47, on develop), `docs/review/region-audit-2026-11.md`, `docs/clinician-review/*.md`
+  (one file per region plus `README.md`, `review-log.csv`), `scripts/build_review_log.py`. Commit `d081cba` shows that a stale review
+  log fails a freshness test, so regenerate the log after any source change (**test name unverified**: find it with
+  `grep -rn "review_log\|review-log" server/tests`).
+- **Acceptance:**
+  - [ ] Section 6 of this file is answered item by item, with the doctor's name and date ONLY for items the doctor really reviewed.
+  - [ ] Each decision becomes a separate small PR (one topic each); any gate-rule or question change needs Zaid AND Saud.
+  - [ ] `docs/clinician-review/` and the log are regenerated and the freshness test passes.
+  - [ ] Nothing is written as "approved" for an item the doctor did not see.
+- **Test:** `python scripts/build_review_log.py`, `cd server && pytest -q tests/test_rules_have_sources.py`, then the full `pytest -q`.
+- **Reviewer reads:** each changed rule or question against its NHS or paper source, and the doctor's wording in the PR.
+
+**Plan-mode prompt for your Claude Code:**
+
+```text
+Task Z2: prepare and run the doctor session. Read docs/pending.md section 6, docs/open-points-for-doctor.md and
+docs/review/region-audit-2026-11.md. Produce a one-page checklist the doctor can answer in one sitting, a place to record answers, and a
+list of the small PRs each answer will cause (one topic per PR). Do not change any gate rule or question until the doctor has answered
+and Saud has agreed. Plan only.
+
+RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
+```
+
+### Z3. Knee, ankle and lumbar movements and pain zones: the missing fields
+
+- **Priority:** DEMO-CRITICAL (the movement and pinpoint steps cannot be built without them). **Blocked by:** T2 (zone sub-region ids) for `subRegions` only; the text fields are not blocked. **Unblocks:** T4, T5.
+- **What and why.** Today each knee, ankle and lumbar movement in `shared/narrowing_<region>.json` `movements[]` has only: `id`,
+  `description`, `positiveWhen`, `adaptation`, `source`, `label`, `painZones`, `painZonesSource`, `selfPerform`. The shoulder movement
+  screen also needs `name`, `instruction`, `caution` in en, ur and roman, a start position, `order`, `view` and the structures a movement
+  suggests (`suggestsStructures`). Zone entries in `shared/pain_zones_{knee,ankle,lumbar}.json` and in each movement's `painZones` have
+  an English label only and no `review` tag, no ur or roman labels and no `subRegions`.
+- **What to add** (field names to confirm with Taha in the PR, so the phone reads them without a rewrite): `name`, `instruction`,
+  `startPosition` each as `{en, ur, roman}`; `order`; `suggestsStructures` (ids that exist in the region map T2 produces); per zone `label {en, ur, roman}`,
+  `review: "draft, awaiting clinician review"`, and `subRegions` once T2 sends the ids. The fixed safety note stays exactly as in `selfPerform.safetyNote`.
+- **Do not add:** any lumbar `standing_back_arch`, `bridge` or `side_lying_leg_lift` to the patient flow (all three are `doctor_to_confirm`), or any straight leg raise (it lives in `nerveTests`, not `movements`).
+- **Files.** `shared/narrowing_{knee,ankle,lumbar}.json`, `shared/pain_zones_{knee,ankle,lumbar}.json`, `scripts/add_movement_zones.py`,
+  `scripts/add_self_perform_notes.py`, tests `server/tests/test_movement_zones.py`, `test_self_perform_notes.py`, `test_pain_zones.py`,
+  `test_narrowing_content.py`. New keys may break strict checks in these: **unverified**, run them first.
+- **Acceptance:**
+  - [ ] All 18 movements have en/ur/roman `name` and `instruction`; Urdu and Roman Urdu are marked for native review (`mobile/src/i18n/nativeReview.ts` is a manual list).
+  - [ ] All 41 zone ids keep their current ids (Taha confirmed them against the 3D model in #40). Only labels and tags are added.
+  - [ ] Every `doctor_to_confirm` movement stays flagged and is excluded from the patient flow.
+  - [ ] The script that generates the data is updated, not just the JSON.
+- **Test:** `cd server && pytest -q tests/test_movement_zones.py tests/test_self_perform_notes.py tests/test_pain_zones.py tests/test_narrowing_content.py`.
+- **Reviewer reads:** every Urdu and Roman Urdu string with a native speaker, and each instruction against its source.
+
+**Plan-mode prompt for your Claude Code:**
+
+```text
+Task Z3: add the missing movement and pain-zone fields for knee, ankle and lumbar (see docs/pending.md block Z3). Compare the
+fields of shared/narrowing_knee.json movements with mobile/src/data/movements_shoulder.json (the shoulder schema), propose exact field
+names, update scripts/add_movement_zones.py and scripts/add_self_perform_notes.py instead of hand-editing JSON, and list which tests may
+need updating. Do not add the lumbar back arch, bridge, side-lying leg lift or any straight leg raise to the patient flow.
+
+RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
+```
+
+### Z4. Condition tables for the doctor's differential
+
+- **Priority:** DEMO-CRITICAL for **knee, ankle, lumbar FIRST**; the other nine regions are CAN SLIP. **Blocked by:** S2 (the loader) to run the validator; the JSON itself can be drafted now. D-items in section 6 for the danger conditions. **Unblocks:** T9, the whole "differential" end of the chain.
+- **What and why.** The ranked differential reads `server/data/conditions_<region>.json`. Only `conditions_shoulder.json` exists, so a
+  non-shoulder intake gets `differential: []` today. Each region needs its own table, written with the doctor.
+- **Shape** (copy `server/data/conditions_shoulder.json`): `schemaVersion`, `contentVersion`, `label`, `note`, `featureKinds`,
+  `conditions[]`. Each condition: `id`, `name`, `danger` (true/false), `features[]`, `source` (a URL), `label`
+  ("draft, awaiting clinician review"). Each feature is exactly one of `q` (a question id in THAT region's bank, with `expect`, `w`, optional
+  `defining`), `movement` (an id in that region's `narrowing_<region>.json`, with `expect`, `w`) or `region` (a sub-region, with `expect`, `w`).
+- **Rules the validator enforces** (`server/app/conditions.py`, `validate`, about lines 36 to 100): 6 to 8 conditions; every condition has an
+  id, a name, a source, the exact label and a boolean `danger`; weights are whole numbers of 1 or more; a `danger` condition needs a
+  `defining` feature; `defining` only on a question feature that is not a context question; no feature listed twice.
+- **Content rules.** Weights are "software policy / doctor to confirm". Every condition needs a source. Start the danger conditions from the audit
+  (`docs/review/region-audit-2026-11.md`, check 4): knee and ankle Ottawa fracture; lumbar cauda equina, infection, cancer; hip septic joint or cannot bear weight;
+  calf DVT; the doctor picks the rest. For chest, abdomen and head/jaw include the non-MSK causes in section 6, item D9.
+- **Acceptance:**
+  - [ ] One file per region, 6 to 8 conditions, every danger condition has a defining feature.
+  - [ ] Every `q` id exists in that region's questions file and every `movement` id exists in that region's narrowing file.
+  - [ ] Every condition has a source URL that resolves (`python scripts/verify_sources.py`, usage **unverified**).
+  - [ ] The doctor has seen the list (name and date recorded only if true).
+- **Test:** after S2 lands, `cd server && pytest -q tests/test_conditions.py tests/test_ranking.py tests/test_rules_have_sources.py`.
+- **Reviewer reads:** each condition's features against its source, and that no patient-facing text names a condition.
+
+**Plan-mode prompt for your Claude Code:**
+
+```text
+Task Z4: draft server/data/conditions_knee.json, then ankle, then lumbar, in the exact shape of
+server/data/conditions_shoulder.json, validated by the rules in server/app/conditions.py. Use only conditions the doctor approves for the
+list, sources from NHS pages already in shared/clinical_sources.json where possible, and mark all weights "software policy / doctor to
+confirm". Do not invent medical facts: add a TODO and ask me. Plan only: give me the proposed condition list per region and the files.
+
+RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
+```
+
+### Z5. Mode A discriminator banks and structure banks for the phone (per region)
+
+- **Priority:** DEMO-CRITICAL for knee, ankle, lumbar; CAN SLIP for the nine others. **Blocked by:** T2 for structure ids. **Unblocks:** T3.
+- **What and why.** The phone's narrowing questions come from `shared/narrowing_bank_shoulder.json` (`mobile/src/narrowing/bank.ts` line 7) and its
+  structure-type questions from `shared/structure_type_bank_shoulder.json` (`mobile/src/narrowing/structureBank.ts`, line **unverified**). Neither
+  exists for another region. `narrowing_<region>.json` `questions[]` already has the questions (id, order, type, English `text`, `supports`, `basis`, `source`), but the shoulder bank
+  also needs `text` in en, ur and roman, plus a `why` per question.
+- **Files.** New: `shared/narrowing_bank_<region>.json`, `shared/structure_type_bank_<region>.json`. Read: `shared/narrowing_bank_shoulder.json`, `shared/narrowing_<region>.json`. Taha generalises the loaders in T3.
+- **Acceptance:**
+  - [ ] Same shape as the shoulder files (`label`, `note`, `audit`, `questions`), every question in en, ur and roman with `why`, `source`, and the draft label.
+  - [ ] `supports` ids exist in the region map (T2) or the narrowing muscles list.
+  - [ ] Urdu and Roman Urdu are marked for native review.
+- **Test:** the schema test Taha adds in T3; `cd server && pytest -q tests/test_narrowing_content.py`.
+- **Reviewer reads:** each question's wording and source.
+
+**Plan-mode prompt for your Claude Code:**
+
+```text
+Task Z5: create shared/narrowing_bank_<region>.json and shared/structure_type_bank_<region>.json for knee, ankle and lumbar first,
+in the shape of the shoulder files, from the questions already in shared/narrowing_<region>.json. Add en, ur, roman text and a why per
+question, with sources and the draft label. Do not invent medical facts. Plan only.
+
+RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
+```
+
+### Z6. Pain zones for the other nine regions
+
+- **Priority:** CAN SLIP, and **not planned**. **Blocked by:** a decision to give those regions movements. **Unblocks:** nothing now.
+- **Why it is here.** The hard rules limit self-performed movements (Mode B) to shoulder, knee, ankle and lumbar. The pain-zone step follows a movement, so the nine
+  other regions need no zones unless the doctor allows movements for them. Do not start this task without that decision.
+
+### Z7. Move the universal question copies into the shared block
+
+- **Priority:** CAN SLIP. **Blocked by:** Z2 (the doctor sets the flags and levels) and S6 (both evaluators can merge the block). **Unblocks:** the audit's "missing universal flags".
+- **What and why.** `breathing`, `chest` and the rules `E_breathing`, `E_chest` are copied into every bank; their safety fields are identical
+  and a test guards that (`server/tests/test_universal_questions.py`, verified to exist). Night pain, weight loss, cancer history and rapid
+  progression are **not** universal today (#51 section 3). After S6, move the copies into `shared/questions_universal.json` and
+  `shared/gate_rules_universal.json` region by region.
+- **Acceptance:**
+  - [ ] One region per PR; `check_gate_parity.py` and `test_universal_questions.py` are green at every step.
+  - [ ] Each bank that adopts it has its content version bumped (`knee-1` to `knee-2` and so on).
+  - [ ] No flag is added before the doctor sets it and its level. Safety fields cannot be overridden.
+- **Test:** `python scripts/check_gate_parity.py`, `cd server && pytest -q`, `cd mobile && npm test`.
+- **Reviewer reads:** every moved question's safety fields against the old copy.
+
+### Z8. Urdu write-in test set, phrase lists, and the device-record cases D14 to D22
+
+- **Priority:** CAN SLIP. **Blocked by:** Z1 for the answer fields. **Unblocks:** T8 (matcher), T10.
+- **Files.** `shared/red_flag_phrases.json`, `shared/match_instruction_patterns.json`, `shared/match_labelled_set.example.json`, `shared/blocked_wording_ur.json` (all exist).
+- **Device record.** `docs/device-test-record.md` is on the branch `origin/feature/A-device-testing`, NOT on `develop`. It defines D1 to D13 only, all "Pending". **I found no definition of D14 to D22:** Zaid, please define them or tell Taha what they are.
+- **Acceptance:**
+  - [ ] A labelled set of written-in phrases in English, Urdu and Roman Urdu, danger phrases first; the dangerous-error target is zero.
+  - [ ] Phrase lists per region question bank (needed by S4) and marked for native review.
+  - [ ] D14 to D22 defined in a doc on `develop`, each with a pass condition.
+- **Test:** `cd server && pytest -q tests/test_match_api.py tests/test_text_filter_urdu.py` (file names as listed in the repo; **unverified** that they cover new phrases).
+
+### 3B. Saud
+
+### S1. Region on the intake (migration 0004) and per-bank validation
+
+- **Priority:** DEMO-CRITICAL, and the start of the **server region chain**. **Blocked by:** Z1 (formats v3). **Unblocks:** T3, T6, S4.
+- **What and why.** The server still judges every intake under the shoulder bank: `api.py:22` imports the shoulder `CONTENT_VERSION`, and `api.py:46-48`
+  rejects any event whose `contentVersion` differs. The envelope has no region, and question ids overlap between banks, so it cannot be inferred. A knee intake
+  therefore fails closed but can never be uploaded.
+- **What to build** (the agreed design in #51 section 2): optional `region` (registry key) on answer and context events; absent means shoulder; stored once on
+  the intake when it is created; a different later region gets `409 REGION_MISMATCH` and nothing is stored; a region with no bank gets
+  `422 REGION_UNSUPPORTED` and nothing is stored; `contentVersion` must equal that region's bank version (existing `409 CONTENT_VERSION_MISMATCH`); the gate,
+  session gate and audit row use the intake's bank; the audit row records the region.
+- **Files** (lines verified on `develop`): `server/app/db.py` (`intakes` Table, line 68); `server/migrations/versions/` (last is `0003_credentials.py`, so add `0004_*`);
+  `server/app/store.py` (`create_intake` 89, `add_answer_event` 98, `add_context_event` 106, `gate_inputs` 149, `run_gate` 190, `history` 221);
+  `server/app/api.py` (version check 46-48, `sync_answer` 167, `sync_context` 178); `server/app/gate.py` (`BANKS` 51, `bank_for` 183, `evaluate_region` 192);
+  `server/app/session_gate.py` (`evaluate_session_gate(..., region)` 187, already takes a region); `docs/server-api.md`.
+- **Acceptance:**
+  - [ ] An old event with no `region` is still accepted and judged by the shoulder bank.
+  - [ ] A knee intake is judged by the knee bank, with its own content version; both evaluators agree (parity script green).
+  - [ ] Unknown region -> 422, region switch -> 409, nothing stored in either case.
+  - [ ] Migration 0004 has an upgrade test and the models-equal-migration drift test passes.
+  - [ ] No gate decision changes; `REGION_UNSUPPORTED` is the only new rule (already in `docs/gate-contract.md`).
+- **Test:** `cd server && pytest -q` (including `tests/test_api.py`, `test_migrations.py`, `test_gate_region_failclosed.py`), `python scripts/check_gate_parity.py`, `ruff check .`.
+- **Reviewer reads:** every place `CONTENT_VERSION` or the shoulder bank is still used, and the new error paths.
+
+**Plan-mode prompt for your Claude Code:**
+
+```text
+Task S1: add the optional region to sync events and store it on the intake (migration 0004), exactly as agreed in
+docs/format-proposal-region-and-universal-block.md section 2 and the answers in the #51 comments. Judge each intake under its own bank in
+server/app/api.py, store.py, session_gate.py and the audit row. Investigate the lines named in docs/pending.md block S1 and give me a
+plan with the migration, the error codes, and the tests.
+
+RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
+```
+
+### S2. Ranking and conditions loader per region (the differential)
+
+- **Priority:** DEMO-CRITICAL, and the start of the **differential chain**. **Blocked by:** nothing for the code; Z4 supplies the data. **Unblocks:** T9, Z4 validation.
+- **What and why.** The ranked differential is shoulder-only. `server/app/conditions.py` hard-codes `REGIONS = ("front","back","top")` (line 17), validates question
+  ids against the shoulder `QUESTIONS` (line 12 import) and movement ids against the shoulder `MOVEMENTS` (line 13 import), and loads only
+  `conditions_shoulder.json` (lines 101 and 105). `server/app/ranking.py` imports `CONDITIONS` and `REGIONS` (line 15), `_region()` (line 26) maps only
+  those three sub-regions, `rank(answers, movements, region_id)` (line 119) scores `CONDITIONS` (line 137). `api.py:236-248` calls `rank` and `evidence_for`
+  with the context `regionId`.
+- **What already exists:** `server/app/narrowing.py` is per region (`SPECS` line 59, `spec_for` 67, `observed_movements(results, region)` 117);
+  `server/app/pain_zones.py` has `ZONE_LISTS` and `REGION_MUSCLE_ZONES` for knee, ankle, lumbar (from `shared/muscle_pain_zones.json` `regions`).
+- **What to build.** Load `conditions_<region>.json` per region; validate `q` ids against that region's bank (`gate.BANKS`) and `movement` ids against that
+  region's narrowing (`narrowing.spec_for`); take the allowed `region` sub-region ids from that region's map (agree with T2) instead of the hard-coded tuple;
+  give `rank` the intake's region; the doctor report returns `differential: []` (with gate result, facts and narrowing) when a region has no table.
+- **Acceptance:**
+  - [ ] The shoulder output is byte-identical to today (`server/tests/test_ranking.py` and `test_conditions.py` unchanged and green).
+  - [ ] A region with a table ranks with its own questions and movements; a region without one returns `[]`, never the shoulder's conditions.
+  - [ ] A danger condition with a defining feature present or **unknown** is still pinned first (unknown is never "no").
+  - [ ] The LLM write-up (`writeup.py`) cannot reorder, add or remove; the patient report never shows the ranking.
+- **Test:** `cd server && pytest -q tests/test_conditions.py tests/test_ranking.py tests/test_api.py`.
+- **Reviewer reads:** `_region()` and the loader, and that nothing falls back to the shoulder table.
+
+**Plan-mode prompt for your Claude Code:**
+
+```text
+Task S2: make server/app/conditions.py and ranking.py work per region (see docs/pending.md block S2). Keep the shoulder output
+byte-identical. A region without a condition table must return an empty differential, never the shoulder's. Investigate where the
+shoulder is hard-coded (conditions.py:17, 101, 105; ranking.py:15, 26, 119, 137; api.py:236-248) and propose a plan with the loader
+design and the tests.
+
+RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
+```
+
+### S3. Sample payloads, mock mode and the missing chat and thread features
+
+- **Priority:** sample payloads are DEMO-CRITICAL; the rest CAN SLIP. **Blocked by:** nothing. **Unblocks:** T8.
+- **What and why.** The phone has no client for chat, threads, check-in or the matcher (`mobile/src/storage/apiClient.ts` covers sync, gate, report, doctor-report, audit
+  and auth only) and the server has no mock mode (`server/app/llm.py` has none; without `GROQ_API_KEY` the callers fall back to code). Examples exist in `docs/server-api.md`
+  (chat, check-in and matcher tables near lines 369 to 490, **unverified lines**).
+- **What to build.** (1) One JSON example per endpoint in `docs/server-api.md`, taken from real test output. (2) A deterministic mock mode (no Groq) so the phone and demos work offline of the model.
+  (3) CAN SLIP: a `since` cursor or pagination on `GET /intakes/{id}/chat` and `GET /doctor/threads`; a way for the patient to learn a doctor replied; a patient name on the thread list.
+- **Files.** `server/app/chat_api.py`, `chat.py`, `threads.py`, `matcher_api.py`, `checkin.py`, `llm.py`, `docs/server-api.md`.
+- **Acceptance:**
+  - [ ] Every endpoint T8 uses has a documented request and response example that a test checks.
+  - [ ] Mock replies still pass `text_filter.py`; patient responses never contain the differential, scores or drafts.
+  - [ ] Patient-facing AI text carries "AI-generated, not a diagnosis" (no literal string found on the server today: **decide whether the server or the phone adds it**).
+- **Test:** `cd server && pytest -q tests/test_chat.py tests/test_match_api.py tests/test_text_filter.py`.
+- **Reviewer reads:** every patient-facing response shape.
+
+**Plan-mode prompt for your Claude Code:**
+
+```text
+Task S3: give the phone what it needs to build the chat, thread and matcher screens: a documented example payload per endpoint
+(from real test output), a deterministic mock mode, and, if time allows, a since cursor and a doctor-replied signal. Read
+server/app/chat_api.py, threads.py, matcher_api.py, checkin.py, llm.py and docs/server-api.md, and propose a plan.
+
+RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
+```
+
+### S4. Per-region phrase detector, matcher and chat
+
+- **Priority:** CAN SLIP, provided chat and the matcher stay OFF for every non-shoulder region until this is done. **Blocked by:** S1, Z8. **Unblocks:** chat for other regions.
+- **What and why.** The detector and matcher read the shoulder question bank: `server/app/phrase_detector.py:22` and `:62` use `_QUESTIONS_BY_ID`, `matcher_api.py:21` and `:32` do the same, and
+  `chat.py:25`, `:36` and `:102` use the shoulder `QUESTIONS`. #51 section 2 notes the lists are shoulder questions today. Also: the detector still saves danger answers itself
+  (`chat.py` `_save_detected_answers`), which contradicts #29 section 4 once adopted (**unverified**; check the code).
+- **Acceptance:**
+  - [ ] Each endpoint reads the intake's own bank (from S1).
+  - [ ] A phrase hit never creates an answer; it opens the matching fixed yes/no question or shows the fixed escalation message, and is written to the audit log.
+  - [ ] For a region with no phrase list the endpoint is disabled and says so.
+- **Test:** `cd server && pytest -q tests/test_chat.py tests/test_match_api.py`; add an injection test (typed text never reaches the gate, a prompt or a shell).
+
+**Plan-mode prompt for your Claude Code:**
+
+```text
+Task S4: make the phrase detector, matcher and chat read the intake's own question bank, and keep them disabled for any region
+without a phrase list. Read server/app/phrase_detector.py, matcher_api.py, chat.py and docs/format-change-proposal.md section 4, then propose a plan with tests.
+
+RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
+```
+
+### S5. Per-region pain zones on the server (mostly done: verify)
+
+- **Priority:** CAN SLIP. **Blocked by:** nothing. **Unblocks:** confidence in ranking from zones.
+- **Status.** `server/app/pain_zones.py` already loads zone lists and muscle-to-zone maps for knee, ankle and lumbar from `shared/muscle_pain_zones.json` `regions`, and fails the
+  server on a zone id used by two regions or a muscle that does not exist. The bonus is capped below `clusterMargin` (`narrowing.py`). **Verify** that `rank` and `narrow` use the
+  region's list for an intake whose `region` is knee, ankle or lumbar once S1 lands, and add a test.
+- **Acceptance:**
+  - [ ] A knee intake's zones are accepted; a shoulder zone id sent for a knee intake is dropped.
+  - [ ] The zone bonus never overturns a clear lead and never changes the gate (`test_gate_ignores_pain_zones.py` stays green).
+- **Test:** `cd server && pytest -q tests/test_pain_zones.py tests/test_pain_regions.py tests/test_gate_ignores_pain_zones.py`.
+
+**Plan-mode prompt for your Claude Code:**
+
+```text
+Task S5: verify that server pain zones and zone-based scoring work for knee, ankle and lumbar intakes once the region is stored on the intake (after S1).
+Read server/app/pain_zones.py, shared/muscle_pain_zones.json and the tests named in docs/pending.md block S5, and propose a plan and the tests to add.
+
+RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
+```
+
+### S6. The shared universal-questions block in both evaluators
+
+- **Priority:** CAN SLIP. **Blocked by:** Z1, and Z2 (the doctor sets the flags and levels). **Unblocks:** Z7.
+- **What.** A bank may list `"includes": ["universal"]`; both loaders merge `shared/questions_universal.json` and `shared/gate_rules_universal.json` when the bank loads, so the
+  evaluators cannot drift. Universal questions are asked once per intake; safety fields cannot be overridden; order of evaluation, outputs and care levels do not change.
+- **Files.** `server/app/gate.py` (`load_bank` line 42), `mobile/src/gate/evaluate.ts` (`makeBank`), `scripts/check_gate_parity.py`, `server/tests/test_universal_questions.py`.
+  Frozen core: Zaid AND Saud both approve.
+- **Acceptance:**
+  - [ ] Parity script green with the merge in both languages; a test breaks on purpose if one evaluator's merge differs.
+  - [ ] An unregistered region still fails closed.
+  - [ ] No existing bank output changes until it adopts the block.
+- **Test:** `python scripts/check_gate_parity.py`, `cd server && pytest -q`, `cd mobile && npm test`.
+
+**Plan-mode prompt for your Claude Code:**
+
+```text
+Task S6: implement the shared universal-questions block (includes: ["universal"]) in server/app/gate.py load_bank and mobile/src/gate/evaluate.ts makeBank,
+with the parity script and a test that breaks if the two merges differ. Read docs/format-proposal-region-and-universal-block.md section 3 first. Frozen core: this needs Zaid's approval too.
+
+RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
+```
+
+### S7. Housekeeping: #10, reviews, docs
+
+- **Priority:** CAN SLIP, except the reviews. **Blocked by:** nothing.
+- [ ] Merge PR #10 (Bearer security scheme for `/docs`), the only open PR when this was written.
+- [ ] Review Z1 (formats v3) and Z3 content as a DIFFERENT member from the author.
+- [ ] Record who reviewed the knee change from #21 (`numb_injury`, `colour_injury`, `E_numb_injury`, `E_colour_injury`); your #49 comment says you did not, and the NHS sprains page needs a clinician's check.
+- [ ] Keep `docs/server-api.md` and `docs/gate-contract.md` in step with S1 to S3.
+
+### 3C. The doctor
+
+The doctor's work is section 6 below (a checklist answered in one session). Zaid books and runs it (task Z2); Saud sits in for D2, D3, D4 and D8 because they change gate rules.
+
+## 4. Taha's tasks (for reference: what waits on Zaid and Saud)
+
+| ID | Task | Waits on | Priority |
+|---|---|---|---|
+| T1 | Registry with two flags (`enabledInDemo`, `enabledInRelease`) in `mobile/src/regions/registry.ts` (line 26, one `enabled` flag today); visible "draft, awaiting clinician review" banner; fail-closed tests at every entry point (deep link, resumed intake, dev seed, `SafeGuard`, `runNarrowing`, chat entry; `intakeStore` resume guard is Saud's) | nothing | DEMO-CRITICAL |
+| T2 | Region maps for all 13 regions and both models: generalise `build-region-map.mjs`, `SubRegionId` (`types.ts:7`), `subregion.ts` (`JOINTS` 7, `SHOULDER_RADIUS` 19, `subRegionFromPoint` 39), `shoulder.ts` (`regionLabel` 34, `sideOfRegion` 41), `cameraRig.ts` (70-86), the picker; a pack-region to registry-key table | T1 | DEMO-CRITICAL (knee, ankle, lumbar); others CAN SLIP |
+| T3 | Wire each region in the UI: pick, red flags, narrowing, chat entry, unsided path for lumbar; generalise `mobile/src/narrowing/bank.ts:7`, `structureBank.ts`, `approxArea.ts` | T2, **S1**, **Z5** | DEMO-CRITICAL |
+| T4 | Movement engine phase 1 (static guided screen with the fixed safety note) for knee, ankle, lumbar; migrate the six shoulder movements byte-identically; add the missing reduce-motion check to the 3D loop | T2, **Z3** | DEMO-CRITICAL |
+| T5 | Pain-zone step for shoulder, knee, ankle, lumbar: chips first, then body pointing (up to 3 points, confirm or adjust, unknown path) | T2, T4, **Z3** (subRegions) | DEMO-CRITICAL chips; pointing CAN SLIP |
+| T6 | Send `region` on every non-shoulder event; add a region to `SYNCABLE_REGIONS` (`intakeStore.ts:34`) only when the server accepts it; new intake when the region changes; plain-words `REGION_UNSUPPORTED` and `REGION_MISMATCH` | **Z1, S1** | DEMO-CRITICAL |
+| T7 | Login and register screens on the real `/auth/register` and `/auth/login` (the phone only calls `/auth/dev-login`, `apiClient.ts:38`) | nothing (#41 merged) | DEMO-CRITICAL |
+| T8 | Patient chat on the real API with a mock mode, patient thread view, doctor thread UI, dashboard shell, matcher client | T7, **S3**, **Z1**, Z8 | chat and escalation DEMO-CRITICAL; rest CAN SLIP |
+| T9 | Doctor report screen with the differential per region | **S2, Z4** | DEMO-CRITICAL |
+| T10 | Translations for new regions, `nativeReview.ts` marks, device record D1 to D13 (and D14 to D22 when Zaid defines them) | T3, Z8 | CAN SLIP |
+| T11 | Change request to Saud for the shoulder strings in `gate/` (`SafetyQuestionnaire.tsx:136,143`, `safetySession.ts:24,85`, `questionHelp.ts:14`; from the investigation, **lines unverified on current `develop`**) | nothing | CAN SLIP |
+| later | Movement engine phase 2: leg rig and animation | a real-phone frame-rate test (**unknown**; only emulator numbers exist) | CAN SLIP |
+
+Note for Zaid and Saud: Taha does not edit `src/gate`, `shared/` or the server. Anything Taha needs there is a request to you.
+
+## 5. Dependency order and critical path
+
+```text
+FORMAT AND SERVER REGION CHAIN        Z1 (formats v3) --> S1 (region on intake, migration 0004) --> T6 (phone sends region)
+                                                                                         \--> T3 (wire each region end to end)
+DIFFERENTIAL CHAIN (longest)          Z2 (doctor) + Z4 (condition tables) ---+
+                                      S2 (ranking and loader per region) ----+--> T9 (doctor report shows differential)
+PHONE CHAIN                           T1 --> T2 --> T3 ; T2 + Z3 --> T4 --> T5 ; T7 --> T8 (with S3)
+LATER                                 Z2 --> S6 --> Z7 (universal block)  |  S1 + Z8 --> S4 (chat and matcher per region)
+```
+
+- **Critical path:** the differential chain is the longest and the least started: no condition table exists for any region except the shoulder.
+- **Z4 order:** **FIRST knee, ankle, lumbar** (they have movements and zones). The other nine regions later.
+- **Parallel from day one:** Z1, Z2, Z3 (text fields), S2 code, S3 samples, T1, T7.
+- **Do not wait:** Z4 can be drafted before S2 lands, but it cannot be validated until S2 generalises the loader.
+
+## 6. Doctor decisions package (one session)
+
+Zaid runs this with the doctor (task Z2). Record the doctor's answer next to each item. **Write the doctor's name and date only for items the
+doctor actually answered.** Anything unanswered stays "doctor to confirm". Sources: the audit and #47.
+
+**D1. Missing region dangers.** For each: add a question? wording? care level? source?
+- [ ] Neck: myelopathy (missing); dissection warning signs (partial: only confusion and slurred speech).
+- [ ] Chest: pneumothorax (missing); a trauma question (missing); pulmonary embolism leg signs (partial).
+- [ ] Abdomen: aortic aneurysm (partial: only a generic sudden-severe question).
+- [ ] Wrist and hand: scaphoid (missing); tendon-sheath infection (missing).
+- [ ] Head and jaw: jaw pain on exertion (missing).
+- [ ] Calf and forearm: compartment syndrome (partial).
+- [ ] Shoulder: a shoulder-tip pain mimic question (the shoulder bank has none).
+
+**D2. Pain-score cutoffs.** The numbers 8 to 10 (2 points) and 6 or 7 (1 point) have no source (NHS says "severe").
+- [ ] What replaces them (for example inability to bear weight, deformity), or do they stay as "software policy"?
+- [ ] Hip rule `E_severe_after_injury` (pain 8 or more after injury gives EMERGENCY): keep, or drop to URGENT?
+
+**D3. Neck `cannot_turn`.** It asks the patient to turn the head after an injury; the source rule uses rotation only for low-risk patients.
+- [ ] (a) remove the question and rule, (b) replace it with a question that needs no movement, or (c) keep only with the doctor's sign-off.
+
+**D4. Universal flags and their levels.** Night or rest pain (missing everywhere except lumbar); weight loss and cancer history (missing in knee, ankle, neck, hip, chest, abdomen, head);
+rapid progression (missing in knee, neck, elbow, wrist, forearm); trauma (missing in chest, abdomen); new neurological deficit (chest, abdomen); swelling or deformity (neck, chest, head); neurovascular signs (chest, abdomen, head).
+- [ ] For each flag: which regions does it apply to, and at what care level?
+
+**D5. Level mapping (#47 section 4).**
+- [ ] Calf leaflet items that say "A&E straight away" are URGENT today; should any be EMERGENCY?
+- [ ] Items that say "GP or 111 urgently" (cancer, HIV, TB, inflammatory arthritis, feeling unwell, worsening leg weakness) get 2 points (SOON); should any be URGENT?
+- [ ] The "4 steps" in the knee and ankle weight-bearing questions needs a source, or the wording becomes "take steps".
+
+**D6. Self-performed movements.**
+- [ ] Is any self-performed straight leg raise acceptable? (Today: no, it is an examiner's test and the app does not offer it.)
+- [ ] Lumbar standing back arch and bridge, and side-lying leg lift (lumbar and hip): acceptable as self-tests, with what note?
+- [ ] Confirm the `safe_seated` / `safe_with_support` proposals for knee and ankle, and that a SAFE gate result is enough before the weight-bearing ones.
+
+**D7. The weakness question.** After a movement: Normal, Pain, Weak, Could not do it, Not sure, with Pain, Weak and Could not do it selectable together; "Not sure" is unknown for all three.
+- [ ] Approve or change.
+
+**D8. Numbness or tingling during a movement.** Proposal: record as a structured neurological fact and let the gate's existing care levels decide, not an automatic emergency. It needs a new gate input and rule (a separate round).
+- [ ] Yes or no, and at what care level?
+
+**D9. Chest, abdomen and head/jaw: non-musculoskeletal causes the differential must list** (proposed from the audit; the doctor adds or removes).
+- [ ] Chest: heart attack (cardiac), aortic dissection, pulmonary embolism, pneumothorax.
+- [ ] Abdomen: acute abdomen, strangulated hernia, aortic aneurysm.
+- [ ] Head and jaw: giant cell arteritis, jaw pain from the heart on exertion.
+- [ ] Neck: dissection.
+- [ ] Shoulder: heart referral (already in the shoulder table as `cardiac_referral`).
+- [ ] Which of these are "danger" conditions with a defining feature?
+
+**D10. Other items.**
+- [ ] Zone lists (knee, ankle, lumbar) and the muscle-to-zone mappings in `shared/muscle_pain_zones.json`; wording "It spreads or travels" and "Somewhere else".
+- [ ] The fixed safety-note wording ("Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.").
+- [ ] Switching region in the app starts a NEW intake and re-asks the universal questions (agreed by Zaid, Saud, Taha in #51): acceptable?
+- [ ] Free text on red-flag questions: may it ever go live? (Today it is behind a dev flag.)
+- [ ] The Urdu and Roman Urdu colloquial phrase meanings (with a native speaker).
+- [ ] The knee questions added in #21 (`numb_injury`, `colour_injury`) and their NHS sprains source.
+- [ ] Points, SOON at 2, URGENT at 4, and the 36,500 day duration cap: confirm as "software policy".
+- [ ] The calf source: add the Plymouth leaflet? (It holds one URL per source field today.)
+- [ ] Review the condition tables (Z4) and the structure-type banks (Z5) for knee, ankle, lumbar first.
+
+## 7. Weekly checklist and cut line
+
+Tick in the PR that does the work. Dates are placeholders (DEMO_FREEZE, CONTENT_DUE).
+
+**Week 1**
+- [ ] Z1 formats v3 merged (Zaid; reviewed by Saud and Taha)
+- [ ] S1 region on the intake merged (Saud; reviewed by Zaid)
+- [ ] S2 ranking and loader per region merged (Saud; reviewed by Zaid)
+- [ ] Z2 doctor session held and answers recorded (Zaid)
+- [ ] Z3 text fields for knee, ankle, lumbar merged (Zaid; reviewed by Taha for the schema)
+- [ ] T1, T7 merged (Taha); T2 knee, ankle, lumbar maps merged
+- [ ] S3 sample payloads merged (Saud)
+
+**Week 2**
+- [ ] Z4 knee, ankle, lumbar condition tables merged (Zaid; reviewed by Saud) and checked by the doctor
+- [ ] Z5 mobile banks for knee, ankle, lumbar merged
+- [ ] T3 wired for knee, ankle, lumbar; T4 static movements; T5 chips; T6 region sync; T9 doctor report
+- [ ] Device record D1 to D13 run on a real phone (T10)
+- [ ] All tests, lint, `check_gate_parity.py`, `check_app_signal_parity.py` and `check_mobile_sync.py` green on `develop`
+- [ ] DEMO_FREEZE: no new features, only fixes
+
+**Cut line if we run out of time**
+
+| Must have for the demo | Can slip |
+|---|---|
+| Z1, S1, T6 (region on sync) | Animated leg movements (phase 2) |
+| Z2 answers for D1 to D9 that change the banks | Pointing on the body (chips are enough) |
+| S2 and Z4 for knee, ankle, lumbar | Condition tables for the other nine regions (Z4 second wave) |
+| Z3, Z5, T2, T3, T4, T5 (chips) for knee, ankle, lumbar | Z6, Z7, Z8, S4, S5, S6, S7 |
+| T7 login, T8 chat with escalation (mock mode is fine), T9 doctor report | Doctor thread UI, dashboard, matcher client |
+| T1 registry flags, banner, fail-closed tests | T10 translations beyond the new keys, T11 |
+
+If the doctor has not reviewed a region by DEMO_FREEZE, that region stays disabled for release and may be shown in a demo build only with the
+visible "draft, awaiting clinician review" banner (T1).
