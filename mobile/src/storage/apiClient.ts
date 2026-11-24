@@ -2,6 +2,8 @@ import type { DoctorReport } from '../reports/doctorReport';
 import { validAudit, validDoctorReport, validGate, validPatientReport } from '../reports/validation';
 import type { AuditTrail, PatientReport } from '../reports/validation';
 import type { OrderedSyncEvent } from './intakeStore';
+import { ROLES } from './roles';
+import type { Role } from './roles';
 
 /** The API address rules: https, or http only for localhost / private network addresses in development. Returns it without a trailing slash. */
 export function checkBaseUrl(baseUrl: string, allowLocalHttp: boolean): string {
@@ -19,7 +21,7 @@ export function checkBaseUrl(baseUrl: string, allowLocalHttp: boolean): string {
   return url.href.replace(/\/$/, '');
 }
 
-export interface ApiIdentity { id: string; role: 'patient' | 'doctor' }
+export interface ApiIdentity { id: string; role: Role }
 export class ApiClient {
   readonly baseUrl: string;
   constructor(baseUrl: string, private readonly token: string, private readonly request: typeof fetch = fetch,
@@ -77,7 +79,7 @@ export class ApiClient {
   }
   async identity(): Promise<ApiIdentity> {
     const v = await this.json('/auth/me') as ApiIdentity | null;
-    if (!v || typeof v.id !== 'string' || !v.id || !['patient', 'doctor'].includes(v.role)) {
+    if (!v || typeof v.id !== 'string' || !v.id || !ROLES.includes(v.role)) {
       throw new Error('Server identity could not be verified.');
     }
     return { id: v.id, role: v.role };
@@ -117,5 +119,10 @@ export class ApiClient {
     const value = await this.json(`/intakes/${encodeURIComponent(intakeId)}/audit`);
     if (!validAudit(value) || value.intakeId !== intakeId) throw new Error('Invalid audit response.');
     return value;
+  }
+  /** Ends this session on the server. The caller drops the connection whatever the answer (a failure here must never keep someone signed in). */
+  async logout(): Promise<void> {
+    const v = await this.json('/auth/logout', {}) as { status?: unknown } | null;
+    if (!v || v.status !== 'signed_out') throw new Error('The server did not confirm the sign-out.');
   }
 }

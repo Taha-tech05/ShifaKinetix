@@ -1,6 +1,9 @@
 import { create } from 'zustand';
 import { ApiClient } from '../storage/apiClient';
 import type { ApiIdentity } from '../storage/apiClient';
+import { loginAccount, registerAccount } from '../storage/authApi';
+import type { RegisterInput } from '../storage/authApi';
+import { useSettings } from '../store/settings';
 import { DEFAULT_API_URL, DEMO_ACCOUNTS } from './defaults';
 
 // Plain http is only accepted for localhost and private network addresses (see checkBaseUrl), and only in development builds or in a
@@ -26,6 +29,12 @@ interface ConnectionState {
   signInDev: (baseUrl: string, userId: string, role: 'patient' | 'doctor') => Promise<void>;
   /** One tap: sign in to the fixed demo account for that role, at the current address. */
   signInDemo: (role: 'patient' | 'doctor') => Promise<void>;
+  /** Sign up (a patient; an invite code lets the SERVER give a doctor or physiotherapist) and enter the app. Never sends a role. */
+  register: (baseUrl: string, input: RegisterInput) => Promise<void>;
+  /** Sign in with email and password (any role) and enter the app. The role shown is what the server says at /auth/me. */
+  login: (baseUrl: string, email: string, password: string) => Promise<void>;
+  /** End the server session (best effort), drop the connection and leave the app. Always signs out on this phone. */
+  signOut: () => Promise<void>;
   setBaseUrl: (baseUrl: string) => void;
   connectWithToken: (baseUrl: string, token: string) => Promise<void>;
   disconnect: () => void;
@@ -67,6 +76,26 @@ export const useServer = create<ConnectionState>((set, get) => {
       const login = await ApiClient.devLogin(baseUrl.trim(), userId, role, fetch, DEV);
       return verify(baseUrl.trim(), login.token);
     }),
+    register: (baseUrl, input) => attempt(baseUrl.trim(), async () => {
+      await ApiClient.health(baseUrl.trim(), fetch, DEV);
+      const account = await registerAccount(baseUrl.trim(), input, fetch, DEV);
+      const connected = await verify(baseUrl.trim(), account.token);
+      useSettings.getState().signIn();
+      return connected;
+    }),
+    login: (baseUrl, email, password) => attempt(baseUrl.trim(), async () => {
+      await ApiClient.health(baseUrl.trim(), fetch, DEV);
+      const account = await loginAccount(baseUrl.trim(), email, password, fetch, DEV);
+      const connected = await verify(baseUrl.trim(), account.token);
+      useSettings.getState().signIn();
+      return connected;
+    }),
+    signOut: async () => {
+      const api = get().api;
+      get().disconnect();                              // first: nothing can use the token any more, whatever the server says
+      useSettings.getState().signOut();
+      try { await api?.logout(); } catch { /* the phone is signed out either way; the token expires on the server */ }
+    },
     signInDemo: (role) => get().signInDev(get().baseUrl, DEMO_ACCOUNTS[role], role),
     connectWithToken: (baseUrl, token) => attempt(baseUrl.trim(), async () => {
       await ApiClient.health(baseUrl.trim(), fetch, DEV);
