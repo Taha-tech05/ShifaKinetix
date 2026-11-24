@@ -9,61 +9,133 @@
     {
       "id": "knee.front_thigh",
       "label": "Front of the thigh",
+      "labels": {
+        "en": "Front of the thigh",
+        "ur": "ران کا اگلا حصہ",
+        "roman": "Raan ka agla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "knee.outer_thigh",
       "label": "Outer thigh",
+      "labels": {
+        "en": "Outer thigh",
+        "ur": "ران کا بیرونی حصہ",
+        "roman": "Raan ka beroni hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "knee.inner_thigh",
       "label": "Inner thigh",
+      "labels": {
+        "en": "Inner thigh",
+        "ur": "ران کا اندرونی حصہ",
+        "roman": "Raan ka andaroni hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "knee.knee_front",
       "label": "Front of the knee",
+      "labels": {
+        "en": "Front of the knee",
+        "ur": "گھٹنے کا اگلا حصہ",
+        "roman": "Ghutnay ka agla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "knee.spreads",
       "label": "It spreads or travels up or down the leg",
+      "labels": {
+        "en": "It spreads or travels up or down the leg",
+        "ur": "درد ٹانگ میں اوپر یا نیچے کی طرف پھیلتا ہے",
+        "roman": "Dard tang mein oopar ya neeche ki taraf phailta hai"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "knee.elsewhere",
       "label": "Somewhere else",
+      "labels": {
+        "en": "Somewhere else",
+        "ur": "کہیں اور",
+        "roman": "Kahin aur"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "knee.back_thigh",
       "label": "Back of the thigh",
+      "labels": {
+        "en": "Back of the thigh",
+        "ur": "ران کا پچھلا حصہ",
+        "roman": "Raan ka pichla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "knee.knee_back",
       "label": "Back of the knee",
+      "labels": {
+        "en": "Back of the knee",
+        "ur": "گھٹنے کا پچھلا حصہ",
+        "roman": "Ghutnay ka pichla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "knee.calf",
       "label": "Calf",
+      "labels": {
+        "en": "Calf",
+        "ur": "پنڈلی",
+        "roman": "Pindli"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "knee.ankle_heel",
       "label": "Ankle or heel",
+      "labels": {
+        "en": "Ankle or heel",
+        "ur": "ٹخنہ یا ایڑی",
+        "roman": "Takhna ya eri"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "knee.knee_inner",
       "label": "Inside of the knee",
+      "labels": {
+        "en": "Inside of the knee",
+        "ur": "گھٹنے کے اندر کی طرف",
+        "roman": "Ghutnay ke andar ki taraf"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "knee.knee_outer",
       "label": "Outside of the knee",
+      "labels": {
+        "en": "Outside of the knee",
+        "ur": "گھٹنے کے باہر کی طرف",
+        "roman": "Ghutnay ke bahar ki taraf"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     }
   ]

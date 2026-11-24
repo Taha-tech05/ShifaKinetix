@@ -9,71 +9,155 @@
     {
       "id": "ankle.shin_front",
       "label": "Front of the shin",
+      "labels": {
+        "en": "Front of the shin",
+        "ur": "ٹانگ کی اگلی ہڈی",
+        "roman": "Tang ki agli haddi"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.ankle_front",
       "label": "Front of the ankle",
+      "labels": {
+        "en": "Front of the ankle",
+        "ur": "ٹخنے کا اگلا حصہ",
+        "roman": "Takhnay ka agla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.top_of_foot",
       "label": "Top of the foot",
+      "labels": {
+        "en": "Top of the foot",
+        "ur": "پاؤں کا اوپر والا حصہ",
+        "roman": "Paaon ka oopar wala hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.elsewhere",
       "label": "Somewhere else",
+      "labels": {
+        "en": "Somewhere else",
+        "ur": "کہیں اور",
+        "roman": "Kahin aur"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.calf_back",
       "label": "Back of the calf",
+      "labels": {
+        "en": "Back of the calf",
+        "ur": "پنڈلی کا پچھلا حصہ",
+        "roman": "Pindli ka pichla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.achilles",
       "label": "Back of the heel or Achilles tendon",
+      "labels": {
+        "en": "Back of the heel or Achilles tendon",
+        "ur": "ایڑی کا پچھلا حصہ یا اکیلیز ٹینڈن",
+        "roman": "Eri ka pichla hissa ya Achilles tendon"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.inner_ankle",
       "label": "Inside of the ankle",
+      "labels": {
+        "en": "Inside of the ankle",
+        "ur": "ٹخنے کا اندرونی حصہ",
+        "roman": "Takhnay ka andaroni hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.outer_ankle",
       "label": "Outside of the ankle",
+      "labels": {
+        "en": "Outside of the ankle",
+        "ur": "ٹخنے کا بیرونی حصہ",
+        "roman": "Takhnay ka beroni hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.sole_of_foot",
       "label": "Sole of the foot",
+      "labels": {
+        "en": "Sole of the foot",
+        "ur": "پاؤں کا تلوا",
+        "roman": "Paaon ka talwa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.outer_lower_leg",
       "label": "Outer side of the lower leg",
+      "labels": {
+        "en": "Outer side of the lower leg",
+        "ur": "ٹانگ کے نچلے حصے کی باہر کی طرف",
+        "roman": "Tang ke nichlay hissay ki bahar ki taraf"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.outer_foot",
       "label": "Outer edge of the foot",
+      "labels": {
+        "en": "Outer edge of the foot",
+        "ur": "پاؤں کا باہر والا کنارہ",
+        "roman": "Paaon ka bahar wala kinara"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.inner_lower_leg",
       "label": "Inner side of the lower leg",
+      "labels": {
+        "en": "Inner side of the lower leg",
+        "ur": "ٹانگ کے نچلے حصے کی اندر کی طرف",
+        "roman": "Tang ke nichlay hissay ki andar ki taraf"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.arch_of_foot",
       "label": "Arch of the foot",
+      "labels": {
+        "en": "Arch of the foot",
+        "ur": "پاؤں کی محراب",
+        "roman": "Paaon ki mehraab"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     },
     {
       "id": "ankle.toes_underside",
       "label": "Underside of the toes",
+      "labels": {
+        "en": "Underside of the toes",
+        "ur": "انگلیوں کا نچلا حصہ",
+        "roman": "Ungliyon ka nichla hissa"
+      },
+      "review": "draft, awaiting clinician review",
       "source": "unsourced, doctor to confirm"
     }
   ]
