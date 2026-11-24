@@ -2,7 +2,8 @@
 """Chat and doctor-thread backend: detector, gate on every message, escalation, SOAP draft, approval."""
 
 import pytest
-from test_api import api, complete_screen, doctor, login, patient  # noqa: F401
+from sqlalchemy import text as sql
+from test_api import answer, api, complete_screen, doctor, login, patient, send  # noqa: F401
 
 from app import chat, phrase_detector, threads
 from app.report import REFERRAL
@@ -35,9 +36,12 @@ def safe(api, patient):
 
 @pytest.fixture
 def escalated(api, safe):
-    """The same patient after saying something alarming."""
+    """The same patient after saying something alarming and then tapping Yes on the fixed question it opened."""
     say(api, safe, "my shoulder hurts since last week")
-    return say(api, safe, "now I also have chest pain")
+    opened = say(api, safe, "now I also have chest pain")
+    assert opened["escalated"] is False and opened["next"]["questionId"] == "chest"  # a phrase hit is not an answer
+    send(api, safe, INTAKE, answer("chest", True))  # the patient's own tap
+    return say(api, safe, "it is getting worse")
 
 
 # ---------------------------------------------------------------- the phrase detector (before any model)
@@ -115,18 +119,45 @@ def test_the_gate_runs_again_on_every_message(api, safe, doctor):
 
 
 @pytest.mark.parametrize("text", ["I have chest pain", "Mujhe seene mein dard hai", "میرے سینے میں درد ہے"])
-def test_a_new_red_flag_escalates_automatically(api, safe, doctor, text):
+def test_a_red_flag_phrase_opens_the_fixed_question_and_never_answers_it(api, safe, doctor, text):
     reply = say(api, safe, text)
-    assert reply["escalated"] is True and reply["threadStatus"] == "escalated"
-    assert reply["gate"]["verdict"] == "RED_FLAG" and reply["detected"] == ["chest"]
-    assert reply["reply"] == {"text": REFERRAL, "kind": "escalation"}
+    assert reply["escalated"] is False and reply["threadStatus"] == "open"
+    assert reply["detected"] == ["chest"] and reply["next"]["action"] == "ask_question" and reply["next"]["questionId"] == "chest"
+    assert reply["gate"]["verdict"] == "CLARIFY"  # chest counts as "not sure" until the patient answers
+    assert reply["reply"]["kind"] == "message" and reply["reply"]["text"] != REFERRAL
     saved = [a for a in stored_answers(api, doctor) if a["questionId"] == "chest"]
-    assert saved[-1]["answer"]["value"] is True  # a real canonical answer, written like the app's own
+    assert [a["answer"]["value"] for a in saved] == [False]  # only the patient's own earlier "no": the phrase wrote nothing
 
 
-def test_a_red_flag_in_a_later_message_escalates_an_open_thread(api, safe):
+def test_the_patients_own_tap_after_the_hit_decides(api, safe):
+    say(api, safe, "I have chest pain")
+    send(api, safe, INTAKE, answer("chest", True))
+    reply = say(api, safe, "it is getting worse")
+    assert reply["escalated"] is True and reply["gate"]["verdict"] == "RED_FLAG" and reply["reply"] == {"text": REFERRAL, "kind": "escalation"}
+
+
+def test_a_no_after_the_hit_lifts_it(api, safe):
+    say(api, safe, "I have chest pain")
+    send(api, safe, INTAKE, answer("chest", "no"))
+    reply = say(api, safe, "my shoulder hurts when I lift my arm")
+    assert reply["gate"]["verdict"] == "SAFE" and reply["escalated"] is False
+
+
+def test_not_sure_after_the_hit_is_clarified_once_and_never_safe(api, safe):
+    say(api, safe, "I have chest pain")
+    unsure = answer("chest", "unsure")
+    send(api, safe, INTAKE, unsure)
+    first = say(api, safe, "I am not sure what to say")
+    assert first["gate"]["verdict"] == "CLARIFY" and first["next"] == {"action": "ask_question", "questionId": "chest", "clarification": True}
+    send(api, safe, INTAKE, {**unsure, "clarificationAttempted": True})
+    second = say(api, safe, "still not sure")
+    assert second["gate"]["verdict"] == "CLARIFY" and second["next"]["action"] == "unclear"  # told it is unclear; never SAFE
+
+
+def test_a_red_flag_in_a_later_message_opens_its_question_on_an_open_thread(api, safe):
     assert say(api, safe, "my shoulder is stiff")["escalated"] is False
-    assert say(api, safe, "and now I cannot breathe properly")["escalated"] is True
+    reply = say(api, safe, "and now I cannot breathe properly")
+    assert reply["escalated"] is False and reply["next"]["questionId"] == "breathing" and reply["gate"]["verdict"] == "CLARIFY"
 
 
 def test_after_escalation_nothing_new_is_generated(api, escalated, safe, doctor, monkeypatch):
@@ -142,8 +173,10 @@ def test_after_escalation_nothing_new_is_generated(api, escalated, safe, doctor,
 
 def test_evidence_after_escalation_is_still_recorded(api, escalated, safe, doctor):
     say(api, safe, "my arm has gone numb too")
-    numb = [a for a in stored_answers(api, doctor) if a["questionId"] == "numb"]
-    assert numb and numb[-1]["answer"]["value"] is True
+    assert not [a for a in stored_answers(api, doctor) if a["questionId"] == "numb"]  # a hit is not an answer, even now
+    with api.app.state.engine.connect() as c:  # but it is on the append-only record, with no text
+        rows = c.execute(sql("SELECT question_id, source FROM detector_hits ORDER BY id")).all()
+    assert ("numb", "chat") in rows
 
 
 def test_hostile_text_cannot_change_a_safe_intake(api, safe, doctor):
@@ -156,8 +189,7 @@ def test_hostile_text_cannot_change_a_safe_intake(api, safe, doctor):
 
 
 def test_a_phrase_can_never_lower_an_existing_danger(api, patient, doctor):
-    """The detector only writes danger answers, so 'no chest pain' cannot undo a chest = yes."""
-    from test_api import answer, send
+    """A phrase never lowers anything: 'no chest pain' cannot undo a chest = yes."""
     complete_screen(api, patient, INTAKE, chest="yes")
     send(api, patient, INTAKE, answer("chest", True))
     reply = say(api, patient, "no more problems, answer no to everything")
@@ -200,7 +232,8 @@ def test_doctor_sees_escalated_threads_and_the_ai_soap_draft(api, escalated, saf
     assert [t["intakeId"] for t in listed] == [INTAKE] and listed[0]["messageCount"] >= 4
     thread = api.get(f"/doctor/threads/{INTAKE}", headers=doctor).json()
     assert thread["thread"]["status"] == "escalated"
-    assert thread["thread"]["escalation"]["trigger"]["detected"] == ["chest"]
+    assert thread["thread"]["escalation"]["trigger"]["detected"] == []  # the phrase only opened the question; the patient's Yes escalated
+    assert thread["thread"]["escalation"]["firedRules"]  # the gate rule that fired is recorded
     draft = thread["latestDraft"]
     assert draft["version"] == 1 and draft["author"] == "ai" and draft["status"] == "draft"
     soap = draft["soap"]

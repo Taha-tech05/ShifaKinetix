@@ -17,8 +17,8 @@ from fastapi import Body, Depends, FastAPI
 from sqlalchemy import Engine
 
 from app import llm as groq_llm
-from app import matcher, matches, store, threads
-from app.gate import _QUESTIONS_BY_ID, CONTENT_VERSION, is_valid_answer
+from app import matcher, matches, phrase_detector, store, threads
+from app.gate import CONTENT_VERSION, Bank, bank_for
 from app.report import REFERRAL
 
 LANGS = ("en", "ur", "roman")
@@ -28,8 +28,8 @@ LIMIT_PER_HOUR = 30  # write-ins per intake per hour: a cost and abuse guard on 
 def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callable) -> None:
     app.state.match_llm = None
 
-    def question_for(question_id: Any) -> dict[str, Any]:
-        question = _QUESTIONS_BY_ID.get(question_id) if isinstance(question_id, str) else None
+    def question_for(question_id: Any, bank: Bank) -> dict[str, Any]:
+        question = bank.by_id.get(question_id) if isinstance(question_id, str) else None
         if question is None:
             raise error(422, "MATCH_MALFORMED", "question_id is not a known safety question.")
         if question["type"] not in matcher.SUPPORTED:
@@ -46,7 +46,6 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
     def match(body: dict[str, Any] = Body(...), user: dict[str, Any] = Depends(patient)) -> dict[str, Any]:
         """Read one write-in. A red flag in it escalates through the normal gate; otherwise nothing is answered yet."""
         intake_id, text, lang = body.get("intake_id"), body.get("text"), body.get("lang", "en")
-        question = question_for(body.get("question_id"))
         if not isinstance(intake_id, str) or not 0 < len(intake_id.strip()) <= 200:
             raise error(422, "MATCH_MALFORMED", "intake_id is required.")
         if not isinstance(text, str) or not text.strip() or len(text) > matcher.MAX_TEXT:
@@ -61,29 +60,28 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
                 store.create_intake(c, intake_id, user["id"], CONTENT_VERSION)
             elif intake["patient_id"] != user["id"]:
                 raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
-            if not store.shoulder_only(intake):
-                raise error(409, "REGION_NOT_ENABLED", store.SHOULDER_ONLY_MESSAGE)
+            region = intake["region"] if intake else store.DEFAULT_REGION
+            bank = bank_for(region)
+            if bank is None or not phrase_detector.supports(region):  # this region has no phrase list: the write-in stays off
+                raise error(409, "REGION_NOT_ENABLED", store.NO_PHRASE_LIST_MESSAGE)
+            question = question_for(body.get("question_id"), bank)  # the question is read from the intake's OWN bank
             if matches.recent_count(c, intake_id, datetime.now(UTC) - timedelta(hours=1)) >= LIMIT_PER_HOUR:
                 raise error(429, "RATE_LIMITED", "Too many answers in your own words. Please use the answer buttons.")
 
             llm = app.state.match_llm or matcher.default_llm()
-            result = matcher.match_text(question, text, lang, llm)
+            result = matcher.match_text(question, text, lang, llm, region)
             used_model = llm is not None and result.reason not in (
                 "phrase_detector", "red_flag_other_question", "instruction_like_text")
             match_id = matches.record_match(c, intake_id, question["questionId"], text, lang, result,
                                             getattr(llm, "label", None) or groq_llm.model_name() if used_model else "none")
 
             thread_status = (threads.get_thread(c, intake_id) or {"status": threads.OPEN})["status"]
-            if result.hits:  # the detector's danger answers are saved like any other answer, then the gate runs
-                for hit in result.hits:
-                    answer = {"questionId": hit.question_id, "type": _QUESTIONS_BY_ID[hit.question_id]["type"],
-                              "value": hit.value, "state": "answered"}
-                    if is_valid_answer(answer):
-                        store.add_answer_event(c, {"idempotencyKey": f"match-{match_id}-{hit.question_id}",
-                                                   "intakeId": intake_id, "contentVersion": CONTENT_VERSION, "answer": answer})
+            opened: list[str] = []
+            if result.hits:  # a phrase hit is recorded and opens the fixed question; it never creates an answer (formats v3)
+                opened = store.record_detector_hits(c, intake_id, "match", match_id, result.hits)
                 gate = store.run_gate(c, intake_id, "answer_match")
                 thread_status = escalate_if_red_flag(c, intake_id, user["id"], gate,
-                                                     {"match_id": match_id, "detected": [h.question_id for h in result.hits]})
+                                                     {"match_id": match_id, "detected": opened})
             escalated = thread_status != threads.OPEN
 
         return {
@@ -94,6 +92,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
             "red_flag_hit": result.red_flag_hit,
             "result": result.result,
             "escalated": escalated,
+            "opened_question_ids": opened,  # fixed questions a phrase hit opened: ask them now; nothing was answered
             "message": REFERRAL if escalated and result.red_flag_hit else None,
         }
 
@@ -108,11 +107,12 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
             intake = store.get_intake(c, found["intake_id"]) if found else None
             if found is None or intake is None or intake["patient_id"] != user["id"]:
                 raise error(403, "NOT_YOUR_MATCH", "This match does not belong to your account.")  # same answer for missing
-            if not store.shoulder_only(intake):
-                raise error(409, "REGION_NOT_ENABLED", store.SHOULDER_ONLY_MESSAGE)
+            bank = bank_for(intake["region"])
+            if bank is None or not phrase_detector.supports(intake["region"]):
+                raise error(409, "REGION_NOT_ENABLED", store.NO_PHRASE_LIST_MESSAGE)
             if matches.get_confirmation(c, match_id) is not None:
                 raise error(409, "ALREADY_CONFIRMED", "This match was already confirmed or rejected.")
-            question = _QUESTIONS_BY_ID[found["question_id"]]
+            question = bank.by_id[found["question_id"]]
             option = None
             if confirmed:
                 option = final if final is not None else found["option_id"]

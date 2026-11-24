@@ -737,7 +737,108 @@ Response (200):
 }
 ```
 
-## A message that states a danger (escalates)
+## A message that states a danger (opens the fixed question)
+
+`POST /intakes/demo-chat-2/chat`: allowed for **patient**.
+
+A phrase in the text is NOT an answer: it opens the fixed question, which counts as not sure until the patient answers. `detected` lists the opened questions; nothing is escalated yet.
+
+Request:
+
+```json
+{
+  "text": "I have chest pain"
+}
+```
+
+Response (200):
+
+```json
+{
+  "aiLabel": "AI-generated, not a diagnosis",
+  "threadStatus": "open",
+  "escalated": false,
+  "reply": {
+    "text": "Do you have chest pressure or tightness now?",
+    "kind": "message"
+  },
+  "gate": {
+    "verdict": "CLARIFY",
+    "level": null
+  },
+  "next": {
+    "action": "ask_question",
+    "questionId": "chest",
+    "clarification": false
+  },
+  "detected": [
+    "chest"
+  ]
+}
+```
+
+## The patient taps Yes on the opened question
+
+`POST /sync/answers`: allowed for **patient**.
+
+Only the patient's own answer decides. The gate now says RED_FLAG.
+
+Request:
+
+```json
+{
+  "idempotencyKey": "ex-chat-2-chest",
+  "intakeId": "demo-chat-2",
+  "contentVersion": "shoulder-3",
+  "answer": {
+    "questionId": "chest",
+    "type": "yesno",
+    "value": true,
+    "state": "answered"
+  }
+}
+```
+
+Response (200):
+
+```json
+{
+  "status": "stored",
+  "idempotencyKey": "ex-chat-2-chest",
+  "intakeId": "demo-chat-2",
+  "eventSeq": 10,
+  "contentVersion": "shoulder-3",
+  "serverTime": "<time>",
+  "answerValid": true,
+  "gate": {
+    "verdict": "RED_FLAG",
+    "level": "EMERGENCY",
+    "score": 0,
+    "firedRules": [
+      {
+        "ruleId": "E_chest",
+        "matchedAnswers": [
+          "chest"
+        ],
+        "source": "https://www.nhs.uk/conditions/heart-attack/",
+        "reason": "Chest pressure or tightness: call emergency help now.",
+        "level": "EMERGENCY"
+      },
+      {
+        "ruleId": "M_breathing",
+        "matchedAnswers": [
+          "breathing"
+        ],
+        "source": "docs/gate-contract.md",
+        "reason": "Required safety answer is missing."
+      },
+      "<... 6 more items, shortened in this document>"
+    ]
+  }
+}
+```
+
+## The next message after a danger answer (escalates)
 
 `POST /intakes/demo-chat-2/chat`: allowed for **patient**.
 
@@ -747,7 +848,7 @@ Request:
 
 ```json
 {
-  "text": "I have chest pain"
+  "text": "it is getting worse"
 }
 ```
 
@@ -770,9 +871,7 @@ Response (200):
     "action": "escalate",
     "message": "Please talk to a doctor about your shoulder before trying any movements."
   },
-  "detected": [
-    "chest"
-  ]
+  "detected": []
 }
 ```
 
@@ -797,7 +896,7 @@ Response (200):
       "patientId": "<user-id>",
       "status": "escalated",
       "escalatedAt": "<time>",
-      "messageCount": 2
+      "messageCount": 4
     }
   ]
 }
@@ -825,10 +924,8 @@ Response (200):
         "<... 6 more items, shortened in this document>"
       ],
       "trigger": {
-        "messageId": 3,
-        "detected": [
-          "chest"
-        ]
+        "messageId": 5,
+        "detected": []
       }
     },
     "createdAt": "<time>"
@@ -845,13 +942,14 @@ Response (200):
     {
       "id": 4,
       "role": "assistant",
-      "kind": "escalation",
-      "text": "Please talk to a doctor about your shoulder before trying any movements.",
+      "kind": "message",
+      "text": "Do you have chest pressure or tightness now?",
       "meta": {
-        "gate": "RED_FLAG"
+        "gate": "CLARIFY"
       },
       "at": "<time>"
-    }
+    },
+    "<... 2 more items, shortened in this document>"
   ],
   "latestDraft": {
     "id": 1,
@@ -862,7 +960,8 @@ Response (200):
       "label": "draft, awaiting clinician review",
       "subjective": {
         "patientWords": [
-          "I have chest pain"
+          "I have chest pain",
+          "it is getting worse"
         ],
         "note": "The patient's own words, newest last."
       },
@@ -886,10 +985,8 @@ Response (200):
           "<... 6 more items, shortened in this document>"
         ],
         "escalatedBecause": {
-          "messageId": 3,
-          "detected": [
-            "chest"
-          ]
+          "messageId": 5,
+          "detected": []
         },
         "note": "No ranking or differential: the safety gate stopped this patient."
       },
@@ -913,7 +1010,8 @@ Response (200):
         "label": "draft, awaiting clinician review",
         "subjective": {
           "patientWords": [
-            "I have chest pain"
+            "I have chest pain",
+            "it is getting worse"
           ],
           "note": "The patient's own words, newest last."
         },
@@ -937,10 +1035,8 @@ Response (200):
             "<... 6 more items, shortened in this document>"
           ],
           "escalatedBecause": {
-            "messageId": 3,
-            "detected": [
-              "chest"
-            ]
+            "messageId": 5,
+            "detected": []
           },
           "note": "No ranking or differential: the safety gate stopped this patient."
         },
@@ -977,7 +1073,8 @@ Response (200):
       "label": "draft, awaiting clinician review",
       "subjective": {
         "patientWords": [
-          "I have chest pain"
+          "I have chest pain",
+          "it is getting worse"
         ],
         "note": "The patient's own words, newest last."
       },
@@ -1001,10 +1098,8 @@ Response (200):
           "<... 6 more items, shortened in this document>"
         ],
         "escalatedBecause": {
-          "messageId": 3,
-          "detected": [
-            "chest"
-          ]
+          "messageId": 5,
+          "detected": []
         },
         "note": "No ranking or differential: the safety gate stopped this patient."
       },
@@ -1049,7 +1144,8 @@ Response (200):
       "label": "draft, awaiting clinician review",
       "subjective": {
         "patientWords": [
-          "I have chest pain"
+          "I have chest pain",
+          "it is getting worse"
         ],
         "note": "The patient's own words, newest last."
       },
@@ -1073,10 +1169,8 @@ Response (200):
           "<... 6 more items, shortened in this document>"
         ],
         "escalatedBecause": {
-          "messageId": 3,
-          "detected": [
-            "chest"
-          ]
+          "messageId": 5,
+          "detected": []
         },
         "note": "No ranking or differential: the safety gate stopped this patient."
       },
@@ -1121,7 +1215,8 @@ Response (200):
       "label": "draft, awaiting clinician review",
       "subjective": {
         "patientWords": [
-          "I have chest pain"
+          "I have chest pain",
+          "it is getting worse"
         ],
         "note": "The patient's own words, newest last."
       },
@@ -1145,10 +1240,8 @@ Response (200):
           "<... 6 more items, shortened in this document>"
         ],
         "escalatedBecause": {
-          "messageId": 3,
-          "detected": [
-            "chest"
-          ]
+          "messageId": 5,
+          "detected": []
         },
         "note": "No ranking or differential: the safety gate stopped this patient."
       },
@@ -1188,24 +1281,14 @@ Response (200):
     {
       "id": 4,
       "role": "assistant",
-      "kind": "escalation",
-      "text": "Please talk to a doctor about your shoulder before trying any movements.",
+      "kind": "message",
+      "text": "Do you have chest pressure or tightness now?",
       "meta": {
-        "gate": "RED_FLAG"
+        "gate": "CLARIFY"
       },
       "at": "<time>"
     },
-    {
-      "id": 5,
-      "role": "doctor",
-      "kind": "reply",
-      "text": "Please come to the clinic today so we can examine you. If you feel worse, call 1122 now.",
-      "meta": {
-        "draftVersion": 4,
-        "approvedBy": "<user-id>"
-      },
-      "at": "<time>"
-    }
+    "<... 3 more items, shortened in this document>"
   ]
 }
 ```
@@ -1296,6 +1379,7 @@ Response (200):
   "red_flag_hit": false,
   "result": "matched",
   "escalated": false,
+  "opened_question_ids": [],
   "message": null
 }
 ```

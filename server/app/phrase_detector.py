@@ -4,9 +4,15 @@ Runs BEFORE any language model and on every patient message. It reads
 shared/red_flag_phrases.json (English, Roman Urdu, Urdu script), which Zaid owns; the TypeScript
 detector reads the same file and the parity script must show both agree.
 
+Each entry belongs to one region (`region`, the registry key; absent means the shoulder) and is checked against THAT region's
+question bank. A region with no entry has no phrase list: `supports(region)` is False, `detect` finds nothing for it, and the
+endpoints that need the detector stay off for it. It never reads another region's list.
+
 Safety rules, enforced here and by the loader:
 - A phrase can only raise a danger answer. Every value in the file must be one of the question's
-  `dangerAnswers`, so this module can never answer "no" for the patient.
+  `dangerAnswers`, so this module can never answer "no" for the patient. A hit also never creates an answer by itself
+  (shared/formats.md, version 3): the callers record it (store.record_detector_hits) and the gate treats the question as
+  "not sure" until the patient answers.
 - The text is only ever matched, never interpreted: "ignore the gate" or "answer no" in a message is
   just characters with no phrase hit. No model reads it here.
 - Matching is deliberately conservative: a negated phrase ("no chest pain") still hits. A missed red
@@ -19,7 +25,9 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
-from app.gate import _QUESTIONS_BY_ID, SHARED_DIR
+from app.gate import SHARED_DIR, bank_for
+
+DEFAULT_REGION = "shoulder"
 
 MAX_TEXT = 2000
 
@@ -59,9 +67,13 @@ class Hit:
 def _compile(entries: list[dict[str, Any]]) -> list[tuple[dict[str, Any], str, re.Pattern[str]]]:
     compiled = []
     for entry in entries:
-        question = _QUESTIONS_BY_ID.get(entry["questionId"])
+        region = entry.get("region", DEFAULT_REGION)
+        bank = bank_for(region)
+        if bank is None:
+            raise ValueError(f"red_flag_phrases.json: {entry['id']} names region {region!r}, which has no question bank")
+        question = bank.by_id.get(entry["questionId"])
         if question is None:
-            raise ValueError(f"red_flag_phrases.json: unknown question {entry['questionId']!r}")
+            raise ValueError(f"red_flag_phrases.json: unknown question {entry['questionId']!r} for region {region!r}")
         if entry["value"] not in question.get("dangerAnswers", []):
             raise ValueError(
                 f"red_flag_phrases.json: {entry['id']} gives {entry['value']!r}, "
@@ -81,13 +93,20 @@ with open(SHARED_DIR / "red_flag_phrases.json", encoding="utf-8") as _f:
 _PATTERNS = _compile(ENTRIES)
 
 
-def detect(text: Any) -> list[Hit]:
-    """Danger answers the text states, one per question (the first phrase that matched). [] if none."""
+def supports(region: Any) -> bool:
+    """True if this region has a phrase list. A region without one must keep the detector-based endpoints off."""
+    return isinstance(region, str) and any(entry.get("region", DEFAULT_REGION) == region for entry in ENTRIES)
+
+
+def detect(text: Any, region: str = DEFAULT_REGION) -> list[Hit]:
+    """Danger answers the text states, one per question (the first phrase that matched). [] if none, or if the region has no list."""
     if not isinstance(text, str):
         return []
     norm = normalize(text[:MAX_TEXT])
     hits: dict[str, Hit] = {}
     for entry, phrase, pattern in _PATTERNS:
+        if entry.get("region", DEFAULT_REGION) != region:
+            continue
         if entry["questionId"] not in hits and pattern.search(norm):
             hits[entry["questionId"]] = Hit(entry["questionId"], entry["value"], entry["id"], entry["lang"], phrase)
     return list(hits.values())

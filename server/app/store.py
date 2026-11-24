@@ -16,7 +16,7 @@ from sqlalchemy import Connection, func, insert, select
 
 from app import db
 from app.audit import build_row
-from app.gate import CONTENT_VERSION, SHOULDER, bank_for, is_valid_answer
+from app.gate import CONTENT_VERSION, POLICY, SHOULDER, bank_for, is_valid_answer
 from app.narrowing import spec_for
 from app.pain_zones import clean_location, zone_label
 from app.session_gate import (
@@ -29,6 +29,9 @@ from app.session_gate import (
 DEFAULT_REGION = "shoulder"  # the region of every intake that has none recorded
 SHOULDER_ONLY_MESSAGE = (
     "This is not available for this body region yet. Please talk to a doctor about this area."
+)
+NO_PHRASE_LIST_MESSAGE = (
+    "Writing in your own words is not available for this body region yet. Please use the answer buttons, or talk to a doctor about this area."
 )
 
 
@@ -163,6 +166,51 @@ def _app_inputs(context: dict[str, Any], bank: Any = SHOULDER) -> tuple[Any, Any
     return [a for a in app_answers if not (isinstance(a, dict) and a.get("questionId") in ids)], movements
 
 
+def record_detector_hits(c: Connection, intake_id: str, source: str, source_ref: Any, hits: list[Any]) -> list[str]:
+    """Record each phrase-detector hit (append-only). A hit is NOT an answer: it only opens the fixed question (formats v3).
+
+    Returns the question ids opened. Nothing about the typed text is stored, only which question, which phrase entry, where it
+    came from and the answer counter now, so "answered after the hit" can be told from "answered before it".
+    """
+    seq_now = c.execute(select(func.coalesce(func.max(db.answer_events.c.seq), 0))).scalar_one()
+    for hit in hits:
+        c.execute(insert(db.detector_hits).values(
+            intake_id=intake_id, question_id=hit.question_id, source=source, source_ref=str(source_ref),
+            entry_id=hit.entry_id, lang=hit.lang, answer_seq_at_hit=seq_now))
+    return [hit.question_id for hit in hits]
+
+
+def open_detector_questions(c: Connection, intake_id: str) -> set[str]:
+    """Questions a phrase hit opened that the patient has not answered since. For each, the gate sees "not sure"."""
+    hits = dict(c.execute(
+        select(db.detector_hits.c.question_id, func.max(db.detector_hits.c.answer_seq_at_hit))
+        .where(db.detector_hits.c.intake_id == intake_id).group_by(db.detector_hits.c.question_id)
+    ).all())
+    if not hits:
+        return set()
+    latest = dict(c.execute(
+        select(db.answer_events.c.question_id, func.max(db.answer_events.c.seq))
+        .where(db.answer_events.c.intake_id == intake_id).group_by(db.answer_events.c.question_id)
+    ).all())
+    return {question_id for question_id, seq in hits.items() if latest.get(question_id, 0) <= seq}
+
+
+def _with_open_hits(answers: list[dict[str, Any]], open_questions: set[str], bank: Any) -> list[dict[str, Any]]:
+    """Raise, never lower: an answer of "no" (or any low-risk answer) to a question a phrase hit opened counts as "not sure".
+
+    A danger answer stays a danger answer, and an answer that is already "not sure" keeps its clarification mark, so a hit can
+    only move a question towards CLARIFY or RED_FLAG. A question never answered stays missing, which is CLARIFY already.
+    """
+    out = []
+    for answer in answers:
+        question = bank.by_id.get(answer.get("questionId")) if isinstance(answer, dict) else None
+        if (question is not None and answer["questionId"] in open_questions and answer.get("state") == "answered"
+                and answer.get("value") not in question.get("dangerAnswers", [])):
+            answer = {"questionId": answer["questionId"], "type": answer["type"], "value": None, "state": "unknown"}
+        out.append(answer)
+    return out
+
+
 def gate_inputs(c: Connection, intake_id: str) -> tuple[Any, Any]:
     """(answers, movements) exactly as the session gate needs them."""
     bank = bank_for(intake_region(c, intake_id))
@@ -174,7 +222,7 @@ def gate_inputs(c: Connection, intake_id: str) -> tuple[Any, Any]:
     # An invalid stored safety ID must not disappear as unrelated app context.
     if app_answers is None or not isinstance(movements, list) or not all(is_valid_answer(a, bank) for a in canonical):
         return None, movements
-    return canonical + app_answers, movements
+    return _with_open_hits(canonical, open_detector_questions(c, intake_id), bank) + app_answers, movements
 
 
 def reviewed_followups(c: Connection, intake_id: str) -> set[str]:
@@ -208,12 +256,28 @@ def reviewed_followups(c: Connection, intake_id: str) -> set[str]:
     return reviewed
 
 
+def hold_for_open_hits(gate: dict[str, Any], open_questions: set[str]) -> dict[str, Any]:
+    """While a question a phrase hit opened is unanswered, the verdict can never be SAFE.
+
+    The gate reads an unknown answer only for a question it asks, so a hit on a linked question that is not asked yet would
+    otherwise change nothing. SAFE becomes CLARIFY (the same "ask first" outcome as a missing answer); RED_FLAG and CLARIFY
+    stay as they are. This can only make the result more careful.
+    """
+    if gate.get("verdict") != "SAFE" or not open_questions:
+        return gate
+    held = [{"ruleId": f"H_{q}", "matchedAnswers": [q], "source": POLICY,
+             "reason": "A phrase in the patient's own words opened this question; it counts as not sure until the patient answers it."}
+            for q in sorted(open_questions)]
+    return {**gate, "verdict": "CLARIFY", "level": None, "firedRules": [*gate["firedRules"], *held]}
+
+
 def run_gate(c: Connection, intake_id: str, cause: str) -> dict[str, Any]:
     """Recompute the gate from stored data and write one audit row, whatever the verdict."""
     region = intake_region(c, intake_id)
     bank = bank_for(region)
     answers, movements = gate_inputs(c, intake_id)
-    gate = evaluate_session_gate(answers, movements, reviewed_followups(c, intake_id), region)
+    gate = hold_for_open_hits(evaluate_session_gate(answers, movements, reviewed_followups(c, intake_id), region),
+                              open_detector_questions(c, intake_id))
     row = build_row(intake_id, gate, answers, bank.content_version if bank else region)
     c.execute(insert(db.audit_log).values(
         intake_id=intake_id, cause=cause, verdict=row["verdict"],

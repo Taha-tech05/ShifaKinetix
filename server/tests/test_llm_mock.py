@@ -152,4 +152,4 @@ def test_every_chat_reply_carries_the_ai_label(api, patient, monkeypatch):
     danger = api.post("/intakes/lab2/chat", json={"text": "I have chest pain"}, headers=patient).json()
     for body in (first, danger):
         assert body["aiLabel"] == "AI-generated, not a diagnosis"
-    assert danger["escalated"] is True
+    assert danger["escalated"] is False and danger["next"]["questionId"] == "chest"  # a phrase opens the question; it answers nothing

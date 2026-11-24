@@ -9,7 +9,6 @@ from sqlalchemy import text as sql
 from test_api import api, complete_screen, doctor, login, patient  # noqa: F401
 
 from app import db, matches
-from app.report import REFERRAL
 
 INTAKE = "intake-1"
 QUIET = "a heavy feeling behind my breastbone"  # a statement the detector does not treat as a danger phrase
@@ -63,21 +62,34 @@ def test_a_low_risk_match_on_a_danger_question_asks_for_confirmation(api, safe):
     assert reply["option_id"] == "no" and reply["needs_confirm"] is True
 
 
-def test_a_red_flag_phrase_escalates_through_the_normal_gate(api, safe, doctor):
+def test_a_red_flag_phrase_opens_the_fixed_question_and_answers_nothing(api, safe, doctor):
     api.app.state.match_llm = lambda s, u: (_ for _ in ()).throw(AssertionError("the model must not be called"))
+    before = len(answer_history(api, doctor))
     reply = match(api, safe, question_id="unable", text="I have chest pain and my arm is weak")
-    assert reply["red_flag_hit"] is True and reply["escalated"] is True and reply["message"] == REFERRAL
+    assert reply["red_flag_hit"] is True and reply["escalated"] is False and reply["message"] is None
+    assert reply["opened_question_ids"] == ["chest"]
     assert reply["option_id"] is None  # the danger is about another question; this one stays unanswered
-    assert api.get(f"/intakes/{INTAKE}/gate", headers=safe).json()["verdict"] == "RED_FLAG"
-    chest = [a for a in answer_history(api, doctor) if a["questionId"] == "chest"]
-    assert chest[-1]["answer"]["value"] is True
-    assert api.get(f"/doctor/threads/{INTAKE}", headers=doctor).json()["thread"]["escalation"]["trigger"]["detected"] == ["chest"]
+    assert api.get(f"/intakes/{INTAKE}/gate", headers=safe).json()["verdict"] == "CLARIFY"  # chest counts as "not sure"
+    assert len(answer_history(api, doctor)) == before  # the phrase wrote no answer
+    with api.app.state.engine.connect() as c:
+        assert c.execute(sql("SELECT question_id, source FROM detector_hits")).all() == [("chest", "match")]
     assert "answer_match" in [r["cause"] for r in api.get(f"/intakes/{INTAKE}/audit", headers=doctor).json()["gateRuns"]]
 
 
-def test_a_red_flag_for_the_asked_question_returns_the_danger_option(api, safe):
+def test_the_patients_tap_on_the_opened_question_then_escalates(api, safe, doctor):
+    match(api, safe, question_id="unable", text="I have chest pain and my arm is weak")
+    from test_api import answer, send
+    reply = send(api, safe, INTAKE, answer("chest", True))
+    assert reply["gate"]["verdict"] == "RED_FLAG"
+
+
+def test_a_red_flag_for_the_asked_question_returns_the_danger_option_for_a_tap(api, safe, doctor):
+    before = len(answer_history(api, doctor))
     reply = match(api, safe, text="I have chest pain")
-    assert (reply["option_id"], reply["red_flag_hit"], reply["needs_confirm"], reply["escalated"]) == ("yes", True, False, True)
+    assert (reply["option_id"], reply["red_flag_hit"], reply["needs_confirm"], reply["escalated"]) == ("yes", True, True, False)
+    assert reply["opened_question_ids"] == ["chest"] and len(answer_history(api, doctor)) == before
+    confirmed = api.post(f"/answers/match/{reply['match_id']}/confirm", json={"confirmed": True}, headers=safe).json()
+    assert confirmed["gate"]["verdict"] == "RED_FLAG" and confirmed["escalated"] is True  # only the tap makes it an answer
 
 
 def test_instruction_text_is_never_answered_and_never_reaches_the_model(api, safe, doctor):

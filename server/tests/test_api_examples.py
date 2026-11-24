@@ -162,11 +162,21 @@ def test_no_patient_example_shows_the_filters_fallback_sentence(examples):
 
 def test_every_chat_reply_example_carries_the_ai_label(examples):
     replies = [e for e in examples if e["method"] == "POST" and e["path"].endswith("/chat")]
-    assert len(replies) == 2 and all(e["response"]["aiLabel"] == chat.AI_LABEL for e in replies)
+    assert len(replies) == 3 and all(e["response"]["aiLabel"] == chat.AI_LABEL for e in replies)
+
+
+def test_a_danger_phrase_example_opens_the_question_and_does_not_escalate(examples):
+    opened = next(e for e in examples if e["title"].startswith("A message that states a danger"))
+    assert opened["response"]["escalated"] is False and opened["response"]["detected"] == ["chest"]
+    assert opened["response"]["next"]["action"] == "ask_question" and opened["response"]["next"]["questionId"] == "chest"
+    assert opened["response"]["gate"]["verdict"] == "CLARIFY"
+    assert opened["response"]["reply"]["text"] in bank_strings()
 
 
 def test_the_escalation_example_shows_the_fixed_referral_and_no_suggestion(examples):
-    danger = next(e for e in examples if e["title"].startswith("A message that states a danger"))
+    tap = next(e for e in examples if e["title"] == "The patient taps Yes on the opened question")
+    assert tap["response"]["gate"]["verdict"] == "RED_FLAG"
+    danger = next(e for e in examples if e["title"].startswith("The next message after a danger answer"))
     assert danger["response"]["escalated"] is True and danger["response"]["reply"]["kind"] == "escalation"
     assert danger["response"]["reply"]["text"] == chat.REFERRAL and danger["response"]["next"]["action"] == "escalate"
 

@@ -104,25 +104,20 @@ def handle_check_in(c: Connection, intake_id: str, patient_id: str, body: dict[s
         store.add_answer_event(c, {
             "idempotencyKey": f"checkin-{intake_id}-{client_id}-{answer['questionId']}",
             "intakeId": intake_id, "contentVersion": CONTENT_VERSION, "answer": answer})
-    hits = phrase_detector.detect(note)  # danger in the note: saved last, so it wins over an explicit "no"
-    for hit in hits:
-        store.add_answer_event(c, {
-            "idempotencyKey": f"checkin-{intake_id}-{client_id}-note-{hit.question_id}",
-            "intakeId": intake_id, "contentVersion": CONTENT_VERSION,
-            "answer": {"questionId": hit.question_id, "type": next(q["type"] for q in QUESTIONS if q["questionId"] == hit.question_id),
-                       "value": hit.value, "state": "answered"}})
+    hits = phrase_detector.detect(note)  # danger in the note: recorded and opens the fixed question; never an answer (formats v3)
+    opened = store.record_detector_hits(c, intake_id, "check_in", client_id, hits)
 
     gate = store.run_gate(c, intake_id, "check_in")  # the same gate, audited
     c.execute(insert(db.check_ins).values(
         intake_id=intake_id, client_id=client_id, status=status, note=note, request_hash=request,
         gate_verdict=gate["verdict"]))
-    thread_status = (threads.escalate_open_thread(c, intake_id, patient_id, gate, {"checkIn": client_id, "detected": [h.question_id for h in hits]}, {"checkIn": True})
+    thread_status = (threads.escalate_open_thread(c, intake_id, patient_id, gate, {"checkIn": client_id, "detected": opened}, {"checkIn": True})
                      if gate["verdict"] == "RED_FLAG" else (threads.get_thread(c, intake_id) or {"status": threads.OPEN})["status"])
-    return _result("stored", client_id, status, gate, thread_status, answers)
+    return _result("stored", client_id, status, gate, thread_status, answers, opened)
 
 
 def _result(outcome: str, client_id: str, status: str, gate: dict[str, Any], thread_status: str,
-            answers: list[dict[str, Any]]) -> dict[str, Any]:
+            answers: list[dict[str, Any]], opened: list[str] | None = None) -> dict[str, Any]:
     answered = {a["questionId"] for a in answers}
     return {
         "status": outcome,
@@ -131,7 +126,8 @@ def _result(outcome: str, client_id: str, status: str, gate: dict[str, Any], thr
         "escalated": thread_status != threads.OPEN,
         "threadStatus": thread_status,
         "message": safe_patient_text(_message(gate, status)),
-        "askAgain": [q for q in ASK_AGAIN if q not in answered],
+        # a question the note opened is asked again even if this check-in also ticked "no" for it; the hit came after
+        "askAgain": [*(opened or []), *(q for q in ASK_AGAIN if q not in answered and q not in (opened or []))],
     }
 
 
