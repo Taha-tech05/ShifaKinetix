@@ -3,7 +3,6 @@
 
 import hashlib
 import json
-from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import text as sql
@@ -107,51 +106,67 @@ def test_garbage_from_the_model_is_an_unknown_result(api, safe):
     assert match(api, safe)["result"] == "unknown"
 
 
-# ---------------------------------------------------------------- the audit row and the raw text
+# ---------------------------------------------------------------- the audit row, and no copy of the words
 
-def test_the_audit_row_holds_a_hash_and_the_raw_text_lives_in_the_deletable_store(api, safe):
+def every_stored_value(engine):
+    """Every value of every row of every table, as text: where a copy of the patient's words could hide."""
+    from sqlalchemy import inspect
+    out = []
+    with engine.connect() as c:
+        for table in inspect(engine).get_table_names():
+            for row in c.execute(sql(f'SELECT * FROM "{table}"')).fetchall():
+                out.extend(str(value) for value in row)
+    return out
+
+
+def test_the_audit_row_holds_a_hash_and_the_length_never_the_words(api, safe):
     api.app.state.match_llm = says("yes", 0.9)
-    reply = match(api, safe, text=QUIET + " 0712-000-111")  # personal detail inside free text
+    typed = QUIET + " 0712-000-111"  # personal detail inside free text
+    reply = match(api, safe, text=typed)
     with api.app.state.engine.connect() as c:
         row = c.execute(sql("SELECT * FROM answer_matches WHERE id = :i"), {"i": reply["match_id"]}).mappings().one()
-        stored = c.execute(sql("SELECT text FROM free_text_store WHERE match_id = :i"), {"i": reply["match_id"]}).scalar()
-    typed = QUIET + " 0712-000-111"
     assert row["text_sha256"] == hashlib.sha256(typed.encode()).hexdigest() and row["text_length"] == len(typed)
     assert all(typed not in str(value) for value in row.values())  # the append-only audit row never holds the words
-    assert stored == typed
     assert (row["question_id"], row["option_id"], row["lang"], row["result"], row["red_flag_hit"]) == ("chest", "yes", "en", "matched", 0)
 
 
-def test_expired_free_text_is_deleted_but_the_audit_row_stays(api, safe):
+def test_the_server_keeps_no_copy_of_the_words_anywhere(api, safe):
     api.app.state.match_llm = says("yes", 0.9)
-    first = match(api, safe)["match_id"]
-    engine = api.app.state.engine
-    assert matches.purge_expired_free_text(engine) == 0  # not expired yet
-    far_future = datetime.now(UTC) + timedelta(days=matches.retention_days() + 1)
-    assert matches.purge_expired_free_text(engine, far_future) == 1
-    with engine.connect() as c:
-        assert c.execute(sql("SELECT COUNT(*) FROM free_text_store")).scalar() == 0
-        assert c.execute(sql("SELECT text_sha256 FROM answer_matches WHERE id = :i"), {"i": first}).scalar()  # audit kept
+    marker = "zq-private-marker-0712-000-111"
+    reply = match(api, safe, text=f"{QUIET} {marker}")
+    assert reply["match_id"]
+    assert not [v for v in every_stored_value(api.app.state.engine) if marker in v], "the write-in words are stored somewhere"
+    assert "free_text_store" not in db.metadata.tables and not hasattr(matches, "purge_expired_free_text")
+    assert not hasattr(matches, "retention_days")
 
 
-def test_the_retention_period_is_set_by_an_environment_variable(monkeypatch):
-    assert matches.retention_days() == matches.DEFAULT_RETENTION_DAYS == 90
-    monkeypatch.setenv("FREE_TEXT_RETENTION_DAYS", "30")
-    assert matches.retention_days() == 30
-    monkeypatch.setenv("FREE_TEXT_RETENTION_DAYS", "garbage")
-    assert matches.retention_days() == 90
+def test_no_copy_is_kept_for_a_match_that_found_nothing_either(api, safe):
+    api.app.state.match_llm = says("yes", 0.9)
+    marker = "zq-unknown-marker-5551234"
+    match(api, safe, text=f"qwerty {marker}")
+    assert not [v for v in every_stored_value(api.app.state.engine) if marker in v]
 
 
-def test_the_audit_rows_cannot_be_changed_but_the_raw_text_can_be_deleted(api, safe):
+def test_a_database_that_still_has_the_old_table_loses_it_and_its_words(tmp_path):
+    from sqlalchemy import create_engine, inspect
+    url = f"sqlite:///{tmp_path / 'old.db'}"
+    old = create_engine(url)
+    with old.begin() as c:
+        c.execute(sql("CREATE TABLE free_text_store (match_id INTEGER PRIMARY KEY, text TEXT NOT NULL, expires_at DATETIME NOT NULL)"))
+        c.execute(sql("INSERT INTO free_text_store VALUES (1, 'old private words', '2030-01-01')"))
+    old.dispose()
+    engine = db.make_engine(url)
+    assert "free_text_store" not in inspect(engine).get_table_names()
+    engine.dispose()
+
+
+def test_the_audit_rows_cannot_be_changed(api, safe):
     api.app.state.match_llm = says("yes", 0.9)
     match(api, safe)
     engine = api.app.state.engine
     for statement in ("UPDATE answer_matches SET option_id = 'no'", "DELETE FROM answer_matches"):
         with pytest.raises(Exception, match="append-only"), engine.begin() as c:
             c.execute(sql(statement))
-    with engine.begin() as c:
-        c.execute(sql("DELETE FROM free_text_store"))  # allowed on purpose: that is the retention mechanism
-    assert db.free_text_store.name == "free_text_store" and "free_text_store" not in db.APPEND_ONLY
 
 
 # ---------------------------------------------------------------- confirmation: the only way a match becomes an answer

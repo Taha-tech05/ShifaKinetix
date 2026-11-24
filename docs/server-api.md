@@ -471,12 +471,13 @@ option with `final_option_id`. One confirmation per match (409 after that). Anot
 
 **Audit and free text.** Each match writes an append-only row: question, matched option, confidence, whether a red flag
 fired, why (`phrase_detector`, `model`, `instruction_like_text`, `llm_error:...`), and later the confirmation. The row holds
-only the **SHA-256 and length** of the patient's words. The words themselves are in `free_text_store`, which can be deleted.
+only the **SHA-256 and length** of the patient's words. **The server keeps no copy of the words** (decided on #29): there is
+no free-text table, no retention period and nothing to purge. Migration 0005 drops the old `free_text_store` table, and
+`make_engine` drops it from any older database, so words stored by an earlier version are deleted, not kept.
 
-**Retention decision (doctor and Zaid).** Free text can hold names, phone numbers and health details. Proposed: keep the
-words **90 days** (`FREE_TEXT_RETENTION_DAYS`), then delete them with `python -m app.matches purge`, run on a schedule. The
-audit row stays. Nothing deletes by itself yet. Chat messages (`chat_messages`) are append-only and have no deletion path;
-that needs the same decision.
+What this does not cover, so nobody assumes more: (1) while a model key is set, the write-in is sent to the model for that one
+match, as the chat text is; (2) the patient's chat messages (`chat_messages`) are append-only, hold the words, and have no
+deletion path. That needs its own decision (doctor and Zaid).
 
 **Evaluation harness.** `python -m app.match_eval labelled.json [--out report.md]` runs a labelled set through the real
 pipeline and reports a confusion matrix per question, the **dangerous-error count** (meant the danger answer, matcher said

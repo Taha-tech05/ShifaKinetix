@@ -183,7 +183,7 @@ check_ins = Table(
 
 
 # One row per write-in the matcher read. Append-only. The patient's raw words are NOT here (only a hash and the
-# length): they live in free_text_store, which can be deleted on schedule.
+# length) and the server keeps no copy of them anywhere.
 answer_matches = Table(
     "answer_matches", metadata,
     Column("id", Integer, primary_key=True, autoincrement=True),
@@ -212,16 +212,6 @@ answer_match_confirmations = Table(
     Column("final_option_id", String(100), nullable=True),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )
-
-# The raw write-in text. NOT append-only on purpose: it may hold personal details, so it is deleted when expires_at
-# passes (see app/matches.py purge_expired_free_text). The audit row above keeps only a hash and the length.
-free_text_store = Table(
-    "free_text_store", metadata,
-    Column("match_id", Integer, ForeignKey("answer_matches.id"), primary_key=True),
-    Column("text", Text, nullable=False),
-    Column("expires_at", DateTime(timezone=True), nullable=False),
-)
-
 
 def _append_only_sql(dialect: str) -> list[str]:
     statements = []
@@ -269,6 +259,9 @@ def make_engine(url: str | None = None) -> Engine:
         # A database created before intakes had a region: every old intake is a shoulder intake.
         if "region" not in {c["name"] for c in inspect(connection).get_columns("intakes")}:
             connection.execute(text("ALTER TABLE intakes ADD COLUMN region VARCHAR(40) NOT NULL DEFAULT 'shoulder'"))
+        # The server no longer keeps a copy of a patient's write-in words: a database that still has the old table loses it
+        # (and the words in it) here, whether or not it was ever migrated.
+        connection.execute(text("DROP TABLE IF EXISTS free_text_store"))
         for statement in _append_only_sql(engine.dialect.name):
             connection.execute(text(statement))
     return engine
