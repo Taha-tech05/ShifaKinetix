@@ -47,6 +47,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 store.create_intake(c, intake_id, user["id"], CONTENT_VERSION)
             elif intake["patient_id"] != user["id"]:
                 raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
+            if not store.shoulder_only(intake):  # the phrase lists and the agent's questions are the shoulder's
+                raise error(409, "REGION_NOT_ENABLED", store.SHOULDER_ONLY_MESSAGE)
             return chat.handle_patient_message(c, intake_id, user["id"], text, lang)
 
     @app.get("/intakes/{intake_id}/chat")

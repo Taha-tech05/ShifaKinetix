@@ -117,9 +117,7 @@ case of every region and that a list of unregistered regions fails closed identi
 
 **How an intake gets its region (app).** The region is the first part of the recorded region id (`shoulder_right_top` ->
 `shoulder`, `mobile/src/gate/region.ts`). Nothing recorded at all is a legacy shoulder-only intake and gives the shoulder;
-anything else that is not a registered region fails closed. **Server:** answer events do not yet carry a region and question
-ids overlap between banks (`chest`, `breathing`, `onset`, `pain_score` ...), so the server cannot infer one; it still judges
-every intake under the shoulder bank. Adding a region to the sync events is a format change that needs A, B and C to agree.
+anything else that is not a registered region fails closed. **Server:** an answer or context event may carry an optional `region` (the registry key, e.g. `knee`); absent means the shoulder. The first event of an intake sets its region and it never changes (`409 REGION_MISMATCH`); a region with no bank is refused (`422 REGION_UNSUPPORTED`, nothing stored); `contentVersion` must be that region's bank version. The server then validates answers and runs the gate and the session gate with the intake's bank, and each audit row carries that bank's version. Agreed by A, B and C in `docs/format-proposal-region-and-universal-block.md`. Chat, check-in and write-in matching are shoulder-only for now (`409 REGION_NOT_ENABLED` for another region).
 
 - **Knee (`knee-1`).** 21 questions, 22 rules (15 hard stops, 7 weighted). Ten questions are always asked; an injury
   opens the three Ottawa Knee Rule questions (age 55 or older, fibula-head and kneecap tenderness) and the two NHS

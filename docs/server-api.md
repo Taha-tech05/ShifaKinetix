@@ -542,3 +542,16 @@ Draft, awaiting clinician review. Doctor-only: `GET /intakes/{id}/doctor-report`
 - **The ranking is untouched.** Evidence follows the ranking's order and never changes it or the write-up (a test compares the whole report with and without it).
 - **No corpus, no problem:** with `RAG_CHUNKS_PATH` unset, `evidence.items` is `[]`. When the gate is not SAFE, `evidence` is `null`, like the rest of the downstream output.
 - The credit line (CC BY-NC-ND: credit the source, quote, never reword) travels with the text and must be shown wherever it is shown.
+
+## The region on sync events
+
+Draft, awaiting clinician review. Agreed by Zaid, Taha and Saud in #51 (with #29): `docs/format-proposal-region-and-universal-block.md`.
+
+- `POST /sync/answers` and `POST /sync/context` accept an optional `region` on the event envelope: the registry key of the bank (`shoulder`, `knee`, `lumbar`, ...). **Absent means the shoulder**, so every event written before this existed is still accepted.
+- The **first event** for an `intakeId` creates the intake with that region (stored in `intakes.region`, migration `0004`; every old intake is `shoulder`). A later event for the same intake with a different region (or none, for a non-shoulder intake) is `409 REGION_MISMATCH` and nothing is stored. Switching region on the phone is therefore a **new intake**.
+- A `region` the server has no bank for (typo, `null`, a number, wrong case, a tapped id like `knee_left`) is `422 REGION_UNSUPPORTED` and nothing is stored; it is never read as the shoulder. The phone keeps the data.
+- `contentVersion` must be the version of **that region's** bank (`knee-1`, `shoulder-3`, ...); otherwise `409 CONTENT_VERSION_MISMATCH`. The acknowledgement echoes it.
+- The server validates the answer (`answerValid`), the gate and the session gate with the **intake's** bank. The audit row's `rule_version` is that bank's version; `GET /intakes/{id}/audit` also returns `region`.
+- **Reports.** `GET /intakes/{id}/doctor-report` has `region`. For a non-shoulder region there is **no condition table yet**, so `downstream` is `no_condition_table`, `differential` is `[]` and there is no write-up or evidence; the doctor gets the gate result, the facts (that region's questions) and the movement narrowing for that region. The patient report uses a region-neutral referral sentence.
+- **Shoulder only for now:** `POST /intakes/{id}/chat`, `POST /intakes/{id}/check-in` and `POST /answers/match` (and its confirm) return `409 REGION_NOT_ENABLED` for another region, because their phrase lists and questions are the shoulder's.
+- Accepting a region does **not** enable it for patients: the region flags in the app stay off until the doctor has reviewed each bank.

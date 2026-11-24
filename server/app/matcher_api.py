@@ -61,6 +61,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
                 store.create_intake(c, intake_id, user["id"], CONTENT_VERSION)
             elif intake["patient_id"] != user["id"]:
                 raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
+            if not store.shoulder_only(intake):
+                raise error(409, "REGION_NOT_ENABLED", store.SHOULDER_ONLY_MESSAGE)
             if matches.recent_count(c, intake_id, datetime.now(UTC) - timedelta(hours=1)) >= LIMIT_PER_HOUR:
                 raise error(429, "RATE_LIMITED", "Too many answers in your own words. Please use the answer buttons.")
 
@@ -106,6 +108,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
             intake = store.get_intake(c, found["intake_id"]) if found else None
             if found is None or intake is None or intake["patient_id"] != user["id"]:
                 raise error(403, "NOT_YOUR_MATCH", "This match does not belong to your account.")  # same answer for missing
+            if not store.shoulder_only(intake):
+                raise error(409, "REGION_NOT_ENABLED", store.SHOULDER_ONLY_MESSAGE)
             if matches.get_confirmation(c, match_id) is not None:
                 raise error(409, "ALREADY_CONFIRMED", "This match was already confirmed or rejected.")
             question = _QUESTIONS_BY_ID[found["question_id"]]

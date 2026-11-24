@@ -19,11 +19,11 @@ from sqlalchemy import Engine
 from sqlalchemy.exc import IntegrityError
 
 from app import accounts_api, chat_api, checkin, db, evidence, matcher_api, store
-from app.gate import CONTENT_VERSION, is_valid_answer
-from app.narrowing import narrow
+from app.gate import Bank, bank_for, is_valid_answer
+from app.narrowing import SPECS, narrow
 from app.rag import retrieval
 from app.ranking import rank
-from app.report import BANNER, REFERRAL, build_patient_report
+from app.report import BANNER, REFERRAL, REFERRAL_GENERIC, build_patient_report
 from app.writeup import LABEL, LLM, write_doctor_summary
 
 INCOMPLETE = "Please finish the safety questions before continuing."
@@ -38,15 +38,26 @@ def _text(value: Any, limit: int = 200) -> bool:
     return isinstance(value, str) and 0 < len(value.strip()) <= limit
 
 
-def _check_envelope(event: dict[str, Any], body_key: str) -> None:
+def _check_envelope(event: dict[str, Any], body_key: str) -> Bank:
+    """Check an event's envelope and return the safety bank it is for.
+
+    `region` is optional: absent means the shoulder, so every event written before it existed is still accepted. A region that
+    has no bank is rejected (422, nothing stored); it is never read as the shoulder. `contentVersion` must be the version of THAT
+    region's bank.
+    """
     if not (_text(event.get("idempotencyKey")) and _text(event.get("intakeId")) and _text(event.get("contentVersion"), 100)):
         raise error(422, "EVENT_MALFORMED", "idempotencyKey, intakeId and contentVersion are required strings.")
     if not isinstance(event.get(body_key), dict):
         raise error(422, "EVENT_MALFORMED", f"{body_key} must be an object.")
-    if event["contentVersion"] != CONTENT_VERSION:
+    bank = bank_for(event.get("region", store.DEFAULT_REGION))
+    if bank is None:
+        raise error(422, "REGION_UNSUPPORTED",
+                    "The server has no safety questions for this region. Keep the data on the phone; nothing was stored.")
+    if event["contentVersion"] != bank.content_version:
         raise error(409, "CONTENT_VERSION_MISMATCH",
-                    f"Server safety content is {CONTENT_VERSION}; the event was written for {event['contentVersion']}. "
-                    "Keep the event queued and update the app.")
+                    f"Server safety content for {bank.region} is {bank.content_version}; the event was written for "
+                    f"{event['contentVersion']}. Keep the event queued and update the app.")
+    return bank
 
 
 def create_app(database_url: str | None = None, dev_login: bool | None = None, writer: LLM | None = None) -> FastAPI:
@@ -123,7 +134,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     # ------------------------------------------------------------ offline sync
 
     def sync(event: dict[str, Any], user: dict[str, Any], body_key: str, table, add) -> dict[str, Any]:
-        _check_envelope(event, body_key)
+        bank = _check_envelope(event, body_key)
         for attempt in (1, 2):
             try:
                 with engine.begin() as c:
@@ -139,9 +150,12 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
                         return {"status": "duplicate", "eventSeq": previous["seq"], "gate": gate}
                     intake = store.get_intake(c, event["intakeId"])
                     if intake is None:
-                        store.create_intake(c, event["intakeId"], user["id"], event["contentVersion"])
+                        store.create_intake(c, event["intakeId"], user["id"], event["contentVersion"], bank.region)
                     elif intake["patient_id"] != user["id"]:
                         raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
+                    elif intake["region"] != bank.region:  # the region is fixed when the intake is created
+                        raise error(409, "REGION_MISMATCH",
+                                    "This intake was started for a different body region. Start a new assessment for this region.")
                     seq = add(c, event)
                     gate = store.run_gate(c, event["intakeId"], f"{body_key}_sync")
                     return {"status": "stored", "eventSeq": seq, "gate": gate}
@@ -158,7 +172,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             "idempotencyKey": event["idempotencyKey"],
             "intakeId": event["intakeId"],
             "eventSeq": outcome["eventSeq"],
-            "contentVersion": CONTENT_VERSION,
+            "contentVersion": event["contentVersion"],  # checked equal to the region's bank version
             "serverTime": datetime.now(UTC).isoformat(),
             **extra,
             "gate": outcome["gate"],
@@ -167,13 +181,13 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     @app.post("/sync/answers")
     def sync_answer(event: dict[str, Any] = Body(...), user: dict[str, Any] = Depends(patient)) -> dict[str, Any]:
         """Store one safety-answer event. Replies only after the event and its audit row are committed."""
-        _check_envelope(event, "answer")
+        bank = _check_envelope(event, "answer")
         if not _text(event["answer"].get("questionId")):
             raise error(422, "EVENT_MALFORMED", "answer.questionId is required.")
         outcome = sync(event, user, "answer", db.answer_events, store.add_answer_event)
         # An invalid answer is still stored and acknowledged, so the queue is never blocked by it;
         # the gate then fails closed (INPUT_INVALID) until a valid answer to that question arrives.
-        return acknowledged(event, outcome, answerValid=is_valid_answer(event["answer"]))
+        return acknowledged(event, outcome, answerValid=is_valid_answer(event["answer"], bank))
 
     @app.post("/sync/context")
     def sync_context(event: dict[str, Any] = Body(...), user: dict[str, Any] = Depends(patient)) -> dict[str, Any]:
@@ -193,22 +207,24 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     def patient_report(intake_id: str, user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
         """Patient-safe report. Never contains the differential, a condition name or a score."""
         with engine.begin() as c:
-            readable_intake(c, intake_id, user)
+            region = readable_intake(c, intake_id, user)["region"]
             verdict = store.run_gate(c, intake_id, "patient_report")["verdict"]
             context = store.current_context(c, intake_id)
         base = {"audience": "patient", "intakeId": intake_id, "banner": BANNER, "talkToDoctor": True}
         if verdict == "RED_FLAG":
-            return {**base, "status": "REFER", "message": REFERRAL}
+            return {**base, "status": "REFER", "message": REFERRAL if region == store.DEFAULT_REGION else REFERRAL_GENERIC}
         if verdict == "CLARIFY":
             return {**base, "status": "INCOMPLETE", "message": INCOMPLETE}
-        movements, _ = store.usable_movements(context.get("movements"))
-        return {**base, "status": "READY", **build_patient_report(narrow(movements))}
+        if region not in SPECS:  # SAFE, but this region has no movement narrowing: nothing further to show
+            return {**base, "status": "READY", **build_patient_report({"candidates": [], "cluster": False})}
+        movements, _ = store.usable_movements(context.get("movements"), region)
+        return {**base, "status": "READY", **build_patient_report(narrow(movements, region))}
 
     @app.get("/intakes/{intake_id}/doctor-report")
     def doctor_report(intake_id: str, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
         """Doctor-only report in the shape of mobile/src/reports/doctorReport.ts, plus optional extras."""
         with engine.begin() as c:
-            readable_intake(c, intake_id, user)
+            region = readable_intake(c, intake_id, user)["region"]
             gate_output = store.run_gate(c, intake_id, "doctor_report")
             answers, _ = store.gate_inputs(c, intake_id)
             canonical = store.current_answers(c, intake_id)
@@ -218,7 +234,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             "audience": "doctor",
             "label": LABEL,
             "intakeId": intake_id,
-            "facts": store.facts(answers, context),
+            "region": region,
+            "facts": store.facts(answers, context, region),
             "gate": gate_output,
             "differential": [],
             "banner": BANNER,
@@ -230,6 +247,16 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
         }
         if gate_output["verdict"] != "SAFE":
             return report  # no narrowing, ranking or model output for a patient the gate has stopped
+
+        if region != store.DEFAULT_REGION:
+            # No condition table exists for this region yet, so there is NO ranked differential, no write-up and no evidence:
+            # the doctor gets the gate result, the facts and the movement narrowing only.
+            if region in SPECS:
+                movements, ignored = store.usable_movements(context.get("movements"), region)
+                report.update(downstream="no_condition_table", narrowing=narrow(movements, region), movementsNotUsed=ignored)
+            else:
+                report.update(downstream="no_condition_table")
+            return report
 
         movements, ignored = store.usable_movements(context.get("movements"))
         try:

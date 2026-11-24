@@ -71,6 +71,9 @@ intakes = Table(
     Column("patient_id", String(100), ForeignKey("users.id"), nullable=False),
     Column("content_version", String(100), nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    # The safety bank this intake is judged under (the `region` on the sync event). Set when the intake is created and never
+    # changed; an old intake has the shoulder. Last in the table because a migration can only append a column.
+    Column("region", String(40), nullable=False, default="shoulder", server_default="shoulder"),
 )
 
 # One row per synced safety answer. A changed answer or a clarification is a new row; nothing is overwritten.
@@ -263,6 +266,9 @@ def make_engine(url: str | None = None) -> Engine:
             connection.execute(text(
                 f"ALTER TABLE context_events ADD COLUMN answer_seq_before INTEGER NOT NULL DEFAULT {watermark}"
             ))
+        # A database created before intakes had a region: every old intake is a shoulder intake.
+        if "region" not in {c["name"] for c in inspect(connection).get_columns("intakes")}:
+            connection.execute(text("ALTER TABLE intakes ADD COLUMN region VARCHAR(40) NOT NULL DEFAULT 'shoulder'"))
         for statement in _append_only_sql(engine.dialect.name):
             connection.execute(text(statement))
     return engine

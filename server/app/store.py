@@ -16,15 +16,25 @@ from sqlalchemy import Connection, func, insert, select
 
 from app import db
 from app.audit import build_row
-from app.gate import CONTENT_VERSION, QUESTIONS, is_valid_answer
-from app.narrowing import MOVEMENTS
-from app.pain_zones import ZONE_LABELS, clean_location
+from app.gate import CONTENT_VERSION, SHOULDER, bank_for, is_valid_answer
+from app.narrowing import spec_for
+from app.pain_zones import clean_location, zone_label
 from app.session_gate import (
-    CANONICAL_IDS,
     COMPLETED_MOVEMENT_STATES,
+    canonical_ids,
     evaluate_session_gate,
     followup_evidence,
 )
+
+DEFAULT_REGION = "shoulder"  # the region of every intake that has none recorded
+SHOULDER_ONLY_MESSAGE = (
+    "This is not available for this body region yet. Please talk to a doctor about this area."
+)
+
+
+def shoulder_only(intake: dict[str, Any] | None) -> bool:
+    """True when the intake may use the chat, check-in and write-in endpoints: their question lists are the shoulder's."""
+    return intake is None or intake.get("region", DEFAULT_REGION) == DEFAULT_REGION
 
 SESSION_HOURS = 12
 ROLES = ("patient", "doctor")
@@ -86,8 +96,14 @@ def get_intake(c: Connection, intake_id: str) -> dict[str, Any] | None:
     return dict(row) if row else None
 
 
-def create_intake(c: Connection, intake_id: str, patient_id: str, content_version: str) -> None:
-    c.execute(insert(db.intakes).values(id=intake_id, patient_id=patient_id, content_version=content_version))
+def create_intake(c: Connection, intake_id: str, patient_id: str, content_version: str, region: str = DEFAULT_REGION) -> None:
+    c.execute(insert(db.intakes).values(id=intake_id, patient_id=patient_id, content_version=content_version, region=region))
+
+
+def intake_region(c: Connection, intake_id: str) -> str:
+    """The region the intake was created for (the shoulder for an intake that has none recorded)."""
+    row = c.execute(select(db.intakes.c.region).where(db.intakes.c.id == intake_id)).first()
+    return row[0] if row and row[0] else DEFAULT_REGION
 
 
 def find_event(c: Connection, table, idempotency_key: str) -> dict[str, Any] | None:
@@ -136,23 +152,27 @@ def current_context(c: Connection, intake_id: str) -> dict[str, Any]:
 # ---------------------------------------------------------------- gate and audit
 
 
-def _app_inputs(context: dict[str, Any]) -> tuple[Any, Any]:
+def _app_inputs(context: dict[str, Any], bank: Any = SHOULDER) -> tuple[Any, Any]:
     """(raw app answers, raw movements) from one context snapshot. Malformed content stays malformed."""
     app_answers = context.get("appAnswers", [])
     movements = context.get("movements", [])
     if not isinstance(app_answers, list):
         return None, movements
     # Canonical answers come only from answer events; a copy inside the context snapshot is not a second answer.
-    return [a for a in app_answers if not (isinstance(a, dict) and a.get("questionId") in CANONICAL_IDS)], movements
+    ids = canonical_ids(bank)
+    return [a for a in app_answers if not (isinstance(a, dict) and a.get("questionId") in ids)], movements
 
 
 def gate_inputs(c: Connection, intake_id: str) -> tuple[Any, Any]:
     """(answers, movements) exactly as the session gate needs them."""
-    app_answers, movements = _app_inputs(current_context(c, intake_id))
+    bank = bank_for(intake_region(c, intake_id))
+    if bank is None:  # a stored region with no bank: the gate then fails closed (REGION_UNSUPPORTED)
+        return None, current_context(c, intake_id).get("movements", [])
+    app_answers, movements = _app_inputs(current_context(c, intake_id), bank)
     canonical = current_answers(c, intake_id)
     # Validate the canonical event boundary before the adapter filters app IDs.
     # An invalid stored safety ID must not disappear as unrelated app context.
-    if app_answers is None or not isinstance(movements, list) or not all(is_valid_answer(a) for a in canonical):
+    if app_answers is None or not isinstance(movements, list) or not all(is_valid_answer(a, bank) for a in canonical):
         return None, movements
     return canonical + app_answers, movements
 
@@ -170,9 +190,10 @@ def reviewed_followups(c: Connection, intake_id: str) -> set[str]:
         select(db.context_events.c.context_json, db.context_events.c.answer_seq_before)
         .where(db.context_events.c.intake_id == intake_id).order_by(db.context_events.c.seq)
     ).all()
-    if not snapshots:
+    bank = bank_for(intake_region(c, intake_id))
+    if not snapshots or bank is None:
         return set()
-    evidence = [followup_evidence(*_app_inputs(json.loads(context_json))) for context_json, _ in snapshots]
+    evidence = [followup_evidence(*_app_inputs(json.loads(context_json), bank), bank) for context_json, _ in snapshots]
     latest_answer = dict(c.execute(
         select(db.answer_events.c.question_id, func.max(db.answer_events.c.seq))
         .where(db.answer_events.c.intake_id == intake_id).group_by(db.answer_events.c.question_id)
@@ -189,9 +210,11 @@ def reviewed_followups(c: Connection, intake_id: str) -> set[str]:
 
 def run_gate(c: Connection, intake_id: str, cause: str) -> dict[str, Any]:
     """Recompute the gate from stored data and write one audit row, whatever the verdict."""
+    region = intake_region(c, intake_id)
+    bank = bank_for(region)
     answers, movements = gate_inputs(c, intake_id)
-    gate = evaluate_session_gate(answers, movements, reviewed_followups(c, intake_id))
-    row = build_row(intake_id, gate, answers)
+    gate = evaluate_session_gate(answers, movements, reviewed_followups(c, intake_id), region)
+    row = build_row(intake_id, gate, answers, bank.content_version if bank else region)
     c.execute(insert(db.audit_log).values(
         intake_id=intake_id, cause=cause, verdict=row["verdict"],
         fired_rules_json=json.dumps(row["fired_rules"]),
@@ -245,19 +268,23 @@ def history(c: Connection, intake_id: str) -> dict[str, Any]:
         for r in c.execute(select(db.doctor_actions).where(db.doctor_actions.c.intake_id == intake_id)
                            .order_by(db.doctor_actions.c.id)).mappings()
     ]
-    return {"intakeId": intake_id, "ruleVersion": CONTENT_VERSION, "gateRuns": gate_runs,
+    region = intake_region(c, intake_id)
+    bank = bank_for(region)
+    return {"intakeId": intake_id, "region": region, "ruleVersion": bank.content_version if bank else CONTENT_VERSION,
+            "gateRuns": gate_runs,
             "answerHistory": answer_history, "contextHistory": context_history, "doctorActions": actions}
 
 
 # ---------------------------------------------------------------- facts for reports
 
 
-def usable_movements(movements: Any) -> tuple[list[dict[str, Any]], list[str]]:
-    """Movement results the server's narrowing tables know, in its format; and the ids it had to leave out."""
+def usable_movements(movements: Any, region: str = DEFAULT_REGION) -> tuple[list[dict[str, Any]], list[str]]:
+    """Movement results the region's narrowing table knows, in its format; and the ids it had to leave out."""
+    known = spec_for(region).movements
     usable, ignored, seen = [], [], set()
     for m in movements if isinstance(movements, list) else []:
         movement_id = m.get("movementId") if isinstance(m, dict) else None
-        if movement_id not in MOVEMENTS or movement_id in seen:
+        if movement_id not in known or movement_id in seen:
             ignored.append(str(movement_id))
             continue
         seen.add(movement_id)
@@ -269,7 +296,7 @@ def usable_movements(movements: Any) -> tuple[list[dict[str, Any]], list[str]]:
             **({k: v for k, v in flags.items()} if complete else {"painful": False, "weak": False, "unableToDo": False}),
             "measuredAngle": angle if isinstance(angle, (int, float)) and not isinstance(angle, bool) else None,
             "state": "answered" if complete else "unknown",
-            **clean_location(m),  # optional pain location; dropped if malformed, never a safety input
+            **clean_location(m, region),  # optional pain location; dropped if malformed, never a safety input
         })
     return usable, ignored
 
@@ -283,14 +310,16 @@ def _say(answer: dict[str, Any], unit: str = "") -> str:
     return f"{value} {unit}".strip()
 
 
-def facts(answers: Any, context: dict[str, Any]) -> list[dict[str, str]]:
-    """What the patient reported, as label and value pairs for the doctor report."""
+def facts(answers: Any, context: dict[str, Any], region: str = DEFAULT_REGION) -> list[dict[str, str]]:
+    """What the patient reported, as label and value pairs for the doctor report (the questions of the intake's region)."""
+    bank = bank_for(region)
+    questions = bank.questions if bank else []
     by_id = {a["questionId"]: a for a in answers if isinstance(a, dict) and isinstance(a.get("questionId"), str)} \
         if isinstance(answers, list) else {}
     out = []
-    region = context.get("regionId")
-    out.append({"label": "Tapped region", "value": str(region) if region else "Not recorded"})
-    for q in QUESTIONS:
+    tapped = context.get("regionId")  # the 3D tap (e.g. knee_left); NOT the intake's region, which is the `region` argument
+    out.append({"label": "Tapped region", "value": str(tapped) if tapped else "Not recorded"})
+    for q in questions:
         if q["questionId"] in by_id:
             out.append({"label": q["wording"], "value": _say(by_id.pop(q["questionId"]), q.get("unit", ""))})
         elif q["required"]:
@@ -308,7 +337,7 @@ def facts(answers: Any, context: dict[str, Any]) -> list[dict[str, str]]:
             value = ", ".join(found) or "no pain, weakness or inability reported"
             if isinstance(m.get("measuredAngle"), (int, float)) and not isinstance(m.get("measuredAngle"), bool):
                 value += f"; measured angle {m['measuredAngle']}"
-            if (where := clean_location(m).get("painZones")):
-                value += "; pain location: " + ", ".join(ZONE_LABELS[z] for z in where)
+            if (where := clean_location(m, region).get("painZones")):
+                value += "; pain location: " + ", ".join(zone_label(z) for z in where)
         out.append({"label": f"Movement {m.get('movementId')}", "value": value})
     return out
