@@ -4,8 +4,10 @@ DEMO_FREEZE: ____-__-__ (Taha fills in)
 CONTENT_DUE: ____-__-__ (Taha fills in)
 
 > Demo only, not for real patients. Everything here is "draft, awaiting clinician review". Nothing is validated or approved.
-> Written from the state of `develop` after PRs #29, #40, #41, #45, #49, #50, #51 and #52 were merged. Facts below were checked
-> in the repo or on GitHub unless a line says **unverified**. Re-check a line reference before you rely on it: code moves.
+> First written from the state of `develop` after PRs #29, #40, #41, #45, #49, #50, #51 and #52 were merged. **Updated 2026-11-24** after
+> #54 (Z1), #55 (S1), #57 (Z3), #58 (S2), #59 (S3), #60 and #61 (Z8) were merged, and with T1 and T2 (branch `feature/region-registry`, PR open).
+> Facts below were checked in the repo or on GitHub unless a line says **unverified**. Re-check a line reference before you rely on it: code moves.
+> Each task block has a **Status** line. DONE means merged to `develop` unless it says the PR is open.
 
 ## 1. Context (read this first)
 
@@ -17,7 +19,12 @@ CONTENT_DUE: ____-__-__ (Taha fills in)
   The ranked differential is doctor-only. An LLM never decides a safety outcome and never reorders the ranking.
 - **Where we are.** 13 regions have red-flag banks, gate rules, test cases and narrowing data. Only the **shoulder** is enabled and
   has the whole chain (region map, movements with animation, pain zones, condition table, ranked report). Knee, ankle and lumbar
-  have movements (text only) and pain zones. The other nine regions stop after the gate and narrowing data.
+  have movements (text in en, ur and roman, no animation) and pain zones with labels. The other nine regions stop after the gate and narrowing data.
+  **Since the first version of this file:** the formats are at schemaVersion 3 (Z1), the server judges each intake under its own region's bank
+  (S1), the ranking and conditions loader work per region (S2, no table except the shoulder's yet), the mock model mode and API examples exist (S3),
+  the phrase lists are 221 phrases with a labelled set (Z8), the phone has a region registry with a draft line and a fail-closed chat guard (T1),
+  and all 13 regions have a map, geometry and labels for both bodies (T2). Still open: the condition tables (Z4), the phone banks (Z5), the
+  `subRegions` on the zones (Z3b), wiring the gate callers by region (Saud, `docs/review/region-wiring-change-request.md`), and T3 to T9.
 - **Goal.** Every region works from pinpointing to the doctor's report and differential, and the doctor verifies the content
   afterwards. A region stays disabled for release until its whole column is done and the doctor has reviewed it.
 - **Dates.** Demo freeze is DEMO_FREEZE. Content from Zaid and the doctor is due by CONTENT_DUE. Both are placeholders until Taha fills them in.
@@ -51,6 +58,8 @@ Claude Code, approve the plan, do the work, tick the acceptance list in the PR, 
 ### 3A. Zaid
 
 ### Z1. `shared/formats.md` schemaVersion 3 (one PR for #29 and #51)
+
+- **Status: DONE** (PR #54, merged). `shared/formats.md` is at schemaVersion 3 and `docs/gate-contract.md` is updated. No evaluator changed. The reviewers (Saud and Taha) tick the acceptance list in the PR.
 
 - **Priority:** DEMO-CRITICAL. **Blocked by:** nothing (all three owners answered #29 and #51). **Unblocks:** S1, S6, T6, T8.
 - **What and why.** #29 and #51 were merged as proposals only. `shared/formats.md` has no `schemaVersion` or `region` text today
@@ -114,6 +123,8 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z3. Knee, ankle and lumbar movements and pain zones: the missing fields
 
+- **Status: DONE for the text fields** (PR #57, merged): `name`, `startPosition`, `instruction`, `caution` in en, ur and roman, `order`, `inPatientFlow`, `suggestsStructures` on all 18 movements, and `labels` plus `review` on all 41 zones. **NOT done: `subRegions` on the zones.** That is task **Z3b** below (T2 has now sent the ids).
+
 - **Priority:** DEMO-CRITICAL (the movement and pinpoint steps cannot be built without them). **Blocked by:** T2 (zone sub-region ids) for `subRegions` only; the text fields are not blocked. **Unblocks:** T4, T5.
 - **What and why.** Today each knee, ankle and lumbar movement in `shared/narrowing_<region>.json` `movements[]` has only: `id`,
   `description`, `positiveWhen`, `adaptation`, `source`, `label`, `painZones`, `painZonesSource`, `selfPerform`. The shoulder movement
@@ -146,9 +157,23 @@ need updating. Do not add the lumbar back arch, bridge, side-lying leg lift or a
 RULES (never break): No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR. A region is never enabled for release until its whole column is done and the doctor has reviewed it. Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators. Nothing is called validated, approved or clinician-approved. Every number needs a source or is marked "software policy / doctor to confirm". No Straight Leg Raise, back arch or bridge self-tests until the doctor decides; no self-performed movements for neck, chest, abdomen or head/jaw. One branch and one PR per task, reviewed by a DIFFERENT member who reads the content; green CI is not a review. Merge commit, keep branches. Everything stays "draft, awaiting clinician review". Read CLAUDE.md and docs/codebase-guide.md first. This is Plan mode: investigate, then propose a plan; edit nothing until I approve.
 ```
 
+### Z3b. `subRegions` on the pain zones of knee, ankle and lumbar (the Zaid part of the sub-region work)
+
+- **Priority:** DEMO-CRITICAL (T5 cannot point a zone on the body without it). **Blocked by:** nothing: T2 is done. **Unblocks:** T5.
+- **What and why.** Z3 added labels to the 41 zones but not `subRegions` (a grep of `shared/pain_zones_*.json` and `shared/narrowing_*.json` finds none), because the ids did not exist yet. T2 now provides them.
+  For knee, ankle and lumbar the sub-region ids are **your zone ids without the region prefix** (`knee.front_thigh` is the sub-region `front_thigh`), so for most zones `subRegions` is just that one id.
+  The ids, how they were chosen and **seven open questions for Zaid** are in `docs/review/region-subregion-ids-for-zaid.md`. Examples of the questions: `knee.ankle_heel` holds no structure in the map; the lower back is a midline region with no left or right; two regions have different ids for the same body area.
+- **What to add.** Per zone (in `shared/pain_zones_<region>.json` and in each movement's `painZones` in `shared/narrowing_<region>.json`): `subRegions: [<ids from the region map>]`. The chips `spreads`, `elsewhere` and the `slr_*` zones have none. Generate it from `scripts/add_movement_zones.py`, do not hand-edit.
+- **Acceptance:**
+  - [ ] Every spatial zone has `subRegions`, and every id is in `mobile/src/regions/data/regions_<region>.json` (`subRegions[].id`); a test in `server/tests` checks this against the map files.
+  - [ ] The seven open questions in the doc are answered in the PR (or marked "doctor to confirm").
+  - [ ] Zone ids are unchanged. The generator script is updated, not just the JSON.
+- **Test:** `cd server && pytest -q tests/test_movement_zones.py tests/test_pain_zones.py tests/test_narrowing_content.py`, and `cd mobile && npx jest __tests__/regionMaps.test.ts` (it checks the zone ids against the maps).
+- **Reviewer reads:** the ids against the 3D body (Taha checks where each zone sits), and the doc's open questions.
+
 ### Z4. Condition tables for the doctor's differential
 
-- **Priority:** DEMO-CRITICAL for **knee, ankle, lumbar FIRST**; the other nine regions are CAN SLIP. **Blocked by:** S2 (the loader) to run the validator; the JSON itself can be drafted now. D-items in section 6 for the danger conditions. **Unblocks:** T9, the whole "differential" end of the chain.
+- **Priority:** DEMO-CRITICAL for **knee, ankle, lumbar FIRST**; the other nine regions are CAN SLIP. **Blocked by:** nothing now: S2 (the loader and validator) is merged, so the validator runs on a new table. D-items in section 6 for the danger conditions. **Unblocks:** T9, the whole "differential" end of the chain.
 - **What and why.** The ranked differential reads `server/data/conditions_<region>.json`. Only `conditions_shoulder.json` exists, so a
   non-shoulder intake gets `differential: []` today. Each region needs its own table, written with the doctor.
 - **Shape** (copy `server/data/conditions_shoulder.json`): `schemaVersion`, `contentVersion`, `label`, `note`, `featureKinds`,
@@ -182,7 +207,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z5. Mode A discriminator banks and structure banks for the phone (per region)
 
-- **Priority:** DEMO-CRITICAL for knee, ankle, lumbar; CAN SLIP for the nine others. **Blocked by:** T2 for structure ids. **Unblocks:** T3.
+- **Priority:** DEMO-CRITICAL for knee, ankle, lumbar; CAN SLIP for the nine others. **Blocked by:** nothing now: T2 is done, so the structure ids exist (`mobile/src/regions/data/regions_<region>.json`). **Unblocks:** T3.
 - **What and why.** The phone's narrowing questions come from `shared/narrowing_bank_shoulder.json` (`mobile/src/narrowing/bank.ts` line 7) and its
   structure-type questions from `shared/structure_type_bank_shoulder.json` (`mobile/src/narrowing/structureBank.ts`, line **unverified**). Neither
   exists for another region. `narrowing_<region>.json` `questions[]` already has the questions (id, order, type, English `text`, `supports`, `basis`, `source`), but the shoulder bank
@@ -227,6 +252,8 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z8. Urdu write-in test set, phrase lists, and the device-record cases D14 to D22
 
+- **Status: DONE** (PR #61, merged): `shared/red_flag_phrases.json` has 221 phrases, `shared/match_labelled_set.json` has 62 synthetic items (zero dangerous errors), and `docs/device-test-record.md` defines D1 to D22. Urdu and Roman Urdu items are machine-written and still need a native speaker.
+
 - **Priority:** CAN SLIP. **Blocked by:** Z1 for the answer fields. **Unblocks:** T8 (matcher), T10.
 - **Files.** `shared/red_flag_phrases.json`, `shared/match_instruction_patterns.json`, `shared/match_labelled_set.example.json`, `shared/blocked_wording_ur.json` (all exist).
 - **Device record.** `docs/device-test-record.md` is on the branch `origin/feature/A-device-testing`, NOT on `develop`. It defines D1 to D13 only, all "Pending". **I found no definition of D14 to D22:** Zaid, please define them or tell Taha what they are.
@@ -239,6 +266,8 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 ### 3B. Saud
 
 ### S1. Region on the intake (migration 0004) and per-bank validation
+
+- **Status: DONE** (PR #55, merged). `region` on sync events (absent means shoulder), `intakes.region` (migration 0004), `409 REGION_MISMATCH`, `422 REGION_UNSUPPORTED`, the intake's own bank and `rule_version` in the audit row. Taha's T6 is now unblocked.
 
 - **Priority:** DEMO-CRITICAL, and the start of the **server region chain**. **Blocked by:** Z1 (formats v3). **Unblocks:** T3, T6, S4.
 - **What and why.** The server still judges every intake under the shoulder bank: `api.py:22` imports the shoulder `CONTENT_VERSION`, and `api.py:46-48`
@@ -274,6 +303,8 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### S2. Ranking and conditions loader per region (the differential)
 
+- **Status: DONE for the code** (PR #58, merged). One table per region is loaded and checked against its own region; a region with no table returns `differential: []`. **No table exists except the shoulder's**: the data is Z4. The tests use synthetic "TEST ONLY" tables.
+
 - **Priority:** DEMO-CRITICAL, and the start of the **differential chain**. **Blocked by:** nothing for the code; Z4 supplies the data. **Unblocks:** T9, Z4 validation.
 - **What and why.** The ranked differential is shoulder-only. `server/app/conditions.py` hard-codes `REGIONS = ("front","back","top")` (line 17), validates question
   ids against the shoulder `QUESTIONS` (line 12 import) and movement ids against the shoulder `MOVEMENTS` (line 13 import), and loads only
@@ -306,6 +337,8 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### S3. Sample payloads, mock mode and the missing chat and thread features
 
+- **Status: DONE for the must-haves** (PR #59, merged): `SHIFA_LLM=mock`, `docs/api-examples.md` (22 examples with a freshness test), `aiLabel: "AI-generated, not a diagnosis"` on every patient chat reply, and a patient-text filter fix. **Not done (CAN SLIP):** a `since` cursor, a doctor-replied signal, a patient name on the thread list. 17 bank strings still use words the patient-text rules forbid (listed in `server/tests/test_chat_question_wording.py`): Zaid and the doctor decide each.
+
 - **Priority:** sample payloads are DEMO-CRITICAL; the rest CAN SLIP. **Blocked by:** nothing. **Unblocks:** T8.
 - **What and why.** The phone has no client for chat, threads, check-in or the matcher (`mobile/src/storage/apiClient.ts` covers sync, gate, report, doctor-report, audit
   and auth only) and the server has no mock mode (`server/app/llm.py` has none; without `GROQ_API_KEY` the callers fall back to code). Examples exist in `docs/server-api.md`
@@ -331,6 +364,8 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 ```
 
 ### S4. Per-region phrase detector, matcher and chat
+
+- **Status: PR OPEN** (#62, not merged). Related and merged: #60 (the matcher keeps no copy of the patient's write-in words, migration 0005). Open decision from #60: `chat_messages` holds the patient's words and has no deletion path (Zaid and the doctor).
 
 - **Priority:** CAN SLIP, provided chat and the matcher stay OFF for every non-shoulder region until this is done. **Blocked by:** S1, Z8. **Unblocks:** chat for other regions.
 - **What and why.** The detector and matcher read the shoulder question bank: `server/app/phrase_detector.py:22` and `:62` use `_QUESTIONS_BY_ID`, `matcher_api.py:21` and `:32` do the same, and
@@ -395,6 +430,8 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### S7. Housekeeping: #10, reviews, docs
 
+- **Status: OPEN.** PR #10 is still open (re-checked 2026-11-24). The other items below are unchanged.
+
 - **Priority:** CAN SLIP, except the reviews. **Blocked by:** nothing.
 - [ ] Merge PR #10 (Bearer security scheme for `/docs`), the only open PR when this was written.
 - [ ] Review Z1 (formats v3) and Z3 content as a DIFFERENT member from the author.
@@ -409,17 +446,17 @@ The doctor's work is section 6 below (a checklist answered in one session). Zaid
 
 | ID | Task | Waits on | Priority |
 |---|---|---|---|
-| T1 | Registry with two flags (`enabledInDemo`, `enabledInRelease`) in `mobile/src/regions/registry.ts` (line 26, one `enabled` flag today); visible "draft, awaiting clinician review" banner; fail-closed tests at every entry point (deep link, resumed intake, dev seed, `SafeGuard`, `runNarrowing`, chat entry; `intakeStore` resume guard is Saud's) | nothing | DEMO-CRITICAL |
-| T2 | Region maps for all 13 regions and both models: generalise `build-region-map.mjs`, `SubRegionId` (`types.ts:7`), `subregion.ts` (`JOINTS` 7, `SHOULDER_RADIUS` 19, `subRegionFromPoint` 39), `shoulder.ts` (`regionLabel` 34, `sideOfRegion` 41), `cameraRig.ts` (70-86), the picker; a pack-region to registry-key table | T1 | DEMO-CRITICAL (knee, ankle, lumbar); others CAN SLIP |
-| T3 | Wire each region in the UI: pick, red flags, narrowing, chat entry, unsided path for lumbar; generalise `mobile/src/narrowing/bank.ts:7`, `structureBank.ts`, `approxArea.ts` | T2, **S1**, **Z5** | DEMO-CRITICAL |
-| T4 | Movement engine phase 1 (static guided screen with the fixed safety note) for knee, ankle, lumbar; migrate the six shoulder movements byte-identically; add the missing reduce-motion check to the 3D loop | T2, **Z3** | DEMO-CRITICAL |
-| T5 | Pain-zone step for shoulder, knee, ankle, lumbar: chips first, then body pointing (up to 3 points, confirm or adjust, unknown path) | T2, T4, **Z3** (subRegions) | DEMO-CRITICAL chips; pointing CAN SLIP |
-| T6 | Send `region` on every non-shoulder event; add a region to `SYNCABLE_REGIONS` (`intakeStore.ts:34`) only when the server accepts it; new intake when the region changes; plain-words `REGION_UNSUPPORTED` and `REGION_MISMATCH` | **Z1, S1** | DEMO-CRITICAL |
+| T1 | **DONE** (branch `feature/region-registry`, PR open). Design changed on 2026-11-24: ONE `enabled` flag (shoulder only, pinned by a test) plus `reviewStatus: 'draft' or 'reviewed'` per region; an enabled draft region shows "Draft, awaiting clinician review" (en, ur, roman). No demo/release mode, no `eas.json` change. Fail-closed tests at every entry point (deep link, resumed intake, dev seed, `SafeGuard`, `runNarrowing`, `runGate`) and a new guard on the chat composer (`chat/live/helpers.ts`). `intakeStore` resume guard is Saud's | nothing | DEMO-CRITICAL |
+| T2 | **DONE** (same branch and PR). Maps and geometry for all 13 regions and both bodies in `mobile/src/regions/data/` (built by `mobile/scripts/build-region-maps.mjs`), generic `SubRegionId` (a string), `subRegionFromPoint(point, sex, scope)`, `labels.ts`, `presetForBody(..., region)`, midline regions without a side. Zone ids of knee, ankle and lumbar are the sub-region ids. Shoulder output unchanged (pinned by test). See `docs/region-maps-report.md` and `docs/review/region-subregion-ids-for-zaid.md`. Open: boxes, radii and camera offsets are draft (software policy / to confirm) and need a real-phone check | T1 | DEMO-CRITICAL (knee, ankle, lumbar); others CAN SLIP |
+| T3 | Wire each region in the UI: pick, red flags, narrowing, chat entry, unsided path for lumbar; generalise `mobile/src/narrowing/bank.ts:7`, `structureBank.ts`, `approxArea.ts`, `BodyPicker`, `MovementPlayer`, `storage/intakeStore.ts` (the shoulder-only code that T2 left alone) | T2 (done), S1 (done), **Z5**, and Saud's gate wiring (`docs/review/region-wiring-change-request.md`) | DEMO-CRITICAL |
+| T4 | Movement engine phase 1 (static guided screen with the fixed safety note) for knee, ankle, lumbar; migrate the six shoulder movements byte-identically; add the missing reduce-motion check to the 3D loop. **Unblocked** (T2 and Z3 are done); use `regionCameraPreset` for the views | T2 (done), Z3 (done) | DEMO-CRITICAL |
+| T5 | Pain-zone step for shoulder, knee, ankle, lumbar: chips first, then body pointing (up to 3 points, confirm or adjust, unknown path) | T4, **Z3b** (`subRegions` on the zones; T2 is done) | DEMO-CRITICAL chips; pointing CAN SLIP |
+| T6 | Send `region` on every non-shoulder event; add a region to `SYNCABLE_REGIONS` (`intakeStore.ts:34`) only when the server accepts it; new intake when the region changes; plain-words `REGION_UNSUPPORTED` and `REGION_MISMATCH`. **Unblocked** (Z1 and S1 are merged) | Z1 (done), S1 (done) | DEMO-CRITICAL |
 | T7 | Login and register screens on the real `/auth/register` and `/auth/login` (the phone only calls `/auth/dev-login`, `apiClient.ts:38`) | nothing (#41 merged) | DEMO-CRITICAL |
-| T8 | Patient chat on the real API with a mock mode, patient thread view, doctor thread UI, dashboard shell, matcher client | T7, **S3**, **Z1**, Z8 | chat and escalation DEMO-CRITICAL; rest CAN SLIP |
-| T9 | Doctor report screen with the differential per region | **S2, Z4** | DEMO-CRITICAL |
+| T8 | Patient chat on the real API with a mock mode, patient thread view, doctor thread UI, dashboard shell, matcher client | T7 (S3, Z1, Z8 are done; S4 is PR #62) | chat and escalation DEMO-CRITICAL; rest CAN SLIP |
+| T9 | Doctor report screen with the differential per region | **Z4** (S2 is done) | DEMO-CRITICAL |
 | T10 | Translations for new regions, `nativeReview.ts` marks, device record D1 to D13 (and D14 to D22 when Zaid defines them) | T3, Z8 | CAN SLIP |
-| T11 | Change request to Saud for the shoulder strings in `gate/` (`SafetyQuestionnaire.tsx:136,143`, `safetySession.ts:24,85`, `questionHelp.ts:14`; from the investigation, **lines unverified on current `develop`**) | nothing | CAN SLIP |
+| T11 | **DONE** (`docs/review/region-wiring-change-request.md`, amended with A, B and C on 2026-11-24). Original: change request to Saud for the shoulder strings in `gate/` (`SafetyQuestionnaire.tsx:136,143`, `safetySession.ts:24,85`, `questionHelp.ts:14`; from the investigation, **lines unverified on current `develop`**) | nothing | CAN SLIP |
 | later | Movement engine phase 2: leg rig and animation | a real-phone frame-rate test (**unknown**; only emulator numbers exist) | CAN SLIP |
 
 Note for Zaid and Saud: Taha does not edit `src/gate`, `shared/` or the server. Anything Taha needs there is a request to you.
@@ -431,14 +468,15 @@ FORMAT AND SERVER REGION CHAIN        Z1 (formats v3) --> S1 (region on intake, 
                                                                                          \--> T3 (wire each region end to end)
 DIFFERENTIAL CHAIN (longest)          Z2 (doctor) + Z4 (condition tables) ---+
                                       S2 (ranking and loader per region) ----+--> T9 (doctor report shows differential)
-PHONE CHAIN                           T1 --> T2 --> T3 ; T2 + Z3 --> T4 --> T5 ; T7 --> T8 (with S3)
+PHONE CHAIN                           T1 (done) --> T2 (done) --> T3 (needs Z5 and Saud's wiring) ; T2 + Z3 (done) --> T4 --> T5 (needs Z3b) ; T7 --> T8 (S3 done)
 LATER                                 Z2 --> S6 --> Z7 (universal block)  |  S1 + Z8 --> S4 (chat and matcher per region)
 ```
 
 - **Critical path:** the differential chain is the longest and the least started: no condition table exists for any region except the shoulder.
 - **Z4 order:** **FIRST knee, ankle, lumbar** (they have movements and zones). The other nine regions later.
 - **Parallel from day one:** Z1, Z2, Z3 (text fields), S2 code, S3 samples, T1, T7.
-- **Do not wait:** Z4 can be drafted before S2 lands, but it cannot be validated until S2 generalises the loader.
+- **Do not wait:** S2 is merged, so Z4 tables can be validated as soon as they are written.
+- **Free for Taha right now:** T4, T6, T7. **Free for Zaid right now:** Z3b, Z4, Z5.
 
 ## 6. Doctor decisions package (one session)
 
@@ -505,13 +543,13 @@ rapid progression (missing in knee, neck, elbow, wrist, forearm); trauma (missin
 Tick in the PR that does the work. Dates are placeholders (DEMO_FREEZE, CONTENT_DUE).
 
 **Week 1**
-- [ ] Z1 formats v3 merged (Zaid; reviewed by Saud and Taha)
-- [ ] S1 region on the intake merged (Saud; reviewed by Zaid)
-- [ ] S2 ranking and loader per region merged (Saud; reviewed by Zaid)
+- [x] Z1 formats v3 merged (Zaid; reviewed by Saud and Taha)
+- [x] S1 region on the intake merged (Saud; reviewed by Zaid)
+- [x] S2 ranking and loader per region merged (Saud; reviewed by Zaid)
 - [ ] Z2 doctor session held and answers recorded (Zaid)
-- [ ] Z3 text fields for knee, ankle, lumbar merged (Zaid; reviewed by Taha for the schema)
-- [ ] T1, T7 merged (Taha); T2 knee, ankle, lumbar maps merged
-- [ ] S3 sample payloads merged (Saud)
+- [x] Z3 text fields for knee, ankle, lumbar merged (`subRegions` is Z3b, open) (Zaid; reviewed by Taha for the schema)
+- [ ] T1 and T2 done (PR open, all 13 regions); T7 merged (Taha)
+- [x] S3 sample payloads merged (Saud)
 
 **Week 2**
 - [ ] Z4 knee, ankle, lumbar condition tables merged (Zaid; reviewed by Saud) and checked by the doctor
