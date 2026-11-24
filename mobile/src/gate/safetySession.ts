@@ -88,7 +88,7 @@ export class SafetySession {
     await this.checkpoint();
   }
   async resumeLatest() {
-    const id = await this.store.latestIntake();
+    const id = await this.store.latestResumableIntake();
     if (!id) throw new Error('There is no saved safety intake.');
     const saved = readContext(await this.store.context(id));
     await this.store.cachedQuestions();
