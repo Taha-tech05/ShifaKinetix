@@ -2,14 +2,15 @@
 //
 // A region is `enabled` only when ALL of these are true:
 //   1. its red-flag question bank is complete and clinician-reviewed (the audit's problems 3 to 6 are closed),
-//   2. the gate callers use that region's bank (Saud: see docs/review/region-wiring-change-request.md),
+//   2. the gate callers use that region's bank (done on develop, except item B in docs/review/region-wiring-change-request.md:
+//      the sub-region check in gate/safetySession.ts, Saud),
 //   3. its pain zones, movements and narrowing data exist.
 // Until then the region MUST stay `enabled: false, reviewStatus: 'draft'`. A disabled region never reaches narrowing, the movements, the AI chat or a
 // SAFE-only screen: the flow sends the patient to /report/region-unavailable instead (see regions/guard.ts and flow/SafeGuard.tsx).
 //
 // Enabling a region later is a one-line change: set its `enabled` flag to true. Do NOT flip a flag from the UI side alone.
-// FLIPPING A FLAG needs BOTH: Saud's wiring (store/session.ts runGate / evaluateStub and gate/safetySession.ts must use the region's own
-// bank, see docs/review/region-wiring-change-request.md) AND Zaid's content review. Changing the set of enabled regions (and the test
+// FLIPPING A FLAG needs BOTH: Saud's wiring (done, except item B: gate/safetySession.ts must check the sub-region against the region's own
+// map, see docs/review/region-wiring-change-request.md) AND Zaid's content review. Changing the set of enabled regions (and the test
 // that pins it) needs both of them as PR reviewers.
 //
 // `reviewStatus` is separate from `enabled`: an enabled region whose content is still 'draft' shows the "draft, awaiting clinician

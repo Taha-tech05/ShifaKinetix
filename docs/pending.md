@@ -24,7 +24,7 @@ CONTENT_DUE: ____-__-__ (Taha fills in)
   (S1), the ranking and conditions loader work per region (S2, no table except the shoulder's yet), the mock model mode and API examples exist (S3),
   the phrase lists are 221 phrases with a labelled set (Z8), the phone has a region registry with a draft line and a fail-closed chat guard (T1),
   and all 13 regions have a map, geometry and labels for both bodies (T2). Still open: the condition tables (Z4), the phone banks (Z5), the
-  `subRegions` on the zones (Z3b), wiring the gate callers by region (Saud, `docs/review/region-wiring-change-request.md`), and T3 to T9.
+  `subRegions` on the zones (Z3b), the one open gate-wiring item (B: the sub-region check in `gate/safetySession.ts`, Saud, after PR #63; items 1 to 9 and A are done, see `docs/review/region-wiring-change-request.md`), and T3 to T9.
 - **Goal.** Every region works from pinpointing to the doctor's report and differential, and the doctor verifies the content
   afterwards. A region stays disabled for release until its whole column is done and the doctor has reviewed it.
 - **Dates.** Demo freeze is DEMO_FREEZE. Content from Zaid and the doctor is due by CONTENT_DUE. Both are placeholders until Taha fills them in.
@@ -448,7 +448,7 @@ The doctor's work is section 6 below (a checklist answered in one session). Zaid
 |---|---|---|---|
 | T1 | **DONE** (branch `feature/region-registry`, PR open). Design changed on 2026-11-24: ONE `enabled` flag (shoulder only, pinned by a test) plus `reviewStatus: 'draft' or 'reviewed'` per region; an enabled draft region shows "Draft, awaiting clinician review" (en, ur, roman). No demo/release mode, no `eas.json` change. Fail-closed tests at every entry point (deep link, resumed intake, dev seed, `SafeGuard`, `runNarrowing`, `runGate`) and a new guard on the chat composer (`chat/live/helpers.ts`). `intakeStore` resume guard is Saud's | nothing | DEMO-CRITICAL |
 | T2 | **DONE** (same branch and PR). Maps and geometry for all 13 regions and both bodies in `mobile/src/regions/data/` (built by `mobile/scripts/build-region-maps.mjs`), generic `SubRegionId` (a string), `subRegionFromPoint(point, sex, scope)`, `labels.ts`, `presetForBody(..., region)`, midline regions without a side. Zone ids of knee, ankle and lumbar are the sub-region ids. Shoulder output unchanged (pinned by test). See `docs/region-maps-report.md` and `docs/review/region-subregion-ids-for-zaid.md`. Open: boxes, radii and camera offsets are draft (software policy / to confirm) and need a real-phone check | T1 | DEMO-CRITICAL (knee, ankle, lumbar); others CAN SLIP |
-| T3 | Wire each region in the UI: pick, red flags, narrowing, chat entry, unsided path for lumbar; generalise `mobile/src/narrowing/bank.ts:7`, `structureBank.ts`, `approxArea.ts`, `BodyPicker`, `MovementPlayer`, `storage/intakeStore.ts` (the shoulder-only code that T2 left alone) | T2 (done), S1 (done), **Z5**, and Saud's gate wiring (`docs/review/region-wiring-change-request.md`) | DEMO-CRITICAL |
+| T3 | Wire each region in the UI: pick, red flags, narrowing, chat entry, unsided path for lumbar; generalise `mobile/src/narrowing/bank.ts:7`, `structureBank.ts`, `approxArea.ts`, `BodyPicker`, `MovementPlayer`, `storage/intakeStore.ts` (the shoulder-only code that T2 left alone) | T2 (done), S1 (done), **Z5**, and Saud's item B (`docs/review/region-wiring-change-request.md`; the rest of the gate wiring is done) | DEMO-CRITICAL |
 | T4 | Movement engine phase 1 (static guided screen with the fixed safety note) for knee, ankle, lumbar; migrate the six shoulder movements byte-identically; add the missing reduce-motion check to the 3D loop. **Unblocked** (T2 and Z3 are done); use `regionCameraPreset` for the views | T2 (done), Z3 (done) | DEMO-CRITICAL |
 | T5 | Pain-zone step for shoulder, knee, ankle, lumbar: chips first, then body pointing (up to 3 points, confirm or adjust, unknown path) | T4, **Z3b** (`subRegions` on the zones; T2 is done) | DEMO-CRITICAL chips; pointing CAN SLIP |
 | T6 | Send `region` on every non-shoulder event; add a region to `SYNCABLE_REGIONS` (`intakeStore.ts:34`) only when the server accepts it; new intake when the region changes; plain-words `REGION_UNSUPPORTED` and `REGION_MISMATCH`. **Unblocked** (Z1 and S1 are merged) | Z1 (done), S1 (done) | DEMO-CRITICAL |
@@ -468,7 +468,7 @@ FORMAT AND SERVER REGION CHAIN        Z1 (formats v3) --> S1 (region on intake, 
                                                                                          \--> T3 (wire each region end to end)
 DIFFERENTIAL CHAIN (longest)          Z2 (doctor) + Z4 (condition tables) ---+
                                       S2 (ranking and loader per region) ----+--> T9 (doctor report shows differential)
-PHONE CHAIN                           T1 (done) --> T2 (done) --> T3 (needs Z5 and Saud's wiring) ; T2 + Z3 (done) --> T4 --> T5 (needs Z3b) ; T7 --> T8 (S3 done)
+PHONE CHAIN                           T1 (done) --> T2 (done) --> T3 (needs Z5 and Saud's item B) ; T2 + Z3 (done) --> T4 --> T5 (needs Z3b) ; T7 --> T8 (S3 done)
 LATER                                 Z2 --> S6 --> Z7 (universal block)  |  S1 + Z8 --> S4 (chat and matcher per region)
 ```
 

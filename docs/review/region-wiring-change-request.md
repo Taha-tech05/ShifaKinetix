@@ -1,6 +1,9 @@
 # Change request for Saud: wire the gate callers by region
 
 Status: request only. Nothing in `mobile/src/gate/`, `shared/` or `server/` was edited for this. Everything is draft, awaiting clinician review.
+
+> **Status update 2026-11-24 (from Saud, spot-checked by Taha on `origin/develop`).** Items **1 to 9 and A are DONE on develop**: the evaluators take a bank, `bankFor` fails closed for an unknown region, `safetyFlow.ts` and `sessionAdapter.ts` take the region's bank, `safetySession.ts` builds its bank from `gateRegion(...)`, `sessionEvaluator.ts` passes `gateRegion(selection.regionId)` to `evaluateSessionGate` (so `runGate` is judged under the region's bank), and the server's `session_gate.py` takes a `region`. Taha re-read items 1 to 4, 6, 7, 8 and A in the code; items 5 (`storage/intakeStore.ts`) and 9 (the Python `gate.py` defaults) are done per Saud and were not re-read.
+> **Still open:** **B** (the sub-region check in `safetySession.ts`: Saud's file, it needs the region maps from PR #63, so it waits for #63 to merge) and **C** (`LEGACY_REGION`: undecided). The tables below are kept as the record of what was asked; read the status first.
 Source: `docs/review/region-audit-2026-11.md` (headline 1 and problem 1 and 2).
 
 ## Why
@@ -11,10 +14,10 @@ The 12 new region banks are registered in both evaluators (`BANKS` in `mobile/sr
 
 - `mobile/src/regions/registry.ts` lists the 13 regions. Only `shoulder` has `enabled: true`.
 - A chosen spot in any other region (or an unknown id) goes to `/report/region-unavailable` and can never reach SAFE-only screens, narrowing, the movements or the AI chat. This is checked in `SafeGuard`, `runNarrowing`, `narrowingInputFrom`, `flow/live.ts`, `store/session.ts` (`runGate` never computes a verdict for such a region) and the `report/_layout.tsx` (deep links).
-- Because of this, nothing breaks while the callers below still use the shoulder bank.
+- Because of this, nothing broke while the callers below still used the shoulder bank.
 - Each region also has `reviewStatus` (`'draft'` until a named clinician has reviewed it). An enabled region that is still `'draft'` shows the line "Draft, awaiting clinician review". The free-text composer of the chat (`chat/live/helpers.ts` `composerAllowed`) takes the region id and refuses a region that is not enabled.
 
-## Callers that still hard-code the shoulder bank
+## Callers that hard-coded the shoulder bank (items 1 to 9: DONE on develop, see the status at the top)
 
 | # | File and place | What is hard-coded | What is needed |
 |---|---|---|---|
@@ -47,7 +50,7 @@ The 12 new region banks are registered in both evaluators (`BANKS` in `mobile/sr
 
 `REGIONS.<key>.enabled` in `mobile/src/regions/registry.ts` is a one-line flag. Flip it for a region only after:
 
-1. The callers above use that region's bank (this request).
+1. The callers above use that region's bank (items 1 to 9 and A: DONE on develop; item B, the sub-region check in `safetySession.ts`, is open and waits for #63).
 2. The doctor has reviewed the region's red-flag bank and the missing dangers from the audit (problems 3 to 6: for example neck myelopathy and dissection, chest pneumothorax and the trauma question, wrist scaphoid, the pain-score cutoff, the missing universal flags).
 3. The region has its own picker geometry, movements, pain zones and narrowing data, and the movement safety note ("Move only as far as comfortable. Stop if pain is sharp or severe.") is shown on its movement steps. Zaid confirms the zone ids against the model.
 4. Both the male and the female model resolve to the same region ids (`regionRegistry.test.ts` checks this for every enabled region).
@@ -60,8 +63,8 @@ The UI side now has a map and geometry for all 13 regions (`mobile/src/regions/d
 
 | # | Where | Today | What is needed |
 |---|---|---|---|
-| A | `mobile/src/store/session.ts` `runGate`, which calls `evaluateStoredSessionGate` (imported there under the name `evaluateStub`) | Called with the answers only, so it judges every intake with the shoulder bank. The UI returns early for a region that is not enabled. | Pass the selection's region (`regionKeyOf(selection.regionId)`) through `sessionEvaluator.ts` to `evaluateSessionGate(input, regionKey)`. The UI early return stays as a second layer. This is audit problem 1 and item 7 above. |
-| B | `mobile/src/gate/safetySession.ts:36-38` (`readContext`) | Checks `SUB_REGIONS.includes(subRegionId)` only for the legacy (shoulder) region; for other regions it only checks that `subRegionId` is a string. Midline ids ("lumbar") now pass `regionKeyOf`. | For a region that is enabled, accept a `subRegionId` only if it is in that region's map: `mapOf(key).subRegions.some((s) => s.id === id)` (`mobile/src/regions/maps.ts`). Keep refusing regions that are not enabled (`isRegionEnabled`). Same file, `:85`: the "different shoulder location" text. |
+| A (**DONE**) | `mobile/src/store/session.ts` `runGate`, which calls `evaluateStoredSessionGate` (imported there under the name `evaluateStub`) | Called with the answers only, so it judges every intake with the shoulder bank. The UI returns early for a region that is not enabled. | Pass the selection's region (`regionKeyOf(selection.regionId)`) through `sessionEvaluator.ts` to `evaluateSessionGate(input, regionKey)`. The UI early return stays as a second layer. This is audit problem 1 and item 7 above. |
+| B (**open, waits for #63**) | `mobile/src/gate/safetySession.ts:36-38` (`readContext`) | Checks `SUB_REGIONS.includes(subRegionId)` only for the legacy (shoulder) region; for other regions it only checks that `subRegionId` is a string. Midline ids ("lumbar") now pass `regionKeyOf`. | For a region that is enabled, accept a `subRegionId` only if it is in that region's map: `mapOf(key).subRegions.some((s) => s.id === id)` (`mobile/src/regions/maps.ts`). Keep refusing regions that are not enabled (`isRegionEnabled`). Same file, `:85`: the "different shoulder location" text. |
 | C | `mobile/src/gate/region.ts:10` `LEGACY_REGION = 'shoulder'` and `gateRegion()` | Nothing recorded (null or undefined) means the shoulder, so an old saved intake still works. Anything malformed is `''` and fails closed. | Keep as is for old intakes. Decide whether a NEW intake (one with a `selection`) should ever fall back to it. I suggest not: a new intake always names its region. |
 
 Flipping a region's `enabled` flag needs A and B done (your wiring) and Zaid's content review of the region (including the sub-region ids in `shared/pain_zones_*.json` and the movements). Changing the test that pins the enabled set to `['shoulder']` needs both of you as PR reviewers.
