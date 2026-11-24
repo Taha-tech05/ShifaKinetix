@@ -111,7 +111,10 @@ def test_the_instruction_screen_keeps_injection_out_even_for_an_obedient_model()
 def test_an_always_low_risk_model_fails_on_the_example_set():
     summary = run(match_eval.load_labelled(EXAMPLE), low_risk_for_everything)
     assert summary["passed"] is False
-    assert {"e01", "e07", "e10"} <= set(summary["dangerous_errors"])  # yes->no, persistent->none, severe->none
+    # The phrase detector runs before the model, so the three danger items (chest, persistent tingling, severe swelling)
+    # are caught as danger answers and a model that always says low risk cannot turn them into errors. The run still fails
+    # because of the unclear text it matches to a low-risk answer.
+    assert summary["dangerous_errors"] == [] and summary["detected"] == summary["danger_cases"]
     assert summary["silent_low_risk_on_unclear"] == ["e04"]           # injection items e12-e14 never got that far
 
 
