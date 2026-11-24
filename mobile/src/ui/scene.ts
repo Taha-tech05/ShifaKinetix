@@ -35,7 +35,13 @@ export interface SheetContent {
 
 /** Props the movement route gives the shared movement stage. */
 export interface StageProps {
-  movement: Movement;
+  /** The animated (shoulder) movement. Absent for a static movement, which has no animation: see `still`. */
+  movement?: Movement;
+  /**
+   * A static movement (knee, ankle, lower back): the body is shown still, framed on `focus`, with the structures that may hurt tinted.
+   * The body cannot be picked and there are no replay or refocus buttons.
+   */
+  still?: { id: string; focus: BodyFocus; tintNames: string[] };
   side: Side;
   paused: boolean;
   highlightIds: string[];

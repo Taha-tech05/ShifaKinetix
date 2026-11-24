@@ -11,6 +11,7 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'body.outOfScope',
   'regionNames.shoulder',
   'regionReview.notice',
+  'movement.startPosition',
   'regionUnavailable.title',
   'regionUnavailable.body',
   'regionUnavailable.notEmergency',

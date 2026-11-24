@@ -467,7 +467,20 @@ export function SceneHost({ leaf }: { leaf: string }) {
                 markers={stage.pinpoint.markers}
                 onStatus={setStatus}
               />
-            ) : movementStage && stage ? (
+            ) : movementStage && stage?.still ? (
+              // a static movement (knee, ankle, lower back): the body is still, framed on the region, with the structures that may hurt tinted
+              <BodyViewer
+                bare
+                readOnly
+                layer={layer}
+                frameInset={stageBottom}
+                highlightedIds={[]}
+                onSelect={() => undefined}
+                focus={stage.still.focus}
+                tintNames={stage.still.tintNames}
+                onStatus={setStatus}
+              />
+            ) : movementStage && stage?.movement ? (
               <MovementStage
                 ref={stageRef}
                 bare
@@ -535,7 +548,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
       ) : null}
 
       {/* movement controls, bottom right of the body, as in the original; the instruction chip (with the safety line) stays while the sheet is collapsed */}
-      {bodyVisible && movementStage && stage ? (
+      {bodyVisible && movementStage && stage && !stage.still ? (
         <View style={[styles.actions, { bottom: stageBottom + 12 }]} pointerEvents="box-none">
           {!stage.paused ? <FloatingControl icon="refresh" label={t('movement.replay')} onPress={replay} /> : null}
           {stage.autoFocus && stage.highlightIds.length > 0 ? <FloatingControl icon="scan" label={t('movement.refocus')} onPress={() => stageRef.current?.refocus()} /> : null}

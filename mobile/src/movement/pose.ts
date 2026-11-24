@@ -60,8 +60,16 @@ export function restPose(m: Pick<Movement, 'frames'>): Pose {
  * frame furthest from rest. Used for the faint "where it ends" ghost.
  */
 export function endPose(m: Pick<Movement, 'frames'>): Pose {
+  return poseOf(endFrame(m));
+}
+
+function endFrame(m: Pick<Movement, 'frames'>): Frame {
   const k = m.frames;
-  for (let i = 1; i < k.length - 1; i++) if (same(k[i], k[i + 1])) return poseOf(k[i]);
-  const far = k.reduce((b, f) => (Math.abs(f.elevation) + Math.abs(f.rotation) + f.elbow > Math.abs(b.elevation) + Math.abs(b.rotation) + b.elbow ? f : b), k[0]);
-  return poseOf(far);
+  for (let i = 1; i < k.length - 1; i++) if (same(k[i], k[i + 1])) return k[i];
+  return k.reduce((b, f) => (Math.abs(f.elevation) + Math.abs(f.rotation) + f.elbow > Math.abs(b.elevation) + Math.abs(b.rotation) + b.elbow ? f : b), k[0]);
+}
+
+/** The loop fraction (0 to 1) at which the movement is at its end pose: where the animation rests when the patient asked for reduced motion. */
+export function endFraction(m: Pick<Movement, 'frames'>): number {
+  return endFrame(m).t;
 }

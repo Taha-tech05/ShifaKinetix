@@ -224,6 +224,7 @@ export const ur: Translations = {
     shoulderBlade: 'کندھے کی ہڈی',
     camera: 'کیمرے سے ناپیں',
     cameraNote: 'کیمرے سے ناپنا مکمل پروجیکٹ کا حصہ ہے۔ براہ کرم اگلے سوال کا جواب خود دیں۔',
+    startPosition: 'شروع کی پوزیشن',
     tried: 'میں نے کوشش کی',
     skip: 'چھوڑ دیں',
     feelTitle: 'آپ نے کیا محسوس کیا؟',

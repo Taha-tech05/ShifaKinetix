@@ -20,7 +20,9 @@ import { structureIds } from '../narrowing/structureBank';
 import { SAFETY_DERIVED_IDS } from '../narrowing/safetyFacts';
 import { evaluateLive, snapshotOf } from '../narrowing/live';
 import type { LiveState } from '../narrowing/live';
-import { MOVEMENTS } from '../movement/movements';
+import { movementsFor } from '../movement/regionMovements';
+import { LEGACY_FLOW_REGION, regionKeyOf } from '../regions/registry';
+import type { RegionKey } from '../regions/registry';
 import type { HistoryEntry, MovementResult } from '../store/session';
 import { narrowingInputFrom, useSession } from '../store/session';
 import { isSelectionBlocked } from '../regions/guard';
@@ -41,10 +43,19 @@ export type LiveStep = { kind: 'structure'; id: string } | { kind: 'movement'; i
  * The SOON care level (see a doctor in the next few days) keeps the questions but skips the physical movements. Structure-type
  * questions the safety check already answered (tingling, numbness) are not asked again.
  */
+/**
+ * The region whose movements the live flow offers: the chosen spot's region. No spot chosen yet is the shoulder (the legacy flow and its
+ * tests); a chosen id that is not a registry key is NO region, so it gets no movements (fail closed).
+ */
+export function liveRegion(): RegionKey | null {
+  const sel = useSession.getState().selection;
+  return sel ? regionKeyOf(sel.regionId) : LEGACY_FLOW_REGION;
+}
+
 export function liveSteps(mode: IntakeMode): LiveStep[] {
   const structure: LiveStep[] = structureIds().filter((id) => !SAFETY_DERIVED_IDS.includes(id)).map((id) => ({ kind: 'structure', id }));
   const withMovements = mode === 'region' && !useSession.getState().movementsBlocked;
-  const moves: LiveStep[] = withMovements ? MOVEMENTS.map((m) => ({ kind: 'movement', id: m.id })) : [];
+  const moves: LiveStep[] = withMovements ? movementsFor(liveRegion()).map((m) => ({ kind: 'movement', id: m.id })) : [];
   return [...moves, ...structure, ...discriminatorIds().map((id): LiveStep => ({ kind: 'question', id }))];
 }
 

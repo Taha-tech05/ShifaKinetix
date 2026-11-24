@@ -222,6 +222,7 @@ export const en = {
     shoulderBlade: 'Shoulder blade',
     camera: 'Measure with camera',
     cameraNote: 'Camera measurement is part of the full project. Please answer the next question yourself.',
+    startPosition: 'Start position',
     tried: 'I tried it',
     skip: 'Skip',
     feelTitle: 'What did you feel?',
