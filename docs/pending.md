@@ -439,6 +439,23 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 - [ ] Record who reviewed the knee change from #21 (`numb_injury`, `colour_injury`, `E_numb_injury`, `E_colour_injury`); your #49 comment says you did not, and the NHS sprains page needs a clinician's check.
 - [ ] Keep `docs/server-api.md` and `docs/gate-contract.md` in step with S1 to S3.
 
+### S8. Roles and invite-code registration (the server part of T7)
+
+- **Priority:** DEMO-CRITICAL (T7 waits on it). **Blocked by:** nothing. **Unblocks:** T7 (PR 2 and 3), T8.
+- **Why.** The server knows two roles (`store.ROLES = ("patient", "doctor")`, `store.py:43`). Taha's T7 gives patient, doctor and physiotherapist one login and a register screen. **Taha does not edit the server**, so this is a request to Saud. Agreed with Taha on 2026-11-25: patients sign up freely; a doctor or physiotherapist needs a secret invite code; the code (not the app) decides the role.
+- **What to build.**
+  1. **Access check first (a privacy hole if skipped).** `readable_intake` (`api.py:101`) only restricts `role == "patient"`, so any new role would read EVERY intake. Change it to an allow-list: patient (own intakes only) and doctor; any other role gets 403. Add tests per role for every route.
+  2. **`physiotherapist` role.** Add it to `ROLES` and to `/auth/dev-login`. `users.role` is a 20-character string, so no migration. It has **no access to any intake** until the doctor and Zaid decide what a physiotherapist may do (task for later); the phone shows an "in development" screen.
+  3. **Registration with a code.** Extend `POST /auth/register` with an optional `inviteCode`. No code: patient, as today. A code equal to `DOCTOR_INVITE_CODE` gives doctor; equal to `PHYSIO_INVITE_CODE` gives physiotherapist. **Two separate codes**, so a leaked physio code cannot create a doctor. The request never carries a role and the server never reads one. A wrong code is a plain `403 INVITE_CODE_INVALID` (same answer whatever the role), nothing is created, and the code is never written to a log or the audit log. Compare in constant time (`hmac.compare_digest`). Unset env var = that role cannot be registered by code. Rate-limit or lock like the password attempts.
+  4. **Keep** `python -m app.accounts create-doctor` (and add `create-physio`) as the safe option.
+  5. `docs/server-api.md`, `server/.env.example` (the two variable names, no values) and `docs/api-examples.md` (run `scripts/build_api_examples.py`).
+- **Acceptance:**
+  - [ ] A physiotherapist token gets 403 on every intake route (report, doctor-report, audit, chat, threads, gate) and on every doctor route.
+  - [ ] Register with the doctor code gives a doctor; with the physio code a physiotherapist; with a wrong code 403 and no account; with no code a patient. A request with `role` in the body is ignored.
+  - [ ] No code or secret appears in any response, log or example file.
+  - [ ] `cd server && pytest -q`, `ruff check .`, `python scripts/check_gate_parity.py`. No gate decision changes.
+- **Reviewer reads:** `readable_intake` and every route guard, and the register path.
+
 ### 3C. The doctor
 
 The doctor's work is section 6 below (a checklist answered in one session). Zaid books and runs it (task Z2); Saud sits in for D2, D3, D4 and D8 because they change gate rules.
@@ -453,12 +470,21 @@ The doctor's work is section 6 below (a checklist answered in one session). Zaid
 | T4 | **DONE** (PR #65, merged: static guided movements for knee, ankle and lower back, reduce motion in the 3D loop). Original: movement engine phase 1 (static guided screen with the fixed safety note) for knee, ankle, lumbar; migrate the six shoulder movements byte-identically; add the missing reduce-motion check to the 3D loop. use `regionCameraPreset` for the views | T2 (done), Z3 (done) | DEMO-CRITICAL |
 | T5 | Pain-zone step for shoulder, knee, ankle, lumbar: chips first, then body pointing (up to 3 points, confirm or adjust, unknown path) | T4, **Z3b** (`subRegions` on the zones; T2 is done) | DEMO-CRITICAL chips; pointing CAN SLIP |
 | T6 | **DONE** (branch `feature/taha-t6-region-sync`). Every event of a non-shoulder intake carries `region` (the shoulder's events stay byte-identical, no key); `SYNCABLE_REGIONS` is all 13 regions with a bank, pinned by tests to the phone's banks and to `shared/questions_<region>.json` (the server's list and versions); `ApiError` with the server's code, plain words for `REGION_UNSUPPORTED` and `REGION_MISMATCH` (English, like the other server-screen messages); a real-server test uploads a knee intake and checks both refusals. The registry `enabled` flag is unchanged (only the shoulder) | Z1 (done), S1 (done) | DEMO-CRITICAL |
-| T7 | Login and register screens on the real `/auth/register` and `/auth/login` (the phone only calls `/auth/dev-login`, `apiClient.ts:38`) | nothing (#41 merged) | DEMO-CRITICAL |
+| T7 | One login and register for patient, doctor and physiotherapist on the real `/auth/*`, then each role to its own dashboard shell. Plan below (T7 plan). Agreed 2026-11-25: one login (the SERVER decides the role), token in memory only, physiotherapist dashboard is "in development" | PR 1 = **S8** (Saud); PRs 2 to 4 are Taha's | DEMO-CRITICAL |
 | T8 | Patient chat on the real API with a mock mode, patient thread view, doctor thread UI, dashboard shell, matcher client | T7 (S3, Z1, Z8, S4 are done; chat and check-in are shoulder only on the server) | chat and escalation DEMO-CRITICAL; rest CAN SLIP |
 | T9 | Doctor report screen with the differential per region | **Z4** (S2 is done) | DEMO-CRITICAL |
 | T10 | Translations for new regions, `nativeReview.ts` marks, device record D1 to D13 (and D14 to D22 when Zaid defines them) | T3, Z8 | CAN SLIP |
 | T11 | **DONE** (`docs/review/region-wiring-change-request.md`, amended with A, B and C on 2026-11-24). Original: change request to Saud for the shoulder strings in `gate/` (`SafetyQuestionnaire.tsx:136,143`, `safetySession.ts:24,85`, `questionHelp.ts:14`; from the investigation, **lines unverified on current `develop`**) | nothing | CAN SLIP |
 | later | Movement engine phase 2: leg rig and animation | a real-phone frame-rate test (**unknown**; only emulator numbers exist) | CAN SLIP |
+
+### T7 plan (Taha), agreed 2026-11-25
+
+- **Decisions.** (1) The physiotherapist dashboard stays an "in development" screen; real physio features come later. (2) Patients sign up freely; doctor and physiotherapist register with an invite code, one code per role, and the server decides the role (S8). The app never sends a role. Creating staff by command stays possible. (3) The token stays in memory (a restart signs out; no new dependency). (4) One login screen: the server's `/auth/me` role decides the dashboard.
+- **PR 1: S8** (Saud). Taha's PRs 2 to 4 can start on the phone side meanwhile, but the physio and invite-code paths cannot be tested against a real server until S8 is merged.
+- **PR 2: auth core (no screens).** `ApiClient.register(baseUrl, email, password, displayName?, inviteCode?)`, `login`, `logout` (same address and timeout rules as `devLogin`; never send a role); `ApiIdentity.role` becomes `'patient' | 'doctor' | 'physiotherapist'`; `useServer` actions that always confirm the role with `/auth/me`, and logout also calls `POST /auth/logout`; plain-words messages for `BAD_CREDENTIALS`, `ACCOUNT_LOCKED` (429), `EMAIL_TAKEN`, `INVITE_CODE_INVALID`; a `useRoleApi(role)` guard (generalises `useDoctorApi`); the fake `useSettings.signedIn` flag is replaced by the server connection (`app/index.tsx`, `profile.tsx` and the two tests that set it); keep one clearly labelled demo shortcut (`signInDemo`). Tests: each role, wrong password, locked account, duplicate email, bad address, stale attempt dropped, invite code never stored or logged.
+- **PR 3: screens and routing.** Rewrite `login.tsx`, add `register.tsx` (patient by default; a "I am a doctor or physiotherapist" choice that shows the invite-code field and sends only the code), role routing after login, en/ur/roman strings under `login.*` and `register.*` marked in `nativeReview.ts`. No pre-filled demo values. RTL, 44pt targets, accessibility labels, theme colours only.
+- **PR 4: dashboard shells.** Patient: today's `(tabs)`. Doctor: a role-guarded area that links the existing `/server/doctor` screens and is where T8's thread list goes. Physiotherapist: "In development" screen with the "Demo only, draft" banner and sign out. Each shell is unreachable until the server confirms the role.
+- **Not in T7:** token persistence, email verification, password reset, doctor-to-patient assignment.
 
 Note for Zaid and Saud: Taha does not edit `src/gate`, `shared/` or the server. Anything Taha needs there is a request to you.
 
@@ -469,7 +495,7 @@ FORMAT AND SERVER REGION CHAIN        Z1 (formats v3) --> S1 (region on intake, 
                                                                                          \--> T3 (wire each region end to end)
 DIFFERENTIAL CHAIN (longest)          Z2 (doctor) + Z4 (condition tables) ---+
                                       S2 (ranking and loader per region) ----+--> T9 (doctor report shows differential)
-PHONE CHAIN                           T1 (done) --> T2 (done) --> T3 (needs Z5 and Saud's item B) ; T2 + Z3 (done) --> T4 (done) --> T5 (needs Z3b) ; T6 (done) ; T7 --> T8 (S3, S4 done)
+PHONE CHAIN                           T1 (done) --> T2 (done) --> T3 (needs Z5 and Saud's item B) ; T2 + Z3 (done) --> T4 (done) --> T5 (needs Z3b) ; T6 (done) ; S8 --> T7 --> T8 (S3, S4 done)
 LATER                                 Z2 --> S6 --> Z7 (universal block)  |  S1 + Z8 --> S4 (chat and matcher per region)
 ```
 
@@ -477,7 +503,7 @@ LATER                                 Z2 --> S6 --> Z7 (universal block)  |  S1 
 - **Z4 order:** **FIRST knee, ankle, lumbar** (they have movements and zones). The other nine regions later.
 - **Parallel from day one:** Z1, Z2, Z3 (text fields), S2 code, S3 samples, T1, T7.
 - **Do not wait:** S2 is merged, so Z4 tables can be validated as soon as they are written.
-- **Free for Taha right now:** T7 (then T8). T4 and T6 are done. **Free for Zaid right now:** Z3b, Z4, Z5.
+- **Free for Saud right now:** S8 (T7 waits on it). **Free for Taha right now:** T7 PRs 2 to 4 (phone side), then T8. T4 and T6 are done. **Free for Zaid right now:** Z3b, Z4, Z5.
 
 ## 6. Doctor decisions package (one session)
 
