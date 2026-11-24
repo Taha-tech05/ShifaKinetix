@@ -604,3 +604,21 @@ Agreed in `shared/formats.md` version 3 ("the phrase detector never answers for 
 
 Differences a client will see: a message like "I have chest pain" no longer escalates by itself (the reply is the fixed question
 and the gate says `CLARIFY`); it escalates when the patient taps Yes. The phone's own detector should do the same.
+
+
+## Chat polling, paging and the thread list (S3 extras)
+
+Small additions for the phone's chat and thread screens. Nothing here changes what a message says or who may read it.
+
+- **`GET /intakes/{id}/chat?since=<message id>&limit=<n>`.** Without them the whole conversation comes back, as before. `since`
+  returns only messages with a larger id, so the phone can poll for what is new. `limit` (1 to 500) caps the page; the oldest
+  messages after the cursor come first. The reply adds `lastId` (the newest message id of the thread: keep it as the next
+  `since` once everything is read) and `moreAvailable` (true when a `limit` cut the list short). A bad `since` or `limit` is
+  `422 PAGING_MALFORMED`; it is never guessed. A doctor reading with a cursor is still written to `doctor_actions`.
+- **The doctor-replied signal.** The same reply carries `doctorReplied`, `lastDoctorMessageId` and `lastDoctorMessageAt`, so a
+  patient can tell a doctor answered, and poll for it with `since`. It is built only from doctor messages, and a doctor message
+  exists only after a doctor approved a draft, so it never shows a draft, a working note or an unapproved AI reply.
+- **`GET /doctor/threads?status=&limit=&offset=`.** Newest first (ties by intake id, so pages are stable). `limit` is 1 to 200,
+  `offset` is 0 or more; with neither, all threads come back as before. The reply adds `total` (all threads of that status).
+  Each thread has `patientName`: the account display name, or `null` if the patient gave none. **Never the email.** The thread
+  detail (`GET /doctor/threads/{id}`) has `thread.patientName` too. Doctor accounts only, like the rest of the list.

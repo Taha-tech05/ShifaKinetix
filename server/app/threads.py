@@ -63,26 +63,71 @@ def add_message(c: Connection, intake_id: str, role: str, kind: str, text: str, 
     return result.inserted_primary_key[0]
 
 
-def messages(c: Connection, intake_id: str) -> list[dict[str, Any]]:
-    """The whole conversation, oldest first. Escalation never removes anything."""
+def messages(c: Connection, intake_id: str, since: int | None = None, limit: int | None = None) -> list[dict[str, Any]]:
+    """The conversation, oldest first. Escalation never removes anything.
+
+    `since` is a message id (the cursor): only messages with a larger id come back, so the phone can poll for what is new.
+    `limit` caps how many come back (the oldest first after the cursor); `last_message_id` tells the caller whether more exist.
+    """
+    query = select(db.chat_messages).where(db.chat_messages.c.intake_id == intake_id)
+    if since is not None:
+        query = query.where(db.chat_messages.c.id > since)
+    query = query.order_by(db.chat_messages.c.id)
+    if limit is not None:
+        query = query.limit(limit)
     return [
         {"id": r["id"], "role": r["role"], "kind": r["kind"], "text": r["text"],
          "meta": json.loads(r["meta_json"]), "at": _iso(r["created_at"])}
-        for r in c.execute(select(db.chat_messages).where(db.chat_messages.c.intake_id == intake_id)
-                           .order_by(db.chat_messages.c.id)).mappings()
+        for r in c.execute(query).mappings()
     ]
 
 
-def list_threads(c: Connection, status: str | None = None) -> list[dict[str, Any]]:
-    query = select(db.threads).order_by(db.threads.c.created_at.desc())
+def last_message_id(c: Connection, intake_id: str) -> int:
+    """The id of the newest message of the thread (0 if none): what the phone stores as its cursor once it has read everything."""
+    return c.execute(select(func.coalesce(func.max(db.chat_messages.c.id), 0))
+                     .where(db.chat_messages.c.intake_id == intake_id)).scalar_one()
+
+
+def doctor_reply_signal(c: Connection, intake_id: str) -> dict[str, Any]:
+    """How a patient learns that a doctor replied: whether one did, and the id and time of the newest doctor message.
+
+    Only an approved draft ever becomes a doctor message (threads.approve), so this never reveals a draft or a working note.
+    """
+    row = c.execute(select(db.chat_messages.c.id, db.chat_messages.c.created_at)
+                    .where(db.chat_messages.c.intake_id == intake_id, db.chat_messages.c.role == "doctor")
+                    .order_by(db.chat_messages.c.id.desc()).limit(1)).first()
+    return {"doctorReplied": row is not None, "lastDoctorMessageId": row[0] if row else None,
+            "lastDoctorMessageAt": _iso(row[1]) if row else None}
+
+
+def patient_name(c: Connection, patient_id: str) -> str | None:
+    """The patient display name for the doctor thread list (never the email), or None if they gave none."""
+    name = c.execute(select(db.users.c.display_name).where(db.users.c.id == patient_id)).scalar_one_or_none()
+    return (name.strip() or None) if isinstance(name, str) else None
+
+
+def count_threads(c: Connection, status: str | None = None) -> int:
+    query = select(func.count()).select_from(db.threads)
     if status:
         query = query.where(db.threads.c.status == status)
+    return c.execute(query).scalar_one()
+
+
+def list_threads(c: Connection, status: str | None = None, limit: int | None = None, offset: int = 0) -> list[dict[str, Any]]:
+    """Newest first. `limit` and `offset` page through them (no limit: all, as before). Ties break on the intake id, so pages are stable."""
+    query = select(db.threads).order_by(db.threads.c.created_at.desc(), db.threads.c.intake_id)
+    if status:
+        query = query.where(db.threads.c.status == status)
+    if limit is not None:
+        query = query.limit(limit).offset(offset)
+    elif offset:
+        query = query.offset(offset)
     out = []
     for r in c.execute(query).mappings():
         count = c.execute(select(func.count()).select_from(db.chat_messages)
                           .where(db.chat_messages.c.intake_id == r["intake_id"])).scalar_one()
-        out.append({"intakeId": r["intake_id"], "patientId": r["patient_id"], "status": r["status"],
-                    "escalatedAt": _iso(r["escalated_at"]), "messageCount": count})
+        out.append({"intakeId": r["intake_id"], "patientId": r["patient_id"], "patientName": patient_name(c, r["patient_id"]),
+                    "status": r["status"], "escalatedAt": _iso(r["escalated_at"]), "messageCount": count})
     return out
 
 

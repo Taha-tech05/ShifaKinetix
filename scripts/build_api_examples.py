@@ -129,7 +129,11 @@ def scenario(rec: Recorder, engine) -> None:
     # ---------------------------------------------------------------- chat
     rec.call("A patient chat message", "patient", "POST", "/intakes/demo-chat-1/chat", {"text": "my shoulder hurts at night", "lang": "en"},
              "Every reply carries `aiLabel`. The reply is a fixed sentence or the question bank's own wording.")
-    rec.call("The chat so far", "patient", "GET", "/intakes/demo-chat-1/chat")
+    rec.call("The chat so far", "patient", "GET", "/intakes/demo-chat-1/chat",
+             note="`lastId` is the newest message id: keep it as the next `since`. `doctorReplied` tells the patient a doctor answered.")
+    rec.call("Only what is new since a message id (polling)", "patient", "GET", "/intakes/demo-chat-1/chat?since=1&limit=50",
+             note="`since` returns only newer messages, `limit` (1 to 500) caps them, and `moreAvailable` says the list was cut short.",
+             label="/intakes/demo-chat-1/chat?since=<last id>&limit=<n>")
     rec.call("A message that states a danger (opens the fixed question)", "patient", "POST", "/intakes/demo-chat-2/chat",
              {"text": "I have chest pain"},
              "A phrase in the text is NOT an answer: it opens the fixed question, which counts as not sure until the patient answers. "
@@ -139,7 +143,8 @@ def scenario(rec: Recorder, engine) -> None:
              "Only the patient's own answer decides. The gate now says RED_FLAG.", label="/sync/answers")
     rec.call("The next message after a danger answer (escalates)", "patient", "POST", "/intakes/demo-chat-2/chat", {"text": "it is getting worse"},
              "The gate runs, the thread is escalated, and the reply is the fixed referral text.")
-    rec.call("The doctor's thread list", "doctor", "GET", "/doctor/threads")
+    rec.call("The doctor's thread list", "doctor", "GET", "/doctor/threads",
+             note="Newest first, with the patient's display name (never the email). Page with `?limit=` (1 to 200) and `?offset=`; `total` counts all.")
     rec.call("One thread: history, why it escalated, the drafts", "doctor", "GET", "/doctor/threads/demo-chat-2")
     rec.call("A fresh AI draft", "doctor", "POST", "/doctor/threads/demo-chat-2/draft", None, "A new version; earlier versions stay.")
     rec.call("Save the doctor's edit", "doctor", "PUT", "/doctor/threads/demo-chat-2/draft",

@@ -706,6 +706,8 @@ Response (200):
 
 `GET /intakes/demo-chat-1/chat`: allowed for **patient**.
 
+`lastId` is the newest message id: keep it as the next `since`. `doctorReplied` tells the patient a doctor answered.
+
 Response (200):
 
 ```json
@@ -733,7 +735,44 @@ Response (200):
       },
       "at": "<time>"
     }
-  ]
+  ],
+  "lastId": 2,
+  "moreAvailable": false,
+  "doctorReplied": false,
+  "lastDoctorMessageId": null,
+  "lastDoctorMessageAt": null
+}
+```
+
+## Only what is new since a message id (polling)
+
+`GET /intakes/demo-chat-1/chat?since=<last id>&limit=<n>`: allowed for **patient**.
+
+`since` returns only newer messages, `limit` (1 to 500) caps them, and `moreAvailable` says the list was cut short.
+
+Response (200):
+
+```json
+{
+  "intakeId": "demo-chat-1",
+  "status": "open",
+  "messages": [
+    {
+      "id": 2,
+      "role": "assistant",
+      "kind": "message",
+      "text": "Do you have chest pressure or tightness now?",
+      "meta": {
+        "gate": "CLARIFY"
+      },
+      "at": "<time>"
+    }
+  ],
+  "lastId": 2,
+  "moreAvailable": false,
+  "doctorReplied": false,
+  "lastDoctorMessageId": null,
+  "lastDoctorMessageAt": null
 }
 ```
 
@@ -879,6 +918,8 @@ Response (200):
 
 `GET /doctor/threads`: allowed for **doctor**.
 
+Newest first, with the patient's display name (never the email). Page with `?limit=` (1 to 200) and `?offset=`; `total` counts all.
+
 Response (200):
 
 ```json
@@ -887,6 +928,7 @@ Response (200):
     {
       "intakeId": "demo-chat-1",
       "patientId": "<user-id>",
+      "patientName": "Ana",
       "status": "open",
       "escalatedAt": null,
       "messageCount": 2
@@ -894,11 +936,13 @@ Response (200):
     {
       "intakeId": "demo-chat-2",
       "patientId": "<user-id>",
+      "patientName": "Ana",
       "status": "escalated",
       "escalatedAt": "<time>",
       "messageCount": 4
     }
-  ]
+  ],
+  "total": 2
 }
 ```
 
@@ -928,7 +972,8 @@ Response (200):
         "detected": []
       }
     },
-    "createdAt": "<time>"
+    "createdAt": "<time>",
+    "patientName": "Ana"
   },
   "messages": [
     {
@@ -1289,7 +1334,12 @@ Response (200):
       "at": "<time>"
     },
     "<... 3 more items, shortened in this document>"
-  ]
+  ],
+  "lastId": 7,
+  "moreAvailable": false,
+  "doctorReplied": true,
+  "lastDoctorMessageId": 7,
+  "lastDoctorMessageAt": "<time>"
 }
 ```
 

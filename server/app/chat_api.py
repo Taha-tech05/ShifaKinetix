@@ -30,6 +30,19 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             raise error(409, "THREAD_NOT_ESCALATED", "This thread has not been escalated to a doctor.")
         return thread
 
+    def whole_number(value: Any, name: str, lowest: int, highest: int | None = None) -> int | None:
+        """A query value that must be a whole number in range, or absent. Anything else is a 422, never a guess."""
+        if value is None:
+            return None
+        try:
+            number = int(value)
+        except (TypeError, ValueError):
+            number = None
+        if number is None or str(number) != str(value).strip() or number < lowest or (highest is not None and number > highest):
+            top = f" and at most {highest}" if highest is not None else ""
+            raise error(422, "PAGING_MALFORMED", f"{name} must be a whole number of at least {lowest}{top}.")
+        return number
+
     # ------------------------------------------------------------ patient chat
 
     @app.post("/intakes/{intake_id}/chat")
@@ -52,24 +65,38 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             return chat.handle_patient_message(c, intake_id, user["id"], text, lang)
 
     @app.get("/intakes/{intake_id}/chat")
-    def get_chat(intake_id: str, user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
-        """The whole conversation, oldest first. The patient reads their own; a doctor reads any."""
+    def get_chat(intake_id: str, since: str | None = None, limit: str | None = None,
+                 user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
+        """The conversation, oldest first. The patient reads their own; a doctor reads any.
+
+        `since` (a message id) returns only newer messages, for polling; `limit` (1 to 500) caps how many. Without them: all,
+        as before. `lastId` is the newest message id of the thread: keep it as the next `since` once everything is read.
+        `moreAvailable` says a `limit` cut the list short. `doctorReplied` and `lastDoctorMessageId` tell a patient a doctor answered.
+        """
+        after, cap = whole_number(since, "since", 0), whole_number(limit, "limit", 1, 500)
         with engine.begin() as c:
             readable_intake(c, intake_id, user)
             if user["role"] == "doctor":
                 store.record_doctor_action(c, intake_id, user["id"], "viewed_thread")
             thread = threads.get_thread(c, intake_id)
-            return {"intakeId": intake_id, "status": thread["status"] if thread else None,
-                    "messages": threads.messages(c, intake_id) if thread else []}
+            shown = threads.messages(c, intake_id, after, cap) if thread else []
+            last = threads.last_message_id(c, intake_id) if thread else 0
+            signal = threads.doctor_reply_signal(c, intake_id) if thread else {
+                "doctorReplied": False, "lastDoctorMessageId": None, "lastDoctorMessageAt": None}
+            return {"intakeId": intake_id, "status": thread["status"] if thread else None, "messages": shown,
+                    "lastId": last, "moreAvailable": bool(shown) and shown[-1]["id"] < last, **signal}
 
     # ------------------------------------------------------------ doctor thread
 
     @app.get("/doctor/threads")
-    def list_threads(status: str | None = None, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
+    def list_threads(status: str | None = None, limit: str | None = None, offset: str | None = None,
+                     user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
+        """Newest first, with the patient display name. `limit` (1 to 200) and `offset` page through them; `total` counts all."""
         if status is not None and status not in (threads.OPEN, threads.ESCALATED, threads.DOCTOR_REPLIED):
             raise error(422, "STATUS_UNKNOWN", "status must be open, escalated or doctor_replied.")
+        cap, skip = whole_number(limit, "limit", 1, 200), whole_number(offset, "offset", 0)
         with engine.begin() as c:
-            return {"threads": threads.list_threads(c, status)}
+            return {"threads": threads.list_threads(c, status, cap, skip or 0), "total": threads.count_threads(c, status)}
 
     @app.get("/doctor/threads/{intake_id}")
     def doctor_thread(intake_id: str, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
@@ -81,6 +108,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 raise error(404, "THREAD_NOT_FOUND", "No chat thread for this intake.")
             store.record_doctor_action(c, intake_id, user["id"], "viewed_thread")
             history = threads.drafts(c, intake_id)
+            thread = {**thread, "patientName": threads.patient_name(c, thread["patientId"])}
             return {"thread": thread, "messages": threads.messages(c, intake_id),
                     "latestDraft": history[-1] if history else None, "draftHistory": history}
 

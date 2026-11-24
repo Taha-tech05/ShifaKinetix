@@ -200,3 +200,14 @@ def test_building_the_examples_leaves_the_environment_as_it_found_it(monkeypatch
     load_builder().build()
     import os
     assert "SHIFA_LLM" not in os.environ and os.environ["GROQ_API_KEY"] == "gsk_not_a_real_key_for_this_test"
+
+
+def test_the_examples_show_the_polling_cursor_the_reply_signal_and_the_patient_name(examples):
+    chat_so_far = next(e for e in examples if e["title"] == "The chat so far")
+    assert {"lastId", "moreAvailable", "doctorReplied", "lastDoctorMessageId"} <= set(chat_so_far["response"])
+    polled = next(e for e in examples if e["title"].startswith("Only what is new since a message id"))
+    assert polled["status"] == 200 and polled["response"]["lastId"] >= 1
+    assert all(m["id"] > 1 for m in polled["response"]["messages"] if isinstance(m, dict))
+    listing = next(e for e in examples if e["title"] == "The doctor's thread list")
+    assert listing["response"]["total"] >= 1 and listing["response"]["threads"][0]["patientName"] == "Ana"
+    assert "@" not in json.dumps(listing["response"])  # never the email
