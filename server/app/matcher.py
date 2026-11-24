@@ -129,7 +129,7 @@ def default_llm() -> LLM | None:
     """The configured model, or None when there is no key."""
     if not groq_llm.available():
         return None
-    return lambda system, user: groq_llm.chat(system, user, json_mode=True)
+    return lambda system, user: groq_llm.chat(system, user, json_mode=True)  # the mock, when SHIFA_LLM=mock, answers here
 
 
 # ---------------------------------------------------------------- the pipeline

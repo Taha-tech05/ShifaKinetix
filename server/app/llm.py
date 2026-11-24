@@ -4,16 +4,26 @@ The model is used for two things only: choosing the next tool from an allowed
 list, and writing up a ranking that code already produced. It never makes a
 safety decision. Without GROQ_API_KEY everything falls back to code.
 
+MOCK MODE (SHIFA_LLM=mock): a deterministic stand-in for the model, for demos and for phone development with no key and no
+network. It sits at the same seam as the real model, so every safety rule still runs around it: the planner's choice is still
+checked against the allowed tools, the write-up is still checked and still cannot reorder, add or remove a condition, and the
+matcher's reply still goes through the phrase detector, the instruction screen, the strict schema and the confirmation rules.
+The mock never decides anything the real model could not. It is opt-in and never switches on by itself; a prompt it does not
+know raises LLMUnavailableError, and the caller then falls back to code exactly as it does without a key.
+
 Check your key and model from the server folder:   .venv\\Scripts\\python -m app.llm
 """
 
+import json
 import os
+import re
 
 from app.config import load_env
 
 load_env()
 
 DEFAULT_MODEL = "openai/gpt-oss-120b"  # override with GROQ_MODEL
+MOCK_ENV = "SHIFA_LLM"  # set to "mock" for the deterministic stand-in
 TIMEOUT_SECONDS = 20
 
 
@@ -21,15 +31,71 @@ class LLMUnavailableError(RuntimeError):
     pass
 
 
+def mock_enabled() -> bool:
+    return os.environ.get(MOCK_ENV, "").strip().lower() == "mock"
+
+
 def available() -> bool:
-    return bool(os.environ.get("GROQ_API_KEY"))
+    return mock_enabled() or bool(os.environ.get("GROQ_API_KEY"))
 
 
 def model_name() -> str:
-    return os.environ.get("GROQ_MODEL", DEFAULT_MODEL)
+    return "mock" if mock_enabled() else os.environ.get("GROQ_MODEL", DEFAULT_MODEL)
+
+
+# ---------------------------------------------------------------- the deterministic stand-in
+
+_YES = {"yes", "yeah", "yep", "haan", "han", "ji"}
+_NO = {"no", "nope", "nahi", "nahin", "nai"}
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"\w+", text.casefold()))
+
+
+def _mock_planner(user: str) -> str:
+    allowed = json.loads(user).get("allowed") or []
+    if not allowed:
+        raise LLMUnavailableError("the mock planner has no allowed tool")
+    return str(allowed[0])  # the first allowed tool: the same choice the code makes without a model
+
+
+def _mock_match(user: str) -> str:
+    """Pick an option only when the text plainly names it: a lone yes/no word, or exactly one of the question's own options."""
+    data = json.loads(user)
+    options = data.get("options") or []
+    words = _words(str(data.get("patient_text", "")))
+    ids = {str(o["id"]) for o in options}
+    named = [str(o["id"]) for o in options if _words(str(o["id"]).replace("_", " ")) <= words or _words(str(o.get("label", ""))) <= words]
+    if len(named) == 1 and len(words) <= 6:
+        return json.dumps({"option_id": named[0], "confidence": 0.9})
+    yes, no = bool(words & _YES), bool(words & _NO)
+    if ids == {"yes", "no"} and yes != no:
+        return json.dumps({"option_id": "yes" if yes else "no", "confidence": 0.9})
+    return json.dumps({"option_id": "unclear", "confidence": 0.0})
+
+
+def _mock_writeup(user: str) -> str:
+    """One plain sentence per condition built only from the facts the request carries; the model never supplies an order."""
+    request = json.loads(user)
+    explanations = {item["conditionId"]: f"{item['name']}: {item['uncertainty']}. (Demo write-up; the order and the facts come from code.)"
+                    for item in request.get("ranking", [])}
+    return json.dumps({"explanations": explanations, "muscleNote": "Demo note: the movement results are listed above."})
+
+
+def _mock_reply(system: str, user: str) -> str:
+    if system.startswith("You supervise a physiotherapy triage flow"):
+        return _mock_planner(user)
+    if system.startswith("You match a patient's own words"):
+        return _mock_match(user)
+    if system.startswith("You write short explanations for a doctor"):
+        return _mock_writeup(user)
+    raise LLMUnavailableError("the mock model has no reply for this prompt")
 
 
 def chat(system: str, user: str, json_mode: bool = False) -> str:
+    if mock_enabled():
+        return _mock_reply(system, user)
     if not available():
         raise LLMUnavailableError("GROQ_API_KEY is not set")
     from groq import Groq  # imported here so the server and tests run without a key

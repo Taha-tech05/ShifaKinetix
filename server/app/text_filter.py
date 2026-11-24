@@ -82,10 +82,25 @@ def _load_urdu() -> dict[str, re.Pattern[str]]:
 URDU: dict[str, re.Pattern[str]] = _load_urdu()
 
 
+_SENTENCE_END = re.compile(r"(?<=[.!?؟])\s+")  # ؟ is the Arabic/Urdu question mark
+
+
+def _statements(folded: str) -> str:
+    """The text without its questions. A question ("Do you have chest pressure?") states nothing, so it cannot be a definite diagnosis."""
+    return " ".join(s for s in _SENTENCE_END.split(folded) if not s.rstrip().endswith(("?", "؟")))
+
+
 def blocked_reasons(text: str) -> list[str]:
-    """Names of every block pattern the text matches (English, Urdu or Roman Urdu). Empty means allowed."""
+    """Names of every block pattern the text matches (English, Urdu or Roman Urdu). Empty means allowed.
+
+    One narrow rule: the `definite_diagnosis` patterns ("you have", ...) are checked on STATEMENTS only, not on questions.
+    Every other pattern (drug, dose, condition name, injury wording) is checked on the whole text, questions included.
+    """
     folded = fold(text)
-    return [name for name, pattern in BLOCK.items() if pattern.search(folded) or URDU[name].search(folded)]
+    statements = _statements(folded)
+    return [name for name, pattern in BLOCK.items()
+            if pattern.search(statements if name == "definite_diagnosis" else folded)
+            or URDU[name].search(statements if name == "definite_diagnosis" else folded)]
 
 
 def contains_medication(text: str) -> bool:

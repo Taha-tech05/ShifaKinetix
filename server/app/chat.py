@@ -54,6 +54,13 @@ def _reply_text(state: dict[str, Any]) -> str:
     return NOTED
 
 
+def _patient_reply(state: dict[str, Any]) -> str:
+    """What the patient reads. A question's own wording (and its clarification) comes verbatim from the question bank: fixed,
+    reviewed content that the phone shows without any filter, so the chat shows it the same way. Everything else is filtered."""
+    text = _reply_text(state)
+    return text if (state.get("pending") or {}).get("action") == "ask_question" else safe_patient_text(text)
+
+
 def _save_detected_answers(c: Connection, intake_id: str, message_id: int, hits: list[phrase_detector.Hit]) -> list[str]:
     """Save each detected danger as a canonical answer. Returns the question ids written."""
     written = []
@@ -113,14 +120,18 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
         threads.add_message(c, intake_id, "assistant", "escalation", reply, {"gate": gate["verdict"]})
         return _result(threads.ESCALATED, reply, "escalation", gate, state.get("pending"), written)
 
-    reply = safe_patient_text(_reply_text(state))
+    reply = _patient_reply(state)
     threads.add_message(c, intake_id, "assistant", "message", reply, {"gate": gate["verdict"]})
     return _result(threads.OPEN, reply, "message", gate, state.get("pending"), written)
+
+
+AI_LABEL = "AI-generated, not a diagnosis"  # shown by the phone next to every chat reply
 
 
 def _result(status: str, reply: str, kind: str, gate: dict[str, Any], pending: dict[str, Any] | None,
             detected: list[str]) -> dict[str, Any]:
     return {
+        "aiLabel": AI_LABEL,
         "threadStatus": status,
         "escalated": status != threads.OPEN,
         "reply": {"text": reply, "kind": kind},
