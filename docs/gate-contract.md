@@ -53,6 +53,16 @@ is URGENT. With these values every single sign on the NHS shoulder-pain urgent l
 own, and any two of them are URGENT. The NHS page itself grades "see a GP" and "urgent GP or 111"; the
 weighting is our software policy and needs clinician sign-off. See [triage-scenarios.md](triage-scenarios.md).
 
+## Optional keys added in `schemaVersion` 3
+
+Version 3 of [`shared/formats.md`](../shared/formats.md) adds optional keys: `source` and `rawText` on an answer, `painZones` and
+`painZonesState` on a movement result, `region` on a sync event, and presentation keys on a question. **The gate reads none of them.**
+It reads `questionId`, `type`, `value`, `state` and `clarificationAttempted` of an answer, and `movementId`, `state` and `unableToDo`
+of a movement, and ignores every other key. `server/tests/test_answer_extra_keys.py` and `mobile/__tests__/answerExtraKeys.test.ts`
+check that, for every region, an answer with the extra keys gives the same output as one without. An answer with `source: "not_sure"`
+is still `state: "unknown"`, and an unknown answer to a key danger question still never gives SAFE. The phrase detector never creates
+or changes an answer (see `shared/formats.md`).
+
 ## Order of evaluation and output
 
 0. A region with no registered bank (or a bank argument that is not a registered bank): `RED_FLAG`, level `URGENT`, rule
