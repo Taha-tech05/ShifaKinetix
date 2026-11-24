@@ -5,7 +5,8 @@ import { chatUiEnabled } from '../chat/config';
 import type { TKey } from '../i18n';
 import type { Answer } from '../gate/evaluate';
 import { questions as gateQuestions } from '../gate/evaluate';
-import { MOVEMENTS, localized } from '../movement/movements';
+import { localized } from '../movement/movements';
+import { findGuidedMovement } from '../movement/regionMovements';
 import { discriminatorQuestions } from '../narrowing/bank';
 import { structureQuestions } from '../narrowing/structureBank';
 import { regionLabel } from '../regions/labels';
@@ -64,7 +65,7 @@ export function useChatPairs(exclude: string[], afterConfirm: boolean): Pair[] {
     for (const h of live) {
       if (exclude.includes(h.id)) continue;
       if (h.kind === 'movement') {
-        const m = MOVEMENTS.find((x) => x.id === h.id);
+        const m = findGuidedMovement(h.id);
         const words = h.label.split('+').map((k) => (MOVEMENT_LABELS[k] ? t(MOVEMENT_LABELS[k]) : k));
         out.push({ key: `m-${h.id}`, question: m ? localized(m.name) : h.id, answer: words.join(' + ') });
       } else if (h.answer) {

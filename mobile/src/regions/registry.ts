@@ -52,6 +52,12 @@ export const REGIONS: Record<RegionKey, RegionEntry> = {
 
 export const REGION_KEYS = Object.keys(REGIONS) as RegionKey[];
 
+/**
+ * The region of a flow that has no spot chosen yet: the first region, as before the others existed (the legacy shoulder-only flow).
+ * Generic screens use this name instead of writing a region in a string. A spot that IS chosen never falls back to it.
+ */
+export const LEGACY_FLOW_REGION: RegionKey = 'shoulder';
+
 /** Where a disabled region is sent. A neutral stop screen: not a gate verdict. */
 export const REGION_UNAVAILABLE_ROUTE = '/report/region-unavailable';
 

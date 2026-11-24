@@ -128,7 +128,7 @@ describe('live screen: one idea at a time, tap to answer', () => {
     seedMuscleLeads();
     const tree = render(createElement(LiveScreen));
     const scene = useScene.getState();
-    expect(scene.stage?.movement.id).toBe('sideways_raise');
+    expect(scene.stage?.movement?.id).toBe('sideways_raise');
     expect(scene.stage?.paused).toBe(false);
     expect(scene.mode).toBe('moving'); // sheet at peek, instruction chip over the body
     expect(scene.instruction).toBe('Slowly lift your arm out to the side, then lower it.');

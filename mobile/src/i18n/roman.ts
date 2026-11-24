@@ -224,6 +224,7 @@ export const roman: Translations = {
     shoulderBlade: 'Kandhe ki haddi',
     camera: 'Camera se napein',
     cameraNote: 'Camera se napna mukammal project ka hissa hai. Baraye meherbani agle sawal ka jawab khud dein.',
+    startPosition: 'Shuru ki position',
     tried: 'Maine koshish ki',
     skip: 'Chhor dein',
     feelTitle: 'Aap ne kya mehsoos kiya?',

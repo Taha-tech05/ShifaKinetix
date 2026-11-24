@@ -7,7 +7,10 @@ import type { TKey } from '../../i18n';
 import { activeHistory, firstOpenStep, goBackDurable, seedLiveState, LIVE_RESULT_ROUTE, liveSteps, nextStepIndex, stepIndexOf, submitMovementDurable, submitQuestionDurable, totalSteps } from '../../flow/live';
 import type { LiveOutcome } from '../../flow/live';
 import { SafeGuard } from '../../flow/SafeGuard';
-import { MOVEMENTS, localized, movementById } from '../../movement/movements';
+import { MOVEMENTS, localized } from '../../movement/movements';
+import { guidedMovementById, isStatic, movementsFor } from '../../movement/regionMovements';
+import { stillStage } from '../../movement/stillStage';
+import type { GuidedMovement } from '../../movement/regionMovements';
 import { canPinpoint, elsewhereId, newPin, painZoneAnswer, pinAnswer, pinReduce, recordPainZones, pinVisuals, shouldAskPainZones, zoneForPick } from '../../movement/painZones';
 import type { PainZoneAnswer, PinAction, PinState } from '../../movement/painZones';
 import type { PickResult } from '../../components/body3d/Body3D';
@@ -18,6 +21,7 @@ import { discriminatorQuestions } from '../../narrowing/bank';
 import { structureQuestions } from '../../narrowing/structureBank';
 import { answered, unknown } from '../../questions/answer';
 import { structureIdOfMesh, structuresIn } from '../../regions/regionMap';
+import { LEGACY_FLOW_REGION, regionKeyOf } from '../../regions/registry';
 import { sideOfRegion } from '../../regions/labels';
 import { useSession } from '../../store/session';
 import type { HistoryEntry } from '../../store/session';
@@ -115,7 +119,9 @@ function LiveScreenBody() {
   const [reviewing, setReviewing] = useState(reviewIndex >= 0);
   const [cameraNote, setCameraNote] = useState(false);
   const [lieDownOk, setLieDownOk] = useState('');
-  const [lastMovement, setLastMovement] = useState(MOVEMENTS[0]);
+  // the movements of the chosen spot's region (the shoulder when no spot is chosen yet); a region with none gets none (fail closed)
+  const regionKey = selection ? regionKeyOf(selection.regionId) : LEGACY_FLOW_REGION;
+  const [lastMovement, setLastMovement] = useState<GuidedMovement>(() => movementsFor(regionKey)[0] ?? MOVEMENTS[0]);
   // true while an answer is being saved: further taps are ignored so one answer is never saved twice
   const saving = useRef(false);
 
@@ -134,7 +140,7 @@ function LiveScreenBody() {
 
   const step = steps[Math.min(index, steps.length - 1)];
   const onMovement = step.kind === 'movement' && !finished;
-  const current = step.kind === 'movement' ? movementById(step.id) ?? MOVEMENTS[0] : lastMovement;
+  const current: GuidedMovement = step.kind === 'movement' ? guidedMovementById(regionKey, step.id) ?? movementsFor(regionKey)[0] ?? MOVEMENTS[0] : lastMovement;
   if (step.kind === 'movement' && lastMovement !== current) setLastMovement(current);
   const question = step.kind !== 'movement' ? questions.find((q) => q.questionId === step.id) : undefined;
   // the possible muscles are highlighted from the first screen and follow every answer
@@ -300,7 +306,7 @@ function LiveScreenBody() {
     mode: lieDown ? 'questions' : sceneMode,
     instruction: onMovement && phase === 'try' && !lieDown ? localized(current.instruction) : null,
     progress: { label: t('scene.phaseMove', { n, total }), value: n / total },
-    stage: { movement: current, side, paused: !onMovement || lieDown, highlightIds, autoFocus: !onMovement, levels, labelIds: !onMovement ? highlightIds : undefined, pinpoint },
+    stage: isStatic(current) ? stillStage(current, side, sex, onMovement) : { movement: current, side, paused: !onMovement || lieDown, highlightIds, autoFocus: !onMovement, levels, labelIds: !onMovement ? highlightIds : undefined, pinpoint },
   });
   // the animation has played once: show the answers (the sheet opens by itself unless the patient has moved it)
   const played = useScene((st) => st.playedNonce);
@@ -318,7 +324,7 @@ function LiveScreenBody() {
   const qLive = chatUiEnabled() && !finished && step.kind !== 'movement' && question ? narrowingLive(question, { yes: t('answer.yes'), no: t('answer.no') }) : null;
   // new chat UI: the two movement steps. Try: "I tried it" or Skip. Feel: what was felt (several can be picked), Not sure, Skip. Same saves.
   const onMove = chatUiEnabled() && !finished && step.kind === 'movement' && !lieDown;
-  const tryLive = onMove && phase === 'try' ? movementTryLive({ id: current.id, name: localized(current.name), instruction: localized(current.instruction) }, { tried: t('movement.tried') }, { label: t('followUp.placeholderTag') }) : null;
+  const tryLive = onMove && phase === 'try' ? movementTryLive({ id: current.id, name: localized(current.name), instruction: tryInstruction(current, t('movement.startPosition')) }, { tried: t('movement.tried') }, { label: t('followUp.placeholderTag') }) : null;
   const feelLive = onMove && phase === 'feel' ? movementFeelLive({ id: current.id, name: localized(current.name) }, { title: t('movement.feelTitle'), noPain: t('movement.noPain'), pain: t('movement.pain'), weak: t('movement.weak'), couldNot: t('movement.couldNot') }) : null;
   const whereLive = onMove && phase === 'where' && !pinMode && current.pain_zones?.length ? painZoneLive({ id: current.id, name: localized(current.name) }, current.pain_zones.map((z) => ({ id: z.id, label: localized(z.label) })), t('movement.whereTitle'), { label: t('followUp.placeholderTag') }) : null;
   /** After "Where?": remember the zones (UI-side only; Not sure and Skip = unknown), then save the SAME movement answer as without this step. */
@@ -393,6 +399,7 @@ ${t('movement.whereConfirm')}` : pin.points.length > 0 || pin.spreads ? t('movem
           <AppText variant="secondary" color={colors.caution}>
             {t('moveSafely')}
           </AppText>
+          {isStatic(current) ? <AppText variant="secondary" color={colors.caution}>{localized(current.caution)}</AppText> : null}
           {current.cameraMeasurable ? (
             <ChipRow>
               <Chip label={cameraNote ? t('movement.cameraNote') : t('movement.camera')} onPress={() => setCameraNote(true)} />
@@ -416,10 +423,12 @@ ${t('movement.whereConfirm')}` : pin.points.length > 0 || pin.spreads ? t('movem
         <>
           <BotBubble>
             <AppText variant="bodyStrong">{localized(current.name)}</AppText>
+            {isStatic(current) ? <AppText variant="secondary">{`${t('movement.startPosition')}: ${localized(current.startPosition)}`}</AppText> : null}
             <AppText variant="secondary">{localized(current.instruction)}</AppText>
             <AppText variant="secondary" color={colors.caution}>
               {t('moveSafely')}
             </AppText>
+            {isStatic(current) ? <AppText variant="secondary" color={colors.caution}>{localized(current.caution)}</AppText> : null}
           </BotBubble>
           {current.cameraMeasurable ? (
             <ChipRow>
@@ -464,3 +473,9 @@ ${t('movement.whereConfirm')}` : pin.points.length > 0 || pin.spreads ? t('movem
 
 /** A leg movement the patient should do lying down (none in the shoulder set yet). */
 const needsLieDown = (id: string) => /straight.?leg/i.test(id);
+
+/** The instruction of the chat "try" step: a static movement adds its start position in front (the body does not show it). */
+function tryInstruction(m: GuidedMovement, startLabel: string): string {
+  return isStatic(m) ? `${startLabel}: ${localized(m.startPosition)}
+${localized(m.instruction)}` : localized(m.instruction);
+}

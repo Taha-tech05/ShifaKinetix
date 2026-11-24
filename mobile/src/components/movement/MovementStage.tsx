@@ -4,7 +4,8 @@ import type { LayoutChangeEvent } from 'react-native';
 import { AccessibilityInfo, ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { replay } from '../../movement/animationStep';
+import { motionControl, replay } from '../../movement/animationStep';
+import { endFraction } from '../../movement/pose';
 import type { AnimControl } from '../../movement/animationStep';
 import type { Movement } from '../../movement/movements';
 import type { Side } from '../../movement/rig';
@@ -152,11 +153,18 @@ export const MovementStage = forwardRef<MovementStageHandle, Props>(function Mov
 
   // next movement: play it from the start; the camera eases to its preset unless the user has moved it
   useEffect(() => {
-    control.current.seek = 0;
-    control.current.playing = !paused;
+    // reduce motion: the movement rests at its end pose instead of looping (and Replay plays it once)
+    motionControl(control.current, reduceMotion, paused, endFraction(movement));
     setPreset(rig.current!, presetForBody(preset, side, sex));
     lastFocusKey.current = ''; // the preset took the camera: the next candidates focus again
-  }, [movement.id, preset, side, sex, paused]);
+  }, [movement.id, preset, side, sex, paused, reduceMotion]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // with reduce motion nothing plays, so the screen would never learn that the patient has seen the movement: say so once
+  useEffect(() => {
+    if (!reduceMotion || paused || !onPlayedOnce) return;
+    const timer = setTimeout(onPlayedOnce, 400);
+    return () => clearTimeout(timer);
+  }, [reduceMotion, paused, movement.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const simple = FORCE_SIMPLE || crashed || pack.status === 'failed' || (timedOut && pack.status === 'loading');
   useEffect(() => {

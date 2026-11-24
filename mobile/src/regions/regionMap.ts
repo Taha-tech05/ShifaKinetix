@@ -87,6 +87,12 @@ export function highlightNamesFor(selection: BodySelection | null, mode: IntakeM
   return structuresIn(selection.regionId, selection.subRegionId, selection.layer).flatMap((x) => x.structure.meshNames);
 }
 
+/** Mesh names of structure ids in ANY region's map (the older function above reads the shoulder map only). */
+export function meshNamesOfStructuresIn(key: RegionKey, ids: string[]): string[] {
+  const map = mapOf(key);
+  return ids.flatMap((id) => map.structures[id]?.meshNames ?? []);
+}
+
 /** Mesh names of the given structure ids (for result highlights). */
 export function meshNamesOfStructures(ids: string[]): string[] {
   return ids.flatMap((id) => REGION_MAP.structures[id]?.meshNames ?? []);
