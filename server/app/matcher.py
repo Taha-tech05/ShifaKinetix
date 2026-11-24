@@ -139,17 +139,18 @@ def _unknown(reason: str, red_flag: bool = False, hits: list[phrase_detector.Hit
     return MatchResult(None, 0.0, False, red_flag, "unknown", reason, hits or [])
 
 
-def match_text(question: dict[str, Any], text: str, lang: str, llm: LLM | None) -> MatchResult:
-    """Match one write-in. Never raises for bad model behaviour: that is an "unknown" result."""
+def match_text(question: dict[str, Any], text: str, lang: str, llm: LLM | None,
+               region: str = phrase_detector.DEFAULT_REGION) -> MatchResult:
+    """Match one write-in under the question's own region. Never raises for bad model behaviour: that is an "unknown" result."""
     ids = {o["id"] for o in options_for(question)}  # also rejects unsupported question types
 
-    hits = phrase_detector.detect(text)  # 1. deterministic, before any model
+    hits = phrase_detector.detect(text, region)  # 1. deterministic, before any model, with this region's own phrase list
     if hits:
         mine = next((h for h in hits if h.question_id == question["questionId"]), None)
         if mine is None:  # a danger about something else: it escalates, this question stays unanswered
             return _unknown("red_flag_other_question", True, hits)
         option = next(o["id"] for o in options_for(question) if o["value"] == mine.value)
-        return MatchResult(option, 1.0, False, True, "matched", "phrase_detector", hits)
+        return MatchResult(option, 1.0, True, True, "matched", "phrase_detector", hits)  # a tap makes it an answer (formats v3)
 
     if looks_like_instruction(text):  # 2. never shown to the model
         return _unknown("instruction_like_text")

@@ -130,7 +130,14 @@ def scenario(rec: Recorder, engine) -> None:
     rec.call("A patient chat message", "patient", "POST", "/intakes/demo-chat-1/chat", {"text": "my shoulder hurts at night", "lang": "en"},
              "Every reply carries `aiLabel`. The reply is a fixed sentence or the question bank's own wording.")
     rec.call("The chat so far", "patient", "GET", "/intakes/demo-chat-1/chat")
-    rec.call("A message that states a danger (escalates)", "patient", "POST", "/intakes/demo-chat-2/chat", {"text": "I have chest pain"},
+    rec.call("A message that states a danger (opens the fixed question)", "patient", "POST", "/intakes/demo-chat-2/chat",
+             {"text": "I have chest pain"},
+             "A phrase in the text is NOT an answer: it opens the fixed question, which counts as not sure until the patient answers. "
+             "`detected` lists the opened questions; nothing is escalated yet.")
+    rec.call("The patient taps Yes on the opened question", "patient", "POST", "/sync/answers",
+             event("demo-chat-2", "ex-chat-2-chest", {"questionId": "chest", "type": "yesno", "value": True, "state": "answered"}),
+             "Only the patient's own answer decides. The gate now says RED_FLAG.", label="/sync/answers")
+    rec.call("The next message after a danger answer (escalates)", "patient", "POST", "/intakes/demo-chat-2/chat", {"text": "it is getting worse"},
              "The gate runs, the thread is escalated, and the reply is the fixed referral text.")
     rec.call("The doctor's thread list", "doctor", "GET", "/doctor/threads")
     rec.call("One thread: history, why it escalated, the drafts", "doctor", "GET", "/doctor/threads/demo-chat-2")

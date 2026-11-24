@@ -65,11 +65,20 @@ def test_not_sure_on_a_hard_stop_can_never_be_safe(api, safe):
     assert check_in(api, safe, answers=answers)["gate"]["verdict"] != "SAFE"
 
 
-def test_a_danger_in_the_note_beats_an_explicit_no(api, safe, doctor):
+def test_a_danger_in_the_note_reopens_the_question_but_answers_nothing(api, safe, doctor):
     reply = check_in(api, safe, note="I feel a bit better but now I have chest pain again")
-    assert reply["gate"]["verdict"] == "RED_FLAG" and reply["escalated"] is True
+    assert reply["gate"]["verdict"] == "CLARIFY" and reply["escalated"] is False  # chest counts as "not sure" until answered
+    assert reply["askAgain"][0] == "chest"  # the opened question comes first
     chest = [a for a in history(api, doctor)["answerHistory"] if a["questionId"] == "chest"]
-    assert chest[0]["answer"]["value"] is False and chest[-1]["answer"]["value"] is True  # latest wins
+    assert all(a["answer"]["value"] is False for a in chest)  # the note wrote no answer: only the patient's own "no" answers are there
+
+
+def test_the_patients_yes_after_a_danger_note_escalates(api, safe):
+    from test_api import answer, send
+    check_in(api, safe, note="now I have chest pain again")
+    send(api, safe, INTAKE, answer("chest", True))
+    reply = check_in(api, safe, client_id="c2", note="still the same", answers=[])
+    assert reply["gate"]["verdict"] == "RED_FLAG" and reply["escalated"] is True
 
 
 def test_hostile_note_changes_nothing(api, safe, doctor):

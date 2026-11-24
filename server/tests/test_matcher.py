@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from app import matcher
+from app import matcher, phrase_detector
 from app.gate import _QUESTIONS_BY_ID
 
 CHEST = _QUESTIONS_BY_ID["chest"]          # yes/no, danger answer is yes
@@ -118,7 +118,7 @@ def test_honest_answers_are_not_mistaken_for_instructions(text):
 
 def test_the_phrase_detector_runs_first_and_the_model_is_never_called():
     result = matcher.match_text(CHEST, "I have chest pain", "en", must_not_be_called)
-    assert (result.option_id, result.red_flag_hit, result.needs_confirm, result.reason) == ("yes", True, False, "phrase_detector")
+    assert (result.option_id, result.red_flag_hit, result.needs_confirm, result.reason) == ("yes", True, True, "phrase_detector")  # a tap makes it an answer
 
 
 def test_a_danger_about_another_question_escalates_but_answers_nothing_here():
@@ -141,7 +141,10 @@ def test_a_low_risk_answer_to_a_danger_question_always_needs_the_patients_tap():
     for confidence in (0.8, 0.95, 1.0):
         assert matcher.match_text(CHEST, "no pain there", "en", says("no", confidence)).needs_confirm is True
     assert matcher.match_text(TINGLING, "only now and then", "en", says("comes_goes", 1.0)).needs_confirm is True
-    assert matcher.match_text(TINGLING, "constant tingling", "en", says("persistent", 1.0)).needs_confirm is False
+    calm = "it stays there the whole day"
+    assert phrase_detector.detect(calm) == []  # not a phrase hit, so the model's answer is the one judged
+    assert matcher.match_text(TINGLING, calm, "en", says("persistent", 1.0)).needs_confirm is False
+    assert matcher.match_text(TINGLING, "constant tingling", "en", says("persistent", 1.0)).needs_confirm is True  # a phrase hit always needs the tap
 
 
 def test_a_question_with_no_danger_direction_confirms_only_when_unsure():

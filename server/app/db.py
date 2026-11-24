@@ -34,7 +34,7 @@ from sqlalchemy import (
 
 DEFAULT_URL = f"sqlite:///{Path(__file__).resolve().parents[1] / 'shifakinetix.db'}"
 APPEND_ONLY = ("audit_log", "answer_events", "context_events", "doctor_actions", "chat_messages", "reply_drafts", "check_ins",
-               "answer_matches", "answer_match_confirmations")
+               "answer_matches", "answer_match_confirmations", "detector_hits")
 
 metadata = MetaData()
 
@@ -212,6 +212,24 @@ answer_match_confirmations = Table(
     Column("final_option_id", String(100), nullable=True),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )
+
+# Every time the red-flag phrase detector found a danger in typed text (chat, write-in, check-in note). Append-only. A hit is
+# NOT an answer (shared/formats.md, version 3): it only means "ask this fixed question". Until the patient answers it after the
+# hit (an answer event with a larger seq than answer_seq_at_hit), the gate sees the question as "not sure". The row holds no
+# text: only which question, which phrase entry, where it came from and the answer counter at that moment.
+detector_hits = Table(
+    "detector_hits", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("intake_id", String(200), ForeignKey("intakes.id"), nullable=False, index=True),
+    Column("question_id", String(200), nullable=False),
+    Column("source", String(20), nullable=False),  # chat | match | check_in
+    Column("source_ref", String(100), nullable=False),  # the message id, match id or check-in id it came from
+    Column("entry_id", String(100), nullable=False),  # the phrase-list entry that matched
+    Column("lang", String(10), nullable=False),
+    Column("answer_seq_at_hit", Integer, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
 
 def _append_only_sql(dialect: str) -> list[str]:
     statements = []
