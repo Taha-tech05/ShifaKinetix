@@ -148,7 +148,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, current_user:
         if issues:
             raise error(422, "CHECKIN_MALFORMED", " ".join(issues))
         with engine.begin() as c:
-            readable_intake(c, intake_id, user)
+            if not store.shoulder_only(readable_intake(c, intake_id, user)):
+                raise error(409, "REGION_NOT_ENABLED", store.SHOULDER_ONLY_MESSAGE)
             try:
                 return handle_check_in(c, intake_id, user["id"], body)
             except ValueError as conflict:

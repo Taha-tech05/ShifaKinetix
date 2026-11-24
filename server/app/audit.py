@@ -16,8 +16,11 @@ class AuditLog(Protocol):
     def record(self, thread_id: str, gate: dict[str, Any], answers: list[dict[str, Any]]) -> dict[str, Any]: ...
 
 
-def build_row(thread_id: str, gate: dict[str, Any], answers: Any) -> dict[str, Any]:
-    """One audit row: what the gate decided, which rules fired, and on which answers."""
+def build_row(thread_id: str, gate: dict[str, Any], answers: Any, rule_version: str = CONTENT_VERSION) -> dict[str, Any]:
+    """One audit row: what the gate decided, which rules fired, and on which answers.
+
+    `rule_version` is the version of the bank the gate ran with (the shoulder bank unless the intake has another region).
+    """
     by_id = {a["questionId"]: a for a in answers if isinstance(a, dict) and isinstance(a.get("questionId"), str)} \
         if isinstance(answers, list) else {}
     matched_ids = [qid for rule in gate["firedRules"] for qid in rule["matchedAnswers"]]
@@ -27,7 +30,7 @@ def build_row(thread_id: str, gate: dict[str, Any], answers: Any) -> dict[str, A
         "verdict": gate["verdict"],
         "fired_rules": copy.deepcopy(gate["firedRules"]),
         "matched_answers": [copy.deepcopy(by_id[qid]) for qid in dict.fromkeys(matched_ids) if qid in by_id],
-        "rule_version": CONTENT_VERSION,
+        "rule_version": rule_version,
     }
 
 
