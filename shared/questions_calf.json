@@ -207,7 +207,7 @@
       "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Context",
-      "adaptation": "Context only: the leaflet gives no pain-level cutoff apart from 'severe after an injury', which has its own question, so the score carries no points.",
+      "adaptation": "Context only: the leaflet gives no pain-level cutoff apart from 'severe pain after an injury', which has its own question, so the score carries no points.",
       "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
       "dangerAnswers": []
     },

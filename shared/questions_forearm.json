@@ -87,7 +87,7 @@
       "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Go to an urgent treatment centre or A&E",
-      "adaptation": "NHS: 'you've injured your forearm and you heard a snapping noise or your forearm has changed shape'; the Leicestershire Partnership NHS Trust leaflet adds 'a visible deformity of the forearm'. Draft, requires clinician review. Applied to the forearm from the arm-pain and elbow sources; the Leicestershire leaflet for the elbow is the nearest published source, flagged for the clinician.",
+      "adaptation": "NHS arm and elbow page: 'you've injured your arm and you heard a snapping noise or your arm has changed shape'; the Leicestershire Partnership NHS Trust elbow leaflet adds 'a visible deformity of the elbow'. Draft, requires clinician review. Applied to the forearm from the arm-pain and elbow sources; the Leicestershire leaflet for the elbow is the nearest published source, flagged for the clinician.",
       "clarification": "Compare with the other arm. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
         true
@@ -117,7 +117,7 @@
       "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Go to an urgent treatment centre or A&E",
-      "adaptation": "NHS urgent treatment centre or A&E sign: 'you have severe pain in your forearm and it's difficult to move'. Draft, requires clinician review.",
+      "adaptation": "NHS arm and elbow page, urgent treatment centre or A&E sign: 'you have severe pain in your arm and it's difficult to move'. Applied to the forearm here; no forearm page exists. Draft, requires clinician review.",
       "clarification": "Answer Yes only if both apply. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
         true
@@ -132,7 +132,7 @@
       "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Go to an urgent treatment centre or A&E",
-      "adaptation": "NHS: 'your forearm tingles or feels numb'; the Leicestershire leaflet adds 'a sudden loss of power or sensation affecting the arm'. Draft, requires clinician review.",
+      "adaptation": "NHS arm and elbow page: 'your arm tingles or feels numb'; the Leicestershire elbow leaflet adds 'a sudden loss of power or sensation affecting the arm'. Both apply to the forearm here; no forearm page exists. Draft, requires clinician review.",
       "clarification": "Answer Yes for any tingling, numbness or sudden weakness. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
         true
@@ -168,7 +168,7 @@
       "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Urgent advice: Get help from NHS 111",
-      "adaptation": "NHS 111 sign: arm 'is swollen and you have a very high temperature, or feel hot, cold or shivery'; the Leicestershire leaflet (A&E) lists 'a significant swelling, redness or heat around the forearm with a fever'. Draft, requires clinician review.",
+      "adaptation": "NHS 111 sign: arm 'is swollen and you have a very high temperature, or feel hot, cold or shivery'; the Leicestershire elbow leaflet (A&E) lists 'a significant swelling, redness or heat around the elbow with a fever'. Both apply to the forearm here; no forearm page exists. Draft, requires clinician review.",
       "clarification": "Answer Yes only if both apply. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
         true
@@ -204,7 +204,7 @@
       "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
       "label": "draft, awaiting clinician review",
       "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
-      "adaptation": "Leicestershire leaflet: urgent GP or 111 for 'new, unexplained forearm pain with a history of' cancer, HIV, TB or inflammatory arthritis. Draft, requires clinician review. Applied to the forearm from the arm-pain and elbow sources; the Leicestershire leaflet for the elbow is the nearest published source, flagged for the clinician.",
+      "adaptation": "Leicestershire elbow leaflet: urgent GP or 111 for 'new, unexplained elbow pain with a history of any of the following' cancer, HIV, TB or inflammatory arthritis. Draft, requires clinician review. Applied to the forearm from the arm-pain and elbow sources; the Leicestershire leaflet for the elbow is the nearest published source, flagged for the clinician.",
       "clarification": "Answer Yes if a doctor has ever told you that you had any of these. If you cannot tell, choose Not sure.",
       "dangerAnswers": []
     },
@@ -236,7 +236,7 @@
       "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Context",
-      "adaptation": "Context only: the NHS pages give no forearm pain-level cutoff apart from 'severe and difficult to move', so the score carries no points.",
+      "adaptation": "Context only: the NHS pages give no forearm pain-level cutoff apart from 'you have severe pain in your arm and it's difficult to move', so the score carries no points.",
       "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
       "dangerAnswers": []
     },

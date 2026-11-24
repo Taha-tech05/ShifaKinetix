@@ -64,7 +64,7 @@
       },
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Replaces the separate injury and sudden yes/no questions; filled from the basics answer when it was given. Draft adaptation, requires clinician review.",
       "clarification": "Choose the option closest to how it began. If you cannot tell, choose Not sure.",
       "dangerAnswers": []
@@ -77,7 +77,7 @@
       "required": true,
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Draft screening adaptation; referral policy requires clinician review.",
       "clarification": "This asks whether the arm cannot move at all, not whether moving it hurts. Do not try a painful movement to answer. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
@@ -103,7 +103,7 @@
       "deniedValue": false,
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Asked after an injury or a sudden start. Draft adaptation, requires clinician review.",
       "clarification": "Look at both shoulders. A bump, a dip or an arm hanging differently counts. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
@@ -118,7 +118,7 @@
       "required": true,
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Opening question for the nerve and circulation topic. A No counts as No for its detail questions. Draft adaptation, requires clinician review.",
       "clarification": "If you are not sure, choose Not sure and we will ask about each feeling separately.",
       "dangerAnswers": []
@@ -139,7 +139,7 @@
       "deniedValue": false,
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Draft screening adaptation; referral policy requires clinician review.",
       "clarification": "This is about losing feeling, for example not feeling a light touch. Weakness is not the same. Do not test yourself. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
@@ -176,7 +176,7 @@
       ],
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Graded answer; only pins and needles that do not go away is an urgent sign. Draft adaptation, requires clinician review.",
       "clarification": "Pins and needles that keep going or never fully settle count as not going away. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
@@ -218,7 +218,7 @@
       ],
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Draft screening adaptation; referral policy requires clinician review.",
       "clarification": "Compare it with your other arm. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
@@ -233,7 +233,7 @@
       "required": true,
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Opening question for the swelling and infection topic. A No counts as No for its detail questions. Draft adaptation, requires clinician review.",
       "clarification": "If you are not sure, choose Not sure and we will ask about each one separately.",
       "dangerAnswers": []
@@ -268,7 +268,7 @@
       ],
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Graded answer; only bad swelling is an urgent sign. Draft adaptation, requires clinician review.",
       "clarification": "Badly swollen means clearly bigger than the other side. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
@@ -333,7 +333,7 @@
       "deniedValue": false,
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Draft screening adaptation; referral policy requires clinician review.",
       "clarification": "Feverish means hot and shivery, or a high temperature. If you cannot tell, choose Not sure.",
       "dangerAnswers": []
@@ -346,7 +346,7 @@
       "required": true,
       "source": "https://www.leicspart.nhs.uk/msk-physiotherapy-resources-getting-started/upper-limb/shoulder/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "When to seek medical attention",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
       "adaptation": "Opening question for the general health topic. A No counts as No for its detail questions. Draft adaptation, requires clinician review.",
       "clarification": "If you are not sure, choose Not sure and we will ask about each one separately.",
       "dangerAnswers": []
@@ -367,7 +367,7 @@
       "deniedValue": false,
       "source": "https://www.leicspart.nhs.uk/msk-physiotherapy-resources-getting-started/upper-limb/shoulder/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "When to seek medical attention",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
       "adaptation": "Draft screening adaptation; referral policy requires clinician review.",
       "clarification": "Unexplained means you do not know why it happened. If you cannot tell, choose Not sure.",
       "dangerAnswers": []
@@ -388,7 +388,7 @@
       "deniedValue": false,
       "source": "https://www.leicspart.nhs.uk/msk-physiotherapy-resources-getting-started/upper-limb/shoulder/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "When to seek medical attention",
+      "sourceSection": "When should I seek urgent medical advice? (contact your GP or call 111 urgently)",
       "adaptation": "Draft screening adaptation; referral policy requires clinician review.",
       "clarification": "Answer Yes if you have had cancer at any time. If you cannot tell, choose Not sure.",
       "dangerAnswers": []
@@ -407,7 +407,7 @@
       },
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Replaces the yes/no 'very severe' question with a graded score; filled from the basics pain score when it was given. Thresholds are draft software weighting, not validated cutoffs.",
       "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
       "dangerAnswers": []
@@ -428,7 +428,7 @@
       "deniedValue": false,
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
       "adaptation": "Asked when the pain score is 6 or more, or unknown. Draft adaptation, requires clinician review.",
       "clarification": "Answer Yes only if both shoulders have severe pain. If you cannot tell, choose Not sure.",
       "dangerAnswers": []
@@ -444,7 +444,7 @@
       "unit": "days",
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Context",
       "adaptation": "Context capture only; no diagnostic threshold. Not asked by the safety check.",
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
@@ -471,7 +471,7 @@
       ],
       "source": "https://www.nhs.uk/symptoms/shoulder-pain/",
       "label": "draft, awaiting clinician review",
-      "sourceSection": "Urgent advice / symptom history",
+      "sourceSection": "Context",
       "adaptation": "Context capture only; no diagnostic threshold. Not asked by the safety check; the body selection already gives the side.",
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []

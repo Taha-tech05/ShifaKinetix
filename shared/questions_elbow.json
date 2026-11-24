@@ -270,7 +270,7 @@
       "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Context",
-      "adaptation": "Context only: the NHS pages give no elbow pain-level cutoff apart from 'severe and difficult to move', so the score carries no points.",
+      "adaptation": "Context only: the NHS pages give no elbow pain-level cutoff apart from 'you have severe pain in your arm and it's difficult to move', so the score carries no points.",
       "clarification": "0 means no pain and 10 the worst pain you can imagine. If you cannot tell, choose Not sure.",
       "dangerAnswers": []
     },
