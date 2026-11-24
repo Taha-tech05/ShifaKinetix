@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import kneeCases from '../../shared/gate_test_cases_knee.json';
 import { IntakeStore, REGION_NOT_SYNCABLE_MESSAGE, SqlDatabase, SYNCABLE_REGIONS, UNRECOGNISED_REGION_MESSAGE } from '../src/storage/intakeStore';
-import { SafetyAnswer as Answer, GateOutput } from '../src/gate/evaluate';
+import { SafetyAnswer as Answer, BANKS, CONTENT_VERSION, GateOutput } from '../src/gate/evaluate';
 import { lowRiskAnswers } from '../__tests__/support/safetyAnswers';
 import { SafetySession } from '../src/gate/safetySession';
 import { useSession } from '../src/store/session';
@@ -232,4 +232,73 @@ test('a shoulder intake still uploads as before', async () => {
   const result = await store.syncOrdered('s', 'who', send);
   expect(result.remaining).toBe(0);
   expect(send).toHaveBeenCalled();
+});
+
+// ---------------------------------------------------------------- each region has its own cached content and version
+
+const versionRow = (id: string) => (db.prepare('SELECT content_version FROM intake_sessions WHERE id = ?').get(id) as { content_version: string }).content_version;
+
+test('the cache holds one verified row per bank, and each region reads its own', async () => {
+  const rows = db.prepare('SELECT version FROM intake_content').all() as { version: string }[];
+  expect(new Set(rows.map((r) => r.version))).toEqual(new Set([CONTENT_VERSION, ...Object.values(BANKS).map((b) => b.contentVersion)]));
+  for (const region of Object.keys(BANKS)) {
+    const questions = await store.cachedQuestions(region);
+    expect(questions.map((q) => q.questionId)).toEqual(BANKS[region].questions.map((q) => q.questionId));
+  }
+  expect((await store.cachedQuestions()).map((q) => q.questionId)).toEqual(BANKS.shoulder.questions.map((q) => q.questionId));
+});
+
+test('a region with no bank has no cached questions', async () => {
+  await expect(store.cachedQuestions('hand')).rejects.toThrow('No safety questions for this region');
+});
+
+test('altered cached content of a region is refused, and only that region is affected', async () => {
+  db.prepare('UPDATE intake_content SET questions_json = ? WHERE version = ?').run('{"questions":[]}', BANKS.knee.contentVersion);
+  await expect(store.cachedQuestions('knee')).rejects.toThrow('Safety content is unavailable');
+  await expect(store.cachedQuestions('lumbar')).resolves.toBeDefined();
+  await store.createIntake('k', 'knee');
+  await expect(store.savedGate('k')).rejects.toThrow('Safety content is unavailable');   // a knee intake is not judged on tampered content
+  for (const a of lowRiskAnswers()) await store.saveAnswer('i', a);
+  expect((await store.savedGate('i')).verdict).toBe('SAFE');                              // the shoulder is untouched
+});
+
+test('a new intake is stamped with the content version of its own region', async () => {
+  await store.createIntake('k', 'knee');
+  await store.createIntake('l', 'lumbar');
+  await store.createIntake('s', 'shoulder');
+  await store.createIntake('old');
+  expect(versionRow('k')).toBe(BANKS.knee.contentVersion);
+  expect(versionRow('l')).toBe(BANKS.lumbar.contentVersion);
+  expect(versionRow('s')).toBe(CONTENT_VERSION);
+  expect(versionRow('old')).toBe(CONTENT_VERSION);
+});
+
+test('an intake whose stored version is not the current one of its own region is not judged (old content is never resumed)', async () => {
+  await store.createIntake('k', 'knee');
+  db.prepare('UPDATE intake_sessions SET content_version = ? WHERE id = ?').run('knee-0', 'k');
+  await expect(store.answers('k')).rejects.toThrow('Start a new intake');
+  await expect(store.saveAnswer('k', kneeSafe()[0])).rejects.toThrow('Start a new intake');
+  db.prepare('UPDATE intake_sessions SET content_version = ? WHERE id = ?').run(CONTENT_VERSION, 'k');   // the shoulder's version on a knee intake
+  await expect(store.answers('k')).rejects.toThrow('Start a new intake');
+});
+
+test('the latest intake can be a non-shoulder one, and an old-version intake is skipped', async () => {
+  await store.createIntake('older', 'shoulder');
+  await store.createIntake('newest', 'knee');
+  expect(await store.latestIntake()).toBe('newest');
+  db.prepare('UPDATE intake_sessions SET content_version = ? WHERE id = ?').run('knee-0', 'newest');
+  expect(await store.latestIntake()).toBe('older');   // the newest VALID one: 'newest' is skipped, 'i' (made first) is older
+});
+
+test('queued events of a knee intake carry the knee content version', async () => {
+  await store.createIntake('k', 'knee');
+  for (const a of kneeSafe().slice(0, 3)) await store.saveAnswer('k', a);
+  const versions = (await store.pending('k')).map((item) => JSON.parse(item.payload).contentVersion);
+  expect(versions.length).toBeGreaterThan(0);
+  expect(new Set(versions)).toEqual(new Set([BANKS.knee.contentVersion]));
+});
+
+test('a shoulder intake still queues events with the shoulder content version', async () => {
+  for (const a of lowRiskAnswers().slice(0, 2)) await store.saveAnswer('i', a);
+  expect(new Set((await store.pending('i')).map((item) => JSON.parse(item.payload).contentVersion))).toEqual(new Set([CONTENT_VERSION]));
 });
