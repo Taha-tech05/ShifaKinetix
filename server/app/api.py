@@ -1,7 +1,7 @@
 """HTTP API. Demo only, not for real patients. Contracts are documented in docs/server-api.md.
 
 Rules enforced here, on the server, whatever the client says:
-- every request except /health and dev login needs a bearer token;
+- every request except /health, dev login, register and login needs a bearer token;
 - a patient can only reach their own intakes;
 - the gate is recomputed from stored answers before anything else runs;
 - narrowing, ranking and the write-up run only when that gate is SAFE;
@@ -18,7 +18,7 @@ from fastapi import Body, Depends, FastAPI, Header, HTTPException
 from sqlalchemy import Engine
 from sqlalchemy.exc import IntegrityError
 
-from app import chat_api, checkin, db, evidence, matcher_api, store
+from app import accounts_api, chat_api, checkin, db, evidence, matcher_api, store
 from app.gate import CONTENT_VERSION, is_valid_answer
 from app.narrowing import narrow
 from app.rag import retrieval
@@ -277,6 +277,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     chat_api.add_routes(app, engine, patient=patient, doctor=doctor, current_user=current_user,
                         readable_intake=readable_intake, error=error)
     matcher_api.add_routes(app, engine, patient=patient, error=error)
+    accounts_api.add_routes(app, engine, error=error)
     checkin.add_routes(app, engine, patient=patient, current_user=current_user,
                        readable_intake=readable_intake, error=error)
     return app

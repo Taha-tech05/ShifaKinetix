@@ -54,6 +54,17 @@ sessions = Table(
     Column("expires_at", DateTime(timezone=True), nullable=False),
 )
 
+# Email and password sign-in. The password is never stored, only a salted scrypt hash (app/accounts.py).
+credentials = Table(
+    "credentials", metadata,
+    Column("user_id", String(100), ForeignKey("users.id"), primary_key=True),
+    Column("email", String(254), nullable=False, unique=True),  # stored lower-case
+    Column("password_hash", String(300), nullable=False),
+    Column("failed_attempts", Integer, nullable=False, default=0, server_default="0"),
+    Column("locked_until", DateTime(timezone=True), nullable=True),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
 intakes = Table(
     "intakes", metadata,
     Column("id", String(200), primary_key=True),
