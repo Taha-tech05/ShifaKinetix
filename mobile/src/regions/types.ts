@@ -3,8 +3,15 @@ export type Side = 'right' | 'left';
 /** Which body model the patient chose at the start of the symptom flow. Only the model changes, never the questions or the gate. */
 export type BodySex = 'male' | 'female';
 
-/** Where on the shoulder the tap landed, relative to the shoulder joint (see subregion.ts). */
-export type SubRegionId = 'top' | 'front' | 'back' | 'side' | 'scapular';
+/** The five sub-regions of the shoulder, relative to the shoulder joint (see subregion.ts). */
+export type ShoulderSubRegionId = 'top' | 'front' | 'back' | 'side' | 'scapular';
+
+/**
+ * Where in a region the tap landed. The ids of each region come from its map (src/regions/data/regions_<region>.json; the shoulder's from
+ * shared/regions_shoulder.json): for the knee, ankle and lower back they are the pain-zone ids of shared/pain_zones_*.json without the
+ * region prefix, for the other regions generic axes (front, back, inner, outer, top, bottom; left and right for midline regions).
+ */
+export type SubRegionId = string;
 
 /** Which layer of the body the viewer shows and picks from. There is no skin layer. */
 export type BodyLayer = 'muscle' | 'bone';
@@ -32,7 +39,7 @@ export interface HitStructure {
 
 /** What the body viewer (3D, figure or list) returns through onSelect. */
 export interface BodySelection {
-  /** Side-level region, "shoulder_right" or "shoulder_left". */
+  /** Side-level region id: "shoulder_right", "knee_left", or a midline region without a side ("lumbar", "neck"). */
   regionId: string;
   subRegionId: SubRegionId;
   /** Tapped point in model space (metres, body 1.7 high). Approximate when the figure or list was used. */

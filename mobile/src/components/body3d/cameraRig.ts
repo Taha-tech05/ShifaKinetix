@@ -8,7 +8,9 @@
 // The camera orbits a target point. Yaw 0 looks from +z (the front of the body) towards -z; positive yaw moves the camera
 // towards +x (the patient's left).
 import type { Vec3 } from '../../movement/rig';
-import { jointsFor } from '../../regions/subregion';
+import { anchorFor } from '../../regions/subregion';
+import { isGeometryKey, geometryOf } from '../../regions/geometry';
+import type { RegionKey } from '../../regions/registry';
 
 /** Camera preset in a movement's data: where the camera is, what it looks at, the field of view and the zoom. */
 export interface CameraPreset {
@@ -67,16 +69,29 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const mirrorX = (v: Vec3): Vec3 => [-v[0], v[1], v[2]];
 
 /**
- * SHOULDER-SPECIFIC DATA (kept on purpose): the presets in movements_shoulder.json and the male/female shift below are both anchored on the
- * shoulder joint height (regions/subregion.ts JOINTS). A region added to the registry needs its own presets and joint anchor before it is enabled.
- * The preset for a body. Presets are written for the male model; the female model's shoulders sit lower, so the camera moves down by the
- * same amount (the difference of the two shoulder joint heights). Automatic focus on highlighted muscles measures the real mesh and needs no shift.
+ * The preset for a body. Presets are written for the male model; a female body sits lower, so the camera moves down by the difference of the
+ * two bodies' joint anchors of the region the preset belongs to (default: the shoulder, the humeral head, as before). Every region has its own
+ * anchor per sex (regions/geometry.json), so a preset written for the knee moves by the knee's difference, not the shoulder's.
+ * Automatic focus on highlighted muscles measures the real mesh and needs no shift.
  */
-export function presetForBody(p: CameraPreset, side: 'right' | 'left', sex: 'male' | 'female' = 'male'): CameraPreset {
+export function presetForBody(p: CameraPreset, side: 'right' | 'left', sex: 'male' | 'female' = 'male', region: RegionKey = 'shoulder'): CameraPreset {
   const s = presetForSide(p, side);
   if (sex === 'male') return s;
-  const dy = jointsFor('female').right.y - jointsFor('male').right.y;
+  const dy = anchorFor(region, 'right', 'female').y - anchorFor(region, 'right', 'male').y;
   return { ...s, position: [s.position[0], s.position[1] + dy, s.position[2]], target: [s.target[0], s.target[1] + dy, s.target[2]] };
+}
+
+/**
+ * The starting camera for a region's own view (right side, or the centre line for a midline region), per body. Built from the measured joint
+ * anchor of that body (regions/geometry.json), so it needs no shift. Not used for the shoulder (its presets are in movements_shoulder.json).
+ * Draft: offsets are software policy / to confirm.
+ */
+export function regionCameraPreset(region: RegionKey, side: 'right' | 'left', sex: 'male' | 'female' = 'male'): CameraPreset | null {
+  if (!isGeometryKey(region)) return null;
+  const g = geometryOf(region);
+  const c = g.camera[sex];
+  const right: CameraPreset = { position: [...c.position], target: [...c.target], fov: c.fov, zoom: c.zoom };
+  return g.sided ? presetForSide(right, side) : right;
 }
 
 /** The preset for the left side is the right-side preset mirrored in x. */

@@ -23,7 +23,7 @@ import { useKeyboardHeight } from '../chat/live/useKeyboardHeight';
 import { highlightNamesFor } from '../regions/regionMap';
 import { outOfScopeMessage } from '../regions/messages';
 import { RegionReviewNotice } from '../regions/RegionReviewNotice';
-import { regionLabel, selectionKey } from '../regions/shoulder';
+import { regionLabel, selectionKey } from '../regions/labels';
 import type { BodyLayer } from '../regions/types';
 import { useChrome } from '../store/chrome';
 import { useSession } from '../store/session';

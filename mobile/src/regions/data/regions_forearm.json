@@ -1,0 +1,934 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Built by mobile/scripts/build-region-maps.mjs from scripts/region-defs.mjs with name rules only (no geometry). Keys on mesh and structure, never on the pack layer. A structure can belong to several sub-regions. Structures with no sub-region are in \"unmapped\", never dropped. Urdu and Roman Urdu labels need a native speaker's review.",
+ "source": "name rules in mobile/scripts/region-defs.mjs; Z-Anatomy \"Myology\" structure names (see docs/3d-model.md)",
+ "generatedFrom": "mobile/assets/models/pack/body-lite.json and body-lite-female.json (the build fails if they disagree)",
+ "region": "forearm",
+ "sided": true,
+ "packRegions": [
+  "forearm_wrist"
+ ],
+ "subRegions": [
+  {
+   "id": "front",
+   "labels": {
+    "en": "front",
+    "ur": "سامنے",
+    "roman": "samne"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "back",
+   "labels": {
+    "en": "back",
+    "ur": "پیچھے",
+    "roman": "peeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "inner",
+   "labels": {
+    "en": "inner side",
+    "ur": "اندرونی طرف",
+    "roman": "andar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "outer",
+   "labels": {
+    "en": "outer side",
+    "ur": "بیرونی طرف",
+    "roman": "bahar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "top",
+   "labels": {
+    "en": "top",
+    "ur": "اوپر",
+    "roman": "upar"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "bottom",
+   "labels": {
+    "en": "bottom",
+    "ur": "نیچے",
+    "roman": "neeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "forearm_right",
+   "side": "right",
+   "labels": {
+    "en": "Right forearm",
+    "ur": "دایاں بازو کا نچلا حصہ",
+    "roman": "Dayan bazu ka nichla hissa"
+   },
+   "subRegions": {
+    "front": [
+     "deep_head_of_flexor_pollicis_brevis_right",
+     "flexor_digitorum_brevis_right",
+     "flexor_digitorum_longus_right",
+     "flexor_digitorum_profundus_right",
+     "flexor_digitorum_superficialis_right",
+     "flexor_pollicis_longus_right",
+     "interosseus_membrane_of_forearm_right",
+     "pronator_quadratus_right",
+     "radial_head_of_flexor_digitorum_superficialis_right",
+     "radius_right",
+     "superficial_head_of_flexor_pollicis_brevis_right",
+     "superficial_head_of_pronator_teres_muscle_right"
+    ],
+    "back": [
+     "extensor_digitorum_right",
+     "extensor_digitorum_brevis_right",
+     "extensor_digitorum_longus_right",
+     "extensor_pollicis_brevis_right",
+     "extensor_pollicis_longus_right",
+     "interosseus_membrane_of_forearm_right",
+     "radius_right",
+     "supinator_right",
+     "ulna_right"
+    ],
+    "inner": [
+     "ulna_right"
+    ],
+    "outer": [
+     "brachioradialis_muscle_right",
+     "radius_right"
+    ],
+    "top": [],
+    "bottom": [
+     "articular_disc_of_distal_radio_ulnar_joint_right"
+    ]
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "forearm_left",
+   "side": "left",
+   "labels": {
+    "en": "Left forearm",
+    "ur": "بایاں بازو کا نچلا حصہ",
+    "roman": "Bayan bazu ka nichla hissa"
+   },
+   "subRegions": {
+    "front": [
+     "deep_head_of_flexor_pollicis_brevis_left",
+     "flexor_digitorum_brevis_left",
+     "flexor_digitorum_longus_left",
+     "flexor_digitorum_profundus_left",
+     "flexor_digitorum_superficialis_left",
+     "flexor_pollicis_longus_left",
+     "interosseus_membrane_of_forearm_left",
+     "pronator_quadratus_left",
+     "radial_head_of_flexor_digitorum_superficialis_left",
+     "radius_left",
+     "superficial_head_of_flexor_pollicis_brevis_left",
+     "superficial_head_of_pronator_teres_muscle_left"
+    ],
+    "back": [
+     "extensor_digitorum_left",
+     "extensor_digitorum_brevis_left",
+     "extensor_digitorum_longus_left",
+     "extensor_pollicis_brevis_left",
+     "extensor_pollicis_longus_left",
+     "interosseus_membrane_of_forearm_left",
+     "radius_left",
+     "supinator_left",
+     "ulna_left"
+    ],
+    "inner": [
+     "ulna_left"
+    ],
+    "outer": [
+     "brachioradialis_muscle_left",
+     "radius_left"
+    ],
+    "top": [],
+    "bottom": [
+     "articular_disc_of_distal_radio_ulnar_joint_left"
+    ]
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "structures": {
+  "articular_disc_of_distal_radio_ulnar_joint_left": {
+   "label": "Articular Disc Of Distal Radio Ulnar Joint (Left)",
+   "name": "Articular Disc Of Distal Radio Ulnar Joint",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom"
+   ],
+   "rules": [
+    "distal-radioulnar-disc"
+   ],
+   "meshNames": [
+    "Articular_disc_of_distal_radio_ulnar_jointl_Plane349"
+   ],
+   "source": "name rule distal-radioulnar-disc: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "articular_disc_of_distal_radio_ulnar_joint_right": {
+   "label": "Articular Disc Of Distal Radio Ulnar Joint (Right)",
+   "name": "Articular Disc Of Distal Radio Ulnar Joint",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "bottom"
+   ],
+   "rules": [
+    "distal-radioulnar-disc"
+   ],
+   "meshNames": [
+    "Articular_disc_of_distal_radio_ulnar_jointr_Plane349"
+   ],
+   "source": "name rule distal-radioulnar-disc: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "brachioradialis_muscle_left": {
+   "label": "Brachioradialis Muscle (Left)",
+   "name": "Brachioradialis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "brachioradialis"
+   ],
+   "meshNames": [
+    "Brachioradialis_musclel_Generated_Mesh_From_X3D1000_1",
+    "Brachioradialis_musclel_Generated_Mesh_From_X3D1000_2"
+   ],
+   "source": "name rule brachioradialis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "brachioradialis_muscle_right": {
+   "label": "Brachioradialis Muscle (Right)",
+   "name": "Brachioradialis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "brachioradialis"
+   ],
+   "meshNames": [
+    "Brachioradialis_muscler_Generated_Mesh_From_X3D1000_1",
+    "Brachioradialis_muscler_Generated_Mesh_From_X3D1000_2"
+   ],
+   "source": "name rule brachioradialis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "deep_head_of_flexor_pollicis_brevis_left": {
+   "label": "Deep Head Of Flexor Pollicis Brevis (Left)",
+   "name": "Deep Head Of Flexor Pollicis Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Deep_head_of_flexor_pollicis_brevisl_Generated_Mesh_From_X3D990_1",
+    "Deep_head_of_flexor_pollicis_brevisl_Generated_Mesh_From_X3D990_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "deep_head_of_flexor_pollicis_brevis_right": {
+   "label": "Deep Head Of Flexor Pollicis Brevis (Right)",
+   "name": "Deep Head Of Flexor Pollicis Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Deep_head_of_flexor_pollicis_brevisr_Generated_Mesh_From_X3D990_1",
+    "Deep_head_of_flexor_pollicis_brevisr_Generated_Mesh_From_X3D990_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_left": {
+   "label": "Extensor Digitorum (Left)",
+   "name": "Extensor Digitorum",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_digitoruml_Generated_Mesh_From_X3D971_1",
+    "Extensor_digitoruml_Generated_Mesh_From_X3D971_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_right": {
+   "label": "Extensor Digitorum (Right)",
+   "name": "Extensor Digitorum",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_digitorumr_Generated_Mesh_From_X3D971_1",
+    "Extensor_digitorumr_Generated_Mesh_From_X3D971_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_brevis_left": {
+   "label": "Extensor Digitorum Brevis (Left)",
+   "name": "Extensor Digitorum Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_digitorum_brevisl_Generated_Mesh_From_X3D973_1",
+    "Extensor_digitorum_brevisl_Generated_Mesh_From_X3D973_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_brevis_right": {
+   "label": "Extensor Digitorum Brevis (Right)",
+   "name": "Extensor Digitorum Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_digitorum_brevisr_Generated_Mesh_From_X3D973_1",
+    "Extensor_digitorum_brevisr_Generated_Mesh_From_X3D973_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_longus_left": {
+   "label": "Extensor Digitorum Longus (Left)",
+   "name": "Extensor Digitorum Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_digitorum_longusl_Generated_Mesh_From_X3D972_1",
+    "Extensor_digitorum_longusl_Generated_Mesh_From_X3D972_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_longus_right": {
+   "label": "Extensor Digitorum Longus (Right)",
+   "name": "Extensor Digitorum Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_digitorum_longusr_Generated_Mesh_From_X3D972_1",
+    "Extensor_digitorum_longusr_Generated_Mesh_From_X3D972_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_pollicis_brevis_left": {
+   "label": "Extensor Pollicis Brevis (Left)",
+   "name": "Extensor Pollicis Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_pollicis_brevisl_Generated_Mesh_From_X3D964_1",
+    "Extensor_pollicis_brevisl_Generated_Mesh_From_X3D964_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_pollicis_brevis_right": {
+   "label": "Extensor Pollicis Brevis (Right)",
+   "name": "Extensor Pollicis Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_pollicis_brevisr_Generated_Mesh_From_X3D964_1",
+    "Extensor_pollicis_brevisr_Generated_Mesh_From_X3D964_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_pollicis_longus_left": {
+   "label": "Extensor Pollicis Longus (Left)",
+   "name": "Extensor Pollicis Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_pollicis_longusl_Generated_Mesh_From_X3D963_1",
+    "Extensor_pollicis_longusl_Generated_Mesh_From_X3D963_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_pollicis_longus_right": {
+   "label": "Extensor Pollicis Longus (Right)",
+   "name": "Extensor Pollicis Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_pollicis_longusr_Generated_Mesh_From_X3D963_1",
+    "Extensor_pollicis_longusr_Generated_Mesh_From_X3D963_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_brevis_left": {
+   "label": "Flexor Digitorum Brevis (Left)",
+   "name": "Flexor Digitorum Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_brevisl_Generated_Mesh_From_X3D504_2",
+    "Flexor_digitorum_brevisl_Generated_Mesh_From_X3D504_1"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_brevis_right": {
+   "label": "Flexor Digitorum Brevis (Right)",
+   "name": "Flexor Digitorum Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_brevisr_Generated_Mesh_From_X3D504_2",
+    "Flexor_digitorum_brevisr_Generated_Mesh_From_X3D504_1"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_longus_left": {
+   "label": "Flexor Digitorum Longus (Left)",
+   "name": "Flexor Digitorum Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_longusl_Generated_Mesh_From_X3D502_1",
+    "Flexor_digitorum_longusl_Generated_Mesh_From_X3D502_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_longus_right": {
+   "label": "Flexor Digitorum Longus (Right)",
+   "name": "Flexor Digitorum Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_longusr_Generated_Mesh_From_X3D502_1",
+    "Flexor_digitorum_longusr_Generated_Mesh_From_X3D502_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_profundus_left": {
+   "label": "Flexor Digitorum Profundus (Left)",
+   "name": "Flexor Digitorum Profundus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_profundusl_Generated_Mesh_From_X3D500_1",
+    "Flexor_digitorum_profundusl_Generated_Mesh_From_X3D500_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_profundus_right": {
+   "label": "Flexor Digitorum Profundus (Right)",
+   "name": "Flexor Digitorum Profundus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_profundusr_Generated_Mesh_From_X3D500_1",
+    "Flexor_digitorum_profundusr_Generated_Mesh_From_X3D500_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_superficialis_left": {
+   "label": "Flexor Digitorum Superficialis (Left)",
+   "name": "Flexor Digitorum Superficialis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_superficialisl_Generated_Mesh_From_X3D498_1",
+    "Flexor_digitorum_superficialisl_Generated_Mesh_From_X3D498_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_superficialis_right": {
+   "label": "Flexor Digitorum Superficialis (Right)",
+   "name": "Flexor Digitorum Superficialis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_superficialisr_Generated_Mesh_From_X3D498_1",
+    "Flexor_digitorum_superficialisr_Generated_Mesh_From_X3D498_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_pollicis_longus_left": {
+   "label": "Flexor Pollicis Longus (Left)",
+   "name": "Flexor Pollicis Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_pollicis_longusl_Generated_Mesh_From_X3D494_1",
+    "Flexor_pollicis_longusl_Generated_Mesh_From_X3D494_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_pollicis_longus_right": {
+   "label": "Flexor Pollicis Longus (Right)",
+   "name": "Flexor Pollicis Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_pollicis_longusr_Generated_Mesh_From_X3D494_1",
+    "Flexor_pollicis_longusr_Generated_Mesh_From_X3D494_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "interosseus_membrane_of_forearm_left": {
+   "label": "Interosseus Membrane Of Forearm (Left)",
+   "name": "Interosseus Membrane Of Forearm",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "interosseus-membrane"
+   ],
+   "meshNames": [
+    "Interosseus_membrane_of_forearml_Generated_Mesh_From_X3D452"
+   ],
+   "source": "name rule interosseus-membrane: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "interosseus_membrane_of_forearm_right": {
+   "label": "Interosseus Membrane Of Forearm (Right)",
+   "name": "Interosseus Membrane Of Forearm",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "interosseus-membrane"
+   ],
+   "meshNames": [
+    "Interosseus_membrane_of_forearmr_Generated_Mesh_From_X3D452"
+   ],
+   "source": "name rule interosseus-membrane: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pronator_quadratus_left": {
+   "label": "Pronator Quadratus (Left)",
+   "name": "Pronator Quadratus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Pronator_quadratusl_Generated_Mesh_From_X3D284_1",
+    "Pronator_quadratusl_Generated_Mesh_From_X3D284_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pronator_quadratus_right": {
+   "label": "Pronator Quadratus (Right)",
+   "name": "Pronator Quadratus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Pronator_quadratusr_Generated_Mesh_From_X3D284_1",
+    "Pronator_quadratusr_Generated_Mesh_From_X3D284_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "radial_head_of_flexor_digitorum_superficialis_left": {
+   "label": "Radial Head Of Flexor Digitorum Superficialis (Left)",
+   "name": "Radial Head Of Flexor Digitorum Superficialis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Radial_head_of_flexor_digitorum_superficialisl_Generated_Mesh_From_X3D251_1",
+    "Radial_head_of_flexor_digitorum_superficialisl_Generated_Mesh_From_X3D251_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "radial_head_of_flexor_digitorum_superficialis_right": {
+   "label": "Radial Head Of Flexor Digitorum Superficialis (Right)",
+   "name": "Radial Head Of Flexor Digitorum Superficialis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Radial_head_of_flexor_digitorum_superficialisr_Generated_Mesh_From_X3D251_1",
+    "Radial_head_of_flexor_digitorum_superficialisr_Generated_Mesh_From_X3D251_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "radius_left": {
+   "label": "Radius (Left)",
+   "name": "Radius",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "outer",
+    "front",
+    "back"
+   ],
+   "rules": [
+    "radius"
+   ],
+   "meshNames": [
+    "Radiusl_Generated_Mesh_From_X3D744_1",
+    "Radiusl_Generated_Mesh_From_X3D744_2"
+   ],
+   "source": "name rule radius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "radius_right": {
+   "label": "Radius (Right)",
+   "name": "Radius",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "outer",
+    "front",
+    "back"
+   ],
+   "rules": [
+    "radius"
+   ],
+   "meshNames": [
+    "Radiusr_Cone014_1",
+    "Radiusr_Cone014_2"
+   ],
+   "source": "name rule radius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_head_of_flexor_pollicis_brevis_left": {
+   "label": "Superficial Head Of Flexor Pollicis Brevis (Left)",
+   "name": "Superficial Head Of Flexor Pollicis Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Superficial_head_of_flexor_pollicis_brevisl_Generated_Mesh_From_X3D184_1",
+    "Superficial_head_of_flexor_pollicis_brevisl_Generated_Mesh_From_X3D184_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_head_of_flexor_pollicis_brevis_right": {
+   "label": "Superficial Head Of Flexor Pollicis Brevis (Right)",
+   "name": "Superficial Head Of Flexor Pollicis Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Superficial_head_of_flexor_pollicis_brevisr_Generated_Mesh_From_X3D184_1",
+    "Superficial_head_of_flexor_pollicis_brevisr_Generated_Mesh_From_X3D184_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_head_of_pronator_teres_muscle_left": {
+   "label": "Superficial Head Of Pronator Teres Muscle (Left)",
+   "name": "Superficial Head Of Pronator Teres Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Superficial_head_of_pronator_teres_musclel_Generated_Mesh_From_X3D182_1",
+    "Superficial_head_of_pronator_teres_musclel_Generated_Mesh_From_X3D182_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_head_of_pronator_teres_muscle_right": {
+   "label": "Superficial Head Of Pronator Teres Muscle (Right)",
+   "name": "Superficial Head Of Pronator Teres Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Superficial_head_of_pronator_teres_muscler_Generated_Mesh_From_X3D182_1",
+    "Superficial_head_of_pronator_teres_muscler_Generated_Mesh_From_X3D182_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "supinator_left": {
+   "label": "Supinator (Left)",
+   "name": "Supinator",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Supinatorl_Generated_Mesh_From_X3D172"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "supinator_right": {
+   "label": "Supinator (Right)",
+   "name": "Supinator",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Supinatorr_Generated_Mesh_From_X3D172"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulna_left": {
+   "label": "Ulna (Left)",
+   "name": "Ulna",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "inner",
+    "back"
+   ],
+   "rules": [
+    "ulna"
+   ],
+   "meshNames": [
+    "Ulnal_Generated_Mesh_From_X3D743_1",
+    "Ulnal_Generated_Mesh_From_X3D743_2"
+   ],
+   "source": "name rule ulna: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulna_right": {
+   "label": "Ulna (Right)",
+   "name": "Ulna",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "inner",
+    "back"
+   ],
+   "rules": [
+    "ulna"
+   ],
+   "meshNames": [
+    "Ulnar_Cone007_1",
+    "Ulnar_Cone007_2"
+   ],
+   "source": "name rule ulna: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  }
+ },
+ "unmapped": []
+}

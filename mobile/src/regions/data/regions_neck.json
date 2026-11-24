@@ -1,0 +1,795 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Built by mobile/scripts/build-region-maps.mjs from scripts/region-defs.mjs with name rules only (no geometry). Keys on mesh and structure, never on the pack layer. A structure can belong to several sub-regions. Structures with no sub-region are in \"unmapped\", never dropped. Urdu and Roman Urdu labels need a native speaker's review.",
+ "source": "name rules in mobile/scripts/region-defs.mjs; Z-Anatomy \"Myology\" structure names (see docs/3d-model.md)",
+ "generatedFrom": "mobile/assets/models/pack/body-lite.json and body-lite-female.json (the build fails if they disagree)",
+ "region": "neck",
+ "sided": false,
+ "packRegions": [
+  "neck_cervical"
+ ],
+ "subRegions": [
+  {
+   "id": "front",
+   "labels": {
+    "en": "front",
+    "ur": "سامنے",
+    "roman": "samne"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "back",
+   "labels": {
+    "en": "back",
+    "ur": "پیچھے",
+    "roman": "peeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "left",
+   "labels": {
+    "en": "left side",
+    "ur": "بائیں طرف",
+    "roman": "bayan taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "right",
+   "labels": {
+    "en": "right side",
+    "ur": "دائیں طرف",
+    "roman": "dayan taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "top",
+   "labels": {
+    "en": "top",
+    "ur": "اوپر",
+    "roman": "upar"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "bottom",
+   "labels": {
+    "en": "bottom",
+    "ur": "نیچے",
+    "roman": "neeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "neck",
+   "side": null,
+   "labels": {
+    "en": "Neck",
+    "ur": "گردن",
+    "roman": "Gardan"
+   },
+   "subRegions": {
+    "front": [
+     "geniohyoid_muscle_left",
+     "geniohyoid_muscle_right",
+     "hyoid_bone",
+     "longus_capitis_muscle_left",
+     "longus_capitis_muscle_right",
+     "longus_colli_muscle_left",
+     "longus_colli_muscle_right",
+     "mylohyoid_muscle_left",
+     "mylohyoid_muscle_right",
+     "omohyoid_muscle_left",
+     "omohyoid_muscle_right",
+     "sternocleidomastoid_muscle_left",
+     "sternocleidomastoid_muscle_right",
+     "sternohyoid_muscle_left",
+     "sternohyoid_muscle_right",
+     "sternothyroid_muscle_left",
+     "sternothyroid_muscle_right",
+     "stylohyoid_muscle_left",
+     "stylohyoid_muscle_right",
+     "thyrohyoid_muscle_left",
+     "thyrohyoid_muscle_right",
+     "thyroid_cartilage"
+    ],
+    "back": [
+     "atlas_labels",
+     "axis",
+     "c3",
+     "c5",
+     "c6",
+     "c7",
+     "cervical_vertebra_labels",
+     "levator_scapulae_left",
+     "levator_scapulae_right",
+     "splenius_capitis_muscle_left",
+     "splenius_capitis_muscle_right",
+     "splenius_colli_muscle_left",
+     "splenius_colli_muscle_right"
+    ],
+    "left": [
+     "levator_scapulae_left",
+     "scalene_anterior_muscle_left",
+     "splenius_capitis_muscle_left",
+     "splenius_colli_muscle_left",
+     "sternocleidomastoid_muscle_left"
+    ],
+    "right": [
+     "levator_scapulae_right",
+     "scalene_anterior_muscle_right",
+     "splenius_capitis_muscle_right",
+     "splenius_colli_muscle_right",
+     "sternocleidomastoid_muscle_right"
+    ],
+    "top": [],
+    "bottom": []
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "structures": {
+  "atlas_labels": {
+   "label": "Atlas Labels",
+   "name": "Atlas Labels",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "cervical-vertebrae"
+   ],
+   "meshNames": [
+    "Atlas_Labels_Cone049_1",
+    "Atlas_Labels_Cone049_2"
+   ],
+   "source": "name rule cervical-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "axis": {
+   "label": "Axis",
+   "name": "Axis",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "cervical-vertebrae"
+   ],
+   "meshNames": [
+    "Axis_Cone048_1",
+    "Axis_Cone048_2"
+   ],
+   "source": "name rule cervical-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "c3": {
+   "label": "C3",
+   "name": "C3",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "cervical-vertebrae"
+   ],
+   "meshNames": [
+    "C3_Generated_Mesh_From_X3D011_1",
+    "C3_Generated_Mesh_From_X3D011_2"
+   ],
+   "source": "name rule cervical-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "c5": {
+   "label": "C5",
+   "name": "C5",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "cervical-vertebrae"
+   ],
+   "meshNames": [
+    "C5_Generated_Mesh_From_X3D013_1",
+    "C5_Generated_Mesh_From_X3D013_2"
+   ],
+   "source": "name rule cervical-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "c6": {
+   "label": "C6",
+   "name": "C6",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "cervical-vertebrae"
+   ],
+   "meshNames": [
+    "C6_Generated_Mesh_From_X3D014"
+   ],
+   "source": "name rule cervical-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "c7": {
+   "label": "C7",
+   "name": "C7",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "cervical-vertebrae"
+   ],
+   "meshNames": [
+    "C7_Generated_Mesh_From_X3D015"
+   ],
+   "source": "name rule cervical-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "cervical_vertebra_labels": {
+   "label": "Cervical Vertebra Labels",
+   "name": "Cervical Vertebra Labels",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "cervical-vertebrae"
+   ],
+   "meshNames": [
+    "Cervical_vertebra_Labels001_Cone011",
+    "Cervical_vertebra_Labels_Cone046_1",
+    "Cervical_vertebra_Labels_Cone046_2"
+   ],
+   "source": "name rule cervical-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "geniohyoid_muscle_left": {
+   "label": "Geniohyoid Muscle (Left)",
+   "name": "Geniohyoid Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Geniohyoid_musclel_Generated_Mesh_From_X3D490"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "geniohyoid_muscle_right": {
+   "label": "Geniohyoid Muscle (Right)",
+   "name": "Geniohyoid Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Geniohyoid_muscler_Generated_Mesh_From_X3D490"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "hyoid_bone": {
+   "label": "Hyoid Bone",
+   "name": "Hyoid Bone",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Hyoid_bone_Generated_Mesh_From_X3D640"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "levator_scapulae_left": {
+   "label": "Levator Scapulae (Left)",
+   "name": "Levator Scapulae",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "left"
+   ],
+   "rules": [
+    "posterior-neck"
+   ],
+   "meshNames": [
+    "Levator_scapulael_Generated_Mesh_From_X3D388_1",
+    "Levator_scapulael_Generated_Mesh_From_X3D388_2"
+   ],
+   "source": "name rule posterior-neck: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "levator_scapulae_right": {
+   "label": "Levator Scapulae (Right)",
+   "name": "Levator Scapulae",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "right"
+   ],
+   "rules": [
+    "posterior-neck"
+   ],
+   "meshNames": [
+    "Levator_scapulaer_Generated_Mesh_From_X3D388_1",
+    "Levator_scapulaer_Generated_Mesh_From_X3D388_2"
+   ],
+   "source": "name rule posterior-neck: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "longus_capitis_muscle_left": {
+   "label": "Longus Capitis Muscle (Left)",
+   "name": "Longus Capitis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Longus_capitis_musclel_Generated_Mesh_From_X3D367"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "longus_capitis_muscle_right": {
+   "label": "Longus Capitis Muscle (Right)",
+   "name": "Longus Capitis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Longus_capitis_muscler_Generated_Mesh_From_X3D367"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "longus_colli_muscle_left": {
+   "label": "Longus Colli Muscle (Left)",
+   "name": "Longus Colli Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Longus_colli_musclel_Generated_Mesh_From_X3D365"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "longus_colli_muscle_right": {
+   "label": "Longus Colli Muscle (Right)",
+   "name": "Longus Colli Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Longus_colli_muscler_Generated_Mesh_From_X3D365"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "mylohyoid_muscle_left": {
+   "label": "Mylohyoid Muscle (Left)",
+   "name": "Mylohyoid Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Mylohyoid_musclel_Generated_Mesh_From_X3D339"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "mylohyoid_muscle_right": {
+   "label": "Mylohyoid Muscle (Right)",
+   "name": "Mylohyoid Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Mylohyoid_muscler_Generated_Mesh_From_X3D339"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "omohyoid_muscle_left": {
+   "label": "Omohyoid Muscle (Left)",
+   "name": "Omohyoid Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Omohyoid_musclel_Generated_Mesh_From_X3D319"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "omohyoid_muscle_right": {
+   "label": "Omohyoid Muscle (Right)",
+   "name": "Omohyoid Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Omohyoid_muscler_Generated_Mesh_From_X3D319"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "scalene_anterior_muscle_left": {
+   "label": "Scalene Anterior Muscle (Left)",
+   "name": "Scalene Anterior Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "left"
+   ],
+   "rules": [
+    "scalenes"
+   ],
+   "meshNames": [
+    "Scalene_anterior_musclel_Generated_Mesh_From_X3D237"
+   ],
+   "source": "name rule scalenes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "scalene_anterior_muscle_right": {
+   "label": "Scalene Anterior Muscle (Right)",
+   "name": "Scalene Anterior Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "right"
+   ],
+   "rules": [
+    "scalenes"
+   ],
+   "meshNames": [
+    "Scalene_anterior_muscler_Generated_Mesh_From_X3D237"
+   ],
+   "source": "name rule scalenes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "splenius_capitis_muscle_left": {
+   "label": "Splenius Capitis Muscle (Left)",
+   "name": "Splenius Capitis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "left"
+   ],
+   "rules": [
+    "posterior-neck"
+   ],
+   "meshNames": [
+    "Splenius_capitis_musclel_Generated_Mesh_From_X3D204_1",
+    "Splenius_capitis_musclel_Generated_Mesh_From_X3D204_2"
+   ],
+   "source": "name rule posterior-neck: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "splenius_capitis_muscle_right": {
+   "label": "Splenius Capitis Muscle (Right)",
+   "name": "Splenius Capitis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "right"
+   ],
+   "rules": [
+    "posterior-neck"
+   ],
+   "meshNames": [
+    "Splenius_capitis_muscler_Generated_Mesh_From_X3D204_1",
+    "Splenius_capitis_muscler_Generated_Mesh_From_X3D204_2"
+   ],
+   "source": "name rule posterior-neck: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "splenius_colli_muscle_left": {
+   "label": "Splenius Colli Muscle (Left)",
+   "name": "Splenius Colli Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "left"
+   ],
+   "rules": [
+    "posterior-neck"
+   ],
+   "meshNames": [
+    "Splenius_colli_musclel_Generated_Mesh_From_X3D202"
+   ],
+   "source": "name rule posterior-neck: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "splenius_colli_muscle_right": {
+   "label": "Splenius Colli Muscle (Right)",
+   "name": "Splenius Colli Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "right"
+   ],
+   "rules": [
+    "posterior-neck"
+   ],
+   "meshNames": [
+    "Splenius_colli_muscler_Generated_Mesh_From_X3D202"
+   ],
+   "source": "name rule posterior-neck: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sternocleidomastoid_muscle_left": {
+   "label": "Sternocleidomastoid Muscle (Left)",
+   "name": "Sternocleidomastoid Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left"
+   ],
+   "rules": [
+    "scm"
+   ],
+   "meshNames": [
+    "Sternocleidomastoid_musclel_Generated_Mesh_From_X3D198_1",
+    "Sternocleidomastoid_musclel_Generated_Mesh_From_X3D198_2"
+   ],
+   "source": "name rule scm: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sternocleidomastoid_muscle_right": {
+   "label": "Sternocleidomastoid Muscle (Right)",
+   "name": "Sternocleidomastoid Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "right"
+   ],
+   "rules": [
+    "scm"
+   ],
+   "meshNames": [
+    "Sternocleidomastoid_muscler_Generated_Mesh_From_X3D198_1",
+    "Sternocleidomastoid_muscler_Generated_Mesh_From_X3D198_2"
+   ],
+   "source": "name rule scm: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sternohyoid_muscle_left": {
+   "label": "Sternohyoid Muscle (Left)",
+   "name": "Sternohyoid Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Sternohyoid_musclel_Generated_Mesh_From_X3D194"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sternohyoid_muscle_right": {
+   "label": "Sternohyoid Muscle (Right)",
+   "name": "Sternohyoid Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Sternohyoid_muscler_Generated_Mesh_From_X3D194"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sternothyroid_muscle_left": {
+   "label": "Sternothyroid Muscle (Left)",
+   "name": "Sternothyroid Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Sternothyroid_musclel_Generated_Mesh_From_X3D192"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sternothyroid_muscle_right": {
+   "label": "Sternothyroid Muscle (Right)",
+   "name": "Sternothyroid Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Sternothyroid_muscler_Generated_Mesh_From_X3D192"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "stylohyoid_muscle_left": {
+   "label": "Stylohyoid Muscle (Left)",
+   "name": "Stylohyoid Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Stylohyoid_musclel_Generated_Mesh_From_X3D190"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "stylohyoid_muscle_right": {
+   "label": "Stylohyoid Muscle (Right)",
+   "name": "Stylohyoid Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Stylohyoid_muscler_Generated_Mesh_From_X3D190"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "thyrohyoid_muscle_left": {
+   "label": "Thyrohyoid Muscle (Left)",
+   "name": "Thyrohyoid Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Thyrohyoid_musclel_Generated_Mesh_From_X3D156"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "thyrohyoid_muscle_right": {
+   "label": "Thyrohyoid Muscle (Right)",
+   "name": "Thyrohyoid Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "prevertebral"
+   ],
+   "meshNames": [
+    "Thyrohyoid_muscler_Generated_Mesh_From_X3D156"
+   ],
+   "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "thyroid_cartilage": {
+   "label": "Thyroid Cartilage",
+   "name": "Thyroid Cartilage",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "thyroid-cartilage"
+   ],
+   "meshNames": [
+    "Thyroid_cartilage_Generated_Mesh_From_X3D656"
+   ],
+   "source": "name rule thyroid-cartilage: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  }
+ },
+ "unmapped": []
+}

@@ -1,0 +1,876 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Built by mobile/scripts/build-region-maps.mjs from scripts/region-defs.mjs with name rules only (no geometry). Keys on mesh and structure, never on the pack layer. A structure can belong to several sub-regions. Structures with no sub-region are in \"unmapped\", never dropped. Urdu and Roman Urdu labels need a native speaker's review.",
+ "source": "name rules in mobile/scripts/region-defs.mjs; Z-Anatomy \"Myology\" structure names (see docs/3d-model.md)",
+ "generatedFrom": "mobile/assets/models/pack/body-lite.json and body-lite-female.json (the build fails if they disagree)",
+ "region": "wrist",
+ "sided": true,
+ "packRegions": [],
+ "subRegions": [
+  {
+   "id": "front",
+   "labels": {
+    "en": "front",
+    "ur": "سامنے",
+    "roman": "samne"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "back",
+   "labels": {
+    "en": "back",
+    "ur": "پیچھے",
+    "roman": "peeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "inner",
+   "labels": {
+    "en": "inner side",
+    "ur": "اندرونی طرف",
+    "roman": "andar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "outer",
+   "labels": {
+    "en": "outer side",
+    "ur": "بیرونی طرف",
+    "roman": "bahar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "top",
+   "labels": {
+    "en": "top",
+    "ur": "اوپر",
+    "roman": "upar"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "bottom",
+   "labels": {
+    "en": "bottom",
+    "ur": "نیچے",
+    "roman": "neeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "wrist_right",
+   "side": "right",
+   "labels": {
+    "en": "Right wrist",
+    "ur": "دایاں کلائی",
+    "roman": "Dayan kalai"
+   },
+   "subRegions": {
+    "front": [
+     "capitate_bone_right",
+     "hamate_bone_right",
+     "lunate_bone_right",
+     "palmar_carpometacarpal_ligaments_right",
+     "pisiform_bone_right",
+     "pisohamate_ligament_right",
+     "pisometacarpal_ligament_right",
+     "scaphoid_bone_right",
+     "trapezium_bone_right",
+     "trapezoid_bone_right",
+     "trapezoid_ligament_right",
+     "trapezoideocapitate_interosseus_ligament_right",
+     "triquetrocapitate_ligament_right",
+     "triquetrohamate_ligament_right",
+     "triquetrum_bone_right"
+    ],
+    "back": [
+     "capitate_bone_right",
+     "dorsal_carpometacarpal_ligaments_right",
+     "dorsal_radiocarpal_ligament_right",
+     "hamate_bone_right",
+     "lunate_bone_right",
+     "pisiform_bone_right",
+     "pisohamate_ligament_right",
+     "scaphoid_bone_right",
+     "trapezium_bone_right",
+     "trapezoid_bone_right",
+     "trapezoid_ligament_right",
+     "trapezoideocapitate_interosseus_ligament_right",
+     "triquetrocapitate_ligament_right",
+     "triquetrohamate_ligament_right",
+     "triquetrum_bone_right"
+    ],
+    "inner": [
+     "ulnar_collateral_ligament_of_wrist_joint_right"
+    ],
+    "outer": [
+     "radial_collateral_ligament_of_wrist_joint_right"
+    ],
+    "top": [],
+    "bottom": []
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "wrist_left",
+   "side": "left",
+   "labels": {
+    "en": "Left wrist",
+    "ur": "بایاں کلائی",
+    "roman": "Bayan kalai"
+   },
+   "subRegions": {
+    "front": [
+     "capitate_bone_left",
+     "hamate_bone_left",
+     "lunate_bone_left",
+     "palmar_carpometacarpal_ligaments_left",
+     "pisiform_bone_left",
+     "pisohamate_ligament_left",
+     "pisometacarpal_ligament_left",
+     "scaphoid_bone_left",
+     "trapezium_bone_left",
+     "trapezoid_bone_left",
+     "trapezoid_ligament_left",
+     "trapezoideocapitate_interosseus_ligament_left",
+     "triquetrocapitate_ligament_left",
+     "triquetrohamate_ligament_left",
+     "triquetrum_bone_left"
+    ],
+    "back": [
+     "capitate_bone_left",
+     "dorsal_carpometacarpal_ligaments_left",
+     "dorsal_radiocarpal_ligament_left",
+     "hamate_bone_left",
+     "lunate_bone_left",
+     "pisiform_bone_left",
+     "pisohamate_ligament_left",
+     "scaphoid_bone_left",
+     "trapezium_bone_left",
+     "trapezoid_bone_left",
+     "trapezoid_ligament_left",
+     "trapezoideocapitate_interosseus_ligament_left",
+     "triquetrocapitate_ligament_left",
+     "triquetrohamate_ligament_left",
+     "triquetrum_bone_left"
+    ],
+    "inner": [
+     "ulnar_collateral_ligament_of_wrist_joint_left"
+    ],
+    "outer": [
+     "radial_collateral_ligament_of_wrist_joint_left"
+    ],
+    "top": [],
+    "bottom": []
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "structures": {
+  "capitate_bone_left": {
+   "label": "Capitate Bone (Left)",
+   "name": "Capitate Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Capitate_bonel_Generated_Mesh_From_X3D736_1",
+    "Capitate_bonel_Generated_Mesh_From_X3D736_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "capitate_bone_right": {
+   "label": "Capitate Bone (Right)",
+   "name": "Capitate Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Capitate_boner_Generated_Mesh_From_X3D736_1",
+    "Capitate_boner_Generated_Mesh_From_X3D736_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_carpometacarpal_ligaments_left": {
+   "label": "Dorsal Carpometacarpal Ligaments (Left)",
+   "name": "Dorsal Carpometacarpal Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_carpometacarpal_ligamentsl_Plane338"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_carpometacarpal_ligaments_right": {
+   "label": "Dorsal Carpometacarpal Ligaments (Right)",
+   "name": "Dorsal Carpometacarpal Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_carpometacarpal_ligamentsr_Plane338"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_radiocarpal_ligament_left": {
+   "label": "Dorsal Radiocarpal Ligament (Left)",
+   "name": "Dorsal Radiocarpal Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_radiocarpal_ligamentl_Plane329"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_radiocarpal_ligament_right": {
+   "label": "Dorsal Radiocarpal Ligament (Right)",
+   "name": "Dorsal Radiocarpal Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_radiocarpal_ligamentr_Plane329"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "hamate_bone_left": {
+   "label": "Hamate Bone (Left)",
+   "name": "Hamate Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Hamate_bonel_Generated_Mesh_From_X3D721_1",
+    "Hamate_bonel_Generated_Mesh_From_X3D721_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "hamate_bone_right": {
+   "label": "Hamate Bone (Right)",
+   "name": "Hamate Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Hamate_boner_Generated_Mesh_From_X3D721_1",
+    "Hamate_boner_Generated_Mesh_From_X3D721_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lunate_bone_left": {
+   "label": "Lunate Bone (Left)",
+   "name": "Lunate Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Lunate_bonel_Generated_Mesh_From_X3D719_1",
+    "Lunate_bonel_Generated_Mesh_From_X3D719_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lunate_bone_right": {
+   "label": "Lunate Bone (Right)",
+   "name": "Lunate Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Lunate_boner_Generated_Mesh_From_X3D719_1",
+    "Lunate_boner_Generated_Mesh_From_X3D719_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palmar_carpometacarpal_ligaments_left": {
+   "label": "Palmar Carpometacarpal Ligaments (Left)",
+   "name": "Palmar Carpometacarpal Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "palmar"
+   ],
+   "meshNames": [
+    "Palmar_carpometacarpal_ligamentsl_Plane298"
+   ],
+   "source": "name rule palmar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palmar_carpometacarpal_ligaments_right": {
+   "label": "Palmar Carpometacarpal Ligaments (Right)",
+   "name": "Palmar Carpometacarpal Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "palmar"
+   ],
+   "meshNames": [
+    "Palmar_carpometacarpal_ligamentsr_Plane298"
+   ],
+   "source": "name rule palmar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pisiform_bone_left": {
+   "label": "Pisiform Bone (Left)",
+   "name": "Pisiform Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Pisiform_bonel_Generated_Mesh_From_X3D713_1",
+    "Pisiform_bonel_Generated_Mesh_From_X3D713_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pisiform_bone_right": {
+   "label": "Pisiform Bone (Right)",
+   "name": "Pisiform Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Pisiform_boner_Generated_Mesh_From_X3D713_1",
+    "Pisiform_boner_Generated_Mesh_From_X3D713_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pisohamate_ligament_left": {
+   "label": "Pisohamate Ligament (Left)",
+   "name": "Pisohamate Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones",
+    "palmar"
+   ],
+   "meshNames": [
+    "Pisohamate_ligamentl_Plane292"
+   ],
+   "source": "name rule carpal-bones, palmar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pisohamate_ligament_right": {
+   "label": "Pisohamate Ligament (Right)",
+   "name": "Pisohamate Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones",
+    "palmar"
+   ],
+   "meshNames": [
+    "Pisohamate_ligamentr_Plane292"
+   ],
+   "source": "name rule carpal-bones, palmar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pisometacarpal_ligament_left": {
+   "label": "Pisometacarpal Ligament (Left)",
+   "name": "Pisometacarpal Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "palmar"
+   ],
+   "meshNames": [
+    "Pisometacarpal_ligamentl_Plane291"
+   ],
+   "source": "name rule palmar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pisometacarpal_ligament_right": {
+   "label": "Pisometacarpal Ligament (Right)",
+   "name": "Pisometacarpal Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "palmar"
+   ],
+   "meshNames": [
+    "Pisometacarpal_ligamentr_Plane291"
+   ],
+   "source": "name rule palmar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "radial_collateral_ligament_of_wrist_joint_left": {
+   "label": "Radial Collateral Ligament Of Wrist Joint (Left)",
+   "name": "Radial Collateral Ligament Of Wrist Joint",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "radial-side"
+   ],
+   "meshNames": [
+    "Radial_collateral_ligament_of_wrist_jointl_Plane272"
+   ],
+   "source": "name rule radial-side: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "radial_collateral_ligament_of_wrist_joint_right": {
+   "label": "Radial Collateral Ligament Of Wrist Joint (Right)",
+   "name": "Radial Collateral Ligament Of Wrist Joint",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "radial-side"
+   ],
+   "meshNames": [
+    "Radial_collateral_ligament_of_wrist_jointr_Plane272"
+   ],
+   "source": "name rule radial-side: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "scaphoid_bone_left": {
+   "label": "Scaphoid Bone (Left)",
+   "name": "Scaphoid Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Scaphoid_bonel_Generated_Mesh_From_X3D704_1",
+    "Scaphoid_bonel_Generated_Mesh_From_X3D704_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "scaphoid_bone_right": {
+   "label": "Scaphoid Bone (Right)",
+   "name": "Scaphoid Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Scaphoid_boner_Generated_Mesh_From_X3D704_1",
+    "Scaphoid_boner_Generated_Mesh_From_X3D704_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "trapezium_bone_left": {
+   "label": "Trapezium Bone (Left)",
+   "name": "Trapezium Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Trapezium_bonel_Generated_Mesh_From_X3D702_1",
+    "Trapezium_bonel_Generated_Mesh_From_X3D702_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "trapezium_bone_right": {
+   "label": "Trapezium Bone (Right)",
+   "name": "Trapezium Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Trapezium_boner_Generated_Mesh_From_X3D702_1",
+    "Trapezium_boner_Generated_Mesh_From_X3D702_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "trapezoid_bone_left": {
+   "label": "Trapezoid Bone (Left)",
+   "name": "Trapezoid Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Trapezoid_bonel_Generated_Mesh_From_X3D701_1",
+    "Trapezoid_bonel_Generated_Mesh_From_X3D701_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "trapezoid_bone_right": {
+   "label": "Trapezoid Bone (Right)",
+   "name": "Trapezoid Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Trapezoid_boner_Generated_Mesh_From_X3D701_1",
+    "Trapezoid_boner_Generated_Mesh_From_X3D701_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "trapezoid_ligament_left": {
+   "label": "Trapezoid Ligament (Left)",
+   "name": "Trapezoid Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Trapezoid_ligamentl_Plane250"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "trapezoid_ligament_right": {
+   "label": "Trapezoid Ligament (Right)",
+   "name": "Trapezoid Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Trapezoid_ligamentr_Plane250"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "trapezoideocapitate_interosseus_ligament_left": {
+   "label": "Trapezoideocapitate Interosseus Ligament (Left)",
+   "name": "Trapezoideocapitate Interosseus Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Trapezoideocapitate_interosseus_ligamentl_Plane249"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "trapezoideocapitate_interosseus_ligament_right": {
+   "label": "Trapezoideocapitate Interosseus Ligament (Right)",
+   "name": "Trapezoideocapitate Interosseus Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Trapezoideocapitate_interosseus_ligamentr_Plane249"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "triquetrocapitate_ligament_left": {
+   "label": "Triquetrocapitate Ligament (Left)",
+   "name": "Triquetrocapitate Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Triquetrocapitate_ligamentl_Plane248"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "triquetrocapitate_ligament_right": {
+   "label": "Triquetrocapitate Ligament (Right)",
+   "name": "Triquetrocapitate Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Triquetrocapitate_ligamentr_Plane248"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "triquetrohamate_ligament_left": {
+   "label": "Triquetrohamate Ligament (Left)",
+   "name": "Triquetrohamate Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Triquetrohamate_ligamentl_Plane247"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "triquetrohamate_ligament_right": {
+   "label": "Triquetrohamate Ligament (Right)",
+   "name": "Triquetrohamate Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Triquetrohamate_ligamentr_Plane247"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "triquetrum_bone_left": {
+   "label": "Triquetrum Bone (Left)",
+   "name": "Triquetrum Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Triquetrum_bonel_Generated_Mesh_From_X3D700_1",
+    "Triquetrum_bonel_Generated_Mesh_From_X3D700_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "triquetrum_bone_right": {
+   "label": "Triquetrum Bone (Right)",
+   "name": "Triquetrum Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "carpal-bones"
+   ],
+   "meshNames": [
+    "Triquetrum_boner_Generated_Mesh_From_X3D700_1",
+    "Triquetrum_boner_Generated_Mesh_From_X3D700_2"
+   ],
+   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulnar_collateral_ligament_of_wrist_joint_left": {
+   "label": "Ulnar Collateral Ligament Of Wrist Joint (Left)",
+   "name": "Ulnar Collateral Ligament Of Wrist Joint",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "ulnar-side"
+   ],
+   "meshNames": [
+    "Ulnar_collateral_ligament_of_wrist_jointl_Plane246"
+   ],
+   "source": "name rule ulnar-side: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulnar_collateral_ligament_of_wrist_joint_right": {
+   "label": "Ulnar Collateral Ligament Of Wrist Joint (Right)",
+   "name": "Ulnar Collateral Ligament Of Wrist Joint",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "ulnar-side"
+   ],
+   "meshNames": [
+    "Ulnar_collateral_ligament_of_wrist_jointr_Plane246"
+   ],
+   "source": "name rule ulnar-side: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  }
+ },
+ "unmapped": []
+}

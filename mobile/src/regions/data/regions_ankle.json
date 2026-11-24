@@ -1,0 +1,4055 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Built by mobile/scripts/build-region-maps.mjs from scripts/region-defs.mjs with name rules only (no geometry). Keys on mesh and structure, never on the pack layer. A structure can belong to several sub-regions. Structures with no sub-region are in \"unmapped\", never dropped. Urdu and Roman Urdu labels need a native speaker's review. Sub-region ids are the zone ids of shared/pain_zones_ankle.json (without the \"ankle.\" prefix).",
+ "source": "name rules in mobile/scripts/region-defs.mjs; Z-Anatomy \"Myology\" structure names (see docs/3d-model.md)",
+ "generatedFrom": "mobile/assets/models/pack/body-lite.json and body-lite-female.json (the build fails if they disagree)",
+ "region": "ankle",
+ "sided": true,
+ "packRegions": [
+  "ankle_foot"
+ ],
+ "subRegions": [
+  {
+   "id": "shin_front",
+   "labels": {
+    "en": "Front of the shin",
+    "ur": "ٹانگ کی اگلی ہڈی",
+    "roman": "Tang ki agli haddi"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "ankle_front",
+   "labels": {
+    "en": "Front of the ankle",
+    "ur": "ٹخنے کا اگلا حصہ",
+    "roman": "Takhnay ka agla hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "top_of_foot",
+   "labels": {
+    "en": "Top of the foot",
+    "ur": "پاؤں کا اوپر والا حصہ",
+    "roman": "Paaon ka oopar wala hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "calf_back",
+   "labels": {
+    "en": "Back of the calf",
+    "ur": "پنڈلی کا پچھلا حصہ",
+    "roman": "Pindli ka pichla hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "achilles",
+   "labels": {
+    "en": "Back of the heel or Achilles tendon",
+    "ur": "ایڑی کا پچھلا حصہ یا اکیلیز ٹینڈن",
+    "roman": "Eri ka pichla hissa ya Achilles tendon"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "inner_ankle",
+   "labels": {
+    "en": "Inside of the ankle",
+    "ur": "ٹخنے کا اندرونی حصہ",
+    "roman": "Takhnay ka andaroni hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "outer_ankle",
+   "labels": {
+    "en": "Outside of the ankle",
+    "ur": "ٹخنے کا بیرونی حصہ",
+    "roman": "Takhnay ka beroni hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "sole_of_foot",
+   "labels": {
+    "en": "Sole of the foot",
+    "ur": "پاؤں کا تلوا",
+    "roman": "Paaon ka talwa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "outer_lower_leg",
+   "labels": {
+    "en": "Outer side of the lower leg",
+    "ur": "ٹانگ کے نچلے حصے کی باہر کی طرف",
+    "roman": "Tang ke nichlay hissay ki bahar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "outer_foot",
+   "labels": {
+    "en": "Outer edge of the foot",
+    "ur": "پاؤں کا باہر والا کنارہ",
+    "roman": "Paaon ka bahar wala kinara"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "inner_lower_leg",
+   "labels": {
+    "en": "Inner side of the lower leg",
+    "ur": "ٹانگ کے نچلے حصے کی اندر کی طرف",
+    "roman": "Tang ke nichlay hissay ki andar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "arch_of_foot",
+   "labels": {
+    "en": "Arch of the foot",
+    "ur": "پاؤں کی محراب",
+    "roman": "Paaon ki mehraab"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "toes_underside",
+   "labels": {
+    "en": "Underside of the toes",
+    "ur": "انگلیوں کا نچلا حصہ",
+    "roman": "Ungliyon ka nichla hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "ankle_right",
+   "side": "right",
+   "labels": {
+    "en": "Right ankle",
+    "ur": "دایاں ٹخنہ",
+    "roman": "Dayan takhna"
+   },
+   "subRegions": {
+    "shin_front": [
+     "extensor_digitorum_longus_right",
+     "extensor_hallucis_longus_right",
+     "tibia_right",
+     "tibialis_anterior_muscle_right"
+    ],
+    "ankle_front": [
+     "fibularis_tertius_right",
+     "talus_right",
+     "tibialis_anterior_muscle_right"
+    ],
+    "top_of_foot": [
+     "1st_metatarsal_bone_right",
+     "2d_metatarsal_bone_right",
+     "3rd_metatarsal_bone_right",
+     "4th_metatarsal_bone_right",
+     "5th_metatarsal_bone_right",
+     "cuboid_bone_right",
+     "cuneocuboid_interosseus_ligament_right",
+     "cuneometatarsal_interosseus_ligaments_right",
+     "distal_phalanx_of_1st_finger_of_foot_right",
+     "distal_phalanx_of_2d_finger_of_foot_right",
+     "distal_phalanx_of_3rd_finger_of_foot_right",
+     "distal_phalanx_of_4th_finger_of_foot_right",
+     "distal_phalanx_of_5th_finger_of_foot_right",
+     "dorsal_calcaneocuboid_ligament_right",
+     "dorsal_cuboidonavicular_ligament_right",
+     "dorsal_cuneocuboid_ligament_right",
+     "dorsal_cuneonavicular_ligaments_right",
+     "dorsal_intercuneiform_ligaments_right",
+     "dorsal_interossei_muscles_of_foot_right",
+     "dorsal_metatarsal_ligaments_right",
+     "dorsal_tarsometatarsal_ligaments_right",
+     "extensor_digitorum_longus_right",
+     "extensor_hallucis_longus_right",
+     "intercuneiform_interosseus_ligaments_right",
+     "intermediate_cuneiform_bone_right",
+     "lateral_cuneiform_bone_right",
+     "medial_cuneiform_bone_right",
+     "metatarsal_interosseus_ligaments_right",
+     "middle_phalanx_of_2d_finger_of_foot_right",
+     "middle_phalanx_of_3rd_finger_of_foot_right",
+     "middle_phalanx_of_4th_finger_of_foot_right",
+     "middle_phalanx_of_5th_finger_of_foot_right",
+     "navicular_bone_right",
+     "proximal_phalanx_of_1st_finger_of_foot_right",
+     "proximal_phalanx_of_2d_finger_of_foot_right",
+     "proximal_phalanx_of_3rd_finger_of_foot_right",
+     "proximal_phalanx_of_4th_finger_of_foot_right",
+     "proximal_phalanx_of_5th_finger_of_foot_right",
+     "talocalcaneal_interosseus_ligament_right",
+     "talonavicular_ligament_right"
+    ],
+    "calf_back": [
+     "lateral_head_of_gastrocnemius_right",
+     "medial_head_of_gastrocnemius_right",
+     "soleus_muscle_right"
+    ],
+    "achilles": [
+     "calcaneal_tendon_right",
+     "calcaneus_right",
+     "lateral_head_of_gastrocnemius_right",
+     "medial_head_of_gastrocnemius_right",
+     "posterior_talocalcaneal_ligament_right",
+     "soleus_muscle_right",
+     "talocalcaneal_interosseus_ligament_right"
+    ],
+    "inner_ankle": [
+     "flexor_digitorum_longus_right",
+     "medial_talocalcaneal_ligament_right",
+     "posterior_talocalcaneal_ligament_right",
+     "talocalcaneal_interosseus_ligament_right",
+     "talonavicular_ligament_right",
+     "talus_right",
+     "tibia_right",
+     "tibialis_anterior_muscle_right",
+     "tibialis_posterior_muscle_right",
+     "tibiocalcaneal_ligament_right",
+     "tibionavicular_ligament_right"
+    ],
+    "outer_ankle": [
+     "anterior_talocalcaneal_ligament_right",
+     "anterior_talofibular_ligamentf",
+     "anterior_tibiofibular_ligament_right",
+     "calcaneofibular_ligament_right",
+     "fibula_right",
+     "fibularis_brevis_right",
+     "fibularis_longus_right",
+     "lateral_talocalcaneal_ligament_right",
+     "posterior_talocalcaneal_ligament_right",
+     "posterior_talofibular_ligamentf",
+     "talocalcaneal_interosseus_ligament_right",
+     "talus_right",
+     "transverse_tibiofibular_ligament_right"
+    ],
+    "sole_of_foot": [
+     "abductor_digiti_minimi_right",
+     "abductor_digiti_minimi_of_foot_right",
+     "abductor_hallucis_right",
+     "articular_capsules_of_distal_interphalangeal_joints_of_foot",
+     "articular_capsules_of_distal_interphalangeal_joints_of_foot_right",
+     "articular_capsules_of_proximal_interphalangeal_joints_of_foot_right",
+     "calcaneocuboid_ligament_right",
+     "calcaneus_right",
+     "collateral_interphalangeal_ligaments_of_foot_right",
+     "deep_transverse_metatarsal_ligament_right",
+     "distal_phalanx_of_1st_finger_of_foot_right",
+     "distal_phalanx_of_2d_finger_of_foot_right",
+     "distal_phalanx_of_3rd_finger_of_foot_right",
+     "distal_phalanx_of_4th_finger_of_foot_right",
+     "distal_phalanx_of_5th_finger_of_foot_right",
+     "dorsal_calcaneocuboid_ligament_right",
+     "dorsal_interossei_muscles_of_foot_right",
+     "extensor_hallucis_brevis_right",
+     "flexor_digiti_minimi_of_foot_right",
+     "flexor_digitorum_longus_right",
+     "lateral_head_of_flexor_hallucis_brevis_right",
+     "long_plantar_ligament_right",
+     "lumbrical_muscles_of_foot_right",
+     "medial_head_of_flexor_hallucis_brevis_right",
+     "middle_phalanx_of_2d_finger_of_foot_right",
+     "middle_phalanx_of_3rd_finger_of_foot_right",
+     "middle_phalanx_of_4th_finger_of_foot_right",
+     "middle_phalanx_of_5th_finger_of_foot_right",
+     "opponens_digiti_minimi_of_foot_right",
+     "plantar_calcaneocuboid_ligament_right",
+     "plantar_calcaneonavivular_ligament_right",
+     "plantar_cuboidonavicular_ligament_right",
+     "plantar_cuneocuboid_ligament_right",
+     "plantar_cuneonavicular_ligaments_right",
+     "plantar_intercuneiform_ligaments_right",
+     "plantar_interossei_muscles_right",
+     "plantar_interphalangeal_ligaments_right",
+     "plantar_metatarsal_ligaments_right",
+     "plantar_metatarsophalangeal_ligaments_right",
+     "plantar_tarsometatarsal_ligaments_right",
+     "plantaris_muscle_right",
+     "proximal_phalanx_of_1st_finger_of_foot_right",
+     "proximal_phalanx_of_2d_finger_of_foot_right",
+     "proximal_phalanx_of_3rd_finger_of_foot_right",
+     "proximal_phalanx_of_4th_finger_of_foot_right",
+     "proximal_phalanx_of_5th_finger_of_foot_right",
+     "sesamoid_bones_of_foot_right"
+    ],
+    "outer_lower_leg": [
+     "fibula_right",
+     "fibularis_brevis_right",
+     "fibularis_longus_right",
+     "fibularis_tertius_right"
+    ],
+    "outer_foot": [
+     "5th_metatarsal_bone_right",
+     "abductor_digiti_minimi_right",
+     "abductor_digiti_minimi_of_foot_right",
+     "calcaneocuboid_ligament_right",
+     "cuboid_bone_right",
+     "dorsal_calcaneocuboid_ligament_right",
+     "fibularis_brevis_right",
+     "fibularis_longus_right",
+     "plantar_calcaneocuboid_ligament_right"
+    ],
+    "inner_lower_leg": [
+     "flexor_digitorum_longus_right",
+     "flexor_hallucis_longus_right",
+     "tibia_right",
+     "tibialis_posterior_muscle_right"
+    ],
+    "arch_of_foot": [
+     "calcaneonavicular_ligament_right",
+     "flexor_hallucis_longus_right",
+     "intermediate_cuneiform_bone_right",
+     "lateral_cuneiform_bone_right",
+     "long_plantar_ligament_right",
+     "medial_cuneiform_bone_right",
+     "navicular_bone_right",
+     "plantar_calcaneonavivular_ligament_right"
+    ],
+    "toes_underside": [
+     "articular_capsule_of_interphalangeal_joint_of_great_toe_right",
+     "deep_transverse_metatarsal_ligament_right",
+     "distal_phalanx_of_1st_finger_of_foot_right",
+     "distal_phalanx_of_2d_finger_of_foot_right",
+     "distal_phalanx_of_3rd_finger_of_foot_right",
+     "distal_phalanx_of_4th_finger_of_foot_right",
+     "distal_phalanx_of_5th_finger_of_foot_right",
+     "flexor_digitorum_longus_right",
+     "flexor_hallucis_longus_right",
+     "middle_phalanx_of_2d_finger_of_foot_right",
+     "middle_phalanx_of_3rd_finger_of_foot_right",
+     "middle_phalanx_of_4th_finger_of_foot_right",
+     "middle_phalanx_of_5th_finger_of_foot_right",
+     "proximal_phalanx_of_1st_finger_of_foot_right",
+     "proximal_phalanx_of_2d_finger_of_foot_right",
+     "proximal_phalanx_of_3rd_finger_of_foot_right",
+     "proximal_phalanx_of_4th_finger_of_foot_right",
+     "proximal_phalanx_of_5th_finger_of_foot_right",
+     "sesamoid_bones_of_foot_right"
+    ]
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "ankle_left",
+   "side": "left",
+   "labels": {
+    "en": "Left ankle",
+    "ur": "بایاں ٹخنہ",
+    "roman": "Bayan takhna"
+   },
+   "subRegions": {
+    "shin_front": [
+     "extensor_digitorum_longus_left",
+     "extensor_hallucis_longus_left",
+     "tibia_left",
+     "tibialis_anterior_muscle_left"
+    ],
+    "ankle_front": [
+     "fibularis_tertius_left",
+     "talus_left",
+     "tibialis_anterior_muscle_left"
+    ],
+    "top_of_foot": [
+     "1st_metatarsal_bone_left",
+     "2d_metatarsal_bone_left",
+     "3rd_metatarsal_bone_left",
+     "4th_metatarsal_bone_left",
+     "5th_metatarsal_bone_left",
+     "cuboid_bone_left",
+     "cuneocuboid_interosseus_ligament_left",
+     "cuneometatarsal_interosseus_ligaments_left",
+     "distal_phalanx_of_1st_finger_of_foot_left",
+     "distal_phalanx_of_2d_finger_of_foot_left",
+     "distal_phalanx_of_3rd_finger_of_foot_left",
+     "distal_phalanx_of_4th_finger_of_foot_left",
+     "distal_phalanx_of_5th_finger_of_foot_left",
+     "dorsal_calcaneocuboid_ligament_left",
+     "dorsal_cuboidonavicular_ligament_left",
+     "dorsal_cuneocuboid_ligament_left",
+     "dorsal_cuneonavicular_ligaments_left",
+     "dorsal_intercuneiform_ligaments_left",
+     "dorsal_interossei_muscles_of_foot_left",
+     "dorsal_metatarsal_ligaments_left",
+     "dorsal_tarsometatarsal_ligaments_left",
+     "extensor_digitorum_longus_left",
+     "extensor_hallucis_longus_left",
+     "intercuneiform_interosseus_ligaments_left",
+     "intermediate_cuneiform_bone_left",
+     "lateral_cuneiform_bone_left",
+     "medial_cuneiform_bone_left",
+     "metatarsal_interosseus_ligaments_left",
+     "middle_phalanx_of_2d_finger_of_foot_left",
+     "middle_phalanx_of_3rd_finger_of_foot_left",
+     "middle_phalanx_of_4th_finger_of_foot_left",
+     "middle_phalanx_of_5th_finger_of_foot_left",
+     "navicular_bone_left",
+     "proximal_phalanx_of_1st_finger_of_foot_left",
+     "proximal_phalanx_of_2d_finger_of_foot_left",
+     "proximal_phalanx_of_3rd_finger_of_foot_left",
+     "proximal_phalanx_of_4th_finger_of_foot_left",
+     "proximal_phalanx_of_5th_finger_of_foot_left",
+     "talocalcaneal_interosseus_ligament_left",
+     "talonavicular_ligament_left"
+    ],
+    "calf_back": [
+     "lateral_head_of_gastrocnemius_left",
+     "medial_head_of_gastrocnemius_left",
+     "soleus_muscle_left"
+    ],
+    "achilles": [
+     "calcaneal_tendon_left",
+     "calcaneus_left",
+     "lateral_head_of_gastrocnemius_left",
+     "medial_head_of_gastrocnemius_left",
+     "posterior_talocalcaneal_ligament_left",
+     "soleus_muscle_left",
+     "talocalcaneal_interosseus_ligament_left"
+    ],
+    "inner_ankle": [
+     "flexor_digitorum_longus_left",
+     "medial_talocalcaneal_ligament_left",
+     "posterior_talocalcaneal_ligament_left",
+     "talocalcaneal_interosseus_ligament_left",
+     "talonavicular_ligament_left",
+     "talus_left",
+     "tibia_left",
+     "tibialis_anterior_muscle_left",
+     "tibialis_posterior_muscle_left",
+     "tibiocalcaneal_ligament_left",
+     "tibionavicular_ligament_left"
+    ],
+    "outer_ankle": [
+     "anterior_talocalcaneal_ligament_left",
+     "anterior_talofibular_ligamentf",
+     "anterior_tibiofibular_ligament_left",
+     "calcaneofibular_ligament_left",
+     "fibula_left",
+     "fibularis_brevis_left",
+     "fibularis_longus_left",
+     "lateral_talocalcaneal_ligament_left",
+     "posterior_talocalcaneal_ligament_left",
+     "posterior_talofibular_ligamentf",
+     "talocalcaneal_interosseus_ligament_left",
+     "talus_left",
+     "transverse_tibiofibular_ligament_left"
+    ],
+    "sole_of_foot": [
+     "abductor_digiti_minimi_left",
+     "abductor_digiti_minimi_of_foot_left",
+     "abductor_hallucis_left",
+     "articular_capsules_of_distal_interphalangeal_joints_of_foot",
+     "calcaneocuboid_ligament_left",
+     "calcaneus_left",
+     "collateral_interphalangeal_ligaments_of_foot_left",
+     "deep_transverse_metatarsal_ligament_left",
+     "distal_phalanx_of_1st_finger_of_foot_left",
+     "distal_phalanx_of_2d_finger_of_foot_left",
+     "distal_phalanx_of_3rd_finger_of_foot_left",
+     "distal_phalanx_of_4th_finger_of_foot_left",
+     "distal_phalanx_of_5th_finger_of_foot_left",
+     "dorsal_calcaneocuboid_ligament_left",
+     "dorsal_interossei_muscles_of_foot_left",
+     "extensor_hallucis_brevis_left",
+     "flexor_digiti_minimi_of_foot_left",
+     "flexor_digitorum_longus_left",
+     "lateral_head_of_flexor_hallucis_brevis_left",
+     "long_plantar_ligament_left",
+     "lumbrical_muscles_of_foot_left",
+     "medial_head_of_flexor_hallucis_brevis_left",
+     "middle_phalanx_of_2d_finger_of_foot_left",
+     "middle_phalanx_of_3rd_finger_of_foot_left",
+     "middle_phalanx_of_4th_finger_of_foot_left",
+     "middle_phalanx_of_5th_finger_of_foot_left",
+     "opponens_digiti_minimi_of_foot_left",
+     "plantar_calcaneocuboid_ligament_left",
+     "plantar_calcaneonavivular_ligament_left",
+     "plantar_cuboidonavicular_ligament_left",
+     "plantar_cuneocuboid_ligament_left",
+     "plantar_cuneonavicular_ligaments_left",
+     "plantar_intercuneiform_ligaments_left",
+     "plantar_interossei_muscles_left",
+     "plantar_interphalangeal_ligaments_left",
+     "plantar_metatarsal_ligaments_left",
+     "plantar_metatarsophalangeal_ligaments_left",
+     "plantar_tarsometatarsal_ligaments_left",
+     "plantaris_muscle_left",
+     "proximal_phalanx_of_1st_finger_of_foot_left",
+     "proximal_phalanx_of_2d_finger_of_foot_left",
+     "proximal_phalanx_of_3rd_finger_of_foot_left",
+     "proximal_phalanx_of_4th_finger_of_foot_left",
+     "proximal_phalanx_of_5th_finger_of_foot_left"
+    ],
+    "outer_lower_leg": [
+     "fibula_left",
+     "fibularis_brevis_left",
+     "fibularis_longus_left",
+     "fibularis_tertius_left"
+    ],
+    "outer_foot": [
+     "5th_metatarsal_bone_left",
+     "abductor_digiti_minimi_left",
+     "abductor_digiti_minimi_of_foot_left",
+     "calcaneocuboid_ligament_left",
+     "cuboid_bone_left",
+     "dorsal_calcaneocuboid_ligament_left",
+     "fibularis_brevis_left",
+     "fibularis_longus_left",
+     "plantar_calcaneocuboid_ligament_left"
+    ],
+    "inner_lower_leg": [
+     "flexor_digitorum_longus_left",
+     "flexor_hallucis_longus_left",
+     "tibia_left",
+     "tibialis_posterior_muscle_left"
+    ],
+    "arch_of_foot": [
+     "calcaneonavicular_ligament_left",
+     "flexor_hallucis_longus_left",
+     "intermediate_cuneiform_bone_left",
+     "lateral_cuneiform_bone_left",
+     "long_plantar_ligament_left",
+     "medial_cuneiform_bone_left",
+     "navicular_bone_left",
+     "plantar_calcaneonavivular_ligament_left"
+    ],
+    "toes_underside": [
+     "articular_capsule_of_interphalangeal_joint_of_great_toe_left",
+     "deep_transverse_metatarsal_ligament_left",
+     "distal_phalanx_of_1st_finger_of_foot_left",
+     "distal_phalanx_of_2d_finger_of_foot_left",
+     "distal_phalanx_of_3rd_finger_of_foot_left",
+     "distal_phalanx_of_4th_finger_of_foot_left",
+     "distal_phalanx_of_5th_finger_of_foot_left",
+     "flexor_digitorum_longus_left",
+     "flexor_hallucis_longus_left",
+     "middle_phalanx_of_2d_finger_of_foot_left",
+     "middle_phalanx_of_3rd_finger_of_foot_left",
+     "middle_phalanx_of_4th_finger_of_foot_left",
+     "middle_phalanx_of_5th_finger_of_foot_left",
+     "proximal_phalanx_of_1st_finger_of_foot_left",
+     "proximal_phalanx_of_2d_finger_of_foot_left",
+     "proximal_phalanx_of_3rd_finger_of_foot_left",
+     "proximal_phalanx_of_4th_finger_of_foot_left",
+     "proximal_phalanx_of_5th_finger_of_foot_left"
+    ]
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "structures": {
+  "1st_metatarsal_bone_left": {
+   "label": "1st Metatarsal Bone (Left)",
+   "name": "1st Metatarsal Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "metatarsals"
+   ],
+   "meshNames": [
+    "1st_metatarsal_bonel_Generated_Mesh_From_X3D935_1",
+    "1st_metatarsal_bonel_Generated_Mesh_From_X3D935_2"
+   ],
+   "source": "name rule metatarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "1st_metatarsal_bone_right": {
+   "label": "1st Metatarsal Bone (Right)",
+   "name": "1st Metatarsal Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "metatarsals"
+   ],
+   "meshNames": [
+    "1st_metatarsal_boner_Generated_Mesh_From_X3D935_1",
+    "1st_metatarsal_boner_Generated_Mesh_From_X3D935_2"
+   ],
+   "source": "name rule metatarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "2d_metatarsal_bone_left": {
+   "label": "2d Metatarsal Bone (Left)",
+   "name": "2d Metatarsal Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "metatarsals"
+   ],
+   "meshNames": [
+    "2d_metatarsal_bonel_Generated_Mesh_From_X3D931_1",
+    "2d_metatarsal_bonel_Generated_Mesh_From_X3D931_2"
+   ],
+   "source": "name rule metatarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "2d_metatarsal_bone_right": {
+   "label": "2d Metatarsal Bone (Right)",
+   "name": "2d Metatarsal Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "metatarsals"
+   ],
+   "meshNames": [
+    "2d_metatarsal_boner_Generated_Mesh_From_X3D931_1",
+    "2d_metatarsal_boner_Generated_Mesh_From_X3D931_2"
+   ],
+   "source": "name rule metatarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "3rd_metatarsal_bone_left": {
+   "label": "3rd Metatarsal Bone (Left)",
+   "name": "3rd Metatarsal Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "metatarsals"
+   ],
+   "meshNames": [
+    "3rd_metatarsal_bonel_Generated_Mesh_From_X3D929_1",
+    "3rd_metatarsal_bonel_Generated_Mesh_From_X3D929_2"
+   ],
+   "source": "name rule metatarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "3rd_metatarsal_bone_right": {
+   "label": "3rd Metatarsal Bone (Right)",
+   "name": "3rd Metatarsal Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "metatarsals"
+   ],
+   "meshNames": [
+    "3rd_metatarsal_boner_Generated_Mesh_From_X3D929_1",
+    "3rd_metatarsal_boner_Generated_Mesh_From_X3D929_2"
+   ],
+   "source": "name rule metatarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "4th_metatarsal_bone_left": {
+   "label": "4th Metatarsal Bone (Left)",
+   "name": "4th Metatarsal Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "metatarsals"
+   ],
+   "meshNames": [
+    "4th_metatarsal_bonel_Generated_Mesh_From_X3D925_1",
+    "4th_metatarsal_bonel_Generated_Mesh_From_X3D925_2"
+   ],
+   "source": "name rule metatarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "4th_metatarsal_bone_right": {
+   "label": "4th Metatarsal Bone (Right)",
+   "name": "4th Metatarsal Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "metatarsals"
+   ],
+   "meshNames": [
+    "4th_metatarsal_boner_Generated_Mesh_From_X3D925_1",
+    "4th_metatarsal_boner_Generated_Mesh_From_X3D925_2"
+   ],
+   "source": "name rule metatarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "5th_metatarsal_bone_left": {
+   "label": "5th Metatarsal Bone (Left)",
+   "name": "5th Metatarsal Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "outer_foot",
+    "top_of_foot"
+   ],
+   "rules": [
+    "fifth-metatarsal"
+   ],
+   "meshNames": [
+    "5th_metatarsal_bonel_Generated_Mesh_From_X3D920_1",
+    "5th_metatarsal_bonel_Generated_Mesh_From_X3D920_2"
+   ],
+   "source": "name rule fifth-metatarsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "5th_metatarsal_bone_right": {
+   "label": "5th Metatarsal Bone (Right)",
+   "name": "5th Metatarsal Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "outer_foot",
+    "top_of_foot"
+   ],
+   "rules": [
+    "fifth-metatarsal"
+   ],
+   "meshNames": [
+    "5th_metatarsal_boner_Generated_Mesh_From_X3D920_1",
+    "5th_metatarsal_boner_Generated_Mesh_From_X3D920_2"
+   ],
+   "source": "name rule fifth-metatarsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "abductor_digiti_minimi_left": {
+   "label": "Abductor Digiti Minimi (Left)",
+   "name": "Abductor Digiti Minimi",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_foot",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "digiti-minimi"
+   ],
+   "meshNames": [
+    "Abductor_digiti_minimil_Generated_Mesh_From_X3D1018_1",
+    "Abductor_digiti_minimil_Generated_Mesh_From_X3D1018_2"
+   ],
+   "source": "name rule digiti-minimi: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "abductor_digiti_minimi_right": {
+   "label": "Abductor Digiti Minimi (Right)",
+   "name": "Abductor Digiti Minimi",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_foot",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "digiti-minimi"
+   ],
+   "meshNames": [
+    "Abductor_digiti_minimir_Generated_Mesh_From_X3D1018_1",
+    "Abductor_digiti_minimir_Generated_Mesh_From_X3D1018_2"
+   ],
+   "source": "name rule digiti-minimi: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "abductor_digiti_minimi_of_foot_left": {
+   "label": "Abductor Digiti Minimi Of Foot (Left)",
+   "name": "Abductor Digiti Minimi Of Foot",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_foot",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "digiti-minimi",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Abductor_digiti_minimi_of_footl_Generated_Mesh_From_X3D1019"
+   ],
+   "source": "name rule digiti-minimi, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "abductor_digiti_minimi_of_foot_right": {
+   "label": "Abductor Digiti Minimi Of Foot (Right)",
+   "name": "Abductor Digiti Minimi Of Foot",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_foot",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "digiti-minimi",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Abductor_digiti_minimi_of_footr_Generated_Mesh_From_X3D1019"
+   ],
+   "source": "name rule digiti-minimi, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "abductor_hallucis_left": {
+   "label": "Abductor Hallucis (Left)",
+   "name": "Abductor Hallucis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Abductor_hallucisl_Generated_Mesh_From_X3D1017_1",
+    "Abductor_hallucisl_Generated_Mesh_From_X3D1017_2"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "abductor_hallucis_right": {
+   "label": "Abductor Hallucis (Right)",
+   "name": "Abductor Hallucis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Abductor_hallucisr_Generated_Mesh_From_X3D1017_1",
+    "Abductor_hallucisr_Generated_Mesh_From_X3D1017_2"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_talocalcaneal_ligament_left": {
+   "label": "Anterior Talocalcaneal Ligament (Left)",
+   "name": "Anterior Talocalcaneal Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "sinus-tarsi"
+   ],
+   "meshNames": [
+    "Anterior_talocalcaneal_ligamentl_Plane355"
+   ],
+   "source": "name rule sinus-tarsi: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_talocalcaneal_ligament_right": {
+   "label": "Anterior Talocalcaneal Ligament (Right)",
+   "name": "Anterior Talocalcaneal Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "sinus-tarsi"
+   ],
+   "meshNames": [
+    "Anterior_talocalcaneal_ligamentr_Plane355"
+   ],
+   "source": "name rule sinus-tarsi: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_talofibular_ligamentf": {
+   "label": "Anterior Talofibular Ligamentf",
+   "name": "Anterior Talofibular Ligamentf",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "lateral-ligaments"
+   ],
+   "meshNames": [
+    "Anterior_talofibular_ligamentf001_Plane354",
+    "Anterior_talofibular_ligamentf_Plane354"
+   ],
+   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_tibiofibular_ligament_left": {
+   "label": "Anterior Tibiofibular Ligament (Left)",
+   "name": "Anterior Tibiofibular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "lateral-ligaments"
+   ],
+   "meshNames": [
+    "Anterior_tibiofibular_ligamentl001_Plane352",
+    "Anterior_tibiofibular_ligamentl_Plane353"
+   ],
+   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_tibiofibular_ligament_right": {
+   "label": "Anterior Tibiofibular Ligament (Right)",
+   "name": "Anterior Tibiofibular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "lateral-ligaments"
+   ],
+   "meshNames": [
+    "Anterior_tibiofibular_ligamentr001_Plane353",
+    "Anterior_tibiofibular_ligamentr_Plane352"
+   ],
+   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "articular_capsule_of_interphalangeal_joint_of_great_toe_left": {
+   "label": "Articular Capsule Of Interphalangeal Joint Of Great Toe (Left)",
+   "name": "Articular Capsule Of Interphalangeal Joint Of Great Toe",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "toes_underside"
+   ],
+   "rules": [
+    "great-toe-capsule"
+   ],
+   "meshNames": [
+    "Articular_capsule_of_interphalangeal_joint_of_great_toel_Cube102"
+   ],
+   "source": "name rule great-toe-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "articular_capsule_of_interphalangeal_joint_of_great_toe_right": {
+   "label": "Articular Capsule Of Interphalangeal Joint Of Great Toe (Right)",
+   "name": "Articular Capsule Of Interphalangeal Joint Of Great Toe",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "toes_underside"
+   ],
+   "rules": [
+    "great-toe-capsule"
+   ],
+   "meshNames": [
+    "Articular_capsule_of_interphalangeal_joint_of_great_toer_Cube102"
+   ],
+   "source": "name rule great-toe-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "articular_capsules_of_distal_interphalangeal_joints_of_foot": {
+   "label": "Articular Capsules Of Distal Interphalangeal Joints Of Foot",
+   "name": "Articular Capsules Of Distal Interphalangeal Joints Of Foot",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Articular_capsules_of_distal_interphalangeal_joints_of_foot_Cube099"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "articular_capsules_of_distal_interphalangeal_joints_of_foot_right": {
+   "label": "Articular Capsules Of Distal Interphalangeal Joints Of Foot (Right)",
+   "name": "Articular Capsules Of Distal Interphalangeal Joints Of Foot",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Articular_capsules_of_distal_interphalangeal_joints_of_footr_Cube099"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "articular_capsules_of_proximal_interphalangeal_joints_of_foot_right": {
+   "label": "Articular Capsules Of Proximal Interphalangeal Joints Of Foot (Right)",
+   "name": "Articular Capsules Of Proximal Interphalangeal Joints Of Foot",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Articular_capsules_of_proximal_interphalangeal_joints_of_footr_Cube094"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneal_tendon_left": {
+   "label": "Calcaneal Tendon (Left)",
+   "name": "Calcaneal Tendon",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "achilles"
+   ],
+   "rules": [
+    "calcaneal-tendon"
+   ],
+   "meshNames": [
+    "Calcaneal_tendonl_Generated_Mesh_From_X3D998"
+   ],
+   "source": "name rule calcaneal-tendon: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneal_tendon_right": {
+   "label": "Calcaneal Tendon (Right)",
+   "name": "Calcaneal Tendon",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "achilles"
+   ],
+   "rules": [
+    "calcaneal-tendon"
+   ],
+   "meshNames": [
+    "Calcaneal_tendonr_Generated_Mesh_From_X3D998"
+   ],
+   "source": "name rule calcaneal-tendon: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneocuboid_ligament_left": {
+   "label": "Calcaneocuboid Ligament (Left)",
+   "name": "Calcaneocuboid Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_foot",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "calcaneocuboid"
+   ],
+   "meshNames": [
+    "Calcaneocuboid_ligamentl_Plane348"
+   ],
+   "source": "name rule calcaneocuboid: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneocuboid_ligament_right": {
+   "label": "Calcaneocuboid Ligament (Right)",
+   "name": "Calcaneocuboid Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_foot",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "calcaneocuboid"
+   ],
+   "meshNames": [
+    "Calcaneocuboid_ligamentr_Plane348"
+   ],
+   "source": "name rule calcaneocuboid: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneofibular_ligament_left": {
+   "label": "Calcaneofibular Ligament (Left)",
+   "name": "Calcaneofibular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "lateral-ligaments"
+   ],
+   "meshNames": [
+    "Calcaneofibular_ligamentl_Plane347"
+   ],
+   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneofibular_ligament_right": {
+   "label": "Calcaneofibular Ligament (Right)",
+   "name": "Calcaneofibular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "lateral-ligaments"
+   ],
+   "meshNames": [
+    "Calcaneofibular_ligamentr_Plane347"
+   ],
+   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneonavicular_ligament_left": {
+   "label": "Calcaneonavicular Ligament (Left)",
+   "name": "Calcaneonavicular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "arch_of_foot"
+   ],
+   "rules": [
+    "spring-ligament"
+   ],
+   "meshNames": [
+    "Calcaneonavicular_ligamentl_Plane346"
+   ],
+   "source": "name rule spring-ligament: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneonavicular_ligament_right": {
+   "label": "Calcaneonavicular Ligament (Right)",
+   "name": "Calcaneonavicular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "arch_of_foot"
+   ],
+   "rules": [
+    "spring-ligament"
+   ],
+   "meshNames": [
+    "Calcaneonavicular_ligamentr_Plane346"
+   ],
+   "source": "name rule spring-ligament: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneus_left": {
+   "label": "Calcaneus (Left)",
+   "name": "Calcaneus",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "achilles",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "calcaneus"
+   ],
+   "meshNames": [
+    "Calcaneusl_Generated_Mesh_From_X3D910_1",
+    "Calcaneusl_Generated_Mesh_From_X3D910_2"
+   ],
+   "source": "name rule calcaneus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "calcaneus_right": {
+   "label": "Calcaneus (Right)",
+   "name": "Calcaneus",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "achilles",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "calcaneus"
+   ],
+   "meshNames": [
+    "Calcaneusr_Generated_Mesh_From_X3D910_1",
+    "Calcaneusr_Generated_Mesh_From_X3D910_2"
+   ],
+   "source": "name rule calcaneus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "collateral_interphalangeal_ligaments_of_foot_left": {
+   "label": "Collateral Interphalangeal Ligaments Of Foot (Left)",
+   "name": "Collateral Interphalangeal Ligaments Of Foot",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Collateral_interphalangeal_ligaments_of_footl_Cube090"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "collateral_interphalangeal_ligaments_of_foot_right": {
+   "label": "Collateral Interphalangeal Ligaments Of Foot (Right)",
+   "name": "Collateral Interphalangeal Ligaments Of Foot",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Collateral_interphalangeal_ligaments_of_footr_Cube090"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "cuboid_bone_left": {
+   "label": "Cuboid Bone (Left)",
+   "name": "Cuboid Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "outer_foot"
+   ],
+   "rules": [
+    "cuboid"
+   ],
+   "meshNames": [
+    "Cuboid_bonel_Generated_Mesh_From_X3D894_1",
+    "Cuboid_bonel_Generated_Mesh_From_X3D894_2"
+   ],
+   "source": "name rule cuboid: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "cuboid_bone_right": {
+   "label": "Cuboid Bone (Right)",
+   "name": "Cuboid Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "outer_foot"
+   ],
+   "rules": [
+    "cuboid"
+   ],
+   "meshNames": [
+    "Cuboid_boner_Generated_Mesh_From_X3D894_1",
+    "Cuboid_boner_Generated_Mesh_From_X3D894_2"
+   ],
+   "source": "name rule cuboid: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "cuneocuboid_interosseus_ligament_left": {
+   "label": "Cuneocuboid Interosseus Ligament (Left)",
+   "name": "Cuneocuboid Interosseus Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "small-foot-ligaments"
+   ],
+   "meshNames": [
+    "Cuneocuboid_interosseus_ligamentl_Generated_Mesh_From_X3D991"
+   ],
+   "source": "name rule small-foot-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "cuneocuboid_interosseus_ligament_right": {
+   "label": "Cuneocuboid Interosseus Ligament (Right)",
+   "name": "Cuneocuboid Interosseus Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "small-foot-ligaments"
+   ],
+   "meshNames": [
+    "Cuneocuboid_interosseus_ligamentr001_Generated_Mesh_From_X3D991"
+   ],
+   "source": "name rule small-foot-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "cuneometatarsal_interosseus_ligaments_left": {
+   "label": "Cuneometatarsal Interosseus Ligaments (Left)",
+   "name": "Cuneometatarsal Interosseus Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "small-foot-ligaments"
+   ],
+   "meshNames": [
+    "Cuneometatarsal_interosseus_ligamentsl_Plane341"
+   ],
+   "source": "name rule small-foot-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "cuneometatarsal_interosseus_ligaments_right": {
+   "label": "Cuneometatarsal Interosseus Ligaments (Right)",
+   "name": "Cuneometatarsal Interosseus Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "small-foot-ligaments"
+   ],
+   "meshNames": [
+    "Cuneometatarsal_interosseus_ligamentsr_Plane341"
+   ],
+   "source": "name rule small-foot-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "deep_transverse_metatarsal_ligament_left": {
+   "label": "Deep Transverse Metatarsal Ligament (Left)",
+   "name": "Deep Transverse Metatarsal Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot",
+    "toes_underside"
+   ],
+   "rules": [
+    "deep-transverse"
+   ],
+   "meshNames": [
+    "Deep_transverse_metatarsal_ligamentl_Cube084"
+   ],
+   "source": "name rule deep-transverse: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "deep_transverse_metatarsal_ligament_right": {
+   "label": "Deep Transverse Metatarsal Ligament (Right)",
+   "name": "Deep Transverse Metatarsal Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot",
+    "toes_underside"
+   ],
+   "rules": [
+    "deep-transverse"
+   ],
+   "meshNames": [
+    "Deep_transverse_metatarsal_ligamentr_Cube084"
+   ],
+   "source": "name rule deep-transverse: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "distal_phalanx_of_1st_finger_of_foot_left": {
+   "label": "Distal Phalanx Of 1st Finger Of Foot (Left)",
+   "name": "Distal Phalanx Of 1st Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Distal_phalanx_of_1st_finger_of_footl_Generated_Mesh_From_X3D890_1",
+    "Distal_phalanx_of_1st_finger_of_footl_Generated_Mesh_From_X3D890_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "distal_phalanx_of_1st_finger_of_foot_right": {
+   "label": "Distal Phalanx Of 1st Finger Of Foot (Right)",
+   "name": "Distal Phalanx Of 1st Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Distal_phalanx_of_1st_finger_of_footr_Generated_Mesh_From_X3D890_1",
+    "Distal_phalanx_of_1st_finger_of_footr_Generated_Mesh_From_X3D890_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "distal_phalanx_of_2d_finger_of_foot_left": {
+   "label": "Distal Phalanx Of 2d Finger Of Foot (Left)",
+   "name": "Distal Phalanx Of 2d Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Distal_phalanx_of_2d_finger_of_footl_Generated_Mesh_From_X3D887_1",
+    "Distal_phalanx_of_2d_finger_of_footl_Generated_Mesh_From_X3D887_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "distal_phalanx_of_2d_finger_of_foot_right": {
+   "label": "Distal Phalanx Of 2d Finger Of Foot (Right)",
+   "name": "Distal Phalanx Of 2d Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Distal_phalanx_of_2d_finger_of_footr_Generated_Mesh_From_X3D887_1",
+    "Distal_phalanx_of_2d_finger_of_footr_Generated_Mesh_From_X3D887_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "distal_phalanx_of_3rd_finger_of_foot_left": {
+   "label": "Distal Phalanx Of 3rd Finger Of Foot (Left)",
+   "name": "Distal Phalanx Of 3rd Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Distal_phalanx_of_3rd_finger_of_footl_Generated_Mesh_From_X3D881_1",
+    "Distal_phalanx_of_3rd_finger_of_footl_Generated_Mesh_From_X3D881_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "distal_phalanx_of_3rd_finger_of_foot_right": {
+   "label": "Distal Phalanx Of 3rd Finger Of Foot (Right)",
+   "name": "Distal Phalanx Of 3rd Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Distal_phalanx_of_3rd_finger_of_footr_Generated_Mesh_From_X3D881_1",
+    "Distal_phalanx_of_3rd_finger_of_footr_Generated_Mesh_From_X3D881_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "distal_phalanx_of_4th_finger_of_foot_left": {
+   "label": "Distal Phalanx Of 4th Finger Of Foot (Left)",
+   "name": "Distal Phalanx Of 4th Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Distal_phalanx_of_4th_finger_of_footl_Generated_Mesh_From_X3D875_1",
+    "Distal_phalanx_of_4th_finger_of_footl_Generated_Mesh_From_X3D875_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "distal_phalanx_of_4th_finger_of_foot_right": {
+   "label": "Distal Phalanx Of 4th Finger Of Foot (Right)",
+   "name": "Distal Phalanx Of 4th Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Distal_phalanx_of_4th_finger_of_footr_Generated_Mesh_From_X3D875_1",
+    "Distal_phalanx_of_4th_finger_of_footr_Generated_Mesh_From_X3D875_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "distal_phalanx_of_5th_finger_of_foot_left": {
+   "label": "Distal Phalanx Of 5th Finger Of Foot (Left)",
+   "name": "Distal Phalanx Of 5th Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Distal_phalanx_of_5th_finger_of_footl_Generated_Mesh_From_X3D872_1",
+    "Distal_phalanx_of_5th_finger_of_footl_Generated_Mesh_From_X3D872_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "distal_phalanx_of_5th_finger_of_foot_right": {
+   "label": "Distal Phalanx Of 5th Finger Of Foot (Right)",
+   "name": "Distal Phalanx Of 5th Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Distal_phalanx_of_5th_finger_of_footr_Generated_Mesh_From_X3D872_1",
+    "Distal_phalanx_of_5th_finger_of_footr_Generated_Mesh_From_X3D872_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_calcaneocuboid_ligament_left": {
+   "label": "Dorsal Calcaneocuboid Ligament (Left)",
+   "name": "Dorsal Calcaneocuboid Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot",
+    "outer_foot",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "dorsal",
+    "calcaneocuboid"
+   ],
+   "meshNames": [
+    "Dorsal_calcaneocuboid_ligamentl_Plane339"
+   ],
+   "source": "name rule dorsal, calcaneocuboid: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_calcaneocuboid_ligament_right": {
+   "label": "Dorsal Calcaneocuboid Ligament (Right)",
+   "name": "Dorsal Calcaneocuboid Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot",
+    "outer_foot",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "dorsal",
+    "calcaneocuboid"
+   ],
+   "meshNames": [
+    "Dorsal_calcaneocuboid_ligamentr_Plane339"
+   ],
+   "source": "name rule dorsal, calcaneocuboid: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_cuboidonavicular_ligament_left": {
+   "label": "Dorsal Cuboidonavicular Ligament (Left)",
+   "name": "Dorsal Cuboidonavicular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_cuboidonavicular_ligamentl_Plane337"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_cuboidonavicular_ligament_right": {
+   "label": "Dorsal Cuboidonavicular Ligament (Right)",
+   "name": "Dorsal Cuboidonavicular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_cuboidonavicular_ligamentr_Plane337"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_cuneocuboid_ligament_left": {
+   "label": "Dorsal Cuneocuboid Ligament (Left)",
+   "name": "Dorsal Cuneocuboid Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_cuneocuboid_ligamentl_Plane336"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_cuneocuboid_ligament_right": {
+   "label": "Dorsal Cuneocuboid Ligament (Right)",
+   "name": "Dorsal Cuneocuboid Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_cuneocuboid_ligamentr_Plane336"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_cuneonavicular_ligaments_left": {
+   "label": "Dorsal Cuneonavicular Ligaments (Left)",
+   "name": "Dorsal Cuneonavicular Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_cuneonavicular_ligamentsl_Plane335"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_cuneonavicular_ligaments_right": {
+   "label": "Dorsal Cuneonavicular Ligaments (Right)",
+   "name": "Dorsal Cuneonavicular Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_cuneonavicular_ligamentsr_Plane335"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_intercuneiform_ligaments_left": {
+   "label": "Dorsal Intercuneiform Ligaments (Left)",
+   "name": "Dorsal Intercuneiform Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_intercuneiform_ligamentsl_Plane333"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_intercuneiform_ligaments_right": {
+   "label": "Dorsal Intercuneiform Ligaments (Right)",
+   "name": "Dorsal Intercuneiform Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_intercuneiform_ligamentsr_Plane333"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_interossei_muscles_of_foot_left": {
+   "label": "Dorsal Interossei Muscles Of Foot (Left)",
+   "name": "Dorsal Interossei Muscles Of Foot",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "dorsal",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Dorsal_interossei_muscles_of_footl_Generated_Mesh_From_X3D980"
+   ],
+   "source": "name rule dorsal, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_interossei_muscles_of_foot_right": {
+   "label": "Dorsal Interossei Muscles Of Foot (Right)",
+   "name": "Dorsal Interossei Muscles Of Foot",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "dorsal",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Dorsal_interossei_muscles_of_footr_Generated_Mesh_From_X3D980"
+   ],
+   "source": "name rule dorsal, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_metatarsal_ligaments_left": {
+   "label": "Dorsal Metatarsal Ligaments (Left)",
+   "name": "Dorsal Metatarsal Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_metatarsal_ligamentsl_Plane331"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_metatarsal_ligaments_right": {
+   "label": "Dorsal Metatarsal Ligaments (Right)",
+   "name": "Dorsal Metatarsal Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_metatarsal_ligamentsr_Plane331"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_tarsometatarsal_ligaments_left": {
+   "label": "Dorsal Tarsometatarsal Ligaments (Left)",
+   "name": "Dorsal Tarsometatarsal Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_tarsometatarsal_ligamentsl_Plane327"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_tarsometatarsal_ligaments_right": {
+   "label": "Dorsal Tarsometatarsal Ligaments (Right)",
+   "name": "Dorsal Tarsometatarsal Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "dorsal"
+   ],
+   "meshNames": [
+    "Dorsal_tarsometatarsal_ligamentsr_Plane327"
+   ],
+   "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_longus_left": {
+   "label": "Extensor Digitorum Longus (Left)",
+   "name": "Extensor Digitorum Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "shin_front",
+    "top_of_foot"
+   ],
+   "rules": [
+    "zone:extensor_digitorum_longus"
+   ],
+   "meshNames": [
+    "Extensor_digitorum_longusl_Generated_Mesh_From_X3D972_1",
+    "Extensor_digitorum_longusl_Generated_Mesh_From_X3D972_2"
+   ],
+   "source": "name rule zone:extensor_digitorum_longus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_longus_right": {
+   "label": "Extensor Digitorum Longus (Right)",
+   "name": "Extensor Digitorum Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "shin_front",
+    "top_of_foot"
+   ],
+   "rules": [
+    "zone:extensor_digitorum_longus"
+   ],
+   "meshNames": [
+    "Extensor_digitorum_longusr_Generated_Mesh_From_X3D972_1",
+    "Extensor_digitorum_longusr_Generated_Mesh_From_X3D972_2"
+   ],
+   "source": "name rule zone:extensor_digitorum_longus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_hallucis_brevis_left": {
+   "label": "Extensor Hallucis Brevis (Left)",
+   "name": "Extensor Hallucis Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Extensor_hallucis_brevisl_Generated_Mesh_From_X3D970_1",
+    "Extensor_hallucis_brevisl_Generated_Mesh_From_X3D970_2"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_hallucis_brevis_right": {
+   "label": "Extensor Hallucis Brevis (Right)",
+   "name": "Extensor Hallucis Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Extensor_hallucis_brevisr_Generated_Mesh_From_X3D970_1",
+    "Extensor_hallucis_brevisr_Generated_Mesh_From_X3D970_2"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_hallucis_longus_left": {
+   "label": "Extensor Hallucis Longus (Left)",
+   "name": "Extensor Hallucis Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "shin_front",
+    "top_of_foot"
+   ],
+   "rules": [
+    "zone:extensor_hallucis_longus"
+   ],
+   "meshNames": [
+    "Extensor_hallucis_longusl_Generated_Mesh_From_X3D969_1",
+    "Extensor_hallucis_longusl_Generated_Mesh_From_X3D969_2"
+   ],
+   "source": "name rule zone:extensor_hallucis_longus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_hallucis_longus_right": {
+   "label": "Extensor Hallucis Longus (Right)",
+   "name": "Extensor Hallucis Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "shin_front",
+    "top_of_foot"
+   ],
+   "rules": [
+    "zone:extensor_hallucis_longus"
+   ],
+   "meshNames": [
+    "Extensor_hallucis_longusr_Generated_Mesh_From_X3D969_1",
+    "Extensor_hallucis_longusr_Generated_Mesh_From_X3D969_2"
+   ],
+   "source": "name rule zone:extensor_hallucis_longus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibula_left": {
+   "label": "Fibula (Left)",
+   "name": "Fibula",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "outer_lower_leg",
+    "outer_ankle"
+   ],
+   "rules": [
+    "fibula"
+   ],
+   "meshNames": [
+    "Fibulal_Generated_Mesh_From_X3D348_1",
+    "Fibulal_Generated_Mesh_From_X3D348_2"
+   ],
+   "source": "name rule fibula: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibula_right": {
+   "label": "Fibula (Right)",
+   "name": "Fibula",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "outer_lower_leg",
+    "outer_ankle"
+   ],
+   "rules": [
+    "fibula"
+   ],
+   "meshNames": [
+    "Fibular_Cone029_1",
+    "Fibular_Cone029_2"
+   ],
+   "source": "name rule fibula: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_brevis_left": {
+   "label": "Fibularis Brevis (Left)",
+   "name": "Fibularis Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle",
+    "outer_lower_leg",
+    "outer_foot"
+   ],
+   "rules": [
+    "zone:fibularis_brevis"
+   ],
+   "meshNames": [
+    "Fibularis_brevisl_Generated_Mesh_From_X3D859_1",
+    "Fibularis_brevisl_Generated_Mesh_From_X3D859_2"
+   ],
+   "source": "name rule zone:fibularis_brevis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_brevis_right": {
+   "label": "Fibularis Brevis (Right)",
+   "name": "Fibularis Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle",
+    "outer_lower_leg",
+    "outer_foot"
+   ],
+   "rules": [
+    "zone:fibularis_brevis"
+   ],
+   "meshNames": [
+    "Fibularis_brevisr_Generated_Mesh_From_X3D859_1",
+    "Fibularis_brevisr_Generated_Mesh_From_X3D859_2"
+   ],
+   "source": "name rule zone:fibularis_brevis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_longus_left": {
+   "label": "Fibularis Longus (Left)",
+   "name": "Fibularis Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle",
+    "outer_lower_leg",
+    "outer_foot"
+   ],
+   "rules": [
+    "zone:fibularis_longus"
+   ],
+   "meshNames": [
+    "Fibularis_longusl_Generated_Mesh_From_X3D857_1",
+    "Fibularis_longusl_Generated_Mesh_From_X3D857_2"
+   ],
+   "source": "name rule zone:fibularis_longus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_longus_right": {
+   "label": "Fibularis Longus (Right)",
+   "name": "Fibularis Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle",
+    "outer_lower_leg",
+    "outer_foot"
+   ],
+   "rules": [
+    "zone:fibularis_longus"
+   ],
+   "meshNames": [
+    "Fibularis_longusr_Generated_Mesh_From_X3D857_1",
+    "Fibularis_longusr_Generated_Mesh_From_X3D857_2"
+   ],
+   "source": "name rule zone:fibularis_longus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_tertius_left": {
+   "label": "Fibularis Tertius (Left)",
+   "name": "Fibularis Tertius",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "ankle_front",
+    "outer_lower_leg"
+   ],
+   "rules": [
+    "fibularis-tertius"
+   ],
+   "meshNames": [
+    "Fibularis_tertiusl_Generated_Mesh_From_X3D855_1",
+    "Fibularis_tertiusl_Generated_Mesh_From_X3D855_2"
+   ],
+   "source": "name rule fibularis-tertius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibularis_tertius_right": {
+   "label": "Fibularis Tertius (Right)",
+   "name": "Fibularis Tertius",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "ankle_front",
+    "outer_lower_leg"
+   ],
+   "rules": [
+    "fibularis-tertius"
+   ],
+   "meshNames": [
+    "Fibularis_tertiusr_Generated_Mesh_From_X3D855_1",
+    "Fibularis_tertiusr_Generated_Mesh_From_X3D855_2"
+   ],
+   "source": "name rule fibularis-tertius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digiti_minimi_of_foot_left": {
+   "label": "Flexor Digiti Minimi Of Foot (Left)",
+   "name": "Flexor Digiti Minimi Of Foot",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Flexor_digiti_minimi_of_footl_Generated_Mesh_From_X3D668"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digiti_minimi_of_foot_right": {
+   "label": "Flexor Digiti Minimi Of Foot (Right)",
+   "name": "Flexor Digiti Minimi Of Foot",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Flexor_digiti_minimi_of_footr_Generated_Mesh_From_X3D668"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_longus_left": {
+   "label": "Flexor Digitorum Longus (Left)",
+   "name": "Flexor Digitorum Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_ankle",
+    "inner_lower_leg",
+    "sole_of_foot",
+    "toes_underside"
+   ],
+   "rules": [
+    "zone:flexor_digitorum_longus"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_longusl_Generated_Mesh_From_X3D502_1",
+    "Flexor_digitorum_longusl_Generated_Mesh_From_X3D502_2"
+   ],
+   "source": "name rule zone:flexor_digitorum_longus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_longus_right": {
+   "label": "Flexor Digitorum Longus (Right)",
+   "name": "Flexor Digitorum Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_ankle",
+    "inner_lower_leg",
+    "sole_of_foot",
+    "toes_underside"
+   ],
+   "rules": [
+    "zone:flexor_digitorum_longus"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_longusr_Generated_Mesh_From_X3D502_1",
+    "Flexor_digitorum_longusr_Generated_Mesh_From_X3D502_2"
+   ],
+   "source": "name rule zone:flexor_digitorum_longus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_hallucis_longus_left": {
+   "label": "Flexor Hallucis Longus (Left)",
+   "name": "Flexor Hallucis Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "toes_underside",
+    "inner_lower_leg",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "zone:flexor_hallucis_longus"
+   ],
+   "meshNames": [
+    "Flexor_hallucis_longusl_Generated_Mesh_From_X3D496_1",
+    "Flexor_hallucis_longusl_Generated_Mesh_From_X3D496_2"
+   ],
+   "source": "name rule zone:flexor_hallucis_longus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_hallucis_longus_right": {
+   "label": "Flexor Hallucis Longus (Right)",
+   "name": "Flexor Hallucis Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "toes_underside",
+    "inner_lower_leg",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "zone:flexor_hallucis_longus"
+   ],
+   "meshNames": [
+    "Flexor_hallucis_longusr_Generated_Mesh_From_X3D496_1",
+    "Flexor_hallucis_longusr_Generated_Mesh_From_X3D496_2"
+   ],
+   "source": "name rule zone:flexor_hallucis_longus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intercuneiform_interosseus_ligaments_left": {
+   "label": "Intercuneiform Interosseus Ligaments (Left)",
+   "name": "Intercuneiform Interosseus Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "small-foot-ligaments"
+   ],
+   "meshNames": [
+    "Intercuneiform_interosseus_ligamentsl_Plane319"
+   ],
+   "source": "name rule small-foot-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intercuneiform_interosseus_ligaments_right": {
+   "label": "Intercuneiform Interosseus Ligaments (Right)",
+   "name": "Intercuneiform Interosseus Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "small-foot-ligaments"
+   ],
+   "meshNames": [
+    "Intercuneiform_interosseus_ligamentsr_Plane319"
+   ],
+   "source": "name rule small-foot-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intermediate_cuneiform_bone_left": {
+   "label": "Intermediate Cuneiform Bone (Left)",
+   "name": "Intermediate Cuneiform Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "inner-tarsals"
+   ],
+   "meshNames": [
+    "Intermediate_cuneiform_bonel_Generated_Mesh_From_X3D798_1",
+    "Intermediate_cuneiform_bonel_Generated_Mesh_From_X3D798_2"
+   ],
+   "source": "name rule inner-tarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intermediate_cuneiform_bone_right": {
+   "label": "Intermediate Cuneiform Bone (Right)",
+   "name": "Intermediate Cuneiform Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "inner-tarsals"
+   ],
+   "meshNames": [
+    "Intermediate_cuneiform_boner_Generated_Mesh_From_X3D798_1",
+    "Intermediate_cuneiform_boner_Generated_Mesh_From_X3D798_2"
+   ],
+   "source": "name rule inner-tarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_cuneiform_bone_left": {
+   "label": "Lateral Cuneiform Bone (Left)",
+   "name": "Lateral Cuneiform Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "inner-tarsals"
+   ],
+   "meshNames": [
+    "Lateral_cuneiform_bonel_Generated_Mesh_From_X3D795_1",
+    "Lateral_cuneiform_bonel_Generated_Mesh_From_X3D795_2"
+   ],
+   "source": "name rule inner-tarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_cuneiform_bone_right": {
+   "label": "Lateral Cuneiform Bone (Right)",
+   "name": "Lateral Cuneiform Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "inner-tarsals"
+   ],
+   "meshNames": [
+    "Lateral_cuneiform_boner_Generated_Mesh_From_X3D795_1",
+    "Lateral_cuneiform_boner_Generated_Mesh_From_X3D795_2"
+   ],
+   "source": "name rule inner-tarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_head_of_flexor_hallucis_brevis_left": {
+   "label": "Lateral Head Of Flexor Hallucis Brevis (Left)",
+   "name": "Lateral Head Of Flexor Hallucis Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Lateral_head_of_flexor_hallucis_brevisl_Generated_Mesh_From_X3D406"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_head_of_flexor_hallucis_brevis_right": {
+   "label": "Lateral Head Of Flexor Hallucis Brevis (Right)",
+   "name": "Lateral Head Of Flexor Hallucis Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Lateral_head_of_flexor_hallucis_brevisr_Generated_Mesh_From_X3D406"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_head_of_gastrocnemius_left": {
+   "label": "Lateral Head Of Gastrocnemius (Left)",
+   "name": "Lateral Head Of Gastrocnemius",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "calf_back",
+    "achilles"
+   ],
+   "rules": [
+    "zone:gastrocnemius"
+   ],
+   "meshNames": [
+    "Lateral_head_of_gastrocnemiusl_Generated_Mesh_From_X3D405_1",
+    "Lateral_head_of_gastrocnemiusl_Generated_Mesh_From_X3D405_2"
+   ],
+   "source": "name rule zone:gastrocnemius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_head_of_gastrocnemius_right": {
+   "label": "Lateral Head Of Gastrocnemius (Right)",
+   "name": "Lateral Head Of Gastrocnemius",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "calf_back",
+    "achilles"
+   ],
+   "rules": [
+    "zone:gastrocnemius"
+   ],
+   "meshNames": [
+    "Lateral_head_of_gastrocnemiusr_Generated_Mesh_From_X3D405_1",
+    "Lateral_head_of_gastrocnemiusr_Generated_Mesh_From_X3D405_2"
+   ],
+   "source": "name rule zone:gastrocnemius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_talocalcaneal_ligament_left": {
+   "label": "Lateral Talocalcaneal Ligament (Left)",
+   "name": "Lateral Talocalcaneal Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "lateral-ligaments"
+   ],
+   "meshNames": [
+    "Lateral_talocalcaneal_ligamentl_Plane310"
+   ],
+   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_talocalcaneal_ligament_right": {
+   "label": "Lateral Talocalcaneal Ligament (Right)",
+   "name": "Lateral Talocalcaneal Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "lateral-ligaments"
+   ],
+   "meshNames": [
+    "Lateral_talocalcaneal_ligamentr_Plane310"
+   ],
+   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "long_plantar_ligament_left": {
+   "label": "Long Plantar Ligament (Left)",
+   "name": "Long Plantar Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "plantar",
+    "long-plantar"
+   ],
+   "meshNames": [
+    "Long_plantar_ligamentl001_Generated_Mesh_From_X3D377",
+    "Long_plantar_ligamentl_Plane308"
+   ],
+   "source": "name rule plantar, long-plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "long_plantar_ligament_right": {
+   "label": "Long Plantar Ligament (Right)",
+   "name": "Long Plantar Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "plantar",
+    "long-plantar"
+   ],
+   "meshNames": [
+    "Long_plantar_ligamentr001_Plane308",
+    "Long_plantar_ligamentr_Generated_Mesh_From_X3D377"
+   ],
+   "source": "name rule plantar, long-plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lumbrical_muscles_of_foot_left": {
+   "label": "Lumbrical Muscles Of Foot (Left)",
+   "name": "Lumbrical Muscles Of Foot",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Lumbrical_muscles_of_footl_Generated_Mesh_From_X3D363"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lumbrical_muscles_of_foot_right": {
+   "label": "Lumbrical Muscles Of Foot (Right)",
+   "name": "Lumbrical Muscles Of Foot",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Lumbrical_muscles_of_footr_Generated_Mesh_From_X3D363"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_cuneiform_bone_left": {
+   "label": "Medial Cuneiform Bone (Left)",
+   "name": "Medial Cuneiform Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "inner-tarsals"
+   ],
+   "meshNames": [
+    "Medial_cuneiform_bonel_Generated_Mesh_From_X3D784_1",
+    "Medial_cuneiform_bonel_Generated_Mesh_From_X3D784_2"
+   ],
+   "source": "name rule inner-tarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_cuneiform_bone_right": {
+   "label": "Medial Cuneiform Bone (Right)",
+   "name": "Medial Cuneiform Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "inner-tarsals"
+   ],
+   "meshNames": [
+    "Medial_cuneiform_boner_Generated_Mesh_From_X3D784_1",
+    "Medial_cuneiform_boner_Generated_Mesh_From_X3D784_2"
+   ],
+   "source": "name rule inner-tarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_head_of_flexor_hallucis_brevis_left": {
+   "label": "Medial Head Of Flexor Hallucis Brevis (Left)",
+   "name": "Medial Head Of Flexor Hallucis Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Medial_head_of_flexor_hallucis_brevisl_Generated_Mesh_From_X3D357"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_head_of_flexor_hallucis_brevis_right": {
+   "label": "Medial Head Of Flexor Hallucis Brevis (Right)",
+   "name": "Medial Head Of Flexor Hallucis Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Medial_head_of_flexor_hallucis_brevisr_Generated_Mesh_From_X3D357"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_head_of_gastrocnemius_left": {
+   "label": "Medial Head Of Gastrocnemius (Left)",
+   "name": "Medial Head Of Gastrocnemius",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "calf_back",
+    "achilles"
+   ],
+   "rules": [
+    "zone:gastrocnemius"
+   ],
+   "meshNames": [
+    "Medial_head_of_gastrocnemiusl_Generated_Mesh_From_X3D355_1",
+    "Medial_head_of_gastrocnemiusl_Generated_Mesh_From_X3D355_2"
+   ],
+   "source": "name rule zone:gastrocnemius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_head_of_gastrocnemius_right": {
+   "label": "Medial Head Of Gastrocnemius (Right)",
+   "name": "Medial Head Of Gastrocnemius",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "calf_back",
+    "achilles"
+   ],
+   "rules": [
+    "zone:gastrocnemius"
+   ],
+   "meshNames": [
+    "Medial_head_of_gastrocnemiusr_Generated_Mesh_From_X3D355_1",
+    "Medial_head_of_gastrocnemiusr_Generated_Mesh_From_X3D355_2"
+   ],
+   "source": "name rule zone:gastrocnemius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_talocalcaneal_ligament_left": {
+   "label": "Medial Talocalcaneal Ligament (Left)",
+   "name": "Medial Talocalcaneal Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_ankle"
+   ],
+   "rules": [
+    "medial-ligaments"
+   ],
+   "meshNames": [
+    "Medial_talocalcaneal_ligamentl_Plane305"
+   ],
+   "source": "name rule medial-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_talocalcaneal_ligament_right": {
+   "label": "Medial Talocalcaneal Ligament (Right)",
+   "name": "Medial Talocalcaneal Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_ankle"
+   ],
+   "rules": [
+    "medial-ligaments"
+   ],
+   "meshNames": [
+    "Medial_talocalcaneal_ligamentr_Plane305"
+   ],
+   "source": "name rule medial-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "metatarsal_interosseus_ligaments_left": {
+   "label": "Metatarsal Interosseus Ligaments (Left)",
+   "name": "Metatarsal Interosseus Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "small-foot-ligaments"
+   ],
+   "meshNames": [
+    "Metatarsal_interosseus_ligamentsl_Plane303"
+   ],
+   "source": "name rule small-foot-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "metatarsal_interosseus_ligaments_right": {
+   "label": "Metatarsal Interosseus Ligaments (Right)",
+   "name": "Metatarsal Interosseus Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "small-foot-ligaments"
+   ],
+   "meshNames": [
+    "Metatarsal_interosseus_ligamentsr_Plane303"
+   ],
+   "source": "name rule small-foot-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "middle_phalanx_of_2d_finger_of_foot_left": {
+   "label": "Middle Phalanx Of 2d Finger Of Foot (Left)",
+   "name": "Middle Phalanx Of 2d Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Middle_phalanx_of_2d_finger_of_footl_Generated_Mesh_From_X3D753_1",
+    "Middle_phalanx_of_2d_finger_of_footl_Generated_Mesh_From_X3D753_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "middle_phalanx_of_2d_finger_of_foot_right": {
+   "label": "Middle Phalanx Of 2d Finger Of Foot (Right)",
+   "name": "Middle Phalanx Of 2d Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Middle_phalanx_of_2d_finger_of_footr_Generated_Mesh_From_X3D753_1",
+    "Middle_phalanx_of_2d_finger_of_footr_Generated_Mesh_From_X3D753_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "middle_phalanx_of_3rd_finger_of_foot_left": {
+   "label": "Middle Phalanx Of 3rd Finger Of Foot (Left)",
+   "name": "Middle Phalanx Of 3rd Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Middle_phalanx_of_3rd_finger_of_footl_Generated_Mesh_From_X3D645_1",
+    "Middle_phalanx_of_3rd_finger_of_footl_Generated_Mesh_From_X3D645_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "middle_phalanx_of_3rd_finger_of_foot_right": {
+   "label": "Middle Phalanx Of 3rd Finger Of Foot (Right)",
+   "name": "Middle Phalanx Of 3rd Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Middle_phalanx_of_3rd_finger_of_footr_Generated_Mesh_From_X3D645_1",
+    "Middle_phalanx_of_3rd_finger_of_footr_Generated_Mesh_From_X3D645_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "middle_phalanx_of_4th_finger_of_foot_left": {
+   "label": "Middle Phalanx Of 4th Finger Of Foot (Left)",
+   "name": "Middle Phalanx Of 4th Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Middle_phalanx_of_4th_finger_of_footl_Generated_Mesh_From_X3D588_1",
+    "Middle_phalanx_of_4th_finger_of_footl_Generated_Mesh_From_X3D588_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "middle_phalanx_of_4th_finger_of_foot_right": {
+   "label": "Middle Phalanx Of 4th Finger Of Foot (Right)",
+   "name": "Middle Phalanx Of 4th Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Middle_phalanx_of_4th_finger_of_footr_Generated_Mesh_From_X3D588_1",
+    "Middle_phalanx_of_4th_finger_of_footr_Generated_Mesh_From_X3D588_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "middle_phalanx_of_5th_finger_of_foot_left": {
+   "label": "Middle Phalanx Of 5th Finger Of Foot (Left)",
+   "name": "Middle Phalanx Of 5th Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Middle_phalanx_of_5th_finger_of_footl_Generated_Mesh_From_X3D283_1",
+    "Middle_phalanx_of_5th_finger_of_footl_Generated_Mesh_From_X3D283_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "middle_phalanx_of_5th_finger_of_foot_right": {
+   "label": "Middle Phalanx Of 5th Finger Of Foot (Right)",
+   "name": "Middle Phalanx Of 5th Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Middle_phalanx_of_5th_finger_of_footr_Generated_Mesh_From_X3D283_1",
+    "Middle_phalanx_of_5th_finger_of_footr_Generated_Mesh_From_X3D283_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "navicular_bone_left": {
+   "label": "Navicular Bone (Left)",
+   "name": "Navicular Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "inner-tarsals"
+   ],
+   "meshNames": [
+    "Navicular_bonel_Generated_Mesh_From_X3D279_1",
+    "Navicular_bonel_Generated_Mesh_From_X3D279_2"
+   ],
+   "source": "name rule inner-tarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "navicular_bone_right": {
+   "label": "Navicular Bone (Right)",
+   "name": "Navicular Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "inner-tarsals"
+   ],
+   "meshNames": [
+    "Navicular_boner_Generated_Mesh_From_X3D279_1",
+    "Navicular_boner_Generated_Mesh_From_X3D279_2"
+   ],
+   "source": "name rule inner-tarsals: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "opponens_digiti_minimi_of_foot_left": {
+   "label": "Opponens Digiti Minimi Of Foot (Left)",
+   "name": "Opponens Digiti Minimi Of Foot",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Opponens_digiti_minimi_of_footl_Generated_Mesh_From_X3D318"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "opponens_digiti_minimi_of_foot_right": {
+   "label": "Opponens Digiti Minimi Of Foot (Right)",
+   "name": "Opponens Digiti Minimi Of Foot",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Opponens_digiti_minimi_of_footr_Generated_Mesh_From_X3D318"
+   ],
+   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_calcaneocuboid_ligament_left": {
+   "label": "Plantar Calcaneocuboid Ligament (Left)",
+   "name": "Plantar Calcaneocuboid Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot",
+    "outer_foot"
+   ],
+   "rules": [
+    "plantar",
+    "calcaneocuboid"
+   ],
+   "meshNames": [
+    "Plantar_calcaneocuboid_ligamentl_Plane289"
+   ],
+   "source": "name rule plantar, calcaneocuboid: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_calcaneocuboid_ligament_right": {
+   "label": "Plantar Calcaneocuboid Ligament (Right)",
+   "name": "Plantar Calcaneocuboid Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot",
+    "outer_foot"
+   ],
+   "rules": [
+    "plantar",
+    "calcaneocuboid"
+   ],
+   "meshNames": [
+    "Plantar_calcaneocuboid_ligamentr_Plane289"
+   ],
+   "source": "name rule plantar, calcaneocuboid: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_calcaneonavivular_ligament_left": {
+   "label": "Plantar Calcaneonavivular Ligament (Left)",
+   "name": "Plantar Calcaneonavivular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "plantar",
+    "spring-ligament"
+   ],
+   "meshNames": [
+    "Plantar_calcaneonavivular_ligamentl_Plane288"
+   ],
+   "source": "name rule plantar, spring-ligament: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_calcaneonavivular_ligament_right": {
+   "label": "Plantar Calcaneonavivular Ligament (Right)",
+   "name": "Plantar Calcaneonavivular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot",
+    "arch_of_foot"
+   ],
+   "rules": [
+    "plantar",
+    "spring-ligament"
+   ],
+   "meshNames": [
+    "Plantar_calcaneonavivular_ligamentr_Plane288"
+   ],
+   "source": "name rule plantar, spring-ligament: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_cuboidonavicular_ligament_left": {
+   "label": "Plantar Cuboidonavicular Ligament (Left)",
+   "name": "Plantar Cuboidonavicular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_cuboidonavicular_ligamentl_Plane287"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_cuboidonavicular_ligament_right": {
+   "label": "Plantar Cuboidonavicular Ligament (Right)",
+   "name": "Plantar Cuboidonavicular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_cuboidonavicular_ligamentr_Plane287"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_cuneocuboid_ligament_left": {
+   "label": "Plantar Cuneocuboid Ligament (Left)",
+   "name": "Plantar Cuneocuboid Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_cuneocuboid_ligamentl_Plane286"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_cuneocuboid_ligament_right": {
+   "label": "Plantar Cuneocuboid Ligament (Right)",
+   "name": "Plantar Cuneocuboid Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_cuneocuboid_ligamentr_Plane286"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_cuneonavicular_ligaments_left": {
+   "label": "Plantar Cuneonavicular Ligaments (Left)",
+   "name": "Plantar Cuneonavicular Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_cuneonavicular_ligamentsl_Plane285"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_cuneonavicular_ligaments_right": {
+   "label": "Plantar Cuneonavicular Ligaments (Right)",
+   "name": "Plantar Cuneonavicular Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_cuneonavicular_ligamentsr_Plane285"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_intercuneiform_ligaments_left": {
+   "label": "Plantar Intercuneiform Ligaments (Left)",
+   "name": "Plantar Intercuneiform Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_intercuneiform_ligamentsl_Plane284"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_intercuneiform_ligaments_right": {
+   "label": "Plantar Intercuneiform Ligaments (Right)",
+   "name": "Plantar Intercuneiform Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_intercuneiform_ligamentsr_Plane284"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_interossei_muscles_left": {
+   "label": "Plantar Interossei Muscles (Left)",
+   "name": "Plantar Interossei Muscles",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Plantar_interossei_musclesl_Generated_Mesh_From_X3D296"
+   ],
+   "source": "name rule plantar, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_interossei_muscles_right": {
+   "label": "Plantar Interossei Muscles (Right)",
+   "name": "Plantar Interossei Muscles",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Plantar_interossei_musclesr_Generated_Mesh_From_X3D296"
+   ],
+   "source": "name rule plantar, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_interphalangeal_ligaments_left": {
+   "label": "Plantar Interphalangeal Ligaments (Left)",
+   "name": "Plantar Interphalangeal Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_interphalangeal_ligamentsl_Cube079"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_interphalangeal_ligaments_right": {
+   "label": "Plantar Interphalangeal Ligaments (Right)",
+   "name": "Plantar Interphalangeal Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_interphalangeal_ligamentsr_Cube079"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_metatarsal_ligaments_left": {
+   "label": "Plantar Metatarsal Ligaments (Left)",
+   "name": "Plantar Metatarsal Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_metatarsal_ligamentsl_Plane283"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_metatarsal_ligaments_right": {
+   "label": "Plantar Metatarsal Ligaments (Right)",
+   "name": "Plantar Metatarsal Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_metatarsal_ligamentsr_Plane283"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_metatarsophalangeal_ligaments_left": {
+   "label": "Plantar Metatarsophalangeal Ligaments (Left)",
+   "name": "Plantar Metatarsophalangeal Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_metatarsophalangeal_ligamentsl_Cube078"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_metatarsophalangeal_ligaments_right": {
+   "label": "Plantar Metatarsophalangeal Ligaments (Right)",
+   "name": "Plantar Metatarsophalangeal Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_metatarsophalangeal_ligamentsr_Cube078"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_tarsometatarsal_ligaments_left": {
+   "label": "Plantar Tarsometatarsal Ligaments (Left)",
+   "name": "Plantar Tarsometatarsal Ligaments",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_tarsometatarsal_ligamentsl_Plane282"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantar_tarsometatarsal_ligaments_right": {
+   "label": "Plantar Tarsometatarsal Ligaments (Right)",
+   "name": "Plantar Tarsometatarsal Ligaments",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantar_tarsometatarsal_ligamentsr_Plane282"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantaris_muscle_left": {
+   "label": "Plantaris Muscle (Left)",
+   "name": "Plantaris Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantaris_musclel_Generated_Mesh_From_X3D294_1",
+    "Plantaris_musclel_Generated_Mesh_From_X3D294_2"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "plantaris_muscle_right": {
+   "label": "Plantaris Muscle (Right)",
+   "name": "Plantaris Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "plantar"
+   ],
+   "meshNames": [
+    "Plantaris_muscler_Generated_Mesh_From_X3D294_1",
+    "Plantaris_muscler_Generated_Mesh_From_X3D294_2"
+   ],
+   "source": "name rule plantar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_talocalcaneal_ligament_left": {
+   "label": "Posterior Talocalcaneal Ligament (Left)",
+   "name": "Posterior Talocalcaneal Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "achilles",
+    "inner_ankle",
+    "outer_ankle"
+   ],
+   "rules": [
+    "posterior-ligaments"
+   ],
+   "meshNames": [
+    "Posterior_talocalcaneal_ligamentl_Plane275"
+   ],
+   "source": "name rule posterior-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_talocalcaneal_ligament_right": {
+   "label": "Posterior Talocalcaneal Ligament (Right)",
+   "name": "Posterior Talocalcaneal Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "achilles",
+    "inner_ankle",
+    "outer_ankle"
+   ],
+   "rules": [
+    "posterior-ligaments"
+   ],
+   "meshNames": [
+    "Posterior_talocalcaneal_ligamentr_Plane275"
+   ],
+   "source": "name rule posterior-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_talofibular_ligamentf": {
+   "label": "Posterior Talofibular Ligamentf",
+   "name": "Posterior Talofibular Ligamentf",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "lateral-ligaments"
+   ],
+   "meshNames": [
+    "Posterior_talofibular_ligamentf001_Plane274",
+    "Posterior_talofibular_ligamentf_Plane274"
+   ],
+   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "proximal_phalanx_of_1st_finger_of_foot_left": {
+   "label": "Proximal Phalanx Of 1st Finger Of Foot (Left)",
+   "name": "Proximal Phalanx Of 1st Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Proximal_phalanx_of_1st_finger_of_footl_Generated_Mesh_From_X3D273_1",
+    "Proximal_phalanx_of_1st_finger_of_footl_Generated_Mesh_From_X3D273_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "proximal_phalanx_of_1st_finger_of_foot_right": {
+   "label": "Proximal Phalanx Of 1st Finger Of Foot (Right)",
+   "name": "Proximal Phalanx Of 1st Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Proximal_phalanx_of_1st_finger_of_footr_Generated_Mesh_From_X3D273_1",
+    "Proximal_phalanx_of_1st_finger_of_footr_Generated_Mesh_From_X3D273_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "proximal_phalanx_of_2d_finger_of_foot_left": {
+   "label": "Proximal Phalanx Of 2d Finger Of Foot (Left)",
+   "name": "Proximal Phalanx Of 2d Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Proximal_phalanx_of_2d_finger_of_footl_Generated_Mesh_From_X3D268_1",
+    "Proximal_phalanx_of_2d_finger_of_footl_Generated_Mesh_From_X3D268_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "proximal_phalanx_of_2d_finger_of_foot_right": {
+   "label": "Proximal Phalanx Of 2d Finger Of Foot (Right)",
+   "name": "Proximal Phalanx Of 2d Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Proximal_phalanx_of_2d_finger_of_footr_Generated_Mesh_From_X3D268_1",
+    "Proximal_phalanx_of_2d_finger_of_footr_Generated_Mesh_From_X3D268_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "proximal_phalanx_of_3rd_finger_of_foot_left": {
+   "label": "Proximal Phalanx Of 3rd Finger Of Foot (Left)",
+   "name": "Proximal Phalanx Of 3rd Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Proximal_phalanx_of_3rd_finger_of_footl_Generated_Mesh_From_X3D267_1",
+    "Proximal_phalanx_of_3rd_finger_of_footl_Generated_Mesh_From_X3D267_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "proximal_phalanx_of_3rd_finger_of_foot_right": {
+   "label": "Proximal Phalanx Of 3rd Finger Of Foot (Right)",
+   "name": "Proximal Phalanx Of 3rd Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Proximal_phalanx_of_3rd_finger_of_footr_Generated_Mesh_From_X3D267_1",
+    "Proximal_phalanx_of_3rd_finger_of_footr_Generated_Mesh_From_X3D267_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "proximal_phalanx_of_4th_finger_of_foot_left": {
+   "label": "Proximal Phalanx Of 4th Finger Of Foot (Left)",
+   "name": "Proximal Phalanx Of 4th Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Proximal_phalanx_of_4th_finger_of_footl_Generated_Mesh_From_X3D265_1",
+    "Proximal_phalanx_of_4th_finger_of_footl_Generated_Mesh_From_X3D265_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "proximal_phalanx_of_4th_finger_of_foot_right": {
+   "label": "Proximal Phalanx Of 4th Finger Of Foot (Right)",
+   "name": "Proximal Phalanx Of 4th Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Proximal_phalanx_of_4th_finger_of_footr_Generated_Mesh_From_X3D265_1",
+    "Proximal_phalanx_of_4th_finger_of_footr_Generated_Mesh_From_X3D265_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "proximal_phalanx_of_5th_finger_of_foot_left": {
+   "label": "Proximal Phalanx Of 5th Finger Of Foot (Left)",
+   "name": "Proximal Phalanx Of 5th Finger Of Foot",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Proximal_phalanx_of_5th_finger_of_footl_Generated_Mesh_From_X3D263_1",
+    "Proximal_phalanx_of_5th_finger_of_footl_Generated_Mesh_From_X3D263_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "proximal_phalanx_of_5th_finger_of_foot_right": {
+   "label": "Proximal Phalanx Of 5th Finger Of Foot (Right)",
+   "name": "Proximal Phalanx Of 5th Finger Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "top_of_foot",
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "phalanges",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Proximal_phalanx_of_5th_finger_of_footr_Generated_Mesh_From_X3D263_1",
+    "Proximal_phalanx_of_5th_finger_of_footr_Generated_Mesh_From_X3D263_2"
+   ],
+   "source": "name rule phalanges, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sesamoid_bones_of_foot_right": {
+   "label": "Sesamoid Bones Of Foot (Right)",
+   "name": "Sesamoid Bones Of Foot",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "toes_underside",
+    "sole_of_foot"
+   ],
+   "rules": [
+    "sesamoids",
+    "foot-muscles"
+   ],
+   "meshNames": [
+    "Sesamoid_bones_of_footr003_Generated_Mesh_From_X3D257_1",
+    "Sesamoid_bones_of_footr003_Generated_Mesh_From_X3D257_2",
+    "Sesamoid_bones_of_footr_Generated_Mesh_From_X3D257_1",
+    "Sesamoid_bones_of_footr_Generated_Mesh_From_X3D257_2"
+   ],
+   "source": "name rule sesamoids, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "soleus_muscle_left": {
+   "label": "Soleus Muscle (Left)",
+   "name": "Soleus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "calf_back",
+    "achilles"
+   ],
+   "rules": [
+    "zone:soleus"
+   ],
+   "meshNames": [
+    "Soleus_musclel_Generated_Mesh_From_X3D212_1",
+    "Soleus_musclel_Generated_Mesh_From_X3D212_2"
+   ],
+   "source": "name rule zone:soleus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "soleus_muscle_right": {
+   "label": "Soleus Muscle (Right)",
+   "name": "Soleus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "calf_back",
+    "achilles"
+   ],
+   "rules": [
+    "zone:soleus"
+   ],
+   "meshNames": [
+    "Soleus_muscler_Generated_Mesh_From_X3D212_1",
+    "Soleus_muscler_Generated_Mesh_From_X3D212_2"
+   ],
+   "source": "name rule zone:soleus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "talocalcaneal_interosseus_ligament_left": {
+   "label": "Talocalcaneal Interosseus Ligament (Left)",
+   "name": "Talocalcaneal Interosseus Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "achilles",
+    "inner_ankle",
+    "outer_ankle",
+    "top_of_foot"
+   ],
+   "rules": [
+    "posterior-ligaments",
+    "small-foot-ligaments"
+   ],
+   "meshNames": [
+    "Talocalcaneal_interosseus_ligamentl_Plane259"
+   ],
+   "source": "name rule posterior-ligaments, small-foot-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "talocalcaneal_interosseus_ligament_right": {
+   "label": "Talocalcaneal Interosseus Ligament (Right)",
+   "name": "Talocalcaneal Interosseus Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "achilles",
+    "inner_ankle",
+    "outer_ankle",
+    "top_of_foot"
+   ],
+   "rules": [
+    "posterior-ligaments",
+    "small-foot-ligaments"
+   ],
+   "meshNames": [
+    "Talocalcaneal_interosseus_ligamentr_Plane259"
+   ],
+   "source": "name rule posterior-ligaments, small-foot-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "talonavicular_ligament_left": {
+   "label": "Talonavicular Ligament (Left)",
+   "name": "Talonavicular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot",
+    "inner_ankle"
+   ],
+   "rules": [
+    "talonavicular"
+   ],
+   "meshNames": [
+    "Talonavicular_ligamentl_Plane258"
+   ],
+   "source": "name rule talonavicular: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "talonavicular_ligament_right": {
+   "label": "Talonavicular Ligament (Right)",
+   "name": "Talonavicular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot",
+    "inner_ankle"
+   ],
+   "rules": [
+    "talonavicular"
+   ],
+   "meshNames": [
+    "Talonavicular_ligamentr_Plane258"
+   ],
+   "source": "name rule talonavicular: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "talus_left": {
+   "label": "Talus (Left)",
+   "name": "Talus",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "ankle_front",
+    "inner_ankle",
+    "outer_ankle"
+   ],
+   "rules": [
+    "talus"
+   ],
+   "meshNames": [
+    "Talusl_Generated_Mesh_From_X3D250_1",
+    "Talusl_Generated_Mesh_From_X3D250_2"
+   ],
+   "source": "name rule talus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "talus_right": {
+   "label": "Talus (Right)",
+   "name": "Talus",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "ankle_front",
+    "inner_ankle",
+    "outer_ankle"
+   ],
+   "rules": [
+    "talus"
+   ],
+   "meshNames": [
+    "Talusr_Generated_Mesh_From_X3D250_1",
+    "Talusr_Generated_Mesh_From_X3D250_2"
+   ],
+   "source": "name rule talus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibia_left": {
+   "label": "Tibia (Left)",
+   "name": "Tibia",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "shin_front",
+    "inner_lower_leg",
+    "inner_ankle"
+   ],
+   "rules": [
+    "tibia"
+   ],
+   "meshNames": [
+    "Tibial_Generated_Mesh_From_X3D248_1",
+    "Tibial_Generated_Mesh_From_X3D248_2"
+   ],
+   "source": "name rule tibia: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibia_right": {
+   "label": "Tibia (Right)",
+   "name": "Tibia",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "shin_front",
+    "inner_lower_leg",
+    "inner_ankle"
+   ],
+   "rules": [
+    "tibia"
+   ],
+   "meshNames": [
+    "Tibiar_Cone012_1",
+    "Tibiar_Cone012_2"
+   ],
+   "source": "name rule tibia: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibialis_anterior_muscle_left": {
+   "label": "Tibialis Anterior Muscle (Left)",
+   "name": "Tibialis Anterior Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "shin_front",
+    "ankle_front",
+    "inner_ankle"
+   ],
+   "rules": [
+    "zone:tibialis_anterior"
+   ],
+   "meshNames": [
+    "Tibialis_anterior_musclel_Generated_Mesh_From_X3D154_1",
+    "Tibialis_anterior_musclel_Generated_Mesh_From_X3D154_2"
+   ],
+   "source": "name rule zone:tibialis_anterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibialis_anterior_muscle_right": {
+   "label": "Tibialis Anterior Muscle (Right)",
+   "name": "Tibialis Anterior Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "shin_front",
+    "ankle_front",
+    "inner_ankle"
+   ],
+   "rules": [
+    "zone:tibialis_anterior"
+   ],
+   "meshNames": [
+    "Tibialis_anterior_muscler_Generated_Mesh_From_X3D154_1",
+    "Tibialis_anterior_muscler_Generated_Mesh_From_X3D154_2"
+   ],
+   "source": "name rule zone:tibialis_anterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibialis_posterior_muscle_left": {
+   "label": "Tibialis Posterior Muscle (Left)",
+   "name": "Tibialis Posterior Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_ankle",
+    "inner_lower_leg"
+   ],
+   "rules": [
+    "zone:tibialis_posterior"
+   ],
+   "meshNames": [
+    "Tibialis_posterior_musclel_Generated_Mesh_From_X3D152_1",
+    "Tibialis_posterior_musclel_Generated_Mesh_From_X3D152_2"
+   ],
+   "source": "name rule zone:tibialis_posterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibialis_posterior_muscle_right": {
+   "label": "Tibialis Posterior Muscle (Right)",
+   "name": "Tibialis Posterior Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_ankle",
+    "inner_lower_leg"
+   ],
+   "rules": [
+    "zone:tibialis_posterior"
+   ],
+   "meshNames": [
+    "Tibialis_posterior_muscler_Generated_Mesh_From_X3D152_1",
+    "Tibialis_posterior_muscler_Generated_Mesh_From_X3D152_2"
+   ],
+   "source": "name rule zone:tibialis_posterior: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibiocalcaneal_ligament_left": {
+   "label": "Tibiocalcaneal Ligament (Left)",
+   "name": "Tibiocalcaneal Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_ankle"
+   ],
+   "rules": [
+    "medial-ligaments"
+   ],
+   "meshNames": [
+    "Tibiocalcaneal_ligamentl_Plane257"
+   ],
+   "source": "name rule medial-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibiocalcaneal_ligament_right": {
+   "label": "Tibiocalcaneal Ligament (Right)",
+   "name": "Tibiocalcaneal Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_ankle"
+   ],
+   "rules": [
+    "medial-ligaments"
+   ],
+   "meshNames": [
+    "Tibiocalcaneal_ligamentr_Plane257"
+   ],
+   "source": "name rule medial-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibionavicular_ligament_left": {
+   "label": "Tibionavicular Ligament (Left)",
+   "name": "Tibionavicular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_ankle"
+   ],
+   "rules": [
+    "medial-ligaments"
+   ],
+   "meshNames": [
+    "Tibionavicular_ligamentl001_Plane255",
+    "Tibionavicular_ligamentl_Plane256"
+   ],
+   "source": "name rule medial-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibionavicular_ligament_right": {
+   "label": "Tibionavicular Ligament (Right)",
+   "name": "Tibionavicular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_ankle"
+   ],
+   "rules": [
+    "medial-ligaments"
+   ],
+   "meshNames": [
+    "Tibionavicular_ligamentr001_Plane256",
+    "Tibionavicular_ligamentr_Plane255"
+   ],
+   "source": "name rule medial-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transverse_tibiofibular_ligament_left": {
+   "label": "Transverse Tibiofibular Ligament (Left)",
+   "name": "Transverse Tibiofibular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "lateral-ligaments"
+   ],
+   "meshNames": [
+    "Transverse_tibiofibular_ligamentl_Plane252"
+   ],
+   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transverse_tibiofibular_ligament_right": {
+   "label": "Transverse Tibiofibular Ligament (Right)",
+   "name": "Transverse Tibiofibular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_ankle"
+   ],
+   "rules": [
+    "lateral-ligaments"
+   ],
+   "meshNames": [
+    "Transverse_tibiofibular_ligamentr_Plane252"
+   ],
+   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  }
+ },
+ "unmapped": []
+}

@@ -1,0 +1,1427 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Built by mobile/scripts/build-region-maps.mjs from scripts/region-defs.mjs with name rules only (no geometry). Keys on mesh and structure, never on the pack layer. A structure can belong to several sub-regions. Structures with no sub-region are in \"unmapped\", never dropped. Urdu and Roman Urdu labels need a native speaker's review. Sub-region ids are the zone ids of shared/pain_zones_lumbar.json (without the \"lumbar.\" prefix).",
+ "source": "name rules in mobile/scripts/region-defs.mjs; Z-Anatomy \"Myology\" structure names (see docs/3d-model.md)",
+ "generatedFrom": "mobile/assets/models/pack/body-lite.json and body-lite-female.json (the build fails if they disagree)",
+ "region": "lumbar",
+ "sided": false,
+ "packRegions": [
+  "lower_back_spine"
+ ],
+ "subRegions": [
+  {
+   "id": "low_back_centre",
+   "labels": {
+    "en": "Low back, in the middle",
+    "ur": "کمر کا نچلا حصہ، بیچ میں",
+    "roman": "Kamar ka nichla hissa, beech mein"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "low_back_side",
+   "labels": {
+    "en": "Low back, on the painful side",
+    "ur": "کمر کا نچلا حصہ، دردناک طرف",
+    "roman": "Kamar ka nichla hissa, dardnaak taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "buttock",
+   "labels": {
+    "en": "Buttock",
+    "ur": "کولہا",
+    "roman": "Kolha"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "back_thigh",
+   "labels": {
+    "en": "Back of the thigh",
+    "ur": "ران کا پچھلا حصہ",
+    "roman": "Raan ka pichla hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "outer_hip",
+   "labels": {
+    "en": "Outer hip",
+    "ur": "کولہے کا باہر والا حصہ",
+    "roman": "Kolhay ka bahar wala hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "groin_front_hip",
+   "labels": {
+    "en": "Groin or front of the hip",
+    "ur": "پیڑو یا کولہے کا اگلا حصہ",
+    "roman": "Pairoo ya kolhay ka agla hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "front_thigh",
+   "labels": {
+    "en": "Front of the thigh",
+    "ur": "ران کا اگلا حصہ",
+    "roman": "Raan ka agla hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "lumbar",
+   "side": null,
+   "labels": {
+    "en": "Lower back",
+    "ur": "کمر کا نچلا حصہ",
+    "roman": "Kamar ka nichla hissa"
+   },
+   "subRegions": {
+    "low_back_centre": [
+     "anterior_longitudinal_ligament",
+     "coccyx",
+     "dorsal_parts_of_lateral_intertransversarii_lumborum_muscles_left",
+     "dorsal_parts_of_lateral_intertransversarii_lumborum_muscles_right",
+     "iliolumbar_ligament_left",
+     "iliolumbar_ligament_right",
+     "interspinales_lumborum_muscles_left",
+     "interspinales_lumborum_muscles_right",
+     "interspinous_ligaments",
+     "intervertebral_disc_l1_l2",
+     "intervertebral_disc_l2_l3",
+     "intervertebral_disc_l3_l4",
+     "intervertebral_disc_l4_l5",
+     "intervertebral_disc_l5_s1",
+     "intervertebral_symphysis_lumbar_vertebrae001_grp1",
+     "intervertebral_symphysis_lumbar_vertebrae002_grp1",
+     "l1",
+     "l2",
+     "l4",
+     "l5",
+     "longissimus_thoracis_right",
+     "longissimus_thoracis_muscle_left",
+     "longissimus_thoracis_muscle_right",
+     "multifidus_lumborum_left",
+     "multifidus_lumborum_right",
+     "multifidus_thoracis_left",
+     "multifidus_thoracis_right",
+     "nucleus_pulposus",
+     "posterior_longitudinal_ligament",
+     "sacrospinous_ligament_left",
+     "sacrospinous_ligament_right",
+     "sacrum",
+     "supraspinous_ligament_right",
+     "ventral_parts_of_lateral_intertransversarii_lumborum_muscles_left",
+     "ventral_parts_of_lateral_intertransversarii_lumborum_muscles_right",
+     "vertebra"
+    ],
+    "low_back_side": [
+     "anterior_sacro_iliac_ligament_left",
+     "anterior_sacro_iliac_ligament_right",
+     "dorsal_parts_of_lateral_intertransversarii_lumborum_muscles_left",
+     "dorsal_parts_of_lateral_intertransversarii_lumborum_muscles_right",
+     "iliocostalis_lumborum_muscle_left",
+     "iliocostalis_lumborum_muscle_right",
+     "interosseus_sacro_iliac_ligament_left",
+     "interosseus_sacro_iliac_ligament_right",
+     "interspinales_lumborum_muscles_left",
+     "interspinales_lumborum_muscles_right",
+     "longissimus_thoracis_right",
+     "longissimus_thoracis_muscle_left",
+     "longissimus_thoracis_muscle_right",
+     "multifidus_lumborum_left",
+     "multifidus_lumborum_right",
+     "multifidus_thoracis_left",
+     "multifidus_thoracis_right",
+     "posterior_sacro_iliac_ligament_left",
+     "posterior_sacro_iliac_ligament_right",
+     "psoas_muscle_left",
+     "psoas_muscle_right",
+     "quadratus_lumborum_muscle_left",
+     "quadratus_lumborum_muscle_right",
+     "ventral_parts_of_lateral_intertransversarii_lumborum_muscles_left",
+     "ventral_parts_of_lateral_intertransversarii_lumborum_muscles_right"
+    ],
+    "buttock": [
+     "anterior_sacro_iliac_ligament_left",
+     "anterior_sacro_iliac_ligament_right",
+     "coccygeus_muscle_left",
+     "coccygeus_muscle_right",
+     "gluteus_maximus_muscle_left",
+     "gluteus_maximus_muscle_right",
+     "gluteus_medius_muscle_left",
+     "gluteus_medius_muscle_right",
+     "gluteus_minimus_muscle_left",
+     "gluteus_minimus_muscle_right",
+     "hip_bone_left",
+     "hip_bone_right",
+     "iliococcygeus_muscle_right",
+     "interosseus_sacro_iliac_ligament_left",
+     "interosseus_sacro_iliac_ligament_right",
+     "nucleus_pulposus",
+     "piriformis_muscle_left",
+     "piriformis_muscle_right",
+     "posterior_sacro_iliac_ligament_left",
+     "posterior_sacro_iliac_ligament_right",
+     "pubococcygeus_muscle_left",
+     "pubococcygeus_muscle_right",
+     "sacrospinous_ligament_left",
+     "sacrospinous_ligament_right"
+    ],
+    "back_thigh": [
+     "piriformis_muscle_left",
+     "piriformis_muscle_right"
+    ],
+    "outer_hip": [
+     "gluteus_medius_muscle_left",
+     "gluteus_medius_muscle_right",
+     "gluteus_minimus_muscle_left",
+     "gluteus_minimus_muscle_right",
+     "hip_bone_left",
+     "hip_bone_right",
+     "quadratus_lumborum_muscle_left",
+     "quadratus_lumborum_muscle_right"
+    ],
+    "groin_front_hip": [
+     "iliacus_muscle_left",
+     "iliacus_muscle_right",
+     "psoas_muscle_left",
+     "psoas_muscle_right"
+    ],
+    "front_thigh": [
+     "iliacus_muscle_left",
+     "iliacus_muscle_right",
+     "psoas_muscle_left",
+     "psoas_muscle_right"
+    ]
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "structures": {
+  "anterior_longitudinal_ligament": {
+   "label": "Anterior Longitudinal Ligament",
+   "name": "Anterior Longitudinal Ligament",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "spinal-ligaments"
+   ],
+   "meshNames": [
+    "Anterior_longitudinal_ligament_Plane359"
+   ],
+   "source": "name rule spinal-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_sacro_iliac_ligament_left": {
+   "label": "Anterior Sacro Iliac Ligament (Left)",
+   "name": "Anterior Sacro Iliac Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock",
+    "low_back_side"
+   ],
+   "rules": [
+    "sacroiliac"
+   ],
+   "meshNames": [
+    "Anterior_sacro_iliac_ligamentl_Plane356"
+   ],
+   "source": "name rule sacroiliac: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_sacro_iliac_ligament_right": {
+   "label": "Anterior Sacro Iliac Ligament (Right)",
+   "name": "Anterior Sacro Iliac Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock",
+    "low_back_side"
+   ],
+   "rules": [
+    "sacroiliac"
+   ],
+   "meshNames": [
+    "Anterior_sacro_iliac_ligamentr_Plane356"
+   ],
+   "source": "name rule sacroiliac: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "coccygeus_muscle_left": {
+   "label": "Coccygeus Muscle (Left)",
+   "name": "Coccygeus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock"
+   ],
+   "rules": [
+    "pelvic-floor"
+   ],
+   "meshNames": [
+    "Coccygeus_musclel_Generated_Mesh_From_X3D995"
+   ],
+   "source": "name rule pelvic-floor: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "coccygeus_muscle_right": {
+   "label": "Coccygeus Muscle (Right)",
+   "name": "Coccygeus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock"
+   ],
+   "rules": [
+    "pelvic-floor"
+   ],
+   "meshNames": [
+    "Coccygeus_muscler_Generated_Mesh_From_X3D995"
+   ],
+   "source": "name rule pelvic-floor: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "coccyx": {
+   "label": "Coccyx",
+   "name": "Coccyx",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "vertebrae"
+   ],
+   "meshNames": [
+    "Coccyx_Cone045"
+   ],
+   "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_parts_of_lateral_intertransversarii_lumborum_muscles_left": {
+   "label": "Dorsal Parts Of Lateral Intertransversarii Lumborum Muscles (Left)",
+   "name": "Dorsal Parts Of Lateral Intertransversarii Lumborum Muscles",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "lumbar-small-muscles"
+   ],
+   "meshNames": [
+    "Dorsal_parts_of_lateral_intertransversarii_lumborum_musclesl_Generated_Mesh_From_X3D978"
+   ],
+   "source": "name rule lumbar-small-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_parts_of_lateral_intertransversarii_lumborum_muscles_right": {
+   "label": "Dorsal Parts Of Lateral Intertransversarii Lumborum Muscles (Right)",
+   "name": "Dorsal Parts Of Lateral Intertransversarii Lumborum Muscles",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "lumbar-small-muscles"
+   ],
+   "meshNames": [
+    "Dorsal_parts_of_lateral_intertransversarii_lumborum_musclesr_Generated_Mesh_From_X3D978"
+   ],
+   "source": "name rule lumbar-small-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_maximus_muscle_left": {
+   "label": "Gluteus Maximus Muscle (Left)",
+   "name": "Gluteus Maximus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock"
+   ],
+   "rules": [
+    "zone:gluteus_maximus"
+   ],
+   "meshNames": [
+    "Gluteus_maximus_musclel_Generated_Mesh_From_X3D488"
+   ],
+   "source": "name rule zone:gluteus_maximus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_maximus_muscle_right": {
+   "label": "Gluteus Maximus Muscle (Right)",
+   "name": "Gluteus Maximus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock"
+   ],
+   "rules": [
+    "zone:gluteus_maximus"
+   ],
+   "meshNames": [
+    "Gluteus_maximus_muscler_Generated_Mesh_From_X3D488"
+   ],
+   "source": "name rule zone:gluteus_maximus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_medius_muscle_left": {
+   "label": "Gluteus Medius Muscle (Left)",
+   "name": "Gluteus Medius Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_hip",
+    "buttock"
+   ],
+   "rules": [
+    "zone:gluteus_medius"
+   ],
+   "meshNames": [
+    "Gluteus_medius_musclel_Generated_Mesh_From_X3D486_1",
+    "Gluteus_medius_musclel_Generated_Mesh_From_X3D486_2"
+   ],
+   "source": "name rule zone:gluteus_medius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_medius_muscle_right": {
+   "label": "Gluteus Medius Muscle (Right)",
+   "name": "Gluteus Medius Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_hip",
+    "buttock"
+   ],
+   "rules": [
+    "zone:gluteus_medius"
+   ],
+   "meshNames": [
+    "Gluteus_medius_muscler_Generated_Mesh_From_X3D486_1",
+    "Gluteus_medius_muscler_Generated_Mesh_From_X3D486_2"
+   ],
+   "source": "name rule zone:gluteus_medius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_minimus_muscle_left": {
+   "label": "Gluteus Minimus Muscle (Left)",
+   "name": "Gluteus Minimus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock",
+    "outer_hip"
+   ],
+   "rules": [
+    "gluteus-minimus"
+   ],
+   "meshNames": [
+    "Gluteus_minimus_musclel_Generated_Mesh_From_X3D484"
+   ],
+   "source": "name rule gluteus-minimus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_minimus_muscle_right": {
+   "label": "Gluteus Minimus Muscle (Right)",
+   "name": "Gluteus Minimus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock",
+    "outer_hip"
+   ],
+   "rules": [
+    "gluteus-minimus"
+   ],
+   "meshNames": [
+    "Gluteus_minimus_muscler_Generated_Mesh_From_X3D484"
+   ],
+   "source": "name rule gluteus-minimus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "hip_bone_left": {
+   "label": "Hip Bone (Left)",
+   "name": "Hip Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "buttock",
+    "outer_hip"
+   ],
+   "rules": [
+    "hip-bone"
+   ],
+   "meshNames": [
+    "Hip_bonel_Generated_Mesh_From_X3D823_1",
+    "Hip_bonel_Generated_Mesh_From_X3D823_2"
+   ],
+   "source": "name rule hip-bone: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "hip_bone_right": {
+   "label": "Hip Bone (Right)",
+   "name": "Hip Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "buttock",
+    "outer_hip"
+   ],
+   "rules": [
+    "hip-bone"
+   ],
+   "meshNames": [
+    "Hip_boner_Cone023_1",
+    "Hip_boner_Cone023_2"
+   ],
+   "source": "name rule hip-bone: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliacus_muscle_left": {
+   "label": "Iliacus Muscle (Left)",
+   "name": "Iliacus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "groin_front_hip",
+    "front_thigh"
+   ],
+   "rules": [
+    "zone:iliacus"
+   ],
+   "meshNames": [
+    "Iliacus_musclel_Generated_Mesh_From_X3D478_1",
+    "Iliacus_musclel_Generated_Mesh_From_X3D478_2"
+   ],
+   "source": "name rule zone:iliacus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliacus_muscle_right": {
+   "label": "Iliacus Muscle (Right)",
+   "name": "Iliacus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "groin_front_hip",
+    "front_thigh"
+   ],
+   "rules": [
+    "zone:iliacus"
+   ],
+   "meshNames": [
+    "Iliacus_muscler_Generated_Mesh_From_X3D478_1",
+    "Iliacus_muscler_Generated_Mesh_From_X3D478_2"
+   ],
+   "source": "name rule zone:iliacus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliococcygeus_muscle_right": {
+   "label": "Iliococcygeus Muscle (Right)",
+   "name": "Iliococcygeus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock"
+   ],
+   "rules": [
+    "pelvic-floor"
+   ],
+   "meshNames": [
+    "Iliococcygeus_muscler001_Generated_Mesh_From_X3D476",
+    "Iliococcygeus_muscler_Generated_Mesh_From_X3D476"
+   ],
+   "source": "name rule pelvic-floor: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliocostalis_lumborum_muscle_left": {
+   "label": "Iliocostalis Lumborum Muscle (Left)",
+   "name": "Iliocostalis Lumborum Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_side"
+   ],
+   "rules": [
+    "zone:iliocostalis_lumborum"
+   ],
+   "meshNames": [
+    "Iliocostalis_lumborum_musclel_Generated_Mesh_From_X3D472"
+   ],
+   "source": "name rule zone:iliocostalis_lumborum: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliocostalis_lumborum_muscle_right": {
+   "label": "Iliocostalis Lumborum Muscle (Right)",
+   "name": "Iliocostalis Lumborum Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_side"
+   ],
+   "rules": [
+    "zone:iliocostalis_lumborum"
+   ],
+   "meshNames": [
+    "Iliocostalis_lumborum_muscler_Generated_Mesh_From_X3D472"
+   ],
+   "source": "name rule zone:iliocostalis_lumborum: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliolumbar_ligament_left": {
+   "label": "Iliolumbar Ligament (Left)",
+   "name": "Iliolumbar Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "spinal-ligaments"
+   ],
+   "meshNames": [
+    "Iliolumbar_ligamentl_Plane323"
+   ],
+   "source": "name rule spinal-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliolumbar_ligament_right": {
+   "label": "Iliolumbar Ligament (Right)",
+   "name": "Iliolumbar Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "spinal-ligaments"
+   ],
+   "meshNames": [
+    "Iliolumbar_ligamentr_Plane323"
+   ],
+   "source": "name rule spinal-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "interosseus_sacro_iliac_ligament_left": {
+   "label": "Interosseus Sacro Iliac Ligament (Left)",
+   "name": "Interosseus Sacro Iliac Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock",
+    "low_back_side"
+   ],
+   "rules": [
+    "sacroiliac"
+   ],
+   "meshNames": [
+    "Interosseus_sacro_iliac_ligamentl_Plane316"
+   ],
+   "source": "name rule sacroiliac: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "interosseus_sacro_iliac_ligament_right": {
+   "label": "Interosseus Sacro Iliac Ligament (Right)",
+   "name": "Interosseus Sacro Iliac Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock",
+    "low_back_side"
+   ],
+   "rules": [
+    "sacroiliac"
+   ],
+   "meshNames": [
+    "Interosseus_sacro_iliac_ligamentr_Plane316"
+   ],
+   "source": "name rule sacroiliac: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "interspinales_lumborum_muscles_left": {
+   "label": "Interspinales Lumborum Muscles (Left)",
+   "name": "Interspinales Lumborum Muscles",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "lumbar-small-muscles"
+   ],
+   "meshNames": [
+    "Interspinales_lumborum_musclesl_Generated_Mesh_From_X3D446"
+   ],
+   "source": "name rule lumbar-small-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "interspinales_lumborum_muscles_right": {
+   "label": "Interspinales Lumborum Muscles (Right)",
+   "name": "Interspinales Lumborum Muscles",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "lumbar-small-muscles"
+   ],
+   "meshNames": [
+    "Interspinales_lumborum_musclesr_Generated_Mesh_From_X3D446"
+   ],
+   "source": "name rule lumbar-small-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "interspinous_ligaments": {
+   "label": "Interspinous Ligaments",
+   "name": "Interspinous Ligaments",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "spinal-ligaments"
+   ],
+   "meshNames": [
+    "Interspinous_ligaments_Plane314"
+   ],
+   "source": "name rule spinal-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intervertebral_disc_l1_l2": {
+   "label": "Intervertebral Disc L1 L2",
+   "name": "Intervertebral Disc L1 L2",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "lumbar-discs"
+   ],
+   "meshNames": [
+    "Intervertebral_disc_L1_L2001_Generated_Mesh_From_X3D433",
+    "Intervertebral_disc_L1_L2_Generated_Mesh_From_X3D091"
+   ],
+   "source": "name rule lumbar-discs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intervertebral_disc_l2_l3": {
+   "label": "Intervertebral Disc L2 L3",
+   "name": "Intervertebral Disc L2 L3",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "lumbar-discs"
+   ],
+   "meshNames": [
+    "Intervertebral_disc_L2_L3001_Generated_Mesh_From_X3D432",
+    "Intervertebral_disc_L2_L3_Generated_Mesh_From_X3D090"
+   ],
+   "source": "name rule lumbar-discs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intervertebral_disc_l3_l4": {
+   "label": "Intervertebral Disc L3 L4",
+   "name": "Intervertebral Disc L3 L4",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "lumbar-discs"
+   ],
+   "meshNames": [
+    "Intervertebral_disc_L3_L4001_Generated_Mesh_From_X3D431",
+    "Intervertebral_disc_L3_L4_Generated_Mesh_From_X3D089"
+   ],
+   "source": "name rule lumbar-discs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intervertebral_disc_l4_l5": {
+   "label": "Intervertebral Disc L4 L5",
+   "name": "Intervertebral Disc L4 L5",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "lumbar-discs"
+   ],
+   "meshNames": [
+    "Intervertebral_disc_L4_L5001_Generated_Mesh_From_X3D430",
+    "Intervertebral_disc_L4_L5_Generated_Mesh_From_X3D088"
+   ],
+   "source": "name rule lumbar-discs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intervertebral_disc_l5_s1": {
+   "label": "Intervertebral Disc L5 S1",
+   "name": "Intervertebral Disc L5 S1",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "lumbar-discs"
+   ],
+   "meshNames": [
+    "Intervertebral_disc_L5_S1001_Generated_Mesh_From_X3D429",
+    "Intervertebral_disc_L5_S1_Generated_Mesh_From_X3D087"
+   ],
+   "source": "name rule lumbar-discs: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intervertebral_symphysis_lumbar_vertebrae001_grp1": {
+   "label": "Intervertebral Symphysis Lumbar Vertebrae001 Grp1",
+   "name": "Intervertebral Symphysis Lumbar Vertebrae001 Grp1",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "vertebrae"
+   ],
+   "meshNames": [
+    "Intervertebral_symphysis_Lumbar_vertebrae001_grp1013"
+   ],
+   "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "intervertebral_symphysis_lumbar_vertebrae002_grp1": {
+   "label": "Intervertebral Symphysis Lumbar Vertebrae002 Grp1",
+   "name": "Intervertebral Symphysis Lumbar Vertebrae002 Grp1",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "vertebrae"
+   ],
+   "meshNames": [
+    "Intervertebral_symphysis_Lumbar_vertebrae002_grp1002"
+   ],
+   "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "l1": {
+   "label": "L1",
+   "name": "L1",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "vertebrae"
+   ],
+   "meshNames": [
+    "L1_Generated_Mesh_From_X3D016_1",
+    "L1_Generated_Mesh_From_X3D016_2"
+   ],
+   "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "l2": {
+   "label": "L2",
+   "name": "L2",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "vertebrae"
+   ],
+   "meshNames": [
+    "L2_Generated_Mesh_From_X3D017_1",
+    "L2_Generated_Mesh_From_X3D017_2"
+   ],
+   "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "l4": {
+   "label": "L4",
+   "name": "L4",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "vertebrae"
+   ],
+   "meshNames": [
+    "L4_Generated_Mesh_From_X3D019_1",
+    "L4_Generated_Mesh_From_X3D019_2"
+   ],
+   "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "l5": {
+   "label": "L5",
+   "name": "L5",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "vertebrae"
+   ],
+   "meshNames": [
+    "L5_Generated_Mesh_From_X3D020_1",
+    "L5_Generated_Mesh_From_X3D020_2"
+   ],
+   "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "longissimus_thoracis_right": {
+   "label": "Longissimus Thoracis (Right)",
+   "name": "Longissimus Thoracis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "zone:longissimus_thoracis"
+   ],
+   "meshNames": [
+    "Longissimus_thoracisr002_Generated_Mesh_From_X3D369",
+    "Longissimus_thoracisr_Generated_Mesh_From_X3D369"
+   ],
+   "source": "name rule zone:longissimus_thoracis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "longissimus_thoracis_muscle_left": {
+   "label": "Longissimus Thoracis Muscle (Left)",
+   "name": "Longissimus Thoracis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "zone:longissimus_thoracis"
+   ],
+   "meshNames": [
+    "Longissimus_thoracis_musclel_Generated_Mesh_From_X3D371"
+   ],
+   "source": "name rule zone:longissimus_thoracis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "longissimus_thoracis_muscle_right": {
+   "label": "Longissimus Thoracis Muscle (Right)",
+   "name": "Longissimus Thoracis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "zone:longissimus_thoracis"
+   ],
+   "meshNames": [
+    "Longissimus_thoracis_muscler_Generated_Mesh_From_X3D371"
+   ],
+   "source": "name rule zone:longissimus_thoracis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "multifidus_lumborum_left": {
+   "label": "Multifidus Lumborum (Left)",
+   "name": "Multifidus Lumborum",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "zone:multifidus"
+   ],
+   "meshNames": [
+    "Multifidus_lumboruml_Generated_Mesh_From_X3D343"
+   ],
+   "source": "name rule zone:multifidus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "multifidus_lumborum_right": {
+   "label": "Multifidus Lumborum (Right)",
+   "name": "Multifidus Lumborum",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "zone:multifidus"
+   ],
+   "meshNames": [
+    "Multifidus_lumborumr_Generated_Mesh_From_X3D343"
+   ],
+   "source": "name rule zone:multifidus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "multifidus_thoracis_left": {
+   "label": "Multifidus Thoracis (Left)",
+   "name": "Multifidus Thoracis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "zone:multifidus"
+   ],
+   "meshNames": [
+    "Multifidus_thoracisl_Generated_Mesh_From_X3D341"
+   ],
+   "source": "name rule zone:multifidus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "multifidus_thoracis_right": {
+   "label": "Multifidus Thoracis (Right)",
+   "name": "Multifidus Thoracis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "zone:multifidus"
+   ],
+   "meshNames": [
+    "Multifidus_thoracisr_Generated_Mesh_From_X3D341"
+   ],
+   "source": "name rule zone:multifidus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "nucleus_pulposus": {
+   "label": "Nucleus Pulposus",
+   "name": "Nucleus Pulposus",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre",
+    "buttock"
+   ],
+   "rules": [
+    "nucleus-sacrospinous"
+   ],
+   "meshNames": [
+    "Nucleus_pulposus001_Sphere053",
+    "Nucleus_pulposus002_Sphere052",
+    "Nucleus_pulposus003_Sphere051",
+    "Nucleus_pulposus004_Sphere050",
+    "Nucleus_pulposus005_Sphere049",
+    "Nucleus_pulposus006_Sphere048",
+    "Nucleus_pulposus007_Sphere047",
+    "Nucleus_pulposus008_Sphere046",
+    "Nucleus_pulposus009_Sphere045",
+    "Nucleus_pulposus010_Sphere044",
+    "Nucleus_pulposus011_Sphere043",
+    "Nucleus_pulposus012_Sphere042",
+    "Nucleus_pulposus013_Sphere041",
+    "Nucleus_pulposus014_Sphere040",
+    "Nucleus_pulposus015_Sphere039",
+    "Nucleus_pulposus016_Sphere038",
+    "Nucleus_pulposus017_Sphere037",
+    "Nucleus_pulposus018_Sphere036",
+    "Nucleus_pulposus019_Sphere035",
+    "Nucleus_pulposus020_Sphere034",
+    "Nucleus_pulposus021_Sphere033",
+    "Nucleus_pulposus022_Sphere032",
+    "Nucleus_pulposus023_Sphere056",
+    "Nucleus_pulposus024_Sphere057",
+    "Nucleus_pulposus025_Sphere058",
+    "Nucleus_pulposus026_Sphere059",
+    "Nucleus_pulposus027_Sphere060",
+    "Nucleus_pulposus028_Sphere061",
+    "Nucleus_pulposus029_Sphere062",
+    "Nucleus_pulposus030_Sphere063",
+    "Nucleus_pulposus031_Sphere064",
+    "Nucleus_pulposus032_Sphere065",
+    "Nucleus_pulposus033_Sphere066",
+    "Nucleus_pulposus034_Sphere067",
+    "Nucleus_pulposus035_Sphere068",
+    "Nucleus_pulposus036_Sphere069",
+    "Nucleus_pulposus037_Sphere070",
+    "Nucleus_pulposus038_Sphere071",
+    "Nucleus_pulposus039_Sphere072",
+    "Nucleus_pulposus040_Sphere073",
+    "Nucleus_pulposus041_Sphere074",
+    "Nucleus_pulposus042_Sphere075",
+    "Nucleus_pulposus043_Sphere076",
+    "Nucleus_pulposus044_Sphere077",
+    "Nucleus_pulposus045_Sphere078",
+    "Nucleus_pulposus_Sphere054"
+   ],
+   "source": "name rule nucleus-sacrospinous: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "piriformis_muscle_left": {
+   "label": "Piriformis Muscle (Left)",
+   "name": "Piriformis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock",
+    "back_thigh"
+   ],
+   "rules": [
+    "zone:piriformis"
+   ],
+   "meshNames": [
+    "Piriformis_musclel_Generated_Mesh_From_X3D298"
+   ],
+   "source": "name rule zone:piriformis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "piriformis_muscle_right": {
+   "label": "Piriformis Muscle (Right)",
+   "name": "Piriformis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock",
+    "back_thigh"
+   ],
+   "rules": [
+    "zone:piriformis"
+   ],
+   "meshNames": [
+    "Piriformis_muscler_Generated_Mesh_From_X3D298"
+   ],
+   "source": "name rule zone:piriformis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_longitudinal_ligament": {
+   "label": "Posterior Longitudinal Ligament",
+   "name": "Posterior Longitudinal Ligament",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "spinal-ligaments"
+   ],
+   "meshNames": [
+    "Posterior_longitudinal_ligament_Plane279"
+   ],
+   "source": "name rule spinal-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_sacro_iliac_ligament_left": {
+   "label": "Posterior Sacro Iliac Ligament (Left)",
+   "name": "Posterior Sacro Iliac Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock",
+    "low_back_side"
+   ],
+   "rules": [
+    "sacroiliac"
+   ],
+   "meshNames": [
+    "Posterior_sacro_iliac_ligamentl_Plane276"
+   ],
+   "source": "name rule sacroiliac: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_sacro_iliac_ligament_right": {
+   "label": "Posterior Sacro Iliac Ligament (Right)",
+   "name": "Posterior Sacro Iliac Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock",
+    "low_back_side"
+   ],
+   "rules": [
+    "sacroiliac"
+   ],
+   "meshNames": [
+    "Posterior_sacro_iliac_ligamentr_Plane276"
+   ],
+   "source": "name rule sacroiliac: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "psoas_muscle_left": {
+   "label": "Psoas Muscle (Left)",
+   "name": "Psoas Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "groin_front_hip",
+    "low_back_side",
+    "front_thigh"
+   ],
+   "rules": [
+    "zone:psoas_major"
+   ],
+   "meshNames": [
+    "Psoas_musclel_Generated_Mesh_From_X3D282_1",
+    "Psoas_musclel_Generated_Mesh_From_X3D282_2"
+   ],
+   "source": "name rule zone:psoas_major: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "psoas_muscle_right": {
+   "label": "Psoas Muscle (Right)",
+   "name": "Psoas Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "groin_front_hip",
+    "low_back_side",
+    "front_thigh"
+   ],
+   "rules": [
+    "zone:psoas_major"
+   ],
+   "meshNames": [
+    "Psoas_muscler_Generated_Mesh_From_X3D282_1",
+    "Psoas_muscler_Generated_Mesh_From_X3D282_2"
+   ],
+   "source": "name rule zone:psoas_major: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pubococcygeus_muscle_left": {
+   "label": "Pubococcygeus Muscle (Left)",
+   "name": "Pubococcygeus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock"
+   ],
+   "rules": [
+    "pelvic-floor"
+   ],
+   "meshNames": [
+    "Pubococcygeus_musclel_Generated_Mesh_From_X3D280"
+   ],
+   "source": "name rule pelvic-floor: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pubococcygeus_muscle_right": {
+   "label": "Pubococcygeus Muscle (Right)",
+   "name": "Pubococcygeus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "buttock"
+   ],
+   "rules": [
+    "pelvic-floor"
+   ],
+   "meshNames": [
+    "Pubococcygeus_muscler_Generated_Mesh_From_X3D280"
+   ],
+   "source": "name rule pelvic-floor: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "quadratus_lumborum_muscle_left": {
+   "label": "Quadratus Lumborum Muscle (Left)",
+   "name": "Quadratus Lumborum Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_side",
+    "outer_hip"
+   ],
+   "rules": [
+    "zone:quadratus_lumborum"
+   ],
+   "meshNames": [
+    "Quadratus_lumborum_musclel_Generated_Mesh_From_X3D255"
+   ],
+   "source": "name rule zone:quadratus_lumborum: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "quadratus_lumborum_muscle_right": {
+   "label": "Quadratus Lumborum Muscle (Right)",
+   "name": "Quadratus Lumborum Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_side",
+    "outer_hip"
+   ],
+   "rules": [
+    "zone:quadratus_lumborum"
+   ],
+   "meshNames": [
+    "Quadratus_lumborum_muscler_Generated_Mesh_From_X3D255"
+   ],
+   "source": "name rule zone:quadratus_lumborum: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sacrospinous_ligament_left": {
+   "label": "Sacrospinous Ligament (Left)",
+   "name": "Sacrospinous Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "buttock"
+   ],
+   "rules": [
+    "nucleus-sacrospinous"
+   ],
+   "meshNames": [
+    "Sacrospinous_ligamentl_Plane267"
+   ],
+   "source": "name rule nucleus-sacrospinous: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sacrospinous_ligament_right": {
+   "label": "Sacrospinous Ligament (Right)",
+   "name": "Sacrospinous Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "buttock"
+   ],
+   "rules": [
+    "nucleus-sacrospinous"
+   ],
+   "meshNames": [
+    "Sacrospinous_ligamentr_Plane267"
+   ],
+   "source": "name rule nucleus-sacrospinous: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sacrum": {
+   "label": "Sacrum",
+   "name": "Sacrum",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "vertebrae"
+   ],
+   "meshNames": [
+    "Sacrum_Cone016_1",
+    "Sacrum_Cone016_2"
+   ],
+   "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "supraspinous_ligament_right": {
+   "label": "Supraspinous Ligament (Right)",
+   "name": "Supraspinous Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "spinal-ligaments"
+   ],
+   "meshNames": [
+    "Supraspinous_ligamentr_Plane260"
+   ],
+   "source": "name rule spinal-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ventral_parts_of_lateral_intertransversarii_lumborum_muscles_left": {
+   "label": "Ventral Parts Of Lateral Intertransversarii Lumborum Muscles (Left)",
+   "name": "Ventral Parts Of Lateral Intertransversarii Lumborum Muscles",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "lumbar-small-muscles"
+   ],
+   "meshNames": [
+    "Ventral_parts_of_lateral_intertransversarii_lumborum_musclesl_Generated_Mesh_From_X3D125"
+   ],
+   "source": "name rule lumbar-small-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ventral_parts_of_lateral_intertransversarii_lumborum_muscles_right": {
+   "label": "Ventral Parts Of Lateral Intertransversarii Lumborum Muscles (Right)",
+   "name": "Ventral Parts Of Lateral Intertransversarii Lumborum Muscles",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_centre",
+    "low_back_side"
+   ],
+   "rules": [
+    "lumbar-small-muscles"
+   ],
+   "meshNames": [
+    "Ventral_parts_of_lateral_intertransversarii_lumborum_musclesr_Generated_Mesh_From_X3D125"
+   ],
+   "source": "name rule lumbar-small-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "vertebra": {
+   "label": "Vertebra",
+   "name": "Vertebra",
+   "side": null,
+   "kind": "bone",
+   "subRegions": [
+    "low_back_centre"
+   ],
+   "rules": [
+    "vertebrae"
+   ],
+   "meshNames": [
+    "Vertebra_Cone004_1",
+    "Vertebra_Cone004_2"
+   ],
+   "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  }
+ },
+ "unmapped": []
+}

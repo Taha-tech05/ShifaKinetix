@@ -1,0 +1,1800 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Built by mobile/scripts/build-region-maps.mjs from scripts/region-defs.mjs with name rules only (no geometry). Keys on mesh and structure, never on the pack layer. A structure can belong to several sub-regions. Structures with no sub-region are in \"unmapped\", never dropped. Urdu and Roman Urdu labels need a native speaker's review. Sub-region ids are the zone ids of shared/pain_zones_knee.json (without the \"knee.\" prefix).",
+ "source": "name rules in mobile/scripts/region-defs.mjs; Z-Anatomy \"Myology\" structure names (see docs/3d-model.md)",
+ "generatedFrom": "mobile/assets/models/pack/body-lite.json and body-lite-female.json (the build fails if they disagree)",
+ "region": "knee",
+ "sided": true,
+ "packRegions": [
+  "knee"
+ ],
+ "subRegions": [
+  {
+   "id": "front_thigh",
+   "labels": {
+    "en": "Front of the thigh",
+    "ur": "ران کا اگلا حصہ",
+    "roman": "Raan ka agla hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "back_thigh",
+   "labels": {
+    "en": "Back of the thigh",
+    "ur": "ران کا پچھلا حصہ",
+    "roman": "Raan ka pichla hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "inner_thigh",
+   "labels": {
+    "en": "Inner thigh",
+    "ur": "ران کا اندرونی حصہ",
+    "roman": "Raan ka andaroni hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "outer_thigh",
+   "labels": {
+    "en": "Outer thigh",
+    "ur": "ران کا بیرونی حصہ",
+    "roman": "Raan ka beroni hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "knee_front",
+   "labels": {
+    "en": "Front of the knee",
+    "ur": "گھٹنے کا اگلا حصہ",
+    "roman": "Ghutnay ka agla hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "knee_back",
+   "labels": {
+    "en": "Back of the knee",
+    "ur": "گھٹنے کا پچھلا حصہ",
+    "roman": "Ghutnay ka pichla hissa"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "knee_inner",
+   "labels": {
+    "en": "Inside of the knee",
+    "ur": "گھٹنے کے اندر کی طرف",
+    "roman": "Ghutnay ke andar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "knee_outer",
+   "labels": {
+    "en": "Outside of the knee",
+    "ur": "گھٹنے کے باہر کی طرف",
+    "roman": "Ghutnay ke bahar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "calf",
+   "labels": {
+    "en": "Calf",
+    "ur": "پنڈلی",
+    "roman": "Pindli"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "ankle_heel",
+   "labels": {
+    "en": "Ankle or heel",
+    "ur": "ٹخنہ یا ایڑی",
+    "roman": "Takhna ya eri"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "knee_right",
+   "side": "right",
+   "labels": {
+    "en": "Right knee",
+    "ur": "دایاں گھٹنا",
+    "roman": "Dayan ghutna"
+   },
+   "subRegions": {
+    "front_thigh": [
+     "femur_right",
+     "rectus_femoris_muscle_right",
+     "vastus_intermedius_muscle_right"
+    ],
+    "back_thigh": [
+     "femur_right",
+     "long_head_of_biceps_femoris_muscle_right",
+     "semimembranosus_muscle_right",
+     "semitendinosus_muscle_right",
+     "short_head_of_biceps_femoris_muscle_right"
+    ],
+    "inner_thigh": [
+     "adductor_longus_right",
+     "adductor_magnus_right",
+     "femur_right",
+     "gracilis_muscle_right",
+     "sartorius_muscle_right",
+     "semimembranosus_muscle_right",
+     "semitendinosus_muscle_right",
+     "vastus_medialis_muscle_right"
+    ],
+    "outer_thigh": [
+     "fascia_lata_right",
+     "femur_right",
+     "long_head_of_biceps_femoris_muscle_right",
+     "short_head_of_biceps_femoris_muscle_right",
+     "tensor_fasciae_latae_right",
+     "vastus_lateralis_muscle_right"
+    ],
+    "knee_front": [
+     "anterior_cruciate_ligament_right",
+     "anterior_meniscotibial_ligament_lateral_meniscus_right",
+     "anterior_meniscotibial_ligament_medial_meniscus_right",
+     "articular_capsule_of_knee_joint_right",
+     "infrapatellar_fat_pad_right",
+     "meniscopatellar_ligament_right",
+     "patella_right",
+     "posterior_cruciate_ligament_right",
+     "rectus_femoris_muscle_right",
+     "transverse_ligament_of_knee_right",
+     "vastus_lateralis_muscle_right",
+     "vastus_medialis_muscle_right"
+    ],
+    "knee_back": [
+     "anterior_cruciate_ligament_right",
+     "articular_capsule_of_knee_joint_right",
+     "lateral_head_of_gastrocnemius_right",
+     "medial_head_of_gastrocnemius_right",
+     "oblique_popliteal_ligament_right",
+     "popliteofibular_ligament_right",
+     "popliteus_muscle_right",
+     "posterior_cruciate_ligament_right",
+     "posterior_meniscotibial_ligament_lateral_meniscus_right",
+     "posterior_meniscotibial_ligament_medial_meniscus_right"
+    ],
+    "knee_inner": [
+     "anterior_meniscotibial_ligament_medial_meniscus_right",
+     "articular_capsule_of_knee_joint_right",
+     "deep_part_of_tibial_collateral_ligament_right",
+     "gracilis_muscle_right",
+     "medial_meniscus_right",
+     "medial_patellar_retinaculum_right",
+     "posterior_meniscotibial_ligament_medial_meniscus_right",
+     "sartorius_muscle_right",
+     "semimembranosus_muscle_right",
+     "semitendinosus_muscle_right",
+     "superficial_part_of_tibial_collateral_ligament_right",
+     "tibia_right"
+    ],
+    "knee_outer": [
+     "anterior_meniscotibial_ligament_lateral_meniscus_right",
+     "articular_capsule_of_knee_joint_right",
+     "fibula_right",
+     "fibular_collateral_ligament_right",
+     "lateral_meniscus_right",
+     "lateral_patellar_retinaculum_right",
+     "long_head_of_biceps_femoris_muscle_right",
+     "posterior_meniscotibial_ligament_lateral_meniscus_right",
+     "short_head_of_biceps_femoris_muscle_right",
+     "tibia_right"
+    ],
+    "calf": [
+     "fibula_right",
+     "lateral_head_of_gastrocnemius_right",
+     "medial_head_of_gastrocnemius_right",
+     "tibia_right"
+    ],
+    "ankle_heel": []
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "knee_left",
+   "side": "left",
+   "labels": {
+    "en": "Left knee",
+    "ur": "بایاں گھٹنا",
+    "roman": "Bayan ghutna"
+   },
+   "subRegions": {
+    "front_thigh": [
+     "femur_left",
+     "rectus_femoris_muscle_left",
+     "vastus_intermedius_muscle_left"
+    ],
+    "back_thigh": [
+     "femur_left",
+     "long_head_of_biceps_femoris_muscle_left",
+     "semimembranosus_muscle_left",
+     "semitendinosus_muscle_left",
+     "short_head_of_biceps_femoris_muscle_left"
+    ],
+    "inner_thigh": [
+     "adductor_longus_left",
+     "adductor_magnus_left",
+     "femur_left",
+     "gracilis_muscle_left",
+     "sartorius_muscle_left",
+     "semimembranosus_muscle_left",
+     "semitendinosus_muscle_left",
+     "vastus_medialis_muscle_left"
+    ],
+    "outer_thigh": [
+     "fascia_lata_left",
+     "femur_left",
+     "long_head_of_biceps_femoris_muscle_left",
+     "short_head_of_biceps_femoris_muscle_left",
+     "tensor_fasciae_latae_left",
+     "vastus_lateralis_muscle_left"
+    ],
+    "knee_front": [
+     "anterior_cruciate_ligament_left",
+     "anterior_meniscotibial_ligament_lateral_meniscus_left",
+     "anterior_meniscotibial_ligament_medial_meniscus_left",
+     "articular_capsule_of_knee_joint_left",
+     "infrapatellar_fat_pad_left",
+     "meniscopatellar_ligament_left",
+     "patella_left",
+     "posterior_cruciate_ligament_left",
+     "rectus_femoris_muscle_left",
+     "transverse_ligament_of_knee_left",
+     "vastus_lateralis_muscle_left",
+     "vastus_medialis_muscle_left"
+    ],
+    "knee_back": [
+     "anterior_cruciate_ligament_left",
+     "articular_capsule_of_knee_joint_left",
+     "lateral_head_of_gastrocnemius_left",
+     "medial_head_of_gastrocnemius_left",
+     "oblique_popliteal_ligament_left",
+     "popliteofibular_ligament_left",
+     "popliteus_muscle_left",
+     "posterior_cruciate_ligament_left",
+     "posterior_meniscotibial_ligament_lateral_meniscus_left",
+     "posterior_meniscotibial_ligament_medial_meniscus_left"
+    ],
+    "knee_inner": [
+     "anterior_meniscotibial_ligament_medial_meniscus_left",
+     "articular_capsule_of_knee_joint_left",
+     "deep_part_of_tibial_collateral_ligament_left",
+     "gracilis_muscle_left",
+     "medial_meniscus_left",
+     "medial_patellar_retinaculum_left",
+     "posterior_meniscotibial_ligament_medial_meniscus_left",
+     "sartorius_muscle_left",
+     "semimembranosus_muscle_left",
+     "semitendinosus_muscle_left",
+     "superficial_part_of_tibial_collateral_ligament_left",
+     "tibia_left"
+    ],
+    "knee_outer": [
+     "anterior_meniscotibial_ligament_lateral_meniscus_left",
+     "articular_capsule_of_knee_joint_left",
+     "fibula_left",
+     "fibular_collateral_ligament_left",
+     "lateral_meniscus_left",
+     "lateral_patellar_retinaculum_left",
+     "long_head_of_biceps_femoris_muscle_left",
+     "posterior_meniscotibial_ligament_lateral_meniscus_left",
+     "short_head_of_biceps_femoris_muscle_left",
+     "tibia_left"
+    ],
+    "calf": [
+     "fibula_left",
+     "lateral_head_of_gastrocnemius_left",
+     "medial_head_of_gastrocnemius_left",
+     "tibia_left"
+    ],
+    "ankle_heel": []
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "structures": {
+  "adductor_longus_left": {
+   "label": "Adductor Longus (Left)",
+   "name": "Adductor Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_thigh"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_longusl_Generated_Mesh_From_X3D1012_1",
+    "Adductor_longusl_Generated_Mesh_From_X3D1012_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_longus_right": {
+   "label": "Adductor Longus (Right)",
+   "name": "Adductor Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_thigh"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_longusr_Generated_Mesh_From_X3D1012_1",
+    "Adductor_longusr_Generated_Mesh_From_X3D1012_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_magnus_left": {
+   "label": "Adductor Magnus (Left)",
+   "name": "Adductor Magnus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_thigh"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_magnusl_Generated_Mesh_From_X3D1011_1",
+    "Adductor_magnusl_Generated_Mesh_From_X3D1011_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_magnus_right": {
+   "label": "Adductor Magnus (Right)",
+   "name": "Adductor Magnus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_thigh"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_magnusr_Generated_Mesh_From_X3D1011_1",
+    "Adductor_magnusr_Generated_Mesh_From_X3D1011_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_cruciate_ligament_left": {
+   "label": "Anterior Cruciate Ligament (Left)",
+   "name": "Anterior Cruciate Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front",
+    "knee_back"
+   ],
+   "rules": [
+    "cruciate"
+   ],
+   "meshNames": [
+    "Anterior_cruciate_ligamentl001_BezierCurve110",
+    "Anterior_cruciate_ligamentl_BezierCurve096"
+   ],
+   "source": "name rule cruciate: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_cruciate_ligament_right": {
+   "label": "Anterior Cruciate Ligament (Right)",
+   "name": "Anterior Cruciate Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front",
+    "knee_back"
+   ],
+   "rules": [
+    "cruciate"
+   ],
+   "meshNames": [
+    "Anterior_cruciate_ligamentr001_BezierCurve110",
+    "Anterior_cruciate_ligamentr_BezierCurve096"
+   ],
+   "source": "name rule cruciate: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_meniscotibial_ligament_lateral_meniscus_left": {
+   "label": "Anterior Meniscotibial Ligament Lateral Meniscus (Left)",
+   "name": "Anterior Meniscotibial Ligament Lateral Meniscus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_outer",
+    "knee_front"
+   ],
+   "rules": [
+    "lateral-knee",
+    "anterior-knee"
+   ],
+   "meshNames": [
+    "Anterior_meniscotibial_ligament__Lateral_meniscus_l_Plane358"
+   ],
+   "source": "name rule lateral-knee, anterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_meniscotibial_ligament_lateral_meniscus_right": {
+   "label": "Anterior Meniscotibial Ligament Lateral Meniscus (Right)",
+   "name": "Anterior Meniscotibial Ligament Lateral Meniscus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_outer",
+    "knee_front"
+   ],
+   "rules": [
+    "lateral-knee",
+    "anterior-knee"
+   ],
+   "meshNames": [
+    "Anterior_meniscotibial_ligament__Lateral_meniscus_r_Plane358"
+   ],
+   "source": "name rule lateral-knee, anterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_meniscotibial_ligament_medial_meniscus_left": {
+   "label": "Anterior Meniscotibial Ligament Medial Meniscus (Left)",
+   "name": "Anterior Meniscotibial Ligament Medial Meniscus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_inner",
+    "knee_front"
+   ],
+   "rules": [
+    "medial-knee",
+    "anterior-knee"
+   ],
+   "meshNames": [
+    "Anterior_meniscotibial_ligament__Medial_meniscus_l_Plane357"
+   ],
+   "source": "name rule medial-knee, anterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "anterior_meniscotibial_ligament_medial_meniscus_right": {
+   "label": "Anterior Meniscotibial Ligament Medial Meniscus (Right)",
+   "name": "Anterior Meniscotibial Ligament Medial Meniscus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_inner",
+    "knee_front"
+   ],
+   "rules": [
+    "medial-knee",
+    "anterior-knee"
+   ],
+   "meshNames": [
+    "Anterior_meniscotibial_ligament__Medial_meniscus_r_Plane357"
+   ],
+   "source": "name rule medial-knee, anterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "articular_capsule_of_knee_joint_left": {
+   "label": "Articular Capsule Of Knee Joint (Left)",
+   "name": "Articular Capsule Of Knee Joint",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front",
+    "knee_back",
+    "knee_inner",
+    "knee_outer"
+   ],
+   "rules": [
+    "capsule"
+   ],
+   "meshNames": [
+    "Articular_capsule_of_knee_jointl_Generated_Mesh_From_X3D1003"
+   ],
+   "source": "name rule capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "articular_capsule_of_knee_joint_right": {
+   "label": "Articular Capsule Of Knee Joint (Right)",
+   "name": "Articular Capsule Of Knee Joint",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front",
+    "knee_back",
+    "knee_inner",
+    "knee_outer"
+   ],
+   "rules": [
+    "capsule"
+   ],
+   "meshNames": [
+    "Articular_capsule_of_knee_jointr_Generated_Mesh_From_X3D1003"
+   ],
+   "source": "name rule capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "deep_part_of_tibial_collateral_ligament_left": {
+   "label": "Deep Part Of Tibial Collateral Ligament (Left)",
+   "name": "Deep Part Of Tibial Collateral Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_inner"
+   ],
+   "rules": [
+    "medial-knee"
+   ],
+   "meshNames": [
+    "Deep_part_of_tibial_collateral_ligamentl_Plane340"
+   ],
+   "source": "name rule medial-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "deep_part_of_tibial_collateral_ligament_right": {
+   "label": "Deep Part Of Tibial Collateral Ligament (Right)",
+   "name": "Deep Part Of Tibial Collateral Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_inner"
+   ],
+   "rules": [
+    "medial-knee"
+   ],
+   "meshNames": [
+    "Deep_part_of_tibial_collateral_ligamentr_Plane340"
+   ],
+   "source": "name rule medial-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fascia_lata_left": {
+   "label": "Fascia Lata (Left)",
+   "name": "Fascia Lata",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_thigh"
+   ],
+   "rules": [
+    "fascia-lata"
+   ],
+   "meshNames": [
+    "Fascia_latal_Generated_Mesh_From_X3D871"
+   ],
+   "source": "name rule fascia-lata: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fascia_lata_right": {
+   "label": "Fascia Lata (Right)",
+   "name": "Fascia Lata",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_thigh"
+   ],
+   "rules": [
+    "fascia-lata"
+   ],
+   "meshNames": [
+    "Fascia_latar_Generated_Mesh_From_X3D871"
+   ],
+   "source": "name rule fascia-lata: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "femur_left": {
+   "label": "Femur (Left)",
+   "name": "Femur",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front_thigh",
+    "back_thigh",
+    "inner_thigh",
+    "outer_thigh"
+   ],
+   "rules": [
+    "femur"
+   ],
+   "meshNames": [
+    "Femurl_Generated_Mesh_From_X3D867_1",
+    "Femurl_Generated_Mesh_From_X3D867_2"
+   ],
+   "source": "name rule femur: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "femur_right": {
+   "label": "Femur (Right)",
+   "name": "Femur",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front_thigh",
+    "back_thigh",
+    "inner_thigh",
+    "outer_thigh"
+   ],
+   "rules": [
+    "femur"
+   ],
+   "meshNames": [
+    "Femurr_Cone043_1",
+    "Femurr_Cone043_2"
+   ],
+   "source": "name rule femur: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibula_left": {
+   "label": "Fibula (Left)",
+   "name": "Fibula",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "calf",
+    "knee_outer"
+   ],
+   "rules": [
+    "fibula"
+   ],
+   "meshNames": [
+    "Fibulal_Generated_Mesh_From_X3D348_1",
+    "Fibulal_Generated_Mesh_From_X3D348_2"
+   ],
+   "source": "name rule fibula: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibula_right": {
+   "label": "Fibula (Right)",
+   "name": "Fibula",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "calf",
+    "knee_outer"
+   ],
+   "rules": [
+    "fibula"
+   ],
+   "meshNames": [
+    "Fibular_Cone029_1",
+    "Fibular_Cone029_2"
+   ],
+   "source": "name rule fibula: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibular_collateral_ligament_left": {
+   "label": "Fibular Collateral Ligament (Left)",
+   "name": "Fibular Collateral Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_outer"
+   ],
+   "rules": [
+    "lateral-knee"
+   ],
+   "meshNames": [
+    "Fibular_collateral_ligamentl_Plane324"
+   ],
+   "source": "name rule lateral-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fibular_collateral_ligament_right": {
+   "label": "Fibular Collateral Ligament (Right)",
+   "name": "Fibular Collateral Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_outer"
+   ],
+   "rules": [
+    "lateral-knee"
+   ],
+   "meshNames": [
+    "Fibular_collateral_ligamentr_Plane324"
+   ],
+   "source": "name rule lateral-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gracilis_muscle_left": {
+   "label": "Gracilis Muscle (Left)",
+   "name": "Gracilis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_thigh",
+    "knee_inner"
+   ],
+   "rules": [
+    "zone:gracilis"
+   ],
+   "meshNames": [
+    "Gracilis_musclel_Generated_Mesh_From_X3D482_1",
+    "Gracilis_musclel_Generated_Mesh_From_X3D482_2"
+   ],
+   "source": "name rule zone:gracilis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gracilis_muscle_right": {
+   "label": "Gracilis Muscle (Right)",
+   "name": "Gracilis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_thigh",
+    "knee_inner"
+   ],
+   "rules": [
+    "zone:gracilis"
+   ],
+   "meshNames": [
+    "Gracilis_muscler_Generated_Mesh_From_X3D482_1",
+    "Gracilis_muscler_Generated_Mesh_From_X3D482_2"
+   ],
+   "source": "name rule zone:gracilis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "infrapatellar_fat_pad_left": {
+   "label": "Infrapatellar Fat Pad (Left)",
+   "name": "Infrapatellar Fat Pad",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front"
+   ],
+   "rules": [
+    "anterior-knee"
+   ],
+   "meshNames": [
+    "Infrapatellar_fat_padl001_Plane321",
+    "Infrapatellar_fat_padl_Plane202"
+   ],
+   "source": "name rule anterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "infrapatellar_fat_pad_right": {
+   "label": "Infrapatellar Fat Pad (Right)",
+   "name": "Infrapatellar Fat Pad",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front"
+   ],
+   "rules": [
+    "anterior-knee"
+   ],
+   "meshNames": [
+    "Infrapatellar_fat_padr001_Plane321",
+    "Infrapatellar_fat_padr_Plane202"
+   ],
+   "source": "name rule anterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_head_of_gastrocnemius_left": {
+   "label": "Lateral Head Of Gastrocnemius (Left)",
+   "name": "Lateral Head Of Gastrocnemius",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "calf",
+    "knee_back"
+   ],
+   "rules": [
+    "zone:gastrocnemius"
+   ],
+   "meshNames": [
+    "Lateral_head_of_gastrocnemiusl_Generated_Mesh_From_X3D405_1",
+    "Lateral_head_of_gastrocnemiusl_Generated_Mesh_From_X3D405_2"
+   ],
+   "source": "name rule zone:gastrocnemius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_head_of_gastrocnemius_right": {
+   "label": "Lateral Head Of Gastrocnemius (Right)",
+   "name": "Lateral Head Of Gastrocnemius",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "calf",
+    "knee_back"
+   ],
+   "rules": [
+    "zone:gastrocnemius"
+   ],
+   "meshNames": [
+    "Lateral_head_of_gastrocnemiusr_Generated_Mesh_From_X3D405_1",
+    "Lateral_head_of_gastrocnemiusr_Generated_Mesh_From_X3D405_2"
+   ],
+   "source": "name rule zone:gastrocnemius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_meniscus_left": {
+   "label": "Lateral Meniscus (Left)",
+   "name": "Lateral Meniscus",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "knee_outer"
+   ],
+   "rules": [
+    "lateral-knee"
+   ],
+   "meshNames": [
+    "Lateral_meniscusl001_Generated_Mesh_From_X3D402",
+    "Lateral_meniscusl_Generated_Mesh_From_X3D049"
+   ],
+   "source": "name rule lateral-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_meniscus_right": {
+   "label": "Lateral Meniscus (Right)",
+   "name": "Lateral Meniscus",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "knee_outer"
+   ],
+   "rules": [
+    "lateral-knee"
+   ],
+   "meshNames": [
+    "Lateral_meniscusr001_Generated_Mesh_From_X3D402",
+    "Lateral_meniscusr_Generated_Mesh_From_X3D049"
+   ],
+   "source": "name rule lateral-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_patellar_retinaculum_left": {
+   "label": "Lateral Patellar Retinaculum (Left)",
+   "name": "Lateral Patellar Retinaculum",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_outer"
+   ],
+   "rules": [
+    "lateral-knee"
+   ],
+   "meshNames": [
+    "Lateral_patellar_retinaculuml_Plane311"
+   ],
+   "source": "name rule lateral-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_patellar_retinaculum_right": {
+   "label": "Lateral Patellar Retinaculum (Right)",
+   "name": "Lateral Patellar Retinaculum",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_outer"
+   ],
+   "rules": [
+    "lateral-knee"
+   ],
+   "meshNames": [
+    "Lateral_patellar_retinaculumr_Plane311"
+   ],
+   "source": "name rule lateral-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "long_head_of_biceps_femoris_muscle_left": {
+   "label": "Long Head Of Biceps Femoris Muscle (Left)",
+   "name": "Long Head Of Biceps Femoris Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back_thigh",
+    "outer_thigh",
+    "knee_outer"
+   ],
+   "rules": [
+    "zone:biceps_femoris"
+   ],
+   "meshNames": [
+    "Long_head_of_biceps_femoris_musclel_Generated_Mesh_From_X3D379_1",
+    "Long_head_of_biceps_femoris_musclel_Generated_Mesh_From_X3D379_2"
+   ],
+   "source": "name rule zone:biceps_femoris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "long_head_of_biceps_femoris_muscle_right": {
+   "label": "Long Head Of Biceps Femoris Muscle (Right)",
+   "name": "Long Head Of Biceps Femoris Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back_thigh",
+    "outer_thigh",
+    "knee_outer"
+   ],
+   "rules": [
+    "zone:biceps_femoris"
+   ],
+   "meshNames": [
+    "Long_head_of_biceps_femoris_muscler_Generated_Mesh_From_X3D379_1",
+    "Long_head_of_biceps_femoris_muscler_Generated_Mesh_From_X3D379_2"
+   ],
+   "source": "name rule zone:biceps_femoris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_head_of_gastrocnemius_left": {
+   "label": "Medial Head Of Gastrocnemius (Left)",
+   "name": "Medial Head Of Gastrocnemius",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "calf",
+    "knee_back"
+   ],
+   "rules": [
+    "zone:gastrocnemius"
+   ],
+   "meshNames": [
+    "Medial_head_of_gastrocnemiusl_Generated_Mesh_From_X3D355_1",
+    "Medial_head_of_gastrocnemiusl_Generated_Mesh_From_X3D355_2"
+   ],
+   "source": "name rule zone:gastrocnemius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_head_of_gastrocnemius_right": {
+   "label": "Medial Head Of Gastrocnemius (Right)",
+   "name": "Medial Head Of Gastrocnemius",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "calf",
+    "knee_back"
+   ],
+   "rules": [
+    "zone:gastrocnemius"
+   ],
+   "meshNames": [
+    "Medial_head_of_gastrocnemiusr_Generated_Mesh_From_X3D355_1",
+    "Medial_head_of_gastrocnemiusr_Generated_Mesh_From_X3D355_2"
+   ],
+   "source": "name rule zone:gastrocnemius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_meniscus_left": {
+   "label": "Medial Meniscus (Left)",
+   "name": "Medial Meniscus",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "knee_inner"
+   ],
+   "rules": [
+    "medial-knee"
+   ],
+   "meshNames": [
+    "Medial_meniscusl001_Generated_Mesh_From_X3D353",
+    "Medial_meniscusl_Generated_Mesh_From_X3D047"
+   ],
+   "source": "name rule medial-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_meniscus_right": {
+   "label": "Medial Meniscus (Right)",
+   "name": "Medial Meniscus",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "knee_inner"
+   ],
+   "rules": [
+    "medial-knee"
+   ],
+   "meshNames": [
+    "Medial_meniscusr001_Generated_Mesh_From_X3D353",
+    "Medial_meniscusr_Generated_Mesh_From_X3D047"
+   ],
+   "source": "name rule medial-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_patellar_retinaculum_left": {
+   "label": "Medial Patellar Retinaculum (Left)",
+   "name": "Medial Patellar Retinaculum",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_inner"
+   ],
+   "rules": [
+    "medial-knee"
+   ],
+   "meshNames": [
+    "Medial_patellar_retinaculuml_Plane306"
+   ],
+   "source": "name rule medial-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_patellar_retinaculum_right": {
+   "label": "Medial Patellar Retinaculum (Right)",
+   "name": "Medial Patellar Retinaculum",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_inner"
+   ],
+   "rules": [
+    "medial-knee"
+   ],
+   "meshNames": [
+    "Medial_patellar_retinaculumr_Plane306"
+   ],
+   "source": "name rule medial-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "meniscopatellar_ligament_left": {
+   "label": "Meniscopatellar Ligament (Left)",
+   "name": "Meniscopatellar Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front"
+   ],
+   "rules": [
+    "anterior-knee"
+   ],
+   "meshNames": [
+    "Meniscopatellar_ligamentl_Plane304"
+   ],
+   "source": "name rule anterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "meniscopatellar_ligament_right": {
+   "label": "Meniscopatellar Ligament (Right)",
+   "name": "Meniscopatellar Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front"
+   ],
+   "rules": [
+    "anterior-knee"
+   ],
+   "meshNames": [
+    "Meniscopatellar_ligamentr_Plane304"
+   ],
+   "source": "name rule anterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "oblique_popliteal_ligament_left": {
+   "label": "Oblique Popliteal Ligament (Left)",
+   "name": "Oblique Popliteal Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_back"
+   ],
+   "rules": [
+    "posterior-knee"
+   ],
+   "meshNames": [
+    "Oblique_popliteal_ligamentl_Plane301"
+   ],
+   "source": "name rule posterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "oblique_popliteal_ligament_right": {
+   "label": "Oblique Popliteal Ligament (Right)",
+   "name": "Oblique Popliteal Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_back"
+   ],
+   "rules": [
+    "posterior-knee"
+   ],
+   "meshNames": [
+    "Oblique_popliteal_ligamentr_Plane301"
+   ],
+   "source": "name rule posterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "patella_left": {
+   "label": "Patella (Left)",
+   "name": "Patella",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "knee_front"
+   ],
+   "rules": [
+    "patella"
+   ],
+   "meshNames": [
+    "Patellal_Generated_Mesh_From_X3D277_1",
+    "Patellal_Generated_Mesh_From_X3D277_2"
+   ],
+   "source": "name rule patella: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "patella_right": {
+   "label": "Patella (Right)",
+   "name": "Patella",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "knee_front"
+   ],
+   "rules": [
+    "patella"
+   ],
+   "meshNames": [
+    "Patellar_Generated_Mesh_From_X3D277_1",
+    "Patellar_Generated_Mesh_From_X3D277_2"
+   ],
+   "source": "name rule patella: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "popliteofibular_ligament_left": {
+   "label": "Popliteofibular Ligament (Left)",
+   "name": "Popliteofibular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_back"
+   ],
+   "rules": [
+    "posterior-knee"
+   ],
+   "meshNames": [
+    "Popliteofibular_ligamentl_Plane281"
+   ],
+   "source": "name rule posterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "popliteofibular_ligament_right": {
+   "label": "Popliteofibular Ligament (Right)",
+   "name": "Popliteofibular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_back"
+   ],
+   "rules": [
+    "posterior-knee"
+   ],
+   "meshNames": [
+    "Popliteofibular_ligamentr_Plane281"
+   ],
+   "source": "name rule posterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "popliteus_muscle_left": {
+   "label": "Popliteus Muscle (Left)",
+   "name": "Popliteus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_back"
+   ],
+   "rules": [
+    "zone:popliteus"
+   ],
+   "meshNames": [
+    "Popliteus_musclel_Generated_Mesh_From_X3D290_2",
+    "Popliteus_musclel_Generated_Mesh_From_X3D290_1"
+   ],
+   "source": "name rule zone:popliteus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "popliteus_muscle_right": {
+   "label": "Popliteus Muscle (Right)",
+   "name": "Popliteus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_back"
+   ],
+   "rules": [
+    "zone:popliteus"
+   ],
+   "meshNames": [
+    "Popliteus_muscler_Generated_Mesh_From_X3D290_2",
+    "Popliteus_muscler_Generated_Mesh_From_X3D290_1"
+   ],
+   "source": "name rule zone:popliteus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_cruciate_ligament_left": {
+   "label": "Posterior Cruciate Ligament (Left)",
+   "name": "Posterior Cruciate Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front",
+    "knee_back"
+   ],
+   "rules": [
+    "cruciate"
+   ],
+   "meshNames": [
+    "Posterior_cruciate_ligamentl001_BezierCurve099",
+    "Posterior_cruciate_ligamentl_BezierCurve088"
+   ],
+   "source": "name rule cruciate: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_cruciate_ligament_right": {
+   "label": "Posterior Cruciate Ligament (Right)",
+   "name": "Posterior Cruciate Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front",
+    "knee_back"
+   ],
+   "rules": [
+    "cruciate"
+   ],
+   "meshNames": [
+    "Posterior_cruciate_ligamentr001_BezierCurve099",
+    "Posterior_cruciate_ligamentr_BezierCurve088"
+   ],
+   "source": "name rule cruciate: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_meniscotibial_ligament_lateral_meniscus_left": {
+   "label": "Posterior Meniscotibial Ligament Lateral Meniscus (Left)",
+   "name": "Posterior Meniscotibial Ligament Lateral Meniscus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_outer",
+    "knee_back"
+   ],
+   "rules": [
+    "lateral-knee",
+    "posterior-knee"
+   ],
+   "meshNames": [
+    "Posterior_meniscotibial_ligament__Lateral_meniscus_l_Plane278"
+   ],
+   "source": "name rule lateral-knee, posterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_meniscotibial_ligament_lateral_meniscus_right": {
+   "label": "Posterior Meniscotibial Ligament Lateral Meniscus (Right)",
+   "name": "Posterior Meniscotibial Ligament Lateral Meniscus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_outer",
+    "knee_back"
+   ],
+   "rules": [
+    "lateral-knee",
+    "posterior-knee"
+   ],
+   "meshNames": [
+    "Posterior_meniscotibial_ligament__Lateral_meniscus_r_Plane278"
+   ],
+   "source": "name rule lateral-knee, posterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_meniscotibial_ligament_medial_meniscus_left": {
+   "label": "Posterior Meniscotibial Ligament Medial Meniscus (Left)",
+   "name": "Posterior Meniscotibial Ligament Medial Meniscus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_inner",
+    "knee_back"
+   ],
+   "rules": [
+    "medial-knee",
+    "posterior-knee"
+   ],
+   "meshNames": [
+    "Posterior_meniscotibial_ligament__Medial_meniscus_l_Plane277"
+   ],
+   "source": "name rule medial-knee, posterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "posterior_meniscotibial_ligament_medial_meniscus_right": {
+   "label": "Posterior Meniscotibial Ligament Medial Meniscus (Right)",
+   "name": "Posterior Meniscotibial Ligament Medial Meniscus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_inner",
+    "knee_back"
+   ],
+   "rules": [
+    "medial-knee",
+    "posterior-knee"
+   ],
+   "meshNames": [
+    "Posterior_meniscotibial_ligament__Medial_meniscus_r_Plane277"
+   ],
+   "source": "name rule medial-knee, posterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "rectus_femoris_muscle_left": {
+   "label": "Rectus Femoris Muscle (Left)",
+   "name": "Rectus Femoris Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front_thigh",
+    "knee_front"
+   ],
+   "rules": [
+    "zone:rectus_femoris"
+   ],
+   "meshNames": [
+    "Rectus_femoris_musclel_Generated_Mesh_From_X3D245_1",
+    "Rectus_femoris_musclel_Generated_Mesh_From_X3D245_2"
+   ],
+   "source": "name rule zone:rectus_femoris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "rectus_femoris_muscle_right": {
+   "label": "Rectus Femoris Muscle (Right)",
+   "name": "Rectus Femoris Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front_thigh",
+    "knee_front"
+   ],
+   "rules": [
+    "zone:rectus_femoris"
+   ],
+   "meshNames": [
+    "Rectus_femoris_muscler_Generated_Mesh_From_X3D245_1",
+    "Rectus_femoris_muscler_Generated_Mesh_From_X3D245_2"
+   ],
+   "source": "name rule zone:rectus_femoris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sartorius_muscle_left": {
+   "label": "Sartorius Muscle (Left)",
+   "name": "Sartorius Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_thigh",
+    "knee_inner"
+   ],
+   "rules": [
+    "zone:sartorius"
+   ],
+   "meshNames": [
+    "Sartorius_musclel_Generated_Mesh_From_X3D238_1",
+    "Sartorius_musclel_Generated_Mesh_From_X3D238_2"
+   ],
+   "source": "name rule zone:sartorius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sartorius_muscle_right": {
+   "label": "Sartorius Muscle (Right)",
+   "name": "Sartorius Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_thigh",
+    "knee_inner"
+   ],
+   "rules": [
+    "zone:sartorius"
+   ],
+   "meshNames": [
+    "Sartorius_muscler_Generated_Mesh_From_X3D238_1",
+    "Sartorius_muscler_Generated_Mesh_From_X3D238_2"
+   ],
+   "source": "name rule zone:sartorius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "semimembranosus_muscle_left": {
+   "label": "Semimembranosus Muscle (Left)",
+   "name": "Semimembranosus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back_thigh",
+    "inner_thigh",
+    "knee_inner"
+   ],
+   "rules": [
+    "zone:semimembranosus"
+   ],
+   "meshNames": [
+    "Semimembranosus_musclel_Generated_Mesh_From_X3D229_1",
+    "Semimembranosus_musclel_Generated_Mesh_From_X3D229_2"
+   ],
+   "source": "name rule zone:semimembranosus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "semimembranosus_muscle_right": {
+   "label": "Semimembranosus Muscle (Right)",
+   "name": "Semimembranosus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back_thigh",
+    "inner_thigh",
+    "knee_inner"
+   ],
+   "rules": [
+    "zone:semimembranosus"
+   ],
+   "meshNames": [
+    "Semimembranosus_muscler_Generated_Mesh_From_X3D229_1",
+    "Semimembranosus_muscler_Generated_Mesh_From_X3D229_2"
+   ],
+   "source": "name rule zone:semimembranosus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "semitendinosus_muscle_left": {
+   "label": "Semitendinosus Muscle (Left)",
+   "name": "Semitendinosus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back_thigh",
+    "inner_thigh",
+    "knee_inner"
+   ],
+   "rules": [
+    "zone:semitendinosus"
+   ],
+   "meshNames": [
+    "Semitendinosus_musclel_Generated_Mesh_From_X3D223_2",
+    "Semitendinosus_musclel_Generated_Mesh_From_X3D223_1"
+   ],
+   "source": "name rule zone:semitendinosus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "semitendinosus_muscle_right": {
+   "label": "Semitendinosus Muscle (Right)",
+   "name": "Semitendinosus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back_thigh",
+    "inner_thigh",
+    "knee_inner"
+   ],
+   "rules": [
+    "zone:semitendinosus"
+   ],
+   "meshNames": [
+    "Semitendinosus_muscler_Generated_Mesh_From_X3D223_2",
+    "Semitendinosus_muscler_Generated_Mesh_From_X3D223_1"
+   ],
+   "source": "name rule zone:semitendinosus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "short_head_of_biceps_femoris_muscle_left": {
+   "label": "Short Head Of Biceps Femoris Muscle (Left)",
+   "name": "Short Head Of Biceps Femoris Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back_thigh",
+    "outer_thigh",
+    "knee_outer"
+   ],
+   "rules": [
+    "zone:biceps_femoris"
+   ],
+   "meshNames": [
+    "Short_head_of_biceps_femoris_musclel_Generated_Mesh_From_X3D214_1",
+    "Short_head_of_biceps_femoris_musclel_Generated_Mesh_From_X3D214_2"
+   ],
+   "source": "name rule zone:biceps_femoris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "short_head_of_biceps_femoris_muscle_right": {
+   "label": "Short Head Of Biceps Femoris Muscle (Right)",
+   "name": "Short Head Of Biceps Femoris Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back_thigh",
+    "outer_thigh",
+    "knee_outer"
+   ],
+   "rules": [
+    "zone:biceps_femoris"
+   ],
+   "meshNames": [
+    "Short_head_of_biceps_femoris_muscler_Generated_Mesh_From_X3D214_1",
+    "Short_head_of_biceps_femoris_muscler_Generated_Mesh_From_X3D214_2"
+   ],
+   "source": "name rule zone:biceps_femoris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_part_of_tibial_collateral_ligament_left": {
+   "label": "Superficial Part Of Tibial Collateral Ligament (Left)",
+   "name": "Superficial Part Of Tibial Collateral Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_inner"
+   ],
+   "rules": [
+    "medial-knee"
+   ],
+   "meshNames": [
+    "Superficial_part_of_tibial_collateral_ligamentl_Plane262"
+   ],
+   "source": "name rule medial-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_part_of_tibial_collateral_ligament_right": {
+   "label": "Superficial Part Of Tibial Collateral Ligament (Right)",
+   "name": "Superficial Part Of Tibial Collateral Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_inner"
+   ],
+   "rules": [
+    "medial-knee"
+   ],
+   "meshNames": [
+    "Superficial_part_of_tibial_collateral_ligamentr_Plane262"
+   ],
+   "source": "name rule medial-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tensor_fasciae_latae_left": {
+   "label": "Tensor Fasciae Latae (Left)",
+   "name": "Tensor Fasciae Latae",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_thigh"
+   ],
+   "rules": [
+    "zone:tensor_fasciae_latae"
+   ],
+   "meshNames": [
+    "Tensor_fasciae_latael_Generated_Mesh_From_X3D162_1",
+    "Tensor_fasciae_latael_Generated_Mesh_From_X3D162_2"
+   ],
+   "source": "name rule zone:tensor_fasciae_latae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tensor_fasciae_latae_right": {
+   "label": "Tensor Fasciae Latae (Right)",
+   "name": "Tensor Fasciae Latae",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_thigh"
+   ],
+   "rules": [
+    "zone:tensor_fasciae_latae"
+   ],
+   "meshNames": [
+    "Tensor_fasciae_lataer_Generated_Mesh_From_X3D162_1",
+    "Tensor_fasciae_lataer_Generated_Mesh_From_X3D162_2"
+   ],
+   "source": "name rule zone:tensor_fasciae_latae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibia_left": {
+   "label": "Tibia (Left)",
+   "name": "Tibia",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "calf",
+    "knee_inner",
+    "knee_outer"
+   ],
+   "rules": [
+    "tibia"
+   ],
+   "meshNames": [
+    "Tibial_Generated_Mesh_From_X3D248_1",
+    "Tibial_Generated_Mesh_From_X3D248_2"
+   ],
+   "source": "name rule tibia: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tibia_right": {
+   "label": "Tibia (Right)",
+   "name": "Tibia",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "calf",
+    "knee_inner",
+    "knee_outer"
+   ],
+   "rules": [
+    "tibia"
+   ],
+   "meshNames": [
+    "Tibiar_Cone012_1",
+    "Tibiar_Cone012_2"
+   ],
+   "source": "name rule tibia: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transverse_ligament_of_knee_left": {
+   "label": "Transverse Ligament Of Knee (Left)",
+   "name": "Transverse Ligament Of Knee",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front"
+   ],
+   "rules": [
+    "anterior-knee"
+   ],
+   "meshNames": [
+    "Transverse_ligament_of_kneel_Plane253"
+   ],
+   "source": "name rule anterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transverse_ligament_of_knee_right": {
+   "label": "Transverse Ligament Of Knee (Right)",
+   "name": "Transverse Ligament Of Knee",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "knee_front"
+   ],
+   "rules": [
+    "anterior-knee"
+   ],
+   "meshNames": [
+    "Transverse_ligament_of_kneer_Plane253"
+   ],
+   "source": "name rule anterior-knee: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "vastus_intermedius_muscle_left": {
+   "label": "Vastus Intermedius Muscle (Left)",
+   "name": "Vastus Intermedius Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front_thigh"
+   ],
+   "rules": [
+    "zone:vastus_intermedius"
+   ],
+   "meshNames": [
+    "Vastus_intermedius_musclel_Generated_Mesh_From_X3D129_1",
+    "Vastus_intermedius_musclel_Generated_Mesh_From_X3D129_2"
+   ],
+   "source": "name rule zone:vastus_intermedius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "vastus_intermedius_muscle_right": {
+   "label": "Vastus Intermedius Muscle (Right)",
+   "name": "Vastus Intermedius Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front_thigh"
+   ],
+   "rules": [
+    "zone:vastus_intermedius"
+   ],
+   "meshNames": [
+    "Vastus_intermedius_muscler_Generated_Mesh_From_X3D129_1",
+    "Vastus_intermedius_muscler_Generated_Mesh_From_X3D129_2"
+   ],
+   "source": "name rule zone:vastus_intermedius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "vastus_lateralis_muscle_left": {
+   "label": "Vastus Lateralis Muscle (Left)",
+   "name": "Vastus Lateralis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_thigh",
+    "knee_front"
+   ],
+   "rules": [
+    "zone:vastus_lateralis"
+   ],
+   "meshNames": [
+    "Vastus_lateralis_musclel_Generated_Mesh_From_X3D128_1",
+    "Vastus_lateralis_musclel_Generated_Mesh_From_X3D128_2"
+   ],
+   "source": "name rule zone:vastus_lateralis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "vastus_lateralis_muscle_right": {
+   "label": "Vastus Lateralis Muscle (Right)",
+   "name": "Vastus Lateralis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer_thigh",
+    "knee_front"
+   ],
+   "rules": [
+    "zone:vastus_lateralis"
+   ],
+   "meshNames": [
+    "Vastus_lateralis_muscler_Generated_Mesh_From_X3D128_1",
+    "Vastus_lateralis_muscler_Generated_Mesh_From_X3D128_2"
+   ],
+   "source": "name rule zone:vastus_lateralis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "vastus_medialis_muscle_left": {
+   "label": "Vastus Medialis Muscle (Left)",
+   "name": "Vastus Medialis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_thigh",
+    "knee_front"
+   ],
+   "rules": [
+    "zone:vastus_medialis"
+   ],
+   "meshNames": [
+    "Vastus_medialis_musclel_Generated_Mesh_From_X3D127_2",
+    "Vastus_medialis_musclel_Generated_Mesh_From_X3D127_1"
+   ],
+   "source": "name rule zone:vastus_medialis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "vastus_medialis_muscle_right": {
+   "label": "Vastus Medialis Muscle (Right)",
+   "name": "Vastus Medialis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner_thigh",
+    "knee_front"
+   ],
+   "rules": [
+    "zone:vastus_medialis"
+   ],
+   "meshNames": [
+    "Vastus_medialis_muscler_Generated_Mesh_From_X3D127_2",
+    "Vastus_medialis_muscler_Generated_Mesh_From_X3D127_1"
+   ],
+   "source": "name rule zone:vastus_medialis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  }
+ },
+ "unmapped": []
+}

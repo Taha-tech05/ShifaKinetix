@@ -1,0 +1,1508 @@
+{
+ "label": "draft, awaiting clinician review",
+ "note": "Built by mobile/scripts/build-region-maps.mjs from scripts/region-defs.mjs with name rules only (no geometry). Keys on mesh and structure, never on the pack layer. A structure can belong to several sub-regions. Structures with no sub-region are in \"unmapped\", never dropped. Urdu and Roman Urdu labels need a native speaker's review.",
+ "source": "name rules in mobile/scripts/region-defs.mjs; Z-Anatomy \"Myology\" structure names (see docs/3d-model.md)",
+ "generatedFrom": "mobile/assets/models/pack/body-lite.json and body-lite-female.json (the build fails if they disagree)",
+ "region": "hip",
+ "sided": true,
+ "packRegions": [
+  "hip_glute"
+ ],
+ "subRegions": [
+  {
+   "id": "front",
+   "labels": {
+    "en": "front",
+    "ur": "سامنے",
+    "roman": "samne"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "back",
+   "labels": {
+    "en": "back",
+    "ur": "پیچھے",
+    "roman": "peeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "inner",
+   "labels": {
+    "en": "inner side",
+    "ur": "اندرونی طرف",
+    "roman": "andar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "outer",
+   "labels": {
+    "en": "outer side",
+    "ur": "بیرونی طرف",
+    "roman": "bahar ki taraf"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "top",
+   "labels": {
+    "en": "top",
+    "ur": "اوپر",
+    "roman": "upar"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "bottom",
+   "labels": {
+    "en": "bottom",
+    "ur": "نیچے",
+    "roman": "neeche"
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "hip_right",
+   "side": "right",
+   "labels": {
+    "en": "Right hip",
+    "ur": "دایاں کولہا",
+    "roman": "Dayan kulha"
+   },
+   "subRegions": {
+    "front": [
+     "acetabular_labrum_right",
+     "articular_capsule_of_hip_joint",
+     "descending_part_of_iliofemoral_ligament_right",
+     "femur_right",
+     "hip_bone_right",
+     "iliacus_muscle_right",
+     "inferior_pubic_ligament_right",
+     "interpubic_disc_right",
+     "ischiofemoral_ligament_right",
+     "pectineus_muscle_right",
+     "psoas_muscle_right",
+     "pubic_symphysis_right",
+     "pubofemoral_ligament_right",
+     "rectus_femoris_muscle_right",
+     "sartorius_muscle_right",
+     "superior_pubic_ligament_right",
+     "tensor_fasciae_latae_right",
+     "transverse_acetabular_ligament_right",
+     "transverse_part_of_iliofemoral_ligament_right"
+    ],
+    "back": [
+     "acetabular_labrum_right",
+     "articular_capsule_of_hip_joint",
+     "descending_part_of_iliofemoral_ligament_right",
+     "gluteus_maximus_muscle_right",
+     "gluteus_medius_muscle_right",
+     "gluteus_minimus_muscle_right",
+     "hip_bone_right",
+     "inferior_gemellus_muscle_right",
+     "ischiofemoral_ligament_right",
+     "obturator_externus_right",
+     "obturator_internus_right",
+     "obturator_membrane_right",
+     "piriformis_muscle_right",
+     "pubofemoral_ligament_right",
+     "quadratus_femoris_muscle_right",
+     "superior_gemellus_muscle_right",
+     "transverse_acetabular_ligament_right",
+     "transverse_part_of_iliofemoral_ligament_right"
+    ],
+    "inner": [
+     "acetabular_labrum_right",
+     "adductor_brevis_right",
+     "adductor_longus_right",
+     "adductor_magnus_right",
+     "adductor_minimus_right",
+     "adductor_pollicis_longus_right",
+     "articular_capsule_of_hip_joint",
+     "descending_part_of_iliofemoral_ligament_right",
+     "gracilis_muscle_right",
+     "hip_bone_right",
+     "inferior_pubic_ligament_right",
+     "interpubic_disc_right",
+     "ischiofemoral_ligament_right",
+     "pubic_symphysis_right",
+     "pubofemoral_ligament_right",
+     "superior_pubic_ligament_right",
+     "transverse_acetabular_ligament_right",
+     "transverse_part_of_iliofemoral_ligament_right"
+    ],
+    "outer": [
+     "femur_right",
+     "gluteus_maximus_muscle_right",
+     "gluteus_medius_muscle_right",
+     "gluteus_minimus_muscle_right",
+     "hip_bone_right",
+     "tensor_fasciae_latae_right"
+    ],
+    "top": [],
+    "bottom": []
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  },
+  {
+   "id": "hip_left",
+   "side": "left",
+   "labels": {
+    "en": "Left hip",
+    "ur": "بایاں کولہا",
+    "roman": "Bayan kulha"
+   },
+   "subRegions": {
+    "front": [
+     "acetabular_labrum_left",
+     "articular_capsule_of_hip_joint",
+     "descending_part_of_iliofemoral_ligament_left",
+     "femur_left",
+     "hip_bone_left",
+     "iliacus_muscle_left",
+     "inferior_pubic_ligament_left",
+     "interpubic_disc_left",
+     "ischiofemoral_ligament_left",
+     "pectineus_muscle_left",
+     "psoas_muscle_left",
+     "pubic_symphysis_left",
+     "pubofemoral_ligament_left",
+     "rectus_femoris_muscle_left",
+     "sartorius_muscle_left",
+     "superior_pubic_ligament_left",
+     "tensor_fasciae_latae_left",
+     "transverse_acetabular_ligament_left",
+     "transverse_part_of_iliofemoral_ligament_left"
+    ],
+    "back": [
+     "acetabular_labrum_left",
+     "articular_capsule_of_hip_joint",
+     "descending_part_of_iliofemoral_ligament_left",
+     "gluteus_maximus_muscle_left",
+     "gluteus_medius_muscle_left",
+     "gluteus_minimus_muscle_left",
+     "hip_bone_left",
+     "inferior_gemellus_muscle_left",
+     "ischiofemoral_ligament_left",
+     "obturator_externus_left",
+     "obturator_internus_left",
+     "obturator_membrane_left",
+     "piriformis_muscle_left",
+     "pubofemoral_ligament_left",
+     "quadratus_femoris_muscle_left",
+     "superior_gemellus_muscle_left",
+     "transverse_acetabular_ligament_left",
+     "transverse_part_of_iliofemoral_ligament_left"
+    ],
+    "inner": [
+     "acetabular_labrum_left",
+     "adductor_brevis_left",
+     "adductor_longus_left",
+     "adductor_magnus_left",
+     "adductor_minimus_left",
+     "adductor_pollicis_longus_left",
+     "articular_capsule_of_hip_joint",
+     "descending_part_of_iliofemoral_ligament_left",
+     "gracilis_muscle_left",
+     "hip_bone_left",
+     "inferior_pubic_ligament_left",
+     "interpubic_disc_left",
+     "ischiofemoral_ligament_left",
+     "pubic_symphysis_left",
+     "pubofemoral_ligament_left",
+     "superior_pubic_ligament_left",
+     "transverse_acetabular_ligament_left",
+     "transverse_part_of_iliofemoral_ligament_left"
+    ],
+    "outer": [
+     "femur_left",
+     "gluteus_maximus_muscle_left",
+     "gluteus_medius_muscle_left",
+     "gluteus_minimus_muscle_left",
+     "hip_bone_left",
+     "tensor_fasciae_latae_left"
+    ],
+    "top": [],
+    "bottom": []
+   },
+   "review": "draft, awaiting clinician review",
+   "urduNeedsNativeReview": true
+  }
+ ],
+ "structures": {
+  "acetabular_labrum_left": {
+   "label": "Acetabular Labrum (Left)",
+   "name": "Acetabular Labrum",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Acetabular_labruml001_Generated_Mesh_From_X3D1015",
+    "Acetabular_labruml_Generated_Mesh_From_X3D120"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "acetabular_labrum_right": {
+   "label": "Acetabular Labrum (Right)",
+   "name": "Acetabular Labrum",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Acetabular_labrumr001_Generated_Mesh_From_X3D1015",
+    "Acetabular_labrumr_Generated_Mesh_From_X3D120"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_brevis_left": {
+   "label": "Adductor Brevis (Left)",
+   "name": "Adductor Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_brevisl_Generated_Mesh_From_X3D1013"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_brevis_right": {
+   "label": "Adductor Brevis (Right)",
+   "name": "Adductor Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_brevisr_Generated_Mesh_From_X3D1013"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_longus_left": {
+   "label": "Adductor Longus (Left)",
+   "name": "Adductor Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_longusl_Generated_Mesh_From_X3D1012_1",
+    "Adductor_longusl_Generated_Mesh_From_X3D1012_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_longus_right": {
+   "label": "Adductor Longus (Right)",
+   "name": "Adductor Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_longusr_Generated_Mesh_From_X3D1012_1",
+    "Adductor_longusr_Generated_Mesh_From_X3D1012_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_magnus_left": {
+   "label": "Adductor Magnus (Left)",
+   "name": "Adductor Magnus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_magnusl_Generated_Mesh_From_X3D1011_1",
+    "Adductor_magnusl_Generated_Mesh_From_X3D1011_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_magnus_right": {
+   "label": "Adductor Magnus (Right)",
+   "name": "Adductor Magnus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_magnusr_Generated_Mesh_From_X3D1011_1",
+    "Adductor_magnusr_Generated_Mesh_From_X3D1011_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_minimus_left": {
+   "label": "Adductor Minimus (Left)",
+   "name": "Adductor Minimus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_minimusl_Generated_Mesh_From_X3D1010"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_minimus_right": {
+   "label": "Adductor Minimus (Right)",
+   "name": "Adductor Minimus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_minimusr_Generated_Mesh_From_X3D1010"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_pollicis_longus_left": {
+   "label": "Adductor Pollicis Longus (Left)",
+   "name": "Adductor Pollicis Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_pollicis_longusl_Generated_Mesh_From_X3D1009_1",
+    "Adductor_pollicis_longusl_Generated_Mesh_From_X3D1009_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "adductor_pollicis_longus_right": {
+   "label": "Adductor Pollicis Longus (Right)",
+   "name": "Adductor Pollicis Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Adductor_pollicis_longusr_Generated_Mesh_From_X3D1009_1",
+    "Adductor_pollicis_longusr_Generated_Mesh_From_X3D1009_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "articular_capsule_of_hip_joint": {
+   "label": "Articular Capsule Of Hip Joint",
+   "name": "Articular Capsule Of Hip Joint",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Articular_capsule_of_hip_joint001_Generated_Mesh_From_X3D1004",
+    "Articular_capsule_of_hip_joint_Generated_Mesh_From_X3D1004"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "descending_part_of_iliofemoral_ligament_left": {
+   "label": "Descending Part Of Iliofemoral Ligament (Left)",
+   "name": "Descending Part Of Iliofemoral Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Descending_part_of_iliofemoral_ligamentl_Generated_Mesh_From_X3D984"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "descending_part_of_iliofemoral_ligament_right": {
+   "label": "Descending Part Of Iliofemoral Ligament (Right)",
+   "name": "Descending Part Of Iliofemoral Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Descending_part_of_iliofemoral_ligamentr_Generated_Mesh_From_X3D984"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "femur_left": {
+   "label": "Femur (Left)",
+   "name": "Femur",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "outer",
+    "front"
+   ],
+   "rules": [
+    "femur"
+   ],
+   "meshNames": [
+    "Femurl_Generated_Mesh_From_X3D867_1",
+    "Femurl_Generated_Mesh_From_X3D867_2"
+   ],
+   "source": "name rule femur: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "femur_right": {
+   "label": "Femur (Right)",
+   "name": "Femur",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "outer",
+    "front"
+   ],
+   "rules": [
+    "femur"
+   ],
+   "meshNames": [
+    "Femurr_Cone043_1",
+    "Femurr_Cone043_2"
+   ],
+   "source": "name rule femur: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_maximus_muscle_left": {
+   "label": "Gluteus Maximus Muscle (Left)",
+   "name": "Gluteus Maximus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "outer"
+   ],
+   "rules": [
+    "glutes"
+   ],
+   "meshNames": [
+    "Gluteus_maximus_musclel_Generated_Mesh_From_X3D488"
+   ],
+   "source": "name rule glutes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_maximus_muscle_right": {
+   "label": "Gluteus Maximus Muscle (Right)",
+   "name": "Gluteus Maximus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "outer"
+   ],
+   "rules": [
+    "glutes"
+   ],
+   "meshNames": [
+    "Gluteus_maximus_muscler_Generated_Mesh_From_X3D488"
+   ],
+   "source": "name rule glutes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_medius_muscle_left": {
+   "label": "Gluteus Medius Muscle (Left)",
+   "name": "Gluteus Medius Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "outer"
+   ],
+   "rules": [
+    "glutes"
+   ],
+   "meshNames": [
+    "Gluteus_medius_musclel_Generated_Mesh_From_X3D486_1",
+    "Gluteus_medius_musclel_Generated_Mesh_From_X3D486_2"
+   ],
+   "source": "name rule glutes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_medius_muscle_right": {
+   "label": "Gluteus Medius Muscle (Right)",
+   "name": "Gluteus Medius Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "outer"
+   ],
+   "rules": [
+    "glutes"
+   ],
+   "meshNames": [
+    "Gluteus_medius_muscler_Generated_Mesh_From_X3D486_1",
+    "Gluteus_medius_muscler_Generated_Mesh_From_X3D486_2"
+   ],
+   "source": "name rule glutes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_minimus_muscle_left": {
+   "label": "Gluteus Minimus Muscle (Left)",
+   "name": "Gluteus Minimus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "outer"
+   ],
+   "rules": [
+    "glutes"
+   ],
+   "meshNames": [
+    "Gluteus_minimus_musclel_Generated_Mesh_From_X3D484"
+   ],
+   "source": "name rule glutes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gluteus_minimus_muscle_right": {
+   "label": "Gluteus Minimus Muscle (Right)",
+   "name": "Gluteus Minimus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "outer"
+   ],
+   "rules": [
+    "glutes"
+   ],
+   "meshNames": [
+    "Gluteus_minimus_muscler_Generated_Mesh_From_X3D484"
+   ],
+   "source": "name rule glutes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gracilis_muscle_left": {
+   "label": "Gracilis Muscle (Left)",
+   "name": "Gracilis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Gracilis_musclel_Generated_Mesh_From_X3D482_1",
+    "Gracilis_musclel_Generated_Mesh_From_X3D482_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "gracilis_muscle_right": {
+   "label": "Gracilis Muscle (Right)",
+   "name": "Gracilis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "adductors"
+   ],
+   "meshNames": [
+    "Gracilis_muscler_Generated_Mesh_From_X3D482_1",
+    "Gracilis_muscler_Generated_Mesh_From_X3D482_2"
+   ],
+   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "hip_bone_left": {
+   "label": "Hip Bone (Left)",
+   "name": "Hip Bone",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "outer",
+    "inner"
+   ],
+   "rules": [
+    "hip-bone"
+   ],
+   "meshNames": [
+    "Hip_bonel_Generated_Mesh_From_X3D823_1",
+    "Hip_bonel_Generated_Mesh_From_X3D823_2"
+   ],
+   "source": "name rule hip-bone: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "hip_bone_right": {
+   "label": "Hip Bone (Right)",
+   "name": "Hip Bone",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "back",
+    "outer",
+    "inner"
+   ],
+   "rules": [
+    "hip-bone"
+   ],
+   "meshNames": [
+    "Hip_boner_Cone023_1",
+    "Hip_boner_Cone023_2"
+   ],
+   "source": "name rule hip-bone: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliacus_muscle_left": {
+   "label": "Iliacus Muscle (Left)",
+   "name": "Iliacus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Iliacus_musclel_Generated_Mesh_From_X3D478_1",
+    "Iliacus_musclel_Generated_Mesh_From_X3D478_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "iliacus_muscle_right": {
+   "label": "Iliacus Muscle (Right)",
+   "name": "Iliacus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Iliacus_muscler_Generated_Mesh_From_X3D478_1",
+    "Iliacus_muscler_Generated_Mesh_From_X3D478_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inferior_gemellus_muscle_left": {
+   "label": "Inferior Gemellus Muscle (Left)",
+   "name": "Inferior Gemellus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Inferior_gemellus_musclel_Generated_Mesh_From_X3D468_1",
+    "Inferior_gemellus_musclel_Generated_Mesh_From_X3D468_2"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inferior_gemellus_muscle_right": {
+   "label": "Inferior Gemellus Muscle (Right)",
+   "name": "Inferior Gemellus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Inferior_gemellus_muscler_Generated_Mesh_From_X3D468_1",
+    "Inferior_gemellus_muscler_Generated_Mesh_From_X3D468_2"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inferior_pubic_ligament_left": {
+   "label": "Inferior Pubic Ligament (Left)",
+   "name": "Inferior Pubic Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "pubic"
+   ],
+   "meshNames": [
+    "Inferior_pubic_ligamentl_Cube083"
+   ],
+   "source": "name rule pubic: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "inferior_pubic_ligament_right": {
+   "label": "Inferior Pubic Ligament (Right)",
+   "name": "Inferior Pubic Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "pubic"
+   ],
+   "meshNames": [
+    "Inferior_pubic_ligamentr_Cube083"
+   ],
+   "source": "name rule pubic: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "interpubic_disc_left": {
+   "label": "Interpubic Disc (Left)",
+   "name": "Interpubic Disc",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "pubic"
+   ],
+   "meshNames": [
+    "Interpubic_discl001_Cube081",
+    "Interpubic_discl_Cube047"
+   ],
+   "source": "name rule pubic: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "interpubic_disc_right": {
+   "label": "Interpubic Disc (Right)",
+   "name": "Interpubic Disc",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "pubic"
+   ],
+   "meshNames": [
+    "Interpubic_discr001_Cube081",
+    "Interpubic_discr_Cube047"
+   ],
+   "source": "name rule pubic: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ischiofemoral_ligament_left": {
+   "label": "Ischiofemoral Ligament (Left)",
+   "name": "Ischiofemoral Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Ischiofemoral_ligamentl_Generated_Mesh_From_X3D407"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ischiofemoral_ligament_right": {
+   "label": "Ischiofemoral Ligament (Right)",
+   "name": "Ischiofemoral Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Ischiofemoral_ligamentr_Generated_Mesh_From_X3D407"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "obturator_externus_left": {
+   "label": "Obturator Externus (Left)",
+   "name": "Obturator Externus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Obturator_externusl_Generated_Mesh_From_X3D324"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "obturator_externus_right": {
+   "label": "Obturator Externus (Right)",
+   "name": "Obturator Externus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Obturator_externusr_Generated_Mesh_From_X3D324"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "obturator_internus_left": {
+   "label": "Obturator Internus (Left)",
+   "name": "Obturator Internus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Obturator_internusl_Generated_Mesh_From_X3D323_1",
+    "Obturator_internusl_Generated_Mesh_From_X3D323_2"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "obturator_internus_right": {
+   "label": "Obturator Internus (Right)",
+   "name": "Obturator Internus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Obturator_internusr_Generated_Mesh_From_X3D323_1",
+    "Obturator_internusr_Generated_Mesh_From_X3D323_2"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "obturator_membrane_left": {
+   "label": "Obturator Membrane (Left)",
+   "name": "Obturator Membrane",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Obturator_membranel_Plane300"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "obturator_membrane_right": {
+   "label": "Obturator Membrane (Right)",
+   "name": "Obturator Membrane",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Obturator_membraner_Plane300"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pectineus_muscle_left": {
+   "label": "Pectineus Muscle (Left)",
+   "name": "Pectineus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Pectineus_musclel_Generated_Mesh_From_X3D302_1",
+    "Pectineus_musclel_Generated_Mesh_From_X3D302_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pectineus_muscle_right": {
+   "label": "Pectineus Muscle (Right)",
+   "name": "Pectineus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Pectineus_muscler_Generated_Mesh_From_X3D302_1",
+    "Pectineus_muscler_Generated_Mesh_From_X3D302_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "piriformis_muscle_left": {
+   "label": "Piriformis Muscle (Left)",
+   "name": "Piriformis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Piriformis_musclel_Generated_Mesh_From_X3D298"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "piriformis_muscle_right": {
+   "label": "Piriformis Muscle (Right)",
+   "name": "Piriformis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Piriformis_muscler_Generated_Mesh_From_X3D298"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "psoas_muscle_left": {
+   "label": "Psoas Muscle (Left)",
+   "name": "Psoas Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Psoas_musclel_Generated_Mesh_From_X3D282_1",
+    "Psoas_musclel_Generated_Mesh_From_X3D282_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "psoas_muscle_right": {
+   "label": "Psoas Muscle (Right)",
+   "name": "Psoas Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Psoas_muscler_Generated_Mesh_From_X3D282_1",
+    "Psoas_muscler_Generated_Mesh_From_X3D282_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pubic_symphysis_left": {
+   "label": "Pubic Symphysis (Left)",
+   "name": "Pubic Symphysis",
+   "side": "left",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "pubic"
+   ],
+   "meshNames": [
+    "Pubic_symphysisl001_Cube076",
+    "Pubic_symphysisl_Cube039"
+   ],
+   "source": "name rule pubic: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pubic_symphysis_right": {
+   "label": "Pubic Symphysis (Right)",
+   "name": "Pubic Symphysis",
+   "side": "right",
+   "kind": "bone",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "pubic"
+   ],
+   "meshNames": [
+    "Pubic_symphysisr001_Cube076",
+    "Pubic_symphysisr_Cube039"
+   ],
+   "source": "name rule pubic: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pubofemoral_ligament_left": {
+   "label": "Pubofemoral Ligament (Left)",
+   "name": "Pubofemoral Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Pubofemoral_ligamentl_Generated_Mesh_From_X3D278"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "pubofemoral_ligament_right": {
+   "label": "Pubofemoral Ligament (Right)",
+   "name": "Pubofemoral Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Pubofemoral_ligamentr_Generated_Mesh_From_X3D278"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "quadratus_femoris_muscle_left": {
+   "label": "Quadratus Femoris Muscle (Left)",
+   "name": "Quadratus Femoris Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Quadratus_femoris_musclel_Generated_Mesh_From_X3D256"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "quadratus_femoris_muscle_right": {
+   "label": "Quadratus Femoris Muscle (Right)",
+   "name": "Quadratus Femoris Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Quadratus_femoris_muscler_Generated_Mesh_From_X3D256"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "rectus_femoris_muscle_left": {
+   "label": "Rectus Femoris Muscle (Left)",
+   "name": "Rectus Femoris Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Rectus_femoris_musclel_Generated_Mesh_From_X3D245_1",
+    "Rectus_femoris_musclel_Generated_Mesh_From_X3D245_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "rectus_femoris_muscle_right": {
+   "label": "Rectus Femoris Muscle (Right)",
+   "name": "Rectus Femoris Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Rectus_femoris_muscler_Generated_Mesh_From_X3D245_1",
+    "Rectus_femoris_muscler_Generated_Mesh_From_X3D245_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sartorius_muscle_left": {
+   "label": "Sartorius Muscle (Left)",
+   "name": "Sartorius Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Sartorius_musclel_Generated_Mesh_From_X3D238_1",
+    "Sartorius_musclel_Generated_Mesh_From_X3D238_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "sartorius_muscle_right": {
+   "label": "Sartorius Muscle (Right)",
+   "name": "Sartorius Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Sartorius_muscler_Generated_Mesh_From_X3D238_1",
+    "Sartorius_muscler_Generated_Mesh_From_X3D238_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superior_gemellus_muscle_left": {
+   "label": "Superior Gemellus Muscle (Left)",
+   "name": "Superior Gemellus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Superior_gemellus_musclel_Generated_Mesh_From_X3D178_1",
+    "Superior_gemellus_musclel_Generated_Mesh_From_X3D178_2"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superior_gemellus_muscle_right": {
+   "label": "Superior Gemellus Muscle (Right)",
+   "name": "Superior Gemellus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "deep-rotators"
+   ],
+   "meshNames": [
+    "Superior_gemellus_muscler_Generated_Mesh_From_X3D178_1",
+    "Superior_gemellus_muscler_Generated_Mesh_From_X3D178_2"
+   ],
+   "source": "name rule deep-rotators: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superior_pubic_ligament_left": {
+   "label": "Superior Pubic Ligament (Left)",
+   "name": "Superior Pubic Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "pubic"
+   ],
+   "meshNames": [
+    "Superior_pubic_ligamentl_Cube074"
+   ],
+   "source": "name rule pubic: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superior_pubic_ligament_right": {
+   "label": "Superior Pubic Ligament (Right)",
+   "name": "Superior Pubic Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "pubic"
+   ],
+   "meshNames": [
+    "Superior_pubic_ligamentr_Cube074"
+   ],
+   "source": "name rule pubic: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tensor_fasciae_latae_left": {
+   "label": "Tensor Fasciae Latae (Left)",
+   "name": "Tensor Fasciae Latae",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer",
+    "front"
+   ],
+   "rules": [
+    "tfl"
+   ],
+   "meshNames": [
+    "Tensor_fasciae_latael_Generated_Mesh_From_X3D162_1",
+    "Tensor_fasciae_latael_Generated_Mesh_From_X3D162_2"
+   ],
+   "source": "name rule tfl: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "tensor_fasciae_latae_right": {
+   "label": "Tensor Fasciae Latae (Right)",
+   "name": "Tensor Fasciae Latae",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer",
+    "front"
+   ],
+   "rules": [
+    "tfl"
+   ],
+   "meshNames": [
+    "Tensor_fasciae_lataer_Generated_Mesh_From_X3D162_1",
+    "Tensor_fasciae_lataer_Generated_Mesh_From_X3D162_2"
+   ],
+   "source": "name rule tfl: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transverse_acetabular_ligament_left": {
+   "label": "Transverse Acetabular Ligament (Left)",
+   "name": "Transverse Acetabular Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Transverse_acetabular_ligamentl_Generated_Mesh_From_X3D150"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transverse_acetabular_ligament_right": {
+   "label": "Transverse Acetabular Ligament (Right)",
+   "name": "Transverse Acetabular Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Transverse_acetabular_ligamentr_Generated_Mesh_From_X3D150"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transverse_part_of_iliofemoral_ligament_left": {
+   "label": "Transverse Part Of Iliofemoral Ligament (Left)",
+   "name": "Transverse Part Of Iliofemoral Ligament",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Transverse_part_of_iliofemoral_ligamentl_Generated_Mesh_From_X3D144"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "transverse_part_of_iliofemoral_ligament_right": {
+   "label": "Transverse Part Of Iliofemoral Ligament (Right)",
+   "name": "Transverse Part Of Iliofemoral Ligament",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back",
+    "inner"
+   ],
+   "rules": [
+    "hip-capsule"
+   ],
+   "meshNames": [
+    "Transverse_part_of_iliofemoral_ligamentr_Generated_Mesh_From_X3D144"
+   ],
+   "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  }
+ },
+ "unmapped": []
+}

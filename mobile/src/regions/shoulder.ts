@@ -17,12 +17,12 @@ export const SHOULDER_REGIONS: ShoulderRegion[] = (['right', 'left'] as Side[]).
 );
 
 /** Id used to highlight a choice in the figure and the list: side and sub-region together. */
-export function selectionKey(regionId: string, subRegionId: SubRegionId): string {
+export function selectionKey(regionId: string, subRegionId: string): string {
   return `${regionId}_${subRegionId}`;
 }
 
 const REGION_KEYS: Record<string, TKey> = { shoulder_right: 'regions.shoulder_right', shoulder_left: 'regions.shoulder_left' };
-const SUB_KEYS: Record<SubRegionId, TKey> = {
+const SUB_KEYS: Record<string, TKey> = {
   top: 'subRegions.top',
   front: 'subRegions.front',
   back: 'subRegions.back',
@@ -30,14 +30,15 @@ const SUB_KEYS: Record<SubRegionId, TKey> = {
   scapular: 'subRegions.scapular',
 };
 
-/** "Right shoulder, top" in the current language. Returns null for an unknown region. */
+/** SHOULDER ONLY (the generic version is labels.ts). "Right shoulder, top" in the current language. Returns null for an unknown region or sub-region. */
 export function regionLabel(regionId: string, subRegionId: SubRegionId): string | null {
   const key = REGION_KEYS[regionId];
-  if (!key) return null;
-  return t('regions.label', { region: t(key), sub: t(SUB_KEYS[subRegionId]) });
+  const subKey = SUB_KEYS[subRegionId];
+  if (!key || !subKey) return null;
+  return t('regions.label', { region: t(key), sub: t(subKey) });
 }
 
-/** The side of a shoulder region id: "shoulder_left" is left, "shoulder_right" is right. Null for anything else (unknown region, null): no guessing a side. */
+/** SHOULDER ONLY (the generic version is labels.ts). The side of a shoulder region id: "shoulder_left" is left, "shoulder_right" is right. Null for anything else (unknown region, null): no guessing a side. */
 export function sideOfRegion(regionId: string | null | undefined): Side | null {
   if (regionId === 'shoulder_left') return 'left';
   if (regionId === 'shoulder_right') return 'right';
