@@ -1,7 +1,9 @@
 """Differential ranking. Draft, awaiting clinician review.
 
 Matches one patient's answers, movement results and tapped region against the
-shoulder condition table and returns the conditions in order. Deterministic
+condition table of the intake's region and returns the conditions in order. A region
+without a table returns an empty list: it is never ranked against another region's
+conditions. Deterministic
 code only: the LLM never ranks, reorders, adds or removes a condition.
 Doctor-only output: nothing returned here is ever shown to a patient.
 
@@ -12,9 +14,15 @@ is still flagged. A topic denied by its opening question counts as "no".
 
 from typing import Any
 
-from app.conditions import CONDITIONS, REGIONS, feature_kind
-from app.gate import _same, implied_answers, is_valid_answer
-from app.narrowing import observed_movements
+from app.conditions import (
+    REGIONS,
+    SHOULDER_NAME,
+    conditions_for,
+    feature_kind,
+    sub_regions_of,
+)
+from app.gate import _same, bank_for, implied_answers, is_valid_answer
+from app.narrowing import SPECS, observed_movements
 
 DANGER_BOOST = 0.25  # added to a dangerous condition whose defining feature is present or unknown
 
@@ -23,14 +31,20 @@ def _show(value: Any) -> str:
     return str(value).lower() if isinstance(value, bool) else str(value)
 
 
-def _region(region_id: Any) -> str | None:
-    """'shoulder_right_top' -> 'top'. None when no region was confirmed."""
+def _region(region_id: Any, sub_regions: tuple[str, ...] = REGIONS) -> str | None:
+    """'shoulder_right_top' -> 'top'. None when no region was confirmed.
+
+    `sub_regions` are the sub-regions of the intake's region. A region that has none (its region map does not exist yet) has no
+    sub-region to name, so its tapped id gives None (the sub-region features are then unknown, never matched or contradicted).
+    """
     if region_id is None:
         return None
     if isinstance(region_id, str):
-        for region in REGIONS:
+        for region in sub_regions:
             if region_id == region or region_id.endswith(f"_{region}"):
                 return region
+        if not sub_regions:
+            return None
     raise ValueError(f"unknown regionId: {region_id!r}")
 
 
@@ -120,18 +134,26 @@ def rank(
     answers: list[dict[str, Any]],
     movements: list[dict[str, Any]] | None = None,
     region_id: str | None = None,
+    region: str = SHOULDER_NAME,
 ) -> list[dict[str, Any]]:
-    """Return every condition, most relevant first, each with its provenance."""
+    """Return every condition of `region` (default: the shoulder), most relevant first, each with its provenance.
+
+    `region_id` is the tapped body id (for the sub-region features); `region` names the bank and the condition table. A region
+    with no table, or no bank, returns [] and never another region's conditions.
+    """
+    conditions, bank = conditions_for(region), bank_for(region)
+    if conditions is None or bank is None:
+        return []
     if (
         not isinstance(answers, list)
-        or not all(is_valid_answer(a) for a in answers)
+        or not all(is_valid_answer(a, bank) for a in answers)
         or len({a["questionId"] for a in answers}) != len(answers)
     ):
         raise ValueError("invalid or conflicting answers")
     facts = {
         # A No to an opening question is a real No for its detail questions (contract v2), not an unknown.
-        "answers": {a["questionId"]: a for a in implied_answers(answers)},
-        "movements": observed_movements(movements or []),
-        "region": _region(region_id),
+        "answers": {a["questionId"]: a for a in implied_answers(answers, bank)},
+        "movements": observed_movements(movements or [], region) if region in SPECS else {},
+        "region": _region(region_id, sub_regions_of(region)),
     }
-    return sorted((_score(c, facts) for c in CONDITIONS), key=_order)
+    return sorted((_score(c, facts) for c in conditions), key=_order)

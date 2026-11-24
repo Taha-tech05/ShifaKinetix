@@ -17,7 +17,7 @@ from app.text_filter import contains_medication
 LABEL = "draft, awaiting clinician review"
 
 SYSTEM = (
-    "You write short explanations for a doctor reviewing a draft shoulder differential. "
+    "You write short explanations for a doctor reviewing a draft differential for one body region. "
     "The list is already ranked by code. Do not reorder it, add conditions or remove conditions. "
     "Use only the facts given. Do not name medicines or doses and do not state a definite diagnosis. "
     "If more than one candidate muscle is given, say what would differ for each in muscleNote. "
