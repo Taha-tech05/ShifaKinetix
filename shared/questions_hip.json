@@ -255,7 +255,7 @@
       "tier": "gateway",
       "wording": "Do you have pain, a lump or swelling in a testicle? (Answer No if this does not apply to you.)",
       "required": true,
-      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "source": "https://www.nhs.uk/symptoms/testicle-pain/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Immediate action required: Go to A&E immediately or call 999",
       "adaptation": "Opening question for the NHS testicle-pain signs; a Yes or Not sure opens them. Draft, requires clinician review.",
@@ -276,7 +276,7 @@
         }
       ],
       "deniedValue": false,
-      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "source": "https://www.nhs.uk/symptoms/testicle-pain/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Immediate action required: Go to A&E immediately or call 999",
       "adaptation": "NHS 999 sign: 'sudden, severe pain in a testicle'. Draft, requires clinician review.",
@@ -299,7 +299,7 @@
         }
       ],
       "deniedValue": false,
-      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "source": "https://www.nhs.uk/symptoms/testicle-pain/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Immediate action required: Go to A&E immediately or call 999",
       "adaptation": "NHS 999 sign: 'testicle pain along with feeling sick, being sick or pain in your tummy'. Draft, requires clinician review.",
@@ -322,7 +322,7 @@
         }
       ],
       "deniedValue": false,
-      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "source": "https://www.nhs.uk/symptoms/testicle-pain/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Immediate action required: Go to A&E immediately or call 999",
       "adaptation": "NHS 999 sign: 'testicle pain that has lasted more than an hour or continues when you're resting'. Draft, requires clinician review.",
@@ -345,7 +345,7 @@
         }
       ],
       "deniedValue": false,
-      "source": "https://www.nhs.uk/conditions/testicle-pain/",
+      "source": "https://www.nhs.uk/symptoms/testicle-pain/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111",
       "adaptation": "NHS urgent signs (urgent GP appointment or NHS 111): lump, swollen, change in shape, change in feel, one bigger than the other. Draft, requires clinician review.",

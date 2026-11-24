@@ -105,7 +105,7 @@
       "limitation": "Referral only; adult wording only (the baby and child list is not used)."
     },
     {
-      "url": "https://www.nhs.uk/conditions/neck-pain/",
+      "url": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
       "title": "NHS: Neck pain",
       "use": "See-a-GP signs (pins and needles or a cold arm; painkillers not working). Checked 2026-11-18; page last reviewed 27 April 2023, past its stated review date of 27 April 2026.",
       "limitation": "The page has no urgent or 999 list; re-check when it is reviewed."
@@ -129,7 +129,7 @@
       "limitation": "No 999 list on this page. Used for groin lumps because there is no NHS groin-pain page."
     },
     {
-      "url": "https://www.nhs.uk/conditions/testicle-pain/",
+      "url": "https://www.nhs.uk/symptoms/testicle-pain/",
       "title": "NHS: Testicle pain",
       "use": "999 signs (sudden severe pain; pain with sickness or tummy pain; pain lasting over an hour or at rest) and urgent signs (lump, swelling, change in shape or feel, one bigger than the other). Checked 2026-11-21; page last reviewed 26 June 2025.",
       "limitation": "Asked only of people who have testicles; the app answers No to the gateway otherwise."
@@ -225,7 +225,7 @@
       "limitation": "Patient leaflet, not a validated questionnaire. The NHS has no leg-pain page (404). Points and levels are software policy awaiting clinician review."
     },
     {
-      "url": "https://www.nhs.uk/conditions/headaches/",
+      "url": "https://www.nhs.uk/symptoms/headaches/",
       "title": "NHS: Headaches",
       "use": "999 or A&E headache signs (seizure, numbness or weakness, sudden extremely painful, head injury within 3 months, trouble speaking or balancing, drowsy or confused, loss of vision, non-fading rash, very high temperature or stiff neck), urgent signs (vision or eye problems, worse on coughing or bending, being sick, jaw pain when eating or tender scalp) and see-a-GP signs. Page last reviewed 17 April 2024. Checked 2026-11-21.",
       "limitation": "Referral only; does not establish a diagnosis. Points, levels and the SOON level are software policy awaiting clinician review. The child-only signs are not used."

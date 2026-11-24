@@ -46,7 +46,7 @@
         }
       ],
       "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/headaches/",
+      "source": "https://www.nhs.uk/symptoms/headaches/",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -59,7 +59,7 @@
         }
       ],
       "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/headaches/",
+      "source": "https://www.nhs.uk/symptoms/headaches/",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -85,7 +85,7 @@
         }
       ],
       "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/headaches/",
+      "source": "https://www.nhs.uk/symptoms/headaches/",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -98,7 +98,7 @@
         }
       ],
       "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/headaches/",
+      "source": "https://www.nhs.uk/symptoms/headaches/",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -137,7 +137,7 @@
         }
       ],
       "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/headaches/",
+      "source": "https://www.nhs.uk/symptoms/headaches/",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -228,7 +228,7 @@
         }
       ],
       "level": "URGENT",
-      "source": "https://www.nhs.uk/conditions/headaches/",
+      "source": "https://www.nhs.uk/symptoms/headaches/",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -241,7 +241,7 @@
         }
       ],
       "level": "URGENT",
-      "source": "https://www.nhs.uk/conditions/headaches/",
+      "source": "https://www.nhs.uk/symptoms/headaches/",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -254,7 +254,7 @@
         }
       ],
       "level": "URGENT",
-      "source": "https://www.nhs.uk/conditions/headaches/",
+      "source": "https://www.nhs.uk/symptoms/headaches/",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -267,7 +267,7 @@
         }
       ],
       "level": "URGENT",
-      "source": "https://www.nhs.uk/conditions/headaches/",
+      "source": "https://www.nhs.uk/symptoms/headaches/",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -332,7 +332,7 @@
         }
       ],
       "points": 1,
-      "source": "https://www.nhs.uk/conditions/headaches/",
+      "source": "https://www.nhs.uk/symptoms/headaches/",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -345,7 +345,7 @@
         }
       ],
       "points": 1,
-      "source": "https://www.nhs.uk/conditions/headaches/",
+      "source": "https://www.nhs.uk/symptoms/headaches/",
       "label": "draft, awaiting clinician review"
     },
     {
