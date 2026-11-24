@@ -367,12 +367,20 @@ describe('message box (composer)', () => {
     const live = { composer: false, redFlag: false };
     const dev = { composer: true, redFlag: false };
     const devRed = { composer: true, redFlag: true };
-    expect(composerAllowed(free('basics', true), live)).toBe(false);
-    expect(composerAllowed(free('basics', true), dev)).toBe(true);
-    expect(composerAllowed(free('narrowing', false), dev)).toBe(false);
-    expect(composerAllowed(free('red_flag', true), dev)).toBe(false);
-    expect(composerAllowed(free('red_flag', true), devRed)).toBe(true);
-    expect(composerAllowed(null, dev)).toBe(false);
+    expect(composerAllowed(free('basics', true), 'shoulder_left', live)).toBe(false);
+    expect(composerAllowed(free('basics', true), 'shoulder_left', dev)).toBe(true);
+    expect(composerAllowed(free('narrowing', false), 'shoulder_left', dev)).toBe(false);
+    expect(composerAllowed(free('red_flag', true), 'shoulder_left', dev)).toBe(false);
+    expect(composerAllowed(free('red_flag', true), 'shoulder_left', devRed)).toBe(true);
+    expect(composerAllowed(null, 'shoulder_left', dev)).toBe(false);
+  });
+
+  it('chat entry fails closed: no typing for a region that is not enabled, an unknown id, or no region', () => {
+    const dev = { composer: true, redFlag: false };
+    expect(composerAllowed(free('basics', true), 'shoulder_left', dev)).toBe(true);
+    for (const id of ['knee_left', 'neck', 'typo_left', 'shoulder', '', null, undefined]) {
+      expect(composerAllowed(free('basics', true), id, dev)).toBe(false);
+    }
   });
 
   it('the placeholder is "Write in your own words…" where typing is allowed, and points at the chips where it is not', () => {

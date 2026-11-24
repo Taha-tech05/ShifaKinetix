@@ -5,7 +5,7 @@ import { setLanguage, t } from '../src/i18n';
 import { AWAITING_NATIVE_REVIEW } from '../src/i18n/nativeReview';
 import { outOfScopeMessage } from '../src/regions/messages';
 import { isSelectionAllowed, isSelectionBlocked } from '../src/regions/guard';
-import { REGIONS, REGION_KEYS, enabledRegionKeys, isRegionEnabled, regionIdFor, regionKeyOf } from '../src/regions/registry';
+import { REGIONS, REGION_KEYS, enabledRegionKeys, isRegionEnabled, needsReviewNotice, regionIdFor, regionKeyOf } from '../src/regions/registry';
 import { SHOULDER_REGIONS, regionLabel, selectionKey, sideOfRegion } from '../src/regions/shoulder';
 import { SUB_REGIONS, approximatePoint, subRegionFromPoint } from '../src/regions/subregion';
 import type { BodySex, Side } from '../src/regions/types';
@@ -16,9 +16,34 @@ const ids = (key: (typeof REGION_KEYS)[number]) => (REGIONS[key].sided ? [region
 const dict = (d: unknown, key: string): unknown => key.split('.').reduce<unknown>((n, p) => (n && typeof n === 'object' ? (n as Record<string, unknown>)[p] : undefined), d);
 
 describe('region registry', () => {
+  // PINNED SET. Flipping a region needs Saud's wiring (store/session.ts runGate / evaluateStub, gate/safetySession.ts: see
+  // docs/review/region-wiring-change-request.md) AND Zaid's content review. Changing this expectation needs BOTH as PR reviewers.
   it('has exactly the shoulder enabled, and nothing else', () => {
     expect(enabledRegionKeys()).toEqual(['shoulder']);
     expect(REGION_KEYS.filter((k) => REGIONS[k].enabled)).toEqual(['shoulder']);
+  });
+
+  it('every region has a review status, and all start as draft (only a named clinician review may change that)', () => {
+    for (const k of REGION_KEYS) expect(REGIONS[k].reviewStatus).toBe('draft');
+  });
+
+  it('the review line shows for an enabled draft region, never for a reviewed one, a disabled one or an unknown id', () => {
+    expect(needsReviewNotice('shoulder_left')).toBe(true);
+    for (const id of ['knee_left', 'neck', 'typo', 'shoulder', '', null, undefined]) expect(needsReviewNotice(id)).toBe(false);
+    const entry = REGIONS.shoulder;
+    try {
+      entry.reviewStatus = 'reviewed';
+      expect(needsReviewNotice('shoulder_right')).toBe(false);
+    } finally {
+      entry.reviewStatus = 'draft';
+    }
+    const knee = REGIONS.knee;
+    try {
+      knee.enabled = true; // a flipped region that is still draft shows the line
+      expect(needsReviewNotice('knee_left')).toBe(true);
+    } finally {
+      knee.enabled = false;
+    }
   });
 
   it('lists the 12 new regions plus the shoulder', () => {

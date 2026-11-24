@@ -4,39 +4,49 @@
 //   1. its red-flag question bank is complete and clinician-reviewed (the audit's problems 3 to 6 are closed),
 //   2. the gate callers use that region's bank (Saud: see docs/review/region-wiring-change-request.md),
 //   3. its pain zones, movements and narrowing data exist.
-// Until then the region MUST stay `enabled: false`. A disabled region never reaches narrowing, the movements, the AI chat or a
+// Until then the region MUST stay `enabled: false, reviewStatus: 'draft'`. A disabled region never reaches narrowing, the movements, the AI chat or a
 // SAFE-only screen: the flow sends the patient to /report/region-unavailable instead (see regions/guard.ts and flow/SafeGuard.tsx).
 //
 // Enabling a region later is a one-line change: set its `enabled` flag to true. Do NOT flip a flag from the UI side alone.
+// FLIPPING A FLAG needs BOTH: Saud's wiring (store/session.ts runGate / evaluateStub and gate/safetySession.ts must use the region's own
+// bank, see docs/review/region-wiring-change-request.md) AND Zaid's content review. Changing the set of enabled regions (and the test
+// that pins it) needs both of them as PR reviewers.
+//
+// `reviewStatus` is separate from `enabled`: an enabled region whose content is still 'draft' shows the "draft, awaiting clinician
+// review" line on the flow screens. Only a named clinician's review may make it 'reviewed' (Zaid records that).
 import type { TKey } from '../i18n';
 
 export type RegionKey =
   | 'shoulder' | 'knee' | 'lumbar' | 'ankle' | 'neck' | 'hip' | 'elbow'
   | 'wrist' | 'chest' | 'abdomen' | 'calf' | 'forearm' | 'head';
 
+export type ReviewStatus = 'draft' | 'reviewed';
+
 export interface RegionEntry {
   /** True for paired regions whose ids end in _left or _right ("shoulder_left"); false for midline regions ("neck"). The id must match. */
   sided: boolean;
   /** True only when the gate is wired for this region and its red-flag bank is complete. Fail closed: anything else is false. */
   enabled: boolean;
+  /** 'draft' until a named clinician has reviewed the region's content. An enabled region with 'draft' shows the review line. */
+  reviewStatus: ReviewStatus;
   /** Short name used inside sentences, e.g. "the demo covers {{regions}} only". Only set for regions that can be enabled today. */
   nameKey?: TKey;
 }
 
 export const REGIONS: Record<RegionKey, RegionEntry> = {
-  shoulder: { sided: true, enabled: true, nameKey: 'regionNames.shoulder' },
-  knee: { sided: true, enabled: false },
-  lumbar: { sided: false, enabled: false },
-  ankle: { sided: true, enabled: false },
-  neck: { sided: false, enabled: false },
-  hip: { sided: true, enabled: false },
-  elbow: { sided: true, enabled: false },
-  wrist: { sided: true, enabled: false },
-  chest: { sided: false, enabled: false },
-  abdomen: { sided: false, enabled: false },
-  calf: { sided: true, enabled: false },
-  forearm: { sided: true, enabled: false },
-  head: { sided: false, enabled: false },
+  shoulder: { sided: true, enabled: true, reviewStatus: 'draft', nameKey: 'regionNames.shoulder' },
+  knee: { sided: true, enabled: false, reviewStatus: 'draft' },
+  lumbar: { sided: false, enabled: false, reviewStatus: 'draft' },
+  ankle: { sided: true, enabled: false, reviewStatus: 'draft' },
+  neck: { sided: false, enabled: false, reviewStatus: 'draft' },
+  hip: { sided: true, enabled: false, reviewStatus: 'draft' },
+  elbow: { sided: true, enabled: false, reviewStatus: 'draft' },
+  wrist: { sided: true, enabled: false, reviewStatus: 'draft' },
+  chest: { sided: false, enabled: false, reviewStatus: 'draft' },
+  abdomen: { sided: false, enabled: false, reviewStatus: 'draft' },
+  calf: { sided: true, enabled: false, reviewStatus: 'draft' },
+  forearm: { sided: true, enabled: false, reviewStatus: 'draft' },
+  head: { sided: false, enabled: false, reviewStatus: 'draft' },
 };
 
 export const REGION_KEYS = Object.keys(REGIONS) as RegionKey[];
@@ -61,6 +71,12 @@ export function regionKeyOf(regionId: string | null | undefined): RegionKey | nu
 export function isRegionEnabled(regionId: string | null | undefined): boolean {
   const key = regionKeyOf(regionId);
   return key !== null && REGIONS[key].enabled === true;
+}
+
+/** True when a region that is enabled has not been reviewed: the flow screens show "draft, awaiting clinician review". Unknown ids: false (they are blocked anyway). */
+export function needsReviewNotice(regionId: string | null | undefined): boolean {
+  const key = regionKeyOf(regionId);
+  return key !== null && REGIONS[key].enabled === true && REGIONS[key].reviewStatus !== 'reviewed';
 }
 
 export function enabledRegionKeys(): RegionKey[] {

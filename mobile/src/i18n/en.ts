@@ -419,6 +419,7 @@ export const en = {
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'the shoulder' },
+  regionReview: { notice: 'Draft, awaiting clinician review' },
   regionUnavailable: {
     title: 'This area is not available in the demo yet',
     body: 'The safety check for this area has not been built, so we cannot check it here. Please talk to a doctor about your pain.',

@@ -421,6 +421,7 @@ export const roman: Translations = {
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'kandhe' },
+  regionReview: { notice: 'Musawwada, doctor ke jaaize ka muntazir' },
   regionUnavailable: {
     title: 'Yeh hissa abhi demo mein dastiyab nahi',
     body: 'Is hisse ki hifazati jaanch abhi nahi bani, is liye hum yahan is ki jaanch nahi kar sakte. Baraye meherbani apne dard ke bare mein doctor se baat karein.',

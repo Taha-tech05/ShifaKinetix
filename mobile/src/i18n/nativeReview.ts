@@ -10,6 +10,7 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'body.tapArea',
   'body.outOfScope',
   'regionNames.shoulder',
+  'regionReview.notice',
   'regionUnavailable.title',
   'regionUnavailable.body',
   'regionUnavailable.notEmergency',
