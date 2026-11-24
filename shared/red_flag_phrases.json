@@ -2,67 +2,103 @@
   "schemaVersion": 1,
   "label": "draft, awaiting clinician review",
   "note": "Phrases in a patient's chat message that count as a danger answer to a fixed safety question (English, Roman Urdu, Urdu script). Zaid owns and extends this file; Saud's Python and Taha's TypeScript detectors both read it, and the parity script must show they agree. A phrase can ONLY raise a danger answer, never answer 'no': the server checks every value against the question's dangerAnswers. Matching is on normalised whole phrases and it is deliberately conservative: a phrase is a hit even when negated ('no chest pain'), because a missed red flag is worse than an extra check. Demo only, not for real patients.",
-  "source": "PLACEHOLDER starter list, Zaid will replace and extend",
+  "source": "Draft by Person A: everyday ways to state each danger answer, no medical source needed because a phrase only raises a safety check. Awaiting clinician review. Urdu and Roman Urdu entries are machine-written and carry `review` until a native speaker has read them.",
   "entries": [
     {
       "id": "chest_en", "questionId": "chest", "value": true, "lang": "en",
-      "phrases": ["chest pain", "pain in my chest", "chest pressure", "chest tightness", "tight chest", "pressure in my chest", "heart attack"]
+      "phrases": ["chest pain", "pain in my chest", "chest pressure", "chest tightness", "tight chest", "pressure in my chest", "heart attack", "chest hurts", "my chest hurts", "pain in the chest", "pain in chest", "chest discomfort", "chest is tight", "heavy chest", "weight on my chest", "pressure on my chest", "crushing chest"]
     },
     {
-      "id": "chest_roman", "questionId": "chest", "value": true, "lang": "roman",
-      "phrases": ["seene mein dard", "seene me dard", "seenay mein dard", "seene mein jakran", "seene par bojh", "chhati mein dard", "chaati mein dard", "dil mein dard", "dil me dard"]
+      "id": "chest_roman", "questionId": "chest", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["seene mein dard", "seene me dard", "seenay mein dard", "seene mein jakran", "seene par bojh", "chhati mein dard", "chaati mein dard", "dil mein dard", "dil me dard", "seene mein bhaari pan", "seene mein dabao", "seene par dabao", "seene mein takleef", "seena dard kar raha", "chhati par bojh", "seene me jakran"]
     },
     {
-      "id": "chest_ur", "questionId": "chest", "value": true, "lang": "ur",
-      "phrases": ["سینے میں درد", "سینے میں جکڑن", "سینے پر بوجھ", "دل میں درد"]
+      "id": "chest_ur", "questionId": "chest", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["سینے میں درد", "سینے میں جکڑن", "سینے پر بوجھ", "دل میں درد", "سینے میں دباؤ", "سینے پر دباؤ", "سینے میں بھاری پن", "سینے میں تکلیف", "چھاتی میں درد", "سینے پر وزن"]
     },
     {
       "id": "breathing_en", "questionId": "breathing", "value": true, "lang": "en",
-      "phrases": ["cant breathe", "cannot breathe", "can not breathe", "short of breath", "shortness of breath", "difficulty breathing", "trouble breathing", "hard to breathe", "struggling to breathe"]
+      "phrases": ["cant breathe", "cannot breathe", "can not breathe", "short of breath", "shortness of breath", "difficulty breathing", "trouble breathing", "hard to breathe", "struggling to breathe", "breathless", "out of breath", "breathing is hard", "gasping for air", "cant catch my breath", "difficulty in breathing", "cant breathe properly", "hard to catch my breath"]
     },
     {
-      "id": "breathing_roman", "questionId": "breathing", "value": true, "lang": "roman",
-      "phrases": ["saans nahi aa rahi", "saans nahi aati", "saans lene mein takleef", "saans phoolna", "saans phool rahi", "saans ruk"]
+      "id": "breathing_roman", "questionId": "breathing", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["saans nahi aa rahi", "saans nahi aati", "saans lene mein takleef", "saans phoolna", "saans phool rahi", "saans ruk", "saans lene mein dikkat", "saans lena mushkil", "saans phool gayi", "dam ghut raha", "saans nahi le pa raha", "saans nahin aa rahi"]
     },
     {
-      "id": "breathing_ur", "questionId": "breathing", "value": true, "lang": "ur",
-      "phrases": ["سانس نہیں آ رہی", "سانس لینے میں تکلیف", "سانس پھول"]
+      "id": "breathing_ur", "questionId": "breathing", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["سانس نہیں آ رہی", "سانس لینے میں تکلیف", "سانس پھول", "سانس لینا مشکل", "سانس نہیں لے سکتا", "دم گھٹ رہا", "سانس پھولنا", "سانس لینے میں دشواری"]
     },
     {
       "id": "unable_en", "questionId": "unable", "value": true, "lang": "en",
-      "phrases": ["cant move my arm", "cannot move my arm", "cant lift my arm", "cannot lift my arm", "arm is paralysed", "arm is paralyzed", "paralysed arm", "arm wont move"]
+      "phrases": ["cant move my arm", "cannot move my arm", "cant lift my arm", "cannot lift my arm", "arm is paralysed", "arm is paralyzed", "paralysed arm", "arm wont move", "cant raise my arm", "cannot raise my arm", "cant use my arm", "arm wont lift", "cant move my shoulder", "cannot move my shoulder", "unable to move my arm", "unable to lift my arm"]
     },
     {
-      "id": "unable_roman", "questionId": "unable", "value": true, "lang": "roman",
-      "phrases": ["bazu nahi hil raha", "bazu hil nahi sakta", "bazu nahi utha sakta", "haath nahi hil raha"]
+      "id": "unable_roman", "questionId": "unable", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["bazu nahi hil raha", "bazu hil nahi sakta", "bazu nahi utha sakta", "haath nahi hil raha", "bazu nahi hilta", "bazu utha nahi sakta", "bazu hila nahi sakta", "haath utha nahi sakta", "bazu nahi uth raha", "kandha nahi hil raha"]
     },
     {
-      "id": "unable_ur", "questionId": "unable", "value": true, "lang": "ur",
-      "phrases": ["بازو نہیں ہل رہا", "بازو نہیں اٹھا سکتا", "بازو ہلا نہیں سکتا"]
+      "id": "unable_ur", "questionId": "unable", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["بازو نہیں ہل رہا", "بازو نہیں اٹھا سکتا", "بازو ہلا نہیں سکتا", "بازو نہیں اٹھتا", "ہاتھ نہیں اٹھا سکتا", "کندھا نہیں ہل رہا", "بازو اٹھا نہیں سکتا"]
     },
     {
       "id": "numb_en", "questionId": "numb", "value": true, "lang": "en",
-      "phrases": ["numb", "numbness", "lost feeling", "no feeling in my arm", "no feeling in my hand"]
+      "phrases": ["numb", "numbness", "lost feeling", "no feeling in my arm", "no feeling in my hand", "arm feels numb", "hand is numb", "fingers are numb", "fingers feel numb", "cant feel my arm", "cant feel my hand", "cant feel my fingers", "lost sensation"]
     },
     {
-      "id": "numb_roman", "questionId": "numb", "value": true, "lang": "roman",
-      "phrases": ["sunn ho gaya", "sunn ho gayi", "sun ho gaya", "sun ho gayi", "sunn pan", "sun pan", "bazu sunn", "haath sunn"]
+      "id": "numb_roman", "questionId": "numb", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["sunn ho gaya", "sunn ho gayi", "sun ho gaya", "sun ho gayi", "sunn pan", "sun pan", "bazu sunn", "haath sunn", "sunn pad gaya", "sunn hai", "ungliyan sunn", "unglian sunn", "bazu mehsoos nahi", "mehsoos nahi ho raha"]
     },
     {
-      "id": "numb_ur", "questionId": "numb", "value": true, "lang": "ur",
-      "phrases": ["سن ہو گیا", "سن ہو گئی", "سن پن", "بازو سن", "ہاتھ سن"]
+      "id": "numb_ur", "questionId": "numb", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["سن ہو گیا", "سن ہو گئی", "سن پن", "بازو سن", "ہاتھ سن", "انگلیاں سن", "بازو سن ہے", "ہاتھ سن ہے", "محسوس نہیں ہو رہا", "سن پڑ گیا"]
     },
     {
       "id": "shape_en", "questionId": "shape", "value": true, "lang": "en",
-      "phrases": ["deformed shoulder", "shoulder looks deformed", "shoulder out of place", "dislocated shoulder", "shoulder is dislocated", "bone sticking out"]
+      "phrases": ["deformed shoulder", "shoulder looks deformed", "shoulder out of place", "dislocated shoulder", "shoulder is dislocated", "bone sticking out", "shoulder popped out", "shoulder looks out of place", "my shoulder is deformed", "bone looks out of place"]
     },
     {
-      "id": "shape_roman", "questionId": "shape", "value": true, "lang": "roman",
-      "phrases": ["kandha apni jagah se hil gaya", "kandha nikal gaya", "kandha utar gaya"]
+      "id": "shape_roman", "questionId": "shape", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["kandha apni jagah se hil gaya", "kandha nikal gaya", "kandha utar gaya", "kandha bahar nikal gaya", "kandha jagah se hil gaya", "kandha tedha ho gaya", "haddi bahar nikli"]
     },
     {
-      "id": "shape_ur", "questionId": "shape", "value": true, "lang": "ur",
-      "phrases": ["کندھا اپنی جگہ سے ہٹ گیا", "کندھا اتر گیا"]
+      "id": "shape_ur", "questionId": "shape", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["کندھا اپنی جگہ سے ہٹ گیا", "کندھا اتر گیا", "کندھا نکل گیا", "کندھا اپنی جگہ سے ہل گیا", "کندھا ٹیڑھا", "کاندھا اتر گیا", "ہڈی باہر نکلی"]
+    },
+    {
+      "id": "tingling_en", "questionId": "tingling", "value": "persistent", "lang": "en",
+      "phrases": ["tingling that never goes away", "constant tingling", "tingling all the time", "tingling does not go away", "tingling wont go away", "pins and needles all the time", "permanent tingling", "tingling and it never goes away", "tingling never goes away", "tingling and it does not go away"]
+    },
+    {
+      "id": "tingling_roman", "questionId": "tingling", "value": "persistent", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["jhunjhuni jati nahi", "hamesha jhunjhuni", "jhunjhuni rehti hai", "jhunjhuni khatam nahi hoti"]
+    },
+    {
+      "id": "tingling_ur", "questionId": "tingling", "value": "persistent", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["جھنجھناہٹ ختم نہیں ہوتی", "مسلسل جھنجھناہٹ", "ہر وقت جھنجھناہٹ", "جھنجھنی نہیں جاتی"]
+    },
+    {
+      "id": "temperature_en", "questionId": "temperature", "value": "cold", "lang": "en",
+      "phrases": ["arm is cold", "cold arm", "hand is cold", "cold hand", "cold to touch", "arm feels cold"]
+    },
+    {
+      "id": "temperature_roman", "questionId": "temperature", "value": "cold", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["bazu thanda", "haath thanda", "bazu thanda pad gaya", "haath thanda pad gaya"]
+    },
+    {
+      "id": "temperature_ur", "questionId": "temperature", "value": "cold", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["بازو ٹھنڈا", "ہاتھ ٹھنڈا", "بازو ٹھنڈا پڑ گیا", "ہاتھ ٹھنڈا پڑ گیا"]
+    },
+    {
+      "id": "swelling_en", "questionId": "swelling", "value": "severe", "lang": "en",
+      "phrases": ["badly swollen", "very swollen", "severely swollen", "huge swelling", "swollen a lot", "big swelling"]
+    },
+    {
+      "id": "swelling_roman", "questionId": "swelling", "value": "severe", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["bohat soojan", "bahut sujan", "bohat zyada soojan", "bohat soja hua", "bahut soojan"]
+    },
+    {
+      "id": "swelling_ur", "questionId": "swelling", "value": "severe", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["بہت سوجن", "شدید سوجن", "بہت زیادہ سوجن", "بہت سوجا ہوا"]
     }
   ]
 }
