@@ -129,7 +129,7 @@ def test_postgres_migration_builds_the_same_tables():
     assert {f"{t}_append_only" for t in db.APPEND_ONLY} <= found
 
 
-def test_the_new_history_tables_are_append_only_after_migrating_but_free_text_can_be_purged(tmp_path):
+def test_the_new_history_tables_are_append_only_after_migrating_and_no_free_text_table_exists(tmp_path):
     url = f"sqlite:///{tmp_path / 'n.db'}"
     command.upgrade(alembic_config(url), "head")
     engine = create_engine(url)
@@ -141,10 +141,31 @@ def test_the_new_history_tables_are_append_only_after_migrating_but_free_text_ca
             "INSERT INTO answer_matches (id, intake_id, question_id, text_sha256, text_length, lang, confidence, "
             "needs_confirm, red_flag_hit, result, reason, model) VALUES (1, 'i', 'q', 'h', 2, 'en', 0, 0, 0, "
             "'unknown', 'r', 'none')"))
-        c.execute(text("INSERT INTO free_text_store (match_id, text, expires_at) VALUES (1, 'x', '2030-01-01')"))
     for statement in ("DELETE FROM chat_messages", "UPDATE answer_matches SET lang = 'ur'"):
         with pytest.raises(Exception, match="append-only"), engine.begin() as c:
             c.execute(text(statement))
+    assert "free_text_store" not in inspect(engine).get_table_names()  # the server keeps no copy of write-in words
+    engine.dispose()
+
+
+def test_migration_0005_deletes_the_old_table_and_its_words(tmp_path):
+    url = f"sqlite:///{tmp_path / 'm5.db'}"
+    config = alembic_config(url)
+    command.upgrade(config, "0004")
+    engine = create_engine(url)
     with engine.begin() as c:
-        c.execute(text("DELETE FROM free_text_store"))  # the raw text must stay deletable
+        c.execute(text("INSERT INTO users (id, role, display_name) VALUES ('u', 'patient', '')"))
+        c.execute(text("INSERT INTO intakes (id, patient_id, content_version) VALUES ('i', 'u', 'v')"))
+        c.execute(text(
+            "INSERT INTO answer_matches (id, intake_id, question_id, text_sha256, text_length, lang, confidence, "
+            "needs_confirm, red_flag_hit, result, reason, model) VALUES (1, 'i', 'q', 'h', 2, 'en', 0, 0, 0, "
+            "'unknown', 'r', 'none')"))
+        c.execute(text("INSERT INTO free_text_store (match_id, text, expires_at) VALUES (1, 'x', '2030-01-01')"))
+    command.upgrade(config, "head")
+    assert "free_text_store" not in inspect(engine).get_table_names()
+    with engine.connect() as c:
+        assert c.execute(text("SELECT COUNT(*) FROM answer_matches")).scalar() == 1  # the audit row stays
+    command.downgrade(config, "0004")
+    with engine.connect() as c:
+        assert c.execute(text("SELECT COUNT(*) FROM free_text_store")).scalar() == 0  # back, empty: the words are gone for good
     engine.dispose()
