@@ -2,6 +2,7 @@ import bank from '../../../shared/questions_shoulder.json';
 import rules from '../../../shared/gate_rules.json';
 import { SafetyAnswer as Answer, Bank, bankFor, BANKS, CONTENT_VERSION, evaluate, isValidAnswer, isValidAnswerFor, Question, GateOutput, unsupportedRegionOutput } from '../gate/evaluate';
 import { gateRegion, LEGACY_REGION, regionName } from '../gate/region';
+import { REGIONS, type RegionKey } from '../regions/registry';
 import { SavedContext, uploadContext, UploadContext } from './syncContext';
 
 type Bind = string | number | null;
@@ -127,6 +128,21 @@ export class IntakeStore {
     const rows = await this.db.getAllAsync<{ id: string; content_version: string; region: string | null }>(
       'SELECT id, content_version, region FROM intake_sessions ORDER BY rowid DESC');
     return rows.find((r) => expectedVersion(r.region) === r.content_version)?.id ?? null;
+  }
+
+  /**
+   * The newest intake that can actually be resumed: its content version is its own region's, AND its region is enabled in the app.
+   * An intake of a region that is not enabled stays on the phone (it is never deleted) but is skipped here, so it cannot block
+   * resuming an older shoulder intake behind it. A row with no region recorded is a shoulder intake from before the column existed.
+   */
+  async latestResumableIntake(): Promise<string | null> {
+    const rows = await this.db.getAllAsync<{ id: string; content_version: string; region: string | null }>(
+      'SELECT id, content_version, region FROM intake_sessions ORDER BY rowid DESC');
+    const enabled = (region: string | null) => {
+      const key = region ?? LEGACY_REGION;
+      return Object.prototype.hasOwnProperty.call(REGIONS, key) && REGIONS[key as RegionKey].enabled === true;
+    };
+    return rows.find((r) => expectedVersion(r.region) === r.content_version && enabled(r.region))?.id ?? null;
   }
 
   async saveContext(intakeId: string, context: SavedContext, gate?: GateOutput) {

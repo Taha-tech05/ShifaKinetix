@@ -18,7 +18,7 @@ import { useSession } from '../store/session';
 import { structuredGateInputs } from '../flow/gateInputs';
 import { Answer, bankFor, isValidAnswer, Question, questions, SafetyAnswer } from './evaluate';
 import { gateRegion } from './region';
-import { followUpPrompt, questionHelp } from './questionHelp';
+import { followUpPrompt, helpFor } from './questionHelp';
 import { nextSafetyStep, safetyProgress } from './safetyFlow';
 import { openSafetySession } from './safetySession';
 import { withMovementUncertainty } from './sessionEvaluator';
@@ -126,7 +126,7 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
     setInput(String(next));
   };
   const off = busy || !!error;
-  const prompt = question && reason === 'followup' ? followUpPrompt(question, sessionInput()) : null;
+  const prompt = question && reason === 'followup' ? followUpPrompt(question, sessionInput(), sessionRegion()) : null;
   // new chat UI (flag): the same question, drawn as a chat question. Every answer goes through the same save() / notSure() below.
   const appQuestion = chatUiEnabled() && question ? dangerQuestions().find((q) => q.questionId === question.questionId) : undefined;
   const chatQ = appQuestion && question ? dangerLive(appQuestion, { text: prompt?.text ?? question.wording, choices: prompt?.choices }) : null;
@@ -156,7 +156,7 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
         <QuestionBlock key={key} lq={chatQ} disabled={off} onChoose={(id, source) => { if (source === 'chip') void save(chatQ.valueOf(id as string) as SafetyAnswer['value']); else notSure(); }}
           extra={<>
             {reason === 'review' && <AppText variant="secondary" color={colors.muted}>Change your answer if it was not right. Everything is worked out again.</AppText>}
-            {questionHelp[question.questionId] && !prompt?.choices && <AppText variant="secondary" color={colors.muted}>{questionHelp[question.questionId]}</AppText>}
+            {helpFor(sessionRegion(), question.questionId) && !prompt?.choices && <AppText variant="secondary" color={colors.muted}>{helpFor(sessionRegion(), question.questionId)}</AppText>}
             {(unsure || reason === 'clarify') && <>
               <AppText variant="secondary" color={colors.muted}>{question.clarification}</AppText>
               <AppText variant="secondary" color={colors.muted}>If you still cannot tell, choose Not sure again. We will suggest that a doctor checks this with you.</AppText>
@@ -177,7 +177,7 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
       <BotBubble>
         <AppText variant="bodyStrong">{prompt?.text ?? question.wording}</AppText>
         {reason === 'review' && <AppText variant="secondary" color={colors.muted}>Change your answer if it was not right. Everything is worked out again.</AppText>}
-        {questionHelp[question.questionId] && !prompt?.choices && <AppText variant="secondary" color={colors.muted}>{questionHelp[question.questionId]}</AppText>}
+        {helpFor(sessionRegion(), question.questionId) && !prompt?.choices && <AppText variant="secondary" color={colors.muted}>{helpFor(sessionRegion(), question.questionId)}</AppText>}
         {(unsure || reason === 'clarify') && <>
           <AppText variant="secondary" color={colors.muted}>{question.clarification}</AppText>
           <AppText variant="secondary" color={colors.muted}>If you still cannot tell, choose Not sure again. We will suggest that a doctor checks this with you.</AppText>

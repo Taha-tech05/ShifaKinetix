@@ -69,3 +69,42 @@ test('the shoulder intake still resumes to SAFE (unchanged behaviour)', async ()
   expect(narrowingInputFrom(useSession.getState())).not.toBeNull();
   resumed.dispose();
 });
+
+// The resume guard: an intake of a region that is not enabled stays on the phone but never blocks resuming an older enabled one.
+test('a newer intake of a region that is not enabled does not hide an older shoulder intake', async () => {
+  await saveShoulderIntake();
+  await store.createIntake('newer-knee', 'knee'); // saved after the shoulder one, so it is the newest row
+  expect(await store.latestIntake()).toBe('newer-knee'); // upload still sees it
+  expect(await store.latestResumableIntake()).toBe('resume-me'); // resume skips it
+  useSession.getState().reset();
+  const resumed = new SafetySession(store);
+  expect((await resumed.resumeLatest()).verdict).toBe('SAFE');
+  expect(useSession.getState().selection?.regionId).toBe('shoulder_right');
+  resumed.dispose();
+});
+
+test('with only intakes of regions that are not enabled there is nothing to resume, and nothing is deleted', async () => {
+  for (const key of REGION_KEYS.filter((k) => !REGIONS[k].enabled)) await store.createIntake(`only-${key}`, key);
+  expect(await store.latestResumableIntake()).toBeNull();
+  const resumed = new SafetySession(store);
+  await expect(resumed.resumeLatest()).rejects.toThrow('There is no saved safety intake.');
+  resumed.dispose();
+  expect(await store.latestIntake()).not.toBeNull(); // still on the phone
+});
+
+test('an unregistered region name is never resumable, and a row with no region is the shoulder', async () => {
+  await store.createIntake('typo', 'shoulde');
+  expect(await store.latestResumableIntake()).toBeNull();
+  await store.createIntake('old-row'); // no region recorded: the shoulder, as before the column existed
+  expect(await store.latestResumableIntake()).toBe('old-row');
+});
+
+test('a new intake cannot start without a chosen, enabled region', async () => {
+  useSession.getState().setMode('region');
+  const session = new SafetySession(store);
+  await expect(session.start('no-selection')).rejects.toThrow(); // no selection
+  useSession.getState().setSelection({ regionId: 'knee_left', subRegionId: 'front', point: { x: 0, y: 1, z: 0 }, layer: 'muscle', hitStructure: null });
+  await expect(session.start('knee-start')).rejects.toThrow(); // a region that is not enabled
+  expect(await store.latestIntake()).toBeNull(); // neither left an intake behind
+  session.dispose();
+});
