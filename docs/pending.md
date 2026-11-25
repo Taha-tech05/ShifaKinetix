@@ -123,7 +123,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z3. Knee, ankle and lumbar movements and pain zones: the missing fields
 
-- **Status: DONE for the text fields** (PR #57, merged): `name`, `startPosition`, `instruction`, `caution` in en, ur and roman, `order`, `inPatientFlow`, `suggestsStructures` on all 18 movements, and `labels` plus `review` on all 41 zones. **NOT done: `subRegions` on the zones.** That is task **Z3b** below (T2 has now sent the ids).
+- **Status: DONE for the text fields** (PR #57, merged): `name`, `startPosition`, `instruction`, `caution` in en, ur and roman, `order`, `inPatientFlow`, `suggestsStructures` on all 18 movements, and `labels` plus `review` on all 41 zones. `subRegions` on the zones was task **Z3b** below: DONE (see its status line).
 
 - **Priority:** DEMO-CRITICAL (the movement and pinpoint steps cannot be built without them). **Blocked by:** T2 (zone sub-region ids) for `subRegions` only; the text fields are not blocked. **Unblocks:** T4, T5.
 - **What and why.** Today each knee, ankle and lumbar movement in `shared/narrowing_<region>.json` `movements[]` has only: `id`,
@@ -160,6 +160,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 ### Z3b. `subRegions` on the pain zones of knee, ankle and lumbar (the Zaid part of the sub-region work)
 
 - **Priority:** DEMO-CRITICAL (T5 cannot point a zone on the body without it). **Blocked by:** nothing: T2 is done. **Unblocks:** T5.
+- **Status: DONE** (Zaid, PR to be linked): `subRegions` added by `scripts/add_movement_zones.py` to the 30 body-area zones (of 41) of knee, ankle and lumbar (closed lists and each movement's `painZones`), checked against the maps both ways by `server/tests/test_pain_zone_subregions.py`; zone ids unchanged. Of the seven open questions, three need the doctor (`docs/open-points-for-doctor.md` section 9); the rest are answered in the PR.
 - **What and why.** Z3 added labels to the 41 zones but not `subRegions` (a grep of `shared/pain_zones_*.json` and `shared/narrowing_*.json` finds none), because the ids did not exist yet. T2 now provides them.
   For knee, ankle and lumbar the sub-region ids are **your zone ids without the region prefix** (`knee.front_thigh` is the sub-region `front_thigh`), so for most zones `subRegions` is just that one id.
   The ids, how they were chosen and **seven open questions for Zaid** are in `docs/review/region-subregion-ids-for-zaid.md`. Examples of the questions: `knee.ankle_heel` holds no structure in the map; the lower back is a midline region with no left or right; two regions have different ids for the same body area.
@@ -480,7 +481,7 @@ FORMAT AND SERVER REGION CHAIN        Z1 (formats v3) --> S1 (region on intake, 
                                                                                          \--> T3 (wire each region end to end)
 DIFFERENTIAL CHAIN (longest)          Z2 (doctor) + Z4 (condition tables) ---+
                                       S2 (ranking and loader per region) ----+--> T9 (doctor report shows differential)
-PHONE CHAIN                           T1 (done) --> T2 (done) --> T3 (needs Z5 and Saud's item B) ; T2 + Z3 (done) --> T4 --> T5 (needs Z3b) ; T7 --> T8 (S3 done)
+PHONE CHAIN                           T1 (done) --> T2 (done) --> T3 (needs Z5 and Saud's item B) ; T2 + Z3 (done) --> T4 --> T5 (Z3b done) ; T7 --> T8 (S3 done)
 LATER                                 Z2 --> S6 --> Z7 (universal block)  |  S1 + Z8 --> S4 (chat and matcher per region)
 ```
 
@@ -488,7 +489,7 @@ LATER                                 Z2 --> S6 --> Z7 (universal block)  |  S1 
 - **Z4 order:** **FIRST knee, ankle, lumbar** (they have movements and zones). The other nine regions later.
 - **Parallel from day one:** Z1, Z2, Z3 (text fields), S2 code, S3 samples, T1, T7.
 - **Do not wait:** S2 is merged, so Z4 tables can be validated as soon as they are written.
-- **Free for Taha right now:** T4, T6, T7. **Free for Zaid right now:** Z3b, Z4, Z5.
+- **Free for Taha right now:** T4, T6, T7. **Free for Zaid right now:** Z4, Z5 (Z3b is done).
 
 ## 6. Doctor decisions package (one session)
 
@@ -559,7 +560,7 @@ Tick in the PR that does the work. Dates are placeholders (DEMO_FREEZE, CONTENT_
 - [x] S1 region on the intake merged (Saud; reviewed by Zaid)
 - [x] S2 ranking and loader per region merged (Saud; reviewed by Zaid)
 - [ ] Z2 doctor session held and answers recorded (Zaid)
-- [x] Z3 text fields for knee, ankle, lumbar merged (`subRegions` is Z3b, open) (Zaid; reviewed by Taha for the schema)
+- [x] Z3 text fields for knee, ankle, lumbar merged (`subRegions` is Z3b, done) (Zaid; reviewed by Taha for the schema)
 - [x] T1 and T2 done (PR #63 merged, all 13 regions)
 - [ ] T7 merged (Taha)
 - [x] S3 sample payloads merged (Saud), and its extras (#66)

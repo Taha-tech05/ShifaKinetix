@@ -52,3 +52,12 @@ Night or rest pain (all regions except lumbar), weight loss and cancer history (
 ## 8. Software policy numbers
 
 Points (1 or 2), the SOON threshold (2 points) and the URGENT threshold (4 points), and the duration cap of 36,500 days are software choices, not clinical measurements. List them in the doctor session.
+
+## 9. Pain-zone map (Z3b, knee, ankle, lumbar)
+
+The zones now point at places on the 3D body (`subRegions`). Three of the seven questions in `docs/review/region-subregion-ids-for-zaid.md` need the doctor; none changes a gate rule or a zone id:
+
+- **Knee, "Ankle or heel" zone.** The knee map holds no heel structure, so choosing it highlights nothing. Keep the zone for the knee, drop it, or send it to the lower end of the calf muscles?
+- **Lower back, left or right.** The lower back is one midline region, so "low back on the painful side" and "outer hip" cannot say which side. Does the doctor need the side? If yes, the zone ids need left and right versions (a change to the zone files and to the answer format, needing A, B and C).
+- **Which structure belongs to which zone** for knee, ankle and lumbar (muscles from `shared/muscle_pain_zones.json`, bones and ligaments by textbook name rules). The lists are in `docs/region-maps-report.md`. Doctor to confirm.
+

@@ -217,7 +217,10 @@
             "roman": "Tang ki agli haddi"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "shin_front"
+          ]
         },
         {
           "id": "ankle.ankle_front",
@@ -228,7 +231,10 @@
             "roman": "Takhnay ka agla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "ankle_front"
+          ]
         },
         {
           "id": "ankle.top_of_foot",
@@ -239,7 +245,10 @@
             "roman": "Paaon ka oopar wala hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "top_of_foot"
+          ]
         },
         {
           "id": "ankle.elsewhere",
@@ -310,7 +319,10 @@
             "roman": "Pindli ka pichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "calf_back"
+          ]
         },
         {
           "id": "ankle.achilles",
@@ -321,7 +333,10 @@
             "roman": "Eri ka pichla hissa ya Achilles tendon"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "achilles"
+          ]
         },
         {
           "id": "ankle.inner_ankle",
@@ -332,7 +347,10 @@
             "roman": "Takhnay ka andaroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "inner_ankle"
+          ]
         },
         {
           "id": "ankle.outer_ankle",
@@ -343,7 +361,10 @@
             "roman": "Takhnay ka beroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "outer_ankle"
+          ]
         },
         {
           "id": "ankle.sole_of_foot",
@@ -354,7 +375,10 @@
             "roman": "Paaon ka talwa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "sole_of_foot"
+          ]
         },
         {
           "id": "ankle.elsewhere",
@@ -428,7 +452,10 @@
             "roman": "Pindli ka pichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "calf_back"
+          ]
         },
         {
           "id": "ankle.achilles",
@@ -439,7 +466,10 @@
             "roman": "Eri ka pichla hissa ya Achilles tendon"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "achilles"
+          ]
         },
         {
           "id": "ankle.inner_ankle",
@@ -450,7 +480,10 @@
             "roman": "Takhnay ka andaroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "inner_ankle"
+          ]
         },
         {
           "id": "ankle.outer_ankle",
@@ -461,7 +494,10 @@
             "roman": "Takhnay ka beroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "outer_ankle"
+          ]
         },
         {
           "id": "ankle.sole_of_foot",
@@ -472,7 +508,10 @@
             "roman": "Paaon ka talwa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "sole_of_foot"
+          ]
         },
         {
           "id": "ankle.elsewhere",
@@ -544,7 +583,10 @@
             "roman": "Tang ke nichlay hissay ki bahar ki taraf"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "outer_lower_leg"
+          ]
         },
         {
           "id": "ankle.outer_ankle",
@@ -555,7 +597,10 @@
             "roman": "Takhnay ka beroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "outer_ankle"
+          ]
         },
         {
           "id": "ankle.outer_foot",
@@ -566,7 +611,10 @@
             "roman": "Paaon ka bahar wala kinara"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "outer_foot"
+          ]
         },
         {
           "id": "ankle.elsewhere",
@@ -635,7 +683,10 @@
             "roman": "Tang ki agli haddi"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "shin_front"
+          ]
         },
         {
           "id": "ankle.inner_lower_leg",
@@ -646,7 +697,10 @@
             "roman": "Tang ke nichlay hissay ki andar ki taraf"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "inner_lower_leg"
+          ]
         },
         {
           "id": "ankle.inner_ankle",
@@ -657,7 +711,10 @@
             "roman": "Takhnay ka andaroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "inner_ankle"
+          ]
         },
         {
           "id": "ankle.arch_of_foot",
@@ -668,7 +725,10 @@
             "roman": "Paaon ki mehraab"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "arch_of_foot"
+          ]
         },
         {
           "id": "ankle.elsewhere",
@@ -736,7 +796,10 @@
             "roman": "Paaon ka talwa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "sole_of_foot"
+          ]
         },
         {
           "id": "ankle.arch_of_foot",
@@ -747,7 +810,10 @@
             "roman": "Paaon ki mehraab"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "arch_of_foot"
+          ]
         },
         {
           "id": "ankle.toes_underside",
@@ -758,7 +824,10 @@
             "roman": "Ungliyon ka nichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "toes_underside"
+          ]
         },
         {
           "id": "ankle.inner_lower_leg",
@@ -769,7 +838,10 @@
             "roman": "Tang ke nichlay hissay ki andar ki taraf"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "inner_lower_leg"
+          ]
         },
         {
           "id": "ankle.elsewhere",
