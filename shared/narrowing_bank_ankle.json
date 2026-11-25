@@ -1,0 +1,268 @@
+{
+  "label": "draft, awaiting clinician review",
+  "region": "ankle",
+  "note": "One idea per question; each stores one structured answer {questionId, type, value, state}. 'Not sure' and 'Skip' are state unknown and never count as 'no'. 'supports' lists the muscles for which a 'yes' is a matching criterion and a 'no' is a non-matching one. English text, supports and source are copied from shared/narrowing_ankle.json. Urdu and Roman Urdu are machine-written and need a native speaker's review.",
+  "audit": {
+    "checked": "shared/narrowing_ankle.json",
+    "doubleBarrelled": [],
+    "result": "Questions are the ones already in the region file; no question was added, split or reworded in English."
+  },
+  "questions": [
+    {
+      "questionId": "Q_AN_FRONT",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the front of the ankle or shin?",
+        "ur": "کیا درد زیادہ تر ٹخنے کے سامنے یا پنڈلی کی ہڈی پر ہے؟",
+        "roman": "Kya dard zyada tar takhne ke samne ya pindli ki haddi par hai?"
+      },
+      "supports": [
+        "tibialis_anterior",
+        "extensor_digitorum_longus",
+        "extensor_hallucis_longus"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_INNER",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the inner side of the ankle?",
+        "ur": "کیا درد زیادہ تر ٹخنے کی اندرونی طرف ہے؟",
+        "roman": "Kya dard zyada tar takhne ki andaruni taraf hai?"
+      },
+      "supports": [
+        "tibialis_posterior",
+        "flexor_digitorum_longus",
+        "flexor_hallucis_longus"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_OUTER",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the outer side of the ankle?",
+        "ur": "کیا درد زیادہ تر ٹخنے کی بیرونی طرف ہے؟",
+        "roman": "Kya dard zyada tar takhne ki beruni taraf hai?"
+      },
+      "supports": [
+        "fibularis_longus",
+        "fibularis_brevis"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_BACK",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the back of the ankle or in the calf?",
+        "ur": "کیا درد زیادہ تر ٹخنے کے پیچھے یا پنڈلی میں ہے؟",
+        "roman": "Kya dard zyada tar takhne ke peeche ya pindli mein hai?"
+      },
+      "supports": [
+        "gastrocnemius",
+        "soleus"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_HEELS",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift the front of your foot up, as when walking on your heels?",
+        "ur": "کیا پاؤں کا اگلا حصہ اوپر اٹھانے پر، جیسے ایڑیوں پر چلتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya paon ka agla hissa upar uthane par, jaise erion par chalte waqt, dard hota hai?"
+      },
+      "supports": [
+        "tibialis_anterior",
+        "extensor_digitorum_longus",
+        "extensor_hallucis_longus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_TIPTOE",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you rise up on your toes?",
+        "ur": "کیا پنجوں کے بل اوپر اٹھنے پر درد ہوتا ہے؟",
+        "roman": "Kya panjon ke bal upar uthne par dard hota hai?"
+      },
+      "supports": [
+        "tibialis_posterior",
+        "flexor_digitorum_longus",
+        "fibularis_longus",
+        "fibularis_brevis",
+        "gastrocnemius",
+        "soleus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_KNEE_STRAIGHT",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Does rising on your toes hurt more with your knee straight than with your knee bent?",
+        "ur": "کیا پنجوں کے بل اٹھنے سے گھٹنا سیدھا ہو تو گھٹنا مڑا ہونے کی نسبت زیادہ درد ہوتا ہے؟",
+        "roman": "Kya panjon ke bal uthne se ghutna seedha ho to ghutna mura hone ki nisbat zyada dard hota hai?"
+      },
+      "supports": [
+        "gastrocnemius"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_SOLE_OUT",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn the sole of your foot outward?",
+        "ur": "کیا پاؤں کے تلوے کو باہر کی طرف موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya paon ke talwe ko bahar ki taraf morne par dard hota hai?"
+      },
+      "supports": [
+        "fibularis_longus",
+        "fibularis_brevis"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_SOLE_IN",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn the sole of your foot inward?",
+        "ur": "کیا پاؤں کے تلوے کو اندر کی طرف موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya paon ke talwe ko andar ki taraf morne par dard hota hai?"
+      },
+      "supports": [
+        "tibialis_anterior",
+        "flexor_digitorum_longus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_BIG_TOE_UP",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your big toe up?",
+        "ur": "کیا پاؤں کا انگوٹھا اوپر اٹھانے پر درد ہوتا ہے؟",
+        "roman": "Kya paon ka angootha upar uthane par dard hota hai?"
+      },
+      "supports": [
+        "extensor_hallucis_longus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_TOES_UP",
+      "order": 11,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your other toes up?",
+        "ur": "کیا پاؤں کی باقی انگلیاں اوپر اٹھانے پر درد ہوتا ہے؟",
+        "roman": "Kya paon ki baqi ungliyan upar uthane par dard hota hai?"
+      },
+      "supports": [
+        "extensor_digitorum_longus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AN_TOES_CURL",
+      "order": 12,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you curl your toes down?",
+        "ur": "کیا پاؤں کی انگلیاں نیچے کی طرف موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya paon ki ungliyan neeche ki taraf morne par dard hota hai?"
+      },
+      "supports": [
+        "flexor_digitorum_longus",
+        "flexor_hallucis_longus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

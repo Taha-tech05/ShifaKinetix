@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "forearm-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "forearm",
+  "subRegions": [
+    "front",
+    "back",
+    "inner",
+    "outer",
+    "top",
+    "bottom"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_forearm.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_forearm.json; expect true means the movement was positive.",
+    "region": "A sub-region of the forearm map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "forearm_fracture",
+      "name": "Possible broken bone in the forearm",
+      "danger": true,
+      "features": [
+        {
+          "q": "snap_shape",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 2
+        },
+        {
+          "q": "severe_move",
+          "expect": true,
+          "w": 2
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "vessel_or_cardiac_referral",
+      "name": "Possible blood-vessel problem or referred pain",
+      "danger": true,
+      "features": [
+        {
+          "q": "exertion_pain",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "chest",
+          "expect": true,
+          "w": 2,
+          "defining": true
+        },
+        {
+          "q": "breathing",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "nerve_or_blood_supply_problem",
+      "name": "Possible nerve or blood-supply problem in the arm",
+      "danger": true,
+      "features": [
+        {
+          "q": "numb_arm",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "septic_joint_or_soft_tissue",
+      "name": "Possible infection",
+      "danger": true,
+      "features": [
+        {
+          "q": "swelling_fever",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "inflammation",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "forearm_muscle_strain",
+      "name": "Strain of the forearm muscles",
+      "danger": false,
+      "features": [
+        {
+          "movement": "wrist_lift",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "wrist_curl",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "overuse_tendon_pain",
+      "name": "Overloaded forearm tendons",
+      "danger": false,
+      "features": [
+        {
+          "movement": "make_fist",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "open_fingers",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 2
+        },
+        {
+          "q": "weeks",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "forearm_rotation_strain",
+      "name": "Strain of the muscles that turn the forearm",
+      "danger": false,
+      "features": [
+        {
+          "movement": "palm_down_turn",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "palm_up_turn",
+          "expect": true,
+          "w": 2
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}

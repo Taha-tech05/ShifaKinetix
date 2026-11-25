@@ -1,0 +1,3 @@
+# Optional: the local embedding model for the pgvector store (docs/rag-pgvector.md). NOT needed by the server, CI or the tests.
+# Install with: pip install -r requirements-rag.txt   (about 130 MB of model files are downloaded on first use, then it works offline)
+fastembed==0.9.1

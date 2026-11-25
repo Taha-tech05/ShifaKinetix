@@ -229,7 +229,10 @@
             "roman": "Raan ka agla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "front_thigh"
+          ]
         },
         {
           "id": "knee.outer_thigh",
@@ -240,7 +243,10 @@
             "roman": "Raan ka beroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "outer_thigh"
+          ]
         },
         {
           "id": "knee.inner_thigh",
@@ -251,7 +257,10 @@
             "roman": "Raan ka andaroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "inner_thigh"
+          ]
         },
         {
           "id": "knee.knee_front",
@@ -262,7 +271,10 @@
             "roman": "Ghutnay ka agla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "knee_front"
+          ]
         },
         {
           "id": "knee.spreads",
@@ -344,7 +356,10 @@
             "roman": "Raan ka pichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "back_thigh"
+          ]
         },
         {
           "id": "knee.inner_thigh",
@@ -355,7 +370,10 @@
             "roman": "Raan ka andaroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "inner_thigh"
+          ]
         },
         {
           "id": "knee.knee_back",
@@ -366,7 +384,10 @@
             "roman": "Ghutnay ka pichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "knee_back"
+          ]
         },
         {
           "id": "knee.calf",
@@ -377,7 +398,10 @@
             "roman": "Pindli"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "calf"
+          ]
         },
         {
           "id": "knee.spreads",
@@ -465,7 +489,10 @@
             "roman": "Raan ka agla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "front_thigh"
+          ]
         },
         {
           "id": "knee.outer_thigh",
@@ -476,7 +503,10 @@
             "roman": "Raan ka beroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "outer_thigh"
+          ]
         },
         {
           "id": "knee.inner_thigh",
@@ -487,7 +517,10 @@
             "roman": "Raan ka andaroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "inner_thigh"
+          ]
         },
         {
           "id": "knee.knee_front",
@@ -498,7 +531,10 @@
             "roman": "Ghutnay ka agla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "knee_front"
+          ]
         },
         {
           "id": "knee.spreads",
@@ -581,7 +617,10 @@
             "roman": "Pindli"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "calf"
+          ]
         },
         {
           "id": "knee.knee_back",
@@ -592,7 +631,10 @@
             "roman": "Ghutnay ka pichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "knee_back"
+          ]
         },
         {
           "id": "knee.ankle_heel",
@@ -603,7 +645,10 @@
             "roman": "Takhna ya eri"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "ankle_heel"
+          ]
         },
         {
           "id": "knee.spreads",
@@ -682,7 +727,10 @@
             "roman": "Ghutnay ke andar ki taraf"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "knee_inner"
+          ]
         },
         {
           "id": "knee.knee_back",
@@ -693,7 +741,10 @@
             "roman": "Ghutnay ka pichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "knee_back"
+          ]
         },
         {
           "id": "knee.inner_thigh",
@@ -704,7 +755,10 @@
             "roman": "Raan ka andaroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "inner_thigh"
+          ]
         },
         {
           "id": "knee.back_thigh",
@@ -715,7 +769,10 @@
             "roman": "Raan ka pichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "back_thigh"
+          ]
         },
         {
           "id": "knee.spreads",
@@ -795,7 +852,10 @@
             "roman": "Ghutnay ke bahar ki taraf"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "knee_outer"
+          ]
         },
         {
           "id": "knee.outer_thigh",
@@ -806,7 +866,10 @@
             "roman": "Raan ka beroni hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "outer_thigh"
+          ]
         },
         {
           "id": "knee.back_thigh",
@@ -817,7 +880,10 @@
             "roman": "Raan ka pichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "back_thigh"
+          ]
         },
         {
           "id": "knee.spreads",

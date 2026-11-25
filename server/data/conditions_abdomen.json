@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "abdomen-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "abdomen",
+  "subRegions": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_abdomen.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_abdomen.json; expect true means the movement was positive.",
+    "region": "A sub-region of the abdomen map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "appendicitis",
+      "name": "Possible appendicitis",
+      "danger": true,
+      "features": [
+        {
+          "q": "moves_lower_right",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "worse_suddenly",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "sudden_severe",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "diarrhoea_vomiting",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/appendicitis/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "bowel_obstruction",
+      "name": "Possible blocked bowel",
+      "danger": true,
+      "features": [
+        {
+          "q": "blocked",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "cannot_poo_fart",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "vomit_blood",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "gut_bleeding",
+      "name": "Possible bleeding in the gut",
+      "danger": true,
+      "features": [
+        {
+          "q": "blood",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "vomit_blood",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "bottom_blood",
+          "expect": true,
+          "w": 2
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "peritonitis_or_perforation",
+      "name": "Possible serious abdominal emergency",
+      "danger": true,
+      "features": [
+        {
+          "q": "sudden_severe",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "worse_suddenly",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "sepsis_signs",
+          "expect": true,
+          "w": 2
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "pregnancy_related_emergency",
+      "name": "Possible pregnancy-related emergency",
+      "danger": true,
+      "features": [
+        {
+          "q": "pregnant_or_bleeding",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "vaginal_bleeding",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "pregnant",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "urinary_retention",
+      "name": "Possible blocked bladder",
+      "danger": true,
+      "features": [
+        {
+          "q": "cannot_pee",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "blocked",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "abdominal_wall_hernia",
+      "name": "Possible hernia",
+      "danger": false,
+      "features": [
+        {
+          "q": "lump",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "lump_symptoms",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "sit_up",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/hernia/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "abdominal_wall_strain",
+      "name": "Strain of the tummy muscles",
+      "danger": false,
+      "features": [
+        {
+          "movement": "sit_up",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "trunk_twist",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "side_bend",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "forceful_breath_out",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}

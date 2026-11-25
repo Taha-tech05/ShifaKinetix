@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "ankle-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "ankle",
+  "subRegions": [
+    "shin_front",
+    "ankle_front",
+    "top_of_foot",
+    "calf_back",
+    "achilles",
+    "inner_ankle",
+    "outer_ankle",
+    "sole_of_foot",
+    "outer_lower_leg",
+    "outer_foot",
+    "inner_lower_leg",
+    "arch_of_foot",
+    "toes_underside"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_ankle.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_ankle.json; expect true means the movement was positive.",
+    "region": "A sub-region of the ankle map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "fracture_or_dislocation",
+      "name": "Possible broken bone or dislocated ankle or foot",
+      "danger": true,
+      "features": [
+        {
+          "q": "weight_bearing",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "malleolus_tender",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "midfoot_tender",
+          "expect": true,
+          "w": 2,
+          "defining": true
+        },
+        {
+          "q": "shape",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "crack",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "nerve_or_blood_supply_problem",
+      "name": "Possible nerve or blood-supply problem in the foot",
+      "danger": true,
+      "features": [
+        {
+          "q": "colour",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "numb",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "swelling_bruising",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "deep_vein_thrombosis",
+      "name": "Possible blood clot in the leg",
+      "danger": true,
+      "features": [
+        {
+          "q": "calf",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "swelling_bruising",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "joint_infection",
+      "name": "Possible joint infection",
+      "danger": true,
+      "features": [
+        {
+          "q": "fever",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "diabetes",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "swelling_bruising",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "faint",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "lateral_ankle_sprain",
+      "name": "Possible ankle sprain",
+      "danger": false,
+      "features": [
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 2
+        },
+        {
+          "q": "swelling_bruising",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "outer_ankle",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "sole_in_against_hand",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "achilles_tendon_pain",
+      "name": "Pain in the Achilles tendon or calf muscle",
+      "danger": false,
+      "features": [
+        {
+          "movement": "standing_calf_raise",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "seated_calf_raise",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "achilles",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "shin_or_front_ankle_pain",
+      "name": "Overloaded muscle at the front of the shin or ankle",
+      "danger": false,
+      "features": [
+        {
+          "movement": "heel_walk",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "region": "shin_front",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "ankle_front",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "peroneal_tendon_strain",
+      "name": "Strain of the tendons on the outer side of the ankle",
+      "danger": false,
+      "features": [
+        {
+          "movement": "sole_out_against_hand",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "region": "outer_lower_leg",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "outer_ankle",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}
