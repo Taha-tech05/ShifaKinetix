@@ -173,7 +173,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z4. Condition tables for the doctor's differential
 
-- **Status: KNEE DONE, provisional** (Zaid, PR to be linked): `server/data/conditions_knee.json` (8 conditions, 3 danger), written without the doctor (he is unavailable until about 2026-12-02; the team and supervisor agreed). Every choice is listed in `docs/provisional-until-doctor.md` for the doctor to change later. Ankle and lumbar are next. The other nine regions are not started.
+- **Status: KNEE DONE, provisional** (Zaid, PR #73 open): `server/data/conditions_knee.json` (8 conditions, 3 danger), written without the doctor (he is unavailable until about 2026-12-02; the team and supervisor agreed). Every choice is listed in `docs/provisional-until-doctor.md` for the doctor to change later. Ankle and lumbar are next. The other nine regions are not started.
 
 - **Priority:** DEMO-CRITICAL for **knee, ankle, lumbar FIRST**; the other nine regions are CAN SLIP. **Blocked by:** nothing now: S2 (the loader and validator) is merged, so the validator runs on a new table. D-items in section 6 for the danger conditions. **Unblocks:** T9, the whole "differential" end of the chain.
 - **What and why.** The ranked differential reads `server/data/conditions_<region>.json`. Only `conditions_shoulder.json` exists, so a
