@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "calf-3",
+  "contentVersion": "calf-4",
   "region": "calf",
   "label": "draft, awaiting clinician review",
   "note": "Calf and leg safety questions (gate contract v2). There is no NHS leg-pain page (404). The sources are the NHS DVT page (symptoms, urgent advice and the 999 sign of leg symptoms with chest pain or breathlessness) and the Leicestershire Partnership NHS Trust leg pain (thigh and calf) leaflet (CHS MSK 19, 2026) for the A&E list and the urgent GP or 111 signs. Nothing is asked about a calf tear or an Achilles rupture because no recorded source lists their signs.",

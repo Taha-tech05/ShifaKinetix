@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "calf-3",
+  "contentVersion": "calf-4",
   "region": "calf",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -64,43 +64,46 @@
       "provisional": "provisional, doctor to confirm"
     },
     {
-      "ruleId": "H_severe_after_injury",
-      "description": "Severe leg pain after an injury: see a doctor today.",
+      "ruleId": "E_severe_after_injury",
+      "description": "Severe leg pain after an injury: go to A&E now.",
       "all": [
         {
           "questionId": "severe_after_injury",
           "equals": true
         }
       ],
-      "level": "URGENT",
+      "level": "EMERGENCY",
       "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     },
     {
-      "ruleId": "H_cannot_bear_weight",
-      "description": "Cannot put any weight on the leg: see a doctor today.",
+      "ruleId": "E_cannot_bear_weight",
+      "description": "Cannot put any weight on the leg: go to A&E now.",
       "all": [
         {
           "questionId": "cannot_bear_weight",
           "equals": true
         }
       ],
-      "level": "URGENT",
+      "level": "EMERGENCY",
       "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     },
     {
-      "ruleId": "H_sudden_hot_swollen",
-      "description": "Sudden swelling, redness, heat and pain in the calf: see a doctor today.",
+      "ruleId": "E_sudden_hot_swollen",
+      "description": "Sudden swelling, redness, heat and pain in the calf: go to A&E now.",
       "all": [
         {
           "questionId": "sudden_hot_swollen",
           "equals": true
         }
       ],
-      "level": "URGENT",
+      "level": "EMERGENCY",
       "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "ruleId": "H_dvt_signs",
