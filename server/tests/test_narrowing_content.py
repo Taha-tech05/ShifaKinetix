@@ -17,7 +17,7 @@ from app.gate import SHARED_DIR
 ROOT = SHARED_DIR.parent
 LABEL = "draft, awaiting clinician review"
 FILES = sorted(p for p in SHARED_DIR.glob("narrowing_*.json")
-               if p.name not in ("narrowing_shoulder.json", "narrowing_bank_shoulder.json", "narrowing_config.json"))
+               if p.name not in ("narrowing_shoulder.json", "narrowing_config.json") and not p.name.startswith("narrowing_bank_"))
 
 
 def model_ids():

@@ -1,0 +1,225 @@
+{
+  "label": "draft, awaiting clinician review",
+  "region": "lumbar",
+  "note": "One idea per question; each stores one structured answer {questionId, type, value, state}. 'Not sure' and 'Skip' are state unknown and never count as 'no'. 'supports' lists the muscles for which a 'yes' is a matching criterion and a 'no' is a non-matching one. English text, supports and source are copied from shared/narrowing_lumbar.json. Urdu and Roman Urdu are machine-written and need a native speaker's review.",
+  "audit": {
+    "checked": "shared/narrowing_lumbar.json",
+    "doubleBarrelled": [],
+    "result": "Questions are the ones already in the region file; no question was added, split or reworded in English."
+  },
+  "questions": [
+    {
+      "questionId": "Q_LB_CENTRE",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly close to the middle of your lower back, beside the spine?",
+        "ur": "کیا درد زیادہ تر کمر کے نچلے حصے کے درمیان، ریڑھ کی ہڈی کے قریب ہے؟",
+        "roman": "Kya dard zyada tar kamar ke nichle hisse ke darmiyan, reerh ki haddi ke qareeb hai?"
+      },
+      "supports": [
+        "multifidus",
+        "longissimus_thoracis"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_LB_SIDE",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the side of your lower back, between the ribs and the hip bone?",
+        "ur": "کیا درد زیادہ تر کمر کے نچلے حصے کی ایک طرف، پسلیوں اور کولہے کی ہڈی کے درمیان ہے؟",
+        "roman": "Kya dard zyada tar kamar ke nichle hisse ki aik taraf, pasliyon aur koolhe ki haddi ke darmiyan hai?"
+      },
+      "supports": [
+        "iliocostalis_lumborum",
+        "quadratus_lumborum"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_LB_BUTTOCK",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in the buttock?",
+        "ur": "کیا درد زیادہ تر سرین میں ہے؟",
+        "roman": "Kya dard zyada tar surin mein hai?"
+      },
+      "supports": [
+        "gluteus_maximus",
+        "gluteus_medius",
+        "piriformis"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_LB_GROIN",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Do you also feel pain at the front of the hip or in the groin?",
+        "ur": "کیا کولہے کے سامنے یا ران کی جڑ میں بھی درد ہوتا ہے؟",
+        "roman": "Kya koolhe ke samne ya raan ki jad mein bhi dard hota hai?"
+      },
+      "supports": [
+        "psoas_major",
+        "iliacus"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_LB_ARCH",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you straighten up from bending forward, or arch your back?",
+        "ur": "کیا آگے جھکنے کے بعد سیدھا ہونے یا کمر کو پیچھے کی طرف موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya aage jhukne ke baad seedha hone ya kamar ko peeche ki taraf morne par dard hota hai?"
+      },
+      "supports": [
+        "multifidus",
+        "iliocostalis_lumborum",
+        "longissimus_thoracis"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_LB_SIDE_BEND",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you bend to the side?",
+        "ur": "کیا ایک طرف جھکنے پر درد ہوتا ہے؟",
+        "roman": "Kya aik taraf jhukne par dard hota hai?"
+      },
+      "supports": [
+        "multifidus",
+        "iliocostalis_lumborum",
+        "longissimus_thoracis",
+        "quadratus_lumborum"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_LB_KNEE_UP",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your knee up toward your chest?",
+        "ur": "کیا گھٹنے کو سینے کی طرف اوپر اٹھانے پر درد ہوتا ہے؟",
+        "roman": "Kya ghutne ko seene ki taraf upar uthane par dard hota hai?"
+      },
+      "supports": [
+        "psoas_major",
+        "iliacus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_LB_LEG_BACK",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you push your leg backward, as when climbing stairs or getting up from a squat?",
+        "ur": "کیا ٹانگ کو پیچھے دھکیلنے پر، جیسے سیڑھیاں چڑھتے یا بیٹھ کر اٹھتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya taang ko peeche dhakelne par, jaise seedhiyan chadhte ya baith kar uthte waqt, dard hota hai?"
+      },
+      "supports": [
+        "gluteus_maximus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_LB_LEG_OUT",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your leg out to the side?",
+        "ur": "کیا ٹانگ کو ایک طرف اٹھانے پر درد ہوتا ہے؟",
+        "roman": "Kya taang ko aik taraf uthane par dard hota hai?"
+      },
+      "supports": [
+        "gluteus_medius"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_LB_TURN_OUT",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn your leg and foot outward from the hip?",
+        "ur": "کیا ٹانگ اور پاؤں کو کولہے سے باہر کی طرف موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya taang aur paon ko koolhe se bahar ki taraf morne par dard hota hai?"
+      },
+      "supports": [
+        "piriformis",
+        "psoas_major",
+        "iliacus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}
