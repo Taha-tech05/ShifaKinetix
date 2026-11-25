@@ -51,6 +51,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -128,6 +134,12 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -215,6 +227,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -297,6 +315,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -374,6 +398,12 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -467,6 +497,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -552,6 +588,12 @@
           "questionId": "swelling_fever",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         },
         {
@@ -644,6 +686,12 @@
         },
         {
           "questionId": "swelling_fever",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -746,6 +794,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -819,6 +873,12 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -909,6 +969,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -994,6 +1060,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -1019,6 +1091,94 @@
             "matchedAnswers": [],
             "source": "docs/gate-contract.md",
             "reason": "Invalid or conflicting answers; clinical review required."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_compartment_signs",
+      "description": "Emergency: Is your forearm very painful, hard and tight, and much worse when you move your fingers or wrist? (provisional red flag, doctor to confirm)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "exertion_pain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "severe_move",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "numb_arm",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_compartment_signs",
+            "matchedAnswers": [
+              "compartment_signs"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Is your forearm very painful, hard and tight, and much worse when you move your fingers or wrist: call emergency help.",
+            "level": "EMERGENCY"
           }
         ]
       },
@@ -1095,6 +1255,14 @@
             "reason": "Required safety answer is missing."
           },
           {
+            "ruleId": "M_compartment_signs",
+            "matchedAnswers": [
+              "compartment_signs"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
             "ruleId": "M_history_serious",
             "matchedAnswers": [
               "history_serious"
@@ -1158,6 +1326,12 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1245,6 +1419,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -1327,6 +1507,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -1403,6 +1589,12 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1495,6 +1687,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -1573,6 +1771,12 @@
           "questionId": "inflammation",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         },
         {
@@ -1671,6 +1875,12 @@
           "state": "unknown"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "systemic",
           "type": "yesno",
           "value": false,
@@ -1753,6 +1963,12 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1845,6 +2061,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "systemic",
           "type": "yesno",
           "value": true,
@@ -1927,6 +2149,12 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2022,6 +2250,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -2099,6 +2333,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -2165,6 +2405,12 @@
         },
         {
           "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2251,6 +2497,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -2290,6 +2542,93 @@
         "score": 0,
         "firedRules": []
       },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_compartment_signs_not_sure",
+      "description": "Not sure about: Is your forearm very painful, hard and tight, and much worse when you move your fingers or wrist? asks the fixed clarification (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "exertion_pain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "severe_move",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "numb_arm",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_compartment_signs",
+            "matchedAnswers": [
+              "compartment_signs"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
       "source": "docs/gate-contract.md",
       "label": "draft, awaiting clinician review"
     }

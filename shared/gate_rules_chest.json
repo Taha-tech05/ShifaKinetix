@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "chest-1",
+  "contentVersion": "chest-2",
   "region": "chest",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -10,6 +10,20 @@
     "URGENT": 4
   },
   "rules": [
+    {
+      "ruleId": "H_trauma",
+      "description": "Did the chest pain start after a blow, fall or accident: see a doctor today.",
+      "all": [
+        {
+          "questionId": "trauma",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
     {
       "ruleId": "E_sudden_pressure",
       "description": "Sudden chest pain or discomfort that does not go away: call emergency help now.",
@@ -87,6 +101,34 @@
       "level": "EMERGENCY",
       "source": "https://www.nhs.uk/conditions/costochondritis/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_pneumothorax_signs",
+      "description": "Did sudden sharp chest pain start together with sudden shortness of breath: call emergency help.",
+      "all": [
+        {
+          "questionId": "pneumothorax_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "E_pe_leg_signs",
+      "description": "Is one of your legs swollen, painful or red: call emergency help.",
+      "all": [
+        {
+          "questionId": "pe_leg_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "ruleId": "P_persistent",

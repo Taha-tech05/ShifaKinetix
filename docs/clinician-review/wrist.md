@@ -1,15 +1,15 @@
 # Wrist and hand: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `wrist-1`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `wrist`).
+Content version: `wrist-2`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `wrist`).
 
 ## What this region contains
-- **Red-flag questions:** 24 (3 context, 1 gateway, 11 hardStop, 9 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 19: 2 emergency (call emergency help), 8 urgent (see a doctor today), 9 points-based (2 points = soon, 4 points = urgent).
+- **Red-flag questions:** 26 (3 context, 1 gateway, 13 hardStop, 9 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
+- **Gate rules:** 21: 2 emergency (call emergency help), 10 urgent (see a doctor today), 9 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 16 muscles, 6 movements, 2 cluster(s), 12 location and pattern questions.
 
 ## Sources
-- 79 cited (item counts).
+- 83 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author

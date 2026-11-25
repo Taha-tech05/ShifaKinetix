@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "head-1",
+  "contentVersion": "head-2",
   "region": "head",
   "label": "draft, awaiting clinician review",
   "note": "Head and jaw safety questions (gate contract v2), from the NHS headaches page (last reviewed 17 April 2024), the head injury and concussion page (29 May 2025), the temporomandibular disorder page (20 June 2023), the stroke symptoms page (12 September 2024) and the meningitis page (12 June 2026). Every NHS 999 or A&E sign is an EMERGENCY hard stop because a headache can come from the brain or its blood vessels; NHS 111 and urgent-GP signs are URGENT. The TMD page lists ordinary jaw symptoms under 'urgent GP appointment', so those are weighted signs here and flagged for the clinician.",
@@ -402,6 +402,22 @@
       "dangerAnswers": [
         true
       ]
+    },
+    {
+      "questionId": "jaw_exertion",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Does your jaw pain come on when you exert yourself, for example walking fast or climbing stairs, and ease when you rest?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice",
+      "adaptation": "Audit check 4: jaw pain with exertion (a sign of heart trouble) was missing. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if the jaw pain comes on with effort and eases with rest. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "jaw_locking",

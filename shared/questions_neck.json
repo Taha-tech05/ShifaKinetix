@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "neck-1",
+  "contentVersion": "neck-2",
   "region": "neck",
   "label": "draft, awaiting clinician review",
   "note": "Neck safety questions (gate contract v2). Built from the Canadian C-Spine Rule (Stiell et al. 2001, https://pubmed.ncbi.nlm.nih.gov/11597285/) for neck injuries, the NHS meningitis page (999 list, last reviewed 12 June 2026) and the NHS neck-pain page (see-a-GP list only, last reviewed 27 April 2023, past its stated review date). The low-risk factors of the rule are not used; the rotation step is asked after any injury, which is more cautious. The pain score carries no points because no neck source gives one.",
@@ -243,6 +243,54 @@
       "dangerAnswers": [
         true
       ]
+    },
+    {
+      "questionId": "hands_clumsy",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Are both hands clumsy or weak, for example trouble with buttons or writing?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 4: possible spinal cord pressure (myelopathy) was missing. Provisional: no published page in the source list states this sign. Draft, requires clinician review.",
+      "clarification": "Answer Yes if both hands have become clumsy or weak since the neck pain started. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "walking_unsteady",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is your walking unsteady, or are your legs weak or stiff, since the neck pain started?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 4: possible spinal cord pressure (myelopathy) was missing. Provisional: no published page in the source list states this sign. Draft, requires clinician review.",
+      "clarification": "Answer Yes for new unsteadiness, weakness or stiffness in the legs. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "dissection_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did the neck pain start suddenly and severely, together with dizziness, double vision, a drooping eyelid or a drooping face?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 4: dissection warning signs were partial (confusion and slurred speech only). Provisional: stroke-type signs with sudden neck pain are escalated to emergency. Draft, requires clinician review.",
+      "clarification": "Answer Yes if the neck pain came on suddenly with any of these. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "fever",

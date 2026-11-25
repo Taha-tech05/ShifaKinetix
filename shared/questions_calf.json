@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "calf-1",
+  "contentVersion": "calf-2",
   "region": "calf",
   "label": "draft, awaiting clinician review",
   "note": "Calf and leg safety questions (gate contract v2). There is no NHS leg-pain page (404). The sources are the NHS DVT page (symptoms, urgent advice and the 999 sign of leg symptoms with chest pain or breathlessness) and the Leicestershire Partnership NHS Trust leg pain (thigh and calf) leaflet (CHS MSK 19, 2026) for the A&E list and the urgent GP or 111 signs. Nothing is asked about a calf tear or an Achilles rupture because no recorded source lists their signs.",
@@ -152,6 +152,22 @@
       "dangerAnswers": [
         true
       ]
+    },
+    {
+      "questionId": "compartment_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is your calf or lower leg very painful, hard and tight, and much worse when you move your foot or toes?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 4: compartment syndrome was partial. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes for a hard, tight, very painful lower leg that hurts much more with foot or toe movement. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "leg_weakness_worse",

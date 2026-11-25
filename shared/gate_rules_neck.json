@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "neck-1",
+  "contentVersion": "neck-2",
   "region": "neck",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -93,6 +93,20 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "ruleId": "E_dissection_signs",
+      "description": "Did the neck pain start suddenly and severely, together with dizziness, double vision, a drooping eyelid or a drooping face: call emergency help.",
+      "all": [
+        {
+          "questionId": "dissection_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
       "ruleId": "H_ccr_age",
       "description": "Neck injury at age 65 or older: see a doctor today (Canadian C-Spine Rule).",
       "all": [
@@ -159,6 +173,34 @@
       "level": "URGENT",
       "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_hands_clumsy",
+      "description": "Are both hands clumsy or weak, for example trouble with buttons or writing: see a doctor today.",
+      "all": [
+        {
+          "questionId": "hands_clumsy",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "H_walking_unsteady",
+      "description": "Is your walking unsteady, or are your legs weak or stiff, since the neck pain started: see a doctor today.",
+      "all": [
+        {
+          "questionId": "walking_unsteady",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "ruleId": "P_fever",

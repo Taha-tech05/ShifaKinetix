@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "wrist-1",
+  "contentVersion": "wrist-2",
   "region": "wrist",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -139,6 +139,34 @@
       "level": "URGENT",
       "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "H_scaphoid_tender",
+      "description": "After the fall or injury, is the base of your thumb, just below the wrist on the thumb side, very sore when you press it: see a doctor today.",
+      "all": [
+        {
+          "questionId": "scaphoid_tender",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "H_finger_infection",
+      "description": "Is one finger swollen, red and painful, held slightly bent, with pain when you try to straighten it: see a doctor today.",
+      "all": [
+        {
+          "questionId": "finger_infection",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "ruleId": "P_move_after_injury",

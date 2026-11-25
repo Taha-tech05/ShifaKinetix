@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "chest-1",
+  "contentVersion": "chest-2",
   "region": "chest",
   "label": "draft, awaiting clinician review",
   "note": "Chest wall safety questions (gate contract v2). Chest pain can come from the heart or lungs, so this bank is the strictest: the NHS chest-pain and costochondritis pages (999 lists; chest pain page last reviewed 8 August 2023, costochondritis 14 August 2026) make every 999 sign EMERGENCY. Even when no sign fires, the NHS says to get medical advice for unexplained chest pain, so every muscle in this region is flagged to route to a doctor (see narrowing_chest.json). The chest pain page is past its stated review date (8 August 2026).",
@@ -94,6 +94,54 @@
       "dangerAnswers": [
         true
       ]
+    },
+    {
+      "questionId": "trauma",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did the chest pain start after a blow, fall or accident?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 3 and 4: no trauma question in the chest bank (possible collapsed lung, broken rib or internal injury). Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if you hurt your chest or ribs in an injury just before the pain started. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "pneumothorax_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did sudden sharp chest pain start together with sudden shortness of breath?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 4: collapsed lung (pneumothorax) was missing. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if both came on suddenly together. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "pe_leg_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is one of your legs swollen, painful or red?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice",
+      "adaptation": "Audit check 4: pulmonary embolism was partial (no leg signs). Provisional: leg signs with chest pain follow the existing pe_signs level. Draft, requires clinician review.",
+      "clarification": "Answer Yes if one leg, usually the calf or thigh, is swollen, painful or red. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "comes_goes",

@@ -79,6 +79,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -179,6 +185,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -276,6 +288,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -397,6 +415,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -515,6 +539,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -624,6 +654,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -739,6 +775,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -836,6 +878,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -942,6 +990,12 @@
         },
         {
           "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1079,6 +1133,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -1188,6 +1248,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1303,6 +1369,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -1400,6 +1472,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1503,6 +1581,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -1600,6 +1684,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1708,6 +1798,12 @@
           "questionId": "lump_symptoms",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         }
       ],
@@ -1824,6 +1920,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -1927,6 +2029,12 @@
         },
         {
           "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2042,6 +2150,12 @@
           "state": "answered"
         },
         {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "breathing",
           "type": "yesno",
           "value": "no",
@@ -2140,6 +2254,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2248,6 +2368,12 @@
           "state": "answered"
         },
         {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "side",
           "type": "choice",
           "value": "behind",
@@ -2267,6 +2393,112 @@
             "matchedAnswers": [],
             "source": "docs/gate-contract.md",
             "reason": "Invalid or conflicting answers; clinical review required."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_aortic_signs",
+      "description": "Emergency: Did severe tummy or back pain start suddenly, with feeling faint or a throbbing lump in your tummy? (provisional red flag, doctor to confirm)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_aortic_signs",
+            "matchedAnswers": [
+              "aortic_signs"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Did severe tummy or back pain start suddenly, with feeling faint or a throbbing lump in your tummy: call emergency help.",
+            "level": "EMERGENCY"
           }
         ]
       },
@@ -2381,6 +2613,14 @@
             ],
             "source": "docs/gate-contract.md",
             "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_aortic_signs",
+            "matchedAnswers": [
+              "aortic_signs"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
           }
         ]
       },
@@ -2460,6 +2700,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2563,6 +2809,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -2659,6 +2911,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2761,6 +3019,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -2857,6 +3121,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2975,6 +3245,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -3090,6 +3366,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -3194,6 +3476,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3303,6 +3591,12 @@
           "questionId": "lump",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         }
       ],
@@ -3424,6 +3718,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -3520,6 +3820,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3625,6 +3931,12 @@
         },
         {
           "questionId": "lump_symptoms",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3736,6 +4048,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "SAFE",
@@ -3844,6 +4162,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "SAFE",
@@ -3930,6 +4254,12 @@
         },
         {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4038,6 +4368,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "SAFE",
@@ -4139,6 +4475,12 @@
           "state": "answered"
         },
         {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "pain_score",
           "type": "number",
           "value": 9,
@@ -4166,6 +4508,111 @@
         "score": 0,
         "firedRules": []
       },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_aortic_signs_not_sure",
+      "description": "Not sure about: Did severe tummy or back pain start suddenly, with feeling faint or a throbbing lump in your tummy? asks the fixed clarification (provisional)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_aortic_signs",
+            "matchedAnswers": [
+              "aortic_signs"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
       "source": "docs/gate-contract.md",
       "label": "draft, awaiting clinician review"
     }

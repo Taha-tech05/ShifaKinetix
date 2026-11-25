@@ -105,6 +105,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -254,6 +260,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -413,6 +425,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -562,6 +580,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -721,6 +745,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -870,6 +900,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1029,6 +1065,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -1178,6 +1220,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1337,6 +1385,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -1486,6 +1540,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1676,6 +1736,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1877,6 +1943,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -2068,6 +2140,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2269,6 +2347,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -2465,6 +2549,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -2620,6 +2710,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2792,6 +2888,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2989,6 +3091,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -3149,6 +3257,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -3298,6 +3412,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3457,6 +3577,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -3606,6 +3732,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3765,6 +3897,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -3914,6 +4052,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4091,6 +4235,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -4236,6 +4386,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4398,6 +4554,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -4555,6 +4717,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -4598,6 +4766,166 @@
             "matchedAnswers": [],
             "source": "docs/gate-contract.md",
             "reason": "Invalid or conflicting answers; clinical review required."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_jaw_exertion",
+      "description": "Emergency: Does your jaw pain come on when you exert yourself, for example walking fast or climbing stairs, and ease when you rest? (provisional red flag, doctor to confirm)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "seizure",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "stroke_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "drowsy_confused",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "rash",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "fever_stiff_neck",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "head_injury_3m",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_problems",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_on_strain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sick_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_eating_scalp",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_locking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "frequent_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "clicking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "not_improving",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_jaw_exertion",
+            "matchedAnswers": [
+              "jaw_exertion"
+            ],
+            "source": "https://www.nhs.uk/conditions/heart-attack/",
+            "reason": "Does your jaw pain come on when you exert yourself, for example walking fast or climbing stairs, and ease when you rest: call emergency help.",
+            "level": "EMERGENCY"
           }
         ]
       },
@@ -4746,6 +5074,14 @@
             "reason": "Required safety answer is missing."
           },
           {
+            "ruleId": "M_jaw_exertion",
+            "matchedAnswers": [
+              "jaw_exertion"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
             "ruleId": "M_jaw_locking",
             "matchedAnswers": [
               "jaw_locking"
@@ -4887,6 +5223,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -5046,6 +5388,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -5194,6 +5542,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -5353,6 +5707,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -5501,6 +5861,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -5659,6 +6025,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -5812,6 +6184,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -5960,6 +6338,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -6202,6 +6586,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -6397,6 +6787,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -6556,6 +6952,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": true,
@@ -6709,6 +7111,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -6857,6 +7265,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -7024,6 +7438,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": null,
@@ -7181,6 +7601,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -7365,6 +7791,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -7509,6 +7941,12 @@
         },
         {
           "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -7703,6 +8141,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -7862,6 +8306,12 @@
           "state": "answered"
         },
         {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "jaw_locking",
           "type": "yesno",
           "value": false,
@@ -7919,6 +8369,165 @@
         "score": 0,
         "firedRules": []
       },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_jaw_exertion_not_sure",
+      "description": "Not sure about: Does your jaw pain come on when you exert yourself, for example walking fast or climbing stairs, and ease when you rest? asks the fixed clarification (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "seizure",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "stroke_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "drowsy_confused",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "rash",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "fever_stiff_neck",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "head_injury_3m",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_problems",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_on_strain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sick_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_eating_scalp",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "jaw_locking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "frequent_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "clicking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "not_improving",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_jaw_exertion",
+            "matchedAnswers": [
+              "jaw_exertion"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
       "source": "docs/gate-contract.md",
       "label": "draft, awaiting clinician review"
     }

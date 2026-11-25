@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "head-1",
+  "contentVersion": "head-2",
   "region": "head",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -204,6 +204,20 @@
       "level": "EMERGENCY",
       "source": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_jaw_exertion",
+      "description": "Does your jaw pain come on when you exert yourself, for example walking fast or climbing stairs, and ease when you rest: call emergency help.",
+      "all": [
+        {
+          "questionId": "jaw_exertion",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "ruleId": "H_inj_111",

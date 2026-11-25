@@ -17,8 +17,8 @@ from region_cases import Region  # noqa: E402
 BASE = {"chest": False, "breathing": False, "onset": "gradual", "severe_pain": False, "cannot_move": False,
         "lost_feeling": False, "shape_colour": False, "both_hands_clumsy": False, "inflammation": False,
         "history_serious": False, "both_hands_stiff": False, "tingling": False, "diabetes": False, "weeks": False}
-# After a fall or injury the snap question and the movement question are asked too.
-INJURY = {"onset": "injury", "snap": False, "move_after_injury": False}
+# After a fall or injury the snap, movement and base-of-thumb questions are asked too.
+INJURY = {"onset": "injury", "snap": False, "move_after_injury": False, "scaphoid_tender": False}
 INFL = {"inflammation": True, "lump_painful": False, "swelling_fever": False, "faint_sick": False, "systemic": False,
         "warm_swollen": False}
 R = Region("wrist", BASE)
@@ -69,10 +69,10 @@ case("unknown_cannot_move_persistent", "Still not sure whether you can move or h
      answers(cannot_move="?!"), "CLARIFY", None, 0, ["U!_cannot_move"])
 case("unknown_clumsy_first", "Not sure about clumsiness with reduced feeling in both hands asks the fixed clarification",
      answers(both_hands_clumsy=None), "CLARIFY", None, 0, ["U_both_hands_clumsy"])
-case("injury_asks_details", "A fall or injury opens the snap and movement questions; missing ones block",
-     answers(onset="injury"), "CLARIFY", None, 0, ["M_snap", "M_move_after_injury"])
+case("injury_asks_details", "A fall or injury opens the snap, movement and base-of-thumb questions; missing ones block",
+     answers(onset="injury"), "CLARIFY", None, 0, ["M_snap", "M_move_after_injury", "M_scaphoid_tender"])
 case("unknown_onset_clarifies", "Not sure about an injury asks the clarification and opens the injury questions",
-     answers(onset=None, snap=False, move_after_injury=False), "CLARIFY", None, 0, ["U_onset"])
+     answers(onset=None, snap=False, move_after_injury=False, scaphoid_tender=False), "CLARIFY", None, 0, ["U_onset"])
 case("unknown_snap_after_injury", "Not sure about a snap after an injury is never safe",
      answers(**{**INJURY, "snap": None}), "CLARIFY", None, 0, ["U_snap"])
 case("inflammation_opens_details", "Swollen, warm, a lump, faint or unwell opens its five questions; missing ones block",
@@ -108,4 +108,5 @@ case("routine_context_answers", "The pain score, duration and side never change 
      answers(pain_score=9, duration=3, side="left"), "SAFE", "ROUTINE", 0, [])
 
 if __name__ == "__main__":
+    R.add_provisional_cases()
     R.write("build_wrist_cases.py")

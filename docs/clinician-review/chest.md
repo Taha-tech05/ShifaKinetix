@@ -1,16 +1,16 @@
 # Chest wall: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `chest-1`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `chest`).
+Content version: `chest-2`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `chest`).
 
 ## What this region contains
-- **Red-flag questions:** 14 (3 context, 6 hardStop, 5 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 11: 6 emergency (call emergency help), 0 urgent (see a doctor today), 5 points-based (2 points = soon, 4 points = urgent).
+- **Red-flag questions:** 17 (3 context, 9 hardStop, 5 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
+- **Gate rules:** 14: 8 emergency (call emergency help), 1 urgent (see a doctor today), 5 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 8 muscles, 6 movements, 1 cluster(s), 10 location and pattern questions.
 - **Routed to a doctor because they can mimic an organ problem:** diaphragm, external_intercostals, internal_intercostals, innermost_intercostals, pectoralis_major, pectoralis_minor.
 
 ## Sources
-- 50 cited (item counts).
+- 56 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author

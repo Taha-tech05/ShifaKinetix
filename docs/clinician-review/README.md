@@ -22,12 +22,12 @@ This pack lets a doctor review every region without reading the raw JSON. It is 
 | Knee | [knee.md](knee.md) | 75 |
 | Lower back (lumbar) | [lumbar.md](lumbar.md) | 69 |
 | Ankle and foot | [ankle.md](ankle.md) | 66 |
-| Neck | [neck.md](neck.md) | 53 |
+| Neck | [neck.md](neck.md) | 59 |
 | Hip and groin | [hip.md](hip.md) | 78 |
 | Elbow | [elbow.md](elbow.md) | 63 |
-| Wrist and hand | [wrist.md](wrist.md) | 79 |
-| Chest wall | [chest.md](chest.md) | 50 |
-| Abdominal wall | [abdomen.md](abdomen.md) | 59 |
-| Calf | [calf.md](calf.md) | 50 |
-| Forearm | [forearm.md](forearm.md) | 66 |
-| Head and jaw | [head.md](head.md) | 89 |
+| Wrist and hand | [wrist.md](wrist.md) | 83 |
+| Chest wall | [chest.md](chest.md) | 56 |
+| Abdominal wall | [abdomen.md](abdomen.md) | 61 |
+| Calf | [calf.md](calf.md) | 52 |
+| Forearm | [forearm.md](forearm.md) | 68 |
+| Head and jaw | [head.md](head.md) | 91 |

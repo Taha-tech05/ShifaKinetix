@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "forearm-1",
+  "contentVersion": "forearm-2",
   "region": "forearm",
   "label": "draft, awaiting clinician review",
   "note": "Forearm safety questions (gate contract v2). There is no NHS forearm page, so this bank applies the NHS elbow-and-arm pain page (arm pain: 999 chest sign, 111 and A&E signs) and the Leicestershire elbow leaflet urgent GP or 111 signs to the forearm. This is an adaptation for the clinician to confirm. Pain or difficulty moving after an injury and both-elbow stiffness are elbow-specific and were left out.",
@@ -173,6 +173,22 @@
       "dangerAnswers": [
         true
       ]
+    },
+    {
+      "questionId": "compartment_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is your forearm very painful, hard and tight, and much worse when you move your fingers or wrist?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 4: compartment syndrome was partial. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes for a hard, tight, very painful forearm that hurts much more with finger or wrist movement. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "systemic",

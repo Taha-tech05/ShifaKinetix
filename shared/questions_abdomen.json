@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "abdomen-1",
+  "contentVersion": "abdomen-2",
   "region": "abdomen",
   "label": "draft, awaiting clinician review",
   "note": "Abdominal wall safety questions (gate contract v2), from the NHS stomach-ache page (999, urgent and see-a-GP lists; last reviewed 20 October 2026), the NHS appendicitis page (999 and urgent lists; 9 August 2024) and the NHS hernia page (urgent list for a lump; 19 May 2026). Tummy pain has many non-muscle causes, so every muscle in this region is flagged to route to a doctor (see narrowing_abdomen.json). Where the stomach-ache and appendicitis pages differ (pain that does not go away: see a GP versus urgent), the stricter reading is a 2-point sign and the doctor decides.",
@@ -356,6 +356,22 @@
       "dangerAnswers": [
         true
       ]
+    },
+    {
+      "questionId": "aortic_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did severe tummy or back pain start suddenly, with feeling faint or a throbbing lump in your tummy?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 4: aortic aneurysm was partial (only a generic sudden-severe question). Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if the pain came on suddenly and you feel faint or can feel a throbbing lump. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "pain_score",

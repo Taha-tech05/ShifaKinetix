@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "calf-1",
+  "contentVersion": "calf-2",
   "region": "calf",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -48,6 +48,20 @@
       "level": "EMERGENCY",
       "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_compartment_signs",
+      "description": "Is your calf or lower leg very painful, hard and tight, and much worse when you move your foot or toes: call emergency help.",
+      "all": [
+        {
+          "questionId": "compartment_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "ruleId": "H_severe_after_injury",

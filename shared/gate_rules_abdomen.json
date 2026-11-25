@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "abdomen-1",
+  "contentVersion": "abdomen-2",
   "region": "abdomen",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -100,6 +100,20 @@
       "level": "EMERGENCY",
       "source": "https://www.nhs.uk/symptoms/stomach-ache/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_aortic_signs",
+      "description": "Did severe tummy or back pain start suddenly, with feeling faint or a throbbing lump in your tummy: call emergency help.",
+      "all": [
+        {
+          "questionId": "aortic_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "ruleId": "H_blood_in_poo",
