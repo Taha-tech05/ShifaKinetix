@@ -506,10 +506,12 @@ doctor actually answered.** Anything unanswered stays "doctor to confirm". Sourc
 - [ ] Shoulder: a shoulder-tip pain mimic question (the shoulder bank has none).
 
 **D2. Pain-score cutoffs.** The numbers 8 to 10 (2 points) and 6 or 7 (1 point) have no source (NHS says "severe").
+- **Provisional answer** (Zaid, PR to be linked; the doctor has not seen it): the numbers and the hip rule stay, now marked "software policy, no cited source" (row 12 of `docs/provisional-until-doctor.md`).
 - [ ] What replaces them (for example inability to bear weight, deformity), or do they stay as "software policy"?
 - [ ] Hip rule `E_severe_after_injury` (pain 8 or more after injury gives EMERGENCY): keep, or drop to URGENT?
 
 **D3. Neck `cannot_turn`.** It asks the patient to turn the head after an injury; the source rule uses rotation only for low-risk patients.
+- **Provisional answer** (Zaid, PR to be linked; the doctor has not seen it): option (b): the question now asks what the patient already noticed and says not to try it (row 10 of `docs/provisional-until-doctor.md`).
 - [ ] (a) remove the question and rule, (b) replace it with a question that needs no movement, or (c) keep only with the doctor's sign-off.
 
 **D4. Universal flags and their levels.** Night or rest pain (missing everywhere except lumbar); weight loss and cancer history (missing in knee, ankle, neck, hip, chest, abdomen, head);
@@ -518,6 +520,7 @@ rapid progression (missing in knee, neck, elbow, wrist, forearm); trauma (missin
 - [ ] For each flag: which regions does it apply to, and at what care level?
 
 **D5. Level mapping (#47 section 4).**
+- **Provisional answer** (Zaid, PR to be linked; the doctor has not seen it): the three calf "A&E straight away" items are now EMERGENCY; "4 steps" and the 2-point items stay (rows 11 and 13 of `docs/provisional-until-doctor.md`).
 - [ ] Calf leaflet items that say "A&E straight away" are URGENT today; should any be EMERGENCY?
 - [ ] Items that say "GP or 111 urgently" (cancer, HIV, TB, inflammatory arthritis, feeling unwell, worsening leg weakness) get 2 points (SOON); should any be URGENT?
 - [ ] The "4 steps" in the knee and ankle weight-bearing questions needs a source, or the wording becomes "take steps".

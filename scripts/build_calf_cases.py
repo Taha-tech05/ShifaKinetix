@@ -32,14 +32,14 @@ case("emergency_saddle_bladder", "New bladder, bowel, saddle-area or sexual chan
 case("emergency_outranks_points", "An emergency sign stays emergency whatever the points",
      answers(chest=True, leg_weakness_worse=True, systemic=True), "RED_FLAG", "EMERGENCY", 4,
      ["E_chest", "P_leg_weakness_worse", "P_systemic"])
-case("urgent_sudden_hot_swollen_calf", "Sudden swelling, redness, heat and pain in the calf: see a doctor today",
-     answers(sudden_hot_swollen=True), "RED_FLAG", "URGENT", 0, ["H_sudden_hot_swollen"])
+case("emergency_sudden_hot_swollen_calf", "Sudden swelling, redness, heat and pain in the calf: go to A&E now (Leicestershire leaflet, provisional)",
+     answers(sudden_hot_swollen=True), "RED_FLAG", "EMERGENCY", 0, ["E_sudden_hot_swollen"])
 case("urgent_dvt_signs", "Throbbing pain or swelling in one leg, or red, blue or darkened skin (possible DVT): see a doctor today",
      answers(dvt_signs=True), "RED_FLAG", "URGENT", 0, ["H_dvt_signs"])
-case("urgent_cannot_bear_weight", "Cannot put any weight on the leg: see a doctor today",
-     answers(cannot_bear_weight=True), "RED_FLAG", "URGENT", 0, ["H_cannot_bear_weight"])
-case("urgent_severe_pain_after_injury", "Severe pain after an injury: see a doctor today",
-     answers(**{**INJURY, "severe_after_injury": True}), "RED_FLAG", "URGENT", 0, ["H_severe_after_injury"])
+case("emergency_cannot_bear_weight", "Cannot put any weight on the leg: go to A&E now (Leicestershire leaflet, provisional)",
+     answers(cannot_bear_weight=True), "RED_FLAG", "EMERGENCY", 0, ["E_cannot_bear_weight"])
+case("emergency_severe_pain_after_injury", "Severe pain after an injury: go to A&E now (Leicestershire leaflet, provisional)",
+     answers(**{**INJURY, "severe_after_injury": True}), "RED_FLAG", "EMERGENCY", 0, ["E_severe_after_injury"])
 case("urgent_points_add_up", "A history of cancer, worsening weakness and feeling unwell add up to urgent",
      answers(history_serious=True, leg_weakness_worse=True), "RED_FLAG", "URGENT", 4, ["P_leg_weakness_worse", "P_history_serious"])
 case("urgent_danger_outranks_missing", "A hard stop stands even when another answer is missing",
