@@ -1,0 +1,134 @@
+import { act, create } from 'react-test-renderer';
+import { DoctorReportScreen } from '../src/reports/DoctorReportScreen';
+import type { DoctorReport, DoctorReportAccess } from '../src/reports/doctorReport';
+import { validDoctorReport, validPatientReport } from '../src/reports/validation';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const base = { audience: 'doctor', label: 'draft, awaiting clinician review', banner: 'Demo only, not for real patients.',
+  gate: { verdict: 'SAFE', level: 'ROUTINE', score: 0, firedRules: [] } } as const;
+const item = (o: Record<string, unknown>) => ({ reason: 'r', source: 'Src 2009', label: 'draft, awaiting clinician review',
+  matchedFacts: [], contradictedFacts: [], unknownFacts: [], rankRationale: 'x', ...o });
+
+// Shape of docs/api-examples.md "The doctor report" (shoulder).
+const SHOULDER = { ...base, intakeId: 'demo-1', region: 'shoulder', downstream: 'ranked',
+  facts: [{ label: 'Tapped region', value: 'shoulder_right_front' }, { label: 'Do you have chest pressure or tightness now?', value: 'No' },
+    { label: 'Do you have a fever?', value: 'Not sure' }],
+  differential: [
+    item({ condition: 'Subacromial impingement', reason: 'Demo write-up reason one', conditionId: 'subacromial_impingement', rank: 1, flagged: false, score: 0.71,
+      matchedFacts: ['sideways_raise=positive'], contradictedFacts: ['can_position_hold=negative'] }),
+    item({ condition: 'Rotator cuff related shoulder pain', conditionId: 'rotator_cuff_related_pain', rank: 2, flagged: false, score: 0.14 })],
+  narrowing: { candidates: [{ muscleId: 'supraspinatus', confidence: 0.67, reason: 'matched: sideways_raise' }], cluster: false },
+  muscleNote: 'Demo note: the movement results are listed above.', movementsNotUsed: [],
+  evidence: { label: 'Reference text from StatPearls, shown as quoted. Not a diagnosis; draft, awaiting clinician review.',
+    attribution: ['StatPearls Publishing, CC BY-NC-ND 4.0'],
+    items: [{ conditionId: 'subacromial_impingement', passages: [{ chunkId: 'c1', title: 'Impingement', source: 'StatPearls', quote: 'A quoted sentence.' }] }] },
+  writeUpBy: 'mock' };
+// Knee has no condition table yet (docs/server-api.md "The region on sync events").
+const KNEE_NO_TABLE = { ...base, intakeId: 'knee-1', region: 'knee', downstream: 'no_condition_table',
+  facts: [{ label: 'Tapped region', value: 'knee_left' }, { label: 'Can you bear weight?', value: 'Not sure' }],
+  differential: [], narrowing: { candidates: [{ muscleId: 'quadriceps', confidence: 0.5, reason: 'matched: knee_extension' }], cluster: false },
+  muscleNote: null, movementsNotUsed: [], evidence: null };
+// Synthetic knee report with a table: the danger condition is first as the server ranks it.
+const KNEE_RANKED = { ...KNEE_NO_TABLE, intakeId: 'knee-2', downstream: 'ranked', muscleNote: null,
+  differential: [
+    item({ condition: 'TEST ONLY septic arthritis', conditionId: 'septic', rank: 1, flagged: true, score: 0.2 }),
+    item({ condition: 'TEST ONLY meniscal tear', conditionId: 'meniscus', rank: 2, flagged: false, score: 0.9 }),
+    item({ condition: 'TEST ONLY patellofemoral pain', conditionId: 'pfp', rank: 3, flagged: false, score: 0.5 })],
+  evidence: { label: 'Reference', attribution: [], items: [] } };
+const STOPPED = { ...base, intakeId: 'red-1', region: 'shoulder', downstream: 'blocked_by_gate',
+  gate: { verdict: 'RED_FLAG', level: 'EMERGENCY', firedRules: [{ ruleId: 'R1', matchedAnswers: ['chest_pain'], source: 'Src', reason: 'Chest pressure now' }] },
+  facts: [{ label: 'Chest pressure', value: 'Yes' }], differential: [], narrowing: null, muscleNote: null, movementsNotUsed: [], evidence: null };
+
+let tree: ReturnType<typeof create>;
+const out = () => JSON.stringify(tree.toJSON());
+async function show(r: unknown, role: DoctorReportAccess['role'] = 'doctor') {
+  const load = jest.fn(async () => r as DoctorReport);
+  await act(async () => { tree = create(<DoctorReportScreen access={{ role, load }} />); });
+  return load;
+}
+afterEach(() => { if (tree) act(() => tree.unmount()); });
+
+describe('validation of the current doctor report shape', () => {
+  test.each([['shoulder', SHOULDER], ['knee without a table', KNEE_NO_TABLE], ['knee ranked', KNEE_RANKED], ['gate stopped', STOPPED]])(
+    'accepts %s', (_n, r) => expect(validDoctorReport(r)).toBe(true));
+  test('the original six-field shape still validates', () => {
+    expect(validDoctorReport({ audience: 'doctor', label: 'draft, awaiting clinician review', intakeId: 'a', facts: [],
+      gate: { verdict: 'SAFE', firedRules: [] }, differential: [{ condition: 'c', reason: 'r', source: 's' }] })).toBe(true);
+  });
+  test.each([
+    ['an unknown top-level key', { ...SHOULDER, secret: 1 }], ['an unknown item key', { ...SHOULDER, differential: [{ ...SHOULDER.differential[0], extra: 1 }] }],
+    ['a patient audience', { ...SHOULDER, audience: 'patient' }], ['a wrong label', { ...SHOULDER, label: 'approved' }],
+    ['a differential with no condition table', { ...KNEE_NO_TABLE, differential: SHOULDER.differential }],
+    ['a differential from a stopped gate', { ...STOPPED, differential: SHOULDER.differential }],
+    ['a bad downstream', { ...SHOULDER, downstream: 'maybe' }], ['a bad evidence passage', { ...SHOULDER, evidence: { label: 'l', attribution: [], items: [{ conditionId: 'c', passages: [{ quote: 1 }] }] } }],
+  ])('rejects %s', (_n, r) => expect(validDoctorReport(r)).toBe(false));
+  test('the patient report is unchanged: it still rejects any differential, score or condition', () => {
+    const patient = { audience: 'patient', intakeId: 'a', banner: 'b', talkToDoctor: true, status: 'READY', musclesThatMayBeInvolved: [], cluster: false, guidance: 'g' };
+    expect(validPatientReport(patient)).toBe(true);
+    for (const extra of [{ differential: [] }, { score: 1 }, { condition: 'x' }, { region: 'knee' }, { evidence: null }]) expect(validPatientReport({ ...patient, ...extra })).toBe(false);
+  });
+});
+
+describe('DoctorReportScreen', () => {
+  test('shoulder: header, gate, facts, narrowing, differential in server order, write-up label, evidence with credit', async () => {
+    await show(SHOULDER);
+    const s = out();
+    for (const w of ['Shoulder', 'demo-1', 'Verdict: SAFE', 'Draft, awaiting clinician review', 'Demo only', 'Subacromial impingement', 'Source: Src 2009',
+      'Supraspinatus', 'AI-generated, not a diagnosis', 'never reorders', 'A quoted sentence.', 'Credit: StatPearls Publishing, CC BY-NC-ND 4.0', 'Score 0.71']) {
+      expect(s).toContain(w);
+    }
+    expect(s.indexOf('Subacromial impingement')).toBeLessThan(s.indexOf('Rotator cuff related shoulder pain'));
+  });
+  test('an unsure fact is shown as Not sure, never as No', async () => {
+    await show({ ...SHOULDER, facts: [{ label: 'Fever', value: 'unknown' }] });
+    expect(out()).toContain('Fever: Not sure');
+    expect(out()).not.toContain('Fever: No"');
+  });
+  test('knee without a table: calm message, gate/facts/narrowing, no differential list', async () => {
+    await show(KNEE_NO_TABLE);
+    const s = out();
+    expect(s).toContain('No condition table for this region yet; showing the gate result, facts and narrowing only.');
+    expect(s).toContain('Knee'); expect(s).toContain('Quadriceps'); expect(s).toContain('Can you bear weight?: Not sure');
+    expect(s).not.toContain('Ranked differential');
+    expect(s).not.toContain('AI-generated');
+  });
+  test('knee with a table: the danger condition is marked and first; the server order is never re-sorted by score', async () => {
+    await show(KNEE_RANKED);
+    const s = out();
+    expect(s).toContain('Danger condition');
+    expect(s.indexOf('TEST ONLY septic arthritis')).toBeLessThan(s.indexOf('TEST ONLY meniscal tear'));
+    expect(s.indexOf('TEST ONLY meniscal tear')).toBeLessThan(s.indexOf('TEST ONLY patellofemoral pain'));
+    expect(s.match(/Danger condition/g)!.length).toBeGreaterThanOrEqual(1);
+  });
+  test('scores are not shown when the server does not send them', async () => {
+    await show({ ...KNEE_RANKED, differential: KNEE_RANKED.differential.map((d) => { const { score: _s, ...rest } = d as Record<string, unknown>; return rest; }) });
+    expect(out()).not.toContain('Score ');
+  });
+  test('gate not SAFE: only the gate result and facts, no differential, narrowing, write-up or evidence', async () => {
+    await show(STOPPED);
+    const s = out();
+    expect(s).toContain('Chest pressure now'); expect(s).toContain('Chest pressure: Yes'); expect(s).toContain('RED_FLAG');
+    for (const w of ['Ranked differential', 'AI-generated', 'Reference text', 'Muscles that may be involved']) expect(s).not.toContain(w);
+  });
+  test('loading state, then an error in plain words (no raw server text)', async () => {
+    let fail: (e: Error) => void = () => undefined;
+    const load = jest.fn(() => new Promise<DoctorReport>((_r, rej) => { fail = rej; }));
+    await act(async () => { tree = create(<DoctorReportScreen access={{ role: 'doctor', load }} />); });
+    expect(out()).toContain('Loading the report');
+    await act(async () => { fail(new Error('SECRET server detail 500')); });
+    expect(out()).toContain('could not be loaded');
+    expect(out()).not.toContain('SECRET');
+  });
+  test('an invalid report (unknown key) is refused whole', async () => {
+    await show({ ...SHOULDER, secret: 1 });
+    expect(out()).toContain('could not be loaded');
+    expect(out()).not.toContain('Subacromial');
+  });
+  test.each(['patient', 'physiotherapist', 'anonymous'] as const)('%s gets nothing and no call is made', async (role) => {
+    const load = await show(SHOULDER, role);
+    expect(load).not.toHaveBeenCalled();
+    expect(out()).not.toContain('Subacromial');
+    expect(out()).not.toContain('Ranked differential');
+  });
+});
