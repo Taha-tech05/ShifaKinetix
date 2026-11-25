@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "knee-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "knee",
+  "subRegions": [
+    "front_thigh",
+    "back_thigh",
+    "inner_thigh",
+    "outer_thigh",
+    "knee_front",
+    "knee_back",
+    "knee_inner",
+    "knee_outer",
+    "calf",
+    "ankle_heel"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_knee.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_knee.json; expect true means the movement was positive.",
+    "region": "A sub-region of the knee map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "fracture_or_dislocation",
+      "name": "Possible broken bone or dislocated knee",
+      "danger": true,
+      "features": [
+        {
+          "q": "weight_bearing",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "shape",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 2
+        },
+        {
+          "q": "patella_tender",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "fibula_tender",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "ottawa_age",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "bend",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "septic_arthritis",
+      "name": "Possible joint infection",
+      "danger": true,
+      "features": [
+        {
+          "q": "fever",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "redness",
+          "expect": true,
+          "w": 2,
+          "defining": true
+        },
+        {
+          "q": "swelling",
+          "expect": "severe",
+          "w": 2
+        },
+        {
+          "q": "infection_risk",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "inflammation",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "deep_vein_thrombosis",
+      "name": "Possible blood clot in the leg",
+      "danger": true,
+      "features": [
+        {
+          "q": "calf",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "colour_injury",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "redness",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "patellofemoral_pain",
+      "name": "Pain around the kneecap",
+      "danger": false,
+      "features": [
+        {
+          "movement": "sit_to_stand",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "seated_knee_straighten",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "knee_front",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 1
+        },
+        {
+          "q": "mechanical",
+          "expect": "clicks_painful",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "meniscal_injury",
+      "name": "Possible cartilage injury in the knee",
+      "danger": false,
+      "features": [
+        {
+          "q": "mechanical",
+          "expect": "locks",
+          "w": 3
+        },
+        {
+          "movement": "seated_turn_in",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "seated_turn_out",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 1
+        },
+        {
+          "q": "swelling",
+          "expect": "mild",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "ligament_sprain",
+      "name": "Possible knee ligament sprain",
+      "danger": false,
+      "features": [
+        {
+          "q": "mechanical",
+          "expect": "gives_way",
+          "w": 3
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 2
+        },
+        {
+          "q": "swelling",
+          "expect": "mild",
+          "w": 1
+        },
+        {
+          "region": "knee_inner",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "quadriceps_patellar_tendinopathy",
+      "name": "Overloaded thigh or kneecap tendon",
+      "danger": false,
+      "features": [
+        {
+          "movement": "seated_knee_straighten",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "sit_to_stand",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "knee_front",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 2
+        },
+        {
+          "movement": "calf_raise",
+          "expect": false,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "knee_osteoarthritis",
+      "name": "Possible wear-related knee joint pain",
+      "danger": false,
+      "features": [
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 2
+        },
+        {
+          "movement": "sit_to_stand",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "mechanical",
+          "expect": "clicks_painful",
+          "w": 1
+        },
+        {
+          "q": "swelling",
+          "expect": "mild",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/knee-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "calf-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "calf",
+  "subRegions": [
+    "front",
+    "back",
+    "inner",
+    "outer",
+    "top",
+    "bottom"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_calf.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_calf.json; expect true means the movement was positive.",
+    "region": "A sub-region of the calf map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "calf_fracture_or_severe_injury",
+      "name": "Possible broken bone or severe injury",
+      "danger": true,
+      "features": [
+        {
+          "q": "cannot_bear_weight",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "severe_after_injury",
+          "expect": true,
+          "w": 2,
+          "defining": true
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 2
+        }
+      ],
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "deep_vein_thrombosis",
+      "name": "Possible blood clot in the leg",
+      "danger": true,
+      "features": [
+        {
+          "q": "dvt_signs",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "sudden_hot_swollen",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "cauda_equina_syndrome",
+      "name": "Possible pressure on the nerves at the base of the spine",
+      "danger": true,
+      "features": [
+        {
+          "q": "saddle_bladder",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "leg_weakness_worse",
+          "expect": true,
+          "w": 2
+        }
+      ],
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "infection_or_tumour",
+      "name": "Possible infection or serious cause",
+      "danger": true,
+      "features": [
+        {
+          "q": "systemic",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "history_serious",
+          "expect": true,
+          "w": 2
+        }
+      ],
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "calf_muscle_strain",
+      "name": "Strain of the calf muscle",
+      "danger": false,
+      "features": [
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 2
+        },
+        {
+          "region": "back",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "toe_curl",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "shin_splints",
+      "name": "Overloaded muscles at the front of the shin",
+      "danger": false,
+      "features": [
+        {
+          "region": "front",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 2
+        },
+        {
+          "movement": "sole_in",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "outer_leg_tendon_strain",
+      "name": "Strain of the tendons on the outer lower leg",
+      "danger": false,
+      "features": [
+        {
+          "region": "outer",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "sole_out",
+          "expect": true,
+          "w": 2
+        }
+      ],
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "back_referred_leg_pain",
+      "name": "Leg pain coming from the lower back",
+      "danger": false,
+      "features": [
+        {
+          "movement": "raise_knee_straight",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "leg_weakness_worse",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "back",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}

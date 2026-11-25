@@ -198,12 +198,15 @@ def knee_context(movements, key=None):
             "context": {"regionId": "knee_left", "appAnswers": [], "movements": movements}}
 
 
-def test_a_safe_knee_intake_gets_narrowing_but_no_ranked_differential(api, patient, doctor):
+def test_a_safe_knee_intake_gets_narrowing_and_a_differential_of_knee_conditions_only(api, patient, doctor):
     sync_all(api, patient, "kr1", safe_answers("knee"), "knee")
     assert post(api, patient, knee_context(knee_movements()), "/sync/context").status_code == 200
     report = api.get("/intakes/kr1/doctor-report", headers=doctor).json()
     assert report["region"] == "knee" and report["gate"]["verdict"] == "SAFE"
-    assert report["downstream"] == "no_condition_table" and report["differential"] == [] and report["evidence"] is None
+    from app.conditions import conditions_for
+    knee_ids = {c["id"] for c in conditions_for("knee")}
+    assert report["downstream"] == "ranked" and report["differential"]
+    assert {d["conditionId"] for d in report["differential"]} <= knee_ids          # never a shoulder condition
     assert report["narrowing"]["candidates"], "movement narrowing for the knee should name muscles"
     from app.narrowing import SPECS
     assert {c["muscleId"] for c in report["narrowing"]["candidates"]} <= {m["id"] for m in SPECS["knee"].muscles}

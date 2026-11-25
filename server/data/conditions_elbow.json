@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "elbow-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "elbow",
+  "subRegions": [
+    "front",
+    "back",
+    "inner",
+    "outer",
+    "top",
+    "bottom"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_elbow.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_elbow.json; expect true means the movement was positive.",
+    "region": "A sub-region of the elbow map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "elbow_fracture_or_dislocation",
+      "name": "Possible broken bone or dislocated elbow",
+      "danger": true,
+      "features": [
+        {
+          "q": "snap_shape",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "move_after_injury",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 2
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "septic_joint",
+      "name": "Possible joint infection",
+      "danger": true,
+      "features": [
+        {
+          "q": "swelling_fever",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "inflammation",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "cardiac_or_vessel_referral",
+      "name": "Possible referred pain from the heart or a blood vessel",
+      "danger": true,
+      "features": [
+        {
+          "q": "exertion_pain",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "chest",
+          "expect": true,
+          "w": 2,
+          "defining": true
+        },
+        {
+          "q": "breathing",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "nerve_or_blood_supply_problem",
+      "name": "Possible nerve or blood-supply problem in the arm",
+      "danger": true,
+      "features": [
+        {
+          "q": "numb_arm",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "severe_move",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "lateral_epicondylitis",
+      "name": "Overloaded tendons on the outer elbow (tennis elbow)",
+      "danger": false,
+      "features": [
+        {
+          "region": "outer",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "wrist_lift",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "palm_down_turn",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "medial_epicondylitis",
+      "name": "Overloaded tendons on the inner elbow (golfer's elbow)",
+      "danger": false,
+      "features": [
+        {
+          "region": "inner",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "wrist_curl",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "elbow_muscle_strain",
+      "name": "Strain of the muscles that bend or straighten the elbow",
+      "danger": false,
+      "features": [
+        {
+          "movement": "elbow_curl",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "elbow_straighten",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "front",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "back",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "inflammatory_arthritis",
+      "name": "Possible inflammatory joint disease",
+      "danger": false,
+      "features": [
+        {
+          "q": "both_elbows",
+          "expect": true,
+          "w": 3
+        },
+        {
+          "q": "systemic",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "weeks",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}
