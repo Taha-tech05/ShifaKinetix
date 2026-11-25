@@ -22,7 +22,7 @@ from app import accounts_api, chat_api, checkin, db, evidence, matcher_api, stor
 from app.conditions import conditions_for
 from app.gate import Bank, bank_for, is_valid_answer
 from app.narrowing import SPECS, narrow
-from app.rag import retrieval
+from app.rag import pgvector_store
 from app.ranking import rank
 from app.report import BANNER, REFERRAL, REFERRAL_GENERIC, build_patient_report
 from app.writeup import LABEL, LLM, write_doctor_summary
@@ -70,10 +70,10 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     rag_loaded: list[bool] = [False]
 
     def reference_index():
-        """The retrieval index, loaded once and only when first needed. None when no corpus is configured."""
+        """The retrieval index, loaded once and only when first needed: the pgvector store (RAG_BACKEND=pgvector) or the keyword index (RAG_CHUNKS_PATH). None when neither is configured."""
         if app.state.rag_index is None and not rag_loaded[0]:
             rag_loaded[0] = True
-            app.state.rag_index = retrieval.load_index_from_env()
+            app.state.rag_index = pgvector_store.load_reference_index(engine)
         return app.state.rag_index
 
     # ------------------------------------------------------------ identity

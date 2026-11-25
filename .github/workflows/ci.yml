@@ -69,12 +69,12 @@ jobs:
         if: hashFiles('server/app/api.py') != ''
         run: python -m pytest -q ../scripts/review_pr8_boundaries.py
 
-  # Runs the API tests against real PostgreSQL, including the append-only triggers.
+  # Runs the API tests against real PostgreSQL, including the append-only triggers, and the pgvector store tests (same image, with the extension).
   server-postgres:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16
+        image: pgvector/pgvector:pg16
         env:
           POSTGRES_PASSWORD: postgres
         ports:
@@ -97,7 +97,7 @@ jobs:
           cache: pip
           cache-dependency-path: server/requirements.txt
       - run: pip install -r requirements.txt
-      - run: pytest -q tests/test_api.py
+      - run: pytest -q tests/test_api.py tests/test_pgvector_store.py
 
   gate-parity:
     runs-on: ubuntu-latest
