@@ -21,18 +21,22 @@ export interface SyncEvent {
   intakeId: string;
   contentVersion: string;
   answer: Answer;
+  /** The registry key of the bank this intake is judged under. Sent on every non-shoulder event; absent means the shoulder. */
+  region?: string;
 }
 export type OrderedSyncEvent = (SyncEvent & { kind: 'answer' }) | {
-  kind: 'context'; idempotencyKey: string; intakeId: string; contentVersion: string;
+  kind: 'context'; idempotencyKey: string; intakeId: string; contentVersion: string; region?: string;
   context: UploadContext & { recordedAt: string };
 };
 
 /**
- * Regions the SERVER can take today. The server judges every intake under the shoulder bank (sync events carry no region and
- * question ids overlap between banks, so it cannot infer one). Add a region here only when the server accepts it. Until then a
- * queue for another region is not uploaded at all, and the patient is told why.
+ * Regions the SERVER can take: the ones with a safety bank there (POST /sync/* answers 422 REGION_UNSUPPORTED for any other). Each event
+ * of a non-shoulder intake carries `region`, and the server fixes the region on the first event of an intake. A test keeps this list equal
+ * to the phone's own banks and to the server's bank files, so a region is never half-added. This is about uploading only: it does NOT
+ * enable a region in the app (that is the registry's `enabled` flag).
  */
-export const SYNCABLE_REGIONS: readonly string[] = ['shoulder'];
+export const SYNCABLE_REGIONS: readonly string[] = ['shoulder', 'knee', 'lumbar', 'ankle', 'neck', 'hip', 'elbow', 'wrist',
+  'chest', 'abdomen', 'calf', 'forearm', 'head'];
 export const REGION_NOT_SYNCABLE_MESSAGE =
   'This assessment is for a body region the server cannot take yet. Your answers are saved on this phone and nothing was uploaded.';
 export const UNRECOGNISED_REGION_MESSAGE =
@@ -290,8 +294,9 @@ export class IntakeStore {
           ? !payload.context || !Array.isArray(payload.context.appAnswers) || !Array.isArray(payload.context.movements)
           : !isValidAnswerFor(payload.answer, regionBank))) throw new Error('Queued content is invalid. Sync stopped; data retained.');
         await this.db.runAsync('UPDATE intake_outbox SET attempts = attempts + 1 WHERE id = ?', item.id);
+        // The shoulder's events stay exactly as they were (no `region`: absent means the shoulder). Every other region names itself.
         await send({ ...payload, kind: payload.kind === 'context' ? 'context' : 'answer',
-          intakeId, idempotencyKey: `${intakeId}:${item.id}` });
+          intakeId, idempotencyKey: `${intakeId}:${item.id}`, ...(region === LEGACY_REGION ? {} : { region }) });
         await this.db.runAsync('DELETE FROM intake_outbox WHERE id = ?', item.id);
         sent++;
       }
