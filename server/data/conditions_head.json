@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "head-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "head",
+  "subRegions": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_head.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_head.json; expect true means the movement was positive.",
+    "region": "A sub-region of the head map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "sudden_severe_headache",
+      "name": "Possible bleeding around the brain",
+      "danger": true,
+      "features": [
+        {
+          "q": "sudden_severe",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "seizure",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "vision_loss",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/headaches/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "stroke",
+      "name": "Possible stroke",
+      "danger": true,
+      "features": [
+        {
+          "q": "stroke_signs",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "vision_loss",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "drowsy_confused",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/headaches/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "meningitis",
+      "name": "Possible infection around the brain",
+      "danger": true,
+      "features": [
+        {
+          "q": "fever_stiff_neck",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "rash",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "sick_vomiting",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/headaches/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "head_injury_complication",
+      "name": "Possible serious effect of a head injury",
+      "danger": true,
+      "features": [
+        {
+          "q": "head_injury_3m",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "inj_conscious",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "inj_mechanism",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "inj_skull",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "inj_senses",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "inj_behaviour",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "inj_111",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/headaches/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "giant_cell_arteritis",
+      "name": "Possible inflamed blood vessels in the head",
+      "danger": true,
+      "features": [
+        {
+          "q": "jaw_eating_scalp",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "vision_problems",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "vision_loss",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/headaches/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "raised_pressure_in_head",
+      "name": "Possible raised pressure inside the head",
+      "danger": true,
+      "features": [
+        {
+          "q": "worse_on_strain",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "sick_vomiting",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "vision_problems",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/headaches/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "tension_type_headache",
+      "name": "Tension-type headache",
+      "danger": false,
+      "features": [
+        {
+          "q": "regular",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "not_improving",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "frown",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "raise_brows",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/headaches/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "jaw_joint_disorder",
+      "name": "Jaw joint pain (temporomandibular disorder)",
+      "danger": false,
+      "features": [
+        {
+          "q": "jaw_locking",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "clicking",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "open_wide",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "clench_teeth",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "jaw_side_to_side",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}

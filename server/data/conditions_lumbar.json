@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "lumbar-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "lumbar",
+  "subRegions": [
+    "low_back_centre",
+    "low_back_side",
+    "buttock",
+    "back_thigh",
+    "outer_hip",
+    "groin_front_hip",
+    "front_thigh"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_lumbar.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_lumbar.json; expect true means the movement was positive.",
+    "region": "A sub-region of the lumbar map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "cauda_equina_syndrome",
+      "name": "Possible pressure on the nerves at the base of the spine",
+      "danger": true,
+      "features": [
+        {
+          "q": "bladder_bowel",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "saddle",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "both_legs",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "leg_weakness",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "sexual",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "spinal_infection",
+      "name": "Possible infection in the spine",
+      "danger": true,
+      "features": [
+        {
+          "q": "fever",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "sweats_appetite",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "history_serious",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "worsening",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "spinal_tumour_or_cancer",
+      "name": "Possible serious cause such as a tumour",
+      "danger": true,
+      "features": [
+        {
+          "q": "weight_loss",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "night",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "history_serious",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "lump",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "sweats_appetite",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "spinal_fracture",
+      "name": "Possible broken bone in the spine",
+      "danger": true,
+      "features": [
+        {
+          "q": "onset",
+          "expect": "serious_accident",
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "worsening",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "history_serious",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "muscle_or_ligament_strain",
+      "name": "Strain of the muscles or ligaments of the lower back",
+      "danger": false,
+      "features": [
+        {
+          "region": "low_back_centre",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "low_back_side",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "standing_side_bend",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "onset",
+          "expect": "sudden",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "nerve_root_irritation",
+      "name": "Irritated nerve running into the leg (sciatica)",
+      "danger": false,
+      "features": [
+        {
+          "q": "nerve",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "region": "buttock",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "back_thigh",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "cough",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "facet_joint_or_stiffness",
+      "name": "Stiff or irritated joints of the lower back",
+      "danger": false,
+      "features": [
+        {
+          "movement": "standing_side_bend",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "low_back_centre",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 2
+        },
+        {
+          "q": "night",
+          "expect": false,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "hip_or_groin_referral",
+      "name": "Pain coming from the hip or groin muscles",
+      "danger": false,
+      "features": [
+        {
+          "region": "groin_front_hip",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "seated_knee_lift",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "region": "outer_hip",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "seated_leg_turn_out",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}

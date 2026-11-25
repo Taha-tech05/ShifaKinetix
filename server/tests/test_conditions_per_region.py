@@ -81,16 +81,12 @@ def no_knee_table(monkeypatch):
 
 # ---------------------------------------------------------------- the loader
 
-#: Regions that now have a table of their own. Each is a provisional draft (docs/provisional-until-doctor.md).
-HAVE_TABLE = {"shoulder", "knee"}
-
-
-def test_the_shoulder_table_is_unchanged_and_other_regions_have_none_yet():
+def test_the_shoulder_table_is_unchanged_and_every_other_region_has_its_own_provisional_table():
     assert conditions_for("shoulder") is conditions.CONDITIONS and len(conditions.CONDITIONS) >= 6
     assert conditions.load_conditions() == conditions.CONDITIONS and conditions.load_conditions(region="shoulder") == conditions.CONDITIONS
     for region in BANKS:
-        if region not in HAVE_TABLE:
-            assert conditions_for(region) is None, f"{region}: a real table appeared; Zaid's table needs its own review"
+        if region != "shoulder":
+            assert conditions_for(region) is not None and conditions_for(region) is not conditions.CONDITIONS, region
 
 
 @pytest.mark.parametrize("region", ["hand", "", None, 5, ["shoulder"], "Shoulder", " shoulder", "constructor"])

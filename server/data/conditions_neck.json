@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "neck-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "neck",
+  "subRegions": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_neck.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_neck.json; expect true means the movement was positive.",
+    "region": "A sub-region of the neck map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "neck_fracture_or_instability",
+      "name": "Possible broken bone or injury in the neck",
+      "danger": true,
+      "features": [
+        {
+          "q": "dangerous_mechanism",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "limb_tingling",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "cannot_turn",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "age65",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 1
+        }
+      ],
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "meningitis",
+      "name": "Possible infection around the brain",
+      "danger": true,
+      "features": [
+        {
+          "q": "rash",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "light",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "fever",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "headache",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "confused",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "cardiac_referral",
+      "name": "Possible referred pain from the heart",
+      "danger": true,
+      "features": [
+        {
+          "q": "chest",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "breathing",
+          "expect": true,
+          "w": 2,
+          "defining": true
+        },
+        {
+          "q": "arm_signs",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "stroke_or_vessel_problem",
+      "name": "Possible stroke or blood-vessel problem",
+      "danger": true,
+      "features": [
+        {
+          "q": "confused",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "headache",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "onset",
+          "expect": "sudden",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "neck_muscle_strain",
+      "name": "Strain of the neck muscles",
+      "danger": false,
+      "features": [
+        {
+          "movement": "side_tilt",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "region": "back",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 1
+        },
+        {
+          "movement": "shoulder_shrug",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "whiplash_sprain",
+      "name": "Possible neck sprain after an injury",
+      "danger": false,
+      "features": [
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 2
+        },
+        {
+          "movement": "head_turn_toward",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "back",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "cannot_turn",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "neck_nerve_irritation",
+      "name": "Irritated nerve in the neck",
+      "danger": false,
+      "features": [
+        {
+          "q": "arm_signs",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "head_turn_away",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "painkillers_failed",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "neck_joint_wear",
+      "name": "Possible wear-related neck pain",
+      "danger": false,
+      "features": [
+        {
+          "q": "age65",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 2
+        },
+        {
+          "movement": "resisted_head_back",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "painkillers_failed",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}

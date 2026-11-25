@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "chest-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "chest",
+  "subRegions": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_chest.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_chest.json; expect true means the movement was positive.",
+    "region": "A sub-region of the chest map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "acute_coronary_syndrome",
+      "name": "Possible heart attack",
+      "danger": true,
+      "features": [
+        {
+          "q": "sudden_pressure",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "spreads",
+          "expect": true,
+          "w": 2,
+          "defining": true
+        },
+        {
+          "q": "sweaty_sick",
+          "expect": true,
+          "w": 2
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "angina",
+      "name": "Possible reduced blood flow to the heart",
+      "danger": true,
+      "features": [
+        {
+          "q": "comes_goes",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "spreads",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "sweaty_sick",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "pulmonary_embolism",
+      "name": "Possible blood clot in the lung",
+      "danger": true,
+      "features": [
+        {
+          "q": "pe_signs",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "breathing",
+          "expect": true,
+          "w": 2,
+          "defining": true
+        },
+        {
+          "q": "sweaty_sick",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "aortic_dissection",
+      "name": "Possible tear in the main blood vessel",
+      "danger": true,
+      "features": [
+        {
+          "q": "tearing",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "chest_infection",
+      "name": "Possible chest infection",
+      "danger": true,
+      "features": [
+        {
+          "q": "chest_infection",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "breathing",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "costochondritis",
+      "name": "Inflamed cartilage of the chest wall",
+      "danger": false,
+      "features": [
+        {
+          "movement": "deep_breath_in",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "arms_together",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "persistent",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "comes_goes",
+          "expect": false,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "chest_wall_muscle_strain",
+      "name": "Strain of the chest or rib muscles",
+      "danger": false,
+      "features": [
+        {
+          "movement": "push_forward",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "shoulders_down",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "forced_breath_out",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "shingles",
+      "name": "Possible shingles",
+      "danger": false,
+      "features": [
+        {
+          "q": "rash",
+          "expect": true,
+          "w": 3
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/chest-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}

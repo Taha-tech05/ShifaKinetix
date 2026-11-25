@@ -23,7 +23,7 @@ CONTENT_DUE: ____-__-__ (Taha fills in)
   **Since the first version of this file:** the formats are at schemaVersion 3 (Z1), the server judges each intake under its own region's bank
   (S1), the ranking and conditions loader work per region (S2, no table except the shoulder's yet), the mock model mode and API examples exist (S3),
   the phrase lists are 221 phrases with a labelled set (Z8), the phone has a region registry with a draft line and a fail-closed chat guard (T1),
-  and all 13 regions have a map, geometry and labels for both bodies (T2). Still open: the condition tables (Z4), the phone banks (Z5), the
+  and all 13 regions have a map, geometry and labels for both bodies (T2). Still open: the condition tables (Z4, drafted for all regions, provisional, PR #73 open), the phone banks (Z5), the
   `subRegions` on the zones (Z3b), the one open gate-wiring item (B: the sub-region check in `gate/safetySession.ts`, Saud; PR #63 is merged, so it is unblocked; items 1 to 9 and A are done, see `docs/review/region-wiring-change-request.md`), and T3 to T9.
 - **Goal.** Every region works from pinpointing to the doctor's report and differential, and the doctor verifies the content
   afterwards. A region stays disabled for release until its whole column is done and the doctor has reviewed it.
@@ -173,7 +173,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z4. Condition tables for the doctor's differential
 
-- **Status: KNEE DONE, provisional** (Zaid, PR #73 open): `server/data/conditions_knee.json` (8 conditions, 3 danger), written without the doctor (he is unavailable until about 2026-12-02; the team and supervisor agreed). Every choice is listed in `docs/provisional-until-doctor.md` for the doctor to change later. Ankle and lumbar are next. The other nine regions are not started.
+- **Status: DONE for all 12 regions, provisional** (Zaid, PR #73 open): `server/data/conditions_<region>.json` for knee, ankle, lumbar, neck, hip, elbow, wrist, chest, abdomen, calf, forearm and head (7 or 8 conditions each, 3 to 6 danger conditions each, built by `scripts/build_condition_tables.py`), written without the doctor (unavailable until about 2026-12-02; the team and supervisor agreed). Every choice is in `docs/provisional-until-doctor.md` for the doctor to change later. T9 (the doctor report per region) is unblocked.
 
 - **Priority:** DEMO-CRITICAL for **knee, ankle, lumbar FIRST**; the other nine regions are CAN SLIP. **Blocked by:** nothing now: S2 (the loader and validator) is merged, so the validator runs on a new table. D-items in section 6 for the danger conditions. **Unblocks:** T9, the whole "differential" end of the chain.
 - **What and why.** The ranked differential reads `server/data/conditions_<region>.json`. Only `conditions_shoulder.json` exists, so a
