@@ -161,7 +161,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 ### Z3b. `subRegions` on the pain zones of knee, ankle and lumbar (the Zaid part of the sub-region work)
 
 - **Priority:** DEMO-CRITICAL (T5 cannot point a zone on the body without it). **Blocked by:** nothing: T2 is done. **Unblocks:** T5.
-- **Status: DONE** (Zaid, PR to be linked): `subRegions` added by `scripts/add_movement_zones.py` to the 30 body-area zones (of 41) of knee, ankle and lumbar (closed lists and each movement's `painZones`), checked against the maps both ways by `server/tests/test_pain_zone_subregions.py`; zone ids unchanged. Of the seven open questions, three need the doctor (`docs/open-points-for-doctor.md` section 9); the rest are answered in the PR.
+- **Status: DONE** (Zaid, PR #71, merged): `subRegions` added by `scripts/add_movement_zones.py` to the 30 body-area zones (of 41) of knee, ankle and lumbar (closed lists and each movement's `painZones`), checked against the maps both ways by `server/tests/test_pain_zone_subregions.py`; zone ids unchanged. Of the seven open questions, three need the doctor (`docs/open-points-for-doctor.md` section 9); the rest are answered in the PR.
 - **What and why.** Z3 added labels to the 41 zones but not `subRegions` (a grep of `shared/pain_zones_*.json` and `shared/narrowing_*.json` finds none), because the ids did not exist yet. T2 now provides them.
   For knee, ankle and lumbar the sub-region ids are **your zone ids without the region prefix** (`knee.front_thigh` is the sub-region `front_thigh`), so for most zones `subRegions` is just that one id.
   The ids, how they were chosen and **seven open questions for Zaid** are in `docs/review/region-subregion-ids-for-zaid.md`. Examples of the questions: `knee.ankle_heel` holds no structure in the map; the lower back is a midline region with no left or right; two regions have different ids for the same body area.
@@ -175,7 +175,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z4. Condition tables for the doctor's differential
 
-- **Status: DONE for all 12 regions, provisional** (Zaid, PR #73 open): `server/data/conditions_<region>.json` for knee, ankle, lumbar, neck, hip, elbow, wrist, chest, abdomen, calf, forearm and head (7 or 8 conditions each, 3 to 6 danger conditions each, built by `scripts/build_condition_tables.py`), written without the doctor (unavailable until about 2026-12-02; the team and supervisor agreed). Every choice is in `docs/provisional-until-doctor.md` for the doctor to change later. T9 (the doctor report per region) is unblocked.
+- **Status: DONE for all 12 regions, provisional** (Zaid, PR #73, merged): `server/data/conditions_<region>.json` for knee, ankle, lumbar, neck, hip, elbow, wrist, chest, abdomen, calf, forearm and head (7 or 8 conditions each, 3 to 6 danger conditions each, built by `scripts/build_condition_tables.py`), written without the doctor (unavailable until about 2026-12-02; the team and supervisor agreed). Every choice is in `docs/provisional-until-doctor.md` for the doctor to change later. T9 (the doctor report per region) is unblocked.
 
 - **Priority:** DEMO-CRITICAL for **knee, ankle, lumbar FIRST**; the other nine regions are CAN SLIP. **Blocked by:** nothing now: S2 (the loader and validator) is merged, so the validator runs on a new table. D-items in section 6 for the danger conditions. **Unblocks:** T9, the whole "differential" end of the chain.
 - **What and why.** The ranked differential reads `server/data/conditions_<region>.json`. Only `conditions_shoulder.json` exists, so a
@@ -211,7 +211,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z5. Mode A discriminator banks and structure banks for the phone (per region)
 
-- **Status: DONE for knee, ankle and lumbar** (Zaid, PR #72 open). `shared/narrowing_bank_<region>.json` (the region's questions, en/ur/roman text and a `why`) and `shared/structure_type_bank_<region>.json` (7 questions for knee and ankle, 5 for lumbar; weights copied from the shoulder table and marked "software policy, doctor to confirm"), built by `scripts/build_region_banks.py`, checked by `server/tests/test_region_banks.py`. Urdu and Roman Urdu are machine-written and not reviewed. The other nine regions are not done. Taha's T3 can now read these files. The phone code still reads only the shoulder files.
+- **Status: DONE for knee, ankle and lumbar** (Zaid, PR #72, merged). `shared/narrowing_bank_<region>.json` (the region's questions, en/ur/roman text and a `why`) and `shared/structure_type_bank_<region>.json` (7 questions for knee and ankle, 5 for lumbar; weights copied from the shoulder table and marked "software policy, doctor to confirm"), built by `scripts/build_region_banks.py`, checked by `server/tests/test_region_banks.py`. Urdu and Roman Urdu are machine-written and not reviewed. The other nine regions are not done. Taha's T3 can now read these files. The phone code still reads only the shoulder files.
 
 - **Priority:** DEMO-CRITICAL for knee, ankle, lumbar; CAN SLIP for the nine others. **Blocked by:** nothing now: T2 is done, so the structure ids exist (`mobile/src/regions/data/regions_<region>.json`). **Unblocks:** T3.
 - **What and why.** The phone's narrowing questions come from `shared/narrowing_bank_shoulder.json` (`mobile/src/narrowing/bank.ts` line 7) and its
@@ -526,7 +526,7 @@ Zaid runs this with the doctor (task Z2). Record the doctor's answer next to eac
 doctor actually answered.** Anything unanswered stays "doctor to confirm". Sources: the audit and #47.
 
 **D1. Missing region dangers.** For each: add a question? wording? care level? source?
-- **Provisional draft done** (Zaid, PR #75 open; the doctor has not seen it): 11 new hard-stop questions for neck, chest, abdomen, wrist, head, calf and forearm (`scripts/add_provisional_flags.py`, rows 6 and 7 of `docs/provisional-until-doctor.md`). Not done: the shoulder-tip mimic question (live region; needs Taha). The boxes below stay unticked until the doctor answers.
+- **Provisional draft done** (Zaid, PR #75, merged; the doctor has not seen it): 11 new hard-stop questions for neck, chest, abdomen, wrist, head, calf and forearm (`scripts/add_provisional_flags.py`, rows 6 and 7 of `docs/provisional-until-doctor.md`). Not done: the shoulder-tip mimic question (live region; needs Taha). The boxes below stay unticked until the doctor answers.
 - [ ] Neck: myelopathy (missing); dissection warning signs (partial: only confusion and slurred speech).
 - [ ] Chest: pneumothorax (missing); a trauma question (missing); pulmonary embolism leg signs (partial).
 - [ ] Abdomen: aortic aneurysm (partial: only a generic sudden-severe question).
@@ -536,21 +536,21 @@ doctor actually answered.** Anything unanswered stays "doctor to confirm". Sourc
 - [ ] Shoulder: a shoulder-tip pain mimic question (the shoulder bank has none).
 
 **D2. Pain-score cutoffs.** The numbers 8 to 10 (2 points) and 6 or 7 (1 point) have no source (NHS says "severe").
-- **Provisional answer** (Zaid, PR to be linked; the doctor has not seen it): the numbers and the hip rule stay, now marked "software policy, no cited source" (row 12 of `docs/provisional-until-doctor.md`).
+- **Provisional answer** (Zaid, PR #77 open; the doctor has not seen it): the numbers and the hip rule stay, now marked "software policy, no cited source" (row 12 of `docs/provisional-until-doctor.md`).
 - [ ] What replaces them (for example inability to bear weight, deformity), or do they stay as "software policy"?
 - [ ] Hip rule `E_severe_after_injury` (pain 8 or more after injury gives EMERGENCY): keep, or drop to URGENT?
 
 **D3. Neck `cannot_turn`.** It asks the patient to turn the head after an injury; the source rule uses rotation only for low-risk patients.
-- **Provisional answer** (Zaid, PR to be linked; the doctor has not seen it): option (b): the question now asks what the patient already noticed and says not to try it (row 10 of `docs/provisional-until-doctor.md`).
+- **Provisional answer** (Zaid, PR #77 open; the doctor has not seen it): option (b): the question now asks what the patient already noticed and says not to try it (row 10 of `docs/provisional-until-doctor.md`).
 - [ ] (a) remove the question and rule, (b) replace it with a question that needs no movement, or (c) keep only with the doctor's sign-off.
 
 **D4. Universal flags and their levels.** Night or rest pain (missing everywhere except lumbar); weight loss and cancer history (missing in knee, ankle, neck, hip, chest, abdomen, head);
-- **Provisional draft done** (Zaid, PR #75 open; the doctor has not seen it): night pain, weight loss, cancer history and rapid worsening added where the audit found them missing, plus trauma, new nerve signs, cold limb and neck shape (rows 8 and 9 of `docs/provisional-until-doctor.md`). Not done: the shoulder, and the flags left out on purpose (listed in that row). The boxes below stay unticked until the doctor answers.
+- **Provisional draft done** (Zaid, PR #75, merged; the doctor has not seen it): night pain, weight loss, cancer history and rapid worsening added where the audit found them missing, plus trauma, new nerve signs, cold limb and neck shape (rows 8 and 9 of `docs/provisional-until-doctor.md`). Not done: the shoulder, and the flags left out on purpose (listed in that row). The boxes below stay unticked until the doctor answers.
 rapid progression (missing in knee, neck, elbow, wrist, forearm); trauma (missing in chest, abdomen); new neurological deficit (chest, abdomen); swelling or deformity (neck, chest, head); neurovascular signs (chest, abdomen, head).
 - [ ] For each flag: which regions does it apply to, and at what care level?
 
 **D5. Level mapping (#47 section 4).**
-- **Provisional answer** (Zaid, PR to be linked; the doctor has not seen it): the three calf "A&E straight away" items are now EMERGENCY; "4 steps" and the 2-point items stay (rows 11 and 13 of `docs/provisional-until-doctor.md`).
+- **Provisional answer** (Zaid, PR #77 open; the doctor has not seen it): the three calf "A&E straight away" items are now EMERGENCY; "4 steps" and the 2-point items stay (rows 11 and 13 of `docs/provisional-until-doctor.md`).
 - [ ] Calf leaflet items that say "A&E straight away" are URGENT today; should any be EMERGENCY?
 - [ ] Items that say "GP or 111 urgently" (cancer, HIV, TB, inflammatory arthritis, feeling unwell, worsening leg weakness) get 2 points (SOON); should any be URGENT?
 - [ ] The "4 steps" in the knee and ankle weight-bearing questions needs a source, or the wording becomes "take steps".
