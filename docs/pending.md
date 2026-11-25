@@ -261,7 +261,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 - **Priority:** CAN SLIP. **Blocked by:** Z1 for the answer fields. **Unblocks:** T8 (matcher), T10.
 - **Files.** `shared/red_flag_phrases.json`, `shared/match_instruction_patterns.json`, `shared/match_labelled_set.example.json`, `shared/blocked_wording_ur.json` (all exist).
-- **Device record.** `docs/device-test-record.md` is on the branch `origin/feature/A-device-testing`, NOT on `develop`. It defines D1 to D13 only, all "Pending". **I found no definition of D14 to D22:** Zaid, please define them or tell Taha what they are.
+- **Device record.** `docs/device-test-record.md` is on `develop` and defines D1 to D34, all "Pending" until run on a phone. D1 to D22 are the shoulder flow (D14 to D22 were found on the earlier branch and kept); D23 to D34 were added on 2026-11-25 for the region scope, language, movement safety note, and the patient and doctor views. A table at the end lists the rows to add when T3, T5, T7, T8 and T9 merge.
 - **Acceptance:**
   - [ ] A labelled set of written-in phrases in English, Urdu and Roman Urdu, danger phrases first; the dangerous-error target is zero.
   - [ ] Phrase lists per region question bank (needed by S4) and marked for native review.
@@ -487,7 +487,7 @@ The doctor's work is section 6 below (a checklist answered in one session). Zaid
 | T7 | One login and register for patient, doctor and physiotherapist on the real `/auth/*`, then each role to its own dashboard shell. Plan below (T7 plan). Agreed 2026-11-25: one login (the SERVER decides the role), token in memory only, physiotherapist dashboard is "in development" | PR 1 = **S9** (Saud); PRs 2 to 4 are Taha's | DEMO-CRITICAL |
 | T8 | Patient chat on the real API with a mock mode, patient thread view, doctor thread UI, dashboard shell, matcher client | T7 (S3, Z1, Z8, S4 are done; chat and check-in are shoulder only on the server) | chat and escalation DEMO-CRITICAL; rest CAN SLIP |
 | T9 | Doctor report screen with the differential per region | **Z4** (S2 is done) | DEMO-CRITICAL |
-| T10 | Translations for new regions, `nativeReview.ts` marks, device record D1 to D13 (and D14 to D22 when Zaid defines them) | T3, Z8 | CAN SLIP |
+| T10 | Translations for new regions, `nativeReview.ts` marks, device record D1 to D34 (defined and updated by Zaid on 2026-11-25 in `docs/device-test-record.md`; all rows Pending until run on a phone) | T3, Z8 | CAN SLIP |
 | T11 | **DONE** (`docs/review/region-wiring-change-request.md`, amended with A, B and C on 2026-11-24). Original: change request to Saud for the shoulder strings in `gate/` (`SafetyQuestionnaire.tsx:136,143`, `safetySession.ts:24,85`, `questionHelp.ts:14`; from the investigation, **lines unverified on current `develop`**) | nothing | CAN SLIP |
 | later | Movement engine phase 2: leg rig and animation | a real-phone frame-rate test (**unknown**; only emulator numbers exist) | CAN SLIP |
 
@@ -601,7 +601,7 @@ Tick in the PR that does the work. Dates are placeholders (DEMO_FREEZE, CONTENT_
 - [x] Z4 condition tables merged (Zaid, #73, provisional); [ ] reviewed by Saud and checked by the doctor
 - [x] Z5 mobile banks for knee, ankle, lumbar merged (#72)
 - [ ] T3 wired for knee, ankle, lumbar; T5 chips; T9 doctor report (T4 static movements merged; T6 region sync merged, #68)
-- [ ] Device record D1 to D13 run on a real phone (T10)
+- [ ] Device record D1 to D34 run on a real phone (T10)
 - [ ] All tests, lint, `check_gate_parity.py`, `check_app_signal_parity.py` and `check_mobile_sync.py` green on `develop`
 - [ ] DEMO_FREEZE: no new features, only fixes
 
