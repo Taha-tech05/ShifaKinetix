@@ -18,6 +18,9 @@ import { chatUiEnabled } from '../chat/config';
 import { EarlierHandle } from '../chat/live/EarlierHandle';
 import { BOTTOM_ANCHOR, composerAllowed, composerBottomOffset, isCompact, isImmediate, selectRows } from '../chat/live/helpers';
 import { LiveComposer } from '../chat/live/LiveComposer';
+import { WriteInRow } from '../chat/live/WriteInRow';
+import { supersedeExcept, useWriteIn } from '../chat/live/writeInFlow';
+import type { WriteInEntry } from '../chat/live/writeInFlow';
 import { SeeBodyPill } from '../chat/live/SeeBodyPill';
 import { useKeyboardHeight } from '../chat/live/useKeyboardHeight';
 import { highlightNamesFor } from '../regions/regionMap';
@@ -66,7 +69,7 @@ function useReduceMotion() {
   return reduce;
 }
 
-type Row = { key: string; pair: Pair } | { key: string; free: { text: string } } | { key: 'demo' } | { key: 'current' } | { key: 'typing' };
+type Row = { key: string; pair: Pair } | { key: string; free: { text: string } } | { key: string; wi: WriteInEntry } | { key: 'demo' } | { key: 'current' } | { key: 'typing' };
 
 /**
  * The one persistent chat list. Answered questions come from the saved answers (read-only), the question being asked is the last row,
@@ -91,16 +94,18 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
   const pairs = useChatPairs((typing ? last : (sheet ?? last))?.ownIds ?? [], afterConfirm);
   const demoDismissed = useScene((st) => st.demoDismissed);
   const freeTexts = useScene((st) => st.freeTexts);
+  const writeIns = useWriteIn((st) => st.entries);
   const [earlierOpen, setEarlierOpen] = useState(false);
   const allRows = useMemo<Row[]>(
     () => [
       ...(demoDismissed ? [] : [{ key: 'demo' as const }]),
       ...pairs.map((p) => ({ key: `p-${p.key}`, pair: p })),
       ...(chatUi ? freeTexts.map((f) => ({ key: `free-${f.id}`, free: { text: f.text } })) : []),
+      ...(chatUi ? writeIns.map((w) => ({ key: `wi-${w.id}`, wi: w })) : []),
       { key: 'current' as const },
       ...(typing ? [{ key: 'typing' as const }] : []),
     ],
-    [pairs, typing, demoDismissed, chatUi, freeTexts],
+    [pairs, typing, demoDismissed, chatUi, freeTexts, writeIns],
   );
   // compact: only the current question and its options, with the earlier answers behind a handle
   const rows = useMemo(() => (chatUi ? selectRows(allRows, compact, earlierOpen) : allRows), [allRows, chatUi, compact, earlierOpen]);
@@ -186,6 +191,8 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
         renderItem={({ item }) =>
           'pair' in item ? (
             <PairView pair={item.pair} />
+          ) : 'wi' in item ? (
+            <WriteInRow entry={item.wi} />
           ) : 'free' in item ? (
             <View style={styles.current}>
               <UserBubble text={item.free.text} />
@@ -433,6 +440,9 @@ export function SceneHost({ leaf }: { leaf: string }) {
   const compact = chatUi && isCompact(bodyVisible, snap, sheetH, screenH);
   // the message box is where a picked answer is sent from, so it is there for every question; typing in it is a separate permission
   const showComposer = chatUi && !!sheetChat;
+  // a proposal waiting for a tap belongs to its own question: when another question is on screen it is dropped (nothing is recorded)
+  const chatQuestionId = sheetChat?.question.id ?? null;
+  useEffect(() => supersedeExcept(chatQuestionId), [chatQuestionId]);
   const canType = !!sheetChat?.onFreeText && composerAllowed(sheetChat.question, selection?.regionId);
   const draft = useScene((s) => s.draft);
   const processing = useScene((s) => s.processing);

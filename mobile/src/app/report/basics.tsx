@@ -12,6 +12,7 @@ import { chatUiEnabled } from '../../chat/config';
 import { basicsLive, liveAnswer } from '../../chat/liveAdapters';
 import type { LiveQuestion } from '../../chat/liveAdapters';
 import { NOT_SURE_ID, QuestionBlock } from '../../chat/live/QuestionBlock';
+import { submitWriteIn } from '../../chat/live/writeInFlow';
 import { useScene } from '../../ui/scene';
 import { BotBubble, ChipRow } from '../../ui/chat';
 import { Chip } from '../../ui/Chip';
@@ -101,6 +102,22 @@ function BasicsBlock({ question, lq }: { question: Question; lq: LiveQuestion })
   return <QuestionBlock lq={lq} selectedId={selectedId} changeable onChoose={(optionId, source) => recordAnswer(liveAnswer(question, lq, { optionId, source }))} />;
 }
 
+/**
+ * Words typed under the open basics question. Flags off: exactly the old behaviour (Not sure + a bubble, no network). Flags on: the write-in
+ * flow: a proposal the patient must confirm; only a confirmed option is saved as the chip answer, anything else is Not sure.
+ */
+function freeTextFor(open: { question: Question; lq: LiveQuestion }, text: string) {
+  const { question, lq } = open;
+  const save = useSession.getState().recordAnswer;
+  void submitWriteIn({
+    question: lq.chat,
+    regionId: useSession.getState().selection?.regionId,
+    recordConfirmed: (optionId) => save(liveAnswer(question, lq, { optionId, source: 'write_in_confirmed' })),
+    recordUnknown: () => save(unknown(question)),
+    stillOpen: () => !useSession.getState().answers.some((a) => a.questionId === question.questionId),
+  }, text, () => { save(unknown(question)); useScene.getState().addFreeText(text); });
+}
+
 /** P27: four short questions about the pain, one chat bubble each. They appear one after another; every one can be changed. Next is enabled when every one has an answer, "not sure" included. */
 export default function Basics() {
   const { colors } = useTheme();
@@ -124,7 +141,7 @@ export default function Basics() {
       contentKey={`basics-${shown}`}
       ownIds={IDS}
       onBack={() => router.back()}
-      chat={boxFor ? { question: boxFor.lq.chat, onFreeText: open ? (text) => { useSession.getState().recordAnswer(unknown(open.question)); useScene.getState().addFreeText(text); } : undefined } : undefined}
+      chat={boxFor ? { question: boxFor.lq.chat, onFreeText: open ? (text) => freeTextFor(open, text) : undefined } : undefined}
     >
       <AppText variant="secondary" color={colors.caution}>
         {t('followUp.placeholderTag')}

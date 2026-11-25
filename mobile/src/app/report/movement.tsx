@@ -30,6 +30,8 @@ import { PAIN_ZONE_STEP, chatUiEnabled } from '../../chat/config';
 import { feelFromIds, movementFeelLive, movementTryLive, narrowingLive, painPinLive, painZoneLive } from '../../chat/liveAdapters';
 import { MovementNote } from '../../chat/MovementNote';
 import { NOT_SURE_ID, QuestionBlock } from '../../chat/live/QuestionBlock';
+import { submitWriteIn } from '../../chat/live/writeInFlow';
+import type { ChatQuestion } from '../../chat/types';
 import { BotBubble, ChipRow } from '../../ui/chat';
 import { Chip } from '../../ui/Chip';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
@@ -361,6 +363,14 @@ ${t('movement.whereConfirm')}` : pin.points.length > 0 || pin.spreads ? t('movem
     }
     return void answerMovement(feelFromIds(ids), ids.join('+')); // "noPain" alone gives no pain, not weak, could do it, as before
   };
+  /**
+   * Words typed under the open question. Flags off: exactly the old behaviour (Not sure + a bubble, no network). Flags on: the write-in
+   * flow. Only the yes/no question can be matched; the movement steps (what you felt, where, pointing) take several answers, so their
+   * words are never sent and never turned into an answer: the step is Not sure and the patient is told to use the buttons.
+   */
+  const freeText = (chat: ChatQuestion, text: string, on: { confirmed?: (optionId: string) => void; unknown: () => void }) =>
+    void submitWriteIn({ question: chat, regionId: selection?.regionId, recordConfirmed: on.confirmed ?? (() => undefined), recordUnknown: on.unknown },
+      text, () => { on.unknown(); useScene.getState().addFreeText(text); });
   const qSelected = selected('yes') ? 'yes' : selected('no') ? 'no' : selected('unsure') ? NOT_SURE_ID : null;
 
   return (
@@ -370,13 +380,13 @@ ${t('movement.whereConfirm')}` : pin.points.length > 0 || pin.spreads ? t('movem
       onBack={previous}
       chat={
         qLive
-          ? { question: qLive.chat, onFreeText: (text) => { answerQuestion('unsure'); useScene.getState().addFreeText(text); } }
+          ? { question: qLive.chat, onFreeText: (text) => freeText(qLive.chat, text, { confirmed: (id) => answerQuestion(id === 'yes' ? 'yes' : 'no'), unknown: () => answerQuestion('unsure') }) }
           : pinLive
-            ? { question: pinLive.chat, onFreeText: (text) => { dispatchPin({ type: 'cant' }); useScene.getState().addFreeText(text); } }
+            ? { question: pinLive.chat, onFreeText: (text) => freeText(pinLive.chat, text, { unknown: () => dispatchPin({ type: 'cant' }) }) }
             : whereLive
-            ? { question: whereLive.chat, onFreeText: (text) => { finishWhere(null); useScene.getState().addFreeText(text); } }
+            ? { question: whereLive.chat, onFreeText: (text) => freeText(whereLive.chat, text, { unknown: () => finishWhere(null) }) }
             : feelLive
-            ? { question: feelLive.chat, onFreeText: (text) => { void answerMovement({ kind: 'unsure' }, 'unsure'); useScene.getState().addFreeText(text); } }
+            ? { question: feelLive.chat, onFreeText: (text) => freeText(feelLive.chat, text, { unknown: () => void answerMovement({ kind: 'unsure' }, 'unsure') }) }
             : tryLive
               ? { question: tryLive.chat }
               : undefined
