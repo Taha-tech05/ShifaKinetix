@@ -1,0 +1,230 @@
+{
+  "label": "draft, awaiting clinician review",
+  "region": "neck",
+  "note": "One idea per question; each stores one structured answer {questionId, type, value, state}. 'Not sure' and 'Skip' are state unknown and never count as 'no'. 'supports' lists the muscles for which a 'yes' is a matching criterion and a 'no' is a non-matching one. English text, supports and source are copied from shared/narrowing_neck.json. Urdu and Roman Urdu are machine-written and need a native speaker's review. Hard rule for this region: the bank never asks the patient to perform a movement. Questions that told the patient to do something in the region file are asked as what the patient has noticed in daily life; the original wording is kept in `sourceWording`.",
+  "audit": {
+    "checked": "shared/narrowing_neck.json",
+    "doubleBarrelled": [],
+    "result": "Questions are the ones already in the region file; none was added or split. Wording changed for the questions that carry `sourceWording`, so no patient is asked to move."
+  },
+  "questions": [
+    {
+      "questionId": "Q_NK_FRONT_SIDE",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the front or side of your neck?",
+        "ur": "کیا درد زیادہ تر گردن کے سامنے یا کنارے پر ہے؟",
+        "roman": "Kya dard zyada tar gardan ke samne ya kinare par hai?"
+      },
+      "supports": [
+        "sternocleidomastoid",
+        "scalenes"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_BACK",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the back of your neck?",
+        "ur": "کیا درد زیادہ تر گردن کے پیچھے ہے؟",
+        "roman": "Kya dard zyada tar gardan ke peeche hai?"
+      },
+      "supports": [
+        "splenius_capitis",
+        "longissimus_capitis",
+        "trapezius_upper"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_SHOULDER_TOP",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Does the pain spread along the top of your shoulder?",
+        "ur": "کیا درد کندھے کے اوپری حصے تک پھیلتا ہے؟",
+        "roman": "Kya dard kandhe ke upri hisse tak phailta hai?"
+      },
+      "supports": [
+        "trapezius_upper"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_TURN_AWAY",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you turn your head away from the painful side?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ درد والی طرف سے سر کو دوسری طرف موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke dard wali taraf se sar ko doosri taraf morne par dard hota hai?"
+      },
+      "supports": [
+        "sternocleidomastoid"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you turn your head away from the painful side?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_TURN_TOWARD",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you turn your head toward the painful side?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ درد والی طرف سر کو موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke dard wali taraf sar ko morne par dard hota hai?"
+      },
+      "supports": [
+        "splenius_capitis",
+        "longissimus_capitis",
+        "scalenes"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you turn your head toward the painful side?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_CHIN_DOWN",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you look down toward your chest?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ سینے کی طرف نیچے دیکھنے پر درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke seene ki taraf neeche dekhne par dard hota hai?"
+      },
+      "supports": [
+        "sternocleidomastoid",
+        "scalenes"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you bring your chin down to your chest against your hand?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_HEAD_BACK",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you look up at the ceiling?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ چھت کی طرف اوپر دیکھنے پر درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke chhat ki taraf upar dekhne par dard hota hai?"
+      },
+      "supports": [
+        "splenius_capitis",
+        "longissimus_capitis",
+        "trapezius_upper"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you tilt your head back against your hand?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_SHRUG",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you lift your shoulders, for example when carrying a heavy bag?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ کندھے اوپر اٹھانے پر، مثلاً بھاری بیگ اٹھاتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke kandhe upar uthane par, masalan bhari bag uthate waqt, dard hota hai?"
+      },
+      "supports": [
+        "trapezius_upper"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you shrug your shoulders up toward your ears?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_DEEP_BREATH",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed that the neck pain gets worse when you breathe in deeply?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ گہری سانس لینے پر گردن کا درد بڑھ جاتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke gehri saans lene par gardan ka dard barh jata hai?"
+      },
+      "supports": [
+        "scalenes"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does the neck pain get worse when you take a deep breath in?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_NK_EAR_SHOULDER",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you tilt your head to the side, for example when cradling a phone?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ سر کو ایک طرف جھکانے پر، مثلاً فون کو کندھے سے دباتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke sar ko aik taraf jhukane par, masalan phone ko kandhe se dabate waqt, dard hota hai?"
+      },
+      "supports": [
+        "sternocleidomastoid",
+        "scalenes",
+        "splenius_capitis",
+        "longissimus_capitis"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you tilt your ear toward your shoulder on the painful side?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

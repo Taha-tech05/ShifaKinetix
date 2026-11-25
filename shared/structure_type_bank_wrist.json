@@ -1,0 +1,145 @@
+{
+  "label": "draft, awaiting clinician review",
+  "region": "wrist",
+  "note": "Fixed questions for the structure-type step, one idea each, one structured answer each {questionId, type, value, state}. 'yes' and 'no' give each category a signed weight (the expected-response table); 'Not sure' and 'Skip' are state unknown, add nothing and never lower a category. The weights are software policy and need the doctor to confirm them. The category id NERVE_NECK is kept so the phone code is shared with the shoulder. Urdu and Roman Urdu are machine-written and need a native speaker's review.",
+  "categories": {
+    "MUSCLE_TENDON": {
+      "en": "Muscle or tendon",
+      "ur": "پٹھا یا ٹینڈن",
+      "roman": "Patthah ya tendon"
+    },
+    "JOINT_CAPSULE": {
+      "en": "Joint or capsule",
+      "ur": "جوڑ یا کیپسول",
+      "roman": "Jod ya capsule"
+    },
+    "BONE": {
+      "en": "Bone",
+      "ur": "ہڈی",
+      "roman": "Haddi"
+    },
+    "NERVE_NECK": {
+      "en": "Nerve",
+      "ur": "عصب",
+      "roman": "Asab"
+    },
+    "UNCLEAR": {
+      "en": "Unclear",
+      "ur": "غیر واضح",
+      "roman": "Ghair wazeh"
+    }
+  },
+  "questions": [
+    {
+      "questionId": "Q_ST_BONE_POINT",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is there one small spot on a bone around your wrist that is very sore when you press it?",
+        "ur": "کیا کلائی کے آس پاس ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+        "roman": "Kya kalai ke aas paas haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+      },
+      "yes": {
+        "BONE": 1.5,
+        "MUSCLE_TENDON": -0.25
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.5,
+        "JOINT_CAPSULE": 0.25,
+        "BONE": -0.5
+      },
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_NIGHT",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Does the pain wake you at night?",
+        "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+        "roman": "Kya dard aapko raat ko jaga deta hai?"
+      },
+      "yes": {
+        "JOINT_CAPSULE": 0.5,
+        "MUSCLE_TENDON": 0.5,
+        "BONE": 0.25
+      },
+      "no": {},
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_TINGLE",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Do you feel tingling in your arm or hand?",
+        "ur": "کیا آپ کو بازو یا ہاتھ میں جھنجھناہٹ محسوس ہوتی ہے؟",
+        "roman": "Kya aapko bazu ya hath mein jhunjhunahat mehsoos hoti hai?"
+      },
+      "yes": {
+        "NERVE_NECK": 1.0
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.25,
+        "NERVE_NECK": -0.5
+      },
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_NUMB",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Does any part of your arm or hand feel numb?",
+        "ur": "کیا بازو یا ہاتھ کا کوئی حصہ سن محسوس ہوتا ہے؟",
+        "roman": "Kya bazu ya hath ka koi hissa sunn mehsoos hota hai?"
+      },
+      "yes": {
+        "NERVE_NECK": 1.0
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.25,
+        "NERVE_NECK": -0.5
+      },
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_CATCH",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Does your wrist catch when you move it?",
+        "ur": "کیا حرکت کرنے پر کلائی اٹک جاتی ہے؟",
+        "roman": "Kya harkat karne par kalai atak jati hai?"
+      },
+      "yes": {
+        "JOINT_CAPSULE": 1.0
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.25
+      },
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_CLICK",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Does your wrist click when you move it?",
+        "ur": "کیا حرکت کرنے پر کلائی سے کلک کی آواز آتی ہے؟",
+        "roman": "Kya harkat karne par kalai se click ki awaz aati hai?"
+      },
+      "yes": {
+        "JOINT_CAPSULE": 0.5
+      },
+      "no": {},
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

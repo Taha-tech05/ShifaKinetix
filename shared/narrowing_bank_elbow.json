@@ -1,0 +1,272 @@
+{
+  "label": "draft, awaiting clinician review",
+  "region": "elbow",
+  "note": "One idea per question; each stores one structured answer {questionId, type, value, state}. 'Not sure' and 'Skip' are state unknown and never count as 'no'. 'supports' lists the muscles for which a 'yes' is a matching criterion and a 'no' is a non-matching one. English text, supports and source are copied from shared/narrowing_elbow.json. Urdu and Roman Urdu are machine-written and need a native speaker's review.",
+  "audit": {
+    "checked": "shared/narrowing_elbow.json",
+    "doubleBarrelled": [],
+    "result": "Questions are the ones already in the region file; none was added or split. English text is unchanged."
+  },
+  "questions": [
+    {
+      "questionId": "Q_EL_OUTER",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the outer side of the elbow?",
+        "ur": "کیا درد زیادہ تر کہنی کی بیرونی طرف ہے؟",
+        "roman": "Kya dard zyada tar kohni ki beruni taraf hai?"
+      },
+      "supports": [
+        "brachioradialis",
+        "supinator",
+        "anconeus",
+        "extensor_carpi_radialis_longus",
+        "extensor_carpi_radialis_brevis",
+        "extensor_carpi_ulnaris",
+        "extensor_digitorum"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_EL_INNER",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the inner side of the elbow?",
+        "ur": "کیا درد زیادہ تر کہنی کی اندرونی طرف ہے؟",
+        "roman": "Kya dard zyada tar kohni ki andaruni taraf hai?"
+      },
+      "supports": [
+        "flexor_carpi_radialis",
+        "flexor_carpi_ulnaris",
+        "palmaris_longus",
+        "pronator_teres"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_EL_BACK",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the back of the elbow, on the point of the elbow?",
+        "ur": "کیا درد زیادہ تر کہنی کے پیچھے، کہنی کی نوک پر ہے؟",
+        "roman": "Kya dard zyada tar kohni ke peeche, kohni ki nok par hai?"
+      },
+      "supports": [
+        "triceps_brachii",
+        "anconeus"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_EL_FRONT",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the front of the elbow, in the crease?",
+        "ur": "کیا درد زیادہ تر کہنی کے سامنے، تہہ والی جگہ میں ہے؟",
+        "roman": "Kya dard zyada tar kohni ke samne, teh wali jagah mein hai?"
+      },
+      "supports": [
+        "biceps_brachii",
+        "brachialis"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_EL_CURL",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you bend your elbow against a weight, as in a biceps curl?",
+        "ur": "کیا وزن کے خلاف کہنی کو موڑنے پر، جیسے بازو کے کرل میں، درد ہوتا ہے؟",
+        "roman": "Kya wazan ke khilaf kohni ko morne par, jaise bazu ke curl mein, dard hota hai?"
+      },
+      "supports": [
+        "biceps_brachii",
+        "brachialis",
+        "brachioradialis"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_EL_PUNCH",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you straighten your elbow hard, as when punching?",
+        "ur": "کیا کہنی کو زور سے سیدھا کرنے پر، جیسے مکا مارتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya kohni ko zor se seedha karne par, jaise makka marte waqt, dard hota hai?"
+      },
+      "supports": [
+        "triceps_brachii",
+        "anconeus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_EL_PALM_DOWN",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn your hand palm-down against resistance?",
+        "ur": "کیا رکاوٹ کے خلاف ہتھیلی کو نیچے کی طرف موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya rukawat ke khilaf hatheli ko neeche ki taraf morne par dard hota hai?"
+      },
+      "supports": [
+        "pronator_teres"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_EL_PALM_UP",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn your hand palm-up against resistance, as when using a screwdriver?",
+        "ur": "کیا رکاوٹ کے خلاف ہتھیلی کو اوپر کی طرف موڑنے پر، جیسے سکریو ڈرائیور استعمال کرتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya rukawat ke khilaf hatheli ko upar ki taraf morne par, jaise screwdriver istemal karte waqt, dard hota hai?"
+      },
+      "supports": [
+        "biceps_brachii",
+        "supinator"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_EL_WRIST_BACK",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your hand up at the wrist, back toward your forearm, against resistance?",
+        "ur": "کیا رکاوٹ کے خلاف ہاتھ کو کلائی سے پیچھے بازو کی طرف اٹھانے پر درد ہوتا ہے؟",
+        "roman": "Kya rukawat ke khilaf hath ko kalai se peeche bazu ki taraf uthane par dard hota hai?"
+      },
+      "supports": [
+        "extensor_carpi_radialis_longus",
+        "extensor_carpi_radialis_brevis",
+        "extensor_carpi_ulnaris",
+        "extensor_digitorum"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_EL_WRIST_FWD",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you bend your wrist toward your palm against resistance?",
+        "ur": "کیا رکاوٹ کے خلاف کلائی کو ہتھیلی کی طرف موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya rukawat ke khilaf kalai ko hatheli ki taraf morne par dard hota hai?"
+      },
+      "supports": [
+        "flexor_carpi_radialis",
+        "flexor_carpi_ulnaris",
+        "palmaris_longus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_EL_GRIP",
+      "order": 11,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you grip something tightly, such as lifting a full kettle?",
+        "ur": "کیا کسی چیز کو مضبوطی سے پکڑنے پر، جیسے بھری ہوئی کیتلی اٹھاتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya kisi cheez ko mazbooti se pakadne par, jaise bhari hui kettle uthate waqt, dard hota hai?"
+      },
+      "supports": [
+        "extensor_carpi_radialis_brevis"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_EL_FINGERS_UP",
+      "order": 12,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you open your fingers wide, or straighten them against resistance?",
+        "ur": "کیا انگلیوں کو چوڑا کھولنے یا رکاوٹ کے خلاف سیدھا کرنے پر درد ہوتا ہے؟",
+        "roman": "Kya ungliyon ko chaura kholne ya rukawat ke khilaf seedha karne par dard hota hai?"
+      },
+      "supports": [
+        "extensor_digitorum"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

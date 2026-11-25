@@ -36,8 +36,8 @@
       "type": "yesno",
       "text": {
         "en": "Is there one small spot on a bone around your knee that is very sore when you press it?",
-        "ur": "کیا گھٹنے آس پاس ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
-        "roman": "Kya ghutne aas paas haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+        "ur": "کیا گھٹنے کے آس پاس ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+        "roman": "Kya ghutne ke aas paas haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
       },
       "yes": {
         "BONE": 1.5,

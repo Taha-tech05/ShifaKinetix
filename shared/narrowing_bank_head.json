@@ -1,0 +1,271 @@
+{
+  "label": "draft, awaiting clinician review",
+  "region": "head",
+  "note": "One idea per question; each stores one structured answer {questionId, type, value, state}. 'Not sure' and 'Skip' are state unknown and never count as 'no'. 'supports' lists the muscles for which a 'yes' is a matching criterion and a 'no' is a non-matching one. English text, supports and source are copied from shared/narrowing_head.json. Urdu and Roman Urdu are machine-written and need a native speaker's review. Hard rule for this region: the bank never asks the patient to perform a movement. Questions that told the patient to do something in the region file are asked as what the patient has noticed in daily life; the original wording is kept in `sourceWording`.",
+  "audit": {
+    "checked": "shared/narrowing_head.json",
+    "doubleBarrelled": [],
+    "result": "Questions are the ones already in the region file; none was added or split. Wording changed for the questions that carry `sourceWording`, so no patient is asked to move."
+  },
+  "questions": [
+    {
+      "questionId": "Q_HJ_CHEEK",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in the cheek or at the angle of your jaw?",
+        "ur": "کیا درد زیادہ تر گال میں یا جبڑے کے کونے میں ہے؟",
+        "roman": "Kya dard zyada tar gaal mein ya jabre ke kone mein hai?"
+      },
+      "supports": [
+        "masseter"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_TEMPLE",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at your temple, at the side of your head?",
+        "ur": "کیا درد زیادہ تر کنپٹی میں، سر کے کنارے پر ہے؟",
+        "roman": "Kya dard zyada tar kanpati mein, sar ke kinare par hai?"
+      },
+      "supports": [
+        "temporalis"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_UNDER",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly under your chin or jaw, or in the floor of your mouth?",
+        "ur": "کیا درد زیادہ تر ٹھوڑی یا جبڑے کے نیچے، یا منہ کے فرش میں ہے؟",
+        "roman": "Kya dard zyada tar thori ya jabre ke neeche, ya munh ke farsh mein hai?"
+      },
+      "supports": [
+        "digastric",
+        "geniohyoid",
+        "mylohyoid",
+        "stylohyoid"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_FOREHEAD",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in your forehead or around your eyebrows or eyes?",
+        "ur": "کیا درد زیادہ تر ماتھے میں یا بھنوؤں یا آنکھوں کے گرد ہے؟",
+        "roman": "Kya dard zyada tar mathe mein ya bhanwon ya aankhon ke gird hai?"
+      },
+      "supports": [
+        "frontalis",
+        "corrugator_supercilii",
+        "orbicularis_oculi"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_BACK",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the back of your head?",
+        "ur": "کیا درد زیادہ تر سر کے پچھلے حصے میں ہے؟",
+        "roman": "Kya dard zyada tar sar ke pichhle hisse mein hai?"
+      },
+      "supports": [
+        "occipitalis"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_CLENCH",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you chew hard food?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ سخت کھانا چبانے پر درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke sakht khana chabane par dard hota hai?"
+      },
+      "supports": [
+        "masseter",
+        "temporalis",
+        "medial_pterygoid"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you clench your teeth together?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_OPEN",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you open your mouth wide, for example when yawning?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ منہ چوڑا کھولنے پر، مثلاً جمائی لیتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke munh chaura kholne par, masalan jamai lete waqt, dard hota hai?"
+      },
+      "supports": [
+        "lateral_pterygoid",
+        "digastric",
+        "geniohyoid"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you open your mouth wide?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_SIDE",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when your jaw moves from side to side while you chew?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ چباتے وقت جبڑا ایک طرف سے دوسری طرف ہلنے پر درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke chabate waqt jabra aik taraf se doosri taraf hilne par dard hota hai?"
+      },
+      "supports": [
+        "medial_pterygoid",
+        "lateral_pterygoid"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you slide your lower jaw from side to side?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_SWALLOW",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you swallow?",
+        "ur": "کیا نگلنے پر درد ہوتا ہے؟",
+        "roman": "Kya nigalne par dard hota hai?"
+      },
+      "supports": [
+        "digastric",
+        "geniohyoid",
+        "mylohyoid",
+        "stylohyoid"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_TONGUE",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you move your tongue while speaking or eating?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ بولتے یا کھاتے وقت زبان ہلانے پر درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke bolte ya khate waqt zaban hilane par dard hota hai?"
+      },
+      "supports": [
+        "mylohyoid"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you press your tongue up against the roof of your mouth?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_RAISE",
+      "order": 11,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you raise your eyebrows, for example when you are surprised?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ بھنویں اوپر اٹھانے پر، مثلاً حیرت کے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke bhanwen upar uthane par, masalan herat ke waqt, dard hota hai?"
+      },
+      "supports": [
+        "frontalis"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you raise your eyebrows?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HJ_FROWN",
+      "order": 12,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you frown, for example when concentrating?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ ماتھے پر بل ڈالنے پر، مثلاً توجہ دیتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke mathe par bal dalne par, masalan tawajjoh dete waqt, dard hota hai?"
+      },
+      "supports": [
+        "corrugator_supercilii"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you frown or scowl?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

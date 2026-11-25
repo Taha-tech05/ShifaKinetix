@@ -1,0 +1,283 @@
+{
+  "label": "draft, awaiting clinician review",
+  "region": "hip",
+  "note": "One idea per question; each stores one structured answer {questionId, type, value, state}. 'Not sure' and 'Skip' are state unknown and never count as 'no'. 'supports' lists the muscles for which a 'yes' is a matching criterion and a 'no' is a non-matching one. English text, supports and source are copied from shared/narrowing_hip.json. Urdu and Roman Urdu are machine-written and need a native speaker's review.",
+  "audit": {
+    "checked": "shared/narrowing_hip.json",
+    "doubleBarrelled": [],
+    "result": "Questions are the ones already in the region file; none was added or split. English text is unchanged."
+  },
+  "questions": [
+    {
+      "questionId": "Q_HP_GROIN",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in the groin or at the front of the hip?",
+        "ur": "کیا درد زیادہ تر ران کی جڑ یا کولہے کے سامنے ہے؟",
+        "roman": "Kya dard zyada tar raan ki jad ya koolhe ke samne hai?"
+      },
+      "supports": [
+        "psoas_major",
+        "iliacus",
+        "pectineus",
+        "rectus_femoris",
+        "sartorius",
+        "adductor_longus"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_INNER",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the inner side of the thigh?",
+        "ur": "کیا درد زیادہ تر ران کی اندرونی طرف ہے؟",
+        "roman": "Kya dard zyada tar raan ki andaruni taraf hai?"
+      },
+      "supports": [
+        "adductor_longus",
+        "adductor_brevis",
+        "adductor_magnus",
+        "pectineus",
+        "gracilis"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_BUTTOCK",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in the buttock?",
+        "ur": "کیا درد زیادہ تر سرین میں ہے؟",
+        "roman": "Kya dard zyada tar surin mein hai?"
+      },
+      "supports": [
+        "gluteus_maximus",
+        "piriformis",
+        "deep_lateral_rotators"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_OUTER",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the outer side of the hip?",
+        "ur": "کیا درد زیادہ تر کولہے کی بیرونی طرف ہے؟",
+        "roman": "Kya dard zyada tar koolhe ki beruni taraf hai?"
+      },
+      "supports": [
+        "gluteus_medius",
+        "gluteus_minimus",
+        "tensor_fasciae_latae"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_KNEE_UP",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your knee up toward your chest?",
+        "ur": "کیا گھٹنے کو سینے کی طرف اوپر اٹھانے پر درد ہوتا ہے؟",
+        "roman": "Kya ghutne ko seene ki taraf upar uthane par dard hota hai?"
+      },
+      "supports": [
+        "psoas_major",
+        "iliacus",
+        "rectus_femoris",
+        "tensor_fasciae_latae",
+        "adductor_longus",
+        "adductor_brevis",
+        "adductor_magnus",
+        "pectineus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_LEG_BACK",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you push your leg backward, as when climbing stairs?",
+        "ur": "کیا ٹانگ کو پیچھے دھکیلنے پر، جیسے سیڑھیاں چڑھتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya taang ko peeche dhakelne par, jaise seedhiyan chadhte waqt, dard hota hai?"
+      },
+      "supports": [
+        "gluteus_maximus",
+        "adductor_magnus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_LEG_OUT",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your leg out to the side?",
+        "ur": "کیا ٹانگ کو ایک طرف اٹھانے پر درد ہوتا ہے؟",
+        "roman": "Kya taang ko aik taraf uthane par dard hota hai?"
+      },
+      "supports": [
+        "gluteus_medius",
+        "gluteus_minimus",
+        "tensor_fasciae_latae"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_SQUEEZE",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you squeeze your knees together against resistance?",
+        "ur": "کیا رکاوٹ کے خلاف گھٹنوں کو آپس میں دبانے پر درد ہوتا ہے؟",
+        "roman": "Kya rukawat ke khilaf ghutnon ko aapas mein dabane par dard hota hai?"
+      },
+      "supports": [
+        "adductor_longus",
+        "adductor_brevis",
+        "adductor_magnus",
+        "pectineus",
+        "gracilis"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_TURN_OUT",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn your leg outward from the hip?",
+        "ur": "کیا ٹانگ کو کولہے سے باہر کی طرف موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya taang ko koolhe se bahar ki taraf morne par dard hota hai?"
+      },
+      "supports": [
+        "piriformis",
+        "deep_lateral_rotators",
+        "psoas_major",
+        "iliacus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_TURN_IN",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you turn your leg inward from the hip?",
+        "ur": "کیا ٹانگ کو کولہے سے اندر کی طرف موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya taang ko koolhe se andar ki taraf morne par dard hota hai?"
+      },
+      "supports": [
+        "pectineus",
+        "gluteus_minimus"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_KICK",
+      "order": 11,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt at the front of the thigh when you straighten your knee hard, as when kicking?",
+        "ur": "کیا گھٹنے کو زور سے سیدھا کرنے پر، جیسے ٹھوکر مارتے وقت، ران کے سامنے درد ہوتا ہے؟",
+        "roman": "Kya ghutne ko zor se seedha karne par, jaise thokar marte waqt, raan ke samne dard hota hai?"
+      },
+      "supports": [
+        "rectus_femoris"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_HP_BIKE",
+      "order": 12,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you lift your leg up and out, as when getting onto a bike?",
+        "ur": "کیا ٹانگ کو اوپر اور باہر اٹھانے پر، جیسے سائیکل پر چڑھتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya taang ko upar aur bahar uthane par, jaise cycle par chadhte waqt, dard hota hai?"
+      },
+      "supports": [
+        "sartorius"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}
