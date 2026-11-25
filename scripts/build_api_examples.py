@@ -44,6 +44,10 @@ def normalise(value: Any, key: str = "") -> Any:
         return {k: normalise(v, k) for k, v in value.items()}
     if isinstance(value, list):
         items = [normalise(v, key) for v in value]
+        if key == "threads" and all(isinstance(i, dict) and "intakeId" in i for i in items):
+            # The server lists newest first, but two threads made in the same second tie on the time and swap places when a second
+            # boundary falls between them: the document would differ from run to run. Listed by intake id here so it never does.
+            items = sorted(items, key=lambda i: i["intakeId"])
         if len(items) > SHORTEN_AFTER:
             return [*items[:2], f"<... {len(items) - 2} more items, shortened in this document>"]
         return items
@@ -144,7 +148,8 @@ def scenario(rec: Recorder, engine) -> None:
     rec.call("The next message after a danger answer (escalates)", "patient", "POST", "/intakes/demo-chat-2/chat", {"text": "it is getting worse"},
              "The gate runs, the thread is escalated, and the reply is the fixed referral text.")
     rec.call("The doctor's thread list", "doctor", "GET", "/doctor/threads",
-             note="Newest first, with the patient's display name (never the email). Page with `?limit=` (1 to 200) and `?offset=`; `total` counts all.")
+             note="Newest first, with the patient's display name (never the email). Page with `?limit=` (1 to 200) and `?offset=`; `total` counts all. "
+                  "(This document lists the threads by intake id so it is the same on every run.)")
     rec.call("One thread: history, why it escalated, the drafts", "doctor", "GET", "/doctor/threads/demo-chat-2")
     rec.call("A fresh AI draft", "doctor", "POST", "/doctor/threads/demo-chat-2/draft", None, "A new version; earlier versions stay.")
     rec.call("Save the doctor's edit", "doctor", "PUT", "/doctor/threads/demo-chat-2/draft",

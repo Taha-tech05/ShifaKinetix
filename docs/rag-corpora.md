@@ -78,7 +78,7 @@ The script reads the archive directly (nothing is unpacked to disk), cuts each a
 - Zaid and the doctor validate the ICD-10 table and the keyword lists. Note that ICD chapter M also includes connective-tissue diseases (lupus, scleroderma, vasculitis, M30-M36) that are not strictly bones or muscles. Taha's list keeps them; the doctor decides if they stay.
 - Taha's full code list (`msk_icd_codes_full_8592.txt`, 8,592 codes) is not copied into the repo. The filter only needs the 76 category titles.
 - Fill the remaining GBD numbers from IHME.
-- Connect the chunks to the pgvector store (next task: region-scoped retrieval with citation checking).
+- Connect the chunks to the pgvector store: **built**, see `docs/rag-pgvector.md` (optional; the keyword index stays the default).
 
 ## Sources
 
@@ -96,7 +96,7 @@ In simple words: when the doctor-side write-up quotes a book, code checks the qu
 - **Attribution travels with the text.** Every passage carries its source credit (StatPearls is CC BY-NC-ND: credit it, quote it word for word, never reword it).
 - **Citations are checked by code.** `check_citations` accepts a citation only if (1) its chunk id was retrieved for that question and (2) its quote appears word for word in that chunk (case, punctuation and spacing ignored; quotes under 4 words prove nothing). An invented id, a paraphrase, or a quote from a chunk that was not retrieved is reported. `check_markers` does the same for `[[chunk-id]]` markers in a write-up.
 - **Local corpus only.** The chunk file is read from the path in `RAG_CHUNKS_PATH` and is never committed. With no file configured, retrieval is simply absent (no error).
-- **BM25 now, pgvector later.** The index is lexical and needs no new dependency. A pgvector store can replace it behind the same `search(query, region, k)` interface once the database and embedding model are chosen.
+- **BM25 by default, pgvector optional.** The keyword index is lexical and needs no new dependency. The pgvector store answers the same `search(query, region, k)` call and is switched on with `RAG_BACKEND=pgvector` (PostgreSQL with the `vector` extension and the optional `fastembed` package): see `docs/rag-pgvector.md`.
 
 Not wired into the write-up yet: connecting retrieval to `writeup.py` is a separate change, because it alters what the doctor sees.
 

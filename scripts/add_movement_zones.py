@@ -145,10 +145,25 @@ def tri(en, ur, roman):
     return {"en": en, "ur": ur, "roman": roman}
 
 
+def sub_region_ids(region):
+    """The sub-region ids of a region's own map (mobile/src/regions/data/regions_<region>.json), the single source for `subRegions`."""
+    path = SHARED.parent / "mobile" / "src" / "regions" / "data" / f"regions_{region}.json"
+    return [s["id"] for s in json.loads(path.read_text(encoding="utf-8"))["subRegions"]]
+
+
 def zone_entry(zone_id, label):
-    """A pain zone with its English label (`label`, read by the server) and the three-language `labels` (read by the phone)."""
+    """A pain zone with its English label (`label`, read by the server) and the three-language `labels` (read by the phone).
+
+    `subRegions` (Z3b): for a zone that is a body area, the ids of the region map's sub-regions it points at. For knee, ankle
+    and lumbar that is the zone id without its region prefix. The chips `spreads`, `elsewhere` and the `slr_*` zones are not
+    body areas and have none (the key is left out). Zone ids never change.
+    """
     ur, roman = ZONE_LABELS[label]
-    return {"id": zone_id, "label": label, "labels": tri(label, ur, roman), "review": LABEL, "source": UNSOURCED}
+    entry = {"id": zone_id, "label": label, "labels": tri(label, ur, roman), "review": LABEL, "source": UNSOURCED}
+    region, _, local = zone_id.partition(".")
+    if local in sub_region_ids(region):
+        entry["subRegions"] = [local]
+    return entry
 
 
 def caution(note):
@@ -167,7 +182,7 @@ def closed_list(region, doc):
     for t in doc.get("nerveTests", []):
         for z in t.get("painZones", []):
             out.setdefault(z["id"], z)
-    return [{"id": z["id"], "label": z["label"], "labels": z["labels"], "review": z["review"], "source": z["source"]} for z in out.values()]
+    return [{k: z[k] for k in ("id", "label", "labels", "review", "source", "subRegions") if k in z} for z in out.values()]
 
 
 def add_movement_text(doc):

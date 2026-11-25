@@ -72,14 +72,21 @@ def knee_table(monkeypatch):
     return table
 
 
+@pytest.fixture
+def no_knee_table(monkeypatch):
+    """The knee has a real table now; these tests need a region without one, so the knee's is taken away for the test."""
+    monkeypatch.delitem(conditions.TABLES, "knee")
+    monkeypatch.delitem(conditions._VALID, "knee")
+
+
 # ---------------------------------------------------------------- the loader
 
-def test_the_shoulder_table_is_unchanged_and_other_regions_have_none_yet():
+def test_the_shoulder_table_is_unchanged_and_every_other_region_has_its_own_provisional_table():
     assert conditions_for("shoulder") is conditions.CONDITIONS and len(conditions.CONDITIONS) >= 6
     assert conditions.load_conditions() == conditions.CONDITIONS and conditions.load_conditions(region="shoulder") == conditions.CONDITIONS
     for region in BANKS:
         if region != "shoulder":
-            assert conditions_for(region) is None, f"{region}: a real table appeared; Zaid's table needs its own review"
+            assert conditions_for(region) is not None and conditions_for(region) is not conditions.CONDITIONS, region
 
 
 @pytest.mark.parametrize("region", ["hand", "", None, 5, ["shoulder"], "Shoulder", " shoulder", "constructor"])
@@ -125,7 +132,7 @@ def test_the_options_of_a_choice_question_come_from_the_regions_bank():
         validate(table, "knee")
 
 
-def test_a_sub_region_feature_needs_the_region_to_declare_its_sub_regions():
+def test_a_sub_region_feature_needs_the_region_to_declare_its_sub_regions(no_knee_table):
     table = synthetic_table()
     table["conditions"][3]["features"].append({"region": "front", "expect": True, "w": 1})
     with pytest.raises(ConditionTableError, match="unknown region"):
@@ -157,7 +164,7 @@ def test_the_old_rules_still_apply_to_every_region():
 
 # ---------------------------------------------------------------- the ranking is per region
 
-def test_a_region_without_a_table_returns_no_differential_and_never_the_shoulders():
+def test_a_region_without_a_table_returns_no_differential_and_never_the_shoulders(no_knee_table):
     assert rank(knee_answers(), [], "knee_left", "knee") == []
     assert rank([], [], None, "nowhere") == []
     assert rank([], [], None, None) == [] and rank([], [], None, 5) == []
@@ -253,7 +260,7 @@ def safe_knee_answers():
     return next(c for c in cases if c["expectedOutput"]["verdict"] == "SAFE")["answers"]
 
 
-def test_without_a_table_a_safe_knee_report_has_no_differential(api, patient, doctor):
+def test_without_a_table_a_safe_knee_report_has_no_differential(api, patient, doctor, no_knee_table):
     sync_knee(api, patient, "k0", safe_knee_answers())
     report = api.get("/intakes/k0/doctor-report", headers=doctor).json()
     assert report["gate"]["verdict"] == "SAFE" and report["downstream"] == "no_condition_table" and report["differential"] == []

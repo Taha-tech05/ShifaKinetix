@@ -231,7 +231,7 @@ Rules: no hard-coded colours, Red only for red-flag/SOS, 44pt targets, accessibi
 Run the relevant tests (mobile `npm test`, server `pytest -q`, `ruff check .`, the parity scripts if you touched a gate) and show `git diff --stat`. Docs worth reading next: `docs/gate-contract.md`, `docs/safety-integration.md`, `docs/server-api.md`, `docs/intake-flow.md`, `docs/team-workflow.md`.
 
 ## 9. Open questions / caveats
-- pgvector is not used (not in requirements); default DB is SQLite, PostgreSQL via `DATABASE_URL`.
+- pgvector is optional: `RAG_BACKEND=pgvector` stores the reference chunks in PostgreSQL (`app/rag/pgvector_store.py`, `docs/rag-pgvector.md`); it needs the extension and the optional `requirements-rag.txt`, so it is not in `requirements.txt`. Default DB is SQLite, PostgreSQL via `DATABASE_URL`; the default retrieval is the keyword index.
 - `dev/narrowingStub.ts` is named a stub but is the live narrowing on the phone; the server's `narrowing.py` is separate (shared data, separate implementations).
 - `docs/team-workflow.md` says PRs go to `develop`; git shows `main`. Confirm which.
 - CI runs mobile jobs on Node 20/22 and the server on Python 3.11.

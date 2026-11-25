@@ -184,7 +184,10 @@
             "roman": "Kamar ka nichla hissa, beech mein"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "low_back_centre"
+          ]
         },
         {
           "id": "lumbar.low_back_side",
@@ -195,7 +198,10 @@
             "roman": "Kamar ka nichla hissa, dardnaak taraf"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "low_back_side"
+          ]
         },
         {
           "id": "lumbar.buttock",
@@ -206,7 +212,10 @@
             "roman": "Kolha"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "buttock"
+          ]
         },
         {
           "id": "lumbar.back_thigh",
@@ -217,7 +226,10 @@
             "roman": "Raan ka pichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "back_thigh"
+          ]
         },
         {
           "id": "lumbar.spreads",
@@ -297,7 +309,10 @@
             "roman": "Kamar ka nichla hissa, beech mein"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "low_back_centre"
+          ]
         },
         {
           "id": "lumbar.low_back_side",
@@ -308,7 +323,10 @@
             "roman": "Kamar ka nichla hissa, dardnaak taraf"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "low_back_side"
+          ]
         },
         {
           "id": "lumbar.buttock",
@@ -319,7 +337,10 @@
             "roman": "Kolha"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "buttock"
+          ]
         },
         {
           "id": "lumbar.outer_hip",
@@ -330,7 +351,10 @@
             "roman": "Kolhay ka bahar wala hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "outer_hip"
+          ]
         },
         {
           "id": "lumbar.spreads",
@@ -412,7 +436,10 @@
             "roman": "Pairoo ya kolhay ka agla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "groin_front_hip"
+          ]
         },
         {
           "id": "lumbar.front_thigh",
@@ -423,7 +450,10 @@
             "roman": "Raan ka agla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "front_thigh"
+          ]
         },
         {
           "id": "lumbar.low_back_side",
@@ -434,7 +464,10 @@
             "roman": "Kamar ka nichla hissa, dardnaak taraf"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "low_back_side"
+          ]
         },
         {
           "id": "lumbar.spreads",
@@ -515,7 +548,10 @@
             "roman": "Kolha"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "buttock"
+          ]
         },
         {
           "id": "lumbar.low_back_centre",
@@ -526,7 +562,10 @@
             "roman": "Kamar ka nichla hissa, beech mein"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "low_back_centre"
+          ]
         },
         {
           "id": "lumbar.back_thigh",
@@ -537,7 +576,10 @@
             "roman": "Raan ka pichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "back_thigh"
+          ]
         },
         {
           "id": "lumbar.spreads",
@@ -616,7 +658,10 @@
             "roman": "Kolhay ka bahar wala hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "outer_hip"
+          ]
         },
         {
           "id": "lumbar.buttock",
@@ -627,7 +672,10 @@
             "roman": "Kolha"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "buttock"
+          ]
         },
         {
           "id": "lumbar.low_back_side",
@@ -638,7 +686,10 @@
             "roman": "Kamar ka nichla hissa, dardnaak taraf"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "low_back_side"
+          ]
         },
         {
           "id": "lumbar.spreads",
@@ -716,7 +767,10 @@
             "roman": "Kolha"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "buttock"
+          ]
         },
         {
           "id": "lumbar.groin_front_hip",
@@ -727,7 +781,10 @@
             "roman": "Pairoo ya kolhay ka agla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "groin_front_hip"
+          ]
         },
         {
           "id": "lumbar.back_thigh",
@@ -738,7 +795,10 @@
             "roman": "Raan ka pichla hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "back_thigh"
+          ]
         },
         {
           "id": "lumbar.outer_hip",
@@ -749,7 +809,10 @@
             "roman": "Kolhay ka bahar wala hissa"
           },
           "review": "draft, awaiting clinician review",
-          "source": "unsourced, doctor to confirm"
+          "source": "unsourced, doctor to confirm",
+          "subRegions": [
+            "outer_hip"
+          ]
         },
         {
           "id": "lumbar.spreads",
