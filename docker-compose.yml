@@ -1,0 +1,29 @@
+# Local PostgreSQL with the pgvector extension: for the RAG vector store (docs/rag-pgvector.md) and for running the server on
+# PostgreSQL instead of SQLite. Demo only, not for real patients.
+#
+#   docker compose up -d db        start it (the first run downloads the image)
+#   docker compose down            stop it (the data stays in the volume)
+#   docker compose down -v         stop it AND delete the data
+#
+# It listens on port 5433 (not 5432) so it cannot clash with another PostgreSQL on this computer, for example one inside WSL.
+# The password below is a throw-away local default: the port is bound to this computer only. Never reuse it anywhere else.
+# The vector store will hold StatPearls (CC BY-NC-ND) and textbook text: keep this database private, never dump or share it.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: shifakinetix
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - shifa-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shifakinetix"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  shifa-pgdata:

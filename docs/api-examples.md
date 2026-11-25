@@ -918,7 +918,7 @@ Response (200):
 
 `GET /doctor/threads`: allowed for **doctor**.
 
-Newest first, with the patient's display name (never the email). Page with `?limit=` (1 to 200) and `?offset=`; `total` counts all.
+Newest first, with the patient's display name (never the email). Page with `?limit=` (1 to 200) and `?offset=`; `total` counts all. (This document lists the threads by intake id so it is the same on every run.)
 
 Response (200):
 
