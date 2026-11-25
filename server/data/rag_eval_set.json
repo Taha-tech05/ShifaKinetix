@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "label": "draft, awaiting clinician review",
+  "note": "A retrieval test set, NOT clinical content: each question is paired with words that should appear in the TITLE of a passage about that topic (StatPearls titles are 'Condition -- Section'). It measures whether the search finds the right chapter. The 'condition name' questions are exactly what the server searches today (the condition's name, see app/evidence.py _query); the 'symptom wording' questions are a starter set written by Saud's assistant for Zaid to review and extend. No clinician has reviewed the expected words. Demo only.",
+  "region": "shoulder",
+  "queries": [
+    {"id": "name_cardiac_referral", "origin": "condition name (server query)", "query": "Possible referred pain from the heart", "expectTitleAny": ["myocardial", "angina", "coronary", "cardiac"]},
+    {"id": "name_septic_arthritis", "origin": "condition name (server query)", "query": "Possible joint infection", "expectTitleAny": ["septic arthritis", "infection", "osteomyelitis"]},
+    {"id": "name_fracture_or_dislocation", "origin": "condition name (server query)", "query": "Possible fracture or dislocation", "expectTitleAny": ["dislocation", "fracture"]},
+    {"id": "name_rotator_cuff_related_pain", "origin": "condition name (server query)", "query": "Rotator cuff related shoulder pain", "expectTitleAny": ["rotator cuff"]},
+    {"id": "name_subacromial_impingement", "origin": "condition name (server query)", "query": "Subacromial impingement", "expectTitleAny": ["impingement"]},
+    {"id": "name_frozen_shoulder", "origin": "condition name (server query)", "query": "Frozen shoulder (adhesive capsulitis)", "expectTitleAny": ["frozen shoulder", "adhesive capsulitis"]},
+    {"id": "name_ac_joint", "origin": "condition name (server query)", "query": "Acromioclavicular (AC) joint problem", "expectTitleAny": ["acromioclavicular"]},
+    {"id": "name_neck_nerve_referral", "origin": "condition name (server query)", "query": "Possible referred pain from a neck nerve", "expectTitleAny": ["radiculopathy", "cervical"]},
+
+    {"id": "sym_painful_arc", "origin": "symptom wording (starter, for Zaid to review)", "query": "painful arc between seventy and one hundred twenty degrees with overhead lifting", "expectTitleAny": ["impingement"]},
+    {"id": "sym_overhead_reach", "origin": "symptom wording (starter, for Zaid to review)", "query": "pain lifting the arm overhead and reaching behind the back", "expectTitleAny": ["impingement", "rotator cuff"]},
+    {"id": "sym_weak_lift_night", "origin": "symptom wording (starter, for Zaid to review)", "query": "weakness lifting the arm and an ache at night when lying on the shoulder", "expectTitleAny": ["rotator cuff"]},
+    {"id": "sym_stiff_every_direction", "origin": "symptom wording (starter, for Zaid to review)", "query": "stiff shoulder that has lost movement in every direction", "expectTitleAny": ["frozen shoulder", "adhesive capsulitis"]},
+    {"id": "sym_cannot_rotate_out", "origin": "symptom wording (starter, for Zaid to review)", "query": "cannot rotate the arm outward and the stiffness is slowly getting worse", "expectTitleAny": ["frozen shoulder", "adhesive capsulitis"]},
+    {"id": "sym_out_of_place", "origin": "symptom wording (starter, for Zaid to review)", "query": "the arm looks out of place after a fall", "expectTitleAny": ["dislocation"]},
+    {"id": "sym_fall_on_point", "origin": "symptom wording (starter, for Zaid to review)", "query": "fall onto the point of the shoulder with a bump on top of the shoulder", "expectTitleAny": ["acromioclavicular"]},
+    {"id": "sym_top_of_shoulder", "origin": "symptom wording (starter, for Zaid to review)", "query": "pain at the top of the shoulder where the collarbone meets the shoulder blade", "expectTitleAny": ["acromioclavicular"]},
+    {"id": "sym_neck_arm_tingling", "origin": "symptom wording (starter, for Zaid to review)", "query": "numbness and tingling down the arm together with neck pain", "expectTitleAny": ["radiculopathy", "cervical"]},
+    {"id": "sym_hot_swollen_joint", "origin": "symptom wording (starter, for Zaid to review)", "query": "hot swollen painful shoulder joint with a fever", "expectTitleAny": ["septic arthritis", "infection"]},
+    {"id": "sym_chest_to_arm", "origin": "symptom wording (starter, for Zaid to review)", "query": "chest pain spreading to the left arm and shoulder", "expectTitleAny": ["myocardial", "angina", "coronary", "cardiac"]},
+    {"id": "sym_broken_collarbone", "origin": "symptom wording (starter, for Zaid to review)", "query": "broken collarbone after a fall", "expectTitleAny": ["clavicle", "clavicular", "fracture"]}
+  ]
+}
