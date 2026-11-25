@@ -440,7 +440,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### S7. Housekeeping: #10, reviews, docs
 
-- **Status: OPEN.** PR #10 is still open (re-checked 2026-11-24) and needs a reviewer who is not its author. Also still to do: review Z1 and Z3 as a different member, and record who reviewed #21. These need a person, not code.
+- **Status: OPEN (people, not code).** PR #10 is merged (the `/docs` Bearer fix). Still to do: review Z1 and Z3 as a different member, and record who reviewed #21.
 
 - **Priority:** CAN SLIP, except the reviews. **Blocked by:** nothing.
 - [ ] Merge PR #10 (Bearer security scheme for `/docs`), the only open PR when this was written.
@@ -450,12 +450,12 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### S8. Gate wiring leftovers (`docs/review/region-wiring-change-request.md`)
 
-- **Status: DONE except item B.** Items 1 to 9 and A were already done on `develop` (PRs #49, #52, #55: a bank per region in both evaluators, an unregistered region fails closed, the flow, adapter, storage cache and session gate take a region). Item C is settled: `SafetySession.start` refuses a new intake with no chosen, enabled region. **PR #64 (merged)** added the rest: per-question help text is the shoulder's only (`helpFor(region, id)`), the shoulder-only "unable" follow-up applies to the shoulder only, and `latestResumableIntake()` skips an intake of a region that is not enabled so it cannot hide an older shoulder intake.
-- **Open: item B.** In `gate/safetySession.ts` `readContext`, accept a `subRegionId` for an enabled region only if it is in that region's map (`mapOf(key).subRegions` in `mobile/src/regions/maps.ts`). It was waiting for PR #63, which is merged, so **it is unblocked**. Owner: Saud.
+- **Status: DONE.** Item B was the last open item and is merged (PR #69: a saved intake resumes only if its sub-region is in its own region's map, `isKnownSubRegion` in `gate/region.ts`, for all 13 regions). Items 1 to 9 and A were already done on `develop` (PRs #49, #52, #55: a bank per region in both evaluators, an unregistered region fails closed, the flow, adapter, storage cache and session gate take a region). Item C is settled: `SafetySession.start` refuses a new intake with no chosen, enabled region. **PR #64 (merged)** added the rest: per-question help text is the shoulder's only (`helpFor(region, id)`), the shoulder-only "unable" follow-up applies to the shoulder only, and `latestResumableIntake()` skips an intake of a region that is not enabled so it cannot hide an older shoulder intake.
 - **Do not enable a region** until its callers, the doctor's review of its bank, its own geometry, movements and zones are all done (see the request).
 
 ### S9. Roles and invite-code registration (the server part of T7)
 
+- **Status: PR OPEN** (#78, not merged). `readable_intake` is now an allow-list (patient own, doctor any, every other role `403 ROLE_NOT_ALLOWED` before the lookup); the `physiotherapist` role (no access to anything yet); `POST /auth/register` with an optional `inviteCode` (`DOCTOR_INVITE_CODE`, `PHYSIO_INVITE_CODE`, constant-time compare, one plain `403 INVITE_CODE_INVALID`, 5 wrong codes lock code sign-up for 15 minutes, the code is never logged or stored); `create-physio` on the command line; docs and examples. A test walks every route of the app and checks a physiotherapist is refused on all 17 that need a role. Open for later: what a physiotherapist may see or do (the doctor and Zaid), and whether one code should be limited to a number of accounts.
 - **Priority:** DEMO-CRITICAL (T7 waits on it). **Blocked by:** nothing. **Unblocks:** T7 (PR 2 and 3), T8.
 - **Why.** The server knows two roles (`store.ROLES = ("patient", "doctor")`, `store.py:43`). Taha's T7 gives patient, doctor and physiotherapist one login and a register screen. **Taha does not edit the server**, so this is a request to Saud. Agreed with Taha on 2026-11-25: patients sign up freely; a doctor or physiotherapist needs a secret invite code; the code (not the app) decides the role.
 - **What to build.**
@@ -510,7 +510,7 @@ FORMAT AND SERVER REGION CHAIN        Z1 (formats v3) --> S1 (region on intake, 
                                                                                          \--> T3 (wire each region end to end)
 DIFFERENTIAL CHAIN (longest)          Z2 (doctor) + Z4 (condition tables) ---+
                                       S2 (ranking and loader per region) ----+--> T9 (doctor report shows differential)
-PHONE CHAIN                           T1 (done) --> T2 (done) --> T3 (needs Z5 and Saud's item B) ; T2 + Z3 (done) --> T4 (done) --> T5 (Z3b done) ; T6 (done) ; S9 --> T7 --> T8 (S3, S4 done)
+PHONE CHAIN                           T1 (done) --> T2 (done) --> T3 (Z5 for knee, ankle and lumbar is merged; item B is done) ; T2 + Z3 (done) --> T4 (done) --> T5 (Z3b done) ; T6 (done) ; S9 (PR #78 open) --> T7 --> T8 (S3, S4 done)
 LATER                                 Z2 --> S6 --> Z7 (universal block)  |  S1 + Z8 --> S4 (chat and matcher per region)
 ```
 
@@ -518,7 +518,7 @@ LATER                                 Z2 --> S6 --> Z7 (universal block)  |  S1 
 - **Z4 order:** **FIRST knee, ankle, lumbar** (they have movements and zones). The other nine regions later.
 - **Parallel from day one:** Z1, Z2, Z3 (text fields), S2 code, S3 samples, T1, T7.
 - **Do not wait:** S2 is merged, so Z4 tables can be validated as soon as they are written.
-- **Free for Saud right now:** S9 (T7 waits on it) and the gate wiring item B. **Free for Taha right now:** T7 PRs 3 and 4 (phone side), then T8. T4 and T6 are done. **Free for Zaid right now:** the doctor session (Z2).
+- **Free for Saud right now:** nothing is waiting on Saud except the review of PR #78 (S9) by someone else; S6 waits for the doctor's flags (Z2) and Zaid. **Free for Taha right now:** T7 PRs 3 and 4 (phone side), then T8. T4 and T6 are done. **Free for Zaid right now:** the doctor session (Z2).
 
 ## 6. Doctor decisions package (one session)
 
@@ -596,7 +596,8 @@ Tick in the PR that does the work. Dates are placeholders (DEMO_FREEZE, CONTENT_
 - [ ] T7 merged (Taha)
 - [x] S3 sample payloads merged (Saud), and its extras (#66)
 - [x] S4 a phrase hit is not an answer; detector and matcher per region merged (Saud; #62)
-- [x] Gate wiring leftovers merged (Saud; #64). Open: item B
+- [x] Gate wiring leftovers merged (Saud; #64 and #69, item B included)
+- [ ] S9 roles and invite-code sign-up merged (Saud; PR #78 open; T7 waits on it)
 
 **Week 2**
 - [ ] Z4 knee, ankle, lumbar condition tables merged (Zaid; reviewed by Saud) and checked by the doctor
