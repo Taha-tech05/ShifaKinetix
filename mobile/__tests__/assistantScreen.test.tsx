@@ -1,0 +1,100 @@
+import { act, create } from 'react-test-renderer';
+import type { ReactTestInstance } from 'react-test-renderer';
+import { AssistantChat } from '../src/care/AssistantChat';
+import { REGIONS } from '../src/regions/registry';
+import { ApiClient } from '../src/storage/apiClient';
+import { CHAT_ESCALATED, CHAT_PAGE, CHAT_REPLY, json } from './fixtures/careExamples';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+let tree: ReturnType<typeof create>;
+const dump = () => JSON.stringify(tree.toJSON());
+const client = (fn: jest.Mock) => new ApiClient('https://demo.example', 'tok', fn as unknown as typeof fetch, false, 200);
+const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+async function render(f: jest.Mock | null, regionId: string | null = 'shoulder_right', intakeId: string | null = 'demo-1') {
+  await act(async () => { tree = create(<AssistantChat api={f ? client(f) : null} intakeId={intakeId} regionId={regionId} />); });
+  await flush();
+}
+async function type(value: string) {
+  const input = tree.root.findByProps({ accessibilityLabel: 'Your message' }) as ReactTestInstance;
+  await act(async () => { input.props.onChangeText(value); });
+}
+const textOf = (n: ReactTestInstance): string => n.children.map((c) => (typeof c === 'string' ? c : textOf(c))).join('');
+const press = async (label: string) => {
+  const b = tree.root.findAll((n) => typeof n.props.onPress === 'function' && textOf(n).includes(label))[0];
+  await act(async () => { b.props.onPress(); });
+  await flush();
+};
+
+const route = (chat: unknown, history: unknown = CHAT_PAGE) => jest.fn(async (url: string, init?: RequestInit) =>
+  (init?.method === 'POST' ? json(chat) : json(history)));
+
+test('disconnected shows not-connected and makes no calls', async () => {
+  const f = jest.fn();
+  await render(null);
+  expect(dump()).toContain('Not connected to the server. Sign in to use the assistant.');
+  expect(f).not.toHaveBeenCalled();
+});
+
+test('a region that is not enabled shows not-available and makes no calls', async () => {
+  const f = route(CHAT_REPLY);
+  await render(f, 'knee_left');
+  expect(dump()).toContain('not available for this area yet');
+  expect(f).not.toHaveBeenCalled();
+});
+
+test('a normal reply for a non-shoulder region once enabled (region-agnostic) shows the AI label', async () => {
+  REGIONS.knee.enabled = true;
+  try {
+    const f = route({ ...CHAT_REPLY, reply: { text: 'Knee question from the server.', kind: 'message' } });
+    await render(f, 'knee_left');
+    await type('my knee hurts');
+    await press('Send');
+    const posts = f.mock.calls.filter((c) => (c[1] as RequestInit | undefined)?.method === 'POST');
+    expect(posts).toHaveLength(1);
+    expect(dump()).toContain('Knee question from the server.');
+    expect(dump()).toContain('AI-generated, not a diagnosis');
+  } finally { REGIONS.knee.enabled = false; }
+});
+
+test('server 409 REGION_NOT_ENABLED shows a plain note, hides the composer and does not retry', async () => {
+  REGIONS.knee.enabled = true;
+  try {
+    const f = jest.fn(async () => json({ detail: { code: 'REGION_NOT_ENABLED' } }, 409));
+    await render(f, 'knee_left');
+    expect(dump()).toContain('not available for this area yet');
+    expect(dump()).not.toContain('Your message');
+    await flush(); await flush();
+    expect(f).toHaveBeenCalledTimes(1);
+  } finally { REGIONS.knee.enabled = false; }
+});
+
+test('an escalated reply shows only the fixed urgent message and no AI text', async () => {
+  const f = route(CHAT_ESCALATED);
+  await render(f);
+  await type('it is getting worse');
+  await press('Send');
+  const out = dump();
+  expect(out).toContain('Please see a doctor now');
+  expect(out).toContain('Connect to a doctor');
+  expect(out).toContain('1122');
+  expect(out).not.toContain('Please talk to a doctor about your shoulder'); // the AI/server sentence is not shown
+  expect(out).not.toContain('AI-generated');
+  expect(out).not.toContain('it is getting worse');
+});
+
+test('history that is already escalated shows only the urgent message', async () => {
+  const f = route(CHAT_REPLY, { ...CHAT_PAGE, status: 'escalated' });
+  await render(f);
+  expect(dump()).toContain('Please see a doctor now');
+  expect(dump()).not.toContain('Do you have chest pressure');
+});
+
+test('a reply carrying a ranking field is rejected and nothing from it is shown', async () => {
+  const f = route({ ...CHAT_REPLY, differential: [{ condition: 'Rotator cuff tear' }] });
+  await render(f);
+  await type('hello');
+  await press('Send');
+  expect(dump()).not.toContain('Rotator cuff');
+  expect(dump()).toContain('not in the expected form');
+});
