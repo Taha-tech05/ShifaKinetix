@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 ## 1. Project
-- Musculoskeletal (MSK) triage app, covering all muscles gradually (shoulder is the current region). Mobile: Expo/React Native + SQLite on the phone. Server: FastAPI + PostgreSQL/pgvector (TODO: confirm pgvector; not in `server/requirements.txt`, local default is SQLite).
+- Musculoskeletal (MSK) triage app for ALL muscle regions (13 regions have safety banks; the region registry `mobile/src/regions/registry.ts` has one `enabled` flag per region, today only the shoulder, and no feature may be hard-wired to one region). Mobile: Expo/React Native + SQLite on the phone. Server: FastAPI; SQLite locally, PostgreSQL in CI. An OPTIONAL pgvector store for the doctor-report reference text exists (`RAG_BACKEND=pgvector`, `server/requirements-rag.txt`, `docs/rag-pgvector.md`); the keyword index stays the default.
+- Three account roles, decided ONLY by the server (`/auth/me`): patient, doctor, physiotherapist (physiotherapist is "in development": no data access). The app never sends or trusts a role. Current task status and who does what: `docs/pending.md`.
 - University FYP demo. NOT for real patients. Not a medical device.
 - Team of three: Person A (safety, questions, offline, tests), Person B (3D, animation, camera, mobile shell), Person C (reasoning, agent, backend).
 
@@ -17,10 +18,12 @@
 | `server/app/audit.py` (+ audit triggers in `db.py`) | Append-only audit log | C — **FROZEN core** |
 | `mobile/src/gate/`, `flow/`, `questions/`, `storage/` | Safety flow, intake, offline SQLite | A |
 | `mobile/src/regions/` (registry, geometry, maps, labels, `data/`) | Region registry, region maps and geometry, region labels, pick logic | B (Taha) owns the code, geometry and maps; A (Zaid) reviews the content (sub-region ids, zone ids). Enabling a region also needs Saud's gate wiring: see `docs/review/region-wiring-change-request.md` |
-| `mobile/src/narrowing/`, `reports/` | Narrowing, doctor report | A (TODO: confirm) |
+| `mobile/src/narrowing/`, `reports/` | Narrowing, doctor report (T9: the screen shows the server's ranked differential per region, in the server's order) | A (narrowing); B (doctor report screen) |
 | `mobile/src/components/body3d/`, `movement/`, `data/`, `assets/models/` | 3D body, movement/rig | B |
 | `mobile/src/app/`, `ui/`, `theme/`, `components/`, `i18n/`, `store/` | Expo Router shell, UI, theme, Urdu | B |
-| `mobile/src/server/` | Upload/connection to API | B + C (TODO: confirm) |
+| `mobile/src/server/`, `storage/apiClient.ts`, `storage/authApi.ts`, `storage/roles.ts` | Server connection (in memory, token never stored), real email/password sign-in, role guards (`roleAccess.ts`, `RoleGate.tsx`), upload | B (Taha); C reviews the server contract |
+| `mobile/src/care/`, `chat/live/writeIn*` | Patient AI chat, patient thread, write-in matcher client (a match is never an answer until the patient confirms) | B |
+| `mobile/src/doctor/`, `app/doctor/`, `app/physio/` | Doctor thread list and detail, doctor and physiotherapist dashboards | B |
 | `server/app/` (`agent.py`, `ranking.py`, `writeup.py`, `text_filter.py`, `llm.py`, `api.py`) | Reasoning, agent, ranking, patient-text filter, API | C |
 | `server/data/conditions_shoulder.json` | Condition features | C |
 | `server/tests/`, `mobile/__tests__/`, `__storage_tests__/`, `__integration_tests__/` | Tests | A (server tests: C) |
@@ -41,6 +44,9 @@
 - Code ranks; the LLM only writes up the ranked list and may never reorder, add or remove. Patient-facing LLM text goes through the filter that blocks drug names, doses and definite diagnoses (`server/app/text_filter.py`).
 - Movement steps always show "Move only as far as comfortable. Stop if pain is sharp or severe." Camera angle unclear -> "unknown" + "step back".
 - AI content is always labelled "AI-generated, not a diagnosis".
+- Roles: the SERVER decides who is a patient, doctor or physiotherapist. Registration never reads a role; a doctor or physiotherapist needs a server-side invite code. Every doctor or physiotherapist screen renders nothing and requests nothing until the server confirms the role (`RoleGate`, `useRoleApi`).
+- A typed write-in is only a proposal: it becomes an answer only after the patient confirms; otherwise it is `unknown` (value null), never false. Free text on red-flag questions stays behind the dev flag until the doctor decides.
+- A patient's typed words go only to `POST /answers/match` or the chat route; never logged, never in an error message.
 
 ## 4. Content rules
 - Every question, rule and condition feature carries its source and the label "draft, awaiting clinician review" (enforced by `server/tests/test_rules_have_sources.py`).
@@ -49,7 +55,8 @@
 - DDXPlus is evaluation only. No scraping Physiopedia. No real patient data. Keep the "Demo only" banner.
 
 ## 5. Data formats (`shared/formats.md`)
-- Answer: `{questionId, type, value, state: "answered" | "unknown"}` (v1 adds optional `clarificationAttempted`).
+- Answer: `{questionId, type, value, state: "answered" | "unknown"}` (v1 adds optional `clarificationAttempted`; schemaVersion 3 adds optional `source` and `rawText`, which never change a gate decision and `rawText` never leaves the phone).
+- Sync events carry an optional `region` (registry key; absent means the shoulder). Every non-shoulder event must send it; the server fixes the region on an intake's first event (`409 REGION_MISMATCH`, `422 REGION_UNSUPPORTED`).
 - Gate output: `{verdict: "RED_FLAG" | "SAFE" | "CLARIFY", firedRules: [{ruleId, matchedAnswers, source, reason}]}`.
 - Movement result: `{movementId, painful, weak, unableToDo, measuredAngle (number|null), state}`.
 - Narrowing output: `{candidates: [{muscleId, confidence, reason}], cluster: bool}`.
@@ -72,7 +79,8 @@
 - Support Urdu RTL (`mobile/src/i18n/`), accessibility labels, 44pt targets, reduced motion.
 
 ## 8. Workflow
-- Own branch (`feature/<person>-<task>`), small commits (`feat:`/`fix:`/`test:`/`docs:`/`ci:`/`chore:`), PR reviewed by someone else, CI must pass (`mobile`, `server`, `gate-parity`). Merge commits/rebase, no squash. See `docs/team-workflow.md`.
+- Own branch (`feature/<person>-<task>`), small commits (`feat:`/`fix:`/`test:`/`docs:`/`ci:`/`chore:`), PR into `develop` reviewed by a DIFFERENT member who reads the content (green CI is not a review), CI must pass (`mobile`, `offline-storage`, `server`, `server-postgres`, `gate-parity`). Merge commits, keep branches, no squash. See `docs/team-workflow.md`.
+- Gate-folder, evaluator and answer-model changes need Zaid AND Saud in the PR. Stacked PRs (one built on another) say so in the PR text and merge in order.
 - Gate rule changes (`shared/gate_rules.json`) need approval from both A and C.
 - Before finishing any task: run the relevant tests below and show `git diff --stat`.
 - If unsure about a medical or safety question, ask the user.
@@ -101,11 +109,9 @@ Cross-checks (repo root, after `npm ci` and server install):
 - `python -m pytest -q scripts/review_pr8_boundaries.py`
 
 ## Could not determine from the repo
-- Whether pgvector is actually used (not in requirements; default DB is SQLite).
-- Exact owners for `shared/` non-gate JSON, `mobile/src/server/`, `mobile/src/narrowing|reports`, and CI files.
+- Exact owners for `shared/` non-gate JSON and CI files.
 - Mobile build/release command (EAS profile names).
 - Lint command for Python beyond `ruff check .` config (no ruff config file found).
-- `docs/team-workflow.md` says PRs go into `develop`; git status shows `main` as the PR base. Confirm which applies.
 
 ## Mobile Testing Rules
 - NEVER use `adb shell screencap` unless explicitly asked to inspect visual CSS/layout bugs.
