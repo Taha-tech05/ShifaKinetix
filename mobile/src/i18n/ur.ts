@@ -72,6 +72,7 @@ export const ur: Translations = {
     continue: 'جاری رکھیں',
     forgot: 'پاس ورڈ بھول گیا',
   },
+  register: {},          // T7 PR 3 (login and register screens) owns this block
   consent: {
     title: 'آپ کی رضامندی',
     subtitle: 'تین باتیں جاننا ضروری ہیں',
@@ -88,6 +89,7 @@ export const ur: Translations = {
     exercises: 'مشقیں',
     profile: 'پروفائل',
   },
+  dashboards: {},        // T7 PR 4 (role dashboards) owns this block
   home: {
     goodMorning: 'صبح بخیر',
     hello: 'السلام علیکم، {{name}}',
@@ -420,6 +422,7 @@ export const ur: Translations = {
     progress: 'پیش رفت',
     unreviewed: 'ترجمہ مقامی زبان دان کے جائزے کا منتظر',
   },
+  care: {},              // T8 patient side (server chat, thread, write-in matcher) owns this block
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'کندھے' },
   regionReview: { notice: 'مسودہ، معالج کے جائزے کا منتظر' },
@@ -430,5 +433,6 @@ export const ur: Translations = {
     doctorUnavailable: 'ڈاکٹر سے بات کریں: اس ڈیمو میں دستیاب نہیں',
     change: 'کوئی اور حصہ چنیں',
   },
+  doctorThreads: {},     // T8 doctor side (thread list and thread detail) owns this block
   placeholder: { title: 'مکمل پروجیکٹ' },
 };

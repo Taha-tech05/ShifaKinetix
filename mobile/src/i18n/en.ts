@@ -70,6 +70,7 @@ export const en = {
     continue: 'Continue',
     forgot: 'Forgot my password',
   },
+  register: {},          // T7 PR 3 (login and register screens) owns this block
   consent: {
     title: 'Your consent',
     subtitle: 'Three things to know',
@@ -86,6 +87,7 @@ export const en = {
     exercises: 'Exercises',
     profile: 'Profile',
   },
+  dashboards: {},        // T7 PR 4 (role dashboards) owns this block
   home: {
     goodMorning: 'Good morning',
     hello: 'Assalam o Alaikum, {{name}}',
@@ -418,6 +420,7 @@ export const en = {
     progress: 'Progress',
     unreviewed: 'Translation awaiting native review',
   },
+  care: {},              // T8 patient side (server chat, thread, write-in matcher) owns this block
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'the shoulder' },
   regionReview: { notice: 'Draft, awaiting clinician review' },
@@ -428,6 +431,7 @@ export const en = {
     doctorUnavailable: 'Talk to a doctor: not available in this demo',
     change: 'Choose another area',
   },
+  doctorThreads: {},     // T8 doctor side (thread list and thread detail) owns this block
   placeholder: { title: 'Full project' },
 };
 

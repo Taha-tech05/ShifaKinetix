@@ -75,12 +75,14 @@ export class ApiClient {
       if (!v || v.status !== 'ok') throw new Error('No ShifaKinetix server answered at this address.');
     } finally { clearTimeout(timer); }
   }
-  private async json(path: string, body?: unknown): Promise<unknown> {
+  /** Any authenticated call (GET, POST or PUT) with the same address, deadline, redirect and error rules as the rest. Callers validate what comes back. */
+  call(method: 'GET' | 'POST' | 'PUT', path: string, body?: unknown): Promise<unknown> { return this.json(path, body, method); }
+  private async json(path: string, body?: unknown, method?: 'GET' | 'POST' | 'PUT'): Promise<unknown> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), this.timeoutMs);
     try {
       const response = await this.request(`${this.baseUrl}${path}`, {
-        method: body === undefined ? 'GET' : 'POST', redirect: 'error', signal: controller.signal,
+        method: method ?? (body === undefined ? 'GET' : 'POST'), redirect: 'error', signal: controller.signal,
         headers: { Authorization: `Bearer ${this.token.trim()}`, 'Content-Type': 'application/json' },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       });
