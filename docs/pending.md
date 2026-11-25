@@ -24,7 +24,7 @@ CONTENT_DUE: ____-__-__ (Taha fills in)
   **Since the first version of this file:** the formats are at schemaVersion 3 (Z1), the server judges each intake under its own region's bank
   (S1), the ranking and conditions loader work per region (S2, no table except the shoulder's yet), the mock model mode and API examples exist (S3),
   the phrase lists are 221 phrases with a labelled set (Z8), the phone has a region registry with a draft line and a fail-closed chat guard (T1),
-  and all 13 regions have a map, geometry and labels for both bodies (T2). Still open: the condition tables (Z4, drafted for all regions, provisional, PR #73 open), the phone banks (Z5), the
+  and all 13 regions have a map, geometry and labels for both bodies (T2). Still open: the condition tables (Z4: drafted for all regions, provisional, merged in #73), the phone banks (Z5), the
   `subRegions` on the zones (Z3b), the one open gate-wiring item (B: the sub-region check in `gate/safetySession.ts`, Saud; PR #63 is merged, so it is unblocked; items 1 to 9 and A are done, see `docs/review/region-wiring-change-request.md`), and T3 to T9.
 - **Goal.** Every region works from pinpointing to the doctor's report and differential, and the doctor verifies the content
   afterwards. A region stays disabled for release until its whole column is done and the doctor has reviewed it.
