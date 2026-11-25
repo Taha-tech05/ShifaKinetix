@@ -210,6 +210,8 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z5. Mode A discriminator banks and structure banks for the phone (per region)
 
+- **Status: DONE for knee, ankle and lumbar** (Zaid, PR #72 open). `shared/narrowing_bank_<region>.json` (the region's questions, en/ur/roman text and a `why`) and `shared/structure_type_bank_<region>.json` (7 questions for knee and ankle, 5 for lumbar; weights copied from the shoulder table and marked "software policy, doctor to confirm"), built by `scripts/build_region_banks.py`, checked by `server/tests/test_region_banks.py`. Urdu and Roman Urdu are machine-written and not reviewed. The other nine regions are not done. Taha's T3 can now read these files. The phone code still reads only the shoulder files.
+
 - **Priority:** DEMO-CRITICAL for knee, ankle, lumbar; CAN SLIP for the nine others. **Blocked by:** nothing now: T2 is done, so the structure ids exist (`mobile/src/regions/data/regions_<region>.json`). **Unblocks:** T3.
 - **What and why.** The phone's narrowing questions come from `shared/narrowing_bank_shoulder.json` (`mobile/src/narrowing/bank.ts` line 7) and its
   structure-type questions from `shared/structure_type_bank_shoulder.json` (`mobile/src/narrowing/structureBank.ts`, line **unverified**). Neither
