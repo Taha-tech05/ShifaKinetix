@@ -261,7 +261,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 - **Priority:** CAN SLIP. **Blocked by:** Z1 for the answer fields. **Unblocks:** T8 (matcher), T10.
 - **Files.** `shared/red_flag_phrases.json`, `shared/match_instruction_patterns.json`, `shared/match_labelled_set.example.json`, `shared/blocked_wording_ur.json` (all exist).
-- **Device record.** `docs/device-test-record.md` is on `develop` and defines D1 to D34, all "Pending" until run on a phone. D1 to D22 are the shoulder flow (D14 to D22 were found on the earlier branch and kept); D23 to D34 were added on 2026-11-25 for the region scope, language, movement safety note, and the patient and doctor views. A table at the end lists the rows to add when T3, T5, T7, T8 and T9 merge.
+- **Device record.** `docs/device-test-record.md` is on `develop` and defines D1 to D34, all "Pending" until run on a phone (PR #80 open). D1 to D22 are the shoulder flow (D14 to D22 were found on the earlier branch and kept); D23 to D34 were added on 2026-11-25 for the region scope, language, movement safety note, and the patient and doctor views. A table at the end lists the rows to add when T3, T5, T7, T8 and T9 merge.
 - **Acceptance:**
   - [ ] A labelled set of written-in phrases in English, Urdu and Roman Urdu, danger phrases first; the dangerous-error target is zero.
   - [ ] Phrase lists per region question bank (needed by S4) and marked for native review.
