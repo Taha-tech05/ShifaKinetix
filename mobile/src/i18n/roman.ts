@@ -72,6 +72,7 @@ export const roman: Translations = {
     continue: 'Jaari rakhein',
     forgot: 'Password bhool gaya',
   },
+  register: {},          // T7 PR 3 (login and register screens) owns this block
   consent: {
     title: 'Aap ki razamandi',
     subtitle: 'Teen baatein jaanna zaroori hain',
@@ -88,6 +89,7 @@ export const roman: Translations = {
     exercises: 'Mashqein',
     profile: 'Profile',
   },
+  dashboards: {},        // T7 PR 4 (role dashboards) owns this block
   home: {
     goodMorning: 'Subah bakhair',
     hello: 'Assalam o Alaikum, {{name}}',
@@ -420,6 +422,7 @@ export const roman: Translations = {
     progress: 'Pesh-raft',
     unreviewed: 'Tarjuma muqami zaban-dan ke jaiza ka muntazir',
   },
+  care: {},              // T8 patient side (server chat, thread, write-in matcher) owns this block
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'kandhe' },
   regionReview: { notice: 'Musawwada, doctor ke jaaize ka muntazir' },
@@ -430,5 +433,6 @@ export const roman: Translations = {
     doctorUnavailable: 'Doctor se baat karein: is demo mein dastiyab nahi',
     change: 'Koi aur hissa chunein',
   },
+  doctorThreads: {},     // T8 doctor side (thread list and thread detail) owns this block
   placeholder: { title: 'Mukammal project' },
 };

@@ -11,7 +11,7 @@ export interface DoctorReport {
 }
 export interface DoctorReportAccess {
   // Integrator supplies identity from authenticated server session, never a role picker.
-  role: 'doctor' | 'patient' | 'anonymous';
+  role: 'doctor' | 'patient' | 'physiotherapist' | 'anonymous';
   load: () => Promise<DoctorReport>;
 }
 
