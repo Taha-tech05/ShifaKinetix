@@ -1,72 +1,70 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { IconTile } from '../components/IconTile';
 import { Screen } from '../components/Screen';
+import { useServer } from '../server/connection';
+import { homeRouteFor } from '../server/roleRoutes';
 import { useSettings, useT } from '../store/settings';
-import { useMemo } from 'react';
 import { useTheme } from '../ui/ThemeProvider';
 import type { Palette } from '../ui/theme';
 
-
-/** Fake login for the demo: nothing is checked or sent anywhere (design P2). */
+/** One sign-in for every role. The server decides the role (shown after /auth/me). Demo only, not for real patients. */
 export default function Login() {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
   const signIn = useSettings((s) => s.signIn);
-  const [phone, setPhone] = useState('demo.patient@example.com');
-  const [password, setPassword] = useState('demo-password');
+  const { status, error, baseUrl, login, setBaseUrl } = useServer();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showServer, setShowServer] = useState(false);
+  const busy = status === 'connecting';
+
+  const submit = async () => {
+    await login(baseUrl, email, password);
+    const { identity } = useServer.getState();
+    if (identity) router.replace(homeRouteFor(identity.role));
+  };
+
   return (
     <Screen
       onBack={() => router.replace('/language')}
       footer={
         <>
-          <Button
-            label={t('login.continue')}
-            onPress={() => {
-              signIn();
-              router.replace('/');
-            }}
-          />
-          <Button variant="text" label={t('login.forgot')} onPress={() => undefined} />
+          <Button label={busy ? t('login.signingIn') : t('login.signIn')} disabled={busy} onPress={submit} />
+          <Button variant="outline" label={t('login.offline')} disabled={busy} onPress={() => { signIn(); router.replace('/'); }} />
         </>
       }
     >
       <IconTile icon="lock-closed-outline" tone="teal" />
       <View style={styles.head}>
-        <AppText variant="h1" color={colors.text}>
-          {t('login.title')}
-        </AppText>
-        <AppText variant="body" color={colors.muted}>
-          {t('login.subtitle')}
-        </AppText>
+        <AppText variant="h1" color={colors.text}>{t('login.title')}</AppText>
+        <AppText variant="body" color={colors.muted}>{t('login.subtitle')}</AppText>
+        <AppText variant="body" color={colors.muted}>{t('login.staffNote')}</AppText>
       </View>
       <Card style={styles.form}>
         <View style={styles.field}>
-          <AppText variant="bodyStrong" color={colors.text}>
-            {t('login.phone')}
-          </AppText>
+          <AppText variant="bodyStrong" color={colors.text}>{t('login.email')}</AppText>
           <View style={styles.input}>
             <Ionicons name="mail-outline" size={22} color={colors.muted} />
             <TextInput
-              accessibilityLabel={t('login.phone')}
-              value={phone}
-              onChangeText={setPhone}
+              accessibilityLabel={t('login.email')}
+              value={email}
+              onChangeText={setEmail}
               autoCapitalize="none"
+              autoCorrect={false}
               keyboardType="email-address"
               style={styles.text}
             />
           </View>
         </View>
         <View style={styles.field}>
-          <AppText variant="bodyStrong" color={colors.text}>
-            {t('login.password')}
-          </AppText>
+          <AppText variant="bodyStrong" color={colors.text}>{t('login.password')}</AppText>
           <View style={styles.input}>
             <Ionicons name="key-outline" size={22} color={colors.muted} />
             <TextInput
@@ -74,11 +72,38 @@ export default function Login() {
               value={password}
               onChangeText={setPassword}
               secureTextEntry
+              autoCapitalize="none"
               style={styles.text}
             />
           </View>
         </View>
+        {error ? (
+          <AppText variant="body" color={colors.text} accessibilityRole="alert" accessibilityLiveRegion="polite">{error}</AppText>
+        ) : null}
       </Card>
+      <Button variant="text" label={t('login.serverAddress')} onPress={() => setShowServer((v) => !v)} />
+      {showServer ? (
+        <Card style={styles.form}>
+          <AppText variant="body" color={colors.muted}>{t('login.serverAddressHint')}</AppText>
+          <View style={styles.input}>
+            <Ionicons name="server-outline" size={22} color={colors.muted} />
+            <TextInput
+              accessibilityLabel={t('login.apiAddress')}
+              value={baseUrl}
+              onChangeText={setBaseUrl}
+              autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="url"
+              style={styles.text}
+            />
+          </View>
+        </Card>
+      ) : null}
+      <View style={styles.row}>
+        <AppText variant="body" color={colors.muted}>{t('login.noAccount')}</AppText>
+        <Button variant="text" fullWidth={false} label={t('login.createAccount')} onPress={() => router.push('/register' as never)} />
+      </View>
+      <AppText variant="body" color={colors.muted}>{t('login.offlineNote')}</AppText>
       <View style={styles.agree}>
         <Ionicons name="shield-checkmark-outline" size={24} color={colors.accent} />
         <AppText variant="body" color={colors.text} style={styles.agreeText}>
@@ -103,6 +128,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   head: { gap: 4 },
   form: { gap: 16 },
   field: { gap: 6 },
+  row: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 4 },
   input: {
     height: 52,
     flexDirection: 'row',
