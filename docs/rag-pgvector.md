@@ -81,8 +81,9 @@ in `docker-compose.yml` is a throw-away local default on a port bound to this co
 
 - The tests use a deterministic stand-in embedder, so they prove the store's mechanics (scoping, refusals, ordering, citations) against a
   real pgvector database, in CI too. They say **nothing about retrieval quality**: that needs the real model on the real chunks.
-- A comparison of the keyword index and the vector store on the same questions has not been run. Hybrid search (both together) is a
-  possible next step; it is not built.
+- A first comparison of the keyword index and the vector store on 20 questions is in `docs/rag-eval.md` (run it with
+  `python -m app.rag.retrieval_eval`). The sample is small and the question set is a starter set. Hybrid search (both together) is a possible next
+  step; it is not built.
 - No clinician has reviewed which passages are returned.
 
 ## Commands
