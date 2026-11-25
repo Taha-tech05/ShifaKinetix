@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "elbow-1",
+  "contentVersion": "elbow-2",
   "region": "elbow",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -165,6 +165,34 @@
       "points": 1,
       "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_night",
+      "description": "Does the pain not improve with rest, or is it worse at night.",
+      "all": [
+        {
+          "questionId": "night",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "P_worsening",
+      "description": "Is the pain severe and did it start suddenly, or is it getting worse quickly.",
+      "all": [
+        {
+          "questionId": "worsening",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     }
   ]
 }

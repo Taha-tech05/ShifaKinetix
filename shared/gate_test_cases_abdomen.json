@@ -75,7 +75,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -175,7 +211,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -275,7 +347,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -393,7 +501,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -511,7 +655,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -623,7 +803,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -735,7 +951,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -835,7 +1087,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -942,6 +1230,42 @@
         },
         {
           "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1075,7 +1399,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1187,7 +1547,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1299,7 +1695,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1399,7 +1831,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1499,7 +1967,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1599,7 +2103,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1699,6 +2239,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
           "type": "yesno",
           "value": true,
@@ -1708,6 +2260,30 @@
           "questionId": "lump_symptoms",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         }
       ],
@@ -1814,6 +2390,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
           "type": "yesno",
           "value": true,
@@ -1821,6 +2409,30 @@
         },
         {
           "questionId": "lump_symptoms",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1930,6 +2542,42 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -2036,7 +2684,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2139,7 +2823,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2242,7 +2962,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2267,6 +3023,550 @@
             "matchedAnswers": [],
             "source": "docs/gate-contract.md",
             "reason": "Invalid or conflicting answers; clinical review required."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_aortic_signs",
+      "description": "Emergency: Did severe tummy or back pain start suddenly, with feeling faint or a throbbing lump in your tummy? (provisional red flag, doctor to confirm)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_aortic_signs",
+            "matchedAnswers": [
+              "aortic_signs"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Did severe tummy or back pain start suddenly, with feeling faint or a throbbing lump in your tummy: call emergency help.",
+            "level": "EMERGENCY"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_trauma",
+      "description": "Urgent: Did the tummy pain start after a blow, fall or accident? (provisional red flag, doctor to confirm)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "URGENT",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "URGENT",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "H_trauma",
+            "matchedAnswers": [
+              "trauma"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Did the tummy pain start after a blow, fall or accident: see a doctor today.",
+            "level": "URGENT"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_new_neuro",
+      "description": "Urgent: Do you have new weakness, numbness or loss of feeling in an arm or a leg? (provisional red flag, doctor to confirm)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "URGENT",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "URGENT",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "H_new_neuro",
+            "matchedAnswers": [
+              "new_neuro"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Do you have new weakness, numbness or loss of feeling in an arm or a leg: see a doctor today.",
+            "level": "URGENT"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_limb_cold",
+      "description": "Emergency: Has an arm or a leg suddenly turned cold, pale or blue? (provisional red flag, doctor to confirm)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_limb_cold",
+            "matchedAnswers": [
+              "limb_cold"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Has an arm or a leg suddenly turned cold, pale or blue: call emergency help.",
+            "level": "EMERGENCY"
           }
         ]
       },
@@ -2375,9 +3675,57 @@
             "reason": "Required safety answer is missing."
           },
           {
+            "ruleId": "M_history_serious",
+            "matchedAnswers": [
+              "history_serious"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_weight_loss",
+            "matchedAnswers": [
+              "weight_loss"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
             "ruleId": "M_lump",
             "matchedAnswers": [
               "lump"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_aortic_signs",
+            "matchedAnswers": [
+              "aortic_signs"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_trauma",
+            "matchedAnswers": [
+              "trauma"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_new_neuro",
+            "matchedAnswers": [
+              "new_neuro"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_limb_cold",
+            "matchedAnswers": [
+              "limb_cold"
             ],
             "source": "docs/gate-contract.md",
             "reason": "Required safety answer is missing."
@@ -2459,7 +3807,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2559,7 +3943,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2658,7 +4078,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2757,7 +4213,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2856,7 +4348,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2971,7 +4499,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3086,7 +4650,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3193,7 +4793,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3300,9 +4936,45 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         }
       ],
@@ -3420,7 +5092,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3519,7 +5227,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3618,6 +5362,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
           "type": "yesno",
           "value": true,
@@ -3625,6 +5381,30 @@
         },
         {
           "questionId": "lump_symptoms",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3732,7 +5512,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3840,7 +5656,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3929,7 +5781,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4028,6 +5916,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
           "type": "yesno",
           "value": true,
@@ -4035,6 +5935,30 @@
         },
         {
           "questionId": "lump_symptoms",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4133,7 +6057,43 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4166,6 +6126,1086 @@
         "score": 0,
         "firedRules": []
       },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_history_serious",
+      "description": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease? adds 2 point(s) (provisional)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "SOON",
+      "expectedScore": 2,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "SOON",
+        "score": 2,
+        "firedRules": [
+          {
+            "ruleId": "P_history_serious",
+            "matchedAnswers": [
+              "history_serious"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease.",
+            "points": 2
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_history_serious_not_sure",
+      "description": "Not sure about: Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease? counts at half weight (provisional)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 1.0,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 1.0,
+        "firedRules": [
+          {
+            "ruleId": "W_history_serious",
+            "matchedAnswers": [
+              "history_serious"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Answer is uncertain; counted at half weight.",
+            "points": 1
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_weight_loss",
+      "description": "Have you lost weight without trying to? adds 1 point(s) (provisional)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 1,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 1,
+        "firedRules": [
+          {
+            "ruleId": "P_weight_loss",
+            "matchedAnswers": [
+              "weight_loss"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Have you lost weight without trying to.",
+            "points": 1
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_weight_loss_not_sure",
+      "description": "Not sure about: Have you lost weight without trying to? counts at half weight (provisional)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 0.5,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 0.5,
+        "firedRules": [
+          {
+            "ruleId": "W_weight_loss",
+            "matchedAnswers": [
+              "weight_loss"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Answer is uncertain; counted at half weight.",
+            "points": 0.5
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_aortic_signs_not_sure",
+      "description": "Not sure about: Did severe tummy or back pain start suddenly, with feeling faint or a throbbing lump in your tummy? asks the fixed clarification (provisional)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_aortic_signs",
+            "matchedAnswers": [
+              "aortic_signs"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_trauma_not_sure",
+      "description": "Not sure about: Did the tummy pain start after a blow, fall or accident? asks the fixed clarification (provisional)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_trauma",
+            "matchedAnswers": [
+              "trauma"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_new_neuro_not_sure",
+      "description": "Not sure about: Do you have new weakness, numbness or loss of feeling in an arm or a leg? asks the fixed clarification (provisional)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_new_neuro",
+            "matchedAnswers": [
+              "new_neuro"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_limb_cold_not_sure",
+      "description": "Not sure about: Has an arm or a leg suddenly turned cold, pale or blue? asks the fixed clarification (provisional)",
+      "answers": [
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sepsis_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blood",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "blocked",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "pregnant_or_bleeding",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_suddenly",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "moves_lower_right",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diarrhoea_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "gradually_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "persists",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lump",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "aortic_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "trauma",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "new_neuro",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "limb_cold",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_limb_cold",
+            "matchedAnswers": [
+              "limb_cold"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
       "source": "docs/gate-contract.md",
       "label": "draft, awaiting clinician review"
     }

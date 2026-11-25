@@ -26,6 +26,10 @@ class Region:
         self.rules = {r["ruleId"]: r for r in self._load(f"gate_rules_{region}.json")["rules"]}
         self.questions = {q["questionId"]: q for q in self._load(f"questions_{region}.json")["questions"]}
         self.base = base  # the low-risk complete path
+        # An always-asked yes/no question that a builder does not list yet (a newly added red flag) is answered No on the low-risk path.
+        for qid, q in self.questions.items():
+            if q["required"] and q["type"] == "yesno" and qid not in base:
+                base[qid] = False
         self.cases: list[dict] = []
 
     @staticmethod
@@ -78,7 +82,39 @@ class Region:
             "source": POLICY, "label": LABEL,
         })
 
+    def add_provisional_cases(self):
+        """Two cases for every hard-stop question marked `provisional` (docs/provisional-until-doctor.md): Yes gives its level, Not sure asks the
+        fixed clarification. Expected outputs are stated here from the rule file; neither evaluator is run."""
+        for qid, q in self.questions.items():
+            if "provisional" in q and q["tier"] == "weighted":
+                rule = self.rules[f"P_{qid}"]
+                points = rule["points"]
+                half = points / 2
+                half_text = str(int(half)) if half == int(half) else str(half)
+                level = "SOON" if points >= 2 else "ROUTINE"
+                self.case(f"provisional_{qid}", f"{q['wording']} adds {points} point(s) (provisional)",
+                          self.answers(**{qid: True}), "SAFE", level, points, [f"P_{qid}"])
+                self.case(f"provisional_{qid}_not_sure", f"Not sure about: {q['wording']} counts at half weight (provisional)",
+                          self.answers(**{qid: None}), "SAFE", "SOON" if half >= 2 else "ROUTINE", half, [f"W_{qid}:{half_text}"])
+                continue
+            if "provisional" not in q or q["tier"] != "hardStop":
+                continue
+            rule_id = next(r["ruleId"] for r in self.rules.values() if r["all"][0]["questionId"] == qid)
+            level = self.rules[rule_id]["level"]
+            given = {}
+            if q.get("askWhen"):
+                given = {"onset": "injury"}
+                for other_id, other in self.questions.items():
+                    if other_id != qid and other.get("askWhen") == q["askWhen"] and other["type"] == "yesno":
+                        given[other_id] = False
+            word = "Emergency" if level == "EMERGENCY" else "Urgent"
+            self.case(f"provisional_{qid}", f"{word}: {q['wording']} (provisional red flag, doctor to confirm)",
+                      self.answers(**given, **{qid: True}), "RED_FLAG", level, 0, [rule_id])
+            self.case(f"provisional_{qid}_not_sure", f"Not sure about: {q['wording']} asks the fixed clarification (provisional)",
+                      self.answers(**given, **{qid: None}), "CLARIFY", None, 0, [f"U_{qid}"])
+
     def write(self, builder):
+        self.cases.sort(key=lambda c: c["expectedVerdict"] != "RED_FLAG")  # danger first; the sort is stable
         out = {
             "schemaVersion": 2,
             "region": self.region,

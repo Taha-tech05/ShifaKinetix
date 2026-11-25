@@ -1,15 +1,15 @@
 # Neck: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `neck-1`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `neck`).
+Content version: `neck-3`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `neck`).
 
 ## What this region contains
-- **Red-flag questions:** 17 (2 context, 1 gateway, 10 hardStop, 4 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 14: 6 emergency (call emergency help), 4 urgent (see a doctor today), 4 points-based (2 points = soon, 4 points = urgent).
+- **Red-flag questions:** 25 (2 context, 1 gateway, 14 hardStop, 8 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
+- **Gate rules:** 22: 7 emergency (call emergency help), 7 urgent (see a doctor today), 8 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 5 muscles, 6 movements, 1 cluster(s), 10 location and pattern questions.
 
 ## Sources
-- 53 cited (item counts).
+- 69 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author

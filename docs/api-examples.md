@@ -260,7 +260,7 @@ Request:
 {
   "idempotencyKey": "ex-k-1",
   "intakeId": "demo-knee",
-  "contentVersion": "knee-1",
+  "contentVersion": "knee-2",
   "answer": {
     "questionId": "chest",
     "type": "yesno",
@@ -279,7 +279,7 @@ Response (200):
   "idempotencyKey": "ex-k-1",
   "intakeId": "demo-knee",
   "eventSeq": 9,
-  "contentVersion": "knee-1",
+  "contentVersion": "knee-2",
   "serverTime": "<time>",
   "answerValid": true,
   "gate": {
@@ -303,7 +303,7 @@ Response (200):
         "source": "docs/gate-contract.md",
         "reason": "Required safety answer is missing."
       },
-      "<... 7 more items, shortened in this document>"
+      "<... 11 more items, shortened in this document>"
     ]
   }
 }

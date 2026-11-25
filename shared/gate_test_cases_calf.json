@@ -51,6 +51,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -64,6 +70,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -139,6 +151,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -152,6 +170,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -227,6 +251,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -240,6 +270,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -315,6 +351,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": true,
@@ -330,6 +372,12 @@
           "questionId": "systemic",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         }
       ],
@@ -421,6 +469,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -434,6 +488,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -509,6 +569,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -522,6 +588,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -597,6 +669,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -610,6 +688,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -691,6 +775,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -704,6 +794,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -779,6 +875,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": true,
@@ -792,6 +894,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -876,6 +984,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -883,6 +997,12 @@
         },
         {
           "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -960,6 +1080,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -973,6 +1099,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1051,6 +1183,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -1064,6 +1202,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1142,6 +1286,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -1155,6 +1305,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1173,6 +1329,106 @@
             "matchedAnswers": [],
             "source": "docs/gate-contract.md",
             "reason": "Invalid or conflicting answers; clinical review required."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_compartment_signs",
+      "description": "Emergency: Is your calf or lower leg very painful, hard and tight, and much worse when you move your foot or toes? (provisional red flag, doctor to confirm)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_bear_weight",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_hot_swollen",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "dvt_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "saddle_bladder",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "leg_weakness_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "EMERGENCY",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "EMERGENCY",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "E_compartment_signs",
+            "matchedAnswers": [
+              "compartment_signs"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Is your calf or lower leg very painful, hard and tight, and much worse when you move your foot or toes: call emergency help.",
+            "level": "EMERGENCY"
           }
         ]
       },
@@ -1249,6 +1505,14 @@
             "reason": "Required safety answer is missing."
           },
           {
+            "ruleId": "M_compartment_signs",
+            "matchedAnswers": [
+              "compartment_signs"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
             "ruleId": "M_leg_weakness_worse",
             "matchedAnswers": [
               "leg_weakness_worse"
@@ -1268,6 +1532,14 @@
             "ruleId": "M_systemic",
             "matchedAnswers": [
               "systemic"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_night",
+            "matchedAnswers": [
+              "night"
             ],
             "source": "docs/gate-contract.md",
             "reason": "Required safety answer is missing."
@@ -1325,6 +1597,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -1338,6 +1616,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1413,6 +1697,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -1426,6 +1716,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1500,6 +1796,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -1513,6 +1815,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1588,6 +1896,12 @@
           "clarificationAttempted": true
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -1601,6 +1915,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1675,6 +1995,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -1688,6 +2014,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1768,6 +2100,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -1781,6 +2119,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1855,6 +2199,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": true,
@@ -1868,6 +2218,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1942,6 +2298,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -1955,6 +2317,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2029,6 +2397,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -2044,6 +2418,12 @@
           "questionId": "systemic",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         }
       ],
@@ -2116,6 +2496,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": null,
@@ -2131,6 +2517,12 @@
           "questionId": "systemic",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         }
       ],
@@ -2212,6 +2604,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -2225,6 +2623,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2295,6 +2699,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -2308,6 +2718,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2372,6 +2788,12 @@
           "state": "answered"
         },
         {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "leg_weakness_worse",
           "type": "yesno",
           "value": false,
@@ -2385,6 +2807,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2416,6 +2844,303 @@
         "level": "ROUTINE",
         "score": 0,
         "firedRules": []
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_compartment_signs_not_sure",
+      "description": "Not sure about: Is your calf or lower leg very painful, hard and tight, and much worse when you move your foot or toes? asks the fixed clarification (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_bear_weight",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_hot_swollen",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "dvt_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "saddle_bladder",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "leg_weakness_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_compartment_signs",
+            "matchedAnswers": [
+              "compartment_signs"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_night",
+      "description": "Does the pain not improve with rest, or is it worse at night? adds 1 point(s) (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_bear_weight",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_hot_swollen",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "dvt_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "saddle_bladder",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "leg_weakness_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 1,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 1,
+        "firedRules": [
+          {
+            "ruleId": "P_night",
+            "matchedAnswers": [
+              "night"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Does the pain not improve with rest, or is it worse at night.",
+            "points": 1
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_night_not_sure",
+      "description": "Not sure about: Does the pain not improve with rest, or is it worse at night? counts at half weight (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_bear_weight",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_hot_swollen",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "dvt_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "saddle_bladder",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "leg_weakness_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 0.5,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 0.5,
+        "firedRules": [
+          {
+            "ruleId": "W_night",
+            "matchedAnswers": [
+              "night"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Answer is uncertain; counted at half weight.",
+            "points": 0.5
+          }
+        ]
       },
       "source": "docs/gate-contract.md",
       "label": "draft, awaiting clinician review"

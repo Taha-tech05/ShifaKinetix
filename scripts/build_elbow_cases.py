@@ -91,4 +91,5 @@ case("routine_context_answers", "The pain score, duration and side never change 
      answers(pain_score=9, duration=3, side="right"), "SAFE", "ROUTINE", 0, [])
 
 if __name__ == "__main__":
+    R.add_provisional_cases()
     R.write("build_elbow_cases.py")
