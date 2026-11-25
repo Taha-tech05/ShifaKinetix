@@ -82,6 +82,50 @@ NEW = {
 }
 
 
+# D4 hard stops (audit check 3): trauma, new neurological signs, neurovascular signs, deformity.
+NEW["abdomen"] += [
+    ("trauma", "Did the tummy pain start after a blow, fall or accident?", "URGENT",
+     "Answer Yes if you hurt your tummy or lower ribs in an injury just before the pain started. If you cannot tell, choose Not sure.",
+     "Audit check 3: no trauma question in the abdomen bank (possible internal injury). Provisional.", None, DOC),
+]
+for _region in ("chest", "abdomen"):
+    NEW[_region] += [
+        ("new_neuro", "Do you have new weakness, numbness or loss of feeling in an arm or a leg?", "URGENT",
+         "Answer Yes if the weakness or numbness is new since the pain started. If you cannot tell, choose Not sure.",
+         "Audit check 3: no new-neurological-deficit question in this bank. Provisional.", None, DOC),
+        ("limb_cold", "Has an arm or a leg suddenly turned cold, pale or blue?", "EMERGENCY",
+         "Answer Yes for a limb that suddenly became cold, pale or blue. If you cannot tell, choose Not sure.",
+         "Audit check 3: no neurovascular question in this bank (a sign of a torn main blood vessel). Provisional.", None, DOC),
+    ]
+NEW["neck"] += [
+    ("shape", "Has your neck changed shape or does it look out of place?", "URGENT",
+     "Answer Yes if the neck looks twisted, bent or out of place. If you cannot tell, choose Not sure.",
+     "Audit check 3: no swelling or deformity question in the neck bank. Provisional.", None, DOC),
+]
+
+# D4 points questions: id -> (wording, points, clarification, adaptation). Same wording and points as the lower-back bank.
+WEIGHTED = {
+    "history_serious": ("Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease?", 2,
+                        "Answer Yes if a doctor has ever told you that you had any of these. If you cannot tell, choose Not sure.",
+                        "Same wording and 2 points as the lower-back bank (Leicestershire NHS leaflet: see a GP or call 111 urgently). Audit check 3: cancer history was missing here. Provisional."),
+    "weight_loss": ("Have you lost weight without trying to?", 1, "If you cannot tell, choose Not sure.",
+                    "Same wording and 1 point as the lower-back bank (NHS see-a-GP sign). Audit check 3: weight loss was missing here. Provisional."),
+    "night": ("Does the pain not improve with rest, or is it worse at night?", 1, "If you cannot tell, choose Not sure.",
+              "Same wording and 1 point as the lower-back bank (NHS see-a-GP sign). Audit check 3: night or rest pain was missing here. Provisional."),
+    "worsening": ("Is the pain severe and did it start suddenly, or is it getting worse quickly?", 1, "If you cannot tell, choose Not sure.",
+                  "Same wording and 1 point as the lower-back bank. Audit check 3: rapid progression was missing here. Provisional."),
+}
+# Regions where a flag applies. Chest, abdomen and head get no night-pain question (night pain says little about a visceral cause);
+# the doctor decides. The elbow, wrist, calf and forearm banks already have history_serious and a systemic question.
+WEIGHTED_IN = {
+    "knee": ["history_serious", "weight_loss", "night", "worsening"], "ankle": ["history_serious", "weight_loss", "night"],
+    "neck": ["history_serious", "weight_loss", "night", "worsening"], "hip": ["history_serious", "weight_loss", "night"],
+    "elbow": ["night", "worsening"], "wrist": ["night", "worsening"], "calf": ["night"], "forearm": ["night", "worsening"],
+    "chest": ["history_serious", "weight_loss"], "abdomen": ["history_serious", "weight_loss"], "head": ["history_serious", "weight_loss"],
+}
+WEIGHTED_SOURCE = "https://www.nhs.uk/conditions/back-pain/"
+
+
 def load(name):
     return json.loads((SHARED / name).read_text(encoding="utf-8"))
 
@@ -96,7 +140,8 @@ def bump(version):
 
 
 def main():
-    for region, items in NEW.items():
+    for region in sorted(set(NEW) | set(WEIGHTED_IN)):
+        items = NEW.get(region, [])
         qdoc, gdoc = load(f"questions_{region}.json"), load(f"gate_rules_{region}.json")
         have = {q["questionId"] for q in qdoc["questions"]}
         added = 0
@@ -117,6 +162,23 @@ def main():
             rules = gdoc["rules"]
             same = [i for i, x in enumerate(rules) if x.get("level") == level]
             rules.insert((same[-1] + 1) if same else 0, rule)
+            added += 1
+        for qid in WEIGHTED_IN.get(region, []):
+            if qid in have:
+                continue
+            wording, points, clarification, adaptation = WEIGHTED[qid]
+            q = {"questionId": qid, "type": "yesno", "tier": "weighted", "wording": wording, "required": True,
+                 "source": DOC, "label": LABEL, "sourceSection": "none: provisional (see the adaptation)",
+                 "adaptation": adaptation + " Draft, requires clinician review.", "clarification": clarification,
+                 "dangerAnswers": [], "provisional": PROV}
+            weighted_at = [i for i, x in enumerate(qdoc["questions"]) if x["tier"] == "weighted" and x["type"] == "yesno" and x.get("required")]
+            at = (weighted_at[-1] if weighted_at else max(i for i, x in enumerate(qdoc["questions"]) if x["tier"] == "hardStop")) + 1
+            qdoc["questions"].insert(at, q)
+            rule = {"ruleId": f"P_{qid}", "description": wording.rstrip("?") + ".", "all": [{"questionId": qid, "equals": True}],
+                    "points": points, "source": DOC, "label": LABEL, "provisional": PROV}
+            rules = gdoc["rules"]
+            last = [i for i, x in enumerate(rules) if "points" in x]
+            rules.insert((last[-1] + 1) if last else len(rules), rule)
             added += 1
         if added:
             qdoc["contentVersion"] = bump(qdoc["contentVersion"])

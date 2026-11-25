@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "hip-1",
+  "contentVersion": "hip-2",
   "region": "hip",
   "label": "draft, awaiting clinician review",
   "note": "Hip and groin safety questions (gate contract v2), built from the NHS hip-pain page (999, urgent and see-a-GP lists, last reviewed 20 November 2025). There is no NHS groin-pain page, so the groin signs come from the NHS hernia page (urgent 111 list, last reviewed 19 May 2026) and the NHS testicle-pain page (999 and urgent lists, last reviewed 26 June 2025). Severe pain is a pain score of 8 or more (draft cutoff).",
@@ -392,6 +392,48 @@
       "adaptation": "NHS see-a-GP sign, NHS wording. Draft, requires clinician review.",
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
+    },
+    {
+      "questionId": "history_serious",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 2 points as the lower-back bank (Leicestershire NHS leaflet: see a GP or call 111 urgently). Audit check 3: cancer history was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if a doctor has ever told you that you had any of these. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "weight_loss",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have you lost weight without trying to?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank (NHS see-a-GP sign). Audit check 3: weight loss was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "night",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Does the pain not improve with rest, or is it worse at night?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank (NHS see-a-GP sign). Audit check 3: night or rest pain was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "pain_score",

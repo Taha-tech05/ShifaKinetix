@@ -185,7 +185,7 @@ def test_entries_without_a_region_are_shoulder_entries():
 
 def test_the_write_in_stays_off_for_a_region_without_a_list(api, patient):
     first = gate_module.bank_for("knee").questions[0]
-    event = {"idempotencyKey": "k1", "intakeId": "knee-intake", "contentVersion": "knee-1", "region": "knee",
+    event = {"idempotencyKey": "k1", "intakeId": "knee-intake", "contentVersion": gate_module.BANKS["knee"].content_version, "region": "knee",
              "answer": {"questionId": first["questionId"], "type": first["type"], "value": None, "state": "unknown"}}
     assert api.post("/sync/answers", json=event, headers=patient).status_code == 200
     reply = api.post("/answers/match", json={"intake_id": "knee-intake", "question_id": first["questionId"],

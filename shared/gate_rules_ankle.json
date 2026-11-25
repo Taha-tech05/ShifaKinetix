@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "ankle-1",
+  "contentVersion": "ankle-2",
   "region": "ankle",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -281,6 +281,48 @@
       "points": 1,
       "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_history_serious",
+      "description": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease.",
+      "all": [
+        {
+          "questionId": "history_serious",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "P_weight_loss",
+      "description": "Have you lost weight without trying to.",
+      "all": [
+        {
+          "questionId": "weight_loss",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "P_night",
+      "description": "Does the pain not improve with rest, or is it worse at night.",
+      "all": [
+        {
+          "questionId": "night",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     }
   ]
 }

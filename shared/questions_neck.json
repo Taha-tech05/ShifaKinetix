@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "neck-2",
+  "contentVersion": "neck-3",
   "region": "neck",
   "label": "draft, awaiting clinician review",
   "note": "Neck safety questions (gate contract v2). Built from the Canadian C-Spine Rule (Stiell et al. 2001, https://pubmed.ncbi.nlm.nih.gov/11597285/) for neck injuries, the NHS meningitis page (999 list, last reviewed 12 June 2026) and the NHS neck-pain page (see-a-GP list only, last reviewed 27 April 2023, past its stated review date). The low-risk factors of the rule are not used; the rotation step is asked after any injury, which is more cautious. The pain score carries no points because no neck source gives one.",
@@ -293,6 +293,22 @@
       "provisional": "provisional, doctor to confirm"
     },
     {
+      "questionId": "shape",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has your neck changed shape or does it look out of place?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 3: no swelling or deformity question in the neck bank. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if the neck looks twisted, bent or out of place. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
       "questionId": "fever",
       "type": "yesno",
       "tier": "weighted",
@@ -359,6 +375,62 @@
       "adaptation": "NHS see-a-GP sign. Draft, requires clinician review.",
       "clarification": "Answer No if you have not tried them. If you cannot tell, choose Not sure.",
       "dangerAnswers": []
+    },
+    {
+      "questionId": "history_serious",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 2 points as the lower-back bank (Leicestershire NHS leaflet: see a GP or call 111 urgently). Audit check 3: cancer history was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if a doctor has ever told you that you had any of these. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "weight_loss",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have you lost weight without trying to?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank (NHS see-a-GP sign). Audit check 3: weight loss was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "night",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Does the pain not improve with rest, or is it worse at night?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank (NHS see-a-GP sign). Audit check 3: night or rest pain was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "worsening",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Is the pain severe and did it start suddenly, or is it getting worse quickly?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank. Audit check 3: rapid progression was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "pain_score",

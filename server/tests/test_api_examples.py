@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 from app import chat, text_filter
-from app.gate import SHARED_DIR
+from app.gate import BANKS, SHARED_DIR
 
 ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT / "docs" / "api-examples.md"
@@ -91,7 +91,7 @@ def test_every_example_has_a_real_status_and_a_response_body(examples):
 
 def test_the_examples_cover_the_region_field_and_a_non_shoulder_event(examples):
     knee = next(e for e in examples if e["title"] == "Sync an answer for another region")
-    assert knee["request"]["region"] == "knee" and knee["request"]["contentVersion"] == "knee-1" and knee["response"]["status"] == "stored"
+    assert knee["request"]["region"] == "knee" and knee["request"]["contentVersion"] == BANKS["knee"].content_version and knee["response"]["status"] == "stored"
 
 
 # ---------------------------------------------------------------- nothing secret, nothing doctor-only for a patient

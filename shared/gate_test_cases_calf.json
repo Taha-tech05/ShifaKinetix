@@ -73,6 +73,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -164,6 +170,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -261,6 +273,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -354,6 +372,12 @@
           "questionId": "systemic",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         }
       ],
@@ -467,6 +491,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -561,6 +591,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -652,6 +688,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -755,6 +797,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -846,6 +894,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -946,6 +1000,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -1039,6 +1099,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1141,6 +1207,12 @@
           "state": "answered"
         },
         {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "groin_lump",
           "type": "yesno",
           "value": false,
@@ -1236,6 +1308,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -1324,6 +1402,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1451,6 +1535,14 @@
             ],
             "source": "docs/gate-contract.md",
             "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_night",
+            "matchedAnswers": [
+              "night"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
           }
         ]
       },
@@ -1524,6 +1616,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1621,6 +1719,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -1711,6 +1815,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1808,6 +1918,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -1898,6 +2014,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2000,6 +2122,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -2090,6 +2218,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2186,6 +2320,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "SAFE",
@@ -2279,6 +2419,12 @@
           "type": "yesno",
           "value": true,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "SAFE",
@@ -2371,6 +2517,12 @@
           "questionId": "systemic",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         }
       ],
@@ -2474,6 +2626,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "SAFE",
@@ -2563,6 +2721,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "SAFE",
@@ -2643,6 +2807,12 @@
         },
         {
           "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2747,6 +2917,12 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -2768,6 +2944,204 @@
         ]
       },
       "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_night",
+      "description": "Does the pain not improve with rest, or is it worse at night? adds 1 point(s) (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_bear_weight",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_hot_swollen",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "dvt_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "saddle_bladder",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "leg_weakness_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 1,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 1,
+        "firedRules": [
+          {
+            "ruleId": "P_night",
+            "matchedAnswers": [
+              "night"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Does the pain not improve with rest, or is it worse at night.",
+            "points": 1
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_night_not_sure",
+      "description": "Not sure about: Does the pain not improve with rest, or is it worse at night? counts at half weight (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_bear_weight",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_hot_swollen",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "dvt_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "saddle_bladder",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "compartment_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "leg_weakness_worse",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "systemic",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 0.5,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 0.5,
+        "firedRules": [
+          {
+            "ruleId": "W_night",
+            "matchedAnswers": [
+              "night"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Answer is uncertain; counted at half weight.",
+            "points": 0.5
+          }
+        ]
+      },
       "source": "docs/gate-contract.md",
       "label": "draft, awaiting clinician review"
     }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "elbow-1",
+  "contentVersion": "elbow-2",
   "region": "elbow",
   "label": "draft, awaiting clinician review",
   "note": "Elbow safety questions (gate contract v2). The NHS has no elbow-pain page; the NHS 'elbow and arm pain' page (999, 111 and urgent-treatment-centre or A&E lists, last reviewed 26 January 2024) is the main source, with the Leicestershire Partnership NHS Trust elbow pain leaflet (April 2026) for deformity, injury, fever with swelling and the urgent GP or 111 signs. The A&E or urgent-treatment-centre signs are URGENT (see a doctor today); only the chest sign is EMERGENCY because only it is a 999 sign. The NHS tennis elbow page gives only a see-a-GP sign and is not used for rules.",
@@ -254,6 +254,34 @@
       "adaptation": "NHS see-a-GP sign: 'elbow or arm pain does not go away after a few weeks'. Draft, requires clinician review.",
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
+    },
+    {
+      "questionId": "night",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Does the pain not improve with rest, or is it worse at night?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank (NHS see-a-GP sign). Audit check 3: night or rest pain was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "worsening",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Is the pain severe and did it start suddenly, or is it getting worse quickly?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank. Audit check 3: rapid progression was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "pain_score",

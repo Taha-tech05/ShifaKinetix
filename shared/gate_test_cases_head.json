@@ -139,6 +139,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -296,6 +308,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -459,6 +483,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -616,6 +652,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -779,6 +827,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -936,6 +996,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1099,6 +1171,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -1256,6 +1340,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1419,6 +1515,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -1576,6 +1684,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1772,6 +1892,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1979,6 +2111,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "inj_weeks",
           "type": "yesno",
           "value": false,
@@ -2176,6 +2320,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2383,6 +2539,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "inj_weeks",
           "type": "yesno",
           "value": false,
@@ -2585,6 +2753,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "inj_weeks",
           "type": "yesno",
           "value": false,
@@ -2746,6 +2926,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2918,6 +3110,18 @@
         },
         {
           "questionId": "not_improving",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3127,6 +3331,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "inj_weeks",
           "type": "yesno",
           "value": false,
@@ -3291,6 +3507,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -3448,6 +3676,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3611,6 +3851,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -3768,6 +4020,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3931,6 +4195,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -4088,6 +4364,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4263,6 +4551,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -4422,6 +4722,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4590,6 +4902,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "dvt_signs",
           "type": "yesno",
           "value": false,
@@ -4751,6 +5075,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -4905,6 +5241,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -5120,6 +5468,22 @@
             ],
             "source": "docs/gate-contract.md",
             "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_history_serious",
+            "matchedAnswers": [
+              "history_serious"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_weight_loss",
+            "matchedAnswers": [
+              "weight_loss"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
           }
         ]
       },
@@ -5259,6 +5623,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -5422,6 +5798,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -5578,6 +5966,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -5741,6 +6141,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -5897,6 +6309,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -6059,6 +6483,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -6218,6 +6654,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -6374,6 +6822,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -6622,6 +7082,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "inj_weeks",
           "type": "yesno",
           "value": false,
@@ -6823,6 +7295,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "inj_weeks",
           "type": "yesno",
           "value": false,
@@ -6986,6 +7470,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "SAFE",
@@ -7142,6 +7638,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -7303,6 +7811,18 @@
           "questionId": "regular",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         }
       ],
@@ -7472,6 +7992,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "SAFE",
@@ -7637,6 +8169,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -7827,6 +8371,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "inj_weeks",
           "type": "yesno",
           "value": false,
@@ -7977,6 +8533,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -8177,6 +8745,18 @@
           "state": "answered"
         },
         {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "inj_weeks",
           "type": "yesno",
           "value": true,
@@ -8337,6 +8917,18 @@
         },
         {
           "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -8507,6 +9099,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -8528,6 +9132,690 @@
         ]
       },
       "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_history_serious",
+      "description": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease? adds 2 point(s) (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "seizure",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "stroke_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "drowsy_confused",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "rash",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "fever_stiff_neck",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "head_injury_3m",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_problems",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_on_strain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sick_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_eating_scalp",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_locking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "frequent_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "clicking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "not_improving",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "SOON",
+      "expectedScore": 2,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "SOON",
+        "score": 2,
+        "firedRules": [
+          {
+            "ruleId": "P_history_serious",
+            "matchedAnswers": [
+              "history_serious"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease.",
+            "points": 2
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_history_serious_not_sure",
+      "description": "Not sure about: Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease? counts at half weight (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "seizure",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "stroke_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "drowsy_confused",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "rash",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "fever_stiff_neck",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "head_injury_3m",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_problems",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_on_strain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sick_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_eating_scalp",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_locking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "frequent_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "clicking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "not_improving",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 1.0,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 1.0,
+        "firedRules": [
+          {
+            "ruleId": "W_history_serious",
+            "matchedAnswers": [
+              "history_serious"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Answer is uncertain; counted at half weight.",
+            "points": 1
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_weight_loss",
+      "description": "Have you lost weight without trying to? adds 1 point(s) (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "seizure",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "stroke_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "drowsy_confused",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "rash",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "fever_stiff_neck",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "head_injury_3m",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_problems",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_on_strain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sick_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_eating_scalp",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_locking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "frequent_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "clicking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "not_improving",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 1,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 1,
+        "firedRules": [
+          {
+            "ruleId": "P_weight_loss",
+            "matchedAnswers": [
+              "weight_loss"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Have you lost weight without trying to.",
+            "points": 1
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_weight_loss_not_sure",
+      "description": "Not sure about: Have you lost weight without trying to? counts at half weight (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "sudden_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "seizure",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "stroke_signs",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_loss",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "drowsy_confused",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "rash",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "fever_stiff_neck",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "head_injury_3m",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "vision_problems",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worse_on_strain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "sick_vomiting",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_eating_scalp",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_eat_drink",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_exertion",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "jaw_locking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "frequent_severe",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "clicking",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "not_improving",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "regular",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weight_loss",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 0.5,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 0.5,
+        "firedRules": [
+          {
+            "ruleId": "W_weight_loss",
+            "matchedAnswers": [
+              "weight_loss"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Answer is uncertain; counted at half weight.",
+            "points": 0.5
+          }
+        ]
+      },
       "source": "docs/gate-contract.md",
       "label": "draft, awaiting clinician review"
     }

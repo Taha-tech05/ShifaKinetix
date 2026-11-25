@@ -1,15 +1,15 @@
 # Knee: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `knee-1`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `knee`).
+Content version: `knee-2`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `knee`).
 
 ## What this region contains
-- **Red-flag questions:** 21 (2 context, 1 gateway, 15 hardStop, 3 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 22: 4 emergency (call emergency help), 11 urgent (see a doctor today), 7 points-based (2 points = soon, 4 points = urgent).
+- **Red-flag questions:** 25 (2 context, 1 gateway, 15 hardStop, 7 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
+- **Gate rules:** 26: 4 emergency (call emergency help), 11 urgent (see a doctor today), 11 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 12 muscles, 6 movements, 2 cluster(s), 12 location and pattern questions.
 
 ## Sources
-- 75 cited (item counts).
+- 83 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author

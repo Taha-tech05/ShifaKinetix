@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "calf-2",
+  "contentVersion": "calf-3",
   "region": "calf",
   "label": "draft, awaiting clinician review",
   "note": "Calf and leg safety questions (gate contract v2). There is no NHS leg-pain page (404). The sources are the NHS DVT page (symptoms, urgent advice and the 999 sign of leg symptoms with chest pain or breathlessness) and the Leicestershire Partnership NHS Trust leg pain (thigh and calf) leaflet (CHS MSK 19, 2026) for the A&E list and the urgent GP or 111 signs. Nothing is asked about a calf tear or an Achilles rupture because no recorded source lists their signs.",
@@ -207,6 +207,20 @@
       "adaptation": "Leicestershire leaflet: leg pain 'with feeling unwell, a loss of appetite, fever, unexplained weight loss or night sweats' is a reason to contact your GP or call 111 urgently. Draft, requires clinician review.",
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
+    },
+    {
+      "questionId": "night",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Does the pain not improve with rest, or is it worse at night?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank (NHS see-a-GP sign). Audit check 3: night or rest pain was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "pain_score",

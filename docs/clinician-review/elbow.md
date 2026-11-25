@@ -1,15 +1,15 @@
 # Elbow: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `elbow-1`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `elbow`).
+Content version: `elbow-2`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `elbow`).
 
 ## What this region contains
-- **Red-flag questions:** 17 (3 context, 1 gateway, 8 hardStop, 5 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 12: 2 emergency (call emergency help), 5 urgent (see a doctor today), 5 points-based (2 points = soon, 4 points = urgent).
+- **Red-flag questions:** 19 (3 context, 1 gateway, 8 hardStop, 7 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
+- **Gate rules:** 14: 2 emergency (call emergency help), 5 urgent (see a doctor today), 7 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 14 muscles, 6 movements, 2 cluster(s), 12 location and pattern questions.
 
 ## Sources
-- 63 cited (item counts).
+- 67 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author

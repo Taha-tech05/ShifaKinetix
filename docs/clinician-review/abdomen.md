@@ -1,16 +1,16 @@
 # Abdominal wall: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `abdomen-2`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `abdomen`).
+Content version: `abdomen-3`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `abdomen`).
 
 ## What this region contains
-- **Red-flag questions:** 24 (3 context, 4 gateway, 15 hardStop, 2 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 18: 8 emergency (call emergency help), 7 urgent (see a doctor today), 3 points-based (2 points = soon, 4 points = urgent).
+- **Red-flag questions:** 29 (3 context, 4 gateway, 18 hardStop, 4 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
+- **Gate rules:** 23: 9 emergency (call emergency help), 9 urgent (see a doctor today), 5 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 4 muscles, 5 movements, 1 cluster(s), 9 location and pattern questions.
 - **Routed to a doctor because they can mimic an organ problem:** rectus_abdominis, external_oblique, internal_oblique, transversus_abdominis.
 
 ## Sources
-- 61 cited (item counts).
+- 71 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author

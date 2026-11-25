@@ -1,16 +1,16 @@
 # Head and jaw: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `head-2`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `head`).
+Content version: `head-3`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `head`).
 
 ## What this region contains
-- **Red-flag questions:** 32 (3 context, 23 hardStop, 6 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 28: 16 emergency (call emergency help), 6 urgent (see a doctor today), 6 points-based (2 points = soon, 4 points = urgent).
+- **Red-flag questions:** 34 (3 context, 23 hardStop, 8 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
+- **Gate rules:** 30: 16 emergency (call emergency help), 6 urgent (see a doctor today), 8 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 12 muscles, 6 movements, 1 cluster(s), 12 location and pattern questions.
 - **Routed to a doctor because they can mimic an organ problem:** temporalis, frontalis, corrugator_supercilii, orbicularis_oculi, occipitalis.
 
 ## Sources
-- 91 cited (item counts).
+- 95 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author

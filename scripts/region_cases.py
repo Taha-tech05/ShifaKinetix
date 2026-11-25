@@ -86,6 +86,17 @@ class Region:
         """Two cases for every hard-stop question marked `provisional` (docs/provisional-until-doctor.md): Yes gives its level, Not sure asks the
         fixed clarification. Expected outputs are stated here from the rule file; neither evaluator is run."""
         for qid, q in self.questions.items():
+            if "provisional" in q and q["tier"] == "weighted":
+                rule = self.rules[f"P_{qid}"]
+                points = rule["points"]
+                half = points / 2
+                half_text = str(int(half)) if half == int(half) else str(half)
+                level = "SOON" if points >= 2 else "ROUTINE"
+                self.case(f"provisional_{qid}", f"{q['wording']} adds {points} point(s) (provisional)",
+                          self.answers(**{qid: True}), "SAFE", level, points, [f"P_{qid}"])
+                self.case(f"provisional_{qid}_not_sure", f"Not sure about: {q['wording']} counts at half weight (provisional)",
+                          self.answers(**{qid: None}), "SAFE", "SOON" if half >= 2 else "ROUTINE", half, [f"W_{qid}:{half_text}"])
+                continue
             if "provisional" not in q or q["tier"] != "hardStop":
                 continue
             rule_id = next(r["ruleId"] for r in self.rules.values() if r["all"][0]["questionId"] == qid)

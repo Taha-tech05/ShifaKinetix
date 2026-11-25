@@ -85,7 +85,7 @@ def shoulder_answers() -> list[dict[str, Any]]:
 
 def knee_answer() -> tuple[dict[str, Any], str]:
     cases = json.loads((SHARED_DIR / "gate_test_cases_knee.json").read_text(encoding="utf-8"))["cases"]
-    return next(c for c in cases if c["expectedOutput"]["verdict"] == "SAFE")["answers"][0], "knee-1"
+    return next(c for c in cases if c["expectedOutput"]["verdict"] == "SAFE")["answers"][0], json.loads((SHARED_DIR / "questions_knee.json").read_text(encoding="utf-8"))["contentVersion"]
 
 
 def event(intake: str, key: str, answer: dict[str, Any], version: str = "shoulder-3", **extra: Any) -> dict[str, Any]:

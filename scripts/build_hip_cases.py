@@ -110,4 +110,5 @@ case("routine_context_answers", "Duration and side never change the result",
      answers(duration=14, side="right"), "SAFE", "ROUTINE", 0, [])
 
 if __name__ == "__main__":
+    R.add_provisional_cases()
     R.write("build_hip_cases.py")

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "chest-2",
+  "contentVersion": "chest-3",
   "region": "chest",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -16,6 +16,20 @@
       "all": [
         {
           "questionId": "trauma",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "H_new_neuro",
+      "description": "Do you have new weakness, numbness or loss of feeling in an arm or a leg: see a doctor today.",
+      "all": [
+        {
+          "questionId": "new_neuro",
           "equals": true
         }
       ],
@@ -131,6 +145,20 @@
       "provisional": "provisional, doctor to confirm"
     },
     {
+      "ruleId": "E_limb_cold",
+      "description": "Has an arm or a leg suddenly turned cold, pale or blue: call emergency help.",
+      "all": [
+        {
+          "questionId": "limb_cold",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
       "ruleId": "P_persistent",
       "description": "Unexplained chest pain that has not gone away.",
       "all": [
@@ -194,6 +222,34 @@
       "points": 1,
       "source": "https://www.nhs.uk/symptoms/chest-pain/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_history_serious",
+      "description": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease.",
+      "all": [
+        {
+          "questionId": "history_serious",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "P_weight_loss",
+      "description": "Have you lost weight without trying to.",
+      "all": [
+        {
+          "questionId": "weight_loss",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     }
   ]
 }

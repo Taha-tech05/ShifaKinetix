@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "abdomen-2",
+  "contentVersion": "abdomen-3",
   "region": "abdomen",
   "label": "draft, awaiting clinician review",
   "note": "Abdominal wall safety questions (gate contract v2), from the NHS stomach-ache page (999, urgent and see-a-GP lists; last reviewed 20 October 2026), the NHS appendicitis page (999 and urgent lists; 9 August 2024) and the NHS hernia page (urgent list for a lump; 19 May 2026). Tummy pain has many non-muscle causes, so every muscle in this region is flagged to route to a doctor (see narrowing_abdomen.json). Where the stomach-ache and appendicitis pages differ (pain that does not go away: see a GP versus urgent), the stricter reading is a 2-point sign and the doctor decides.",
@@ -322,6 +322,34 @@
       "dangerAnswers": []
     },
     {
+      "questionId": "history_serious",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 2 points as the lower-back bank (Leicestershire NHS leaflet: see a GP or call 111 urgently). Audit check 3: cancer history was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if a doctor has ever told you that you had any of these. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "weight_loss",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have you lost weight without trying to?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank (NHS see-a-GP sign). Audit check 3: weight loss was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
       "questionId": "lump",
       "type": "yesno",
       "tier": "gateway",
@@ -368,6 +396,54 @@
       "sourceSection": "none: provisional (see the adaptation)",
       "adaptation": "Audit check 4: aortic aneurysm was partial (only a generic sudden-severe question). Provisional. Draft, requires clinician review.",
       "clarification": "Answer Yes if the pain came on suddenly and you feel faint or can feel a throbbing lump. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "trauma",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did the tummy pain start after a blow, fall or accident?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 3: no trauma question in the abdomen bank (possible internal injury). Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if you hurt your tummy or lower ribs in an injury just before the pain started. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "new_neuro",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have new weakness, numbness or loss of feeling in an arm or a leg?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 3: no new-neurological-deficit question in this bank. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if the weakness or numbness is new since the pain started. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "limb_cold",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has an arm or a leg suddenly turned cold, pale or blue?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 3: no neurovascular question in this bank (a sign of a torn main blood vessel). Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes for a limb that suddenly became cold, pale or blue. If you cannot tell, choose Not sure.",
       "dangerAnswers": [
         true
       ],

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "wrist-2",
+  "contentVersion": "wrist-3",
   "region": "wrist",
   "label": "draft, awaiting clinician review",
   "note": "Wrist and hand safety questions (gate contract v2), from the NHS wrist-pain page (last reviewed 5 November 2025) with the NHS back-of-hand and palm pages (5 November and 16 December 2025) for hand signs, and the Leicestershire Partnership NHS Trust wrist and hand leaflet (April 2026) for the A&E list and the urgent GP or 111 signs. The NHS pages have a 111 list but no 999 list, so only the universal chest and breathing signs are EMERGENCY; NHS 111 and A&E or urgent-treatment-centre signs are URGENT.",
@@ -415,6 +415,34 @@
       "adaptation": "NHS see-a-GP sign: 'the pain has not improved after treating it at home for 2 weeks'. Draft, requires clinician review.",
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
+    },
+    {
+      "questionId": "night",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Does the pain not improve with rest, or is it worse at night?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank (NHS see-a-GP sign). Audit check 3: night or rest pain was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "worsening",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Is the pain severe and did it start suddenly, or is it getting worse quickly?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank. Audit check 3: rapid progression was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "pain_score",
