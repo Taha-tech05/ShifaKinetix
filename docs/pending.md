@@ -24,11 +24,7 @@ CONTENT_DUE: ____-__-__ (Taha fills in)
   **Since the first version of this file:** the formats are at schemaVersion 3 (Z1), the server judges each intake under its own region's bank
   (S1), the ranking and conditions loader work per region (S2, no table except the shoulder's yet), the mock model mode and API examples exist (S3),
   the phrase lists are 221 phrases with a labelled set (Z8), the phone has a region registry with a draft line and a fail-closed chat guard (T1),
-<<<<<<< HEAD
-  and all 13 regions have a map, geometry and labels for both bodies (T2). Done by Zaid and merged: Z3b, Z4 (condition tables, provisional) and Z5 for knee, ankle and lumbar. Still open: Z5 for the other nine regions (optional), the doctor session (Z2), and T3 to T9. Every provisional choice is listed in `docs/provisional-until-doctor.md`.
-=======
   all 13 regions have a map, geometry and labels for both bodies (T2), knee, ankle and lumbar have static guided movements (T4), the phone sends `region` on every non-shoulder event (T6), the zones have their `subRegions` (Z3b), the phone banks for knee, ankle and lumbar exist (Z5), the condition tables are drafted for all 12 other regions (Z4, provisional), all gate wiring is done (item B, #69), and an optional pgvector store for the reference text exists with a measuring tool (#70, #74; the keyword index stays the default). Still open: the doctor session (Z2) and so every doctor sign-off, T3 (wire each region in the UI), T5, T7 to T10, and the server part of T7 (S9).
->>>>>>> f40aa189da2b0dfef3987beab410edc9a97ecf09
 - **Goal.** Every region works from pinpointing to the doctor's report and differential, and the doctor verifies the content
   afterwards. A region stays disabled for release until its whole column is done and the doctor has reviewed it.
 - **Dates.** Demo freeze is DEMO_FREEZE. Content from Zaid and the doctor is due by CONTENT_DUE. Both are placeholders until Taha fills them in.
