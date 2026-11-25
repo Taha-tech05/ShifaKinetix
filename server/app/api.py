@@ -104,6 +104,11 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
         return user
 
     def readable_intake(c, intake_id: str, user: dict[str, Any]) -> dict[str, Any]:
+        """Who may read an intake: an ALLOW-LIST. A patient reads their own; a doctor reads any; every other role (the
+        physiotherapist, or one added later) is refused until someone decides what it may see. An unknown role is never
+        treated as a doctor, and the refusal comes before the lookup, so it cannot be used to probe which intake ids exist."""
+        if user["role"] not in ("patient", "doctor"):
+            raise error(403, "ROLE_NOT_ALLOWED", "This account type cannot read intakes.")
         intake = store.get_intake(c, intake_id)
         if user["role"] == "patient" and (intake is None or intake["patient_id"] != user["id"]):
             # Same answer for "not yours" and "does not exist", so intake ids cannot be probed.
@@ -124,7 +129,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
         if not allow_dev_login:
             raise error(404, "NOT_FOUND", "Not found.")
         if not _text(body.get("userId"), 100) or body.get("role") not in store.ROLES:
-            raise error(422, "LOGIN_MALFORMED", "userId and role ('patient' or 'doctor') are required.")
+            raise error(422, "LOGIN_MALFORMED", "userId and role ('patient', 'doctor' or 'physiotherapist') are required.")
         try:
             with engine.begin() as c:
                 user = store.upsert_user(c, body["userId"].strip(), body["role"], str(body.get("displayName") or ""))
