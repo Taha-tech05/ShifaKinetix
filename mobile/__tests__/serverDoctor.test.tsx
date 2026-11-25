@@ -186,13 +186,13 @@ describe('doctor report', () => {
   test.each([[403], [404], [500]])('HTTP %i shows "unavailable" and no report content', async (status) => {
     connect('doctor'); serverRole('doctor', { '/doctor-report': [{ detail: {} }, status] });
     await render(<DoctorReportRoute />);
-    expect(text()).toContain('Doctor report unavailable');
+    expect(text()).toContain('The report could not be loaded');
     expect(text()).not.toContain('Subacromial');
   });
   test('a differential on a not-SAFE gate is refused by the existing validation', async () => {
     connect('doctor'); serverRole('doctor', { '/doctor-report': [{ ...REPORT, gate: { verdict: 'CLARIFY', firedRules: [] } }] });
     await render(<DoctorReportRoute />);
-    expect(text()).toContain('Doctor report unavailable');
+    expect(text()).toContain('The report could not be loaded');
     expect(text()).not.toContain('Subacromial');
   });
 });

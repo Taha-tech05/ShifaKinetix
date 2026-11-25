@@ -1,13 +1,49 @@
 import { GateOutput } from '../gate/evaluate';
 import { validDoctorReport } from './validation';
 
+/** One ranked condition. The first three fields are the original contract; the rest are the server's optional extras. */
+export interface DifferentialItem {
+  condition: string;
+  reason: string;
+  source: string;
+  conditionId?: string;
+  rank?: number;
+  /** A danger condition (kept first by the server's ranking). */
+  flagged?: boolean;
+  /** Doctor-only. Shown only when the server sends it. */
+  score?: number;
+  matchedFacts?: string[];
+  contradictedFacts?: string[];
+  unknownFacts?: string[];
+  rankRationale?: string;
+  label?: string;
+}
+export interface NarrowingOutput { candidates: { muscleId: string; confidence: number; reason: string }[]; cluster: boolean }
+export interface EvidenceBlock {
+  label: string;
+  /** The credit lines. They travel with the quoted text and are always shown with it. */
+  attribution: string[];
+  items: { conditionId: string; passages: { chunkId: string; title: string; source: string; quote: string }[] }[];
+}
+/** `ranked`: a condition table ranked it. `blocked_by_gate`: the gate stopped it. `no_condition_table`: the region has no table yet. */
+export type DownstreamState = 'ranked' | 'blocked_by_gate' | 'no_condition_table';
+
 export interface DoctorReport {
   audience: 'doctor';
   label: 'draft, awaiting clinician review';
   intakeId: string;
+  /** Registry key of the intake's region (any of the 13). Absent on older servers. */
+  region?: string;
   facts: { label: string; value: string }[];
   gate: GateOutput;
-  differential: { condition: string; reason: string; source: string }[];
+  differential: DifferentialItem[];
+  banner?: string;
+  downstream?: DownstreamState | null;
+  narrowing?: NarrowingOutput | null;
+  muscleNote?: string | null;
+  movementsNotUsed?: string[];
+  writeUpBy?: string;
+  evidence?: EvidenceBlock | null;
 }
 export interface DoctorReportAccess {
   // Integrator supplies identity from authenticated server session, never a role picker.
