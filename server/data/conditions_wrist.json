@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "wrist-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "wrist",
+  "subRegions": [
+    "front",
+    "back",
+    "inner",
+    "outer",
+    "top",
+    "bottom"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_wrist.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_wrist.json; expect true means the movement was positive.",
+    "region": "A sub-region of the wrist map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "wrist_fracture",
+      "name": "Possible broken bone in the wrist or hand",
+      "danger": true,
+      "features": [
+        {
+          "q": "snap",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 2
+        },
+        {
+          "q": "shape_colour",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "cannot_move",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "move_after_injury",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "nerve_or_cord_problem",
+      "name": "Possible nerve injury or pressure on the spinal cord",
+      "danger": true,
+      "features": [
+        {
+          "q": "lost_feeling",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "both_hands_clumsy",
+          "expect": true,
+          "w": 2,
+          "defining": true
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "septic_joint",
+      "name": "Possible joint infection",
+      "danger": true,
+      "features": [
+        {
+          "q": "swelling_fever",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "lump_painful",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "warm_swollen",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "carpal_tunnel_syndrome",
+      "name": "Pressure on the nerve at the wrist (carpal tunnel)",
+      "danger": false,
+      "features": [
+        {
+          "q": "tingling",
+          "expect": true,
+          "w": 3
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 1
+        },
+        {
+          "q": "diabetes",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "thumb_to_little_finger",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "wrist_sprain",
+      "name": "Possible wrist sprain",
+      "danger": false,
+      "features": [
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 2
+        },
+        {
+          "movement": "wrist_lift",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "movement": "wrist_curl",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "thumb_side_tendon_pain",
+      "name": "Overloaded tendons on the thumb side of the wrist",
+      "danger": false,
+      "features": [
+        {
+          "movement": "thumb_tip_bend",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "thumb_to_little_finger",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "hand_tendon_strain",
+      "name": "Strain of the muscles and tendons of the hand",
+      "danger": false,
+      "features": [
+        {
+          "movement": "make_fist",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "open_fingers",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "weeks",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "inflammatory_arthritis",
+      "name": "Possible inflammatory joint disease",
+      "danger": false,
+      "features": [
+        {
+          "q": "both_hands_stiff",
+          "expect": true,
+          "w": 3
+        },
+        {
+          "q": "warm_swollen",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "systemic",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "weeks",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}

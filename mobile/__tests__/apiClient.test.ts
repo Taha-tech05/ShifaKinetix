@@ -23,6 +23,23 @@ test.each([{ intakeId: 'other' }, { idempotencyKey: 'other' }, { contentVersion:
 test.each([[401, 'expired'], [403, 'not allowed'], [409, 'version or key'], [503, '503']] as const)('HTTP %i is an actionable failure', async (status, message) => {
   await expect(client({ detail: 'secret server internals' }, status).api.send(event)).rejects.toThrow(message);
 });
+test('the region of a non-shoulder event is sent in the body', async () => {
+  const { api, request } = client({ ...ack, contentVersion: 'knee-1' });
+  await api.send({ ...event, contentVersion: 'knee-1', region: 'knee' });
+  expect(JSON.parse(request.mock.calls[0][1].body)).toMatchObject({ region: 'knee', contentVersion: 'knee-1' });
+});
+test.each([[422, 'REGION_UNSUPPORTED', 'cannot take this body region'], [409, 'REGION_MISMATCH', 'different body region']] as const)(
+  '%i %s is said in plain words', async (status, code, words) => {
+    const error = await client({ detail: { code, message: 'server wording' } }, status).api.send(event).catch((e) => e);
+    expect(error).toMatchObject({ code, status });
+    expect(error.message).toContain(words);
+    expect(error.message).toContain('this phone');                         // the patient is told the answers are kept
+  });
+test('another 409 code and a malformed body keep the generic wording', async () => {
+  await expect(client({ detail: { code: 'CONTENT_VERSION_MISMATCH' } }, 409).api.send(event)).rejects.toThrow('version or key');
+  const request = jest.fn().mockResolvedValue(new Response('not json', { status: 409 }));
+  await expect(new ApiClient('https://demo.example', 't', request).send(event)).rejects.toThrow('version or key');
+});
 test('patient identity cannot load a doctor report', async () => {
   const { api, request } = client({ id: 'patient', role: 'patient' });
   await expect(api.doctorReport('demo')).rejects.toThrow('Doctor access');

@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "hip-conditions-1",
+  "label": "draft, awaiting clinician review",
+  "region": "hip",
+  "subRegions": [
+    "front",
+    "back",
+    "inner",
+    "outer",
+    "top",
+    "bottom"
+  ],
+  "note": "Demo only, not for real patients. Doctor-only content: this file stays on the server and is never bundled into the phone app. Features and weights are engineering choices for a draft differential, not clinical measurements. provisional, doctor to confirm: the condition list, the features and every weight were written by Person A while the doctor was unavailable (see docs/provisional-until-doctor.md).",
+  "featureKinds": {
+    "q": "A question id from shared/questions_hip.json; expect is the answer value.",
+    "movement": "A movement id from shared/narrowing_hip.json; expect true means the movement was positive.",
+    "region": "A sub-region of the hip map (see subRegions); expect true means that region was tapped."
+  },
+  "conditions": [
+    {
+      "id": "hip_fracture_or_dislocation",
+      "name": "Possible broken bone or dislocated hip",
+      "danger": true,
+      "features": [
+        {
+          "q": "weight_bearing",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "numb_leg",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "onset",
+          "expect": "injury",
+          "w": 2
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "septic_hip",
+      "name": "Possible joint infection",
+      "danger": true,
+      "features": [
+        {
+          "q": "swollen_hot",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "fever_unwell",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "colour",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "strangulated_hernia",
+      "name": "Possible hernia that is trapped",
+      "danger": true,
+      "features": [
+        {
+          "q": "lump_other",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "lump_painful",
+          "expect": true,
+          "w": 2,
+          "defining": true
+        },
+        {
+          "q": "groin_lump",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/conditions/hernia/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "testicular_torsion",
+      "name": "Possible twisted testicle",
+      "danger": true,
+      "features": [
+        {
+          "q": "testicle_severe",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "testicle_sick",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "testicle_lasting",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "testicle_issue",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/testicle-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "hip_osteoarthritis",
+      "name": "Possible wear-related hip joint pain",
+      "danger": false,
+      "features": [
+        {
+          "q": "morning_stiffness",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "limits_activity",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 2
+        },
+        {
+          "q": "worsening",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "gluteal_tendon_pain",
+      "name": "Pain from the tendons on the outer hip",
+      "danger": false,
+      "features": [
+        {
+          "region": "outer",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "side_lying_leg_lift",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "q": "onset",
+          "expect": "gradual",
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "groin_or_hip_flexor_strain",
+      "name": "Strain of the muscles at the front of the hip or inner thigh",
+      "danger": false,
+      "features": [
+        {
+          "movement": "seated_knee_lift",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "knee_squeeze",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "front",
+          "expect": true,
+          "w": 1
+        },
+        {
+          "region": "inner",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "id": "deep_buttock_muscle_pain",
+      "name": "Pain from the deep muscles of the buttock",
+      "danger": false,
+      "features": [
+        {
+          "movement": "seated_leg_turn_out",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "region": "back",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "movement": "seated_leg_turn_in",
+          "expect": true,
+          "w": 1
+        }
+      ],
+      "source": "https://www.nhs.uk/symptoms/hip-pain/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    }
+  ]
+}

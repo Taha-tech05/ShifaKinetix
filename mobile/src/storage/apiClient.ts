@@ -19,6 +19,22 @@ export function checkBaseUrl(baseUrl: string, allowLocalHttp: boolean): string {
   return url.href.replace(/\/$/, '');
 }
 
+/** A server refusal with the server's own error code (`detail.code`), so the app can say what went wrong in plain words. */
+export class ApiError extends Error {
+  constructor(message: string, readonly status: number, readonly code: string | null) { super(message); this.name = 'ApiError'; }
+}
+const REGION_MESSAGES: Record<string, string> = {
+  REGION_UNSUPPORTED: 'The server cannot take this body region yet. Your answers are saved on this phone and nothing was uploaded.',
+  REGION_MISMATCH: 'This assessment was started for a different body region. Start a new assessment for this region. Your saved answers are kept on this phone.',
+};
+/** The error code the server put in a refusal, or null (never throws, never trusts the shape). */
+async function errorCode(response: Response): Promise<string | null> {
+  try {
+    const detail = ((await response.json()) as { detail?: { code?: unknown } } | null)?.detail;
+    return typeof detail?.code === 'string' ? detail.code : null;
+  } catch { return null; }
+}
+
 export interface ApiIdentity { id: string; role: 'patient' | 'doctor' }
 export class ApiClient {
   readonly baseUrl: string;
@@ -69,8 +85,10 @@ export class ApiClient {
       if (!response.ok) {
         if (response.status === 401) throw new Error('Your server session has expired. Sign in again; saved data is retained.');
         if (response.status === 403) throw new Error('This account is not allowed to access this assessment.');
-        if (response.status === 409) throw new Error('The server rejected this event version or key. Saved data is retained.');
-        throw new Error(`Server request failed (${response.status}). Retry later; saved data is retained.`);
+        const code = response.status === 409 || response.status === 422 ? await errorCode(response) : null;
+        if (code && REGION_MESSAGES[code]) throw new ApiError(REGION_MESSAGES[code], response.status, code);
+        if (response.status === 409) throw new ApiError('The server rejected this event version or key. Saved data is retained.', 409, code);
+        throw new ApiError(`Server request failed (${response.status}). Retry later; saved data is retained.`, response.status, code);
       }
       return await response.json();
     } finally { clearTimeout(timer); }
