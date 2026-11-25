@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "chest-1",
+  "contentVersion": "chest-3",
   "region": "chest",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -10,6 +10,34 @@
     "URGENT": 4
   },
   "rules": [
+    {
+      "ruleId": "H_trauma",
+      "description": "Did the chest pain start after a blow, fall or accident: see a doctor today.",
+      "all": [
+        {
+          "questionId": "trauma",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "H_new_neuro",
+      "description": "Do you have new weakness, numbness or loss of feeling in an arm or a leg: see a doctor today.",
+      "all": [
+        {
+          "questionId": "new_neuro",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
     {
       "ruleId": "E_sudden_pressure",
       "description": "Sudden chest pain or discomfort that does not go away: call emergency help now.",
@@ -89,6 +117,48 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "ruleId": "E_pneumothorax_signs",
+      "description": "Did sudden sharp chest pain start together with sudden shortness of breath: call emergency help.",
+      "all": [
+        {
+          "questionId": "pneumothorax_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "E_pe_leg_signs",
+      "description": "Is one of your legs swollen, painful or red: call emergency help.",
+      "all": [
+        {
+          "questionId": "pe_leg_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "E_limb_cold",
+      "description": "Has an arm or a leg suddenly turned cold, pale or blue: call emergency help.",
+      "all": [
+        {
+          "questionId": "limb_cold",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
       "ruleId": "P_persistent",
       "description": "Unexplained chest pain that has not gone away.",
       "all": [
@@ -152,6 +222,34 @@
       "points": 1,
       "source": "https://www.nhs.uk/symptoms/chest-pain/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_history_serious",
+      "description": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease.",
+      "all": [
+        {
+          "questionId": "history_serious",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "P_weight_loss",
+      "description": "Have you lost weight without trying to.",
+      "all": [
+        {
+          "questionId": "weight_loss",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     }
   ]
 }

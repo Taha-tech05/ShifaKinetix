@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "neck-1",
+  "contentVersion": "neck-3",
   "region": "neck",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -93,6 +93,20 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "ruleId": "E_dissection_signs",
+      "description": "Did the neck pain start suddenly and severely, together with dizziness, double vision, a drooping eyelid or a drooping face: call emergency help.",
+      "all": [
+        {
+          "questionId": "dissection_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
       "ruleId": "H_ccr_age",
       "description": "Neck injury at age 65 or older: see a doctor today (Canadian C-Spine Rule).",
       "all": [
@@ -161,6 +175,48 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "ruleId": "H_hands_clumsy",
+      "description": "Are both hands clumsy or weak, for example trouble with buttons or writing: see a doctor today.",
+      "all": [
+        {
+          "questionId": "hands_clumsy",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "H_walking_unsteady",
+      "description": "Is your walking unsteady, or are your legs weak or stiff, since the neck pain started: see a doctor today.",
+      "all": [
+        {
+          "questionId": "walking_unsteady",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "H_shape",
+      "description": "Has your neck changed shape or does it look out of place: see a doctor today.",
+      "all": [
+        {
+          "questionId": "shape",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
       "ruleId": "P_fever",
       "description": "A very high temperature, or feeling hot, cold or shivery.",
       "all": [
@@ -211,6 +267,62 @@
       "points": 1,
       "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_history_serious",
+      "description": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease.",
+      "all": [
+        {
+          "questionId": "history_serious",
+          "equals": true
+        }
+      ],
+      "points": 2,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "P_weight_loss",
+      "description": "Have you lost weight without trying to.",
+      "all": [
+        {
+          "questionId": "weight_loss",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "P_night",
+      "description": "Does the pain not improve with rest, or is it worse at night.",
+      "all": [
+        {
+          "questionId": "night",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "P_worsening",
+      "description": "Is the pain severe and did it start suddenly, or is it getting worse quickly.",
+      "all": [
+        {
+          "questionId": "worsening",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     }
   ]
 }

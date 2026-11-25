@@ -87,4 +87,5 @@ case("routine_context_answers", "The pain score and duration never change the ne
      answers(pain_score=9, duration=3), "SAFE", "ROUTINE", 0, [])
 
 if __name__ == "__main__":
+    R.add_provisional_cases()
     R.write("build_neck_cases.py")

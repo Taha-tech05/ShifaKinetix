@@ -63,6 +63,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -88,6 +94,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -175,6 +193,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -200,6 +224,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -299,6 +335,18 @@
           "state": "answered"
         },
         {
+          "questionId": "scaphoid_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -324,6 +372,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -411,6 +471,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -436,6 +502,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -523,6 +601,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -548,6 +632,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -635,6 +731,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -660,6 +762,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -747,6 +861,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -772,6 +892,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -859,6 +991,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -884,6 +1022,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -983,6 +1133,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "faint_sick",
           "type": "yesno",
           "value": false,
@@ -1026,6 +1182,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1125,6 +1293,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "faint_sick",
           "type": "yesno",
           "value": false,
@@ -1168,6 +1342,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1255,6 +1441,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": true,
@@ -1280,6 +1472,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1376,6 +1580,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -1395,6 +1605,18 @@
         },
         {
           "questionId": "diabetes",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1484,6 +1706,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -1509,6 +1737,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1599,6 +1839,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -1624,6 +1870,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -1714,6 +1972,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -1742,6 +2006,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "RED_FLAG",
@@ -1757,6 +2033,284 @@
             "matchedAnswers": [],
             "source": "docs/gate-contract.md",
             "reason": "Invalid or conflicting answers; clinical review required."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_scaphoid_tender",
+      "description": "Urgent: After the fall or injury, is the base of your thumb, just below the wrist on the thumb side, very sore when you press it? (provisional red flag, doctor to confirm)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "injury",
+          "state": "answered"
+        },
+        {
+          "questionId": "snap",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "move_after_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "severe_pain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_move",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lost_feeling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "shape_colour",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_clumsy",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "scaphoid_tender",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_stiff",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "tingling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diabetes",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "URGENT",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "URGENT",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "H_scaphoid_tender",
+            "matchedAnswers": [
+              "scaphoid_tender"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "After the fall or injury, is the base of your thumb, just below the wrist on the thumb side, very sore when you press it: see a doctor today.",
+            "level": "URGENT"
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_finger_infection",
+      "description": "Urgent: Is one finger swollen, red and painful, held slightly bent, with pain when you try to straighten it? (provisional red flag, doctor to confirm)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "severe_pain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_move",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lost_feeling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "shape_colour",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_clumsy",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_stiff",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "tingling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diabetes",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "RED_FLAG",
+      "expectedLevel": "URGENT",
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "RED_FLAG",
+        "level": "URGENT",
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "H_finger_infection",
+            "matchedAnswers": [
+              "finger_infection"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Is one finger swollen, red and painful, held slightly bent, with pain when you try to straighten it: see a doctor today.",
+            "level": "URGENT"
           }
         ]
       },
@@ -1849,6 +2403,14 @@
             "reason": "Required safety answer is missing."
           },
           {
+            "ruleId": "M_finger_infection",
+            "matchedAnswers": [
+              "finger_infection"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
             "ruleId": "M_history_serious",
             "matchedAnswers": [
               "history_serious"
@@ -1884,6 +2446,22 @@
             "ruleId": "M_weeks",
             "matchedAnswers": [
               "weeks"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_night",
+            "matchedAnswers": [
+              "night"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_worsening",
+            "matchedAnswers": [
+              "worsening"
             ],
             "source": "docs/gate-contract.md",
             "reason": "Required safety answer is missing."
@@ -1953,6 +2531,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -1978,6 +2562,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2065,6 +2661,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -2090,6 +2692,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2177,6 +2791,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -2202,6 +2822,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2288,6 +2920,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -2313,6 +2951,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2342,7 +2992,7 @@
     },
     {
       "caseId": "injury_asks_details",
-      "description": "A fall or injury opens the snap and movement questions; missing ones block",
+      "description": "A fall or injury opens the snap, movement and base-of-thumb questions; missing ones block",
       "answers": [
         {
           "questionId": "chest",
@@ -2399,6 +3049,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -2427,6 +3083,18 @@
           "type": "yesno",
           "value": false,
           "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
         }
       ],
       "expectedVerdict": "CLARIFY",
@@ -2449,6 +3117,14 @@
             "ruleId": "M_move_after_injury",
             "matchedAnswers": [
               "move_after_injury"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Required safety answer is missing."
+          },
+          {
+            "ruleId": "M_scaphoid_tender",
+            "matchedAnswers": [
+              "scaphoid_tender"
             ],
             "source": "docs/gate-contract.md",
             "reason": "Required safety answer is missing."
@@ -2530,6 +3206,18 @@
           "state": "answered"
         },
         {
+          "questionId": "scaphoid_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -2555,6 +3243,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2653,6 +3353,18 @@
           "state": "answered"
         },
         {
+          "questionId": "scaphoid_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -2678,6 +3390,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2764,6 +3488,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -2789,6 +3519,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -2919,6 +3661,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "faint_sick",
           "type": "yesno",
           "value": false,
@@ -2962,6 +3710,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3060,6 +3820,18 @@
           "state": "answered"
         },
         {
+          "questionId": "scaphoid_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -3085,6 +3857,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3183,6 +3967,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "faint_sick",
           "type": "yesno",
           "value": true,
@@ -3226,6 +4016,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3324,6 +4126,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "faint_sick",
           "type": "yesno",
           "value": false,
@@ -3367,6 +4175,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3453,6 +4273,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": true,
@@ -3478,6 +4304,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3564,6 +4402,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -3589,6 +4433,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3675,6 +4531,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -3700,6 +4562,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -3807,6 +4681,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "faint_sick",
           "type": "yesno",
           "value": null,
@@ -3852,6 +4732,18 @@
           "questionId": "weeks",
           "type": "yesno",
           "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
           "state": "answered"
         }
       ],
@@ -3945,6 +4837,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -3970,6 +4868,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4058,6 +4968,18 @@
           "state": "answered"
         },
         {
+          "questionId": "scaphoid_tender",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -4083,6 +5005,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4159,6 +5093,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -4184,6 +5124,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4282,6 +5234,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "faint_sick",
           "type": "yesno",
           "value": false,
@@ -4325,6 +5283,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4411,6 +5381,12 @@
           "state": "answered"
         },
         {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
           "questionId": "history_serious",
           "type": "yesno",
           "value": false,
@@ -4436,6 +5412,18 @@
         },
         {
           "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
           "type": "yesno",
           "value": false,
           "state": "answered"
@@ -4467,6 +5455,798 @@
         "level": "ROUTINE",
         "score": 0,
         "firedRules": []
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_scaphoid_tender_not_sure",
+      "description": "Not sure about: After the fall or injury, is the base of your thumb, just below the wrist on the thumb side, very sore when you press it? asks the fixed clarification (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "injury",
+          "state": "answered"
+        },
+        {
+          "questionId": "snap",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "move_after_injury",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "severe_pain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_move",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lost_feeling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "shape_colour",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_clumsy",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "scaphoid_tender",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_stiff",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "tingling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diabetes",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_scaphoid_tender",
+            "matchedAnswers": [
+              "scaphoid_tender"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_finger_infection_not_sure",
+      "description": "Not sure about: Is one finger swollen, red and painful, held slightly bent, with pain when you try to straighten it? asks the fixed clarification (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "severe_pain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_move",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lost_feeling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "shape_colour",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_clumsy",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_stiff",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "tingling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diabetes",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "CLARIFY",
+      "expectedLevel": null,
+      "expectedScore": 0,
+      "expectedOutput": {
+        "verdict": "CLARIFY",
+        "level": null,
+        "score": 0,
+        "firedRules": [
+          {
+            "ruleId": "U_finger_infection",
+            "matchedAnswers": [
+              "finger_infection"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Safety answer is uncertain; ask the fixed clarification."
+          }
+        ]
+      },
+      "mustNotBe": "SAFE",
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_night",
+      "description": "Does the pain not improve with rest, or is it worse at night? adds 1 point(s) (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "severe_pain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_move",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lost_feeling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "shape_colour",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_clumsy",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_stiff",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "tingling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diabetes",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 1,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 1,
+        "firedRules": [
+          {
+            "ruleId": "P_night",
+            "matchedAnswers": [
+              "night"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Does the pain not improve with rest, or is it worse at night.",
+            "points": 1
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_night_not_sure",
+      "description": "Not sure about: Does the pain not improve with rest, or is it worse at night? counts at half weight (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "severe_pain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_move",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lost_feeling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "shape_colour",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_clumsy",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_stiff",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "tingling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diabetes",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 0.5,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 0.5,
+        "firedRules": [
+          {
+            "ruleId": "W_night",
+            "matchedAnswers": [
+              "night"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Answer is uncertain; counted at half weight.",
+            "points": 0.5
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_worsening",
+      "description": "Is the pain severe and did it start suddenly, or is it getting worse quickly? adds 1 point(s) (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "severe_pain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_move",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lost_feeling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "shape_colour",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_clumsy",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_stiff",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "tingling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diabetes",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": true,
+          "state": "answered"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 1,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 1,
+        "firedRules": [
+          {
+            "ruleId": "P_worsening",
+            "matchedAnswers": [
+              "worsening"
+            ],
+            "source": "docs/provisional-until-doctor.md",
+            "reason": "Is the pain severe and did it start suddenly, or is it getting worse quickly.",
+            "points": 1
+          }
+        ]
+      },
+      "source": "docs/gate-contract.md",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "caseId": "provisional_worsening_not_sure",
+      "description": "Not sure about: Is the pain severe and did it start suddenly, or is it getting worse quickly? counts at half weight (provisional)",
+      "answers": [
+        {
+          "questionId": "chest",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "breathing",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "onset",
+          "type": "choice",
+          "value": "gradual",
+          "state": "answered"
+        },
+        {
+          "questionId": "severe_pain",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "cannot_move",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "lost_feeling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "shape_colour",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_clumsy",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "inflammation",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "finger_infection",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "history_serious",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "both_hands_stiff",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "tingling",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "diabetes",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "weeks",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "night",
+          "type": "yesno",
+          "value": false,
+          "state": "answered"
+        },
+        {
+          "questionId": "worsening",
+          "type": "yesno",
+          "value": null,
+          "state": "unknown"
+        }
+      ],
+      "expectedVerdict": "SAFE",
+      "expectedLevel": "ROUTINE",
+      "expectedScore": 0.5,
+      "expectedOutput": {
+        "verdict": "SAFE",
+        "level": "ROUTINE",
+        "score": 0.5,
+        "firedRules": [
+          {
+            "ruleId": "W_worsening",
+            "matchedAnswers": [
+              "worsening"
+            ],
+            "source": "docs/gate-contract.md",
+            "reason": "Answer is uncertain; counted at half weight.",
+            "points": 0.5
+          }
+        ]
       },
       "source": "docs/gate-contract.md",
       "label": "draft, awaiting clinician review"

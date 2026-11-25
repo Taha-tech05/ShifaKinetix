@@ -75,7 +75,7 @@ case("input_invalid_choice", "A choice outside the options fails closed",
 
 # ---- Clarification: Not sure never gives SAFE
 case("missing_everything", "No answers at all: every always-asked question is missing",
-     [], "CLARIFY", None, 0, [f"M_{q}" for q in BASE])
+     [], "CLARIFY", None, 0, [f"M_{q}" for q in R.questions if q in BASE])
 case("unknown_weight_bearing_first", "Not sure about walking 4 steps asks the fixed clarification",
      answers(weight_bearing=None), "CLARIFY", None, 0, ["U_weight_bearing"])
 case("unknown_weight_bearing_persistent", "Still not sure after the clarification goes to the unclear screen",
@@ -119,4 +119,5 @@ case("routine_context_answers", "Duration and side never change the result",
 
 
 if __name__ == "__main__":
+    R.add_provisional_cases()
     R.write("build_knee_cases.py")

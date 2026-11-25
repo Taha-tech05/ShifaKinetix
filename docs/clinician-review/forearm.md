@@ -1,15 +1,15 @@
 # Forearm: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `forearm-1`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `forearm`).
+Content version: `forearm-3`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `forearm`).
 
 ## What this region contains
-- **Red-flag questions:** 15 (3 context, 1 gateway, 8 hardStop, 3 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 10: 2 emergency (call emergency help), 5 urgent (see a doctor today), 3 points-based (2 points = soon, 4 points = urgent).
+- **Red-flag questions:** 18 (3 context, 1 gateway, 9 hardStop, 5 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
+- **Gate rules:** 13: 3 emergency (call emergency help), 5 urgent (see a doctor today), 5 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 18 muscles, 6 movements, 5 cluster(s), 12 location and pattern questions.
 
 ## Sources
-- 66 cited (item counts).
+- 72 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author

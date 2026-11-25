@@ -19,15 +19,15 @@ This pack lets a doctor review every region without reading the raw JSON. It is 
 | Region | Brief | Items |
 |---|---|---|
 | Shoulder | [shoulder.md](shoulder.md) | 55 |
-| Knee | [knee.md](knee.md) | 75 |
+| Knee | [knee.md](knee.md) | 83 |
 | Lower back (lumbar) | [lumbar.md](lumbar.md) | 69 |
-| Ankle and foot | [ankle.md](ankle.md) | 66 |
-| Neck | [neck.md](neck.md) | 53 |
-| Hip and groin | [hip.md](hip.md) | 78 |
-| Elbow | [elbow.md](elbow.md) | 63 |
-| Wrist and hand | [wrist.md](wrist.md) | 79 |
-| Chest wall | [chest.md](chest.md) | 50 |
-| Abdominal wall | [abdomen.md](abdomen.md) | 59 |
-| Calf | [calf.md](calf.md) | 50 |
-| Forearm | [forearm.md](forearm.md) | 66 |
-| Head and jaw | [head.md](head.md) | 89 |
+| Ankle and foot | [ankle.md](ankle.md) | 72 |
+| Neck | [neck.md](neck.md) | 69 |
+| Hip and groin | [hip.md](hip.md) | 84 |
+| Elbow | [elbow.md](elbow.md) | 67 |
+| Wrist and hand | [wrist.md](wrist.md) | 87 |
+| Chest wall | [chest.md](chest.md) | 64 |
+| Abdominal wall | [abdomen.md](abdomen.md) | 71 |
+| Calf | [calf.md](calf.md) | 54 |
+| Forearm | [forearm.md](forearm.md) | 72 |
+| Head and jaw | [head.md](head.md) | 95 |

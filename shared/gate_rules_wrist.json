@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "wrist-1",
+  "contentVersion": "wrist-3",
   "region": "wrist",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -141,6 +141,34 @@
       "label": "draft, awaiting clinician review"
     },
     {
+      "ruleId": "H_scaphoid_tender",
+      "description": "After the fall or injury, is the base of your thumb, just below the wrist on the thumb side, very sore when you press it: see a doctor today.",
+      "all": [
+        {
+          "questionId": "scaphoid_tender",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "H_finger_infection",
+      "description": "Is one finger swollen, red and painful, held slightly bent, with pain when you try to straighten it: see a doctor today.",
+      "all": [
+        {
+          "questionId": "finger_infection",
+          "equals": true
+        }
+      ],
+      "level": "URGENT",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
       "ruleId": "P_move_after_injury",
       "description": "Pain or difficulty moving after a fall or injury.",
       "all": [
@@ -256,6 +284,34 @@
       "points": 1,
       "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_night",
+      "description": "Does the pain not improve with rest, or is it worse at night.",
+      "all": [
+        {
+          "questionId": "night",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "P_worsening",
+      "description": "Is the pain severe and did it start suddenly, or is it getting worse quickly.",
+      "all": [
+        {
+          "questionId": "worsening",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     }
   ]
 }

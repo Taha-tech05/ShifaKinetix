@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "chest-1",
+  "contentVersion": "chest-3",
   "region": "chest",
   "label": "draft, awaiting clinician review",
   "note": "Chest wall safety questions (gate contract v2). Chest pain can come from the heart or lungs, so this bank is the strictest: the NHS chest-pain and costochondritis pages (999 lists; chest pain page last reviewed 8 August 2023, costochondritis 14 August 2026) make every 999 sign EMERGENCY. Even when no sign fires, the NHS says to get medical advice for unexplained chest pain, so every muscle in this region is flagged to route to a doctor (see narrowing_chest.json). The chest pain page is past its stated review date (8 August 2026).",
@@ -96,6 +96,86 @@
       ]
     },
     {
+      "questionId": "trauma",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did the chest pain start after a blow, fall or accident?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 3 and 4: no trauma question in the chest bank (possible collapsed lung, broken rib or internal injury). Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if you hurt your chest or ribs in an injury just before the pain started. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "pneumothorax_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Did sudden sharp chest pain start together with sudden shortness of breath?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 4: collapsed lung (pneumothorax) was missing. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if both came on suddenly together. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "pe_leg_signs",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Is one of your legs swollen, painful or red?",
+      "required": true,
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "Urgent advice",
+      "adaptation": "Audit check 4: pulmonary embolism was partial (no leg signs). Provisional: leg signs with chest pain follow the existing pe_signs level. Draft, requires clinician review.",
+      "clarification": "Answer Yes if one leg, usually the calf or thigh, is swollen, painful or red. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "new_neuro",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Do you have new weakness, numbness or loss of feeling in an arm or a leg?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 3: no new-neurological-deficit question in this bank. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if the weakness or numbness is new since the pain started. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "limb_cold",
+      "type": "yesno",
+      "tier": "hardStop",
+      "wording": "Has an arm or a leg suddenly turned cold, pale or blue?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Audit check 3: no neurovascular question in this bank (a sign of a torn main blood vessel). Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes for a limb that suddenly became cold, pale or blue. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [
+        true
+      ],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
       "questionId": "comes_goes",
       "type": "yesno",
       "tier": "weighted",
@@ -159,6 +239,34 @@
       "adaptation": "NHS cause list: 'tingling feeling on skin, skin rash appears that turns into blisters' (shingles). Cause list, not an urgency list. Draft, requires clinician review.",
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
+    },
+    {
+      "questionId": "history_serious",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 2 points as the lower-back bank (Leicestershire NHS leaflet: see a GP or call 111 urgently). Audit check 3: cancer history was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "Answer Yes if a doctor has ever told you that you had any of these. If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "questionId": "weight_loss",
+      "type": "yesno",
+      "tier": "weighted",
+      "wording": "Have you lost weight without trying to?",
+      "required": true,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "sourceSection": "none: provisional (see the adaptation)",
+      "adaptation": "Same wording and 1 point as the lower-back bank (NHS see-a-GP sign). Audit check 3: weight loss was missing here. Provisional. Draft, requires clinician review.",
+      "clarification": "If you cannot tell, choose Not sure.",
+      "dangerAnswers": [],
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "questionId": "pain_score",

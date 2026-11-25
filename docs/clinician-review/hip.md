@@ -1,15 +1,15 @@
 # Hip and groin: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `hip-1`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `hip`).
+Content version: `hip-2`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `hip`).
 
 ## What this region contains
-- **Red-flag questions:** 23 (2 context, 3 gateway, 14 hardStop, 4 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 19: 8 emergency (call emergency help), 6 urgent (see a doctor today), 5 points-based (2 points = soon, 4 points = urgent).
+- **Red-flag questions:** 26 (2 context, 3 gateway, 14 hardStop, 7 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
+- **Gate rules:** 22: 8 emergency (call emergency help), 6 urgent (see a doctor today), 8 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 15 muscles, 6 movements, 3 cluster(s), 12 location and pattern questions.
 
 ## Sources
-- 78 cited (item counts).
+- 84 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author

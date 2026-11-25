@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "forearm-1",
+  "contentVersion": "forearm-3",
   "region": "forearm",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
@@ -35,6 +35,20 @@
       "level": "EMERGENCY",
       "source": "https://www.nhs.uk/conditions/heart-attack/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "E_compartment_signs",
+      "description": "Is your forearm very painful, hard and tight, and much worse when you move your fingers or wrist: call emergency help.",
+      "all": [
+        {
+          "questionId": "compartment_signs",
+          "equals": true
+        }
+      ],
+      "level": "EMERGENCY",
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     },
     {
       "ruleId": "H_exertion_pain",
@@ -139,6 +153,34 @@
       "points": 1,
       "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
       "label": "draft, awaiting clinician review"
+    },
+    {
+      "ruleId": "P_night",
+      "description": "Does the pain not improve with rest, or is it worse at night.",
+      "all": [
+        {
+          "questionId": "night",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
+    },
+    {
+      "ruleId": "P_worsening",
+      "description": "Is the pain severe and did it start suddenly, or is it getting worse quickly.",
+      "all": [
+        {
+          "questionId": "worsening",
+          "equals": true
+        }
+      ],
+      "points": 1,
+      "source": "docs/provisional-until-doctor.md",
+      "label": "draft, awaiting clinician review",
+      "provisional": "provisional, doctor to confirm"
     }
   ]
 }

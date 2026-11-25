@@ -526,6 +526,7 @@ Zaid runs this with the doctor (task Z2). Record the doctor's answer next to eac
 doctor actually answered.** Anything unanswered stays "doctor to confirm". Sources: the audit and #47.
 
 **D1. Missing region dangers.** For each: add a question? wording? care level? source?
+- **Provisional draft done** (Zaid, PR #75 open; the doctor has not seen it): 11 new hard-stop questions for neck, chest, abdomen, wrist, head, calf and forearm (`scripts/add_provisional_flags.py`, rows 6 and 7 of `docs/provisional-until-doctor.md`). Not done: the shoulder-tip mimic question (live region; needs Taha). The boxes below stay unticked until the doctor answers.
 - [ ] Neck: myelopathy (missing); dissection warning signs (partial: only confusion and slurred speech).
 - [ ] Chest: pneumothorax (missing); a trauma question (missing); pulmonary embolism leg signs (partial).
 - [ ] Abdomen: aortic aneurysm (partial: only a generic sudden-severe question).
@@ -542,6 +543,7 @@ doctor actually answered.** Anything unanswered stays "doctor to confirm". Sourc
 - [ ] (a) remove the question and rule, (b) replace it with a question that needs no movement, or (c) keep only with the doctor's sign-off.
 
 **D4. Universal flags and their levels.** Night or rest pain (missing everywhere except lumbar); weight loss and cancer history (missing in knee, ankle, neck, hip, chest, abdomen, head);
+- **Provisional draft done** (Zaid, PR #75 open; the doctor has not seen it): night pain, weight loss, cancer history and rapid worsening added where the audit found them missing, plus trauma, new nerve signs, cold limb and neck shape (rows 8 and 9 of `docs/provisional-until-doctor.md`). Not done: the shoulder, and the flags left out on purpose (listed in that row). The boxes below stay unticked until the doctor answers.
 rapid progression (missing in knee, neck, elbow, wrist, forearm); trauma (missing in chest, abdomen); new neurological deficit (chest, abdomen); swelling or deformity (neck, chest, head); neurovascular signs (chest, abdomen, head).
 - [ ] For each flag: which regions does it apply to, and at what care level?
 

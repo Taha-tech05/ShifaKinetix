@@ -116,4 +116,5 @@ case("routine_context_answers", "The pain score, duration and where the pain is 
      answers(pain_score=9, duration=2, side="all"), "SAFE", "ROUTINE", 0, [])
 
 if __name__ == "__main__":
+    R.add_provisional_cases()
     R.write("build_abdomen_cases.py")
