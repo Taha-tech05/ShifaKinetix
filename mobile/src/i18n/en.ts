@@ -447,6 +447,12 @@ export const en = {
     refresh: 'Check for replies',
     didYouMean: 'Did you mean this?',
     matchNone: 'We could not match your words to an answer. Please choose an answer.',
+    matchOffline: 'We could not check your words just now, so they were not used as an answer. Please choose an answer with the buttons.',
+    matchFailed: 'We could not finish checking your words, so they were not used as an answer. Please choose an answer with the buttons.',
+    matchDeclined: 'Okay. Your words were not used as an answer. Please choose an answer with the buttons.',
+    matchChanged: 'Okay. Please choose your answer with the buttons.',
+    matchNotForThis: 'This question can only be answered with the buttons. Your words were not used as an answer.',
+    matchWorking: 'Checking your words...',
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'the shoulder' },
