@@ -6,8 +6,7 @@ import type { IntakeStore } from '../storage/intakeStore';
 import { structuredGateInputs } from '../flow/gateInputs';
 import { withMovementUncertainty } from './sessionEvaluator';
 import { evaluateSessionGate, REVIEW_PREFIX, safetyReviewToken } from './sessionAdapter';
-import { gateRegion, LEGACY_REGION } from './region';
-import { SUB_REGIONS } from '../regions/subregion';
+import { gateRegion, isKnownSubRegion } from './region';
 
 /** The safety bank of a selection's region. Null when the region has no bank (it then fails closed everywhere below). */
 const bankOf = (selection: { regionId: string } | null | undefined): Bank | null => bankFor(gateRegion(selection?.regionId));
@@ -33,9 +32,7 @@ function readContext(value: unknown): Context {
   const s = value as Context;
   if (!['exact', 'region'].includes(s.mode ?? '') || !s.selection
     || !isRegionEnabled(s.selection.regionId)    // fail closed: a region that is not enabled (or unknown) is not resumed
-    || (gateRegion(s.selection.regionId) === LEGACY_REGION   // the first region's sub-regions are known; others only need to be text
-      ? !SUB_REGIONS.includes(s.selection.subRegionId)
-      : typeof s.selection.subRegionId !== 'string')
+    || !isKnownSubRegion(s.selection.regionId, s.selection.subRegionId)   // the sub-region must be in THAT region's map
     || !['bone', 'muscle'].includes(s.selection.layer)
     || !s.selection.point || ![s.selection.point.x, s.selection.point.y, s.selection.point.z].every(Number.isFinite)
     || (s.selection.hitStructure !== null && (!s.selection.hitStructure

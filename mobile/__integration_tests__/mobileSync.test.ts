@@ -3,12 +3,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openDatabase } from '../__storage_tests__/sqlite';
 import { SafetySession } from '../src/gate/safetySession';
-import { questions, SafetyAnswer } from '../src/gate/evaluate';
+import { CONTENT_VERSION, questions, SafetyAnswer } from '../src/gate/evaluate';
 import { useSession } from '../src/store/session';
 import { ApiClient } from '../src/storage/apiClient';
 import * as SafetyCoordinator from '../src/gate/safetySession';
 import { submitMovementDurable, goBackDurable } from '../src/flow/live';
 import { loadCases } from '../src/server/cases';
+import kneeCases from '../../shared/gate_test_cases_knee.json';
 import { LOW_RISK } from '../__tests__/support/safetyAnswers';
 
 // Run through scripts/check_mobile_sync.py: no mocked HTTP, gate, store or database.
@@ -168,4 +169,22 @@ test('the doctors latest cases come from the seeded demo cases, judged by the re
   const safeReport = await doctor.patientReport('demo-case-safe').catch((e: Error) => e.message);
   expect(safeReport).toMatchObject({ status: 'READY' });
   expect(JSON.stringify(safeReport)).not.toMatch(/differential|condition|score|firedRules/);
+}, 30000);
+
+// T6: a knee intake is uploaded with its region and judged by the SERVER under the knee bank; the answers are the same ones the phone judged.
+test('a knee intake uploads with its region, the server agrees with the phone, and a wrong region is refused in plain words', async () => {
+  const safe = (kneeCases.cases as { answers: SafetyAnswer[]; expectedOutput: { verdict: string } }[]).find((c) => c.expectedOutput.verdict === 'SAFE')!;
+  const kneeId = `http-knee-${++sequence}`;
+  await opened.store.createIntake(kneeId, 'knee');
+  for (const a of safe.answers) await opened.store.saveAnswer(kneeId, a);
+  const sent = await opened.store.syncOrdered(kneeId, 'fictional-patient', (e) => patient.send(e));
+  expect(sent.remaining).toBe(0);
+  expect(await patient.gate(kneeId)).toEqual(await opened.store.savedGate(kneeId));
+  expect((await patient.gate(kneeId)).verdict).toBe('SAFE');
+  // the first event fixed the region: an event with no region (the shoulder) or a made-up one is refused and nothing changes
+  const event = { kind: 'answer' as const, intakeId: kneeId, idempotencyKey: `${kneeId}:x`, contentVersion: CONTENT_VERSION,
+    answer: safe.answers[0] };
+  await expect(patient.send(event)).rejects.toMatchObject({ code: 'REGION_MISMATCH' });
+  await expect(patient.send({ ...event, region: 'hand', contentVersion: 'hand-1' })).rejects.toMatchObject({ code: 'REGION_UNSUPPORTED' });
+  expect(await patient.gate(kneeId)).toEqual(await opened.store.savedGate(kneeId));
 }, 30000);

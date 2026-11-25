@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import kneeCases from '../../shared/gate_test_cases_knee.json';
-import { IntakeStore, REGION_NOT_SYNCABLE_MESSAGE, SqlDatabase, SYNCABLE_REGIONS, UNRECOGNISED_REGION_MESSAGE } from '../src/storage/intakeStore';
+import { IntakeStore, SqlDatabase, SYNCABLE_REGIONS, UNRECOGNISED_REGION_MESSAGE } from '../src/storage/intakeStore';
 import { SafetyAnswer as Answer, BANKS, CONTENT_VERSION, GateOutput } from '../src/gate/evaluate';
 import { lowRiskAnswers } from '../__tests__/support/safetyAnswers';
 import { SafetySession } from '../src/gate/safetySession';
@@ -202,20 +202,27 @@ test('a database made before the region column existed is upgraded and keeps its
 
 // ---------------------------------------------------------------- the queue says why it did not upload (Taha, point 3)
 
-test('only the shoulder is syncable today', () => {
-  expect(SYNCABLE_REGIONS).toEqual(['shoulder']);
+test('every region with a bank is syncable, and nothing else', () => {
+  expect([...SYNCABLE_REGIONS].sort()).toEqual(Object.keys(BANKS).sort());
 });
 
-test('a non-shoulder intake is not uploaded: nothing is sent, the data stays, and the message says why', async () => {
+test('a non-shoulder intake uploads with its region on every event, answers and context alike', async () => {
   await store.createIntake('k', 'knee');
   for (const a of kneeSafe()) await store.saveAnswer('k', a);
   const before = (await store.pending('k')).length;
   expect(before).toBeGreaterThan(0);
-  const send = jest.fn();
-  await expect(store.syncOrdered('k', 'who', send)).rejects.toThrow(REGION_NOT_SYNCABLE_MESSAGE);
-  expect(send).not.toHaveBeenCalled();
+  const sent: Record<string, unknown>[] = [];
+  const result = await store.syncOrdered('k', 'who', async (event) => { sent.push(event as unknown as Record<string, unknown>); });
+  expect(result).toEqual({ sent: before, remaining: 0 });
+  expect(sent.every((e) => e.region === 'knee' && e.contentVersion === BANKS.knee.contentVersion)).toBe(true);
+});
+
+test('a failed upload of a non-shoulder intake keeps every event queued', async () => {
+  await store.createIntake('k', 'knee');
+  for (const a of kneeSafe()) await store.saveAnswer('k', a);
+  const before = (await store.pending('k')).length;
+  await expect(store.syncOrdered('k', 'who', async () => { throw new Error('REGION_MISMATCH'); })).rejects.toThrow('REGION_MISMATCH');
   expect((await store.pending('k')).length).toBe(before);                      // data retained
-  expect(REGION_NOT_SYNCABLE_MESSAGE).toMatch(/saved on this phone/);
 });
 
 test('an intake whose region is not recognised is not uploaded either, with its own message', async () => {
@@ -232,6 +239,7 @@ test('a shoulder intake still uploads as before', async () => {
   const result = await store.syncOrdered('s', 'who', send);
   expect(result.remaining).toBe(0);
   expect(send).toHaveBeenCalled();
+  for (const [event] of send.mock.calls as unknown as [Record<string, unknown>][]) expect(event).not.toHaveProperty('region'); // absent means the shoulder
 });
 
 // ---------------------------------------------------------------- each region has its own cached content and version

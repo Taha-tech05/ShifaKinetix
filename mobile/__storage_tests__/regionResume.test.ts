@@ -6,6 +6,7 @@ import { IntakeStore, SqlDatabase } from '../src/storage/intakeStore';
 import { SafetySession, safetySnapshot } from '../src/gate/safetySession';
 import { runNarrowing } from '../src/flow/intake';
 import { REGION_KEYS, REGIONS, regionIdFor } from '../src/regions/registry';
+import { mapOf } from '../src/regions/maps';
 import { narrowingInputFrom, useSession } from '../src/store/session';
 import { lowRiskAnswers } from '../__tests__/support/safetyAnswers';
 
@@ -107,4 +108,46 @@ test('a new intake cannot start without a chosen, enabled region', async () => {
   await expect(session.start('knee-start')).rejects.toThrow(); // a region that is not enabled
   expect(await store.latestIntake()).toBeNull(); // neither left an intake behind
   session.dispose();
+});
+
+// Item B: for a region that IS enabled, a sub-region must be in that region's own map. Enabled here only for the test, then put back.
+describe('the sub-region of a saved intake must be in its own region\'s map', () => {
+  const was = REGIONS.knee.enabled;
+  beforeEach(() => { REGIONS.knee.enabled = true; useSession.getState().reset(); });
+  afterEach(() => { REGIONS.knee.enabled = was; });
+
+  const select = (subRegionId: string) => {
+    useSession.getState().setMode('region');
+    useSession.getState().setSelection({ regionId: 'knee_left', subRegionId, point: { x: 0, y: 1, z: 0 }, layer: 'muscle', hitStructure: null });
+  };
+
+  test('a knee place from the knee map is accepted', async () => {
+    select(mapOf('knee').subRegions[0].id);
+    const session = new SafetySession(store);
+    await session.start('knee-ok');
+    expect(await store.latestIntake()).toBe('knee-ok');
+    session.dispose();
+  });
+
+  test.each(['front', 'top', 'scapular', 'typo', ''])('%p (a shoulder place, or not a place) is refused and leaves no intake', async (sub) => {
+    select(sub);
+    const session = new SafetySession(store);
+    await expect(session.start('knee-bad')).rejects.toThrow('Invalid saved intake.');
+    expect(await store.latestIntake()).toBeNull();
+    session.dispose();
+  });
+
+  test('a saved knee intake whose sub-region was changed to a shoulder one does not resume', async () => {
+    select(mapOf('knee').subRegions[0].id);
+    const session = new SafetySession(store);
+    await session.start('knee-saved');
+    session.dispose();
+    const saved = safetySnapshot(useSession.getState());
+    await store.saveContext('knee-saved', { ...saved, selection: { ...saved.selection!, subRegionId: 'front' } });
+    useSession.getState().reset();
+    const resumed = new SafetySession(store);
+    await expect(resumed.resumeLatest()).rejects.toThrow('Invalid saved intake.');
+    expect(useSession.getState().selection).toBeNull();
+    resumed.dispose();
+  });
 });
