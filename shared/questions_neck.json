@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "neck-3",
+  "contentVersion": "neck-4",
   "region": "neck",
   "label": "draft, awaiting clinician review",
   "note": "Neck safety questions (gate contract v2). Built from the Canadian C-Spine Rule (Stiell et al. 2001, https://pubmed.ncbi.nlm.nih.gov/11597285/) for neck injuries, the NHS meningitis page (999 list, last reviewed 12 June 2026) and the NHS neck-pain page (see-a-GP list only, last reviewed 27 April 2023, past its stated review date). The low-risk factors of the rule are not used; the rotation step is asked after any injury, which is more cautious. The pain score carries no points because no neck source gives one.",
@@ -143,7 +143,7 @@
       "questionId": "cannot_turn",
       "type": "yesno",
       "tier": "hardStop",
-      "wording": "Are you unable to turn your head halfway to look over your shoulder, to the left and to the right?",
+      "wording": "Since the injury, have you been unable to turn your head halfway to look over your shoulder, to the left and to the right, because of pain or stiffness? Please do not try it now.",
       "required": false,
       "askWhen": [
         {
@@ -156,11 +156,12 @@
       "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
       "label": "draft, awaiting clinician review",
       "sourceSection": "Results: high-risk factor present that mandates radiography; able to actively rotate neck 45 degrees",
-      "adaptation": "Self-tried version of the rule's last step ('actively rotate neck 45 degrees to the left and right'). In the rule this is done only after a low-risk factor; here it is asked after any injury, which is more cautious. Not validated as self-assessment.",
-      "clarification": "Turn gently and stop if it hurts sharply. If you cannot tell, choose Not sure again.",
+      "adaptation": "The Canadian C-Spine Rule's last step ('actively rotate neck 45 degrees to the left and right') is an examiner's test. Provisional change (D3): the patient reports what they have already noticed and is told not to try it, so the app never asks someone with a possible neck injury to move the neck. Asked after any injury, which is more cautious. Not validated as self-assessment. Draft, requires clinician review.",
+      "clarification": "Do not try turning your head to check. Answer from what you noticed since the injury. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
         true
-      ]
+      ],
+      "provisionalChange": "provisional, doctor to confirm"
     },
     {
       "questionId": "illness",

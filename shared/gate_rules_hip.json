@@ -64,7 +64,8 @@
       ],
       "level": "EMERGENCY",
       "source": "https://www.nhs.uk/symptoms/hip-pain/",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "provisional": "software policy, no cited source: the cutoff is a draft choice, doctor to confirm"
     },
     {
       "ruleId": "E_numb_after_injury",
@@ -211,7 +212,8 @@
       ],
       "points": 2,
       "source": "https://www.nhs.uk/symptoms/hip-pain/",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "provisional": "software policy, no cited source: the cutoff is a draft choice, doctor to confirm"
     },
     {
       "ruleId": "P_pain_moderate",
@@ -225,7 +227,8 @@
       ],
       "points": 1,
       "source": "https://www.nhs.uk/symptoms/hip-pain/",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "provisional": "software policy, no cited source: the cutoff is a draft choice, doctor to confirm"
     },
     {
       "ruleId": "P_limits_activity",

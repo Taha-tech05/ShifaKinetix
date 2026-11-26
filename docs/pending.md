@@ -6,7 +6,7 @@ CONTENT_DUE: ____-__-__ (Taha fills in)
 > Demo only, not for real patients. Everything here is "draft, awaiting clinician review". Nothing is validated or approved.
 > First written from the state of `develop` after PRs #29, #40, #41, #45, #49, #50, #51 and #52 were merged. **Updated 2026-11-25** after
 > #54 (Z1), #55 (S1), #57 (Z3), #58 (S2), #59 (S3), #60 and #61 (Z8), #62 (S4), #63 (T1, T2), #64 (gate wiring), #65 (T4), #66 (S3 extras), #71 (Z3b), #72 (Z5) and #73 (Z4) were merged,
-> #68 (T6), #69 (item B), #70 (pgvector store), #74 (retrieval evaluation), #75 (provisional D1 and D4 flags) and #10 (Bearer scheme for `/docs`). Open PRs (all into `develop`, stacked on #76, the T7 auth core): #76 (T7 PR 2), #81 (T7 PR 3), #82 (T7 PR 4), #83 (T8 patient side), #84 (T8 doctor side), #85 (T8b matcher wiring), #86 (T9).
+> #68 (T6), #69 (item B), #70 (pgvector store), #74 (retrieval evaluation), #75 (provisional D1 and D4 flags) and #10 (Bearer scheme for `/docs`). Also merged since: #76 (T7 PR 2, the T7 auth core), #77 (provisional D2, D3, D5 to D10 answers), #80 (device test record D1 to D34), #81 (T7 PR 3), #82 (T7 PR 4), #83 (T8 patient side) and #84 (T8 doctor side). Open PRs (into `develop`): #85 (T8b matcher wiring), #86 (T9), #87 (docs).
 > Facts below were checked in the repo or on GitHub unless a line says **unverified**. Re-check a line reference before you rely on it: code moves.
 > Each task block has a **Status** line. DONE means merged to `develop` unless it says the PR is open.
 
@@ -160,7 +160,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 ### Z3b. `subRegions` on the pain zones of knee, ankle and lumbar (the Zaid part of the sub-region work)
 
 - **Priority:** DEMO-CRITICAL (T5 cannot point a zone on the body without it). **Blocked by:** nothing: T2 is done. **Unblocks:** T5.
-- **Status: DONE** (Zaid, PR to be linked): `subRegions` added by `scripts/add_movement_zones.py` to the 30 body-area zones (of 41) of knee, ankle and lumbar (closed lists and each movement's `painZones`), checked against the maps both ways by `server/tests/test_pain_zone_subregions.py`; zone ids unchanged. Of the seven open questions, three need the doctor (`docs/open-points-for-doctor.md` section 9); the rest are answered in the PR.
+- **Status: DONE** (Zaid, PR #71, merged): `subRegions` added by `scripts/add_movement_zones.py` to the 30 body-area zones (of 41) of knee, ankle and lumbar (closed lists and each movement's `painZones`), checked against the maps both ways by `server/tests/test_pain_zone_subregions.py`; zone ids unchanged. Of the seven open questions, three need the doctor (`docs/open-points-for-doctor.md` section 9); the rest are answered in the PR.
 - **What and why.** Z3 added labels to the 41 zones but not `subRegions` (a grep of `shared/pain_zones_*.json` and `shared/narrowing_*.json` finds none), because the ids did not exist yet. T2 now provides them.
   For knee, ankle and lumbar the sub-region ids are **your zone ids without the region prefix** (`knee.front_thigh` is the sub-region `front_thigh`), so for most zones `subRegions` is just that one id.
   The ids, how they were chosen and **seven open questions for Zaid** are in `docs/review/region-subregion-ids-for-zaid.md`. Examples of the questions: `knee.ankle_heel` holds no structure in the map; the lower back is a midline region with no left or right; two regions have different ids for the same body area.
@@ -565,10 +565,12 @@ doctor actually answered.** Anything unanswered stays "doctor to confirm". Sourc
 - [ ] Shoulder: a shoulder-tip pain mimic question (the shoulder bank has none).
 
 **D2. Pain-score cutoffs.** The numbers 8 to 10 (2 points) and 6 or 7 (1 point) have no source (NHS says "severe").
+- **Provisional answer** (Zaid, PR #77 open; the doctor has not seen it): the numbers and the hip rule stay, now marked "software policy, no cited source" (row 12 of `docs/provisional-until-doctor.md`).
 - [ ] What replaces them (for example inability to bear weight, deformity), or do they stay as "software policy"?
 - [ ] Hip rule `E_severe_after_injury` (pain 8 or more after injury gives EMERGENCY): keep, or drop to URGENT?
 
 **D3. Neck `cannot_turn`.** It asks the patient to turn the head after an injury; the source rule uses rotation only for low-risk patients.
+- **Provisional answer** (Zaid, PR #77 open; the doctor has not seen it): option (b): the question now asks what the patient already noticed and says not to try it (row 10 of `docs/provisional-until-doctor.md`).
 - [ ] (a) remove the question and rule, (b) replace it with a question that needs no movement, or (c) keep only with the doctor's sign-off.
 
 **D4. Universal flags and their levels.** Night or rest pain (missing everywhere except lumbar); weight loss and cancer history (missing in knee, ankle, neck, hip, chest, abdomen, head);
@@ -577,22 +579,27 @@ rapid progression (missing in knee, neck, elbow, wrist, forearm); trauma (missin
 - [ ] For each flag: which regions does it apply to, and at what care level?
 
 **D5. Level mapping (#47 section 4).**
+- **Provisional answer** (Zaid, PR #77 open; the doctor has not seen it): the three calf "A&E straight away" items are now EMERGENCY; "4 steps" and the 2-point items stay (rows 11 and 13 of `docs/provisional-until-doctor.md`).
 - [ ] Calf leaflet items that say "A&E straight away" are URGENT today; should any be EMERGENCY?
 - [ ] Items that say "GP or 111 urgently" (cancer, HIV, TB, inflammatory arthritis, feeling unwell, worsening leg weakness) get 2 points (SOON); should any be URGENT?
 - [ ] The "4 steps" in the knee and ankle weight-bearing questions needs a source, or the wording becomes "take steps".
 
 **D6. Self-performed movements.**
+- **Provisional answer** (Zaid, PR #77 open; the doctor has not seen it): no change. No straight leg raise as a self-test; back arch, bridge and side-lying leg lift stay out of the patient flow; the `safe_seated` and `safe_with_support` proposals stay, and a SAFE gate result comes first (row 15 of `docs/provisional-until-doctor.md`).
 - [ ] Is any self-performed straight leg raise acceptable? (Today: no, it is an examiner's test and the app does not offer it.)
 - [ ] Lumbar standing back arch and bridge, and side-lying leg lift (lumbar and hip): acceptable as self-tests, with what note?
 - [ ] Confirm the `safe_seated` / `safe_with_support` proposals for knee and ankle, and that a SAFE gate result is enough before the weight-bearing ones.
 
 **D7. The weakness question.** After a movement: Normal, Pain, Weak, Could not do it, Not sure, with Pain, Weak and Could not do it selectable together; "Not sure" is unknown for all three.
+- **Provisional answer** (Zaid, PR #77 open; the doctor has not seen it): approved as proposed (row 16 of `docs/provisional-until-doctor.md`).
 - [ ] Approve or change.
 
 **D8. Numbness or tingling during a movement.** Proposal: record as a structured neurological fact and let the gate's existing care levels decide, not an automatic emergency. It needs a new gate input and rule (a separate round).
+- **Provisional answer** (Zaid, PR #77 open; the doctor has not seen it): no new gate input for now; the fixed safety note already tells the patient to stop. A new input would be a frozen-core change better made after the doctor decides (row 16).
 - [ ] Yes or no, and at what care level?
 
 **D9. Chest, abdomen and head/jaw: non-musculoskeletal causes the differential must list** (proposed from the audit; the doctor adds or removes).
+- **Provisional answer** (Zaid, PRs #73 and #77; the doctor has not seen it): every cause on this list is now in a condition table as a danger condition with a defining question: chest (heart attack, angina, blood clot in the lung, aortic tear, collapsed lung), abdomen (appendicitis, blocked bowel, gut bleeding, serious abdominal emergency, pregnancy emergency, aortic aneurysm, trapped hernia), neck (torn neck blood vessel or stroke), head and jaw (stroke, meningitis, head injury, inflamed head arteries, heart-related jaw pain). The shoulder already had `cardiac_referral`. One lower-priority condition per table was dropped to stay within 8 (row 14).
 - [ ] Chest: heart attack (cardiac), aortic dissection, pulmonary embolism, pneumothorax.
 - [ ] Abdomen: acute abdomen, strangulated hernia, aortic aneurysm.
 - [ ] Head and jaw: giant cell arteritis, jaw pain from the heart on exertion.
@@ -601,6 +608,7 @@ rapid progression (missing in knee, neck, elbow, wrist, forearm); trauma (missin
 - [ ] Which of these are "danger" conditions with a defining feature?
 
 **D10. Other items.**
+- **Provisional answer** (Zaid, PR #77 open; the doctor has not seen it): no change to any item; free text on red-flag questions stays off (row 17).
 - [ ] Zone lists (knee, ankle, lumbar) and the muscle-to-zone mappings in `shared/muscle_pain_zones.json`; wording "It spreads or travels" and "Somewhere else".
 - [ ] The fixed safety-note wording ("Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.").
 - [ ] Switching region in the app starts a NEW intake and re-asks the universal questions (agreed by Zaid, Saud, Taha in #51): acceptable?

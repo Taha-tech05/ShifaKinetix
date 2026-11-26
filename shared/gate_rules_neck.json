@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "neck-3",
+  "contentVersion": "neck-4",
   "region": "neck",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",

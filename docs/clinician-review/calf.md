@@ -1,11 +1,11 @@
 # Calf: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `calf-3`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `calf`).
+Content version: `calf-4`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `calf`).
 
 ## What this region contains
 - **Red-flag questions:** 16 (3 context, 9 hardStop, 4 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 12: 4 emergency (call emergency help), 4 urgent (see a doctor today), 4 points-based (2 points = soon, 4 points = urgent).
+- **Gate rules:** 12: 7 emergency (call emergency help), 1 urgent (see a doctor today), 4 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 8 muscles, 6 movements, 1 cluster(s), 11 location and pattern questions.
 
 ## Sources

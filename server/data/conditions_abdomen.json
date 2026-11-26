@@ -154,18 +154,23 @@
       "provisional": "provisional, doctor to confirm"
     },
     {
-      "id": "urinary_retention",
-      "name": "Possible blocked bladder",
+      "id": "aortic_aneurysm",
+      "name": "Possible swollen or torn main blood vessel",
       "danger": true,
       "features": [
         {
-          "q": "cannot_pee",
+          "q": "aortic_signs",
           "expect": true,
           "w": 3,
           "defining": true
         },
         {
-          "q": "blocked",
+          "q": "sudden_severe",
+          "expect": true,
+          "w": 2
+        },
+        {
+          "q": "worse_suddenly",
           "expect": true,
           "w": 1
         }
@@ -175,17 +180,18 @@
       "provisional": "provisional, doctor to confirm"
     },
     {
-      "id": "abdominal_wall_hernia",
-      "name": "Possible hernia",
-      "danger": false,
+      "id": "trapped_hernia",
+      "name": "Possible hernia that is trapped or painful",
+      "danger": true,
       "features": [
         {
-          "q": "lump",
+          "q": "lump_symptoms",
           "expect": true,
-          "w": 2
+          "w": 3,
+          "defining": true
         },
         {
-          "q": "lump_symptoms",
+          "q": "lump",
           "expect": true,
           "w": 2
         },
