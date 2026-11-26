@@ -5,8 +5,14 @@ Status: draft, awaiting clinician review. Demo only, not for real patients.
 ## What is complete
 
 The saved assessment uploads on its own when the safety flow ends (urgent,
-unclear and result screens), with **Try again** if it fails. The server screens
-offer a sync status and upload screen. The older **Saved assessment and sync**
+unclear and result screens). The patient stays on that screen. A stricter server
+safety result takes over: the screens that need SAFE redirect to urgent or
+unclear. A server result never makes the phone's result less strict. A failed
+upload shows **Try again** and is retried while the app is open (every 30 seconds
+and when the app returns to the front). The retry list is in memory: after a
+restart, leftover events are sent when a patient signs in with no assessment
+open, or when an end screen is reached again. The sync status and server report
+screens are for developers (long-press "Connected" on the server screen). The older **Saved assessment and sync**
 form was removed from the patient screens (its component and tests are still in
 the repo, but no screen uses it). Doctors read reports on the doctor report
 screen. The normal app role picker does not authorize it. Differential access is

@@ -26,17 +26,20 @@ export default function ServerConnection() {
     <ServerScreen title="Server connection">
       {connected ? (
         <Card>
-          <AppText variant="bodyStrong" color={colors.text}>Connected</AppText>
+          <Pressable testID="dev-server-options" accessible={false} onLongPress={() => setShowDev((v) => !v)}>
+            <AppText variant="bodyStrong" color={colors.text}>Connected</AppText>
+          </Pressable>
           <AppText>{`Signed in as ${identity.id} (${identity.role}), confirmed by the server.`}</AppText>
           <AppText variant="secondary" color={colors.muted}>{baseUrl}</AppText>
-          {identity.role === 'patient' ? (
+          {identity.role !== 'patient' ? (
+            <Button label="Latest cases" onPress={() => router.push('/server/doctor' as never)} />
+          ) : showDev ? (
+            // developer only (long press on "Connected"): patients never need these, the upload is automatic
             <>
               <Button label="Server report" onPress={() => router.push('/server/report' as never)} />
               <Button label="Sync status" variant="outline" onPress={() => router.push('/server/sync' as never)} />
             </>
-          ) : (
-            <Button label="Latest cases" onPress={() => router.push('/server/doctor' as never)} />
-          )}
+          ) : null}
           <Button label="Disconnect" variant="text" onPress={disconnect} />
         </Card>
       ) : (

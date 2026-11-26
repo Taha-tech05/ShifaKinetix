@@ -5,6 +5,7 @@ import { openSafetySession, safetyFingerprint } from '../gate/safetySession';
 import { isSelectionBlocked } from '../regions/guard';
 import { REGION_UNAVAILABLE_ROUTE } from '../regions/registry';
 import { useSession } from '../store/session';
+import { useServerStops } from '../server/serverStop';
 import { isSafe, routeAfterGate } from './intake';
 
 /**
@@ -12,6 +13,8 @@ import { isSafe, routeAfterGate } from './intake';
  * Without the verdict SAFE it sends the patient back to where the verdict leads, and renders nothing else.
  * A region that is not enabled (regions/registry.ts) never passes, whatever the stored verdict is: it goes to the neutral
  * "not available yet" screen first.
+ * A stricter result from the server for the open assessment also blocks these screens (server/serverStop.ts). It only ever adds
+ * a stop: without the phone's own SAFE nothing here is shown, whatever the server says.
  */
 export function SafeGuard({ children }: { children: React.ReactNode }) {
   const verdict = useSession((s) => s.gateVerdict);
@@ -20,7 +23,8 @@ export function SafeGuard({ children }: { children: React.ReactNode }) {
   const answers = useSession((s) => s.answers);
   const movements = useSession((s) => s.movementResults);
   const selection = useSession((s) => s.selection);
-  const [confirmed, setConfirmed] = useState<{ fingerprint: string; answers: typeof answers; movements: typeof movements; selection: typeof selection } | null>(null);
+  const [confirmed, setConfirmed] = useState<{ intakeId: string | null; fingerprint: string; answers: typeof answers; movements: typeof movements; selection: typeof selection } | null>(null);
+  const serverStops = useServerStops((s) => s.stops);
   const [error, setError] = useState('');
   const blocked = isSelectionBlocked(selection);
   // A live edit deliberately invalidates SAFE before its async checkpoint finishes.
@@ -31,13 +35,15 @@ export function SafeGuard({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let active = true;
     if (blocked) return () => { active = false; };
-    if (verdict === 'SAFE' || rechecking) void openSafetySession().then((s) => s.checkpoint()).then((out) => {
-      if (active && out.verdict === 'SAFE') { setConfirmed({ fingerprint, answers, movements, selection }); setError(''); }
+    if (verdict === 'SAFE' || rechecking) void openSafetySession().then(async (s) => ({ out: await s.checkpoint(), intakeId: s.activeId })).then(({ out, intakeId }) => {
+      if (active && out.verdict === 'SAFE') { setConfirmed({ intakeId, fingerprint, answers, movements, selection }); setError(''); }
     }).catch(() => { if (active) setError('Saved safety answers could not be verified. Return to the safety check.'); });
     return () => { active = false; };
   }, [fingerprint, verdict, answers, movements, selection, rechecking, blocked]);
   if (blocked) return <Redirect href={REGION_UNAVAILABLE_ROUTE} />;
   if (error) return <Redirect href="/report/danger" />;
+  const serverStop = confirmed?.intakeId ? serverStops[confirmed.intakeId] : undefined;
+  if (serverStop) return <Redirect href={serverStop.verdict === 'RED_FLAG' ? '/report/urgent' : '/report/unclear'} />;
   if (rechecking) return <AppText>Saving and verifying safety answers…</AppText>;
   if (isSafe(verdict)) return confirmed && confirmed.fingerprint === fingerprint && confirmed.answers === answers
     && confirmed.movements === movements && confirmed.selection === selection

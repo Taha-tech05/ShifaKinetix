@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { AppState, StyleSheet, View } from 'react-native';
+import { create } from 'zustand';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { radius, spacing } from '../theme';
@@ -21,12 +21,12 @@ const NOT_UPLOADED = 'Your answers are saved on this phone but were not sent to 
  * The end of the safety flow, with no tapping: make sure a patient account is signed in (the fixed demo account if nobody is),
  * upload the saved assessment, and report whether the server confirmed every event. Never throws: every failure is a message.
  */
-export async function autoUploadAssessment(isCurrent: () => boolean = () => true, deps?: UploadDeps): Promise<AutoUploadResult> {
+export async function autoUploadAssessment(isCurrent: () => boolean = () => true, deps?: UploadDeps, only?: string): Promise<AutoUploadResult> {
   try {
     if (useServer.getState().identity?.role !== 'patient') await useServer.getState().signInDemo('patient');
     const { api, identity, error } = useServer.getState();
     if (!api || identity?.role !== 'patient') return { ok: false, message: `${error || 'Could not sign in to the server.'} ${NOT_UPLOADED}` };
-    const { intakeId } = await savedAssessment(deps);
+    const intakeId = only ?? (await savedAssessment(deps)).intakeId;
     if (!intakeId) return { ok: false, message: 'There is no saved assessment to send yet.' };
     const result = await uploadSavedAssessment(api, identity, intakeId, isCurrent, deps);
     if (result.remaining > 0) return { ok: false, message: `${result.remaining} saved answer(s) were not confirmed by the server. ${NOT_UPLOADED}` };
@@ -38,29 +38,101 @@ export async function autoUploadAssessment(isCurrent: () => boolean = () => true
 }
 
 /**
- * Put this on the screens where the safety flow ends (urgent, unclear, result). It uploads once, then opens the server report.
- * If anything fails it stays on the current screen and says so, with a retry; it never shows a result of its own.
+ * The assessment that reached the end of the flow but is not confirmed by the server yet. Only such a finished assessment is
+ * retried: uploading a half-answered one would make the server call it unclear. In memory only.
  */
-export function AutoUploadNotice() {
+export const usePendingUpload = create<{ intakeId: string | null }>(() => ({ intakeId: null }));
+
+/** How often a failed upload is tried again while the app is open. */
+export const RETRY_MS = 30_000;
+
+let running: { intakeId: string | null; work: Promise<AutoUploadResult> } | null = null;
+
+/** Forgets the pending upload and any upload still in flight (tests). */
+export function resetPendingUpload(): void {
+  running = null;
+  usePendingUpload.setState({ intakeId: null });
+}
+
+/** One upload at a time. A screen and the retry share the upload of the SAME assessment; a different one waits its turn. */
+async function upload(only?: string): Promise<AutoUploadResult> {
+  const intakeId = only ?? await savedAssessment().then((v) => v.intakeId, () => null);
+  while (running && running.intakeId !== intakeId) await running.work;
+  if (running) return running.work;
+  if (intakeId) usePendingUpload.setState({ intakeId });
+  const work = autoUploadAssessment(() => true, undefined, intakeId ?? undefined).then((result) => {
+    running = null;
+    if (result.ok && usePendingUpload.getState().intakeId === result.intakeId) usePendingUpload.setState({ intakeId: null });
+    return result;
+  });
+  running = { intakeId, work };
+  return work;
+}
+
+/** Sends an unconfirmed finished assessment again. Never interrupts a sign-in, and never signs a doctor or physiotherapist out. */
+export async function retryPendingUpload(): Promise<void> {
+  const { intakeId } = usePendingUpload.getState();
+  const { status, identity } = useServer.getState();
+  if (!autoUploadEnabled() || !intakeId || status === 'connecting' || (identity && identity.role !== 'patient')) return;
+  await upload(intakeId);
+}
+
+/**
+ * After the app is reopened (a restart signs out and forgets the pending upload): when a patient signs in and no assessment is
+ * open, send whatever is still waiting from the last one. Its server result is NOT used here, because it may be unfinished; the
+ * end screens compare it when the patient gets there again.
+ */
+export async function sendLeftoverEvents(deps?: UploadDeps): Promise<void> {
+  const { api, identity } = useServer.getState();
+  if (!autoUploadEnabled() || !api || identity?.role !== 'patient' || usePendingUpload.getState().intakeId) return;
+  try {
+    const session = await (deps ? deps.openSession() : (await import('../gate/safetySession')).openSafetySession());
+    const store = await (deps ? deps.openStore() : (await import('../storage/nativeStore')).openIntakeStore());
+    const intakeId = await store.latestIntake();
+    if (session.activeId || !intakeId || (await store.pending(intakeId)).length === 0) return;
+    await store.syncOrdered(intakeId, JSON.stringify([api.baseUrl, identity.id]), async (event) => { await api.send(event); });
+  } catch { /* the events stay on the phone; the next sign-in or the end of a flow sends them */ }
+}
+
+/** Mounted once at the root: retries while the app is open, when it comes back to the front, and after a patient signs in. */
+export function UploadRetry() {
+  const waiting = usePendingUpload((s) => s.intakeId);
+  const patient = useServer((s) => (s.identity?.role === 'patient' ? s.identity.id : null));
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setInterval(() => { void retryPendingUpload(); }, RETRY_MS);
+    const sub = AppState.addEventListener('change', (state) => { if (state === 'active') void retryPendingUpload(); });
+    return () => { clearInterval(timer); sub?.remove(); };
+  }, [waiting]);
+  useEffect(() => {
+    if (patient) void retryPendingUpload().then(() => sendLeftoverEvents());
+  }, [patient]);
+  return null;
+}
+
+/**
+ * Put this on the screens where the safety flow ends (urgent, unclear, result). It uploads once and the patient stays on their
+ * screen. A stricter server result takes over through server/serverStop.ts. If anything fails it says so, with a retry (the app
+ * also retries on its own). `quiet` shows nothing after a successful upload.
+ */
+export function AutoUploadNotice({ quiet = false }: { quiet?: boolean }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
-  const [state, setState] = useState<{ phase: 'working' } | { phase: 'failed'; message: string } | { phase: 'off' }>(
+  const [state, setState] = useState<{ phase: 'working' } | { phase: 'failed'; message: string; intakeId: string | null } | { phase: 'sent' } | { phase: 'off' }>(
     autoUploadEnabled() ? { phase: 'working' } : { phase: 'off' },
   );
+  const delivered = useServer((s) => s.recentIntakeIds);
   const started = useRef(false);
   const alive = useRef(true);
 
   const run = useCallback(async () => {
     setState({ phase: 'working' });
-    const result = await autoUploadAssessment(() => alive.current);
+    const result = await upload();
     if (!alive.current) return;
-    if (result.ok) {
-      setState({ phase: 'off' });
-      router.push('/server/report' as never);
-    } else {
-      setState({ phase: 'failed', message: result.message });
-    }
+    setState(result.ok ? { phase: 'sent' } : { phase: 'failed', message: result.message, intakeId: usePendingUpload.getState().intakeId });
   }, []);
+  // a failed upload that a background retry has since delivered is no longer shown as failed
+  const sent = state.phase === 'sent' || (state.phase === 'failed' && !!state.intakeId && delivered.includes(state.intakeId));
 
   useEffect(() => {
     alive.current = true;
@@ -72,6 +144,7 @@ export function AutoUploadNotice() {
   }, [run]);
 
   if (state.phase === 'off') return null;
+  if (sent) return quiet ? null : <AppText variant="secondary" color={colors.muted}>Sent to the server.</AppText>;
   return (
     <View accessibilityRole="alert" style={[styles.box, state.phase === 'failed' && styles.failed]}>
       {state.phase === 'working' ? (

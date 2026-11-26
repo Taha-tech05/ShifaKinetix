@@ -25,9 +25,10 @@ describe('pain-zone step: when it appears', () => {
     expect(shouldAskPainZones({ pain_zones: [] }, ['pain'], true)).toBe(false);
   });
 
-  it('is off when the flag is off, and the flag is off by default (also in release: it needs __DEV__ AND the env switch)', () => {
+  it('is always on in every build; the other dev switches still need __DEV__ AND the env switch', () => {
     expect(shouldAskPainZones(withZones, ['pain'], false)).toBe(false);
-    expect(PAIN_ZONE_STEP).toBe(false);
+    expect(PAIN_ZONE_STEP).toBe(true);
+    expect(shouldAskPainZones(withZones, ['pain'])).toBe(true);
     expect(PAIN_ZONE_BODY_PICK).toBe(false);
     expect(devFlag(false, '1')).toBe(false);
     expect(devFlag(true, undefined)).toBe(false);

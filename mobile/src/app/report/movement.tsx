@@ -109,7 +109,7 @@ function LiveScreenBody() {
   const [screenReader, setScreenReader] = useState(false);
   const whereSaved = useRef(false); // the zone step saves the movement answer once, however often Done is tapped
   useEffect(() => {
-    // only needed for the dev-only zone step; tolerate an environment without these (the test mocks of AccessibilityInfo)
+    // only needed for the zone step; tolerate an environment without these (the test mocks of AccessibilityInfo)
     if (!PAIN_ZONE_STEP) return;
     void AccessibilityInfo.isScreenReaderEnabled?.()?.then(setScreenReader);
     const sub = AccessibilityInfo.addEventListener?.('screenReaderChanged', setScreenReader);

@@ -4,6 +4,7 @@ import { LogBox, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Banner } from '../components/Banner';
+import { UploadRetry } from '../server/autoUpload';
 import { useChrome } from '../store/chrome';
 import { useSettings } from '../store/settings';
 import { ThemeProvider, useTheme } from '../ui/ThemeProvider';
@@ -40,6 +41,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={styles.fill}>
       <SafeAreaProvider>
         <ThemeProvider>
+          <UploadRetry />
           <Shell />
         </ThemeProvider>
       </SafeAreaProvider>
