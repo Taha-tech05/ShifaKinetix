@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -16,6 +16,7 @@ export default function ServerConnection() {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { status, baseUrl, identity, error, signInDemo, connectWithToken, setBaseUrl, disconnect } = useServer();
+  const [showDev, setShowDev] = useState(false);
   const [showToken, setShowToken] = useState(false);
   const [token, setToken] = useState('');
   const busy = status === 'connecting';
@@ -40,19 +41,24 @@ export default function ServerConnection() {
         </Card>
       ) : (
         <Card>
-          <AppText variant="bodyStrong" color={colors.text}>Not connected</AppText>
+          {/* Developer only: a long press shows the server address and the access token option. */}
+          <Pressable testID="dev-server-options" accessible={false} onLongPress={() => { setShowDev((v) => !v); setShowToken(false); setToken(''); }}>
+            <AppText variant="bodyStrong" color={colors.text}>Not connected</AppText>
+          </Pressable>
           <AppText variant="secondary" color={colors.muted}>
             Safety checks work without a server. The server decides the role of each account.
           </AppText>
-          <View style={styles.field}>
-            <AppText variant="secondary" color={colors.text} style={styles.label}>API address</AppText>
-            <TextInput accessibilityLabel="API address" value={baseUrl} onChangeText={setBaseUrl} placeholder="http://10.0.2.2:8000"
-              editable={!busy} autoCapitalize="none" autoCorrect={false} style={styles.input} />
-          </View>
+          {showDev ? (
+            <View style={styles.field}>
+              <AppText variant="secondary" color={colors.text} style={styles.label}>API address</AppText>
+              <TextInput accessibilityLabel="API address" value={baseUrl} onChangeText={setBaseUrl} placeholder="http://10.0.2.2:8000"
+                editable={!busy} autoCapitalize="none" autoCorrect={false} style={styles.input} />
+            </View>
+          ) : null}
           <Button label="Sign in as Patient" disabled={busy || !baseUrl.trim()} onPress={() => void signInDemo('patient')} />
           <Button label="Sign in as Doctor" variant="outline" disabled={busy || !baseUrl.trim()} onPress={() => void signInDemo('doctor')} />
           {busy ? <AppText accessibilityRole="alert">Contacting the server…</AppText> : null}
-          <Button label={showToken ? 'Hide access token' : 'Use an access token instead'} variant="text" onPress={() => setShowToken((v) => !v)} />
+          {showDev ? <Button label={showToken ? 'Hide access token' : 'Use an access token instead'} variant="text" onPress={() => setShowToken((v) => !v)} /> : null}
           {showToken ? (
             <>
               <View style={styles.field}>

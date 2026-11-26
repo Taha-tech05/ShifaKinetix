@@ -5,7 +5,6 @@ import { useSession } from '../store/session';
 import { router } from 'expo-router';
 import { Button } from '../components/Button';
 import { questions } from './evaluate';
-import { AssessmentSync } from './AssessmentSync';
 
 /**
  * Checkpoint a live-flow stop as soon as its route opens; this never grants clearance. The reasons for a stop are shown by the
@@ -23,7 +22,6 @@ export function SafetyStopNotice() {
     return () => { active = false; };
   }, []);
   return <>
-    <AssessmentSync />
     <AppText variant="secondary">draft, awaiting clinician review</AppText>
     {output?.verdict === 'CLARIFY' && <AppText>We could not establish safety from these answers. This is uncertainty, not a diagnosis or a confirmed danger sign. Movement checks remain paused.</AppText>}
     {reviewable.length > 0 && <>

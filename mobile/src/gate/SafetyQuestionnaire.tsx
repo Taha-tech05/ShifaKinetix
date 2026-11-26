@@ -23,7 +23,6 @@ import { followUpPrompt, helpFor } from './questionHelp';
 import { nextSafetyStep, safetyProgress } from './safetyFlow';
 import { openSafetySession } from './safetySession';
 import { withMovementUncertainty } from './sessionEvaluator';
-import { AssessmentSync } from './AssessmentSync';
 
 type Reason = 'new' | 'clarify' | 'followup' | 'review';
 const MAX_PREFILLS = questions.length;
@@ -139,7 +138,6 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
       // only a confirmed option is saved, exactly like its chip tap; anything else is Not sure, exactly like the Not sure tap
       recordConfirmed: (optionId) => { void save(chatQ.valueOf(optionId) as SafetyAnswer['value']); }, recordUnknown: notSure,
     }, text, () => { useScene.getState().addFreeText(text); notSure(); }); } } : undefined}>
-    <AssessmentSync />
     <AppText variant="secondary" color={colors.caution}>draft, awaiting clinician review</AppText>
     {error ? <View><AppText accessibilityRole="alert" color={colors.caution}>{'⚠ '}{error}</AppText>
       <Button label="Retry" disabled={busy} onPress={() => { void perform(load); }} /></View> : null}

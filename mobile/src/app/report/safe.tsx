@@ -11,7 +11,6 @@ import { useT } from '../../store/settings';
 
 import { openSafetySession } from '../../gate/safetySession';
 import { levelReasons } from '../../gate/safetyFlow';
-import { AssessmentSync } from '../../gate/AssessmentSync';
 import { BotBubble } from '../../ui/chat';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
 import { useTheme } from '../../ui/ThemeProvider';
@@ -40,7 +39,6 @@ export default function Safe() {
   return (
     <SafeGuard>
       <SceneSheetContent contentKey="safe" onBack={() => router.back()}>
-        <AssessmentSync />
         {soon ? <BotBubble tone="caution" label={t('triage.soonTitle')}>
           <View style={styles.row}>
             <Ionicons name="medkit-outline" size={28} color={colors.cautionBase} />
