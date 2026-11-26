@@ -5,7 +5,11 @@ import { composerAllowed } from './helpers';
 import type { ChatQuestion, MatchResult } from '../types';
 
 /** What the host gets back for a write-in: a proposal to show as "Did you mean...?" (never an answer), or nothing. */
-export interface WriteInProposal { matchId: number; result: MatchResult; escalated: boolean }
+export interface WriteInProposal {
+  matchId: number; result: MatchResult; escalated: boolean;
+  /** Fixed questions the server opened because of a danger phrase. The host asks them as normal questions; they are never answered here. */
+  openedQuestionIds: string[];
+}
 
 /**
  * A write-in goes to the server matcher ONLY where the existing composer rule allows typed text (the dev flag, a region that is enabled,
@@ -16,7 +20,7 @@ export async function proposeWriteIn(api: ApiClient | null, intakeId: string | n
   question: ChatQuestion, text: string, lang: ChatLang, flags?: { composer: boolean; redFlag: boolean }): Promise<WriteInProposal | null> {
   if (!api || !intakeId || !composerAllowed(question, regionId, flags)) return null;
   const p = await match(api, { intake_id: intakeId, question_id: question.id, text, lang });
-  return { matchId: p.matchId, escalated: p.escalated,
+  return { matchId: p.matchId, escalated: p.escalated, openedQuestionIds: p.openedQuestionIds,
     result: { optionId: p.result === 'matched' ? p.optionId : null, confidence: p.confidence, needsConfirm: true, redFlagHit: p.redFlagHit } };
 }
 

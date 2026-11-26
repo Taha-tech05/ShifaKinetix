@@ -495,6 +495,12 @@ export const roman: Translations = {
     refresh: 'Jawabat dekhein',
     didYouMean: 'Kya aap ka matlab yeh tha?',
     matchNone: 'Hum aap ke alfaaz ko kisi jawab se nahin mila sake. Baraye meherbani ek jawab chunein.',
+    matchOffline: 'Hum abhi aap ke alfaaz ki jaanch nahin kar sake, is liye unhein jawab ke taur par istemal nahin kiya gaya. Baraye meherbani buttons se jawab chunein.',
+    matchFailed: 'Hum aap ke alfaaz ki jaanch mukammal nahin kar sake, is liye unhein jawab ke taur par istemal nahin kiya gaya. Baraye meherbani buttons se jawab chunein.',
+    matchDeclined: 'Theek hai. Aap ke alfaaz ko jawab ke taur par istemal nahin kiya gaya. Baraye meherbani buttons se jawab chunein.',
+    matchChanged: 'Theek hai. Baraye meherbani buttons se apna jawab chunein.',
+    matchNotForThis: 'Is sawal ka jawab sirf buttons se diya ja sakta hai. Aap ke alfaaz ko jawab ke taur par istemal nahin kiya gaya.',
+    matchWorking: 'Aap ke alfaaz ki jaanch ho rahi hai...',
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'kandhe' },

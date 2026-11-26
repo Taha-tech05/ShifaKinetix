@@ -500,6 +500,30 @@ The doctor's work is section 6 below (a checklist answered in one session). Zaid
 - **PR 4: dashboard shells.** Patient: today's `(tabs)`. Doctor: a role-guarded area that links the existing `/server/doctor` screens and is where T8's thread list goes. Physiotherapist: "In development" screen with the "Demo only, draft" banner and sign out. Each shell is unreachable until the server confirms the role.
 - **Not in T7:** token persistence, email verification, password reset, doctor-to-patient assignment.
 
+### T8b. Write-in matcher wired into the live chat (review request for Zaid and Saud)
+
+Draft, awaiting clinician review. Demo only, not for real patients.
+
+**Status.** Built on branch `feature/taha-t8-matcher-wiring`. PR to be opened, stacked on the T8 patient PR. Not pushed yet.
+
+**What it does.** Until now the typed-text box in the live chat only added a bubble and saved "Not sure". Now, where the box is allowed (dev flags only), the words go to `POST /answers/match` and the app shows "Did you mean this?" with the server's proposed option, plus Change and None of these. The proposal is not an answer. Only the patient's tap on the proposed option calls `POST /answers/match/{id}/confirm`, and only after that call succeeds is the normal chip answer saved (the same save as tapping the chip). Everything else (None of these, no match, server error, offline, not signed in as a patient, the intake not on the server yet, a question that takes several answers) saves "Not sure" (state unknown, value null: never No, never 0) and tells the patient in plain words to use the buttons. Change saves nothing: the question stays open for the patient's own tap. If the server lists `opened_question_ids` (a danger phrase opened a fixed question), the app asks that fixed question next as a normal question (the existing `/report/danger?review=` screen); it is never marked answered. A danger hit shows only the fixed escalation prompt (Please see a doctor now, Connect to a doctor, Rescue 1122) and answers nothing. The typed words stay on the phone: they go only to `/answers/match`, are never logged, and are not stored in the answer.
+
+**Files touched.**
+- New: `mobile/src/chat/live/writeInFlow.ts` (the flow and its small store), `mobile/src/chat/live/WriteInRow.tsx` (the chat row).
+- Changed: `mobile/src/chat/live/writeInMatch.ts` (also returns `openedQuestionIds`), `mobile/src/ui/SceneHost.tsx` (draws the rows, drops a proposal when another question is on screen), `mobile/src/app/report/basics.tsx`, `mobile/src/app/report/movement.tsx` (only the yes/no question is matched; the "what did you feel", "where" and pointing steps take several answers, so their words are never sent), `mobile/src/i18n/en.ts`, `ur.ts`, `roman.ts` (`care.match*` keys, added only).
+- **Gate folder: `mobile/src/gate/SafetyQuestionnaire.tsx`, the `onFreeText` handler only.** No change to `evaluate.ts`, the session, the answer model, `shared/` or `server/`.
+- Tests: `writeInFlow`, `writeInHandlers`, `writeInSafety`, `writeInRow`, `writeInFlagsOff` (all new).
+
+**Hard rules it keeps.** The gate decides after each saved answer exactly as before. A match is never an answer until the patient confirms. A red-flag question is never auto-answered and never skippable (no Skip button); Not sure stays. Unknown is never "no". Nothing is sent unless the existing guards pass (`composerAllowed`, `FREE_TEXT_COMPOSER`, `FREE_TEXT_ON_RED_FLAG`, an enabled region). With the flags off the behaviour is unchanged and no network call is made (a test pins it). No flag value changed.
+
+**Dev flag only.** All of it. In a release build the box is not shown and none of this code runs. Free text on red-flag questions needs `FREE_TEXT_ON_RED_FLAG` on top (see D10).
+
+**Known limit.** The matcher needs an intake the server already has. The phone uploads the intake at the end of the safety flow, so while the questions are being asked the intake is usually not on the server yet, and the write-in falls back to "Not sure" with a plain message. It works for an intake already uploaded in this run. Deciding whether to upload earlier is a question for Saud and Taha.
+
+- [ ] Zaid reviews: the wording of the bubble and the new Urdu and Roman Urdu strings (`care.matchOffline`, `matchFailed`, `matchDeclined`, `matchChanged`, `matchNotForThis`, `matchWorking`; written by Taha, not native-reviewed), the red-flag behaviour.
+- [ ] Saud reviews: the gate-folder edit (`SafetyQuestionnaire.tsx`, handler only), the intake-must-exist-on-server behaviour, the `opened_question_ids` handling.
+- [ ] Both: confirm that no answer is recorded before the confirm, and that there is no release-build change.
+
 Note for Zaid and Saud: Taha does not edit `src/gate`, `shared/` or the server. Anything Taha needs there is a request to you.
 
 ## 5. Dependency order and critical path

@@ -1,0 +1,183 @@
+import { router } from 'expo-router';
+import { create } from 'zustand';
+import type { TKey } from '../../i18n';
+import type { ChatLang } from '../../care/chatApi';
+import { bankFor } from '../../gate/evaluate';
+import { gateRegion } from '../../gate/region';
+import { useServer } from '../../server/connection';
+import { useSettings } from '../../store/settings';
+import type { ApiClient } from '../../storage/apiClient';
+import type { ChatQuestion, MatchResult } from '../types';
+import { composerAllowed } from './helpers';
+import { confirmWriteIn, proposeWriteIn, rejectWriteIn } from './writeInMatch';
+
+/**
+ * The live write-in: what happens to words the patient types under a question (dev flags only: see composerAllowed).
+ *
+ *   propose -> "Did you mean ...?" (ConfirmMatchBubble) -> the patient taps -> confirm -> ONLY THEN the chip answer is recorded.
+ *
+ * A proposal is never an answer. Anything else (declined, no match, server error, offline, not connected, the intake not on the server yet,
+ * a question the matcher cannot handle) records "unknown" (state unknown, value null: never No, never 0) and says so in plain words; the
+ * patient can then answer with the chips as normal. The gate decides after every recorded answer exactly as before: nothing here touches it.
+ * What the patient typed stays on this phone: it is sent to POST /answers/match and nowhere else, and it is never logged.
+ */
+
+/** What a screen gives the flow for the question that is open. The two `record` callbacks are the screen's own, existing save paths. */
+export interface WriteInHost {
+  question: ChatQuestion;
+  regionId: string | null | undefined;
+  /** The patient confirmed this option: save it like the chip tap (same value the chip would save). Called only after the server confirm succeeded. */
+  recordConfirmed: (optionId: string) => void;
+  /** Save "unknown" like the Not sure tap (state unknown, value null). */
+  recordUnknown: () => void;
+  /** False when the question was answered by other means while the proposal was waiting: nothing is then recorded. Default true. */
+  stillOpen?: () => boolean;
+}
+
+export interface WriteInDeps {
+  /** The patient's server connection, or null (not connected as a patient). */
+  api: ApiClient | null;
+  /** The id of the intake the SERVER already has, or null. The matcher needs it; without it nothing is sent. */
+  intakeId: string | null;
+  lang: ChatLang;
+  flags?: { composer: boolean; redFlag: boolean };
+}
+
+export type WriteInStatus = 'working' | 'pending' | 'escalation' | 'done';
+export interface WriteInEntry {
+  id: number;
+  questionId: string;
+  /** Exactly as typed. Phone only. */
+  text: string;
+  question: ChatQuestion;
+  status: WriteInStatus;
+  match: MatchResult | null;
+  /** A plain sentence for the patient once the entry is done (null: nothing to add). */
+  notice: TKey | null;
+}
+
+interface WriteInState {
+  entries: WriteInEntry[];
+  add: (e: Omit<WriteInEntry, 'id'>) => number;
+  patch: (id: number, p: Partial<WriteInEntry>) => void;
+  reset: () => void;
+}
+
+export const useWriteIn = create<WriteInState>((set, get) => ({
+  entries: [],
+  add: (e) => {
+    const id = get().entries.length + 1;
+    set((s) => ({ entries: [...s.entries, { ...e, id }] }));
+    return id;
+  },
+  patch: (id, p) => set((s) => ({ entries: s.entries.map((e) => (e.id === id ? { ...e, ...p } : e)) })),
+  reset: () => { set({ entries: [] }); live.clear(); },
+}));
+
+interface Live { host: WriteInHost; api: ApiClient; matchId: number; opened: string[] }
+const live = new Map<number, Live>();
+
+/** Only a yes/no or choice question can be matched. Several-at-once, numeric and movement questions are never sent. */
+export function matchable(q: ChatQuestion): boolean {
+  return q.input !== 'multi' && q.input !== 'numeric' && q.type !== 'movement';
+}
+
+export async function defaultWriteInDeps(): Promise<WriteInDeps> {
+  const s = useServer.getState();
+  const api = s.status === 'connected' && s.identity?.role === 'patient' ? s.api : null;
+  let intakeId: string | null = null;
+  if (api) {
+    try {
+      const session = await (await import('../../gate/safetySession')).openSafetySession();
+      // the server only knows an intake that was uploaded in this run; the phone never invents one
+      if (session.activeId && s.recentIntakeIds.includes(session.activeId)) intakeId = session.activeId;
+    } catch { intakeId = null; }
+  }
+  return { api, intakeId, lang: (useSettings.getState().language ?? 'en') as ChatLang };
+}
+
+/** Ask the fixed question(s) the server opened, as a normal question (the existing review route). Nothing is answered. */
+function askOpened(id: number): void {
+  const c = live.get(id);
+  if (!c || c.opened.length === 0) return;
+  const ids = c.opened;
+  c.opened = [];
+  const bank = bankFor(gateRegion(c.host.regionId));
+  const next = ids.find((q) => q !== c.host.question.id && bank?.questions.some((b) => b.questionId === q));
+  // an id the phone has no question for is not asked here: the safety flow asks every required question anyway
+  if (next) router.push({ pathname: '/report/danger', params: { review: next } } as never);
+}
+
+function done(id: number, notice: TKey | null): void {
+  useWriteIn.getState().patch(id, { status: 'done', notice });
+  askOpened(id);
+  live.delete(id);
+}
+
+function unmatched(id: number, host: WriteInHost, notice: TKey): void {
+  if (host.stillOpen?.() ?? true) host.recordUnknown();
+  done(id, notice);
+}
+
+/**
+ * The composer sent text. With the flags off (or for a question that takes no typed text) this does nothing but call `legacy`: the exact
+ * behaviour from before, and no network call. Otherwise it starts the write-in flow.
+ */
+export function submitWriteIn(host: WriteInHost, text: string, legacy: () => void, deps?: WriteInDeps): Promise<void> {
+  if (!composerAllowed(host.question, host.regionId, deps?.flags)) { legacy(); return Promise.resolve(); }
+  return startWriteIn(host, text, deps);
+}
+
+export async function startWriteIn(host: WriteInHost, text: string, deps?: WriteInDeps): Promise<void> {
+  const id = useWriteIn.getState().add({ questionId: host.question.id, text, question: host.question, status: 'working', match: null, notice: null });
+  if (!matchable(host.question)) return unmatched(id, host, 'care.matchNotForThis');
+  const d = deps ?? await defaultWriteInDeps();
+  if (!d.api || !d.intakeId) return unmatched(id, host, 'care.matchOffline');
+  let p;
+  try { p = await proposeWriteIn(d.api, d.intakeId, host.regionId, host.question, text, d.lang, d.flags); } catch { return unmatched(id, host, 'care.matchFailed'); }
+  if (!p) return unmatched(id, host, 'care.matchOffline');
+  live.set(id, { host, api: d.api, matchId: p.matchId, opened: p.openedQuestionIds });
+  if (p.result.redFlagHit) {
+    // a danger hit: only the fixed escalation prompt; nothing is answered. A fixed question the server opened is asked next.
+    useWriteIn.getState().patch(id, { status: 'escalation', match: p.result });
+    askOpened(id);
+    return;
+  }
+  const option = p.result.optionId ? host.question.options.find((o) => o.id === p.result.optionId) : undefined;
+  if (!option) return unmatched(id, host, 'care.matchNone');
+  useWriteIn.getState().patch(id, { status: 'pending', match: p.result });
+}
+
+/** The patient tapped the proposed option. Only after the server confirms is the answer recorded. */
+export async function confirmEntry(id: number, optionId: string): Promise<void> {
+  const c = live.get(id);
+  if (!c) return;
+  useWriteIn.getState().patch(id, { status: 'working' });
+  try { await confirmWriteIn(c.api, c.matchId, optionId, false); } catch { return unmatched(id, c.host, 'care.matchFailed'); }
+  if (c.host.stillOpen?.() ?? true) c.host.recordConfirmed(optionId);
+  done(id, null);
+}
+
+/** "None of these": the server is told, and the answer is unknown. */
+export async function noneEntry(id: number): Promise<void> {
+  const c = live.get(id);
+  if (!c) return;
+  try { await rejectWriteIn(c.api, c.matchId); } catch { /* the phone records unknown either way */ }
+  unmatched(id, c.host, 'care.matchDeclined');
+}
+
+/** "Change": back to the buttons. Nothing is recorded; the question stays open for the patient's own tap. */
+export function changeEntry(id: number): void {
+  const c = live.get(id);
+  if (!c) return;
+  void rejectWriteIn(c.api, c.matchId).catch(() => undefined);
+  done(id, 'care.matchChanged');
+}
+
+/** The question on screen changed: a proposal for another question is dropped without recording anything. */
+export function supersedeExcept(questionId: string | null): void {
+  if (questionId === null) return;
+  for (const e of useWriteIn.getState().entries) {
+    if ((e.status === 'pending' || e.status === 'escalation') && e.questionId !== questionId) done(e.id, null);
+  }
+}
