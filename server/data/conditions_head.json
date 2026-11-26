@@ -171,28 +171,30 @@
       "provisional": "provisional, doctor to confirm"
     },
     {
-      "id": "raised_pressure_in_head",
-      "name": "Possible raised pressure inside the head",
+      "id": "jaw_pain_from_the_heart",
+      "name": "Possible referred pain from the heart",
       "danger": true,
       "features": [
         {
-          "q": "worse_on_strain",
+          "q": "jaw_exertion",
           "expect": true,
           "w": 3,
           "defining": true
         },
         {
-          "q": "sick_vomiting",
+          "q": "chest",
           "expect": true,
-          "w": 2
+          "w": 2,
+          "defining": true
         },
         {
-          "q": "vision_problems",
+          "q": "breathing",
           "expect": true,
-          "w": 1
+          "w": 1,
+          "defining": true
         }
       ],
-      "source": "https://www.nhs.uk/symptoms/headaches/",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
       "label": "draft, awaiting clinician review",
       "provisional": "provisional, doctor to confirm"
     },

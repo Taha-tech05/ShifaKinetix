@@ -31,11 +31,21 @@ from app.narrowing import SPECS  # noqa: E402
 OUT = ROOT / "docs" / "api-examples.md"
 PATIENT = {"email": "ana@example.org", "password": "correct horse 42", "displayName": "Ana"}
 DOCTOR = {"email": "dr.khan@example.org", "password": "doctor password 1", "displayName": "Dr Khan"}
+# Fake codes, set only while the examples are built and never written to the document (the recorded request shows a placeholder).
+FAKE_DOCTOR_CODE, FAKE_PHYSIO_CODE = "example-doctor-code-0001", "example-physio-code-0002"
+CODE_ENV = ("DOCTOR_INVITE_CODE", "PHYSIO_INVITE_CODE")
 SHORTEN_AFTER = 3
 
 _TIME = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}")
 _USER = re.compile(r"^u_[0-9a-f]{16}$")
 _UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+
+
+def redact(body: Any) -> Any:
+    """The request as it is shown in the document: an invite code is always a placeholder, so no code (even a fake one) is written."""
+    if isinstance(body, dict) and "inviteCode" in body:
+        return {**body, "inviteCode": "<invite-code>"}
+    return body
 
 
 def normalise(value: Any, key: str = "") -> Any:
@@ -73,7 +83,7 @@ class Recorder:
         headers = self.headers.get(who or "", {})
         reply = self.client.request(method, path, json=body, headers=headers)
         if show:
-            self.items.append({"title": title, "who": who or "anyone", "method": method, "path": label or path, "request": body,
+            self.items.append({"title": title, "who": who or "anyone", "method": method, "path": label or path, "request": redact(body),
                                "status": reply.status_code, "response": normalise(reply.json()) if reply.content else None, "note": note})
         return reply
 
@@ -104,6 +114,24 @@ def scenario(rec: Recorder, engine) -> None:
                      "Doctor accounts are created with `python -m app.accounts create-doctor`, never through the API.")
     rec.headers["doctor"] = {"Authorization": f"Bearer {reply.json()['token']}"}
     rec.call("Who am I", "patient", "GET", "/auth/me")
+    # ---------------------------------------------------------------- invite codes and roles (the codes are fake, set only while this runs)
+    rec.call("Sign up as a doctor with an invite code", None, "POST", "/auth/register",
+             {"email": "dr.new@example.org", "password": DOCTOR["password"], "displayName": "Dr New", "inviteCode": FAKE_DOCTOR_CODE},
+             "The code decides the role; the request never names one. DOCTOR_INVITE_CODE gives a doctor, PHYSIO_INVITE_CODE a physiotherapist, "
+             "no code a patient. The code is shown as a placeholder here and is never stored, logged or echoed.")
+    rec.call("A wrong invite code", None, "POST", "/auth/register",
+             {"email": "nobody@example.org", "password": DOCTOR["password"], "inviteCode": "not-the-real-code-123"},
+             "The same plain 403 for any wrong code, whatever the role it was meant for. Nothing is created. Five wrong codes in a row lock "
+             "code sign-up for 15 minutes (429 `INVITE_LOCKED`); a patient who sends no code is never affected.")
+    with engine.begin() as c:
+        accounts.create_account(c, "pt.demo@example.org", PATIENT["password"], "Pat Physio", "physiotherapist")
+    reply = rec.call("Physiotherapist sign-in", None, "POST", "/auth/login", {"email": "pt.demo@example.org", "password": PATIENT["password"]},
+                     "A physiotherapist can sign in, but has no access to any intake or doctor route until the doctor and Zaid decide what that role may see.",
+                     show=False)
+    rec.headers["physio"] = {"Authorization": f"Bearer {reply.json()['token']}"}
+    rec.call("A physiotherapist is refused on an intake", "physio", "GET", "/intakes/demo-1/gate",
+             note="Refused before the intake is looked up, so it cannot be used to find out which intake ids exist.")
+    rec.call("A physiotherapist is refused on a doctor route", "physio", "GET", "/doctor/threads")
     rec.call("Development sign-in (off unless SHIFA_DEV_LOGIN=1)", None, "POST", "/auth/dev-login", {"userId": "demo-patient", "role": "patient"},
              "Disabled by default: 404 unless the server is started with SHIFA_DEV_LOGIN=1.")
 
@@ -174,9 +202,10 @@ def scenario(rec: Recorder, engine) -> None:
 def build() -> str:
     # The examples are made with the mock model and no key. The environment is put back afterwards, so calling this from a test
     # (or any other program) never leaves the mock switched on.
-    saved = {name: os.environ.get(name) for name in ("GROQ_API_KEY", "SHIFA_LLM")}
+    saved = {name: os.environ.get(name) for name in ("GROQ_API_KEY", "SHIFA_LLM", *CODE_ENV)}
     os.environ.pop("GROQ_API_KEY", None)
     os.environ["SHIFA_LLM"] = "mock"
+    os.environ["DOCTOR_INVITE_CODE"], os.environ["PHYSIO_INVITE_CODE"] = FAKE_DOCTOR_CODE, FAKE_PHYSIO_CODE
     try:
         with tempfile.TemporaryDirectory() as folder:
             app = create_app(f"sqlite:///{Path(folder) / 'examples.db'}", dev_login=False)

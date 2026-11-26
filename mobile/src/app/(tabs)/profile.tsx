@@ -9,6 +9,7 @@ import { GlassCard } from '../../ui/GlassCard';
 import { ListRow } from '../../ui/ListRow';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { useThemePref, useTheme } from '../../ui/ThemeProvider';
+import { useServer } from '../../server/connection';
 
 const THEME_OPTIONS = [
   { pref: 'system', label: 'profile.themeSystem', icon: 'phone-portrait-outline' },
@@ -24,7 +25,8 @@ export default function Profile() {
   const t = useT();
   const pref = useThemePref((s) => s.pref);
   const setPref = useThemePref((s) => s.setPref);
-  const { language, chooseLanguage, needsRestart, signOut } = useSettings();
+  const { language, chooseLanguage, needsRestart } = useSettings();
+  const signOutEverywhere = useServer((s) => s.signOut);
   return (
     <Screen title={t('profile.title')} navSpace>
       <GlassCard row>
@@ -67,7 +69,7 @@ export default function Profile() {
           icon="log-out-outline"
           title={t('profile.signOut')}
           onPress={() => {
-            signOut();
+            void signOutEverywhere();
             router.replace('/');
           }}
         />

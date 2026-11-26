@@ -240,7 +240,8 @@
       ],
       "points": 2,
       "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "provisional": "software policy, no cited source: the cutoff is a draft choice, doctor to confirm"
     },
     {
       "ruleId": "P_pain_moderate",
@@ -254,7 +255,8 @@
       ],
       "points": 1,
       "source": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
-      "label": "draft, awaiting clinician review"
+      "label": "draft, awaiting clinician review",
+      "provisional": "software policy, no cited source: the cutoff is a draft choice, doctor to confirm"
     },
     {
       "ruleId": "P_numb",

@@ -1,0 +1,79 @@
+import { getChat, parseChatPage, parseChatReply, sendChat } from '../src/care/chatApi';
+import { ApiClient } from '../src/storage/apiClient';
+import { CHAT_ESCALATED, CHAT_PAGE, CHAT_PAGE_DOCTOR, CHAT_REPLY, CHAT_REQUEST, json } from './fixtures/careExamples';
+
+function client(fn: jest.Mock) { return new ApiClient('https://demo.example', 'tok', fn as unknown as typeof fetch, false, 200); }
+
+describe('sendChat', () => {
+  test('request shape matches docs/api-examples.md', async () => {
+    const f = jest.fn(async () => json(CHAT_REPLY));
+    const r = await sendChat(client(f), 'demo-chat-1', CHAT_REQUEST.text, 'en');
+    expect(r.aiLabel).toBe('AI-generated, not a diagnosis');
+    const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('https://demo.example/intakes/demo-chat-1/chat');
+    expect(init.method).toBe('POST');
+    expect(JSON.parse(init.body as string)).toEqual(CHAT_REQUEST);
+  });
+  test('accepts the escalation reply', () => { expect(parseChatReply(CHAT_ESCALATED).escalated).toBe(true); });
+  test.each([
+    ['differential', { differential: [] }], ['score', { score: 0.7 }], ['draft', { draft: 'x' }], ['condition', { condition: 'Rotator cuff' }],
+    ['conditionId', { conditionId: 'a' }], ['unknown field', { extra: 1 }],
+  ])('rejects a reply carrying %s', (_n, extra) => { expect(() => parseChatReply({ ...CHAT_REPLY, ...extra })).toThrow(); });
+  test('rejects nested ranking, wrong label, malformed shapes', () => {
+    expect(() => parseChatReply({ ...CHAT_REPLY, next: { ...CHAT_REPLY.next, score: 1 } })).toThrow();
+    expect(() => parseChatReply({ ...CHAT_REPLY, aiLabel: 'x' })).toThrow();
+    expect(() => parseChatReply({ ...CHAT_REPLY, escalated: 'no' })).toThrow();
+    expect(() => parseChatReply({ ...CHAT_REPLY, reply: { text: 1, kind: 'm' } })).toThrow();
+    expect(() => parseChatReply({ ...CHAT_REPLY, gate: { verdict: 'MAYBE', level: null } })).toThrow();
+    expect(() => parseChatReply(null)).toThrow();
+    expect(() => parseChatReply([])).toThrow();
+  });
+  test.each([
+    [409, { detail: { code: 'REGION_NOT_ENABLED' } }, 'region'], [409, { detail: { code: 'X' } }, 'conflict'], [422, { detail: { code: 'X' } }, 'invalid'],
+    [401, {}, 'session'], [403, {}, 'forbidden'], [500, {}, 'network'],
+  ])('maps status %s to plain words (%s)', async (status, body, kind) => {
+    const f = jest.fn(async () => json(body, status));
+    const err = await sendChat(client(f), 'i', 'secret words here').catch((e) => e);
+    expect(err.kind).toBe(kind);
+    expect(err.message).not.toContain('secret words');
+  });
+  test('a network failure is plain words and does not echo the text', async () => {
+    const f = jest.fn(async () => { throw new TypeError('Network request failed secret words'); });
+    const err = await sendChat(client(f), 'i', 'secret words').catch((e) => e);
+    expect(err.kind).toBe('network');
+    expect(err.message).not.toContain('secret');
+  });
+});
+
+describe('getChat', () => {
+  test('whole conversation, then paging with since and limit', async () => {
+    const f = jest.fn(async () => json(CHAT_PAGE));
+    const page = await getChat(client(f), 'demo-chat-1');
+    expect(page.lastId).toBe(2);
+    await getChat(client(f), 'demo-chat-1', { since: 2, limit: 50 });
+    expect((f.mock.calls[0] as unknown as [string, RequestInit])[0]).toBe('https://demo.example/intakes/demo-chat-1/chat');
+    expect((f.mock.calls[1] as unknown as [string, RequestInit])[0]).toBe('https://demo.example/intakes/demo-chat-1/chat?since=2&limit=50');
+    expect((f.mock.calls[1] as unknown as [string, RequestInit])[1].method).toBe('GET');
+  });
+  test('bad paging is refused before any request', async () => {
+    const f = jest.fn(async () => json(CHAT_PAGE));
+    await expect(getChat(client(f), 'i', { limit: 501 })).rejects.toThrow();
+    await expect(getChat(client(f), 'i', { since: -1 })).rejects.toThrow();
+    expect(f).not.toHaveBeenCalled();
+  });
+  test('doctor reply signals are kept', () => {
+    const p = parseChatPage(CHAT_PAGE_DOCTOR);
+    expect(p.doctorReplied).toBe(true);
+    expect(p.lastDoctorMessageId).toBe(3);
+  });
+  test.each([
+    ['differential', { differential: [] }], ['score', { score: 1 }], ['drafts', { drafts: [] }], ['unknown field', { x: 1 }],
+    ['bad lastId', { lastId: '2' }], ['bad status', { status: 'weird' }], ['missing flag', { moreAvailable: undefined }],
+  ])('rejects a page with %s', (_n, extra) => { expect(() => parseChatPage({ ...CHAT_PAGE, ...extra })).toThrow(); });
+  test('rejects a message with a ranking field or bad role', () => {
+    const bad = (m: object) => ({ ...CHAT_PAGE, messages: [{ ...CHAT_PAGE.messages[0], ...m }] });
+    expect(() => parseChatPage(bad({ score: 1 }))).toThrow();
+    expect(() => parseChatPage(bad({ role: 'system' }))).toThrow();
+    expect(() => parseChatPage(bad({ meta: { differential: [] } }))).toThrow();
+  });
+});

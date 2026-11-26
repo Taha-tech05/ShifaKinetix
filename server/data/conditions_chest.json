@@ -191,14 +191,26 @@
       "provisional": "provisional, doctor to confirm"
     },
     {
-      "id": "shingles",
-      "name": "Possible shingles",
-      "danger": false,
+      "id": "pneumothorax",
+      "name": "Possible collapsed lung",
+      "danger": true,
       "features": [
         {
-          "q": "rash",
+          "q": "pneumothorax_signs",
           "expect": true,
-          "w": 3
+          "w": 3,
+          "defining": true
+        },
+        {
+          "q": "breathing",
+          "expect": true,
+          "w": 2,
+          "defining": true
+        },
+        {
+          "q": "trauma",
+          "expect": true,
+          "w": 1
         }
       ],
       "source": "https://www.nhs.uk/symptoms/chest-pain/",

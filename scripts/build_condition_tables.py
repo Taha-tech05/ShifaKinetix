@@ -4,7 +4,7 @@ The doctor was unavailable before the submission deadline, so by agreement of th
 condition lists, features and weights were written from the published sources and Person A's own understanding. No doctor has
 seen them. Every choice is listed in docs/provisional-until-doctor.md. Run from the repo root:  python scripts/build_condition_tables.py
 Features use only a region's own question ids, movement ids and sub-region ids; the validator in server/app/conditions.py checks them.
-A danger condition's source is the source of its first defining question; other conditions name a page from shared/clinical_sources.json.
+A danger condition's source is the source of its first defining question when that is a published page; otherwise (and for other conditions) it names a page from shared/clinical_sources.json.
 """
 
 import json
@@ -102,8 +102,8 @@ DEF = {
          [q("rash", T, 3, T), q("light", T, 3, T), q("fever", T, 2), q("headache", T, 1), q("confused", T, 1)]),
         ("cardiac_referral", "Possible referred pain from the heart", T, None,
          [q("chest", T, 3, T), q("breathing", T, 2, T), q("arm_signs", T, 1)]),
-        ("stroke_or_vessel_problem", "Possible stroke or blood-vessel problem", T, None,
-         [q("confused", T, 3, T), q("headache", T, 2), q("onset", "sudden", 1)]),
+        ("neck_artery_tear_or_stroke", "Possible tear in a neck blood vessel, or a stroke", T, "neck",
+         [q("dissection_signs", T, 3, T), q("confused", T, 3, T), q("headache", T, 2), q("onset", "sudden", 1)]),
         ("neck_muscle_strain", "Strain of the neck muscles", False, "neck",
          [m("side_tilt", T, 2), r("back", T, 2), q("onset", "gradual", 1), m("shoulder_shrug", T, 1)]),
         ("whiplash_sprain", "Possible neck sprain after an injury", False, "neck",
@@ -178,7 +178,7 @@ DEF = {
          [m("deep_breath_in", T, 2), m("arms_together", T, 1), q("persistent", T, 1), q("comes_goes", False, 1)]),
         ("chest_wall_muscle_strain", "Strain of the chest or rib muscles", False, "chest",
          [m("push_forward", T, 2), m("shoulders_down", T, 1), m("forced_breath_out", T, 1)]),
-        ("shingles", "Possible shingles", False, "chest", [q("rash", T, 3)]),
+        ("pneumothorax", "Possible collapsed lung", T, "chest", [q("pneumothorax_signs", T, 3, T), q("breathing", T, 2, T), q("trauma", T, 1)]),
     ],
     "abdomen": [
         ("appendicitis", "Possible appendicitis", T, None,
@@ -191,8 +191,9 @@ DEF = {
          [q("sudden_severe", T, 3, T), q("worse_suddenly", T, 2), q("sepsis_signs", T, 2)]),
         ("pregnancy_related_emergency", "Possible pregnancy-related emergency", T, None,
          [q("pregnant_or_bleeding", T, 3, T), q("vaginal_bleeding", T, 2), q("pregnant", T, 1)]),
-        ("urinary_retention", "Possible blocked bladder", T, None, [q("cannot_pee", T, 3, T), q("blocked", T, 1)]),
-        ("abdominal_wall_hernia", "Possible hernia", False, "hernia", [q("lump", T, 2), q("lump_symptoms", T, 2), m("sit_up", T, 1)]),
+        ("aortic_aneurysm", "Possible swollen or torn main blood vessel", T, "stomach",
+         [q("aortic_signs", T, 3, T), q("sudden_severe", T, 2), q("worse_suddenly", T, 1)]),
+        ("trapped_hernia", "Possible hernia that is trapped or painful", T, None, [q("lump_symptoms", T, 3, T), q("lump", T, 2), m("sit_up", T, 1)]),
         ("abdominal_wall_strain", "Strain of the tummy muscles", False, "stomach",
          [m("sit_up", T, 2), m("trunk_twist", T, 1), m("side_bend", T, 1), m("forceful_breath_out", T, 1)]),
     ],
@@ -233,8 +234,8 @@ DEF = {
          [q("head_injury_3m", T, 3, T), q("inj_conscious", T, 3, T), q("inj_mechanism", T, 2), q("inj_skull", T, 2), q("inj_senses", T, 1), q("inj_behaviour", T, 1), q("inj_111", T, 1)]),
         ("giant_cell_arteritis", "Possible inflamed blood vessels in the head", T, None,
          [q("jaw_eating_scalp", T, 3, T), q("vision_problems", T, 2), q("vision_loss", T, 1)]),
-        ("raised_pressure_in_head", "Possible raised pressure inside the head", T, None,
-         [q("worse_on_strain", T, 3, T), q("sick_vomiting", T, 2), q("vision_problems", T, 1)]),
+        ("jaw_pain_from_the_heart", "Possible referred pain from the heart", T, None,
+         [q("jaw_exertion", T, 3, T), q("chest", T, 2, T), q("breathing", T, 1, T)]),
         ("tension_type_headache", "Tension-type headache", False, "headache",
          [q("regular", T, 2), q("not_improving", T, 1), m("frown", T, 1), m("raise_brows", T, 1)]),
         ("jaw_joint_disorder", "Jaw joint pain (temporomandibular disorder)", False, "tmd",
