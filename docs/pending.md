@@ -261,7 +261,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 - **Priority:** CAN SLIP. **Blocked by:** Z1 for the answer fields. **Unblocks:** T8 (matcher), T10.
 - **Files.** `shared/red_flag_phrases.json`, `shared/match_instruction_patterns.json`, `shared/match_labelled_set.example.json`, `shared/blocked_wording_ur.json` (all exist).
-- **Device record.** `docs/device-test-record.md` is on the branch `origin/feature/A-device-testing`, NOT on `develop`. It defines D1 to D13 only, all "Pending". **I found no definition of D14 to D22:** Zaid, please define them or tell Taha what they are.
+- **Device record.** `docs/device-test-record.md` is on `develop` and defines D1 to D34, all "Pending" until run on a phone (PR #80 open). D1 to D22 are the shoulder flow (D14 to D22 were found on the earlier branch and kept); D23 to D34 were added on 2026-11-25 for the region scope, language, movement safety note, and the patient and doctor views. A table at the end lists the rows to add when T3, T5, T7, T8 and T9 merge.
 - **Acceptance:**
   - [ ] A labelled set of written-in phrases in English, Urdu and Roman Urdu, danger phrases first; the dangerous-error target is zero.
   - [ ] Phrase lists per region question bank (needed by S4) and marked for native review.
@@ -487,7 +487,7 @@ The doctor's work is section 6 below (a checklist answered in one session). Zaid
 | T7 | **Built, PRs open** (#76 auth core, #81 login and register screens, #82 dashboard shells). One login for patient, doctor and physiotherapist on the real `/auth/*`, the SERVER decides the role, token in memory only, patients sign up freely, staff need an invite code, physiotherapist dashboard is "in development". **Needs S9 (Saud)** before the invite-code and physiotherapist paths work against a real server | S9 (Saud) for the invite-code path | DEMO-CRITICAL |
 | T8 | **Built, PRs open** (#83 patient side: AI chat after SAFE, patient thread view, matcher client; #84 doctor side: thread list and detail with draft, edit with baseVersion, approve; #85 T8b wires the write-in matcher into the live free-text path, dev flag only, review request below). Chat on the phone is region-agnostic; **the server still refuses chat, check-in and the matcher for regions other than the shoulder (`409 REGION_NOT_ENABLED`): request S10 below** | T7 (#76); S10 for other regions | chat and escalation DEMO-CRITICAL; rest CAN SLIP |
 | T9 | **Built, PR open** (#86). Doctor report screen for any region: full current server shape validated strictly, ranked differential in the server's exact order, danger conditions marked, AI write-up labelled, evidence with its credit line, a plain note when a region has no condition table or the gate is not SAFE. Doctor only | Z4 (done, provisional), S2 (done) | DEMO-CRITICAL |
-| T10 | Translations for new regions, `nativeReview.ts` marks, device record D1 to D13 (and D14 to D22 when Zaid defines them) | T3, Z8 | CAN SLIP |
+| T10 | Translations for new regions, `nativeReview.ts` marks, device record D1 to D34 (defined and updated by Zaid on 2026-11-25 in `docs/device-test-record.md`; all rows Pending until run on a phone) | T3, Z8 | CAN SLIP |
 | T11 | **DONE** (`docs/review/region-wiring-change-request.md`, amended with A, B and C on 2026-11-24). Original: change request to Saud for the shoulder strings in `gate/` (`SafetyQuestionnaire.tsx:136,143`, `safetySession.ts:24,85`, `questionHelp.ts:14`; from the investigation, **lines unverified on current `develop`**) | nothing | CAN SLIP |
 | later | Movement engine phase 2: leg rig and animation | a real-phone frame-rate test (**unknown**; only emulator numbers exist) | CAN SLIP |
 
@@ -631,7 +631,7 @@ Tick in the PR that does the work. Dates are placeholders (DEMO_FREEZE, CONTENT_
 - [x] Z4 condition tables merged (Zaid, #73, provisional); [ ] reviewed by Saud and checked by the doctor
 - [x] Z5 mobile banks for knee, ankle, lumbar merged (#72)
 - [ ] T3 wired for knee, ankle, lumbar; T5 chips (T4 static movements and T6 region sync merged; T8 #83 to #85 and T9 #86 open for review)
-- [ ] Device record D1 to D13 run on a real phone (T10)
+- [ ] Device record D1 to D34 run on a real phone (T10)
 - [ ] All tests, lint, `check_gate_parity.py`, `check_app_signal_parity.py` and `check_mobile_sync.py` green on `develop`
 - [ ] DEMO_FREEZE: no new features, only fixes
 
