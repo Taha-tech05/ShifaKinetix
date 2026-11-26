@@ -84,9 +84,12 @@ def test_every_endpoint_the_phone_uses_has_a_documented_request_and_response(exa
 
 def test_every_example_has_a_real_status_and_a_response_body(examples):
     for e in examples:
-        assert e["status"] in (200, 404) and e["response"] is not None, e["title"]
+        assert e["status"] in (200, 403, 404) and e["response"] is not None, e["title"]
     # the one 404 is the development sign-in, which is off by default
     assert [e["title"] for e in examples if e["status"] == 404] == ["Development sign-in (off unless SHIFA_DEV_LOGIN=1)"]
+    # the only 403s are the refusals on purpose: a wrong invite code, and a physiotherapist on an intake and on a doctor route
+    assert [e["title"] for e in examples if e["status"] == 403] == [
+        "A wrong invite code", "A physiotherapist is refused on an intake", "A physiotherapist is refused on a doctor route"]
 
 
 def test_the_examples_cover_the_region_field_and_a_non_shoulder_event(examples):
@@ -211,3 +214,23 @@ def test_the_examples_show_the_polling_cursor_the_reply_signal_and_the_patient_n
     listing = next(e for e in examples if e["title"] == "The doctor's thread list")
     assert listing["response"]["total"] >= 1 and listing["response"]["threads"][0]["patientName"] == "Ana"
     assert "@" not in json.dumps(listing["response"])  # never the email
+
+
+def test_the_invite_code_examples_show_the_roles_and_never_a_code(examples, generated):
+    doctor = next(e for e in examples if e["title"] == "Sign up as a doctor with an invite code")
+    assert doctor["response"]["user"]["role"] == "doctor" and doctor["request"]["inviteCode"] == "<invite-code>"
+    assert "role" not in doctor["request"]  # the request never names a role
+    wrong = next(e for e in examples if e["title"] == "A wrong invite code")
+    assert wrong["response"]["detail"]["code"] == "INVITE_CODE_INVALID" and wrong["request"]["inviteCode"] == "<invite-code>"
+    refused = [e for e in examples if e["title"].startswith("A physiotherapist is refused")]
+    assert [e["response"]["detail"]["code"] for e in refused] == ["ROLE_NOT_ALLOWED", "DOCTOR_ONLY"]
+    for fake in (load_builder().FAKE_DOCTOR_CODE, load_builder().FAKE_PHYSIO_CODE, "not-the-real-code-123"):
+        assert fake not in generated, "an invite code was written into the examples"
+
+
+def test_building_the_examples_leaves_the_invite_code_settings_as_it_found_them(monkeypatch):
+    monkeypatch.delenv("DOCTOR_INVITE_CODE", raising=False)
+    monkeypatch.setenv("PHYSIO_INVITE_CODE", "a-real-looking-physio-code-9")
+    load_builder().build()
+    import os
+    assert "DOCTOR_INVITE_CODE" not in os.environ and os.environ["PHYSIO_INVITE_CODE"] == "a-real-looking-physio-code-9"
