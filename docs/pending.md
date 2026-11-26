@@ -455,6 +455,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### S9. Roles and invite-code registration (the server part of T7)
 
+- **Status: PR OPEN** (#78, not merged). `readable_intake` is now an allow-list (patient own, doctor any, every other role `403 ROLE_NOT_ALLOWED` before the lookup); the `physiotherapist` role (no access to anything yet); `POST /auth/register` with an optional `inviteCode` (`DOCTOR_INVITE_CODE`, `PHYSIO_INVITE_CODE`, constant-time compare, one plain `403 INVITE_CODE_INVALID`, 5 wrong codes lock code sign-up for 15 minutes, the code is never logged or stored); `create-physio` on the command line; docs and examples. A test walks every route of the app and checks a physiotherapist is refused on all 17 that need a role. Open for later: what a physiotherapist may see or do (the doctor and Zaid), and whether one code should be limited to a number of accounts.
 - **Priority:** DEMO-CRITICAL (T7 waits on it). **Blocked by:** nothing. **Unblocks:** T7 (PR 2 and 3), T8.
 - **Why.** The server knows two roles (`store.ROLES = ("patient", "doctor")`, `store.py:43`). Taha's T7 gives patient, doctor and physiotherapist one login and a register screen. **Taha does not edit the server**, so this is a request to Saud. Agreed with Taha on 2026-11-25: patients sign up freely; a doctor or physiotherapist needs a secret invite code; the code (not the app) decides the role.
 - **What to build.**
@@ -634,6 +635,7 @@ Tick in the PR that does the work. Dates are placeholders (DEMO_FREEZE, CONTENT_
 - [x] S3 sample payloads merged (Saud), and its extras (#66)
 - [x] S4 a phrase hit is not an answer; detector and matcher per region merged (Saud; #62)
 - [x] Gate wiring leftovers merged (Saud; #64), and item B (#69)
+- [ ] S9 roles and invite-code sign-up merged (Saud; PR #78 open; T7 waits on it)
 
 **Week 2**
 - [x] Z4 condition tables merged (Zaid, #73, provisional); [ ] reviewed by Saud and checked by the doctor
