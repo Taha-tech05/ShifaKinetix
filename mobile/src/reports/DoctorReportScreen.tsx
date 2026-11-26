@@ -1,43 +1,142 @@
-import { useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { Page, useSafetyStyles } from '../components/SafetyUI';
+import { useT } from '../store/settings';
+import { useTheme } from '../ui/ThemeProvider';
+import type { Palette } from '../ui/theme';
 import { authorizedReport, DoctorReport, DoctorReportAccess } from './doctorReport';
 
+type T = ReturnType<typeof useT>;
+
+/** The server writes an unsure answer as "Not sure" (or, from older data, "unknown"); it is always shown as "Not sure", never as no. */
+export function factValue(value: string, t: T): string {
+  const v = value.trim().toLowerCase();
+  return v === 'unknown' || v === 'not sure' || v === 'unsure' ? t('doctorReport.notSure') : value;
+}
+const regionName = (key: string) => key.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const list = (items: string[]) => items.join(', ');
+
 // Integration component, deliberately absent from the patient Router routes.
-// C's endpoint must enforce doctor authorization; this client check is not security.
+// The SERVER enforces the doctor role (and ApiClient.doctorReport re-checks /auth/me); this client check is not security.
 export function DoctorReportScreen({ access }: { access: DoctorReportAccess }) {
   const styles = useSafetyStyles();
+  const t = useT();
+  const { colors } = useTheme();
+  const extra = useMemo(() => makeStyles(colors), [colors]);
   const [loaded, setLoaded] = useState<{ access: DoctorReportAccess; report: DoctorReport } | null>(null);
-  const [failure, setFailure] = useState<{ access: DoctorReportAccess; message: string } | null>(null);
+  const [failed, setFailed] = useState<DoctorReportAccess | null>(null);
   useEffect(() => {
+    if (access.role !== 'doctor') return undefined; // nothing is requested for any other role
     let active = true;
-    void authorizedReport(access).then((report) => { if (active) { setLoaded({ access, report }); setFailure(null); } })
-      .catch(() => { if (active) { setLoaded(null); setFailure({ access, message: 'Doctor report unavailable. Check your authorized session.' }); } });
+    void authorizedReport(access).then((report) => { if (active) { setLoaded({ access, report }); setFailed(null); } })
+      .catch(() => { if (active) { setLoaded(null); setFailed(access); } });
     return () => { active = false; };
   }, [access]);
   // Prevent even a single render of the previous report after role/session changes.
   const report = access.role === 'doctor' && loaded?.access === access ? loaded.report : null;
-  const error = failure?.access === access ? failure.message : '';
+  const error = access.role !== 'doctor' || failed === access;
+
   return <Page>
-    <Text style={styles.heading}>Doctor report</Text>
-    {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-    {report ? <>
-      <View style={styles.card}><Text style={styles.heading}>Recorded facts</Text>
-        <Text style={styles.caption}>Intake: {report.intakeId}</Text>
-        {report.facts.map((fact, i) => <Text key={i} style={styles.body}>{fact.label}: {fact.value}</Text>)}
-        <Text style={styles.body}>Gate: {report.gate.verdict}</Text>
-        {report.gate.firedRules.map((rule) => <View key={rule.ruleId}>
-          <Text style={styles.body}>{rule.reason}</Text><Text style={styles.caption}>{rule.source}</Text>
-        </View>)}
-      </View>
-      <View style={styles.card}><Text style={styles.heading}>Differential · draft</Text>
-        <Text style={styles.caption}>For clinician review only. Order supplied by the server.</Text>
-        {report.differential.length === 0 && <Text style={styles.body}>No differential supplied.</Text>}
-        {report.differential.map((item, i) => <View key={i}>
-          <Text style={styles.body}>{i + 1}. {item.condition}</Text>
-          <Text style={styles.body}>{item.reason}</Text><Text style={styles.caption}>{item.source}</Text>
-        </View>)}
-      </View>
-    </> : !error && <Text style={styles.body}>Checking doctor access…</Text>}
+    <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.title')}</Text>
+    {error ? <Text accessibilityRole="alert" style={styles.error}>{t('doctorReport.error')}</Text> : null}
+    {!report && !error ? <Text accessibilityLabel={t('doctorReport.loading')} style={styles.body}>{t('doctorReport.loading')}</Text> : null}
+    {report ? <ReportBody report={report} t={t} styles={styles} extra={extra} /> : null}
   </Page>;
 }
+
+function ReportBody({ report, t, styles, extra }: {
+  report: DoctorReport; t: T; styles: ReturnType<typeof useSafetyStyles>; extra: ReturnType<typeof makeStyles>;
+}) {
+  const { gate } = report;
+  const stopped = gate.verdict !== 'SAFE' || report.downstream === 'blocked_by_gate';
+  const noTable = !stopped && (report.downstream === 'no_condition_table' || report.differential.length === 0);
+  const ranked = !stopped && !noTable;
+  const narrowing = stopped ? null : report.narrowing;
+  return <>
+    <View style={styles.card} accessible accessibilityLabel={`${t('doctorReport.demoOnly')} ${t('doctorReport.draft')}`}>
+      {report.region ? <Text style={styles.body}>{t('doctorReport.region', { region: regionName(report.region) })}</Text> : null}
+      <Text style={styles.caption}>{t('doctorReport.intake', { id: report.intakeId })}</Text>
+      <Text style={styles.body}>{t('doctorReport.gateVerdict', { verdict: gate.verdict })}{gate.level ? ` · ${t('doctorReport.gateLevel', { level: gate.level })}` : ''}</Text>
+      <Text style={styles.caption}>{t('doctorReport.draft')}</Text>
+      <Text style={styles.caption}>{t('doctorReport.demoOnly')}</Text>
+    </View>
+
+    <View style={styles.card}>
+      <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.gateTitle')}</Text>
+      {gate.firedRules.length === 0 ? <Text style={styles.body}>{t('doctorReport.noRules')}</Text> : <>
+        <Text style={styles.caption}>{t('doctorReport.firedRules')}</Text>
+        {gate.firedRules.map((rule) => <View key={rule.ruleId} style={extra.item}>
+          <Text style={styles.body}>{rule.reason}</Text><Text style={styles.caption}>{rule.source}</Text>
+        </View>)}
+      </>}
+    </View>
+
+    <View style={styles.card}>
+      <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.factsTitle')}</Text>
+      {report.facts.map((fact, i) => <Text key={i} style={styles.body}>{`${fact.label}: ${factValue(fact.value, t)}`}</Text>)}
+    </View>
+
+    {stopped ? <View style={styles.card}><Text style={styles.body}>{t('doctorReport.blocked')}</Text></View> : <>
+      <View style={styles.card}>
+        <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.narrowingTitle')}</Text>
+        <Text style={styles.caption}>{t('doctorReport.narrowingHint')}</Text>
+        {narrowing && narrowing.candidates.length > 0 ? <>
+          {narrowing.cluster ? <Text style={styles.body}>{t('doctorReport.cluster')}</Text> : null}
+          {narrowing.candidates.map((c) => <View key={c.muscleId} style={extra.item}>
+            <Text style={styles.body}>{regionName(c.muscleId)}</Text><Text style={styles.caption}>{c.reason}</Text>
+          </View>)}
+        </> : <Text style={styles.body}>{t('doctorReport.narrowingNone')}</Text>}
+        {report.movementsNotUsed && report.movementsNotUsed.length > 0
+          ? <Text style={styles.caption}>{t('doctorReport.movementsNotUsed', { list: list(report.movementsNotUsed) })}</Text> : null}
+      </View>
+
+      {noTable ? <View style={styles.card} accessibilityRole="summary">
+        <Text style={styles.body}>{t('doctorReport.noTable')}</Text>
+      </View> : null}
+
+      {ranked ? <>
+        <View style={styles.card}>
+          <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.differentialTitle')}</Text>
+          <Text style={styles.caption}>{t('doctorReport.differentialHint')}</Text>
+          {report.differential.map((item, i) => <View key={item.conditionId ?? i} style={[extra.item, item.flagged && extra.danger]}
+            accessible accessibilityLabel={`${t('doctorReport.rank', { n: item.rank ?? i + 1 })}. ${item.flagged ? `${t('doctorReport.danger')}. ` : ''}${item.condition}`}>
+            {item.flagged ? <Text style={extra.dangerText}>{t('doctorReport.danger')}</Text> : null}
+            <Text style={styles.body}>{`${item.rank ?? i + 1}. ${item.condition}`}</Text>
+            <Text style={styles.body}>{item.reason}</Text>
+            <Text style={styles.caption}>{t('doctorReport.source', { source: item.source })}</Text>
+            {typeof item.score === 'number' ? <Text style={styles.caption}>{t('doctorReport.score', { score: item.score })}</Text> : null}
+            {item.matchedFacts?.length ? <Text style={styles.caption}>{t('doctorReport.matched', { list: list(item.matchedFacts) })}</Text> : null}
+            {item.contradictedFacts?.length ? <Text style={styles.caption}>{t('doctorReport.contradicted', { list: list(item.contradictedFacts) })}</Text> : null}
+            {item.unknownFacts?.length ? <Text style={styles.caption}>{t('doctorReport.unknown', { list: list(item.unknownFacts) })}</Text> : null}
+          </View>)}
+        </View>
+
+        <View style={styles.card}>
+          <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.writeUpTitle')}</Text>
+          <Text style={styles.caption}>{t('doctorReport.aiLabel')}</Text>
+          <Text style={styles.caption}>{t('doctorReport.writeUpAid')}</Text>
+          {report.muscleNote ? <Text style={styles.body}>{report.muscleNote}</Text> : null}
+        </View>
+
+        {report.evidence && report.evidence.items.length > 0 ? <View style={styles.card}>
+          <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.evidenceTitle')}</Text>
+          <Text style={styles.caption}>{report.evidence.label}</Text>
+          {report.evidence.items.map((it) => <View key={it.conditionId} style={extra.item}>
+            {it.passages.map((p) => <View key={p.chunkId}>
+              <Text style={styles.caption}>{p.title}</Text>
+              <Text style={styles.body}>{p.quote}</Text>
+              <Text style={styles.caption}>{p.source}</Text>
+            </View>)}
+          </View>)}
+          {report.evidence.attribution.map((line, i) => <Text key={i} style={styles.caption}>{t('doctorReport.credit', { line })}</Text>)}
+        </View> : null}
+      </> : null}
+    </>}
+  </>;
+}
+
+const makeStyles = (colors: Palette) => StyleSheet.create({
+  item: { gap: 4, paddingVertical: 4 },
+  danger: { borderStartWidth: 4, borderStartColor: colors.danger, backgroundColor: colors.dangerTint, paddingHorizontal: 12, borderRadius: 12 },
+  dangerText: { color: colors.danger, fontWeight: '800', fontSize: 14 },
+});
