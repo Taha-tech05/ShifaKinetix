@@ -18,7 +18,9 @@ export interface ChatReply {
 }
 export interface ChatMessageRow { id: number; role: 'patient' | 'assistant' | 'doctor'; kind: string; text: string; at: string; meta: Record<string, unknown> }
 export interface ChatPage {
-  intakeId: string; status: ThreadStatus; messages: ChatMessageRow[]; lastId: number; moreAvailable: boolean;
+  intakeId: string;
+  /** Null while nobody has written anything: the assessment has no conversation yet. */
+  status: ThreadStatus | null; messages: ChatMessageRow[]; lastId: number; moreAvailable: boolean;
   doctorReplied: boolean; lastDoctorMessageId: number | null; lastDoctorMessageAt: string | null;
 }
 
@@ -43,7 +45,7 @@ export function parseChatReply(v: unknown): ChatReply {
 /** Strict check of the conversation page. */
 export function parseChatPage(v: unknown): ChatPage {
   if (!isObj(v) || hasForbiddenField(v) || !onlyKeys(v, ['intakeId', 'status', 'messages', 'lastId', 'moreAvailable', 'doctorReplied', 'lastDoctorMessageId', 'lastDoctorMessageAt'])) invalid();
-  if (!str(v.intakeId) || !STATUSES.includes(v.status as string) || !Array.isArray(v.messages) || !int(v.lastId) || v.lastId < 0
+  if (!str(v.intakeId) || !(v.status === null || STATUSES.includes(v.status as string)) || !Array.isArray(v.messages) || !int(v.lastId) || v.lastId < 0
     || typeof v.moreAvailable !== 'boolean' || typeof v.doctorReplied !== 'boolean'
     || !(v.lastDoctorMessageId === null || int(v.lastDoctorMessageId)) || !(v.lastDoctorMessageAt === null || str(v.lastDoctorMessageAt))) invalid();
   for (const m of v.messages) {
