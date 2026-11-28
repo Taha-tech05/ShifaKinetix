@@ -2,12 +2,15 @@ import { create } from 'zustand';
 import type { Answer, GateOutput, Verdict } from '../gate/evaluate';
 import { evaluateStoredSessionGate as evaluateStub } from '../gate/sessionEvaluator';
 import { structuredGateInputs } from '../flow/gateInputs';
+import { bankFor } from '../gate/evaluate';
+import { gateRegion } from '../gate/region';
 import type { LiveState, NarrowingSnapshot } from '../narrowing/live';
 import { depthAnswerFrom } from '../dev/followUpQuestions';
 import type { NarrowingInput } from '../dev/narrowingStub';
 import { isDiscriminator } from '../narrowing/bank';
 import { isStructureQuestion } from '../narrowing/structureBank';
 import { safetyNarrowingFacts } from '../narrowing/safetyFacts';
+import { narrowingRegion } from '../narrowing/regionData';
 import { isSelectionBlocked } from '../regions/guard';
 import type { IntakeMode } from '../regions/regionMap';
 import type { BodySelection, BodySex } from '../regions/types';
@@ -22,6 +25,9 @@ export interface MovementResult {
   unableToDo: boolean;
   measuredAngle: number | null;
   state: string;
+  /** Optional (shared/formats.md v3): where it hurt. Only present when the patient was asked. Never read by the gate. */
+  painZones?: string[];
+  painZonesState?: 'answered' | 'unknown' | 'not_asked';
 }
 
 /**
@@ -188,7 +194,8 @@ export const useSession = create<SessionState>((set, get) => ({
   rebuildFromHistory: () =>
     set((s) => {
       const active = s.history.filter((h) => !h.supersededAt);
-      const isLive = (id: string) => isDiscriminator(id) || isStructureQuestion(id);
+      const region = narrowingRegion(s.selection?.regionId);
+      const isLive = (id: string) => isDiscriminator(id, region) || isStructureQuestion(id, region);
       return {
         answers: [...s.answers.filter((a) => !isLive(a.questionId)), ...active.filter((h) => h.kind === 'question' && h.answer).map((h) => h.answer as Answer)],
         movementResults: active.filter((h) => h.kind === 'movement' && h.movement).map((h) => h.movement as MovementResult),
@@ -217,6 +224,6 @@ export function narrowingInputFrom(
     depthAnswer: depthAnswerFrom(s.answers),
     movementResults: s.movementResults,
     // the narrowing reuses the safety answers about numbness and tingling instead of asking near-copies of them
-    answers: [...s.answers, ...safetyNarrowingFacts(s.answers)],
+    answers: [...s.answers, ...safetyNarrowingFacts(s.answers, bankFor(gateRegion(s.selection.regionId)))],
   };
 }

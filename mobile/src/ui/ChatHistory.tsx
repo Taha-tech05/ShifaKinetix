@@ -4,7 +4,10 @@ import { describeBasics } from '../app/report/basics';
 import { chatUiEnabled } from '../chat/config';
 import type { TKey } from '../i18n';
 import type { Answer } from '../gate/evaluate';
-import { questions as gateQuestions } from '../gate/evaluate';
+import { bankFor } from '../gate/evaluate';
+import { gateRegion } from '../gate/region';
+import type { Question as GateQuestion } from '../gate/evaluate';
+import { narrowingRegion } from '../narrowing/regionData';
 import { localized } from '../movement/movements';
 import { findGuidedMovement } from '../movement/regionMovements';
 import { discriminatorQuestions } from '../narrowing/bank';
@@ -19,7 +22,7 @@ type T = (key: TKey, params?: Record<string, string | number>) => string;
 const MOVEMENT_LABELS: Record<string, TKey> = { noPain: 'movement.noPain', pain: 'movement.pain', weak: 'movement.weak', couldNot: 'movement.couldNot', unsure: 'answer.notSure', skip: 'movement.skip' };
 
 /** What the patient said, in words. Read-only: it only formats answers that are already saved. */
-function answerText(a: Answer, t: T): string {
+function answerText(a: Answer, t: T, gateQuestions: GateQuestion[]): string {
   if (a.state === 'unknown' || a.value === null) return t('answer.notSure');
   if (typeof a.value === 'boolean') return a.value ? t('answer.yes') : t('answer.no');
   const gate = gateQuestions.find((q) => q.questionId === a.questionId);
@@ -51,7 +54,10 @@ export function useChatPairs(exclude: string[], afterConfirm: boolean): Pair[] {
     if (afterConfirm && label) out.push({ key: 'spot', question: t('scene.youSelected', { label }), answer: t('confirm.yes') });
     const live = history.filter((h) => !h.supersededAt);
     const liveIds = new Set(live.map((h) => h.id));
-    const narrowing = [...structureQuestions(), ...discriminatorQuestions()];
+    const region = narrowingRegion(selection?.regionId);
+    const narrowing = [...structureQuestions(undefined, region), ...discriminatorQuestions(undefined, region)];
+    // the safety wording of the chosen region: question ids repeat between regions
+    const gateQuestions = bankFor(gateRegion(selection?.regionId))?.questions ?? [];
     for (const a of answers) {
       if (exclude.includes(a.questionId) || liveIds.has(a.questionId)) continue;
       const basics = describeBasics(a, t);
@@ -60,7 +66,7 @@ export function useChatPairs(exclude: string[], afterConfirm: boolean): Pair[] {
         continue;
       }
       const gate = gateQuestions.find((q) => q.questionId === a.questionId);
-      if (gate) out.push({ key: a.questionId, question: gate.wording, answer: answerText(a, t) });
+      if (gate) out.push({ key: a.questionId, question: gate.wording, answer: answerText(a, t, gateQuestions) });
     }
     for (const h of live) {
       if (exclude.includes(h.id)) continue;
@@ -70,7 +76,7 @@ export function useChatPairs(exclude: string[], afterConfirm: boolean): Pair[] {
         out.push({ key: `m-${h.id}`, question: m ? localized(m.name) : h.id, answer: words.join(' + ') });
       } else if (h.answer) {
         const q = narrowing.find((x) => x.questionId === h.id);
-        if (q) out.push({ key: `q-${h.id}`, question: q.text, answer: answerText(h.answer, t) });
+        if (q) out.push({ key: `q-${h.id}`, question: q.text, answer: answerText(h.answer, t, gateQuestions) });
       }
     }
     return out;

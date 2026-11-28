@@ -1,20 +1,13 @@
 // Region registry (UI layer): which body regions the app may take through the safety flow.
 //
-// A region is `enabled` only when ALL of these are true:
-//   1. its red-flag question bank is complete and clinician-reviewed (the audit's problems 3 to 6 are closed),
-//   2. the gate callers use that region's bank (done on develop, except item B in docs/review/region-wiring-change-request.md:
-//      the sub-region check in gate/safetySession.ts, Saud),
-//   3. its pain zones, movements and narrowing data exist.
-// Until then the region MUST stay `enabled: false, reviewStatus: 'draft'`. A disabled region never reaches narrowing, the movements, the AI chat or a
-// SAFE-only screen: the flow sends the patient to /report/region-unavailable instead (see regions/guard.ts and flow/SafeGuard.tsx).
+// This is a demo (not for real patients), so a region is enabled once its flow is wired: its own red-flag bank judges it, and it has
+// narrowing questions and muscles. Doctor review is NOT required to show a region in the demo; `reviewStatus` stays 'draft' until a
+// named clinician has really reviewed it, and an enabled draft region shows the "draft, awaiting clinician review" line.
+// All 13 regions are enabled. The flag stays so that a region can be switched off again, and so that an unknown id fails closed: a
+// disabled region never reaches narrowing, the movements, the AI chat or a SAFE-only screen (regions/guard.ts, flow/SafeGuard.tsx).
+// Guided movements exist only for the shoulder, knee, ankle and lower back (movement/regionMovements.ts); the other regions never ask
+// the patient to perform one.
 //
-// Enabling a region later is a one-line change: set its `enabled` flag to true. Do NOT flip a flag from the UI side alone.
-// FLIPPING A FLAG needs BOTH: Saud's wiring (done, except item B: gate/safetySession.ts must check the sub-region against the region's own
-// map, see docs/review/region-wiring-change-request.md) AND Zaid's content review. Changing the set of enabled regions (and the test
-// that pins it) needs both of them as PR reviewers.
-//
-// `reviewStatus` is separate from `enabled`: an enabled region whose content is still 'draft' shows the "draft, awaiting clinician
-// review" line on the flow screens. Only a named clinician's review may make it 'reviewed' (Zaid records that).
 import type { TKey } from '../i18n';
 
 export type RegionKey =
@@ -26,7 +19,7 @@ export type ReviewStatus = 'draft' | 'reviewed';
 export interface RegionEntry {
   /** True for paired regions whose ids end in _left or _right ("shoulder_left"); false for midline regions ("neck"). The id must match. */
   sided: boolean;
-  /** True only when the gate is wired for this region and its red-flag bank is complete. Fail closed: anything else is false. */
+  /** True when the region's flow is wired. Fail closed: anything else is false. */
   enabled: boolean;
   /** 'draft' until a named clinician has reviewed the region's content. An enabled region with 'draft' shows the review line. */
   reviewStatus: ReviewStatus;
@@ -36,18 +29,18 @@ export interface RegionEntry {
 
 export const REGIONS: Record<RegionKey, RegionEntry> = {
   shoulder: { sided: true, enabled: true, reviewStatus: 'draft', nameKey: 'regionNames.shoulder' },
-  knee: { sided: true, enabled: false, reviewStatus: 'draft' },
-  lumbar: { sided: false, enabled: false, reviewStatus: 'draft' },
-  ankle: { sided: true, enabled: false, reviewStatus: 'draft' },
-  neck: { sided: false, enabled: false, reviewStatus: 'draft' },
-  hip: { sided: true, enabled: false, reviewStatus: 'draft' },
-  elbow: { sided: true, enabled: false, reviewStatus: 'draft' },
-  wrist: { sided: true, enabled: false, reviewStatus: 'draft' },
-  chest: { sided: false, enabled: false, reviewStatus: 'draft' },
-  abdomen: { sided: false, enabled: false, reviewStatus: 'draft' },
-  calf: { sided: true, enabled: false, reviewStatus: 'draft' },
-  forearm: { sided: true, enabled: false, reviewStatus: 'draft' },
-  head: { sided: false, enabled: false, reviewStatus: 'draft' },
+  knee: { sided: true, enabled: true, reviewStatus: 'draft' },
+  lumbar: { sided: false, enabled: true, reviewStatus: 'draft' },
+  ankle: { sided: true, enabled: true, reviewStatus: 'draft' },
+  neck: { sided: false, enabled: true, reviewStatus: 'draft' },
+  hip: { sided: true, enabled: true, reviewStatus: 'draft' },
+  elbow: { sided: true, enabled: true, reviewStatus: 'draft' },
+  wrist: { sided: true, enabled: true, reviewStatus: 'draft' },
+  chest: { sided: false, enabled: true, reviewStatus: 'draft' },
+  abdomen: { sided: false, enabled: true, reviewStatus: 'draft' },
+  calf: { sided: true, enabled: true, reviewStatus: 'draft' },
+  forearm: { sided: true, enabled: true, reviewStatus: 'draft' },
+  head: { sided: false, enabled: true, reviewStatus: 'draft' },
 };
 
 export const REGION_KEYS = Object.keys(REGIONS) as RegionKey[];

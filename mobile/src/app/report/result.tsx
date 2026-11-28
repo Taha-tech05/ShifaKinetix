@@ -8,10 +8,14 @@ import { Card } from '../../components/Card';
 import { CautionStrip } from '../../components/CautionStrip';
 import { MatchBar } from '../../components/narrowing/MatchBar';
 import { CategoryRows, muscleName, NarrowingChips, useCategoryName } from '../../components/narrowing/CandidateStrip';
-import { ASSISTANT_ENABLED } from '../../config';
 import { SafeGuard } from '../../flow/SafeGuard';
 import { AutoUploadNotice } from '../../server/autoUpload';
-import { MOVEMENTS, localized, movementById } from '../../movement/movements';
+import { MOVEMENTS, localized } from '../../movement/movements';
+import { findGuidedMovement } from '../../movement/regionMovements';
+import { areaStage } from '../../movement/stillStage';
+import { expandStructureIds } from '../../narrowing/muscles';
+import { LEGACY_FLOW_REGION } from '../../regions/registry';
+import { narrowingRegion } from '../../narrowing/regionData';
 import { approxAreaIds } from '../../narrowing/approxArea';
 import { questionText } from '../../narrowing/bank';
 import { structureQuestionText } from '../../narrowing/structureBank';
@@ -34,8 +38,9 @@ const BACK: CameraPreset = { position: [-0.55, 1.35, -1.35], target: [-0.12, 1.2
 
 /** The names of the movements and questions behind a candidate, in the current language. */
 function evidenceName(id: string): string {
-  const m = movementById(id);
-  return m ? localized(m.name) : questionText(id) ?? structureQuestionText(id) ?? id;
+  const m = findGuidedMovement(id);
+  const region = narrowingRegion(useSession.getState().selection?.regionId);
+  return m ? localized(m.name) : questionText(id, undefined, region) ?? structureQuestionText(id, undefined, region) ?? id;
 }
 
 /** The answer of a history entry in words: yes, no, not sure, or the movement result. Skipped and not sure are both unknown. */
@@ -87,7 +92,7 @@ function CandidateRow({ c }: { c: LiveCandidate }) {
     <View style={styles.item}>
       <View style={styles.itemTop}>
         <AppText variant="bodyStrong" color={colors.text} style={styles.col}>
-          {muscleName(c.muscleId)}
+          {muscleName(c.muscleId, narrowingRegion(useSession.getState().selection?.regionId))}
         </AppText>
         <View style={[styles.band, c.band === 'higher' ? styles.bandHigher : c.band === 'moderate' ? styles.bandModerate : styles.bandLow]}>
           <AppText variant="secondary" color={colors.text} style={styles.bold}>
@@ -147,8 +152,9 @@ function ResultBody() {
   const categoryResult = state?.outcome === 'category' ? state.categoryResult : null;
   const approxCategory = categoryResult && categoryResult !== 'UNCLEAR' ? (categoryResult as Category) : null;
   const sideNow = sideOfRegion(sel?.regionId) ?? 'right'; // render-only default: a disabled region never gets here (SafeGuard)
+  const region = narrowingRegion(sel?.regionId) ?? LEGACY_FLOW_REGION; // render-only default, as for the side
   const ids = useMemo(
-    () => (approxCategory ? approxAreaIds(approxCategory, sideNow, sel?.subRegionId ?? null) : candidates.map((c) => c.muscleId)),
+    () => (approxCategory ? approxAreaIds(approxCategory, sideNow, sel?.subRegionId ?? null, region) : candidates.map((c) => c.muscleId)),
     [state], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const categoryName = useCategoryName();
@@ -158,11 +164,14 @@ function ResultBody() {
   const behind = sel?.subRegionId === 'back' || sel?.subRegionId === 'scapular';
   const doctor = suggestDoctorLive(state);
   // the same full-screen body as every other step of the flow (report/_layout draws it); this screen only says what to show on it
+  const sex = useSession((s) => s.sex) ?? 'male';
   useSceneStep({
     stepKey: 'result',
     mode: 'questions',
     progress: { label: t('result.title'), value: 1 },
-    stage: { movement: MOVEMENTS[0], side, paused: true, autoFocus: false, highlightIds: ids, labelIds: approxCategory ? ids.slice(0, 1) : ids, approx: approxCategory !== null, cameraPreset: behind ? BACK : FRONT },
+    stage: region === LEGACY_FLOW_REGION
+      ? { movement: MOVEMENTS[0], side, paused: true, autoFocus: false, highlightIds: ids, labelIds: approxCategory ? ids.slice(0, 1) : ids, approx: approxCategory !== null, cameraPreset: behind ? BACK : FRONT }
+      : areaStage(region, side, sex, expandStructureIds(region, ids, sideOfRegion(sel?.regionId)), 'result'),
   });
 
   return (
@@ -252,11 +261,6 @@ function ResultBody() {
           </>
         )}
         <ReviewAnswers entries={history.filter((h) => !h.supersededAt)} />
-      {/*
-        EXTENSION POINT (assistant). Nothing is rendered here while ASSISTANT_ENABLED is false (shared/app_config.json), and it
-        must stay false in this phase: no button, no placeholder. A later phase may add its entry point below, behind the flag.
-      */}
-      {ASSISTANT_ENABLED ? null : null}
         <Button label={t('result.seeAdvice')} onPress={() => router.push('/report/choice')} />
         <Button variant="text" label={categoryResult ? t('live.talkPhysio') : t('result.talkDoctor')} onPress={() => router.push('/report/doctor')} />
       </SceneSheetContent>

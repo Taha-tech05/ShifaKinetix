@@ -1,7 +1,7 @@
 // Region map: region -> sub-region -> structure, from shared/regions_shoulder.json (built by
 // scripts/build-region-map.mjs from the structure names). Draft, awaiting clinician review.
 import { mapOf } from './maps';
-import { regionKeyOf } from './registry';
+import { REGION_KEYS, regionKeyOf } from './registry';
 import type { RegionKey } from './registry';
 import type { BodyLayer, BodySelection, SubRegionId } from './types';
 
@@ -87,10 +87,16 @@ export function highlightNamesFor(selection: BodySelection | null, mode: IntakeM
   return structuresIn(selection.regionId, selection.subRegionId, selection.layer).flatMap((x) => x.structure.meshNames);
 }
 
-/** Mesh names of structure ids in ANY region's map (the older function above reads the shoulder map only). */
+/**
+ * Mesh names of structure ids, looked up in the region's own map first. A muscle that crosses into a region is often listed in another
+ * region's map only (the biceps is in the shoulder map), so the other maps are searched next. An id in no map has nothing to highlight.
+ */
 export function meshNamesOfStructuresIn(key: RegionKey, ids: string[]): string[] {
-  const map = mapOf(key);
-  return ids.flatMap((id) => map.structures[id]?.meshNames ?? []);
+  return ids.flatMap((id) => {
+    const own = mapOf(key).structures[id];
+    const found = own ?? REGION_KEYS.map((k) => mapOf(k).structures[id]).find(Boolean);
+    return found?.meshNames ?? [];
+  });
 }
 
 /** Mesh names of the given structure ids (for result highlights). */
