@@ -15,7 +15,8 @@ import * as expoRouter from 'expo-router';
 import Urgent from '../src/app/report/urgent';
 import Unclear from '../src/app/report/unclear';
 import Result from '../src/app/report/result';
-import { AutoUploadNotice, autoUploadAssessment } from '../src/server/autoUpload';
+import { AutoUploadNotice, autoUploadAssessment, resetPendingUpload, retryPendingUpload, sendLeftoverEvents, usePendingUpload } from '../src/server/autoUpload';
+import { clearServerStops, useServerStops } from '../src/server/serverStop';
 import { useServer } from '../src/server/connection';
 import { CONTENT_VERSION } from '../src/gate/evaluate';
 
@@ -62,6 +63,8 @@ beforeEach(() => {
   mockStore.syncOrdered.mockReset();
   useServer.getState().disconnect();
   useServer.setState({ baseUrl: 'https://demo.example' });
+  resetPendingUpload();
+  clearServerStops();
 });
 afterEach(() => {
   if (tree) act(() => tree!.unmount());
@@ -126,11 +129,12 @@ describe('autoUploadAssessment', () => {
 
 describe('the end of the safety flow', () => {
   test.each([['urgent', <Urgent key="u" />, 'RED_FLAG'], ['unclear', <Unclear key="n" />, 'CLARIFY'], ['result', <Result key="r" />, 'SAFE']] as const)(
-    'the %s screen uploads on its own and then opens the server report', async (_n, el, verdict) => {
+    'the %s screen uploads on its own and the patient stays on it', async (_n, el, verdict) => {
       storeSending(2); server({ gate: verdict });
       await mount(el);
       expect(urls().filter((u) => u.endsWith('/sync/answers'))).toHaveLength(2);
-      expect(push).toHaveBeenCalledWith('/server/report');
+      expect(push).not.toHaveBeenCalled();
+      expect(text()).not.toContain('Not sent to the server');
     });
   test.each([['urgent', <Urgent key="u" />], ['unclear', <Unclear key="n" />], ['result', <Result key="r" />]] as const)(
     'the %s screen stays put and says "not sent" when the server is down', async (_n, el) => {
@@ -149,7 +153,9 @@ describe('the end of the safety flow', () => {
     const retry = tree!.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === 'Try again')[0];
     await act(async () => { retry.props.onPress(); });
     await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
-    expect(push).toHaveBeenCalledWith('/server/report');
+    expect(useServer.getState().recentIntakeIds).toEqual(['intake-1']);
+    expect(text()).not.toContain('Not sent to the server');
+    expect(push).not.toHaveBeenCalled();
   });
   test('the upload happens once per screen, not on every render', async () => {
     storeSending(1); server();
@@ -170,5 +176,87 @@ describe('the end of the safety flow', () => {
     request.mockImplementation(() => new Promise<Response>(() => undefined));
     await act(async () => { tree = create(<Urgent />); });
     expect(text()).toContain('Sending your answers to the server');
+  });
+});
+
+describe('a stricter server result', () => {
+  const stop = () => useServerStops.getState().stops['intake-1'];
+  test.each(['RED_FLAG', 'CLARIFY'] as const)('%s from the server is kept for that assessment', async (verdict) => {
+    storeSending(1); server({ gate: verdict });
+    await autoUploadAssessment();
+    expect(stop()?.verdict).toBe(verdict);
+  });
+  test('a later complete SAFE upload removes it; a failed upload never does', async () => {
+    storeSending(1); server({ gate: 'RED_FLAG' });
+    await autoUploadAssessment();
+    server({ down: true }); useServer.getState().disconnect();
+    await autoUploadAssessment();
+    expect(stop()?.verdict).toBe('RED_FLAG');
+    server({ gate: 'SAFE' });
+    await autoUploadAssessment();
+    expect(stop()).toBeUndefined();
+  });
+  test('an incomplete upload keeps a danger sign, ignores "unclear" and clears nothing', async () => {
+    storeSending(1, 2); server({ gate: 'CLARIFY' });
+    await autoUploadAssessment();
+    expect(stop()).toBeUndefined();
+    server({ gate: 'RED_FLAG' });
+    await autoUploadAssessment();
+    server({ gate: 'SAFE' });
+    await autoUploadAssessment();
+    expect(stop()?.verdict).toBe('RED_FLAG');
+  });
+});
+
+describe('retrying on its own', () => {
+  const syncs = () => urls().filter((u) => u.endsWith('/sync/answers')).length;
+  test('a failed upload at the end of the flow stays pending and a retry delivers that same assessment', async () => {
+    storeSending(1); server({ down: true });
+    await mount(<Urgent />);
+    expect(usePendingUpload.getState().intakeId).toBe('intake-1');
+    mockSession.activeId = 'a-newer-assessment'; server();
+    await act(async () => { await retryPendingUpload(); });
+    expect(mockStore.syncOrdered.mock.calls.at(-1)![0]).toBe('intake-1');
+    expect(usePendingUpload.getState().intakeId).toBeNull();
+    expect(text()).not.toContain('Not sent to the server');
+  });
+  test('a screen never settles for the upload of an older assessment that is still running', async () => {
+    storeSending(1); server();
+    await useServer.getState().signInDemo('patient');
+    usePendingUpload.setState({ intakeId: 'older' });
+    mockSession.activeId = 'intake-1';
+    await act(async () => { const old = retryPendingUpload(); tree = create(<Urgent />); await old; });
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+    expect(mockStore.syncOrdered.mock.calls.map((c) => c[0])).toEqual(['older', 'intake-1']);
+  });
+  test('nothing is retried when no finished assessment is waiting', async () => {
+    server();
+    await retryPendingUpload();
+    expect(request).not.toHaveBeenCalled();
+  });
+  test('a retry never signs a doctor out', async () => {
+    server({ role: 'doctor' });
+    await useServer.getState().signInDemo('doctor');
+    usePendingUpload.setState({ intakeId: 'intake-1' });
+    request.mockClear();
+    await retryPendingUpload();
+    expect(request).not.toHaveBeenCalled();
+    expect(useServer.getState().identity?.role).toBe('doctor');
+  });
+  test('after a reopen, a patient sign-in sends the leftover events and uses no server result', async () => {
+    storeSending(1); server({ gate: 'CLARIFY' });
+    await useServer.getState().signInDemo('patient');
+    mockSession.activeId = null; mockStore.pending.mockResolvedValue([{}]);
+    await sendLeftoverEvents();
+    expect(syncs()).toBe(1);
+    expect(urls().some((u) => u.endsWith('/gate'))).toBe(false);
+    expect(useServerStops.getState().stops).toEqual({});
+  });
+  test('leftovers are not sent while an assessment is open (it may be half answered)', async () => {
+    storeSending(1); server();
+    await useServer.getState().signInDemo('patient');
+    mockStore.pending.mockResolvedValue([{}]);
+    await sendLeftoverEvents();
+    expect(mockStore.syncOrdered).not.toHaveBeenCalled();
   });
 });

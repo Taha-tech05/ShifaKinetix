@@ -8,6 +8,7 @@ import { SafetyStopNotice } from '../../gate/SafetyStopNotice';
 import { levelReasons } from '../../gate/safetyFlow';
 import { useSession } from '../../store/session';
 import { AutoUploadNotice } from '../../server/autoUpload';
+import { useCurrentServerStop } from '../../server/serverStop';
 import { BotBubble } from '../../ui/chat';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
 import { useTheme } from '../../ui/ThemeProvider';
@@ -24,7 +25,8 @@ export default function Urgent() {
   const { colors } = useTheme();
   const output = useSession((s) => s.gateOutput);
   // EMERGENCY (chest or breathing): calling for help comes first. URGENT: see a doctor today.
-  const emergency = output?.level === 'EMERGENCY';
+  const serverStop = useCurrentServerStop();
+  const emergency = output?.level === 'EMERGENCY' || serverStop?.level === 'EMERGENCY';
   const title = emergency ? t('triage.emergencyTitle') : t('urgent.title');
   const reasons = output?.verdict === 'RED_FLAG' ? levelReasons(output, t('triage.uncertain')) : [];
   const call = <Button label={`${t('scene.callHelp')} · ${t('scene.callHelpSub')}`} variant={emergency ? undefined : 'outline'} icon="call-outline"
@@ -33,7 +35,6 @@ export default function Urgent() {
   return (
     <SceneSheetContent contentKey="urgent">
       <SafetyStopNotice />
-      <AutoUploadNotice />
       <BotBubble tone="alert" label={title}>
         <View style={styles.row}>
           <Ionicons name="warning-outline" size={28} color={colors.danger} />
@@ -48,6 +49,8 @@ export default function Urgent() {
         variant={emergency ? 'outline' : undefined} style={emergency ? undefined : { backgroundColor: colors.danger }} />
       {!emergency && call}
       <Button label={t('sos.hospital')} variant="text" onPress={() => Linking.openURL(HOSPITAL_SEARCH_URL)} />
+      {/* below the actions, and silent once sent: this screen is about seeing a doctor */}
+      <AutoUploadNotice quiet />
     </SceneSheetContent>
   );
 }

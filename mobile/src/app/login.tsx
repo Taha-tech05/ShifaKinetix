@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
@@ -41,7 +41,10 @@ export default function Login() {
         </>
       }
     >
-      <IconTile icon="lock-closed-outline" tone="teal" />
+      {/* Developer only: a long press shows the server address, so it can be changed without a rebuild. */}
+      <Pressable testID="dev-server-options" accessible={false} style={styles.devReveal} onLongPress={() => setShowServer((v) => !v)}>
+        <IconTile icon="lock-closed-outline" tone="teal" />
+      </Pressable>
       <View style={styles.head}>
         <AppText variant="h1" color={colors.text}>{t('login.title')}</AppText>
         <AppText variant="body" color={colors.muted}>{t('login.subtitle')}</AppText>
@@ -81,9 +84,9 @@ export default function Login() {
           <AppText variant="body" color={colors.text} accessibilityRole="alert" accessibilityLiveRegion="polite">{error}</AppText>
         ) : null}
       </Card>
-      <Button variant="text" label={t('login.serverAddress')} onPress={() => setShowServer((v) => !v)} />
       {showServer ? (
         <Card style={styles.form}>
+          <AppText variant="bodyStrong" color={colors.text}>{t('login.serverAddress')}</AppText>
           <AppText variant="body" color={colors.muted}>{t('login.serverAddressHint')}</AppText>
           <View style={styles.input}>
             <Ionicons name="server-outline" size={22} color={colors.muted} />
@@ -125,6 +128,7 @@ export default function Login() {
 }
 
 const makeStyles = (colors: Palette) => StyleSheet.create({
+  devReveal: { alignSelf: 'flex-start' },
   head: { gap: 4 },
   form: { gap: 16 },
   field: { gap: 6 },

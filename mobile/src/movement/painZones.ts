@@ -1,4 +1,4 @@
-// "Where did you feel it?" (dev-only, UI-side). The location is NOT part of the agreed movement result (shared/formats.md, format 3) and is
+// "Where did you feel it?" (UI-side). The location is NOT part of the agreed movement result (shared/formats.md, format 3) and is
 // not sent to the gate, the store, the server or the report. It lives in memory only, until the answer format is agreed with Zaid and Saud.
 // TODO: agree the location format, then move this into the answer model and both evaluators' tests.
 import { PAIN_ZONE_STEP } from '../chat/config';
@@ -19,7 +19,7 @@ export interface PainZoneAnswer {
 
 const answers = new Map<string, PainZoneAnswer>();
 
-/** Does the zone step come after this feeling? Only for Pain, only with the dev flag on, only when the movement has zones in its data. */
+/** Does the zone step come after this feeling? Only for Pain, only when the step is on and the movement has zones in its data. */
 export function shouldAskPainZones(m: Pick<Movement, 'pain_zones'>, feelIds: readonly string[], enabled: boolean = PAIN_ZONE_STEP): m is { pain_zones: PainZone[] } {
   return enabled && feelIds.includes('pain') && (m.pain_zones?.length ?? 0) > 0;
 }

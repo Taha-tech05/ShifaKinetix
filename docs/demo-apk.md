@@ -18,7 +18,7 @@ $env:SHIFA_DEV_LOGIN = "1"
 1. Phone and laptop on the same Wi-Fi (not a guest network, not mobile data).
 2. Find the laptop address: `ipconfig`, the IPv4 address of the Wi-Fi adapter (for example `192.168.18.84`).
 3. Check from the phone's browser: `http://<laptop-ip>:8000/health` shows `{"status":"ok"}`.
-4. In the app: Profile, Server (demo). The API address is filled in with the address the APK was built with. If the laptop address is different, type the new one. Then tap Sign in as Patient or Sign in as Doctor.
+4. In the app: Profile, Server (demo). The app uses the address the APK was built with, and the address field is hidden. If the laptop address is different, long-press "Not connected" to show the field (on the login screen, long-press the lock icon) and type the new one. Then tap Sign in as Patient or Sign in as Doctor.
 
 If the laptop address changes (new Wi-Fi, reconnect), only the address in that screen needs changing.
 

@@ -1,0 +1,38 @@
+// A server safety result that is stricter than "safe". It can only make the app MORE careful: it never clears anything, never
+// changes the phone's gate result and is never written into the saved answers. Kept in memory, per assessment, until a later
+// complete upload of the same assessment comes back SAFE.
+import { useEffect, useState } from 'react';
+import { create } from 'zustand';
+import { openSafetySession } from '../gate/safetySession';
+import type { GateOutput } from '../gate/evaluate';
+
+export interface ServerStop { verdict: 'RED_FLAG' | 'CLARIFY'; level: GateOutput['level'] }
+
+export const useServerStops = create<{ stops: Record<string, ServerStop> }>(() => ({ stops: {} }));
+
+/** `complete` is false while the phone still has events to send: the server has then not judged everything the phone knows. */
+export function recordServerGate(intakeId: string, gate: { verdict: GateOutput['verdict']; level?: GateOutput['level'] }, complete: boolean): void {
+  const stops = { ...useServerStops.getState().stops };
+  if (gate.verdict === 'RED_FLAG' || (complete && gate.verdict === 'CLARIFY')) {
+    stops[intakeId] = { verdict: gate.verdict, level: gate.level ?? null };
+  } else if (complete && gate.verdict === 'SAFE') {
+    delete stops[intakeId];
+  } else return;
+  useServerStops.setState({ stops });
+}
+
+export const clearServerStops = () => useServerStops.setState({ stops: {} });
+
+/** The server stop of the assessment that is open now, or null. */
+export function useCurrentServerStop(): ServerStop | null {
+  const stops = useServerStops((s) => s.stops);
+  const [intakeId, setIntakeId] = useState<string | null>(null);
+  const any = Object.keys(stops).length > 0;
+  useEffect(() => {
+    if (!any) return;
+    let active = true;
+    void openSafetySession().then((s) => { if (active) setIntakeId(s.activeId); }).catch(() => undefined);
+    return () => { active = false; };
+  }, [any, stops]);
+  return (intakeId && stops[intakeId]) || null;
+}

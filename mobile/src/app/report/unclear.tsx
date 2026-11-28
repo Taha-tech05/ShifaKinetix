@@ -1,11 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { Linking, StyleSheet, View } from 'react-native';
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
 import { useT } from '../../store/settings';
 import { SafetyStopNotice } from '../../gate/SafetyStopNotice';
 import { AutoUploadNotice } from '../../server/autoUpload';
+import { useCurrentServerStop } from '../../server/serverStop';
 import { BotBubble } from '../../ui/chat';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
 import { useTheme } from '../../ui/ThemeProvider';
@@ -15,6 +16,8 @@ export default function Unclear() {
   const t = useT();
   const { colors } = useTheme();
   useSceneStep({ stepKey: 'unclear', mode: 'caution', progress: { label: t('unclear.doctor'), value: 1 } });
+  // the server found a danger sign: the stricter screen takes over
+  if (useCurrentServerStop()?.verdict === 'RED_FLAG') return <Redirect href="/report/urgent" />;
   return (
     <SceneSheetContent contentKey="unclear">
       <SafetyStopNotice />

@@ -57,7 +57,10 @@ test('a wrong password shows the plain message and does not sign in', async () =
 });
 test('the server address is hidden until asked for, and editable', async () => {
   expect(input(tree, 'API address')).toBeUndefined();
-  await press(tree, 'Server address');
+  expect(text(tree)).not.toContain('Server address'); // no visible control for a patient
+  await act(async () => {
+    tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.testID === 'dev-server-options')[0].props.onLongPress();
+  });
   expect(input(tree, 'API address').props.value).toBe('https://demo.example');
   await enter(tree, 'API address', 'https://other.example');
   expect(useServer.getState().baseUrl).toBe('https://other.example');

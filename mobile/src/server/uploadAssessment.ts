@@ -1,4 +1,5 @@
 import type { Verdict } from '../gate/evaluate';
+import { recordServerGate } from './serverStop';
 import type { ApiClient, ApiIdentity } from '../storage/apiClient';
 import type { IntakeStore } from '../storage/intakeStore';
 
@@ -40,5 +41,7 @@ export async function uploadSavedAssessment(api: ApiClient, expected: ApiIdentit
     await api.send(event);
   });
   const gate = await api.gate(intakeId);
+  // a stricter server result takes over at once (server/serverStop.ts); it can never make the phone's result less careful
+  recordServerGate(intakeId, gate, result.remaining === 0);
   return { sent: result.sent, remaining: result.remaining, serverVerdict: gate.verdict };
 }

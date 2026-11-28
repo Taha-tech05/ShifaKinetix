@@ -20,6 +20,7 @@ import { useSession } from '../src/store/session';
 import { submitMovement, submitQuestion } from '../src/flow/live';
 import { buildMovementResult } from '../src/movement/result';
 import { setLanguage } from '../src/i18n';
+import { en } from '../src/i18n/en';
 import { chatUiEnabled, forceChatUiForTests } from '../src/chat/config';
 import { SceneHostContext, useScene } from '../src/ui/scene';
 
@@ -70,6 +71,12 @@ const press = async (tree: ReturnType<typeof create>, label: string) => {
 /** The new chat shows what a route hands to the shared sheet; this draws it (the chat's message box sends a picked answer with sendDraft). */
 const SheetNode = () => createElement(Fragment, null, useScene((s) => s.sheet?.node));
 const send = () => act(async () => { useScene.getState().sendDraft(); });
+/** After Pain the patient is asked where. These tests answer "I cannot point to it" (stored as unknown, never as "nowhere"). */
+const answerWhere = async (tree: ReturnType<typeof create>, hosted: boolean) => {
+  expect(textOf(tree.root)).toContain(en.movement.whereTap);
+  await press(tree, en.movement.whereCant);
+  if (hosted) await send();
+};
 /** The structure-type questions come first. These two answers make muscle or tendon lead, so the movements (or muscle questions) follow. */
 const passStructure = async (tree: ReturnType<typeof create>) => {
   await press(tree, 'No'); // a sore spot on a bone?
@@ -175,6 +182,8 @@ describe('live screen: one idea at a time, tap to answer', () => {
       await press(hostedTree, 'Weak');
       expect(useSession.getState().movementResults).toHaveLength(0); // picked, not sent yet
       await send();
+      expect(useSession.getState().movementResults).toHaveLength(0); // the movement answer is saved after "where"
+      await answerWhere(hostedTree, true);
       expect(useSession.getState().movementResults[0]).toMatchObject({ painful: true, weak: true, unableToDo: false, state: 'answered' });
       return;
     }
@@ -183,6 +192,7 @@ describe('live screen: one idea at a time, tap to answer', () => {
     await press(tree, 'Pain');
     await press(tree, 'Weak');
     await press(tree, 'Next');
+    await answerWhere(tree, false);
     expect(useSession.getState().movementResults[0]).toMatchObject({ painful: true, weak: true, unableToDo: false, state: 'answered' });
   });
 
@@ -242,6 +252,7 @@ describe('live screen: one idea at a time, tap to answer', () => {
           await send();
           await press(tree, i % 2 ? 'Pain' : 'No pain');
           await send();
+          if (i % 2) await answerWhere(tree, true);
         } else {
           await press(tree, pattern === 'mixed' ? (['Yes', 'No', 'Not sure', 'Skip'][i % 4]) : pattern);
           await send();
@@ -262,6 +273,7 @@ describe('live screen: one idea at a time, tap to answer', () => {
       for (const c of chips) await press(tree, c);
       // the old screen sent a picked feeling with Next; the new chat (outside the shared sheet) answers at once on the tap
       if (!chatUiEnabled() && chips.length && chips[0] !== 'No pain' && chips[0] !== 'Not sure') await press(tree, 'Next');
+      if (chips.includes('Pain') && chatUiEnabled()) await answerWhere(tree, false);
     };
     await move(['Pain']); // sideways raise: deltoid and supraspinatus
     expect(useSession.getState().liveState?.provisional).toBe(true);

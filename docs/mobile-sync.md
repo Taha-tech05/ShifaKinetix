@@ -4,11 +4,19 @@ Status: draft, awaiting clinician review. Demo only, not for real patients.
 
 ## What is complete
 
-A's safety screens have **Saved assessment and sync**. A patient can explicitly
-upload the selected saved assessment. A server-authenticated doctor can enter
-its ID and load recorded facts and the draft differential. The normal app role
-picker does not authorize this endpoint. Differential access is enforced again
-by C's server. B's patient result/movement screens and live driver are unchanged.
+The saved assessment uploads on its own when the safety flow ends (urgent,
+unclear and result screens). The patient stays on that screen. A stricter server
+safety result takes over: the screens that need SAFE redirect to urgent or
+unclear. A server result never makes the phone's result less strict. A failed
+upload shows **Try again** and is retried while the app is open (every 30 seconds
+and when the app returns to the front). The retry list is in memory: after a
+restart, leftover events are sent when a patient signs in with no assessment
+open, or when an end screen is reached again. The sync status and server report
+screens are for developers (long-press "Connected" on the server screen). The older **Saved assessment and sync**
+form was removed from the patient screens (its component and tests are still in
+the repo, but no screen uses it). Doctors read reports on the doctor report
+screen. The normal app role picker does not authorize it. Differential access is
+enforced again by C's server.
 
 The client uses C's `/auth/me`, `/sync/context`, `/sync/answers`,
 `/intakes/{id}/gate` and `/intakes/{id}/doctor-report` contracts. It checks the
@@ -39,24 +47,22 @@ silently deleted or relabelled as current content.
 Saud still needs to provide the API URL and patient/doctor account provisioning.
 This implementation accepts a server-issued bearer token for the demo; it is
 not a production login system. Tokens remain in memory and clear on disconnect,
-closing the panel, leaving its screen or restarting the app. Do not put tokens
+disconnecting or restarting the app. Do not put tokens
 in EXPO_PUBLIC variables, source files, screenshots, PRs or messages.
 
 1. Use the reviewed server containing PR9's fixes. For isolated test data only,
    C's `SHIFA_DEV_LOGIN=1` enables `/auth/dev-login`; it must not be exposed as
    production authentication. See C's server-api.md once the server is merged.
-2. Set an optional **public URL only** via `EXPO_PUBLIC_API_URL`, or enter the
-   address in the panel. HTTPS is required, except a development build may use
+2. Set an optional **public URL only** via `EXPO_PUBLIC_API_URL`, or long-press
+   "Not connected" on the server screen to enter it. HTTPS is required, except a development build may use
    localhost/private IPv4 HTTP. A phone's localhost is the phone, not the PC;
    use the PC's reachable LAN address for a local phone test.
-3. Start a **new** assessment on this version and complete/save its questions.
-   Open Saved assessment and sync, enter the address and privately provisioned
-   patient token, Connect, then Upload saved assessment.
-4. Copy the displayed assessment ID. Disconnect. Connect with the provisioned
-   doctor token, enter that ID, then Load doctor report. Disconnect removes it.
-   A patient connection never offers that control, and the API denies access.
+3. Start a **new** assessment on this version and complete the safety flow. It
+   uploads on its own at the end; the automatic upload signs in the demo patient
+   if no patient is signed in, which needs `SHIFA_DEV_LOGIN=1`.
+4. Sign in as a doctor and open the case from the latest cases list. A patient
+   connection never offers that control, and the API denies access.
 
-Sync controls are on A's questionnaire, safety stop and safe handoff screens.
 The server audit contains live history; an audit-history browser on the phone
 is not included. B/C must still reconcile their narrowing banks and model IDs;
 the server differential and B's visual narrowing are not claimed equivalent.

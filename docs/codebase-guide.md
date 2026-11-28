@@ -126,7 +126,7 @@ All code is in `mobile/src/`. Screens use **Expo Router** (file = route).
 | `sessionAdapter.ts`, `sessionEvaluator.ts` | Convert raw app answers + movement results into gate input (mirror of server `session_gate.py`). |
 | `SafetyQuestionnaire.tsx` | The red-flag question UI (one per chat bubble, no Skip). |
 | `SafetyStopNotice.tsx` | Stop screen content after RED_FLAG/CLARIFY. |
-| `AssessmentSync.tsx` | Form to upload the saved assessment to the server. |
+| `AssessmentSync.tsx` | Old manual upload form. Not used by any screen (the upload is automatic: `server/autoUpload.tsx`). |
 | `questionHelp.ts`, `stub.ts` | UI help text; old stub gate (superseded by `evaluate.ts`). |
 
 ### 5.3 Flow logic: `src/flow/`

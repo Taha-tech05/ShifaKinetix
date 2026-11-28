@@ -18,6 +18,9 @@ async function enter(label: string, value: string) {
   const i = tree.root.findAll((n) => (n.type as unknown) === 'TextInput' && n.props.accessibilityLabel === label)[0];
   await act(async () => { i.props.onChangeText(value); });
 }
+const revealDevOptions = () => act(async () => {
+  tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.testID === 'dev-server-options')[0].props.onLongPress();
+});
 /** Answers like the real server: /health, /auth/dev-login (role as requested) and /auth/me (role fixed per account). */
 function server(accountRole: 'patient' | 'doctor' = 'patient', devLogin = 200) {
   request.mockImplementation(async (url: string) => {
@@ -33,6 +36,7 @@ beforeEach(async () => {
   useServer.getState().disconnect();
   useServer.setState({ baseUrl: '' });
   await act(async () => { tree = create(<ServerConnection />); });
+  await revealDevOptions();
   await enter('API address', 'https://demo.example');
 });
 afterEach(() => { act(() => tree.unmount()); request.mockRestore(); useServer.getState().disconnect(); });
@@ -41,6 +45,12 @@ test('shows the demo notice and starts disconnected', () => {
   expect(text()).toContain('Demo only, not for real patients.');
   expect(text()).toContain('Not connected');
   expect(text()).not.toContain('Connected as');
+});
+test('the server address and token option are hidden until the developer long press', async () => {
+  await revealDevOptions(); // beforeEach opened them; a second long press hides them again
+  expect(text()).not.toContain('API address');
+  expect(text()).not.toContain('Use an access token instead');
+  expect(text()).toContain('Sign in as Patient');
 });
 test('patient sign-in shows the identity the server confirmed', async () => {
   server('patient');
