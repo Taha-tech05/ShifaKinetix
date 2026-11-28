@@ -1,0 +1,67 @@
+import type { ApiClient } from '../storage/apiClient';
+import { CareError, careError } from './careError';
+import { hasForbiddenField, int, isObj, onlyKeys, str } from './strict';
+
+export const AI_LABEL = 'AI-generated, not a diagnosis';
+export type ChatLang = 'en' | 'ur' | 'roman';
+export type ThreadStatus = 'open' | 'escalated' | 'doctor_replied';
+const STATUSES: string[] = ['open', 'escalated', 'doctor_replied'];
+
+export interface ChatReply {
+  aiLabel: typeof AI_LABEL;
+  threadStatus: ThreadStatus;
+  escalated: boolean;
+  reply: { text: string; kind: string };
+  gate: { verdict: 'RED_FLAG' | 'SAFE' | 'CLARIFY'; level: string | null };
+  next: { action: string; questionId?: string; clarification?: boolean; message?: string };
+  detected: string[];
+}
+export interface ChatMessageRow { id: number; role: 'patient' | 'assistant' | 'doctor'; kind: string; text: string; at: string; meta: Record<string, unknown> }
+export interface ChatPage {
+  intakeId: string; status: ThreadStatus; messages: ChatMessageRow[]; lastId: number; moreAvailable: boolean;
+  doctorReplied: boolean; lastDoctorMessageId: number | null; lastDoctorMessageAt: string | null;
+}
+
+function invalid(): never { throw new CareError('The server answer was not in the expected form, so it is not shown.', 'shape'); }
+const path = (intakeId: string) => `/intakes/${encodeURIComponent(intakeId)}/chat`;
+
+/** Strict check of a chat reply. Unknown or ranking-like fields, a wrong label or a missing escalation flag reject it whole. */
+export function parseChatReply(v: unknown): ChatReply {
+  if (!isObj(v) || hasForbiddenField(v) || !onlyKeys(v, ['aiLabel', 'threadStatus', 'escalated', 'reply', 'gate', 'next', 'detected'])) invalid();
+  const { reply, gate, next, detected } = v;
+  if (v.aiLabel !== AI_LABEL || !STATUSES.includes(v.threadStatus as string) || typeof v.escalated !== 'boolean') invalid();
+  if (!isObj(reply) || !onlyKeys(reply, ['text', 'kind']) || !str(reply.text) || !str(reply.kind)) invalid();
+  if (!isObj(gate) || !onlyKeys(gate, ['verdict', 'level']) || !['RED_FLAG', 'SAFE', 'CLARIFY'].includes(gate.verdict as string)
+    || !(gate.level === null || str(gate.level))) invalid();
+  if (!isObj(next) || !onlyKeys(next, ['action'], ['questionId', 'clarification', 'message']) || !str(next.action)
+    || ('questionId' in next && !str(next.questionId)) || ('clarification' in next && typeof next.clarification !== 'boolean')
+    || ('message' in next && !str(next.message))) invalid();
+  if (!Array.isArray(detected) || !detected.every(str)) invalid();
+  return v as unknown as ChatReply;
+}
+
+/** Strict check of the conversation page. */
+export function parseChatPage(v: unknown): ChatPage {
+  if (!isObj(v) || hasForbiddenField(v) || !onlyKeys(v, ['intakeId', 'status', 'messages', 'lastId', 'moreAvailable', 'doctorReplied', 'lastDoctorMessageId', 'lastDoctorMessageAt'])) invalid();
+  if (!str(v.intakeId) || !STATUSES.includes(v.status as string) || !Array.isArray(v.messages) || !int(v.lastId) || v.lastId < 0
+    || typeof v.moreAvailable !== 'boolean' || typeof v.doctorReplied !== 'boolean'
+    || !(v.lastDoctorMessageId === null || int(v.lastDoctorMessageId)) || !(v.lastDoctorMessageAt === null || str(v.lastDoctorMessageAt))) invalid();
+  for (const m of v.messages) {
+    if (!isObj(m) || !onlyKeys(m, ['id', 'role', 'kind', 'text', 'at'], ['meta']) || !int(m.id) || !['patient', 'assistant', 'doctor'].includes(m.role as string)
+      || !str(m.kind) || !str(m.text) || !str(m.at) || ('meta' in m && !isObj(m.meta))) invalid();
+  }
+  return { ...(v as unknown as ChatPage), messages: (v.messages as ChatMessageRow[]).map((m) => ({ ...m, meta: m.meta ?? {} })) };
+}
+
+/** POST one patient message. The text is sent as typed and never logged. */
+export async function sendChat(api: ApiClient, intakeId: string, text: string, lang?: ChatLang): Promise<ChatReply> {
+  try { return parseChatReply(await api.call('POST', path(intakeId), lang ? { text, lang } : { text })); } catch (e) { throw careError(e); }
+}
+
+/** GET the conversation, or only what is newer than `since`. Keep `lastId` as the next `since`; `moreAvailable` says the page was cut by `limit`. */
+export async function getChat(api: ApiClient, intakeId: string, opts: { since?: number; limit?: number } = {}): Promise<ChatPage> {
+  const q: string[] = [];
+  if (opts.since !== undefined) { if (!int(opts.since) || opts.since < 0) throw new CareError('Bad page position.', 'invalid'); q.push(`since=${opts.since}`); }
+  if (opts.limit !== undefined) { if (!int(opts.limit) || opts.limit < 1 || opts.limit > 500) throw new CareError('Bad page size.', 'invalid'); q.push(`limit=${opts.limit}`); }
+  try { return parseChatPage(await api.call('GET', path(intakeId) + (q.length ? `?${q.join('&')}` : ''))); } catch (e) { throw careError(e); }
+}

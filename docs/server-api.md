@@ -522,12 +522,12 @@ Draft, awaiting clinician review. Demo only. Sign-in only issues the same bearer
 
 | Route | Body | Result |
 |---|---|---|
-| `POST /auth/register` | `{email, password, displayName?}` | Patient account and a session token. The role is **never** read from the request. |
-| `POST /auth/login` | `{email, password}` | Session token (patient or doctor). |
+| `POST /auth/register` | `{email, password, displayName?, inviteCode?}` | No code: a patient. A valid secret code: a doctor or a physiotherapist (see Roles). A session token. The role is **never** read from the request. |
+| `POST /auth/login` | `{email, password}` | Session token (any role). |
 | `POST /auth/logout` | (bearer token) | Ends that session only. |
 
 - **Passwords:** 8 to 128 characters, not equal to the email. Stored only as a salted scrypt hash (Python standard library; no new dependency).
-- **Doctors:** cannot sign up through the API. Create one with `python -m app.accounts create-doctor <email> [display name]` (asks for the password, never echoed).
+- **Doctors and physiotherapists:** need a secret invite code (below) or the command line: `python -m app.accounts create-doctor|create-physio <email> [display name]` (asks for the password, never echoed).
 - **Same error for unknown email and wrong password** (`401 BAD_CREDENTIALS`); an unknown email still costs one password check, so timing does not reveal which emails exist. Registering an existing email does say `409 EMAIL_TAKEN` (a demo trade-off).
 - **Lockout:** 5 wrong passwords in a row lock that account for 15 minutes (`429 ACCOUNT_LOCKED`, even for the right password). A correct sign-in resets the count.
 - **Not done:** email verification and password reset (demo scope). Table: `credentials`, migration `0003`.
@@ -623,6 +623,40 @@ Small additions for the phone's chat and thread screens. Nothing here changes wh
   Each thread has `patientName`: the account display name, or `null` if the patient gave none. **Never the email.** The thread
   detail (`GET /doctor/threads/{id}`) has `thread.patientName` too. Doctor accounts only, like the rest of the list.
 
+## Roles and invite-code sign-up
+
+Draft, awaiting clinician review. Demo only. Added for the phone's single login (task S9).
+
+**Roles.** `patient`, `doctor` and `physiotherapist`. The physiotherapist can sign in and read `/auth/me`, and **nothing else**: every intake route and every
+doctor route answers `403`, until the doctor and Zaid decide what that role may see. The phone shows an "in development" screen for it.
+
+**Who may read an intake is an allow-list** (`readable_intake`): a patient reads their own, a doctor reads any, every other role is refused with
+`403 ROLE_NOT_ALLOWED` **before the intake is looked up**, so it cannot be used to find out which intake ids exist. Before this change only patients were
+restricted, so any new role would have read every intake. A test walks **every route of the app** and fails if a physiotherapist is not refused on any
+route that needs a role, so a route added later is covered without anyone remembering to add it.
+
+**Invite codes.** Two separate secrets in `server/.env` (names here, never values): `DOCTOR_INVITE_CODE` and `PHYSIO_INVITE_CODE`.
+
+| Request | Result |
+|---|---|
+| no `inviteCode` (or `null`) | a patient, as before |
+| `inviteCode` equal to `DOCTOR_INVITE_CODE` | a doctor |
+| `inviteCode` equal to `PHYSIO_INVITE_CODE` | a physiotherapist |
+| any other `inviteCode` (wrong, empty, not a string) | `403 INVITE_CODE_INVALID`, nothing created, the same answer whatever the role |
+
+- **The code decides the role. The request never names one** (`role`, `isDoctor` and the like are ignored).
+- **Two codes** so a leaked physiotherapist code cannot make a doctor. If both are set to the **same** value the setting is ambiguous and neither works.
+- A code that is not set, or is shorter than 12 characters (software policy), unlocks nothing. An empty guess never matches an unset code.
+- **Constant time:** both codes are always compared, as SHA-256 digests of equal length with `hmac.compare_digest`; an unset code is compared against random bytes.
+- **Locked after 5 wrong codes in a row for 15 minutes** (`429 INVITE_LOCKED`; a correct code does not unlock early). The lock is one counter in the server
+  process (several processes each keep their own) and **never affects a patient who sends no code**.
+- The code is **never** logged, echoed, stored or written to the audit log, and the password rules still apply (`422`, nothing created). A code cannot take over an
+  existing account (`409 EMAIL_TAKEN`). Tests scan the responses, the log output and every database table for the codes.
+- Unset variable = that role cannot be registered by code. The command line (`create-doctor`, `create-physio`) stays the safest way.
+
+**What this does not do.** It does not decide what a physiotherapist may see or do; it does not limit how many accounts one code can make (anyone with the code can
+register as many doctors as they like, so keep the code private and change it if it leaks); the lock is per process. No email verification.
+
 ## All regions on the server
 
 Draft, awaiting clinician review. Demo only. Until now chat, check-in and the write-in matcher answered `409 REGION_NOT_ENABLED` for every region but the shoulder,
@@ -653,4 +687,3 @@ To add one, give an entry in `shared/red_flag_phrases.json` a `"region"` (the re
 no applicable phrase at all keeps chat, check-in and the matcher **off** (`409 REGION_NOT_ENABLED`): that is the safety rail, and a test simulates it.
 
 Also: `evidence.GENERIC` now lists every region name, so a region word alone never makes a reference sentence "about this condition".
-

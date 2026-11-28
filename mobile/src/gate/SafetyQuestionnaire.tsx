@@ -8,6 +8,7 @@ import { useT } from '../store/settings';
 import { chatUiEnabled } from '../chat/config';
 import { dangerLive } from '../chat/liveAdapters';
 import { QuestionBlock } from '../chat/live/QuestionBlock';
+import { submitWriteIn } from '../chat/live/writeInFlow';
 import { dangerQuestions } from '../flow/dangerQuestions';
 import { useScene } from '../ui/scene';
 import { BotBubble, ChipRow } from '../ui/chat';
@@ -133,7 +134,11 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
   const prefilledNames = prefilled.map((id) => questions.find((q) => q.questionId === id)?.wording).filter(Boolean);
   return <SceneSheetContent contentKey={key} ownIds={question ? [question.questionId] : []} onBack={() => router.back()}
     // the message box sends the picked answer; typed text is allowed only where the red-flag free-text flag is on, and then it is Not sure
-    chat={chatQ ? { question: chatQ.chat, onFreeText: (text) => { useScene.getState().addFreeText(text); notSure(); } } : undefined}>
+    chat={chatQ ? { question: chatQ.chat, onFreeText: (text) => { void submitWriteIn({
+      question: chatQ.chat, regionId: useSession.getState().selection?.regionId,
+      // only a confirmed option is saved, exactly like its chip tap; anything else is Not sure, exactly like the Not sure tap
+      recordConfirmed: (optionId) => { void save(chatQ.valueOf(optionId) as SafetyAnswer['value']); }, recordUnknown: notSure,
+    }, text, () => { useScene.getState().addFreeText(text); notSure(); }); } } : undefined}>
     <AssessmentSync />
     <AppText variant="secondary" color={colors.caution}>draft, awaiting clinician review</AppText>
     {error ? <View><AppText accessibilityRole="alert" color={colors.caution}>{'⚠ '}{error}</AppText>

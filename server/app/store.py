@@ -32,7 +32,8 @@ NO_PHRASE_LIST_MESSAGE = (
 )
 
 SESSION_HOURS = 12
-ROLES = ("patient", "doctor")
+#: A physiotherapist can sign in but has NO access to any intake or doctor route until the doctor and Zaid decide what that role may see.
+ROLES = ("patient", "doctor", "physiotherapist")
 
 
 def _iso(value: datetime | None) -> str | None:

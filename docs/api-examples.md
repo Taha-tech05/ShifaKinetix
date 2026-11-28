@@ -120,6 +120,97 @@ Response (200):
 }
 ```
 
+## Sign up as a doctor with an invite code
+
+`POST /auth/register`: allowed for **anyone**.
+
+The code decides the role; the request never names one. DOCTOR_INVITE_CODE gives a doctor, PHYSIO_INVITE_CODE a physiotherapist, no code a patient. The code is shown as a placeholder here and is never stored, logged or echoed.
+
+Request:
+
+```json
+{
+  "email": "dr.new@example.org",
+  "password": "doctor password 1",
+  "displayName": "Dr New",
+  "inviteCode": "<invite-code>"
+}
+```
+
+Response (200):
+
+```json
+{
+  "token": "<bearer-token>",
+  "tokenType": "Bearer",
+  "expiresAt": "<time>",
+  "user": {
+    "id": "<user-id>",
+    "role": "doctor",
+    "displayName": "Dr New"
+  }
+}
+```
+
+## A wrong invite code
+
+`POST /auth/register`: allowed for **anyone**.
+
+The same plain 403 for any wrong code, whatever the role it was meant for. Nothing is created. Five wrong codes in a row lock code sign-up for 15 minutes (429 `INVITE_LOCKED`); a patient who sends no code is never affected.
+
+Request:
+
+```json
+{
+  "email": "nobody@example.org",
+  "password": "doctor password 1",
+  "inviteCode": "<invite-code>"
+}
+```
+
+Response (403):
+
+```json
+{
+  "detail": {
+    "code": "INVITE_CODE_INVALID",
+    "message": "This invite code is not valid."
+  }
+}
+```
+
+## A physiotherapist is refused on an intake
+
+`GET /intakes/demo-1/gate`: allowed for **physio**.
+
+Refused before the intake is looked up, so it cannot be used to find out which intake ids exist.
+
+Response (403):
+
+```json
+{
+  "detail": {
+    "code": "ROLE_NOT_ALLOWED",
+    "message": "This account type cannot read intakes."
+  }
+}
+```
+
+## A physiotherapist is refused on a doctor route
+
+`GET /doctor/threads`: allowed for **physio**.
+
+Response (403):
+
+```json
+{
+  "detail": {
+    "code": "DOCTOR_ONLY",
+    "message": "This is available to doctor accounts only."
+  }
+}
+```
+
 ## Development sign-in (off unless SHIFA_DEV_LOGIN=1)
 
 `POST /auth/dev-login`: allowed for **anyone**.

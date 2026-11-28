@@ -1,0 +1,211 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { StyleSheet, TextInput, View } from 'react-native';
+import { AppText } from '../components/AppText';
+import { Button } from '../components/Button';
+import { Card } from '../components/Card';
+import { t } from '../i18n';
+import type { TKey } from '../i18n';
+import { Problem } from '../server/ServerScreen';
+import type { ApiClient } from '../storage/apiClient';
+import { MIN_TAP, spacing } from '../theme';
+import { useTheme } from '../ui/ThemeProvider';
+import { threadsApi } from './threadsApi';
+import type { Draft, ThreadDetailData, ThreadMessage, ThreadStatus } from './threadsApi';
+
+const ROLE_LABEL: Record<ThreadMessage['role'], TKey> = { patient: 'doctorThreads.rolePatient', assistant: 'doctorThreads.roleAssistant', doctor: 'doctorThreads.roleDoctor' };
+const STATUS_LABEL: Record<ThreadStatus, TKey> = { open: 'doctorThreads.statusOpen', escalated: 'doctorThreads.statusEscalated', doctor_replied: 'doctorThreads.statusReplied' };
+const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
+
+function Field({ label, value, onChange, multiline = true }: { label: string; value: string; onChange: (v: string) => void; multiline?: boolean }) {
+  const { colors } = useTheme();
+  return (
+    <View style={{ gap: spacing.xs }}>
+      <AppText variant="secondary" color={colors.muted}>{label}</AppText>
+      <TextInput accessibilityLabel={label} value={value} onChangeText={onChange} multiline={multiline} placeholderTextColor={colors.muted}
+        style={[styles.input, { color: colors.text, borderColor: colors.lineStrong, backgroundColor: colors.surface }]} />
+    </View>
+  );
+}
+
+function DraftView({ draft }: { draft: Draft }) {
+  const { colors } = useTheme();
+  const a = draft.soap.assessment;
+  const words = draft.soap.subjective?.patientWords ?? [];
+  return (
+    <View style={{ gap: spacing.sm }}>
+      <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.versionLine', { n: draft.version, status: draft.status })}</AppText>
+      {words.map((w, i) => <AppText key={`w${i}`} color={colors.text}>{`S: ${w}`}</AppText>)}
+      {draft.soap.objective.map((o, i) => <AppText key={`o${i}`} color={colors.text}>{`O: ${o}`}</AppText>)}
+      {typeof a.gateVerdict === 'string' ? <AppText color={colors.text}>{`A: ${a.gateVerdict}${typeof a.level === 'string' ? ` (${a.level})` : ''}`}</AppText> : null}
+      {a.note ? <AppText color={colors.text}>{`A: ${a.note}`}</AppText> : null}
+      {draft.soap.plan.map((p, i) => <AppText key={`p${i}`} color={colors.text}>{`P: ${p}`}</AppText>)}
+      <AppText variant="secondary" color={colors.muted}>{t('doctorThreads.replyLabel')}</AppText>
+      <AppText color={colors.text}>{draft.replyText}</AppText>
+    </View>
+  );
+}
+
+/** One conversation for the doctor: history, why it escalated, drafts, generate / edit / approve. Receives a connection the SERVER confirmed as a doctor. */
+export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
+  const { colors } = useTheme();
+  const [data, setData] = useState<ThreadDetailData | null>(null);
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [warnings, setWarnings] = useState<string[]>([]);
+  const [busy, setBusy] = useState(true);
+  const [editing, setEditing] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [reply, setReply] = useState('');
+  const [objective, setObjective] = useState('');
+  const [plan, setPlan] = useState('');
+  const [note, setNote] = useState('');
+  const ticket = useRef(0);
+
+  const load = useCallback(async (mark = true) => {
+    const mine = ++ticket.current;
+    if (mark) setBusy(true);
+    try {
+      const d = await threadsApi.detail(api, id);
+      if (mine !== ticket.current) return;
+      setData(d); setError('');
+    } catch (e) {
+      if (mine !== ticket.current) return;
+      setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle'));
+    } finally { if (mine === ticket.current) setBusy(false); }
+  }, [api, id]);
+  useEffect(() => { const tk = ticket; void Promise.resolve().then(() => load(false)); return () => { tk.current++; }; }, [load]);
+
+  const draft = data?.latestDraft ?? null;
+  const reload = async () => { setEditing(false); setConfirming(false); setNotice(''); setWarnings([]); await load(); };
+  const act = async (fn: () => Promise<void>) => {
+    setBusy(true); setError(''); setNotice('');
+    try { await fn(); } catch (e) { setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle')); setBusy(false); return; }
+    await load();
+  };
+  const generate = () => act(async () => { await threadsApi.generateDraft(api, id); setWarnings([]); setEditing(false); setConfirming(false); setNotice(t('doctorThreads.draftMade')); });
+  const startEdit = () => {
+    if (!draft) return;
+    setReply(draft.replyText); setObjective(draft.soap.objective.join('\n')); setPlan(draft.soap.plan.join('\n')); setNote(draft.soap.assessment.note ?? '');
+    setEditing(true); setConfirming(false); setWarnings([]);
+  };
+  const save = () => draft && act(async () => {
+    const soap = { ...draft.soap, objective: lines(objective), plan: lines(plan), assessment: { ...draft.soap.assessment, ...(note.trim() || draft.soap.assessment.note !== undefined ? { note: note.trim() } : {}) } };
+    const res = await threadsApi.saveEdit(api, id, { baseVersion: draft.version, soap, replyText: reply });
+    setWarnings(res.warnings); setEditing(false); setNotice(t('doctorThreads.saved'));
+  });
+  const approve = () => draft && act(async () => {
+    await threadsApi.approve(api, id, draft.version);
+    setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
+  });
+
+  if (!data) {
+    return (
+      <View style={{ gap: spacing.md }}>
+        {busy && !error ? <AppText accessibilityRole="alert" color={colors.muted}>{t('doctorThreads.loading')}</AppText> : null}
+        {error ? <><Problem text={`${t('doctorThreads.errorTitle')}. ${error}`} /><Button variant="outline" label={t('doctorThreads.retry')} onPress={() => void load()} /></> : null}
+      </View>
+    );
+  }
+  const { thread } = data;
+  const name = thread.patientName?.trim() || t('doctorThreads.patientFallback', { id: thread.patientId });
+  const escalated = thread.status === 'escalated';
+  const canApprove = !!draft && draft.status !== 'approved' && !editing && escalated;
+
+  return (
+    <View style={styles.col}>
+      <AppText variant="bodyStrong" color={colors.text}>{`${name} · ${t(STATUS_LABEL[thread.status])}`}</AppText>
+      {error ? (
+        <>
+          <Problem text={error} />
+          <Button variant="outline" icon="refresh-outline" label={t('doctorThreads.reload')} onPress={() => void reload()} />
+        </>
+      ) : null}
+      {notice ? <AppText accessibilityRole="alert" color={colors.accentText}>{notice}</AppText> : null}
+      {warnings.length ? (
+        <View accessibilityRole="alert" style={[styles.warn, { backgroundColor: colors.cautionTint, borderColor: colors.cautionBase }]}>
+          <AppText variant="bodyStrong" color={colors.caution}>{t('doctorThreads.warningsTitle')}</AppText>
+          {warnings.map((w, i) => <AppText key={i} color={colors.caution}>{w}</AppText>)}
+        </View>
+      ) : null}
+
+      <Card>
+        <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.whyEscalated')}</AppText>
+        {thread.escalation ? (
+          <>
+            <AppText color={colors.dangerDark}>{`${thread.escalation.verdict} · ${thread.escalation.level}`}</AppText>
+            {thread.escalation.firedRules.length ? <AppText variant="secondary" color={colors.muted}>{`${t('doctorThreads.rulesFired')}: ${thread.escalation.firedRules.join(', ')}`}</AppText> : null}
+          </>
+        ) : <AppText color={colors.muted}>{t('doctorThreads.notEscalated')}</AppText>}
+      </Card>
+
+      <Card>
+        <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.history')}</AppText>
+        {data.messages.map((m) => (
+          <View key={m.id} accessible accessibilityLabel={`${t(ROLE_LABEL[m.role])}: ${m.text}`} style={{ gap: 2 }}>
+            <AppText variant="secondary" color={colors.muted}>{`${t(ROLE_LABEL[m.role])} · ${m.at}`}</AppText>
+            <AppText color={colors.text}>{m.text}</AppText>
+          </View>
+        ))}
+      </Card>
+
+      {data.differential && data.differential.length ? (
+        <Card>
+          <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.differentialTitle')}</AppText>
+          {data.differential.map((d, i) => <AppText key={i} color={colors.text}>{`${d.condition}: ${d.reason} (${d.source})`}</AppText>)}
+        </Card>
+      ) : null}
+
+      <Card>
+        <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.draftTitle')}</AppText>
+        <AppText variant="secondary" color={colors.ai}>{t('doctorThreads.aiLabel')}</AppText>
+        <AppText variant="secondary" color={colors.muted}>{t('doctorThreads.reviewLabel')}</AppText>
+        {draft && !editing ? <DraftView draft={draft} /> : null}
+        {!draft ? <AppText color={colors.muted}>{t('doctorThreads.noDraft')}</AppText> : null}
+        {editing && draft ? (
+          <View style={{ gap: spacing.md }}>
+            <Field label={t('doctorThreads.objectiveLabel')} value={objective} onChange={setObjective} />
+            <Field label={t('doctorThreads.assessmentNote')} value={note} onChange={setNote} />
+            <Field label={t('doctorThreads.planLabel')} value={plan} onChange={setPlan} />
+            <Field label={t('doctorThreads.replyLabel')} value={reply} onChange={setReply} />
+            <Button label={t('doctorThreads.save')} disabled={busy || !reply.trim()} onPress={() => void save()} />
+            <Button variant="outline" label={t('doctorThreads.cancel')} onPress={() => setEditing(false)} />
+          </View>
+        ) : null}
+        {confirming && draft ? (
+          <View accessibilityRole="alert" style={[styles.warn, { borderColor: colors.accent, backgroundColor: colors.accentTint }]}>
+            <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.confirmTitle')}</AppText>
+            <AppText color={colors.muted}>{t('doctorThreads.confirmBody')}</AppText>
+            <AppText accessibilityLabel={draft.replyText} color={colors.text}>{draft.replyText}</AppText>
+            <Button label={t('doctorThreads.confirmYes')} disabled={busy} onPress={() => void approve()} />
+            <Button variant="outline" label={t('doctorThreads.cancel')} onPress={() => setConfirming(false)} />
+          </View>
+        ) : null}
+        {!editing && !confirming ? (
+          <View style={{ gap: spacing.sm }}>
+            {escalated ? <Button label={t('doctorThreads.generate')} disabled={busy} onPress={() => void generate()} /> : null}
+            {draft && thread.status !== 'doctor_replied' ? <Button variant="outline" label={t('doctorThreads.edit')} disabled={busy} onPress={startEdit} /> : null}
+            {canApprove ? <Button variant="outline" label={t('doctorThreads.approve')} disabled={busy} onPress={() => setConfirming(true)} /> : null}
+          </View>
+        ) : null}
+      </Card>
+
+      {data.draftHistory.length > 1 ? (
+        <Card>
+          <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.versionsTitle')}</AppText>
+          {data.draftHistory.filter((d) => d.version !== draft?.version).map((d) => (
+            <View key={d.id} style={{ gap: 2 }}>
+              <AppText variant="secondary" color={colors.muted}>{t('doctorThreads.versionLine', { n: d.version, status: d.status })}</AppText>
+              <AppText color={colors.text}>{d.replyText}</AppText>
+            </View>
+          ))}
+        </Card>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  col: { gap: spacing.md },
+  input: { minHeight: MIN_TAP, borderWidth: 1, borderRadius: 12, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, fontSize: 16, textAlignVertical: 'top' },
+  warn: { borderWidth: 1, borderRadius: 12, padding: spacing.md, gap: spacing.sm },
+});

@@ -119,10 +119,16 @@
       "provisional": "provisional, doctor to confirm"
     },
     {
-      "id": "stroke_or_vessel_problem",
-      "name": "Possible stroke or blood-vessel problem",
+      "id": "neck_artery_tear_or_stroke",
+      "name": "Possible tear in a neck blood vessel, or a stroke",
       "danger": true,
       "features": [
+        {
+          "q": "dissection_signs",
+          "expect": true,
+          "w": 3,
+          "defining": true
+        },
         {
           "q": "confused",
           "expect": true,
@@ -140,7 +146,7 @@
           "w": 1
         }
       ],
-      "source": "https://www.nhs.uk/conditions/meningitis/",
+      "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
       "label": "draft, awaiting clinician review",
       "provisional": "provisional, doctor to confirm"
     },

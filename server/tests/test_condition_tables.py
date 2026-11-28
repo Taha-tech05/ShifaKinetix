@@ -43,7 +43,7 @@ def test_no_table_calls_itself_reviewed(region):
 def test_every_table_has_danger_conditions_and_each_has_a_defining_red_flag_question(region):
     rows = table(region)["conditions"]
     danger = [c for c in rows if c["danger"]]
-    assert 3 <= len(danger) <= 6 and len(danger) < len(rows), "some danger and some ordinary conditions"
+    assert 3 <= len(danger) <= 7 and len(danger) < len(rows), "some danger and some ordinary conditions"
     for c in danger:
         assert any(f.get("defining") and "q" in f for f in c["features"]), c["id"]
 
@@ -55,11 +55,15 @@ def test_the_declared_sub_regions_are_the_region_map_ids(region):
 
 def test_the_chest_abdomen_and_head_tables_name_the_non_musculoskeletal_causes():
     ids = {r: {c["id"] for c in table(r)["conditions"]} for r in ("chest", "abdomen", "head")}
-    assert {"acute_coronary_syndrome", "pulmonary_embolism", "aortic_dissection"} <= ids["chest"]
-    assert {"appendicitis", "bowel_obstruction", "gut_bleeding"} <= ids["abdomen"]
-    assert {"stroke", "meningitis", "head_injury_complication"} <= ids["head"]
+    assert {"acute_coronary_syndrome", "pulmonary_embolism", "aortic_dissection", "pneumothorax"} <= ids["chest"]
+    assert {"appendicitis", "bowel_obstruction", "gut_bleeding", "aortic_aneurysm", "trapped_hernia"} <= ids["abdomen"]
+    assert {"stroke", "meningitis", "head_injury_complication", "giant_cell_arteritis", "jaw_pain_from_the_heart"} <= ids["head"]
 
 
 def test_the_lower_back_table_has_the_cauda_equina_infection_and_cancer_conditions():
     ids = {c["id"] for c in table("lumbar")["conditions"] if c["danger"]}
     assert {"cauda_equina_syndrome", "spinal_infection", "spinal_tumour_or_cancer"} <= ids
+
+
+def test_the_neck_table_has_the_blood_vessel_tear_condition():
+    assert "neck_artery_tear_or_stroke" in {c["id"] for c in table("neck")["conditions"] if c["danger"]}

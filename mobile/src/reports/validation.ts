@@ -15,13 +15,41 @@ export function validGate(v: unknown): v is GateOutput {
       && (r.points === undefined || points(r)) && (r.level === undefined || LEVELS.includes(r.level as string)))
     && (v.verdict !== 'SAFE' || v.firedRules.every((r) => record(r) && points(r) && r.level === undefined));
 }
+const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(text);
+const onlyKeys = (r: Record<string, unknown>, keys: string[]) => Object.keys(r).every((k) => keys.includes(k));
+const DOCTOR_KEYS = ['audience', 'label', 'intakeId', 'region', 'facts', 'gate', 'differential', 'banner', 'downstream', 'narrowing',
+  'muscleNote', 'movementsNotUsed', 'writeUpBy', 'evidence'];
+const ITEM_KEYS = ['condition', 'reason', 'source', 'conditionId', 'rank', 'flagged', 'score', 'matchedFacts', 'contradictedFacts',
+  'unknownFacts', 'rankRationale', 'label'];
+const DOWNSTREAM = ['ranked', 'blocked_by_gate', 'no_condition_table'];
+const opt = (v: unknown, ok: (x: unknown) => boolean) => v === undefined || ok(v);
+const validItem = (d: unknown) => record(d) && onlyKeys(d, ITEM_KEYS) && text(d.condition) && text(d.reason) && text(d.source)
+  && opt(d.conditionId, text) && opt(d.rank, (x) => typeof x === 'number' && Number.isFinite(x)) && opt(d.flagged, (x) => typeof x === 'boolean')
+  && opt(d.score, (x) => typeof x === 'number' && Number.isFinite(x)) && opt(d.matchedFacts, strings) && opt(d.contradictedFacts, strings)
+  && opt(d.unknownFacts, strings) && opt(d.rankRationale, text) && opt(d.label, text);
+const validNarrowing = (n: unknown) => record(n) && onlyKeys(n, ['candidates', 'cluster']) && typeof n.cluster === 'boolean'
+  && Array.isArray(n.candidates) && n.candidates.every((c: unknown) => record(c) && onlyKeys(c, ['muscleId', 'confidence', 'reason'])
+    && text(c.muscleId) && typeof c.confidence === 'number' && Number.isFinite(c.confidence) && text(c.reason));
+const validEvidence = (e: unknown) => record(e) && onlyKeys(e, ['label', 'attribution', 'items']) && text(e.label) && strings(e.attribution)
+  && Array.isArray(e.items) && e.items.every((i: unknown) => record(i) && onlyKeys(i, ['conditionId', 'passages']) && text(i.conditionId)
+    && Array.isArray(i.passages) && i.passages.every((p: unknown) => record(p) && onlyKeys(p, ['chunkId', 'title', 'source', 'quote'])
+      && text(p.chunkId) && text(p.title) && text(p.source) && text(p.quote)));
+/**
+ * The doctor report, strict: an unknown key, a wrong audience or label, or a differential from a stopped gate or a region with no
+ * condition table makes the whole response invalid. The newer fields (region, downstream, narrowing, write-up, evidence) are optional
+ * so an older server still validates.
+ */
 export function validDoctorReport(v: unknown): v is DoctorReport {
-  return record(v) && v.audience === 'doctor' && v.label === 'draft, awaiting clinician review'
-    && text(v.intakeId) && validGate(v.gate)
+  return record(v) && onlyKeys(v, DOCTOR_KEYS) && v.audience === 'doctor' && v.label === 'draft, awaiting clinician review'
+    && text(v.intakeId) && validGate(v.gate) && opt(v.region, text)
     && Array.isArray(v.facts) && v.facts.every((f: unknown) => record(f) && text(f.label) && text(f.value))
-    && Array.isArray(v.differential) && v.differential.every((d: unknown) => record(d)
-      && text(d.condition) && text(d.reason) && text(d.source))
-    && (v.gate.verdict === 'SAFE' || v.differential.length === 0);
+    && Array.isArray(v.differential) && v.differential.every(validItem)
+    && (v.gate.verdict === 'SAFE' || v.differential.length === 0)
+    && opt(v.banner, text) && opt(v.downstream, (x) => x === null || DOWNSTREAM.includes(x as string))
+    && (v.downstream !== 'no_condition_table' || v.differential.length === 0)
+    && (v.downstream !== 'blocked_by_gate' || v.differential.length === 0)
+    && opt(v.narrowing, (x) => x === null || validNarrowing(x)) && opt(v.muscleNote, (x) => x === null || text(x))
+    && opt(v.movementsNotUsed, strings) && opt(v.writeUpBy, text) && opt(v.evidence, (x) => x === null || validEvidence(x));
 }
 
 export interface PatientReport {

@@ -1,8 +1,9 @@
 """Email and password accounts. Draft, awaiting clinician review. Demo only, not for real patients.
 
   * passwords are stored only as a salted scrypt hash (Python standard library, no extra dependency);
-  * a patient can sign up on their own; a DOCTOR account can only be created with the command line
-    (`python -m app.accounts create-doctor <email> [display name]`), never through the public API;
+  * a patient can sign up on their own; a doctor or a physiotherapist needs a SECRET invite code (DOCTOR_INVITE_CODE or
+    PHYSIO_INVITE_CODE, two separate codes) or the command line (`python -m app.accounts create-doctor|create-physio <email>`).
+    The code decides the role; the request never carries one;
   * the same error answers "no such email" and "wrong password", and a wrong guess for an unknown email costs the
     same time as a real one, so accounts cannot be probed;
   * five wrong passwords in a row lock the account for 15 minutes (a correct password does not unlock it early);
@@ -13,9 +14,12 @@ Not done (demo scope): email verification and password reset.
 
 import hashlib
 import hmac
+import os
 import re
 import secrets
 import sys
+import threading
+import time
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -134,17 +138,91 @@ def sign_out(c: Connection, token: str) -> None:
     c.execute(delete(db.sessions).where(db.sessions.c.token_hash == hashlib.sha256(token.encode()).hexdigest()))
 
 
-# ---------------------------------------------------------------- command line: the only way to make a doctor
+# ---------------------------------------------------------------- invite codes: a secret decides the role, the request never does
+
+DOCTOR_CODE_ENV = "DOCTOR_INVITE_CODE"
+PHYSIO_CODE_ENV = "PHYSIO_INVITE_CODE"
+#: Software policy, not a medical number: a configured code shorter than this counts as NOT configured, so a weak code cannot be set by accident.
+MIN_INVITE_CODE = 12
+
+
+def _configured(name: str) -> str | None:
+    value = os.environ.get(name, "")
+    return value if len(value) >= MIN_INVITE_CODE else None
+
+
+def _digest(value: str | bytes) -> bytes:
+    """Both sides are hashed first, so the comparison always runs on two values of the same length."""
+    return hashlib.sha256(value.encode() if isinstance(value, str) else value).digest()
+
+
+def role_for_invite_code(raw: Any) -> str | None:
+    """The role a code unlocks ("doctor" or "physiotherapist"), or None if it unlocks nothing.
+
+    Both codes are always compared (no early exit), in constant time, so the time taken does not say which role was close. An unset
+    or too short code never matches anything; if both are set to the SAME value the setting is ambiguous, so neither works (a leaked
+    physiotherapist code must never be able to make a doctor). A value that is not a non-empty string never matches.
+    """
+    doctor, physio = _configured(DOCTOR_CODE_ENV), _configured(PHYSIO_CODE_ENV)
+    if doctor is not None and doctor == physio:
+        doctor = physio = None  # ambiguous setting: fail closed
+    given = _digest(raw) if isinstance(raw, str) and raw else None
+    # a code that is not set is compared against fresh random bytes, so it can never be matched and still costs the same time
+    is_doctor = hmac.compare_digest(given or b"", _digest(doctor if doctor is not None else secrets.token_bytes(32)))
+    is_physio = hmac.compare_digest(given or b"", _digest(physio if physio is not None else secrets.token_bytes(32)))
+    if given is None:
+        return None
+    return "doctor" if (is_doctor and doctor is not None) else "physiotherapist" if (is_physio and physio is not None) else None
+
+
+class InviteGuard:
+    """Locks code sign-ups after too many wrong codes, like the password lockout: 5 wrong in a row lock them for 15 minutes.
+
+    One lock for all callers (a code is a rare, deliberate step; patients who send no code are never affected). A correct code
+    does not unlock early. It lives in this process: with several server processes each keeps its own count.
+    """
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._fails = 0
+        self._locked_until = 0.0
+
+    @staticmethod
+    def _now() -> float:
+        return time.monotonic()
+
+    def check(self) -> None:
+        with self._lock:
+            if self._locked_until > self._now():
+                raise AccountError(429, "INVITE_LOCKED", f"Too many wrong codes. Try again in {LOCK_MINUTES} minutes.")
+
+    def wrong(self) -> None:
+        with self._lock:
+            self._fails += 1
+            if self._fails >= MAX_FAILS:
+                self._fails = 0
+                self._locked_until = self._now() + LOCK_MINUTES * 60
+
+    def right(self) -> None:
+        with self._lock:
+            self._fails = 0
+
+
+# ---------------------------------------------------------------- command line: the safest way to make a doctor or a physiotherapist
+
+_ROLE_COMMANDS = {"create-doctor": "doctor", "create-physio": "physiotherapist"}
 
 
 def main(argv: list[str] | None = None) -> int:
-    """python -m app.accounts create-doctor <email> [display name]   (asks for the password; it is never echoed)"""
+    """python -m app.accounts create-doctor <email> [display name]
+    python -m app.accounts create-physio <email> [display name]   (each asks for the password; it is never echoed)"""
     import getpass
 
     args = list(sys.argv[1:] if argv is None else argv)
-    if len(args) < 2 or args[0] != "create-doctor":
+    if len(args) < 2 or args[0] not in _ROLE_COMMANDS:
         print(main.__doc__)
         return 2
+    role = _ROLE_COMMANDS[args[0]]
     password = getpass.getpass("Password: ")
     if password != getpass.getpass("Repeat: "):
         print("The two passwords differ.")
@@ -152,13 +230,13 @@ def main(argv: list[str] | None = None) -> int:
     engine = db.make_engine()
     try:
         with engine.begin() as c:
-            user = create_account(c, args[1], password, " ".join(args[2:]), "doctor")
+            user = create_account(c, args[1], password, " ".join(args[2:]), role)
     except AccountError as problem:
         print(f"{problem.code}: {problem.message}")
         return 1
     finally:
         engine.dispose()
-    print(f"Doctor account created: {user['id']}")
+    print(f"{role.capitalize()} account created: {user['id']}")
     return 0
 
 
