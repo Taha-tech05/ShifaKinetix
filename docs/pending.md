@@ -13,6 +13,10 @@ CONTENT_DUE: ____-__-__ (Taha fills in)
 > **Reviews:** no GitHub review is recorded on #75 to #77 or #80 to #86. #85 and #86 were merged on local checks while CI was
 > blocked. #85 edits the gate folder and still needs Zaid AND Saud.
 > Facts below were checked in the repo or on GitHub unless a line says **unverified**. Re-check a line reference before you rely on it: code moves.
+> **Update 2026-11-28: read section 7a first. It lists what is left for Zaid and Saud.** #87 to #90 are merged; Taha's all-regions
+> work is the PR from `feature/taha-t3-region-wiring`; #91 is open. Team decision: this is a demo with no real patients, so **doctor
+> review is not required to show a region or a feature**; content stays labelled draft. Older text below that says a region waits for
+> the doctor is history.
 > Each task block has a **Status** line. DONE means merged to `develop` unless it says the PR is open. DONE does not mean reviewed, tested on a phone or checked by a doctor.
 
 ## 1. Context (read this first)
@@ -23,7 +27,7 @@ CONTENT_DUE: ____-__-__ (Taha fills in)
 - **The chain, per region.** pick the body area -> confirm -> fixed red-flag questions -> gate (RED_FLAG / SAFE / CLARIFY) -> only if
   SAFE: narrowing questions and movements -> "where did you feel it" pain zones -> narrowing result -> ranked report for the doctor.
   The ranked differential is doctor-only. An LLM never decides a safety outcome and never reorders the ranking.
-- **Where we are.** 13 regions have red-flag banks, gate rules, test cases and narrowing data. Only the **shoulder** is enabled and
+- **Where we were on 2026-11-27 (see section 7a for now).** 13 regions have red-flag banks, gate rules, test cases and narrowing data. Only the **shoulder** is enabled and
   has the whole chain (region map, movements with animation, pain zones, condition table, ranked report). Knee, ankle and lumbar
   have movements (text in en, ur and roman, no animation) and pain zones with labels. The other nine regions stop after the gate and narrowing data.
   **Since the first version of this file:** the formats are at schemaVersion 3 (Z1), the server judges each intake under its own region's bank
@@ -31,14 +35,14 @@ CONTENT_DUE: ____-__-__ (Taha fills in)
   the phrase lists are 221 phrases with a labelled set (Z8), the phone has a region registry with a draft line and a fail-closed chat guard (T1),
   all 13 regions have a map, geometry and labels for both bodies (T2), knee, ankle and lumbar have static guided movements (T4), the phone sends `region` on every non-shoulder event (T6), the zones have their `subRegions` (Z3b), the phone banks for knee, ankle and lumbar exist (Z5), the condition tables are drafted for all 12 other regions (Z4, provisional), all gate wiring is done (item B, #69), and an optional pgvector store for the reference text exists with a measuring tool (#70, #74; the keyword index stays the default). T7, T8, T8b and T9 are merged (#76, #81 to #86) and so is the server part of T7 (S9, #78). Still open: the doctor session (Z2) and so every doctor sign-off, T3 (wire each region in the UI), T5, T10, S6, S7, S10 and Z7.
 - **Goal.** Every region works from pinpointing to the doctor's report and differential, and the doctor verifies the content
-  afterwards. A region stays disabled for release until its whole column is done and the doctor has reviewed it.
+  afterwards. For the demo a region is shown once its flow is wired; its content stays "draft, awaiting clinician review" until reviewed.
 - **Dates.** Demo freeze is DEMO_FREEZE. Content from Zaid and the doctor is due by CONTENT_DUE. Both are placeholders until Taha fills them in.
 - **Base branch.** PRs go into `develop` (`docs/team-workflow.md`), with a merge commit and no squash.
 
 ## 2. Hard rules for everyone
 
 - No src/gate evaluator or answer-model change without Zaid AND Saud both approving in the PR.
-- A region is never enabled for release until its whole column is done and the doctor has reviewed it.
+- A region is switched on in the demo once its flow is wired and tested. Doctor review is not required for the demo (decision of 2026-11-28); never claim a review that did not happen. (The copies of the old rule inside the plan-mode prompts below are history.)
 - Red-flag questions have no Skip; unknown is never "no"; an unregistered region fails closed in BOTH evaluators.
 - Nothing is called validated, approved or clinician-approved.
 - Every number needs a source or is marked "software policy / doctor to confirm".
@@ -457,7 +461,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 ### S8. Gate wiring leftovers (`docs/review/region-wiring-change-request.md`)
 
 - **Status: DONE.** Item B was the last open item and is merged (PR #69: a saved intake resumes only if its sub-region is in its own region's map, `isKnownSubRegion` in `gate/region.ts`, for all 13 regions). Items 1 to 9 and A were already done on `develop` (PRs #49, #52, #55: a bank per region in both evaluators, an unregistered region fails closed, the flow, adapter, storage cache and session gate take a region). Item C is settled: `SafetySession.start` refuses a new intake with no chosen, enabled region. **PR #64 (merged)** added the rest: per-question help text is the shoulder's only (`helpFor(region, id)`), the shoulder-only "unable" follow-up applies to the shoulder only, and `latestResumableIntake()` skips an intake of a region that is not enabled so it cannot hide an older shoulder intake.
-- **Do not enable a region** until its callers, the doctor's review of its bank, its own geometry, movements and zones are all done (see the request).
+- All 13 regions are enabled (2026-11-28, section 7a). The `enabled` flag stays so a region can be switched off, and unknown ids still fail closed.
 
 ### S9. Roles and invite-code registration (the server part of T7)
 
@@ -487,32 +491,30 @@ The doctor's work is section 6 below (a checklist answered in one session). Zaid
 |---|---|---|---|
 | T1 | **DONE** (PR #63, merged). Design changed on 2026-11-24: ONE `enabled` flag (shoulder only, pinned by a test) plus `reviewStatus: 'draft' or 'reviewed'` per region; an enabled draft region shows "Draft, awaiting clinician review" (en, ur, roman). No demo/release mode, no `eas.json` change. Fail-closed tests at every entry point (deep link, resumed intake, dev seed, `SafeGuard`, `runNarrowing`, `runGate`) and a new guard on the chat composer (`chat/live/helpers.ts`). `intakeStore` resume guard is Saud's | nothing | DEMO-CRITICAL |
 | T2 | **DONE** (PR #63, merged). Maps and geometry for all 13 regions and both bodies in `mobile/src/regions/data/` (built by `mobile/scripts/build-region-maps.mjs`), generic `SubRegionId` (a string), `subRegionFromPoint(point, sex, scope)`, `labels.ts`, `presetForBody(..., region)`, midline regions without a side. Zone ids of knee, ankle and lumbar are the sub-region ids. Shoulder output unchanged (pinned by test). See `docs/region-maps-report.md` and `docs/review/region-subregion-ids-for-zaid.md`. Open: boxes, radii and camera offsets are draft (software policy / to confirm) and need a real-phone check | T1 | DEMO-CRITICAL (knee, ankle, lumbar); others CAN SLIP |
-| T3 | **OPEN; the tasks it waits on are done.** Only the shoulder is enabled in `regions/registry.ts`. Wire each region in the UI: pick, red flags, narrowing, chat entry, unsided path for lumbar; generalise `mobile/src/narrowing/bank.ts:7`, `structureBank.ts`, `approxArea.ts`, `BodyPicker`, `MovementPlayer`, `storage/intakeStore.ts` (the shoulder-only code that T2 left alone) | T2 (done), S1 (done), Z5 (done) and Saud's item B (done, #69); the gate wiring is complete (`docs/review/region-wiring-change-request.md`) | DEMO-CRITICAL |
+| T3 | **DONE in Taha's PR from `feature/taha-t3-region-wiring`** (section 7a). All 13 regions: own safety wording, narrowing questions, muscles, 3D highlight, result, upload and doctor report; guided movements only for shoulder, knee, ankle and lower back | review by Zaid and Saud, phone check | DEMO-CRITICAL |
 | T4 | **DONE** (PR #65, merged: static guided movements for knee, ankle and lower back, reduce motion in the 3D loop). Original: movement engine phase 1 (static guided screen with the fixed safety note) for knee, ankle, lumbar; migrate the six shoulder movements byte-identically; add the missing reduce-motion check to the 3D loop. use `regionCameraPreset` for the views | T2 (done), Z3 (done) | DEMO-CRITICAL |
-| T5 | **PARTLY.** Shoulder: after Pain the patient points on the body, with a list as fallback; always on in every build in **#89 (open)**, dev flag only on `develop`. Open: knee, ankle and lumbar (their static movements ask no "where" yet), and **saving the location**: it stays in memory and is not stored, uploaded or reported (needs the movement result format wired, with Zaid and Saud) | T4 (done), Z3b (done) | DEMO-CRITICAL chips; pointing CAN SLIP |
+| T5 | **DONE in the same PR.** "Where did you feel it?" for shoulder, knee, ankle and lumbar; saved on the movement result as `painZones` / `painZonesState` (formats v3) and uploaded. The gate never reads it | review by Zaid and Saud, phone check | DEMO-CRITICAL |
 | T6 | **DONE** (PR #68, merged). Every event of a non-shoulder intake carries `region` (the shoulder's events stay byte-identical, no key); `SYNCABLE_REGIONS` is all 13 regions with a bank, pinned by tests to the phone's banks and to `shared/questions_<region>.json` (the server's list and versions); `ApiError` with the server's code, plain words for `REGION_UNSUPPORTED` and `REGION_MISMATCH` (English, like the other server-screen messages); a real-server test uploads a knee intake and checks both refusals. The registry `enabled` flag is unchanged (only the shoulder) | Z1 (done), S1 (done) | DEMO-CRITICAL |
 | T7 | **DONE** (#76, #81, #82 merged; S9 #78 merged). One login for patient, doctor and physiotherapist on the real `/auth/*`, the SERVER decides the role, token in memory only, patients sign up freely, staff need an invite code, physiotherapist dashboard is "in development". Not checked on a phone against invite codes | nothing | DEMO-CRITICAL |
-| T8 | **DONE** (#83, #84, #85 merged). Patient AI chat after SAFE, patient thread view, matcher client, doctor thread list and detail (draft, edit, approve). The write-in matcher (T8b) is behind the dev flag. **On `develop` the server still refuses chat and check-in for regions other than the shoulder, and the matcher for a region with no phrase list (`409 REGION_NOT_ENABLED`): S10: the server code is ready on `feature/saud-all-regions` (not merged), other regions stay off until they have phrase lists** | S10 for other regions | chat and escalation DEMO-CRITICAL; rest CAN SLIP |
+| T8 | **DONE** (#83, #84, #85 merged). Patient AI chat after SAFE, patient thread view, matcher client, doctor thread list and detail (draft, edit, approve). The write-in matcher (T8b) is behind the dev flag. **The server refuses chat and check-in outside the shoulder, and the matcher for a region that is not switched on (`409 REGION_NOT_ENABLED`): S10, section 7a** | S10 for other regions | chat and escalation DEMO-CRITICAL; rest CAN SLIP |
 | T9 | **DONE** (#86 merged). Doctor report screen for any region: the server's shape validated strictly, ranked differential in the server's order, danger conditions marked, AI write-up labelled, evidence with its credit line, a plain note when a region has no condition table or the gate is not SAFE. Doctor only | Z4 (done, provisional), S2 (done) | DEMO-CRITICAL |
-| T10 | **PARTLY.** The T7 to T9 Urdu and Roman Urdu strings are marked in `nativeReview.ts` (#87); no native speaker has reviewed them. Open: translations for new regions, and the device record D1 to D34 (all Pending) | T3 | CAN SLIP |
+| T10 | **PARTLY.** New strings are listed in `nativeReview.ts`; no native speaker has reviewed any. The device record is D1 to D46, all Pending | a phone and a native speaker | CAN SLIP |
 | T11 | **DONE** (`docs/review/region-wiring-change-request.md`, amended with A, B and C on 2026-11-24). Original: change request to Saud for the shoulder strings in `gate/` (`SafetyQuestionnaire.tsx:136,143`, `safetySession.ts:24,85`, `questionHelp.ts:14`; from the investigation, **lines unverified on current `develop`**) | nothing | CAN SLIP |
 | later | Movement engine phase 2: leg rig and animation | a real-phone frame-rate test (**unknown**; only emulator numbers exist) | CAN SLIP |
 
-### Upload and server screens (Taha, #89, open)
+### Upload and server screens (Taha, #89, merged)
 
 - A patient needs no server address, token or sync button. The old "Saved assessment and sync" form is off the patient screens.
 - The upload at the end of the flow keeps the patient on their result. A stricter server result takes over the screens that need
   SAFE; a server result never makes the phone's result less strict. A failed upload is retried while the app is open.
 - Server address, token, "Sync status" and "Server report" are behind a developer long press.
-- **Open:** a check by hand on a phone, and review by Zaid AND Saud. **Known limits:** the retry list is in memory; a server
+- **Open:** a check by hand on a phone, and review by Zaid AND Saud (merged without a recorded review). **Known limits:** the retry list is in memory; a server
   "see a doctor soon" level is not applied over the phone's result.
 
 ### S10. Chat, check-in and the matcher for regions other than the shoulder (request for Saud)
 
-- **Status: PARTLY** (on `feature/saud-all-regions`, not merged). The server code reads each intake's own region, but **only the shoulder is switched on** (`phrase_detector.READY_REGIONS`). **Waits on Zaid:** a phrase list per region, including the chest-pain questions of the chest and abdomen banks. The API example id needs no change: the phone uploads `regionId` with the sub-region added (`mobile/src/storage/syncContext.ts`), e.g. `shoulder_right_front`; `shoulder_right` is the id inside the app. The earlier-upload question below is still open.
+- **Status: PARTLY** (server code merged in #90). It reads each intake's own region, but **only the shoulder is switched on** (`phrase_detector.READY_REGIONS`). Draft phrase lists for knee, ankle and lumbar are in #91 (open, not loaded by the server). What is left is in section 7a. The API example id needs no change: the phone uploads `regionId` with the sub-region added, e.g. `shoulder_right_front`.
 - **Why.** The phone's chat, thread and matcher code is region-agnostic and asks the region registry plus the server. The server answers `409 REGION_NOT_ENABLED` for chat and check-in outside the shoulder (the agent, ranking and wording behind them are the shoulder's) and for a matcher call on a region with no phrase list. Until Saud lifts that region by region (with Zaid's phrase lists and wording), the phone shows a plain "not available for this area yet" note.
-- **Also for Saud.** `docs/api-examples.md` uses ids like `shoulder_right_front` in the app context, which the phone's `regionKeyOf` does not parse as a region; real selections look like `shoulder_right`. Please align the example with what the phone sends.
-- **Checked 2026-11-27:** `chat_api.py`, `checkin.py` and `matcher_api.py` on `develop` still return `409 REGION_NOT_ENABLED`.
 - **Also open (Saud and Taha).** The intake is uploaded only at the end of the safety flow, so during the questions the write-in matcher usually has no intake on the server and falls back to "not sure" (see T8b). Decide whether to upload earlier.
 
 ### T7 plan (Taha), agreed 2026-11-25
@@ -637,6 +639,59 @@ rapid progression (missing in knee, neck, elbow, wrist, forearm); trauma (missin
 - [ ] The calf source: add the Plymouth leaflet? (It holds one URL per source field today.)
 - [ ] Review the condition tables (Z4) and the structure-type banks (Z5) for knee, ankle, lumbar first.
 
+## 7a. Remaining work (2026-11-28): read this first
+
+Draft, awaiting clinician review. Demo only, not for real patients.
+
+**Done.** #87 to #90 are merged. Taha's PR from `feature/taha-t3-region-wiring` wires all 13 regions on the phone (T3), saves the pain
+location (T5), makes Connect to a doctor a real screen, fixes My Care for an assessment with no conversation (`status: null`), sends the
+demo doctor to the dashboard, adds `top_shoulder` to the shoulder zone list, and highlights muscles that are listed in a neighbouring
+region's map. It also fixes a bug that enabling a region would have exposed: the safety chat, the history and the red-flag "Review"
+buttons could take wording or answer choices from the shoulder bank, because question ids repeat between banks. Checked by the typecheck,
+lint and automated tests, including all 13 low-risk flows on the phone code with their uploads replayed into the real server.
+**Not checked on a phone.**
+
+### Zaid
+
+| # | Task | Why / what is blocked | Files to start from |
+|---|---|---|---|
+| Z-A | **Review Taha's PR.** Gate-folder edits need Zaid AND Saud: `gate/SafetyStopNotice.tsx`, `gate/SafetyQuestionnaire.tsx` (wording from the region's own bank; no evaluator or rule change). Also: all regions enabled, `ASSISTANT_ENABLED` true, one new shoulder zone, the demo rule added to `CLAUDE.md` | merge of the PR | the PR description |
+| Z-B | **Live shoulder phrases miss ordinary wording.** #91 reports that "my arm has gone numb" and "my arm will not move" are not caught (2 of 10 made-up sentences). This is the region that is on today. The fixed safety questions are still asked. Fix the phrases, and decide with Saud whether the matching method should change | typed-danger detection | `shared/red_flag_phrases.json`, `docs/review/s10-region-phrases.md` (#91) |
+| Z-C | **Phrase lists, knee, ankle and lumbar:** correct Saud's drafts in #91, add real patient-style wordings, get Urdu and Roman Urdu checked by a native speaker | AI chat, check-in, typed-answer matcher and "Send my answers to the doctor" for these regions | #91 |
+| Z-D | **Phrase lists for the other nine regions**, including the chest-pain questions of the chest and abdomen banks | the same, for nine regions | `shared/questions_<region>.json` |
+| Z-E | Pain zone lists: ankle has no `ankle.spreads`, and the shoulder has no "spreads" or "elsewhere" id, so those picks are saved as unknown. Decide the ids with Saud (a server test requires shoulder ids without a dot) | location detail in the doctor report | `shared/pain_zones_{ankle,shoulder}.json`, `server/tests/test_pain_regions.py` |
+| Z-F | Short structure-type banks (abdomen 2 questions, neck and chest 3): at least 2 answers are needed, so one "Not sure" in the abdomen always gives "unclear". Add questions or accept it | result quality for those regions | `scripts/build_region_banks.py` |
+| Z-G | T8b review boxes (with Saud), S7 reviews and the #21 record, native review of the Urdu and Roman Urdu strings | housekeeping | section 4, T8b; `mobile/src/i18n/nativeReview.ts` |
+| Z-H | Z2 doctor session when the doctor is available; then Z7 (after S6). Not required for the demo to show features | review labels | `docs/doctor-session.md` |
+
+### Saud
+
+| # | Task | Why / what is blocked | Files to start from |
+|---|---|---|---|
+| S-A | **Review Taha's PR** (with Zaid): the two gate-folder files, `storage/syncContext.ts` (app answers filtered by the region's own bank) and `flow/dangerQuestions.ts` | merge of the PR | the PR description |
+| S-B | **A red-flag upload creates no doctor thread** (checked on a temporary server: verdict RED_FLAG, 0 threads). Raise a thread from the sync path, or add a "please look at my assessment" route that works for every region without free text. Today the phone's button uses the chat route, so it works for the shoulder only | red flags from the fixed questions do not reach the doctor's Messages unless the patient taps Send (shoulder only) | `server/app/api.py` (sync), `threads.py` `escalate_open_thread`; phone: `mobile/src/care/ConnectDoctor.tsx` |
+| S-C | **`GET /intakes`** for the doctor (all) and for a patient (their own) | the doctor's case list and My Care forget assessments after a sign-out or restart | `server/app/api.py`; phone: `mobile/src/server/cases.ts`, `app/(tabs)/my-care.tsx` |
+| S-D | **S10:** after Zaid's phrase lists are checked, load them and add each region to `READY_REGIONS`; merge or close #91 | chat, check-in, matcher outside the shoulder | `server/app/phrase_detector.py` |
+| S-E | **Doctor-report muscles for the nine regions without movements:** the server ranks muscles from movements only, so those reports have a condition ranking and no muscle list (the phone ranks from the questions) | doctor report completeness | `server/app/narrowing.py` |
+| S-F | **Upload earlier** (decide with Taha): the typed-answer matcher needs the assessment on the server during the questions, so typed answers stay a developer feature. A half-finished upload must not read as a result | typed answers in normal builds | `mobile/src/server/autoUpload.tsx` |
+| S-G | S6 shared universal-questions block (frozen core, needs Zaid); S7 | can slip | block S6 |
+
+### Taha
+
+| Task | Waits on |
+|---|---|
+| Phone check: device record D1 to D46 (all Pending). 3D region boxes and camera framing have never been checked on a phone | a phone |
+| 45 structures that narrowing files name are in no region map (hand muscles, face muscles, diaphragm, subclavius, parts of the neck, elbow and forearm): check whether the 3D model has their meshes, and add them to the maps if so | model check |
+| Phone side of S-B, S-C and S-F | Saud |
+| Animated leg movements (phase 2) | a phone frame-rate test; can slip |
+
+### Whole team
+
+- GitHub billing: CI jobs do not start, so every check so far is a local run, not a CI pass.
+- Reviews are not recorded for several merged PRs.
+- Fill in `DEMO_FREEZE` and `CONTENT_DUE` at the top of this file.
+- Doctor answers D1 to D10 (section 6) are open. They do not block showing features in the demo.
+
 ## 7. Weekly checklist and cut line
 
 Tick in the PR that does the work. Dates are placeholders (DEMO_FREEZE, CONTENT_DUE).
@@ -657,9 +712,9 @@ Tick in the PR that does the work. Dates are placeholders (DEMO_FREEZE, CONTENT_
 **Week 2**
 - [x] Z4 condition tables merged (Zaid, #73, provisional); [ ] reviewed by Saud and checked by the doctor
 - [x] Z5 mobile banks for knee, ankle, lumbar merged (#72)
-- [x] T8 and T9 merged (#83 to #86); [ ] T3 wired for knee, ankle, lumbar; [ ] T5 chips for knee, ankle, lumbar (T4 and T6 merged)
+- [x] T8 and T9 merged (#83 to #86); [x] T3 wired and [x] T5 done (Taha's PR, awaiting review; T4 and T6 merged)
 - [ ] Device record D1 to D34 run on a real phone (T10)
-- [ ] #87, #88 and #89 reviewed and merged
+- [x] #87 to #90 merged; [ ] reviews recorded for them
 - [ ] GitHub billing fixed and CI green on `develop`
 - [ ] All tests, lint, `check_gate_parity.py`, `check_app_signal_parity.py` and `check_mobile_sync.py` green on `develop`
 - [ ] DEMO_FREEZE: no new features, only fixes
@@ -675,5 +730,5 @@ Tick in the PR that does the work. Dates are placeholders (DEMO_FREEZE, CONTENT_
 | T7 login, T8 chat with escalation (mock mode is fine), T9 doctor report | Doctor thread UI, dashboard, matcher client |
 | T1 registry flags, banner, fail-closed tests | T10 translations beyond the new keys, T11 |
 
-If the doctor has not reviewed a region by DEMO_FREEZE, that region stays disabled for release and may be shown in a demo build only with the
+Demo decision of 2026-11-28: a wired region is shown with the visible "draft, awaiting clinician review" line. Doctor review does not switch a region off.
 visible "draft, awaiting clinician review" banner (T1).

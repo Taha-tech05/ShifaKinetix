@@ -1,9 +1,11 @@
 # CLAUDE.md
 
 ## 1. Project
-- Musculoskeletal (MSK) triage app for ALL muscle regions (13 regions have safety banks; the region registry `mobile/src/regions/registry.ts` has one `enabled` flag per region, today only the shoulder, and no feature may be hard-wired to one region). Mobile: Expo/React Native + SQLite on the phone. Server: FastAPI; SQLite locally, PostgreSQL in CI. An OPTIONAL pgvector store for the doctor-report reference text exists (`RAG_BACKEND=pgvector`, `server/requirements-rag.txt`, `docs/rag-pgvector.md`); the keyword index stays the default.
+- Musculoskeletal (MSK) triage app for ALL muscle regions (13 regions have safety banks; the region registry `mobile/src/regions/registry.ts` has one `enabled` flag per region, all 13 enabled, and no feature may be hard-wired to one region). Mobile: Expo/React Native + SQLite on the phone. Server: FastAPI; SQLite locally, PostgreSQL in CI. An OPTIONAL pgvector store for the doctor-report reference text exists (`RAG_BACKEND=pgvector`, `server/requirements-rag.txt`, `docs/rag-pgvector.md`); the keyword index stays the default.
 - Three account roles, decided ONLY by the server (`/auth/me`): patient, doctor, physiotherapist (physiotherapist is "in development": no data access). The app never sends or trusts a role. Current task status and who does what: `docs/pending.md`.
 - University FYP demo. NOT for real patients. Not a medical device.
+- Doctor review is NOT required to show a feature or a region in the demo, and a feature is not hidden or flagged off for lack of it. This does not allow claiming a review: content stays labelled "draft, awaiting clinician review" until a named clinician has really reviewed it. The safety rules in section 3 are unchanged.
+- Guided (self-performed) movements: shoulder, knee, ankle and lower back only. Never for the other regions. The lumbar back arch, bridge and side-lying leg lift and any straight leg raise stay out.
 - Team of three: Person A (safety, questions, offline, tests), Person B (3D, animation, camera, mobile shell), Person C (reasoning, agent, backend).
 
 ## 2. Where things live
@@ -17,7 +19,7 @@
 | `server/app/gate.py`, `session_gate.py` | Python gate evaluator | C — **FROZEN core** |
 | `server/app/audit.py` (+ audit triggers in `db.py`) | Append-only audit log | C — **FROZEN core** |
 | `mobile/src/gate/`, `flow/`, `questions/`, `storage/` | Safety flow, intake, offline SQLite | A |
-| `mobile/src/regions/` (registry, geometry, maps, labels, `data/`) | Region registry, region maps and geometry, region labels, pick logic | B (Taha) owns the code, geometry and maps; A (Zaid) reviews the content (sub-region ids, zone ids). Enabling a region also needs Saud's gate wiring: see `docs/review/region-wiring-change-request.md` |
+| `mobile/src/regions/` (registry, geometry, maps, labels, `data/`) | Region registry, region maps and geometry, region labels, pick logic | B (Taha) owns the code, geometry and maps; A (Zaid) reviews the content (sub-region ids, zone ids). A region is switched on when its flow is wired (all 13 are; `docs/review/region-wiring-change-request.md`) |
 | `mobile/src/narrowing/`, `reports/` | Narrowing, doctor report (T9: the screen shows the server's ranked differential per region, in the server's order) | A (narrowing); B (doctor report screen) |
 | `mobile/src/components/body3d/`, `movement/`, `data/`, `assets/models/` | 3D body, movement/rig | B |
 | `mobile/src/app/`, `ui/`, `theme/`, `components/`, `i18n/`, `store/` | Expo Router shell, UI, theme, Urdu | B |
