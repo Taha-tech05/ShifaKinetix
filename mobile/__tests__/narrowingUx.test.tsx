@@ -192,12 +192,10 @@ describe('fix 2: the non-muscle conclusion only at the end', () => {
     expect(state().stop).toBe(false);
   });
 
-  it('no assistant: the flag is false and nothing about it is rendered', () => {
-    expect(appConfig.ASSISTANT_ENABLED).toBe(false);
-    expect(ASSISTANT_ENABLED).toBe(false);
-    const result = src('app/report/result.tsx');
-    expect(result).toContain('EXTENSION POINT');
-    expect(result).toContain('ASSISTANT_ENABLED ? null : null'); // the flag renders nothing in this phase
+  it('the assistant is on, and its only entry is on the screen after the result, behind the flag', () => {
+    expect(appConfig.ASSISTANT_ENABLED).toBe(true);
+    expect(ASSISTANT_ENABLED).toBe(true);
+    expect(src('app/report/choice.tsx')).toContain('{ASSISTANT_ENABLED ? <Card');
     for (const f of ['app/report/result.tsx', 'app/report/movement.tsx', 'components/narrowing/CandidateStrip.tsx']) expect(src(f)).not.toMatch(/<Assistant|assistantButton|ChatButton/i);
   });
 

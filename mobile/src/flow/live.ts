@@ -17,7 +17,7 @@ import type { Answer, Verdict } from '../gate/evaluate';
 import { discriminatorIds } from '../narrowing/bank';
 import { NARROWING, STRUCTURE } from '../narrowing/config';
 import { structureIds } from '../narrowing/structureBank';
-import { SAFETY_DERIVED_IDS } from '../narrowing/safetyFacts';
+import { SAFETY_DERIVED_IDS, safetyNarrowingFacts } from '../narrowing/safetyFacts';
 import { evaluateLive, snapshotOf } from '../narrowing/live';
 import type { LiveState } from '../narrowing/live';
 import { movementsFor } from '../movement/regionMovements';
@@ -29,6 +29,7 @@ import { isSelectionBlocked } from '../regions/guard';
 import type { IntakeMode } from '../regions/regionMap';
 import { REGION_UNAVAILABLE_ROUTE } from '../regions/registry';
 import { openSafetySession } from '../gate/safetySession';
+import { bankFor } from '../gate/evaluate';
 import { isSafe, RESULT_ROUTE, routeAfterGate } from './intake';
 
 /** Where the flow goes when the answer could not be saved: the safety check, which confirms the saved answers again. */
@@ -53,10 +54,14 @@ export function liveRegion(): RegionKey | null {
 }
 
 export function liveSteps(mode: IntakeMode): LiveStep[] {
-  const structure: LiveStep[] = structureIds().filter((id) => !SAFETY_DERIVED_IDS.includes(id)).map((id) => ({ kind: 'structure', id }));
+  const region = liveRegion();
+  // Not asked again because the safety check already answered them. The shoulder's bank always asks about tingling and numbness; another
+  // region's may not, so there a question is left out only when a safety answer really gives it.
+  const derived = region === LEGACY_FLOW_REGION ? SAFETY_DERIVED_IDS : safetyNarrowingFacts(useSession.getState().answers, region ? bankFor(region) : null).map((a) => a.questionId);
+  const structure: LiveStep[] = structureIds(region).filter((id) => !derived.includes(id)).map((id) => ({ kind: 'structure', id }));
   const withMovements = mode === 'region' && !useSession.getState().movementsBlocked;
-  const moves: LiveStep[] = withMovements ? movementsFor(liveRegion()).map((m) => ({ kind: 'movement', id: m.id })) : [];
-  return [...moves, ...structure, ...discriminatorIds().map((id): LiveStep => ({ kind: 'question', id }))];
+  const moves: LiveStep[] = withMovements ? movementsFor(region).map((m) => ({ kind: 'movement', id: m.id })) : [];
+  return [...moves, ...structure, ...discriminatorIds(region).map((id): LiveStep => ({ kind: 'question', id }))];
 }
 
 /** The first step that has no answer yet (so coming back to the screen continues where the patient left off). */

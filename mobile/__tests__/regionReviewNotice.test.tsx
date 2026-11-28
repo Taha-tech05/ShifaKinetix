@@ -3,9 +3,11 @@ import { RegionReviewNotice } from '../src/regions/RegionReviewNotice';
 import { REGIONS } from '../src/regions/registry';
 import { ThemeProvider } from '../src/ui/ThemeProvider';
 import { setLanguage } from '../src/i18n';
+import { onlyEnabled } from './support/regions';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 afterAll(() => setLanguage('en'));
+onlyEnabled('shoulder');
 
 const texts = (id: string | null) => {
   let tree!: ReturnType<typeof create>;

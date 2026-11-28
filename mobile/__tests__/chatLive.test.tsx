@@ -1,3 +1,4 @@
+import { onlyEnabled } from './support/regions';
 import * as fs from 'fs';
 import * as path from 'path';
 import { act, create } from 'react-test-renderer';
@@ -376,11 +377,13 @@ describe('message box (composer)', () => {
   });
 
   it('chat entry fails closed: no typing for a region that is not enabled, an unknown id, or no region', () => {
+    const restore = onlyEnabled('shoulder');
     const dev = { composer: true, redFlag: false };
     expect(composerAllowed(free('basics', true), 'shoulder_left', dev)).toBe(true);
     for (const id of ['knee_left', 'neck', 'typo_left', 'shoulder', '', null, undefined]) {
       expect(composerAllowed(free('basics', true), id, dev)).toBe(false);
     }
+    restore();
   });
 
   it('the placeholder is "Write in your own words…" where typing is allowed, and points at the chips where it is not', () => {

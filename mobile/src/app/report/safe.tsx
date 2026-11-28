@@ -6,6 +6,8 @@ import { Button } from '../../components/Button';
 import { StatusChip } from '../../components/StatusChip';
 import { routeAfterGate, routeAfterSafe } from '../../flow/intake';
 import { SafeGuard } from '../../flow/SafeGuard';
+import { movementsFor } from '../../movement/regionMovements';
+import { LEGACY_FLOW_REGION, regionKeyOf } from '../../regions/registry';
 import { useSession } from '../../store/session';
 import { useT } from '../../store/settings';
 
@@ -26,7 +28,9 @@ export default function Safe() {
   const mode = useSession((s) => s.mode) ?? 'region';
   const output = useSession((s) => s.gateOutput);
   const soon = output?.verdict === 'SAFE' && output.level === 'SOON';
-  const region = mode === 'region' && !soon;
+  const selection = useSession((s) => s.selection);
+  // movements are promised only when the chosen region has patient movements
+  const region = mode === 'region' && !soon && movementsFor(selection ? regionKeyOf(selection.regionId) : LEGACY_FLOW_REGION).length > 0;
   const reasons = soon ? levelReasons(output, t('triage.uncertain')) : [];
   async function onSafe() {
     try {

@@ -541,6 +541,12 @@ export const ur: Translations = {
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'کندھے' },
+  connectDoctor: {
+    send: 'میرے جوابات ڈاکٹر کو بھیجیں',
+    sent: 'بھیج دیا گیا۔ اب ڈاکٹر آپ کے جوابات دیکھ سکتا ہے۔ اگر آپ کو ابھی مدد چاہیے تو جواب کا انتظار نہ کریں۔',
+    notListed: 'آپ کا پیغام محفوظ ہو گیا، لیکن ڈاکٹر کی فوری فہرست میں شامل نہیں ہوا۔ براہ کرم ڈاکٹر سے ملیں۔',
+    areaNotAvailable: 'جسم کے اس حصے کے لیے ڈاکٹر کی فہرست میں بھیجنا ابھی دستیاب نہیں۔ براہ کرم ڈاکٹر سے ملیں۔',
+  },
   regionReview: { notice: 'مسودہ، معالج کے جائزے کا منتظر' },
   regionUnavailable: {
     title: 'یہ حصہ ابھی ڈیمو میں دستیاب نہیں',

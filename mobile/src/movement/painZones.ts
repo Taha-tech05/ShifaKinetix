@@ -1,9 +1,14 @@
-// "Where did you feel it?" (UI-side). The location is NOT part of the agreed movement result (shared/formats.md, format 3) and is
-// not sent to the gate, the store, the server or the report. It lives in memory only, until the answer format is agreed with Zaid and Saud.
-// TODO: agree the location format, then move this into the answer model and both evaluators' tests.
+// "Where did you feel it?". The answer is kept in memory for the screen and saved on the movement result as the optional painZones and
+// painZonesState of shared/formats.md v3 (see locationFields). The gate never reads them; the server uses them only to refine the ranking.
 import { PAIN_ZONE_STEP } from '../chat/config';
 import type { PickResult } from '../components/body3d/Body3D';
 import { structuresIn } from '../regions/regionMap';
+import { REGIONS, regionIdFor } from '../regions/registry';
+import type { RegionKey } from '../regions/registry';
+import shoulderZones from '../../../shared/pain_zones_shoulder.json';
+import kneeZones from '../../../shared/pain_zones_knee.json';
+import ankleZones from '../../../shared/pain_zones_ankle.json';
+import lumbarZones from '../../../shared/pain_zones_lumbar.json';
 import type { Point3D } from '../regions/types';
 import type { Movement, PainZone } from './movements';
 import type { Side } from './rig';
@@ -37,6 +42,26 @@ export function painZonesOf(movementId: string): PainZoneAnswer | undefined {
   return answers.get(movementId);
 }
 
+const ZONE_LISTS: Partial<Record<RegionKey, { maxZones: number; zones: { id: string }[] }>> = {
+  shoulder: shoulderZones, knee: kneeZones, ankle: ankleZones, lumbar: lumbarZones,
+};
+
+/**
+ * What is saved on the movement result. The server keeps a location only when EVERY id is on the region's closed list, so ids that are not
+ * on it are left out here. Nothing left (or Not sure) is "unknown" with no zones: never an answered "nowhere".
+ */
+export function locationFields(region: string, answer: PainZoneAnswer): { painZones: string[]; painZonesState: 'answered' | 'unknown' } {
+  const list = ZONE_LISTS[region as RegionKey];
+  const allowed = new Set(list?.zones.map((z) => z.id));
+  const ids = answer.state === 'answered' ? [...answer.zones, ...(answer.spreads ? [`${region}.spreads`] : [])] : [];
+  const zones = [...new Set(ids)].filter((id) => allowed.has(id)).slice(0, list?.maxZones ?? 0);
+  return zones.length > 0 ? { painZones: zones, painZonesState: 'answered' } : { painZones: [], painZonesState: 'unknown' };
+}
+
+/** The side-level region id of a movement's region on a side: "knee_left", or "lumbar" for a midline region. */
+export const movedRegionId = (region: string, side: Side): string =>
+  REGIONS[region as RegionKey]?.sided === false ? region : regionIdFor(region as RegionKey, side);
+
 /** For tests. */
 export function clearPainZones(): void {
   answers.clear();
@@ -60,7 +85,7 @@ export function zoneForPick(m: Pick<Movement, 'region' | 'pain_zones'>, side: Si
   const elsewhere = elsewhereId(m.region);
   if (r.type === 'outOfScope') return elsewhere;
   const s = r.selection;
-  if (s.regionId !== `${m.region}_${side}`) return elsewhere;
+  if (s.regionId !== movedRegionId(m.region, side)) return elsewhere;
   return (m.pain_zones ?? []).find((z) => z.subRegions?.includes(s.subRegionId))?.id ?? elsewhere;
 }
 
@@ -77,7 +102,7 @@ export function zoneMeshNames(m: Pick<Movement, 'region' | 'pain_zones'>, side: 
   const names = new Set<string>();
   for (const id of zoneIds) {
     const zone = (m.pain_zones ?? []).find((z) => z.id === id);
-    for (const sub of zone?.subRegions ?? []) for (const x of structuresIn(`${m.region}_${side}`, sub)) for (const n of x.structure.meshNames) names.add(n);
+    for (const sub of zone?.subRegions ?? []) for (const x of structuresIn(movedRegionId(m.region, side), sub)) for (const n of x.structure.meshNames) names.add(n);
   }
   return [...names];
 }

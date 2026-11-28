@@ -1,0 +1,52 @@
+// Every pain zone the phone can save is on the server's closed list (the server drops a whole location when one id is not), and a muscle
+// that is listed only in a neighbouring region's map still gets highlighted.
+import ankleZones from '../../shared/pain_zones_ankle.json';
+import kneeZones from '../../shared/pain_zones_knee.json';
+import lumbarZones from '../../shared/pain_zones_lumbar.json';
+import shoulderZones from '../../shared/pain_zones_shoulder.json';
+import { locationFields } from '../src/movement/painZones';
+import { movementsFor } from '../src/movement/regionMovements';
+import { mapOf } from '../src/regions/maps';
+import { meshNamesOfStructuresIn } from '../src/regions/regionMap';
+
+const LISTS = { shoulder: shoulderZones, knee: kneeZones, ankle: ankleZones, lumbar: lumbarZones } as const;
+
+describe.each(Object.keys(LISTS) as (keyof typeof LISTS)[])('%s pain zones', (region) => {
+  const listed = new Set(LISTS[region].zones.map((z) => z.id));
+
+  it('every zone a movement offers is on the server list', () => {
+    const offered = movementsFor(region).flatMap((m) => (m.pain_zones ?? []).map((z) => z.id));
+    expect(offered.length).toBeGreaterThan(0);
+    for (const id of offered) expect([id, listed.has(id)]).toEqual([id, true]);
+  });
+
+  it('each one is saved as answered', () => {
+    for (const m of movementsFor(region)) {
+      for (const z of m.pain_zones ?? []) expect(locationFields(region, { state: 'answered', zones: [z.id] })).toEqual({ painZones: [z.id], painZonesState: 'answered' });
+    }
+  });
+
+  it('"it spreads" is saved where the list has it, and is otherwise unknown', () => {
+    const id = `${region}.spreads`;
+    expect(locationFields(region, { state: 'answered', zones: [], spreads: true }))
+      .toEqual(listed.has(id) ? { painZones: [id], painZonesState: 'answered' } : { painZones: [], painZonesState: 'unknown' });
+  });
+
+  it('not sure, or only ids that are not on the list, is unknown with no zones: never an answered "nowhere"', () => {
+    const unknown = { painZones: [], painZonesState: 'unknown' };
+    expect(locationFields(region, { state: 'unknown', zones: [] })).toEqual(unknown);
+    expect(locationFields(region, { state: 'answered', zones: ['not_a_zone'] })).toEqual(unknown);
+  });
+});
+
+describe('highlights of muscles listed in another region map', () => {
+  it('the long head of the biceps is highlighted for the elbow', () => {
+    const id = 'long_head_of_biceps_brachii_muscle_right';
+    expect(mapOf('elbow').structures[id]).toBeUndefined();
+    expect(meshNamesOfStructuresIn('elbow', [id]).length).toBeGreaterThan(0);
+  });
+
+  it('an id in no map highlights nothing', () => {
+    expect(meshNamesOfStructuresIn('chest', ['not_a_structure'])).toEqual([]);
+  });
+});

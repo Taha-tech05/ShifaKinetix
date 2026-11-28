@@ -130,7 +130,7 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
   // new chat UI (flag): the same question, drawn as a chat question. Every answer goes through the same save() / notSure() below.
   const appQuestion = chatUiEnabled() && question ? dangerQuestions().find((q) => q.questionId === question.questionId) : undefined;
   const chatQ = appQuestion && question ? dangerLive(appQuestion, { text: prompt?.text ?? question.wording, choices: prompt?.choices }) : null;
-  const prefilledNames = prefilled.map((id) => questions.find((q) => q.questionId === id)?.wording).filter(Boolean);
+  const prefilledNames = prefilled.map((id) => bankFor(sessionRegion())?.questions.find((q) => q.questionId === id)?.wording).filter(Boolean);
   return <SceneSheetContent contentKey={key} ownIds={question ? [question.questionId] : []} onBack={() => router.back()}
     // the message box sends the picked answer; typed text is allowed only where the red-flag free-text flag is on, and then it is Not sure
     chat={chatQ ? { question: chatQ.chat, onFreeText: (text) => { void submitWriteIn({

@@ -4,25 +4,31 @@
 import { regionCameraPreset, viewFromPreset } from '../components/body3d/cameraRig';
 import { meshNamesOfStructuresIn } from '../regions/regionMap';
 import { REGIONS } from '../regions/registry';
+import type { RegionKey } from '../regions/registry';
 import { anchorFor } from '../regions/subregion';
 import type { BodySex } from '../regions/types';
 import type { StageProps } from '../ui/scene';
 import { structureIdsFor } from './regionMovements';
 import type { StaticMovement } from './regionMovements';
 
-export function stillStage(m: StaticMovement, side: 'right' | 'left', sex: BodySex, showTint: boolean): StageProps {
-  const sided = REGIONS[m.region].sided;
-  const preset = regionCameraPreset(m.region, side, sex);
-  const point = anchorFor(m.region, sided ? side : null, sex);
+/** The still body framed on a region, with the given structures tinted. */
+export function areaStage(region: RegionKey, side: 'right' | 'left', sex: BodySex, structureIds: string[], id: string): StageProps {
+  const sided = REGIONS[region].sided;
+  const preset = regionCameraPreset(region, side, sex);
+  const point = anchorFor(region, sided ? side : null, sex);
   return {
     side,
     paused: true,
     highlightIds: [],
     autoFocus: false,
     still: {
-      id: m.id,
+      id,
       focus: { point, zoom: sided ? 2.2 : 1.8, yaw: preset ? viewFromPreset(preset).yaw : 0 },
-      tintNames: showTint ? meshNamesOfStructuresIn(m.region, structureIdsFor(m, side)) : [],
+      tintNames: meshNamesOfStructuresIn(region, structureIds),
     },
   };
+}
+
+export function stillStage(m: StaticMovement, side: 'right' | 'left', sex: BodySex, showTint: boolean): StageProps {
+  return areaStage(m.region, side, sex, showTint ? structureIdsFor(m, side) : [], m.id);
 }

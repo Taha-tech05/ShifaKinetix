@@ -10,6 +10,8 @@
 import type { Answer } from '../gate/evaluate';
 import { CATEGORIES, expectedResponse, structureIds } from './structureBank';
 import type { Category } from './structureBank';
+import { LEGACY_FLOW_REGION } from '../regions/registry';
+import type { RegionKey } from '../regions/registry';
 import { bandOf, STRUCTURE } from './config';
 import type { Band } from './config';
 
@@ -35,20 +37,20 @@ export interface StructureState {
 
 const round2 = (x: number) => Math.round(x * 100) / 100;
 
-export function structureCounts(answers: Answer[]): { asked: number; nonUnknown: number } {
-  const ids = new Set(structureIds());
+export function structureCounts(answers: Answer[], region: RegionKey | null = LEGACY_FLOW_REGION): { asked: number; nonUnknown: number } {
+  const ids = new Set(structureIds(region));
   const mine = answers.filter((a) => ids.has(a.questionId));
   return { asked: mine.length, nonUnknown: mine.filter((a) => a.state === 'answered' && (a.value === true || a.value === false)).length };
 }
 
 /** Scores of all four categories from the answers (unknown ones ignored). Always computed, strongest first. */
-export function categoryScores(answers: Answer[]): CategoryScore[] {
-  const ids = new Set(structureIds());
+export function categoryScores(answers: Answer[], region: RegionKey | null = LEGACY_FLOW_REGION): CategoryScore[] {
+  const ids = new Set(structureIds(region));
   const sums = new Map<Category, { sum: number; matched: string[]; unmatched: string[] }>(CATEGORIES.map((c) => [c, { sum: 0, matched: [], unmatched: [] }]));
   for (const a of answers) {
     if (!ids.has(a.questionId) || a.state !== 'answered') continue; // unknown: nothing
     if (a.value !== true && a.value !== false) continue;
-    const table = expectedResponse(a.questionId);
+    const table = expectedResponse(a.questionId, region);
     if (!table) continue;
     const w = a.value ? table.yes : table.no;
     for (const c of CATEGORIES) {
@@ -76,7 +78,7 @@ export function decideStructure(scores: CategoryScore[], asked: number, nonUnkno
   return { asked, nonUnknown, status: capped ? 'capped' : 'continue', leader: null, scores };
 }
 
-export function structureState(answers: Answer[]): StructureState {
-  const { asked, nonUnknown } = structureCounts(answers);
-  return decideStructure(categoryScores(answers), asked, nonUnknown);
+export function structureState(answers: Answer[], region: RegionKey | null = LEGACY_FLOW_REGION): StructureState {
+  const { asked, nonUnknown } = structureCounts(answers, region);
+  return decideStructure(categoryScores(answers, region), asked, nonUnknown);
 }

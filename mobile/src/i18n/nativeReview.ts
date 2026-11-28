@@ -4,6 +4,11 @@
 import type { TKey } from './index';
 
 export const AWAITING_NATIVE_REVIEW: TKey[] = [
+  // Connect to a doctor (machine-written ur and roman, awaiting native review)
+  'connectDoctor.send',
+  'connectDoctor.sent',
+  'connectDoctor.notListed',
+  'connectDoctor.areaNotAvailable',
   'fork.region',
   'triage.soonBody',
   'body.tapHint',

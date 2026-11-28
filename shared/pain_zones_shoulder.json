@@ -6,6 +6,7 @@
   "maxZones": 5,
   "zones": [
     { "id": "front_shoulder", "label": "front of the shoulder" },
+    { "id": "top_shoulder", "label": "top of the shoulder" },
     { "id": "side_shoulder", "label": "side of the shoulder" },
     { "id": "back_shoulder", "label": "back of the shoulder" },
     { "id": "shoulder_blade", "label": "shoulder blade" },

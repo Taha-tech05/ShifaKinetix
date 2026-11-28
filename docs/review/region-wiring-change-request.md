@@ -1,5 +1,8 @@
 # Change request for Saud: wire the gate callers by region
 
+> **Update 2026-11-28:** the wiring is complete and all 13 regions are enabled for the demo. The doctor-review condition below is no longer
+> required to show a region in the demo (team decision: no real patients). Content stays labelled draft. Kept as history.
+
 Status: request only. Nothing in `mobile/src/gate/`, `shared/` or `server/` was edited for this. Everything is draft, awaiting clinician review.
 
 > **Status update 2026-11-24 (from Saud, spot-checked by Taha on `origin/develop`).** Items **1 to 9 and A are DONE on develop**: the evaluators take a bank, `bankFor` fails closed for an unknown region, `safetyFlow.ts` and `sessionAdapter.ts` take the region's bank, `safetySession.ts` builds its bank from `gateRegion(...)`, `sessionEvaluator.ts` passes `gateRegion(selection.regionId)` to `evaluateSessionGate` (so `runGate` is judged under the region's bank), and the server's `session_gate.py` takes a `region`. Taha re-read items 1 to 4, 6, 7, 8 and A in the code; items 5 (`storage/intakeStore.ts`) and 9 (the Python `gate.py` defaults) are done per Saud and were not re-read.

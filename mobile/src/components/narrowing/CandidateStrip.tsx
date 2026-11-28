@@ -1,7 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 import type { LiveCategory, LiveState } from '../../narrowing/live';
-import { REGION_MAP } from '../../regions/regionMap';
+import { muscleName } from '../../narrowing/muscles';
+import { LEGACY_FLOW_REGION } from '../../regions/registry';
+import { narrowingRegion } from '../../narrowing/regionData';
+import { categoryName } from '../../narrowing/structureBank';
+import { useSession } from '../../store/session';
 import { useT } from '../../store/settings';
 import { radius } from '../../theme';
 import { AppText } from '../AppText';
@@ -10,10 +14,11 @@ import { useMemo } from 'react';
 import { useTheme } from '../../ui/ThemeProvider';
 import type { Palette } from '../../ui/theme';
 
-/** The name of a structure category in the current language. */
+/** The name of a structure category in the current language. The shoulder keeps its own strings; another region uses its bank's names. */
 export function useCategoryName() {
   const t = useT();
-  return (c: LiveCategory['category'] | 'UNCLEAR') => t(`live.category.${c}` as const);
+  const region = useSession((s) => narrowingRegion(s.selection?.regionId));
+  return (c: LiveCategory['category'] | 'UNCLEAR') => (region && region !== LEGACY_FLOW_REGION ? categoryName(c, undefined, region) : t(`live.category.${c}` as const));
 }
 
 /** The categories with a band and a match bar (no numbers, no ranks). */
@@ -43,7 +48,7 @@ export function CategoryRows({ categories }: { categories: LiveCategory[] }) {
   );
 }
 
-export const muscleName = (id: string) => REGION_MAP.structures[id]?.name ?? id;
+export { muscleName };
 
 /** "Not a diagnosis" and "Estimate": on every place that shows narrowing output. */
 export function NarrowingChips() {

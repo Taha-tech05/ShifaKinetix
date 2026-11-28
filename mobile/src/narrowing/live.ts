@@ -15,7 +15,10 @@ import { decideStructure, structureCounts } from './structureType';
 import type { CategoryScore, StructureState } from './structureType';
 import type { CategoryOrUnclear } from './structureBank';
 import { bandOf, NARROWING, STRUCTURE } from './config';
-import { MOVEMENTS } from '../movement/movements';
+import { movementsFor } from '../movement/regionMovements';
+import { LEGACY_FLOW_REGION } from '../regions/registry';
+import type { RegionKey } from '../regions/registry';
+import { narrowingRegion } from './regionData';
 import type { IntakeMode } from '../regions/regionMap';
 import { structureIds } from './structureBank';
 import type { Band } from './config';
@@ -78,8 +81,8 @@ export interface LiveState {
 }
 
 /** How many questions were asked, and how many of those were answered, from the narrowing input (movements and muscle questions). */
-export function counts(input: Pick<NarrowingInput, 'movementResults' | 'answers'>): { asked: number; nonUnknown: number } {
-  const qs = (input.answers ?? []).filter((a) => isDiscriminator(a.questionId));
+export function counts(input: Pick<NarrowingInput, 'movementResults' | 'answers'>, region: RegionKey | null = LEGACY_FLOW_REGION): { asked: number; nonUnknown: number } {
+  const qs = (input.answers ?? []).filter((a) => isDiscriminator(a.questionId, region));
   return {
     asked: input.movementResults.length + qs.length,
     nonUnknown: input.movementResults.filter((m) => m.state !== 'unknown').length + qs.filter((a) => a.state === 'answered').length,
@@ -96,16 +99,16 @@ const toCandidate = (c: { muscleId: string; confidence: number; reason: string; 
 });
 
 /** How many movement steps the mode has (guided movements only exist in region mode). */
-const movementCount = (mode: IntakeMode) => (mode === 'region' ? MOVEMENTS.length : 0);
+const movementCount = (mode: IntakeMode, region: RegionKey | null) => (mode === 'region' ? movementsFor(region).length : 0);
 
 /** How many questions and movements the muscle path asks at most (movements plus muscle questions, within the cap). */
-export function muscleStepCount(mode: IntakeMode): number {
-  return Math.min(NARROWING.maxQuestions, movementCount(mode) + discriminatorIds().length);
+export function muscleStepCount(mode: IntakeMode, region: RegionKey | null = LEGACY_FLOW_REGION): number {
+  return Math.min(NARROWING.maxQuestions, movementCount(mode, region) + discriminatorIds(region).length);
 }
 
 /** How many structure-type questions the step asks at most. */
-export function structureStepCount(): number {
-  return Math.min(STRUCTURE.maxQuestions, structureIds().length);
+export function structureStepCount(region: RegionKey | null = LEGACY_FLOW_REGION): number {
+  return Math.min(STRUCTURE.maxQuestions, structureIds(region).length);
 }
 
 /**
@@ -120,8 +123,9 @@ export function structureStepCount(): number {
 export function evaluateLive(input: NarrowingInput, mode: IntakeMode = 'region'): LiveState {
   // The narrowing interface is called after every answer, skips included.
   const out = narrow(input);
-  const { asked, nonUnknown } = counts(input);
-  const sc = structureCounts(input.answers ?? []);
+  const region = narrowingRegion(input.regionId);
+  const { asked, nonUnknown } = counts(input, region);
+  const sc = structureCounts(input.answers ?? [], region);
   const cats: CategoryScore[] = out.candidates
     .filter((c) => c.kind === 'category')
     .map((c) => ({ category: c.muscleId as CategoryScore['category'], strength: c.confidence, band: bandOf(c.confidence), matched: c.matched ?? [], unmatched: c.unmatched ?? [] }));
@@ -142,8 +146,8 @@ export function evaluateLive(input: NarrowingInput, mode: IntakeMode = 'region')
   const shown = !top ? [] : separated ? [top] : all.filter((c) => top.strength - c.strength < NARROWING.leadMargin).slice(0, NARROWING.maxCandidatesShown);
 
   // is the question set finished?
-  const muscleCapped = asked >= muscleStepCount(mode);
-  const structureComplete = sc.asked >= structureStepCount();
+  const muscleCapped = asked >= muscleStepCount(mode, region);
+  const structureComplete = sc.asked >= structureStepCount(region);
   const muscleEarlyStop = muscleLeads && separated && bandsVisible && st.status === 'separated';
   const finished = muscleLeads ? muscleCapped || muscleEarlyStop || (!available && separated) : structureComplete;
   const concludedNonMuscle = finished && !muscleLeads;
