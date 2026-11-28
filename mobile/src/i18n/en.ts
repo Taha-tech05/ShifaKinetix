@@ -539,6 +539,12 @@ export const en = {
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'the shoulder' },
+  connectDoctor: {
+    send: 'Send my answers to the doctor',
+    sent: 'Sent. A doctor can now see your answers. Do not wait for a reply if you need help now.',
+    notListed: "Your message was saved, but it was not added to the doctor's urgent list. Please see a doctor.",
+    areaNotAvailable: "Sending to the doctor's list is not available for this body area yet. Please see a doctor.",
+  },
   regionReview: { notice: 'Draft, awaiting clinician review' },
   regionUnavailable: {
     title: 'This area is not available in the demo yet',

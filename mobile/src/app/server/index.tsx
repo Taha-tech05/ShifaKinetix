@@ -6,6 +6,7 @@ import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { Problem, ServerScreen } from '../../server/ServerScreen';
 import { useServer } from '../../server/connection';
+import { routeForRole } from '../../server/roleRoutes';
 import { radius, spacing } from '../../theme';
 import { useMemo } from 'react';
 import { useTheme } from '../../ui/ThemeProvider';
@@ -21,6 +22,11 @@ export default function ServerConnection() {
   const [token, setToken] = useState('');
   const busy = status === 'connecting';
   const connected = status === 'connected' && identity !== null;
+  /** After the demo doctor sign-in: the dashboard of the role the SERVER confirmed (a patient stays here). */
+  const openDashboard = () => {
+    const role = useServer.getState().identity?.role;
+    if (role && role !== 'patient') router.push(routeForRole(role, true) as never);
+  };
 
   return (
     <ServerScreen title="Server connection">
@@ -32,7 +38,10 @@ export default function ServerConnection() {
           <AppText>{`Signed in as ${identity.id} (${identity.role}), confirmed by the server.`}</AppText>
           <AppText variant="secondary" color={colors.muted}>{baseUrl}</AppText>
           {identity.role !== 'patient' ? (
-            <Button label="Latest cases" onPress={() => router.push('/server/doctor' as never)} />
+            <>
+              <Button label={`Open ${identity.role} dashboard`} onPress={() => router.push(routeForRole(identity.role, true) as never)} />
+              <Button label="Latest cases" variant="outline" onPress={() => router.push('/server/doctor' as never)} />
+            </>
           ) : showDev ? (
             // developer only (long press on "Connected"): patients never need these, the upload is automatic
             <>
@@ -59,7 +68,7 @@ export default function ServerConnection() {
             </View>
           ) : null}
           <Button label="Sign in as Patient" disabled={busy || !baseUrl.trim()} onPress={() => void signInDemo('patient')} />
-          <Button label="Sign in as Doctor" variant="outline" disabled={busy || !baseUrl.trim()} onPress={() => void signInDemo('doctor')} />
+          <Button label="Sign in as Doctor" variant="outline" disabled={busy || !baseUrl.trim()} onPress={() => void signInDemo('doctor').then(openDashboard)} />
           {busy ? <AppText accessibilityRole="alert">Contacting the server…</AppText> : null}
           {showDev ? <Button label={showToken ? 'Hide access token' : 'Use an access token instead'} variant="text" onPress={() => setShowToken((v) => !v)} /> : null}
           {showToken ? (

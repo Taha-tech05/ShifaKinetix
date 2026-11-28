@@ -4,7 +4,8 @@ import { openSafetySession } from './safetySession';
 import { useSession } from '../store/session';
 import { router } from 'expo-router';
 import { Button } from '../components/Button';
-import { questions } from './evaluate';
+import { bankFor } from './evaluate';
+import { gateRegion } from './region';
 
 /**
  * Checkpoint a live-flow stop as soon as its route opens; this never grants clearance. The reasons for a stop are shown by the
@@ -13,7 +14,9 @@ import { questions } from './evaluate';
 export function SafetyStopNotice() {
   const [failed, setFailed] = useState(false);
   const output = useSession((s) => s.gateOutput);
-  const reviewable = questions.filter((q) => output?.firedRules.some((r) => r.matchedAnswers.includes(q.questionId)));
+  const regionId = useSession((s) => s.selection?.regionId);
+  // the wording comes from the bank of the chosen region: question ids repeat between regions
+  const reviewable = (bankFor(gateRegion(regionId))?.questions ?? []).filter((q) => output?.firedRules.some((r) => r.matchedAnswers.includes(q.questionId)));
   useEffect(() => {
     let active = true;
     void openSafetySession().then((session) => session.checkpoint()).catch(() => {

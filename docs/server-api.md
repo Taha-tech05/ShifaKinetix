@@ -559,7 +559,7 @@ Draft, awaiting clinician review. Agreed by Zaid, Taha and Saud in #51 (with #29
 - **Reports.** `GET /intakes/{id}/doctor-report` has `region`. For a non-shoulder region there is **no condition table yet**, so `downstream` is `no_condition_table`, `differential` is `[]` and there is no write-up or evidence; the doctor gets the gate result, the facts (that region's questions) and the movement narrowing for that region. The patient report uses a region-neutral referral sentence.
 - **Chat and check-in are on for the shoulder only:** `POST /intakes/{id}/chat` and `POST /intakes/{id}/check-in` return `409 REGION_NOT_ENABLED` for another region. The server code behind them already reads the intake's own region (see "All regions on the server" below).
 - **The write-in matcher follows the same switch:** `POST /answers/match` (and its confirm) read the question from the intake's **own** bank and the phrases of **that region**. A region that is not switched on answers `409 REGION_NOT_ENABLED` and says so.
-- Accepting a region does **not** enable it for patients: the region flags in the app stay off until the doctor has reviewed each bank.
+- Accepting a region on the server does not by itself switch anything on in the app: that is the app's region registry (all 13 regions are on in the demo).
 
 ## Condition tables and the ranked differential, per region
 

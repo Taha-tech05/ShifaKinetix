@@ -10,6 +10,10 @@ import { NARROWING } from '../narrowing/config';
 import { evidenceFrom, scoreCandidates } from '../narrowing/scoring';
 import { categoryScores } from '../narrowing/structureType';
 import { REGION_MAP, structuresIn } from '../regions/regionMap';
+import { mapOf } from '../regions/maps';
+import { sideOfRegion } from '../regions/labels';
+import { narrowingRegion, REGION_NARROWING } from '../narrowing/regionData';
+import { structureIdsOf } from '../narrowing/muscles';
 import type { Answer } from '../gate/evaluate';
 import type { BodyLayer, Point3D, Side, SubRegionId } from '../regions/types';
 import type { MovementResult } from '../store/session';
@@ -81,15 +85,20 @@ export function musclePool(side: Side): string[] {
 }
 
 /**
- * PLACEHOLDER. Up to 3 candidates from the muscles of the selected side, scored by how well they match the answers that
- * are not unknown. Unknown answers change nothing. Same input, same output.
+ * PLACEHOLDER. Up to 3 candidates from the muscles of the selected region and side, scored by how well they match the answers that
+ * are not unknown. Unknown answers change nothing. Same input, same output. An id that is not a region gets nothing.
  */
 export function narrow(input: NarrowingInput): NarrowingOutput {
-  const side: Side = input.regionId === 'shoulder_left' ? 'left' : 'right';
+  const region = narrowingRegion(input.regionId);
+  if (!region) return { candidates: [], cluster: false, provisional: true };
+  const side = sideOfRegion(input.regionId); // null for a midline region
+  const map = mapOf(region);
+  const pool = region === 'shoulder' ? musclePool(side ?? 'right') : (REGION_NARROWING[region]?.muscles.map((m) => m.id) ?? []);
   const inArea = new Set(structuresIn(input.regionId, input.subRegionId).map((x) => x.id));
-  const hit = (id: string) => input.hitMeshName !== null && REGION_MAP.structures[id].meshNames.includes(input.hitMeshName);
-  const priorOf = (id: string) => (hit(id) ? NARROWING.priors.tappedStructure : inArea.has(id) ? NARROWING.priors.tappedSubRegion : NARROWING.priors.sameSide);
-  const scored = scoreCandidates(musclePool(side), evidenceFrom(input.movementResults, input.answers ?? [], side), priorOf).slice(0, NARROWING.maxCandidatesShown);
+  const structures = (id: string) => structureIdsOf(region, id, side);
+  const hit = (id: string) => input.hitMeshName !== null && structures(id).some((x) => map.structures[x]?.meshNames.includes(input.hitMeshName as string));
+  const priorOf = (id: string) => (hit(id) ? NARROWING.priors.tappedStructure : structures(id).some((x) => inArea.has(x)) ? NARROWING.priors.tappedSubRegion : NARROWING.priors.sameSide);
+  const scored = scoreCandidates(pool, evidenceFrom(input.movementResults, input.answers ?? [], side ?? 'right', region), priorOf).slice(0, NARROWING.maxCandidatesShown);
   const candidates: Candidate[] = scored.map((s) => ({
     muscleId: s.muscleId,
     confidence: Math.max(0.01, s.strength),
@@ -98,7 +107,7 @@ export function narrow(input: NarrowingInput): NarrowingOutput {
     unmatched: s.unmatched,
   }));
   // the structure types, from the structure-type answers (strongest first); the screens decide whether muscles may be shown
-  const categories: Candidate[] = categoryScores(input.answers ?? []).map((c) => ({
+  const categories: Candidate[] = categoryScores(input.answers ?? [], region).map((c) => ({
     kind: 'category',
     muscleId: c.category,
     confidence: c.strength,

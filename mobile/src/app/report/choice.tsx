@@ -5,6 +5,7 @@ import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { IconTile } from '../../components/IconTile';
 import { Screen } from '../../components/Screen';
+import { ASSISTANT_ENABLED } from '../../config';
 import { SafeGuard } from '../../flow/SafeGuard';
 import { useT } from '../../store/settings';
 import { useMemo } from 'react';
@@ -12,7 +13,7 @@ import { useTheme } from '../../ui/ThemeProvider';
 import type { Palette } from '../../ui/theme';
 
 
-/** After the result (design P13b): talk to a doctor, or get advice from the AI assistant. Both are stubs. */
+/** After the result (design P13b): connect to a doctor, or ask the AI assistant (shown only while ASSISTANT_ENABLED is on). */
 export default function Choice() {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -26,7 +27,7 @@ export default function Choice() {
         <AppText variant="body" color={colors.muted}>
           {t('choice.subtitle')}
         </AppText>
-        <Card onPress={() => router.push('/report/assistant')} accessibilityLabel={t('choice.assistant')} style={styles.card}>
+        {ASSISTANT_ENABLED ? <Card onPress={() => router.push('/report/assistant')} accessibilityLabel={t('choice.assistant')} style={styles.card}>
           <View style={styles.row}>
             <IconTile icon="sparkles-outline" tone="teal" />
             <AppText variant="bodyStrong" color={colors.text} style={styles.col}>
@@ -41,7 +42,7 @@ export default function Choice() {
               {t('choice.infoOnly')}
             </AppText>
           </View>
-        </Card>
+        </Card> : null}
         <Card onPress={() => router.push('/report/doctor')} accessibilityLabel={t('choice.doctor')} style={styles.card}>
           <View style={styles.row}>
             <IconTile icon="chatbubble-outline" tone="navy" />

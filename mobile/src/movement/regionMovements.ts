@@ -12,7 +12,7 @@ import kneeData from '../../../shared/narrowing_knee.json';
 import lumbarData from '../../../shared/narrowing_lumbar.json';
 import type { RegionKey } from '../regions/registry';
 import { MOVEMENTS } from './movements';
-import type { Movement } from './movements';
+import type { Movement, PainZone } from './movements';
 
 type Localized = { en: string; ur: string; roman: string };
 
@@ -31,8 +31,8 @@ export interface StaticMovement {
   suggestsStructures: string[];
   /** A camera cannot measure these yet: the result's measuredAngle stays null. */
   cameraMeasurable: false;
-  /** No "where did you feel it" zones yet (T5, after Z3b): typed so the pain-zone helpers accept either kind of movement. */
-  pain_zones?: undefined;
+  /** The places the patient can say it hurt ("Where did you feel it?"), from the same data. */
+  pain_zones?: PainZone[];
 }
 
 /** The animated shoulder movement keeps its own type; `kind` tells the two apart. */
@@ -48,6 +48,7 @@ interface RawMovement {
   caution: Localized;
   suggestsStructures: string[];
   selfPerform: { proposal: string };
+  painZones?: { id: string; labels: Localized; subRegions?: string[]; review: string }[];
 }
 
 const SOURCES: Partial<Record<RegionKey, { movements: RawMovement[] }>> = {
@@ -79,6 +80,7 @@ function staticMovements(key: RegionKey): StaticMovement[] {
       caution: m.caution,
       suggestsStructures: m.suggestsStructures,
       cameraMeasurable: false as const,
+      pain_zones: (m.painZones ?? []).map((z) => ({ id: z.id, label: z.labels, review: z.review, ...(z.subRegions ? { subRegions: z.subRegions } : {}) })),
     }));
   cache.set(key, out);
   return out;

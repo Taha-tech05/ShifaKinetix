@@ -1,0 +1,68 @@
+import { useState } from 'react';
+import { Linking, StyleSheet, View } from 'react-native';
+import { AppText } from '../components/AppText';
+import { Button } from '../components/Button';
+import { Card } from '../components/Card';
+import type { ApiClient } from '../storage/apiClient';
+import type { TKey } from '../i18n';
+import { useT } from '../store/settings';
+import { useTheme } from '../ui/ThemeProvider';
+import { sendChat } from './chatApi';
+import { careError } from './careError';
+import { careErrorKey } from './careText';
+import { MyCareThread } from './MyCareThread';
+
+/** What is sent to the server to ask for a doctor. Fixed English text, so the doctor can read it and no typed words are involved. */
+export const ASK_DOCTOR_MESSAGE = 'Please ask a doctor to look at my answers.';
+
+interface Props {
+  /** The patient's server connection, or null when not signed in as a patient. */
+  api: ApiClient | null;
+  intakeId: string | null;
+  /** True after a RED_FLAG verdict: only "see a doctor now", the call, and the way to reach a doctor are shown. */
+  urgent: boolean;
+}
+
+/**
+ * Connect to a doctor. Rescue 1122 is always there and needs no server. After a danger sign the patient can send the assessment to the
+ * doctor's list: the server raises the conversation from its OWN gate on the saved answers. No AI text and no advice is ever shown here
+ * (MyCareThread shows the patient's messages and the doctor's APPROVED replies only).
+ */
+export function ConnectDoctor({ api, intakeId, urgent }: Props) {
+  const t = useT();
+  const { colors } = useTheme();
+  const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [problem, setProblem] = useState<TKey | null>(null);
+  const [version, setVersion] = useState(0);
+
+  const send = async () => {
+    if (!api || !intakeId || state !== 'idle') return;
+    setState('sending');
+    setProblem(null);
+    try {
+      const reply = await sendChat(api, intakeId, ASK_DOCTOR_MESSAGE, 'en');
+      if (!reply.escalated) { setState('idle'); setProblem('connectDoctor.notListed'); return; }
+      setState('sent');
+      setVersion((v) => v + 1);
+    } catch (e) {
+      const error = careError(e);
+      setState('idle');
+      setProblem(error.kind === 'region' ? 'connectDoctor.areaNotAvailable' : careErrorKey(error));
+    }
+  };
+
+  return (
+    <View style={styles.stack}>
+      {urgent ? <AppText variant="h2" color={colors.danger} accessibilityRole="header">{t('urgent.title')}</AppText> : null}
+      <Button label={`${t('scene.callHelp')} · ${t('scene.callHelpSub')}`} icon="call-outline" onPress={() => { void Linking.openURL('tel:1122'); }} />
+      {urgent && api && intakeId && state !== 'sent' ? (
+        <Button variant="outline" label={state === 'sending' ? t('care.sending') : t('connectDoctor.send')} disabled={state === 'sending'} onPress={() => { void send(); }} />
+      ) : null}
+      {state === 'sent' ? <AppText variant="bodyStrong" color={colors.text} accessibilityRole="alert">{t('connectDoctor.sent')}</AppText> : null}
+      {problem ? <Card tone="gray"><AppText variant="body" accessibilityRole="alert">{t(problem)}</AppText></Card> : null}
+      <MyCareThread key={version} api={api} intakeId={intakeId} focused />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({ stack: { gap: 12 } });

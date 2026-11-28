@@ -3,6 +3,7 @@ import type { ChatQuestion } from '../src/chat/types';
 import { REGIONS } from '../src/regions/registry';
 import { ApiClient } from '../src/storage/apiClient';
 import { CONFIRM_RESPONSE, MATCH_RESPONSE, json } from './fixtures/careExamples';
+import { onlyEnabled } from './support/regions';
 
 const client = (fn: jest.Mock) => new ApiClient('https://demo.example', 'tok', fn as unknown as typeof fetch, false, 200);
 const q = (type: ChatQuestion['type'], free = true) => ({ id: 'fever', type, text: 't', options: [], allow_free_text: free, allow_skip: false, needs_body: false }) as unknown as ChatQuestion;
@@ -21,10 +22,12 @@ test('red-flag question without the red-flag flag: nothing is sent', async () =>
 });
 
 test('disabled region or disconnected: nothing is sent', async () => {
+  const restore = onlyEnabled('shoulder');
   const f = jest.fn(async () => json(MATCH_RESPONSE));
   expect(await proposeWriteIn(client(f), 'i', 'knee_left', q('basics'), 'no', 'en', on)).toBeNull();
   expect(await proposeWriteIn(null, 'i', 'shoulder_left', q('basics'), 'no', 'en', on)).toBeNull();
   expect(f).not.toHaveBeenCalled();
+  restore();
 });
 
 test('a match is only a proposal; the answer exists only after confirm succeeds (any enabled region)', async () => {

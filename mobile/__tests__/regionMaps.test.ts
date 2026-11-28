@@ -1,3 +1,4 @@
+import { onlyEnabled } from './support/regions';
 // Region maps and geometry for all 13 regions, both body models. Draft, awaiting clinician review.
 import { execFileSync } from 'child_process';
 import crypto from 'crypto';
@@ -133,6 +134,8 @@ describe.each(geometryKeys())('%s: geometry', (key) => {
     expect(structuresIn('typo_left', map.subRegions[0].id)).toEqual([]);
   });
 });
+
+onlyEnabled('shoulder'); // these cases check picking with every other region switched off
 
 describe('labels and sides (generic, fail closed)', () => {
   it.each(['en', 'ur', 'roman'] as const)('regionLabel names every region and sub-region in %s', (lang) => {

@@ -1,5 +1,5 @@
 {
   "label": "placeholder - draft from published sources, awaiting clinician review",
-  "note": "Feature flags shared by the apps. ASSISTANT_ENABLED must stay false in this phase: no assistant button, screen or placeholder is shown.",
-  "ASSISTANT_ENABLED": false
+  "note": "Feature flags shared by the apps. ASSISTANT_ENABLED shows the AI assistant on the screen after the result (only after the gate said SAFE; every reply is labelled AI-generated, not a diagnosis). false hides it.",
+  "ASSISTANT_ENABLED": true
 }

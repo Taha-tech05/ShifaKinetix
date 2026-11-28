@@ -9,12 +9,13 @@ import type { LiveOutcome } from '../../flow/live';
 import { SafeGuard } from '../../flow/SafeGuard';
 import { MOVEMENTS, localized } from '../../movement/movements';
 import { guidedMovementById, isStatic, movementsFor } from '../../movement/regionMovements';
-import { stillStage } from '../../movement/stillStage';
+import { areaStage, stillStage } from '../../movement/stillStage';
+import { expandStructureIds } from '../../narrowing/muscles';
 import type { GuidedMovement } from '../../movement/regionMovements';
-import { canPinpoint, elsewhereId, newPin, painZoneAnswer, pinAnswer, pinReduce, recordPainZones, pinVisuals, shouldAskPainZones, zoneForPick } from '../../movement/painZones';
+import { canPinpoint, elsewhereId, newPin, painZoneAnswer, pinAnswer, pinReduce, recordPainZones, locationFields, pinVisuals, shouldAskPainZones, zoneForPick } from '../../movement/painZones';
 import type { PainZoneAnswer, PinAction, PinState } from '../../movement/painZones';
 import type { PickResult } from '../../components/body3d/Body3D';
-import { jointsFor } from '../../regions/subregion';
+import { anchorFor } from '../../regions/subregion';
 import { buildMovementResult } from '../../movement/result';
 import type { Feel } from '../../movement/result';
 import { discriminatorQuestions } from '../../narrowing/bank';
@@ -91,7 +92,8 @@ function LiveScreenBody() {
   const side = sideOfRegion(selection?.regionId) ?? 'right'; // render-only default: a disabled region never gets here (SafeGuard)
   const steps = useMemo(() => liveSteps(mode ?? 'region'), [mode]);
   const total = totalSteps(mode ?? 'region');
-  const questions = useMemo(() => [...structureQuestions(), ...discriminatorQuestions()], [t]);
+  const questionRegion = selection ? regionKeyOf(selection.regionId) : LEGACY_FLOW_REGION;
+  const questions = useMemo(() => [...structureQuestions(undefined, questionRegion), ...discriminatorQuestions(undefined, questionRegion)], [t, questionRegion]);
   const reviewIndex = params.review ? stepIndexOf(mode ?? 'region', params.review) : -1;
   // continue where the patient left off (the answers are in the session), not from the start
   const [index, setIndex] = useState(() =>
@@ -149,7 +151,7 @@ function LiveScreenBody() {
   // When the patient pointed at a bone, the bone they pointed at stays highlighted (in the bone layer) until the questions end in a muscle result.
   const tappedBones = useMemo(() => {
     if (selection?.layer !== 'bone') return [];
-    const hit = selection.hitStructure && selection.hitStructure.kind === 'bone' ? structureIdOfMesh(selection.hitStructure.meshName) : null;
+    const hit = selection.hitStructure && selection.hitStructure.kind === 'bone' ? structureIdOfMesh(selection.hitStructure.meshName, regionKeyOf(selection.regionId) ?? LEGACY_FLOW_REGION) : null;
     if (mode === 'exact') return hit ? [hit] : [];
     return hit ? [hit] : structuresIn(selection.regionId, selection.subRegionId, 'bone').map((x) => x.id);
   }, [selection, mode]);
@@ -238,7 +240,7 @@ function LiveScreenBody() {
       saving.current = false;
     }
   };
-  const answerMovement = (feel: Feel, label: string) => save(() => submitMovementDurable(buildMovementResult(current.id, feel), label));
+  const answerMovement = (feel: Feel, label: string, location?: ReturnType<typeof locationFields>) => save(() => submitMovementDurable({ ...buildMovementResult(current.id, feel), ...location }, label));
   const skipMovement = () => void answerMovement({ kind: 'skip' }, 'skip');
   const toggle = (k: Key) => {
     if (k === 'unsure') return void answerMovement({ kind: 'unsure' }, 'unsure');
@@ -273,14 +275,14 @@ function LiveScreenBody() {
   // Only once there are enough answers for the narrowing to say anything (the same rule the strip used for its bands).
   const levels = useMemo(() => (!showBones && liveState?.bandsVisible ? Object.fromEntries(liveState.candidates.map((c) => [c.muscleId, c.band])) : undefined), [liveState, showBones]);
   const pinPickRef = useRef<(r: PickResult) => void>(() => undefined);
-  /** After "Where?": remember the zones (UI-side only), then save the SAME movement answer as without this step. */
+  /** After "Where?": the SAME movement answer as without this step, with where it hurt saved beside it. */
   const finishWithAnswer = (answer: PainZoneAnswer) => {
     if (whereSaved.current) return; // a second tap on Done saves nothing more
     whereSaved.current = true;
     const feelIds = pendingFeel ?? ['pain'];
     recordPainZones(current.id, answer);
     setPendingFeel(null);
-    void answerMovement(feelFromIds(feelIds), feelIds.join('+'));
+    void answerMovement(feelFromIds(feelIds), feelIds.join('+'), locationFields(regionKey ?? LEGACY_FLOW_REGION, answer));
   };
   const finishWhere = (ids: string[] | null) => finishWithAnswer(painZoneAnswer(ids));
   /** One step of the pointing: the pure state machine decides; when it finishes (Done, or "I cannot point to it" = unknown) the answer is saved. */
@@ -301,14 +303,25 @@ function LiveScreenBody() {
   // the stage is handed to the scene host only when its key changes, so the tap handler must not capture this render's state: it goes through a ref
   const onPinPick = useCallback((r: PickResult) => pinPickRef.current(r), []);
   const pinpoint = pinMode
-    ? { focus: { point: jointsFor(sex)[side], zoom: 2.2, yaw: 0 }, ...pinVisuals(current, side, pin, pinMode), onPick: onPinPick }
+    ? {
+        focus: isStatic(current) ? stillStage(current, side, sex, false).still!.focus : { point: anchorFor(LEGACY_FLOW_REGION, side, sex), zoom: 2.2, yaw: 0 },
+        ...pinVisuals(current, side, pin, pinMode),
+        onPick: onPinPick,
+      }
     : undefined;
+  // Only the shoulder has an animated rig. Every other region shows the still body: the movement's own structures while it is on,
+  // otherwise the structures of the possible muscles.
+  const otherRegion = regionKey && regionKey !== LEGACY_FLOW_REGION ? regionKey : null;
   useSceneStep({
     stepKey,
     mode: lieDown ? 'questions' : sceneMode,
     instruction: onMovement && phase === 'try' && !lieDown ? localized(current.instruction) : null,
     progress: { label: t('scene.phaseMove', { n, total }), value: n / total },
-    stage: isStatic(current) ? stillStage(current, side, sex, onMovement) : { movement: current, side, paused: !onMovement || lieDown, highlightIds, autoFocus: !onMovement, levels, labelIds: !onMovement ? highlightIds : undefined, pinpoint },
+    stage: otherRegion
+      ? onMovement && isStatic(current)
+        ? { side, paused: true, autoFocus: false, highlightIds: [], still: stillStage(current, side, sex, true).still, pinpoint }
+        : areaStage(otherRegion, side, sex, expandStructureIds(otherRegion, highlightIds, sideOfRegion(selection?.regionId)), step.id)
+      : { movement: current as Exclude<GuidedMovement, { kind: 'static' }>, side, paused: !onMovement || lieDown, highlightIds, autoFocus: !onMovement, levels, labelIds: !onMovement ? highlightIds : undefined, pinpoint },
   });
   // the animation has played once: show the answers (the sheet opens by itself unless the patient has moved it)
   const played = useScene((st) => st.playedNonce);

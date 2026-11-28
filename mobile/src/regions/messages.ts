@@ -1,8 +1,13 @@
 import { t } from '../i18n';
-import { REGIONS, enabledRegionKeys } from './registry';
+import { REGIONS, REGION_KEYS, enabledRegionKeys } from './registry';
 
-/** "This area is part of the full project. The demo covers the shoulder only." The covered regions come from the registry. */
+/**
+ * Shown for a tap that is not on a region. With every region on, it simply asks for a tap on the painful area. If a region is ever
+ * switched off, it says which areas the demo covers (the names come from the registry).
+ */
 export function outOfScopeMessage(): string {
-  const names = enabledRegionKeys().flatMap((k) => { const key = REGIONS[k].nameKey; return key ? [t(key)] : []; });
+  const enabled = enabledRegionKeys();
+  if (enabled.length === REGION_KEYS.length) return t('body.tapArea');
+  const names = enabled.flatMap((k) => { const key = REGIONS[k].nameKey; return key ? [t(key)] : []; });
   return t('body.outOfScope', { regions: names.join(', ') });
 }

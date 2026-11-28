@@ -1,3 +1,4 @@
+import { onlyEnabled } from './support/regions';
 import { applyLayer, layerVisible, selectFromRay } from '../src/regions/select';
 import { JOINTS, structureName, subRegionFromPoint } from '../src/regions/subregion';
 import type { PackPart } from '../src/screens/model3d/pick';
@@ -37,6 +38,8 @@ const fixture = () => [
   part('deep', DEEP, [J.x, J.y + 0.02, 0.0]),
   part('bone', BONE, [J.x, J.y + 0.02, -0.05]),
 ];
+
+onlyEnabled('shoulder'); // these cases check picking with every other region switched off
 
 describe('layers', () => {
   it('muscle shows soft tissue, bone shows bone, skin is never shown', () => {
