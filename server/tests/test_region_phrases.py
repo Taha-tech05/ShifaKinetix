@@ -1,4 +1,4 @@
-"""The drafted phrase lists for knee, ankle and lumbar (S10). Draft, awaiting clinician review.
+"""The drafted phrase lists for the 12 regions other than the shoulder (S10). Draft, awaiting clinician review.
 
 The draft file is not read by the server. These tests prove the lists are complete per question, well formed and isolated if they
 were loaded, and that today they are switched OFF. They do NOT
@@ -11,12 +11,12 @@ import sys
 import pytest
 
 from app import phrase_detector
-from app.gate import SHARED_DIR, bank_for
+from app.gate import BANKS, SHARED_DIR, bank_for
 
 sys.path.insert(0, str(SHARED_DIR.parent / "scripts"))
 import build_region_phrases as build
 
-REGIONS = ("knee", "ankle", "lumbar")
+REGIONS = tuple(r for r in BANKS if r != "shoulder")
 DRAFT = json.loads((SHARED_DIR / "red_flag_phrases_draft_s10.json").read_text(encoding="utf-8"))
 ENTRIES = DRAFT["entries"]
 EVERY_ENTRY = [*phrase_detector.ENTRIES, *ENTRIES]  # the live list plus the draft
@@ -24,7 +24,7 @@ EVERY_ENTRY = [*phrase_detector.ENTRIES, *ENTRIES]  # the live list plus the dra
 
 @pytest.fixture
 def switched_on(monkeypatch):
-    """Load the draft next to the live list and switch the three regions on, for one test only."""
+    """Load the draft next to the live list and switch every region on, for one test only."""
     monkeypatch.setattr(phrase_detector, "_PATTERNS", phrase_detector._compile(EVERY_ENTRY))
     monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset({"shoulder", *REGIONS}))
     phrase_detector._patterns_for.cache_clear()
@@ -38,6 +38,10 @@ def test_the_draft_is_not_loaded_and_does_not_switch_a_region_on(region):
     assert region not in phrase_detector.READY_REGIONS and not phrase_detector.supports(region)
     for entry in (e for e in ENTRIES if e["region"] == region):
         assert phrase_detector.detect(entry["phrases"][0], region) == []
+
+
+def test_the_draft_covers_every_region_other_than_the_shoulder():
+    assert {e["region"] for e in ENTRIES} == set(REGIONS) == set(build.PHRASES)
 
 
 def test_the_json_is_what_the_script_writes():
@@ -77,6 +81,11 @@ def test_a_regions_hits_come_only_from_its_own_list_or_the_universal_phrases(swi
 
 
 @pytest.mark.parametrize("region", REGIONS)
-@pytest.mark.parametrize("text", ["hello", "it hurts a little when I move", "thank you", "my hand went numb"])
-def test_ordinary_or_other_body_part_text_opens_nothing(switched_on, region, text):
+@pytest.mark.parametrize("text", ["hello", "it hurts a little when I move", "thank you"])
+def test_ordinary_text_opens_nothing(switched_on, region, text):
     assert phrase_detector.detect(text, region) == []
+
+
+@pytest.mark.parametrize("region", ["knee", "ankle", "lumbar"])  # none of these banks asks about a hand
+def test_another_body_part_opens_nothing(switched_on, region):
+    assert phrase_detector.detect("my hand went numb", region) == []
