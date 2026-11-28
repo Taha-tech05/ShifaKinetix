@@ -27,17 +27,9 @@ from app.session_gate import (
 )
 
 DEFAULT_REGION = "shoulder"  # the region of every intake that has none recorded
-SHOULDER_ONLY_MESSAGE = (
-    "This is not available for this body region yet. Please talk to a doctor about this area."
-)
 NO_PHRASE_LIST_MESSAGE = (
     "Writing in your own words is not available for this body region yet. Please use the answer buttons, or talk to a doctor about this area."
 )
-
-
-def shoulder_only(intake: dict[str, Any] | None) -> bool:
-    """True when the intake may use the chat, check-in and write-in endpoints: their question lists are the shoulder's."""
-    return intake is None or intake.get("region", DEFAULT_REGION) == DEFAULT_REGION
 
 SESSION_HOURS = 12
 #: A physiotherapist can sign in but has NO access to any intake or doctor route until the doctor and Zaid decide what that role may see.

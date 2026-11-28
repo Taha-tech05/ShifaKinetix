@@ -19,6 +19,7 @@ Safety rules, enforced here and by the loader:
   flag is worse than one extra safety check.
 """
 
+import functools
 import json
 import re
 import unicodedata
@@ -92,10 +93,41 @@ with open(SHARED_DIR / "red_flag_phrases.json", encoding="utf-8") as _f:
     ENTRIES: list[dict[str, Any]] = json.load(_f)["entries"]
 _PATTERNS = _compile(ENTRIES)
 
+#: Questions that mean the SAME thing in every bank: chest pain or pressure, and struggling to breathe. Their phrases name no body part, so they also serve
+#: every region whose bank asks that question as a yes/no hard stop with "yes" as the danger answer (checked in code, below). Every other phrase belongs to the
+#: region its entry names and is NEVER reused for another region ("my shoulder is dislocated" must not open a knee question). Tests pin both facts.
+UNIVERSAL_QUESTIONS = frozenset({"chest", "breathing"})
+
+#: Regions where typed text is switched on (chat, check-in and the write-in matcher). The universal phrases alone are NOT enough: they miss every other danger
+#: a patient may type (numbness, "cannot move my arms"), and the chest and abdomen banks do not even ask `chest`. Add a region here only when Zaid's phrase list
+#: for it is in shared/red_flag_phrases.json. A tap or a phrase file edit alone never switches a region on.
+READY_REGIONS = frozenset({"shoulder"})
+
+
+def _serves(entry: dict[str, Any], region: str) -> bool:
+    """Does this phrase entry apply to `region`: it is that region's own, or it is a universal question that region's bank also asks."""
+    home = entry.get("region", DEFAULT_REGION)
+    if home == region:
+        return True
+    if entry["questionId"] not in UNIVERSAL_QUESTIONS:
+        return False
+    bank, home_bank = bank_for(region), bank_for(home)
+    if bank is None or home_bank is None:
+        return False
+    mine, theirs = home_bank.by_id.get(entry["questionId"]), bank.by_id.get(entry["questionId"])
+    return bool(mine and theirs and mine["type"] == theirs["type"] and theirs["tier"] == "hardStop"
+                and entry["value"] in theirs.get("dangerAnswers", []))
+
+
+@functools.lru_cache(maxsize=64)
+def _patterns_for(region: str) -> tuple[tuple[dict[str, Any], str, re.Pattern[str]], ...]:
+    return tuple(item for item in _PATTERNS if _serves(item[0], region))
+
 
 def supports(region: Any) -> bool:
-    """True if this region has a phrase list. A region without one must keep the detector-based endpoints off."""
-    return isinstance(region, str) and any(entry.get("region", DEFAULT_REGION) == region for entry in ENTRIES)
+    """True if the detector-based endpoints may be on for this region: it is marked ready (READY_REGIONS) and has phrases.
+    Any other region keeps them off: typed text there could hide a danger nobody would catch."""
+    return isinstance(region, str) and region in READY_REGIONS and bool(_patterns_for(region))
 
 
 def detect(text: Any, region: str = DEFAULT_REGION) -> list[Hit]:
@@ -104,9 +136,7 @@ def detect(text: Any, region: str = DEFAULT_REGION) -> list[Hit]:
         return []
     norm = normalize(text[:MAX_TEXT])
     hits: dict[str, Hit] = {}
-    for entry, phrase, pattern in _PATTERNS:
-        if entry.get("region", DEFAULT_REGION) != region:
-            continue
+    for entry, phrase, pattern in _patterns_for(region) if supports(region) else ():
         if entry["questionId"] not in hits and pattern.search(norm):
             hits[entry["questionId"]] = Hit(entry["questionId"], entry["value"], entry["id"], entry["lang"], phrase)
     return list(hits.values())

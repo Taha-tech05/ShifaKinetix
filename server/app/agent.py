@@ -23,10 +23,16 @@ from langgraph.graph import END, StateGraph
 
 from app import llm as groq_llm
 from app.audit import AuditLog
-from app.gate import QUESTIONS
-from app.narrowing import MOVEMENTS, narrow, observed_movements
+from app.conditions import conditions_for
+from app.gate import bank_for
+from app.narrowing import SPECS, narrow, observed_movements
 from app.ranking import rank
-from app.report import REFERRAL, UNCLEAR, build_doctor_report, build_patient_report
+from app.report import (
+    build_doctor_report,
+    build_patient_report,
+    referral_for,
+    unclear_for,
+)
 from app.session_gate import evaluate_session_gate
 from app.writeup import LLM
 
@@ -42,6 +48,7 @@ PLANNER_SYSTEM = (
 
 class AgentState(TypedDict, total=False):
     thread_id: str
+    region: str  # the intake's region (registry key): its bank, its movements, its condition table. Absent means the shoulder.
     answers: list[dict[str, Any]]
     movements: list[dict[str, Any]]
     region_id: str | None
@@ -59,10 +66,15 @@ class AgentState(TypedDict, total=False):
 Picker = Callable[[AgentState, tuple[str, ...]], str]
 
 
+def _region(state: AgentState) -> str:
+    return state.get("region") or "shoulder"
+
+
 def _optional_questions_left(state: AgentState) -> list[str]:
-    """Optional context questions. Linked safety questions are asked by the gate when an answer opens them (contract v2)."""
+    """Optional context questions of the intake's own bank. Linked safety questions are asked by the gate when an answer opens them (contract v2)."""
+    bank = bank_for(_region(state))
     answered = {a["questionId"] for a in state["answers"]}
-    return [q["questionId"] for q in QUESTIONS if q["tier"] == "context" and q["questionId"] not in answered]
+    return [q["questionId"] for q in (bank.questions if bank else []) if q["tier"] == "context" and q["questionId"] not in answered]
 
 
 def _movements_blocked(state: AgentState) -> bool:
@@ -74,8 +86,9 @@ def _movements_blocked(state: AgentState) -> bool:
 def _movements_left(state: AgentState) -> list[str]:
     if _movements_blocked(state):
         return []
+    spec = SPECS.get(_region(state))  # a region with no narrowing content has no movements to ask
     done = {m["movementId"] for m in state["movements"]}
-    return [m for m in MOVEMENTS if m not in done]
+    return [m for m in (spec.movements if spec else ()) if m not in done]
 
 
 def allowed_tools(state: AgentState) -> tuple[str, ...]:
@@ -126,7 +139,7 @@ def build_agent(audit: AuditLog, pick_next: Picker | None = None, writer: LLM | 
     def gate_node(state: AgentState) -> dict[str, Any]:  # runs in code, always
         # Canonical rules plus focused follow-ups for live app signals and raw movement results
         # (docs/safety-integration.md). The server derives the signals from the movements itself.
-        gate = evaluate_session_gate(state["answers"], state["movements"], state.get("reviewed", ()))
+        gate = evaluate_session_gate(state["answers"], state["movements"], state.get("reviewed", ()), _region(state))
         audit.record(state["thread_id"], gate, state["answers"])
         return {"gate": gate, "trace": log(state, f"gate: {gate['verdict']}")}
 
@@ -138,6 +151,8 @@ def build_agent(audit: AuditLog, pick_next: Picker | None = None, writer: LLM | 
             return "safety_question"
         if state.get("pending") or state.get("report"):
             return "end"
+        if not allowed_tools(state):  # nothing left the planner may choose (a region with no movements and no questions): wait, never guess
+            return "end"
         return "planner"
 
     def escalate(state: AgentState) -> dict[str, Any]:
@@ -145,7 +160,7 @@ def build_agent(audit: AuditLog, pick_next: Picker | None = None, writer: LLM | 
             "narrowing": None,
             "ranking": None,
             "report": None,
-            "pending": {"action": "escalate", "message": REFERRAL},
+            "pending": {"action": "escalate", "message": referral_for(_region(state))},
             "trace": log(state, "escalate: referred to a doctor, no report built"),
         }
 
@@ -158,7 +173,7 @@ def build_agent(audit: AuditLog, pick_next: Picker | None = None, writer: LLM | 
         askable = [r for r in rules if not r["reason"].startswith("Uncertainty persists")]
         if not askable:
             unclear = [r["matchedAnswers"][0] for r in rules]
-            return {**cleared, "pending": {"action": "unclear", "questionIds": unclear, "message": UNCLEAR},
+            return {**cleared, "pending": {"action": "unclear", "questionIds": unclear, "message": unclear_for(_region(state))},
                     "trace": log(state, f"unclear: {', '.join(unclear)}")}
         rule = askable[0]
         question_id = rule["matchedAnswers"][0]
@@ -194,10 +209,12 @@ def build_agent(audit: AuditLog, pick_next: Picker | None = None, writer: LLM | 
                 "trace": log(state, f"ask_movement: {movement_id}")}
 
     def narrow_node(state: AgentState) -> dict[str, Any]:
-        return {"narrowing": narrow(state["movements"]), "trace": log(state, "narrow")}
+        return {"narrowing": narrow(state["movements"], _region(state)), "trace": log(state, "narrow")}
 
     def rank_node(state: AgentState) -> dict[str, Any]:
-        ranking = rank(state["answers"], state["movements"], state.get("region_id"))
+        # a region with no condition table has no differential: an empty ranking, never another region's
+        ranking = (rank(state["answers"], state["movements"], state.get("region_id"), _region(state))
+                   if conditions_for(_region(state)) is not None else [])
         return {"ranking": ranking, "trace": log(state, "rank")}
 
     def build_report(state: AgentState) -> dict[str, Any]:
@@ -243,6 +260,7 @@ def run_turn(
     region_id: str | None = None,
     message: str = "",
     reviewed: tuple[str, ...] | list[str] = (),
+    region: str = "shoulder",
 ) -> AgentState:
     """Run the agent on the complete saved state of one intake until it needs the patient or is done.
 
@@ -251,10 +269,12 @@ def run_turn(
     Malformed movement results are rejected here (ValueError or TypeError);
     malformed answers are left to the gate, which turns them into RED_FLAG.
     """
-    observed_movements(movements or [])
+    if region in SPECS:
+        observed_movements(movements or [], region)
     return agent.invoke(
         {
             "thread_id": thread_id,
+            "region": region,
             "answers": answers,
             "movements": movements or [],
             "region_id": region_id,

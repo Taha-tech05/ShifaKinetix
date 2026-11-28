@@ -58,6 +58,12 @@ BLOCK: dict[str, re.Pattern[str]] = {
 }
 
 FALLBACK = "We could not show this message. Please talk to a doctor about your shoulder."
+FALLBACK_GENERIC = "We could not show this message. Please talk to a doctor about this area."
+
+
+def fallback_for(region: str) -> str:
+    """The sentence shown instead of a blocked message: the shoulder's own wording, or one that names no body part."""
+    return FALLBACK if region == "shoulder" else FALLBACK_GENERIC
 
 
 def _words(terms: list[str]) -> str:

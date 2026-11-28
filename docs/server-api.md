@@ -557,8 +557,8 @@ Draft, awaiting clinician review. Agreed by Zaid, Taha and Saud in #51 (with #29
 - `contentVersion` must be the version of **that region's** bank (`knee-1`, `shoulder-3`, ...); otherwise `409 CONTENT_VERSION_MISMATCH`. The acknowledgement echoes it.
 - The server validates the answer (`answerValid`), the gate and the session gate with the **intake's** bank. The audit row's `rule_version` is that bank's version; `GET /intakes/{id}/audit` also returns `region`.
 - **Reports.** `GET /intakes/{id}/doctor-report` has `region`. For a non-shoulder region there is **no condition table yet**, so `downstream` is `no_condition_table`, `differential` is `[]` and there is no write-up or evidence; the doctor gets the gate result, the facts (that region's questions) and the movement narrowing for that region. The patient report uses a region-neutral referral sentence.
-- **Chat and check-in are shoulder only for now:** `POST /intakes/{id}/chat` and `POST /intakes/{id}/check-in` return `409 REGION_NOT_ENABLED` for another region (the agent, ranking and wording behind them are the shoulder's).
-- **The write-in matcher follows the phrase list:** `POST /answers/match` (and its confirm) read the question from the intake's **own** bank and the phrase list of **that region** (`region` on each entry of `shared/red_flag_phrases.json`; absent means the shoulder, and each entry is checked against its own region's bank). A region with no phrase list answers `409 REGION_NOT_ENABLED` and says so. Today only the shoulder has one, so nothing else is on; adding a region's entries is Zaid's content work and turns its write-in on without a code change.
+- **Chat and check-in are on for the shoulder only:** `POST /intakes/{id}/chat` and `POST /intakes/{id}/check-in` return `409 REGION_NOT_ENABLED` for another region. The server code behind them already reads the intake's own region (see "All regions on the server" below).
+- **The write-in matcher follows the same switch:** `POST /answers/match` (and its confirm) read the question from the intake's **own** bank and the phrases of **that region**. A region that is not switched on answers `409 REGION_NOT_ENABLED` and says so.
 - Accepting a region does **not** enable it for patients: the region flags in the app stay off until the doctor has reviewed each bank.
 
 ## Condition tables and the ranked differential, per region
@@ -656,3 +656,36 @@ route that needs a role, so a route added later is covered without anyone rememb
 
 **What this does not do.** It does not decide what a physiotherapist may see or do; it does not limit how many accounts one code can make (anyone with the code can
 register as many doctors as they like, so keep the code private and change it if it leaks); the lock is per process. No email verification.
+
+## All regions on the server
+
+Draft, awaiting clinician review. Demo only. Task S10. **Only the shoulder is switched on.** The server code for chat, check-in and the write-in matcher now reads
+everything from the intake's **own** region (`intakes.region`, set by the first sync event), but every other region still answers `409 REGION_NOT_ENABLED`. The
+shoulder behaves exactly as before.
+
+| Part | Before | Now (used once a region is switched on) |
+|---|---|---|
+| Chat agent: gate, optional questions, movements | shoulder | the intake's bank, its movements (`shared/narrowing_<region>.json`), its gate |
+| Chat agent: narrowing, ranking, report | shoulder | the region's narrowing; ranking from the region's condition table (an empty ranking when a region has none, never another region's) |
+| A question's wording in chat | shoulder bank | the intake's bank, word for word |
+| Check-in: questions to re-ask, answer validation, content version | shoulder | the intake's bank (a shoulder answer sent for a knee intake is `422`) |
+| Fixed patient sentences (referral, "unclear", "worse", the filter's fallback) | "...about your shoulder" | the shoulder keeps its wording; every other region says "this area" |
+
+**The switch** is `phrase_detector.READY_REGIONS`, today `{"shoulder"}`. A region is on only if it is in that set **and** has phrases. Adding phrases to
+`shared/red_flag_phrases.json` does not switch a region on by itself.
+
+**Why the others are off.** Only the shoulder has phrase lists for its region-specific danger questions. `chest` and `breathing` mean the same in every bank that
+asks them, and their phrases name no body part, so they can serve other regions (`phrase_detector.UNIVERSAL_QUESTIONS`). That is **not enough**: in a knee chat
+"my leg is numb" would not be caught, and the chest and abdomen banks do not ask `chest` at all, so "I have chest pain" in a chest chat would not be caught.
+The app still asks every fixed red-flag question, but a danger typed later in free text could be missed.
+
+**To switch a region on** (per region):
+1. Zaid adds its phrase lists (en, ur, roman) to `shared/red_flag_phrases.json`, each entry with `"region"` (the registry key); the loader checks it against that
+   region's own bank. For the chest and abdomen regions this must cover their own chest-pain questions.
+2. Zaid and Saud check the lists, then Saud adds the region to `READY_REGIONS`.
+
+Phrases of one region are never reused for another ("my shoulder is dislocated" must not open a knee question). A phrase hit never answers anything: it opens the
+fixed question of that region's bank (formats v3). `tests/test_all_regions.py` switches every region on to test the code behind the switch, and checks that by
+default only the shoulder is on.
+
+Also: `evidence.GENERIC` now lists every region name, so a region word alone never makes a reference sentence "about this condition".
