@@ -104,14 +104,16 @@ describe('narrowing input', () => {
 });
 
 describe('onSelect always returns a layer', () => {
-  it('the figure and list fallback return one, with no hit structure', () => {
+  it('the list fallback returns one, with no hit structure', () => {
     for (const layer of [undefined, 'muscle', 'bone'] as const) {
       const got: BodySelection[] = [];
       let tree!: ReturnType<typeof create>;
       act(() => {
         tree = create(<BodyPicker layer={layer} onSelect={(s) => got.push(s)} />);
       });
-      press(tree, 'Right shoulder');
+      press(tree, 'Right shoulder'); // opens the area
+      expect(got).toHaveLength(0);
+      press(tree, 'Right shoulder, front');
       expect(got).toHaveLength(1);
       expect(got[0].layer).toBe(layer ?? 'muscle');
       expect(got[0]).toMatchObject({ regionId: 'shoulder_right', subRegionId: 'front', hitStructure: null });

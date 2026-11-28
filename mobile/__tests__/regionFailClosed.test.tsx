@@ -17,12 +17,14 @@ import type { RegionKey } from '../src/regions/registry';
 import type { BodySelection } from '../src/regions/types';
 import { narrowingInputFrom, useSession } from '../src/store/session';
 import { lowRiskAnswers } from './support/safetyAnswers';
+import { onlyEnabled } from './support/regions';
 
 let mockSegments: string[] = ['report', 'confirm'];
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 const spot = (regionId: string): BodySelection => ({ regionId, subRegionId: 'front', point: { x: 0, y: 1, z: 0 }, layer: 'muscle', hitStructure: null });
 const idOf = (key: RegionKey) => (REGIONS[key].sided ? regionIdFor(key, 'left') : key);
+onlyEnabled('shoulder'); // the guard is tested with every other region switched off
 const DISABLED = REGION_KEYS.filter((k) => !REGIONS[k].enabled);
 /** Region ids that are not enabled: every disabled region plus ids the registry does not know. */
 const BLOCKED_IDS = [...DISABLED.map(idOf), 'typo_left', 'shoulder', 'neck_left', ''];

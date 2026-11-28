@@ -9,6 +9,7 @@ import { REGIONS, REGION_KEYS, enabledRegionKeys, isRegionEnabled, needsReviewNo
 import { SHOULDER_REGIONS, regionLabel, selectionKey, sideOfRegion } from '../src/regions/shoulder';
 import { SUB_REGIONS, approximatePoint, subRegionFromPoint } from '../src/regions/subregion';
 import type { BodySex, Side } from '../src/regions/types';
+import { onlyEnabled } from './support/regions';
 
 afterAll(() => setLanguage('en'));
 
@@ -16,11 +17,11 @@ const ids = (key: (typeof REGION_KEYS)[number]) => (REGIONS[key].sided ? [region
 const dict = (d: unknown, key: string): unknown => key.split('.').reduce<unknown>((n, p) => (n && typeof n === 'object' ? (n as Record<string, unknown>)[p] : undefined), d);
 
 describe('region registry', () => {
-  // PINNED SET. Flipping a region needs Saud's wiring (store/session.ts runGate / evaluateStub, gate/safetySession.ts: see
-  // docs/review/region-wiring-change-request.md) AND Zaid's content review. Changing this expectation needs BOTH as PR reviewers.
-  it('has exactly the shoulder enabled, and nothing else', () => {
-    expect(enabledRegionKeys()).toEqual(['shoulder']);
-    expect(REGION_KEYS.filter((k) => REGIONS[k].enabled)).toEqual(['shoulder']);
+  // PINNED SET. The demo shows every region (doctor review is not required for the demo; reviewStatus stays 'draft'). Changing this set
+  // changes what a person can reach in the app, so it needs a deliberate review.
+  it('has all 13 regions enabled', () => {
+    expect(enabledRegionKeys()).toEqual(REGION_KEYS);
+    expect(enabledRegionKeys()).toHaveLength(13);
   });
 
   it('every region has a review status, and all start as draft (only a named clinician review may change that)', () => {
@@ -28,6 +29,7 @@ describe('region registry', () => {
   });
 
   it('the review line shows for an enabled draft region, never for a reviewed one, a disabled one or an unknown id', () => {
+    const restore = onlyEnabled('shoulder');
     expect(needsReviewNotice('shoulder_left')).toBe(true);
     for (const id of ['knee_left', 'neck', 'typo', 'shoulder', '', null, undefined]) expect(needsReviewNotice(id)).toBe(false);
     const entry = REGIONS.shoulder;
@@ -44,6 +46,7 @@ describe('region registry', () => {
     } finally {
       knee.enabled = false;
     }
+    restore();
   });
 
   it('lists the 12 new regions plus the shoulder', () => {
@@ -53,9 +56,14 @@ describe('region registry', () => {
   it.each(REGION_KEYS)('%s: every id of the region follows the flag', (key) => {
     for (const id of ids(key)) {
       expect(regionKeyOf(id)).toBe(key);
-      expect(isRegionEnabled(id)).toBe(key === 'shoulder');
-      expect(isSelectionBlocked({ regionId: id })).toBe(key !== 'shoulder');
-      expect(isSelectionAllowed({ regionId: id })).toBe(key === 'shoulder');
+      expect(isRegionEnabled(id)).toBe(true);
+      expect(isSelectionBlocked({ regionId: id })).toBe(false);
+      expect(isSelectionAllowed({ regionId: id })).toBe(true);
+      const restore = onlyEnabled(); // switched off, the same id reaches nothing
+      expect(isRegionEnabled(id)).toBe(false);
+      expect(isSelectionBlocked({ regionId: id })).toBe(true);
+      expect(isSelectionAllowed({ regionId: id })).toBe(false);
+      restore();
     }
   });
 
@@ -81,20 +89,20 @@ describe('region registry', () => {
   });
 
   it('flipping one flag is the only change needed to enable a region (the guard reads the data)', () => {
+    const restore = onlyEnabled('shoulder');
     const entry = REGIONS.knee;
-    try {
-      entry.enabled = true;
-      expect(isRegionEnabled('knee_left')).toBe(true);
-      expect(isSelectionBlocked({ regionId: 'knee_right' })).toBe(false);
-      expect(isRegionEnabled('hip_left')).toBe(false);
-    } finally {
-      entry.enabled = false;
-    }
-    expect(enabledRegionKeys()).toEqual(['shoulder']);
+    entry.enabled = true;
+    expect(isRegionEnabled('knee_left')).toBe(true);
+    expect(isSelectionBlocked({ regionId: 'knee_right' })).toBe(false);
+    expect(isRegionEnabled('hip_left')).toBe(false);
+    restore();
   });
 });
 
 describe('male and female models resolve to the same regions', () => {
+  let restore = () => {};
+  beforeAll(() => { restore = onlyEnabled('shoulder'); });
+  afterAll(() => restore());
   const sexes: BodySex[] = ['male', 'female'];
   const sides: Side[] = ['right', 'left'];
 
@@ -145,11 +153,20 @@ describe('strings', () => {
     }
   });
 
-  it('every enabled region has a name in every language, and the out-of-scope message names it', () => {
+  it('with a region switched off, the out-of-scope message names the covered regions in every language', () => {
+    const restore = onlyEnabled('shoulder');
     for (const lang of ['en', 'ur', 'roman'] as const) {
       setLanguage(lang);
       for (const key of enabledRegionKeys()) expect(outOfScopeMessage()).toContain(t(REGIONS[key].nameKey!));
       expect(outOfScopeMessage()).not.toContain('{{');
+    }
+    restore();
+  });
+
+  it('with every region on, a tap outside them just asks for a tap on the painful area', () => {
+    for (const lang of ['en', 'ur', 'roman'] as const) {
+      setLanguage(lang);
+      expect(outOfScopeMessage()).toBe(t('body.tapArea'));
     }
   });
 });

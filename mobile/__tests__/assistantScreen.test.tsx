@@ -1,3 +1,4 @@
+import { onlyEnabled } from './support/regions';
 import { act, create } from 'react-test-renderer';
 import type { ReactTestInstance } from 'react-test-renderer';
 import { AssistantChat } from '../src/care/AssistantChat';
@@ -37,10 +38,12 @@ test('disconnected shows not-connected and makes no calls', async () => {
 });
 
 test('a region that is not enabled shows not-available and makes no calls', async () => {
+  const restore = onlyEnabled('shoulder');
   const f = route(CHAT_REPLY);
   await render(f, 'knee_left');
   expect(dump()).toContain('not available for this area yet');
   expect(f).not.toHaveBeenCalled();
+  restore();
 });
 
 test('a normal reply for a non-shoulder region once enabled (region-agnostic) shows the AI label', async () => {

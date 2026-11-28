@@ -9,11 +9,13 @@ import { REGION_KEYS, REGIONS, regionIdFor } from '../src/regions/registry';
 import { mapOf } from '../src/regions/maps';
 import { narrowingInputFrom, useSession } from '../src/store/session';
 import { lowRiskAnswers } from '../__tests__/support/safetyAnswers';
+import { onlyEnabled } from '../__tests__/support/regions';
 
 // Resumed intakes: a saved intake for a region that is not enabled can never resume into a SAFE or narrowing state.
 const { DatabaseSync } = createRequire(__filename)('node:sqlite') as typeof import('node:sqlite');
 let db: InstanceType<typeof DatabaseSync>;
 let store: IntakeStore;
+onlyEnabled('shoulder'); // resume is tested with every other region switched off
 const DISABLED = REGION_KEYS.filter((k) => !REGIONS[k].enabled).map((k) => (REGIONS[k].sided ? regionIdFor(k, 'right') : k));
 
 beforeEach(async () => {
