@@ -69,6 +69,56 @@ ADD = {
         "ur": ["بہت سوجن", "شدید سوجن", "بہت زیادہ سوجن", "بہت سوجا ہوا"],
     },
 }
+# Z-B (#91 found that the live shoulder list misses everyday wordings such as "my arm will not move"). Matching needs the same
+# words in the same order, so each common verb form is listed for the arm and the shoulder. A phrase only opens the fixed question.
+MORE: dict = {}
+
+
+def more(question_id, value, lang, phrases):
+    MORE.setdefault((question_id, value), {}).setdefault(lang, []).extend(phrases)
+
+
+for part in ("arm", "shoulder"):
+    more("unable", True, "en", [f"{part} {verb}" for verb in (
+        "will not move", "wont move", "does not move", "doesnt move", "is not moving", "isnt moving", "not moving at all",
+        "cannot move", "cant move", "will not lift", "wont lift", "is not lifting")])
+    more("unable", True, "en", [f"{start} {part}" for start in (
+        "cant move", "cannot move", "can not move", "cant lift", "cannot lift", "can not lift", "not able to move my", "not able to lift my",
+        "unable to move", "unable to lift")])
+    more("numb", True, "en", [f"{start} {part}" for start in (
+        "cannot feel my", "can not feel my", "no feeling in my", "no sensation in my", "cant feel anything in my", "cannot feel anything in my")]
+         + [f"{part} has gone to sleep", f"{part} went to sleep", f"{part} has no feeling"])
+    more("temperature", "cold", "en", [f"{part} {verb} cold" for verb in ("has gone", "has become", "has turned", "went", "turned", "feels", "is very", "is really", "is getting")])
+more("numb", True, "en", ["cannot feel my hand", "cannot feel my fingers", "no sensation in my hand", "cant feel anything in my hand",
+                          "cannot feel anything in my hand", "hand has gone to sleep"])
+more("temperature", "cold", "en", [f"hand {verb} cold" for verb in ("has gone", "has become", "has turned", "went", "turned", "feels", "is very", "is really", "is getting")]
+     + ["arm is freezing", "hand is freezing"])
+more("shape", True, "en", ["shoulder is out of place", "shoulder has come out", "shoulder came out", "shoulder is popped out", "shoulder has popped out",
+                           "dislocated my shoulder", "shoulder has dislocated", "shoulder is deformed", "shoulder has changed shape", "shoulder changed shape",
+                           "arm has changed shape", "arm looks deformed", "arm is bent the wrong way"])
+more("tingling", "persistent", "en", ["pins and needles will not go away", "pins and needles wont go away", "pins and needles do not go away",
+                                      "pins and needles dont go away", "pins and needles never go away", "tingling will not go away", "tingling wont stop",
+                                      "tingling will not stop", "always tingling", "tingling non stop"])
+for part in ("shoulder", "arm"):
+    more("swelling", "severe", "en", [f"{part} is {how} swollen" for how in ("really", "very", "badly", "hugely", "extremely")])
+more("swelling", "severe", "en", ["swollen badly", "swelling is very bad", "swelling is really bad", "swelling is huge", "massive swelling"])
+more("breathing", True, "en", ["cant get my breath", "cannot get my breath", "cant get enough air", "cannot get enough air", "cant take a breath",
+                               "cannot take a breath", "struggling for breath", "cannot catch my breath", "cannot breathe properly"])
+more("chest", True, "en", ["chest feels tight", "chest feels heavy", "chest is hurting", "chest is paining", "squeezing in my chest", "tightness in my chest",
+                           "tightness in the chest", "pressure in the chest"])
+more("unable", True, "roman", ["bazu nahi hil sakta", "bazu uthta nahi", "bazu nahi uthta", "bazu nahi chal raha", "haath nahi hilta", "haath nahi uth raha",
+                               "kandha nahi uthta", "kandha nahi hilta", "bazu hilta nahi"])
+more("unable", True, "ur", ["بازو نہیں ہلتا", "بازو ہل نہیں رہا", "بازو نہیں اٹھ رہا", "ہاتھ نہیں ہلتا", "ہاتھ نہیں اٹھ رہا", "کندھا نہیں ہلتا", "کندھا نہیں اٹھتا"])
+more("numb", True, "roman", ["bazu so gaya", "haath so gaya", "bazu mein kuch mehsoos nahi", "haath mein kuch mehsoos nahi"])
+more("numb", True, "ur", ["بازو سو گیا", "ہاتھ سو گیا", "کچھ محسوس نہیں ہوتا"])
+more("shape", True, "roman", ["kandha apni jagah se nikal gaya", "kandha utar gaya", "kandha apni jagah par nahi"])
+more("shape", True, "ur", ["کندھا اتر گیا", "کندھا اپنی جگہ سے نکل گیا", "کندھا اپنی جگہ پر نہیں"])
+more("temperature", "cold", "roman", ["bazu thanda ho gaya", "haath thanda ho gaya", "bazu thanda ho raha", "haath thanda ho raha"])
+more("temperature", "cold", "ur", ["بازو ٹھنڈا ہو گیا", "ہاتھ ٹھنڈا ہو گیا", "بازو ٹھنڈا ہو رہا", "ہاتھ ٹھنڈا ہو رہا"])
+for key, langs in MORE.items():
+    for lang, phrases in langs.items():
+        ADD.setdefault(key, {}).setdefault(lang, []).extend(phrases)
+
 SUFFIX = {"en": "en", "roman": "roman", "ur": "ur"}
 
 
