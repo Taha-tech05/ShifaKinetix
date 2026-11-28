@@ -100,7 +100,8 @@ def main() -> None:
         lines.append(f"  {json.dumps(key)}: {json.dumps(doc[key], ensure_ascii=False)},")
     lines.append('  "entries": [')
     for i, e in enumerate(entries):
-        head = ", ".join(f"{json.dumps(k)}: {json.dumps(e[k], ensure_ascii=False)}" for k in ("id", "questionId", "value", "lang"))
+        keys = [k for k in ("id", "region", "questionId", "value", "lang") if k in e]  # never drop another region's `region`
+        head = ", ".join(f"{json.dumps(k)}: {json.dumps(e[k], ensure_ascii=False)}" for k in keys)
         if "review" in e:
             head += f", \"review\": {json.dumps(e['review'])}"
         lines.append("    {")
