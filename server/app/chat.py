@@ -22,9 +22,9 @@ from sqlalchemy import Connection
 
 from app import phrase_detector, store, threads
 from app.agent import build_agent, run_turn
-from app.gate import QUESTIONS
-from app.report import REFERRAL, UNCLEAR
-from app.text_filter import safe_patient_text
+from app.gate import QUESTIONS, bank_for
+from app.report import REFERRAL, referral_for, unclear_for  # noqa: F401 - REFERRAL is still read as chat.REFERRAL
+from app.text_filter import fallback_for, safe_patient_text
 
 MAX_TEXT = phrase_detector.MAX_TEXT
 NOTICE = (
@@ -33,20 +33,26 @@ NOTICE = (
 )
 NOTED = "Thank you, I have noted that. Please continue in the app, and talk to a doctor if you are worried."
 NEXT_MOVEMENT = "Next, please try the guided movement shown in the app. Move only as far as comfortable. Stop if pain is sharp or severe."
-_WORDING = {q["questionId"]: q for q in QUESTIONS}
+_WORDING = {q["questionId"]: q for q in QUESTIONS}  # the shoulder bank (kept by this name); another region reads its own: _wording_for
 
 
-def _reply_text(state: dict[str, Any]) -> str:
+def _wording_for(region: str) -> dict[str, Any]:
+    """The question wording of the intake's own bank. A region with no bank has none (and never gets the shoulder's)."""
+    bank = bank_for(region)
+    return bank.by_id if bank else {}
+
+
+def _reply_text(state: dict[str, Any], region: str = "shoulder") -> str:
     """The patient-visible reply for what the agent says should happen next. Always fixed text."""
     pending = state.get("pending") or {}
     action = pending.get("action")
     if action == "ask_question":
-        question = _WORDING[pending["questionId"]]
+        question = _wording_for(region)[pending["questionId"]]
         return (question.get("clarification") if pending.get("clarification") else None) or question["wording"]
     if action == "ask_movement":
         return NEXT_MOVEMENT
     if action == "unclear":
-        return UNCLEAR
+        return unclear_for(region)
     if action == "show_report":
         patient = state["report"]["patient"]
         muscles = ", ".join(m.replace("_", " ") for m in patient["musclesThatMayBeInvolved"])
@@ -54,11 +60,11 @@ def _reply_text(state: dict[str, Any]) -> str:
     return NOTED
 
 
-def _patient_reply(state: dict[str, Any]) -> str:
+def _patient_reply(state: dict[str, Any], region: str = "shoulder") -> str:
     """What the patient reads. A question's own wording (and its clarification) comes verbatim from the question bank: fixed,
     reviewed content that the phone shows without any filter, so the chat shows it the same way. Everything else is filtered."""
-    text = _reply_text(state)
-    return text if (state.get("pending") or {}).get("action") == "ask_question" else safe_patient_text(text)
+    text = _reply_text(state, region)
+    return text if (state.get("pending") or {}).get("action") == "ask_question" else safe_patient_text(text, fallback_for(region))
 
 
 def _open_question(c: Connection, intake_id: str, state: dict[str, Any], opened: list[str]) -> None:
@@ -72,7 +78,7 @@ def _open_question(c: Connection, intake_id: str, state: dict[str, Any], opened:
 
 
 def _escalate(c: Connection, intake_id: str, thread: dict[str, Any], gate: dict[str, Any], message_id: int,
-              hits: list[phrase_detector.Hit]) -> str:
+              hits: list[phrase_detector.Hit], region: str = "shoulder") -> str:
     """Escalate once: mark the thread and make the AI draft for the doctor. History is never touched."""
     trigger = {"messageId": message_id, "detected": [h.question_id for h in hits]}
     reason = {"verdict": gate["verdict"], "level": gate.get("level"),
@@ -80,13 +86,14 @@ def _escalate(c: Connection, intake_id: str, thread: dict[str, Any], gate: dict[
     if threads.escalate(c, intake_id, reason):
         soap, reply = threads.build_soap(c, intake_id, threads.get_thread(c, intake_id))  # type: ignore[arg-type]
         threads.add_draft(c, intake_id, "ai", "draft", soap, reply)
-    return REFERRAL
+    return referral_for(region)
 
 
 def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text: str, lang: str | None = None) -> dict[str, Any]:
     thread = threads.ensure_thread(c, intake_id, patient_id)
     message_id = threads.add_message(c, intake_id, "patient", "message", text, {"lang": lang} if lang else {})
-    hits = phrase_detector.detect(text)
+    region = store.intake_region(c, intake_id)  # the intake's own region: its bank, its phrases, its movements, its wording
+    hits = phrase_detector.detect(text, region)
     written = store.record_detector_hits(c, intake_id, "chat", message_id, hits)  # recorded, never saved as an answer
 
     if thread["status"] != threads.OPEN:  # escalated: evidence and audit continue, new AI content does not
@@ -100,7 +107,7 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
     if answers is not None:
         try:
             agent = build_agent(store.DbAuditLog(c, "chat_message"))
-            state = run_turn(agent, intake_id, answers, movements, store.current_context(c, intake_id).get("regionId"),
+            state = run_turn(agent, intake_id, answers, movements, store.current_context(c, intake_id).get("regionId"), region=region,
                              message=text, reviewed=store.reviewed_followups(c, intake_id))
         except (ValueError, TypeError):
             state = None  # malformed movement results: fail closed below
@@ -112,11 +119,11 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
     if (state.get("pending") or {}).get("action") != "escalate" and gate["verdict"] != "RED_FLAG":
         _open_question(c, intake_id, state, written)
     if (state.get("pending") or {}).get("action") == "escalate":
-        reply = safe_patient_text(_escalate(c, intake_id, thread, gate, message_id, hits))
+        reply = safe_patient_text(_escalate(c, intake_id, thread, gate, message_id, hits, region), fallback_for(region))
         threads.add_message(c, intake_id, "assistant", "escalation", reply, {"gate": gate["verdict"]})
         return _result(threads.ESCALATED, reply, "escalation", gate, state.get("pending"), written)
 
-    reply = _patient_reply(state)
+    reply = _patient_reply(state, region)
     threads.add_message(c, intake_id, "assistant", "message", reply, {"gate": gate["verdict"]})
     return _result(threads.OPEN, reply, "message", gate, state.get("pending"), written)
 

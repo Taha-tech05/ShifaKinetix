@@ -22,7 +22,8 @@ PER_CONDITION = 2  # excerpts shown per condition
 TOP_CONDITIONS = 3  # only the first few ranked conditions get evidence
 MAX_EXCERPT_CHARS = 400
 # words too common to show that a sentence is about THIS condition (they name the region or the symptom, not the cause)
-GENERIC = frozenset({"shoulder", "pain", "related", "syndrome", "injury", "disorder", "disease"})
+GENERIC = frozenset({"shoulder", "knee", "ankle", "lumbar", "neck", "hip", "elbow", "wrist", "chest", "abdomen", "calf", "forearm", "head",
+                     "pain", "related", "syndrome", "injury", "disorder", "disease"})
 _SENTENCE = re.compile(r"(?<=[.!?])\s+")
 
 

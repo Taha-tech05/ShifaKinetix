@@ -557,8 +557,8 @@ Draft, awaiting clinician review. Agreed by Zaid, Taha and Saud in #51 (with #29
 - `contentVersion` must be the version of **that region's** bank (`knee-1`, `shoulder-3`, ...); otherwise `409 CONTENT_VERSION_MISMATCH`. The acknowledgement echoes it.
 - The server validates the answer (`answerValid`), the gate and the session gate with the **intake's** bank. The audit row's `rule_version` is that bank's version; `GET /intakes/{id}/audit` also returns `region`.
 - **Reports.** `GET /intakes/{id}/doctor-report` has `region`. For a non-shoulder region there is **no condition table yet**, so `downstream` is `no_condition_table`, `differential` is `[]` and there is no write-up or evidence; the doctor gets the gate result, the facts (that region's questions) and the movement narrowing for that region. The patient report uses a region-neutral referral sentence.
-- **Chat and check-in are shoulder only for now:** `POST /intakes/{id}/chat` and `POST /intakes/{id}/check-in` return `409 REGION_NOT_ENABLED` for another region (the agent, ranking and wording behind them are the shoulder's).
-- **The write-in matcher follows the phrase list:** `POST /answers/match` (and its confirm) read the question from the intake's **own** bank and the phrase list of **that region** (`region` on each entry of `shared/red_flag_phrases.json`; absent means the shoulder, and each entry is checked against its own region's bank). A region with no phrase list answers `409 REGION_NOT_ENABLED` and says so. Today only the shoulder has one, so nothing else is on; adding a region's entries is Zaid's content work and turns its write-in on without a code change.
+- **Chat and check-in work for every region** (see "All regions on the server" below): the agent, the question wording, the movements, the ranking and the fixed patient sentences are read from the intake's own region. They answer `409 REGION_NOT_ENABLED` only for a region whose bank has no phrase list at all (today none), because without one nothing would catch a danger typed in free text.
+- **The write-in matcher follows the phrase list:** `POST /answers/match` (and its confirm) read the question from the intake's **own** bank and the phrases that serve **that region** (its own entries, plus the universal chest and breathing phrases). A region with no phrases answers `409 REGION_NOT_ENABLED` and says so.
 - Accepting a region does **not** enable it for patients: the region flags in the app stay off until the doctor has reviewed each bank.
 
 ## Condition tables and the ranked differential, per region
@@ -622,3 +622,35 @@ Small additions for the phone's chat and thread screens. Nothing here changes wh
   `offset` is 0 or more; with neither, all threads come back as before. The reply adds `total` (all threads of that status).
   Each thread has `patientName`: the account display name, or `null` if the patient gave none. **Never the email.** The thread
   detail (`GET /doctor/threads/{id}`) has `thread.patientName` too. Doctor accounts only, like the rest of the list.
+
+## All regions on the server
+
+Draft, awaiting clinician review. Demo only. Until now chat, check-in and the write-in matcher answered `409 REGION_NOT_ENABLED` for every region but the shoulder,
+because the agent, the wording, the movements and the typed-danger phrases were all the shoulder's. Each is now read from the intake's **own** region
+(`intakes.region`, set by the first sync event). The shoulder behaves exactly as before (its own wording and phrases).
+
+| Part | Before | Now |
+|---|---|---|
+| Chat agent: gate, optional questions, movements | shoulder | the intake's bank, its movements (`shared/narrowing_<region>.json`), its gate |
+| Chat agent: narrowing, ranking, report | shoulder | the region's narrowing; ranking from the region's condition table (an empty ranking when a region has none, never another region's) |
+| A question's wording in chat | shoulder bank | the intake's bank, word for word |
+| Check-in: questions to re-ask, answer validation, content version | shoulder | the intake's bank (a shoulder answer sent for a knee intake is `422`) |
+| Fixed patient sentences (referral, "unclear", "worse", the filter's fallback) | "...about your shoulder" | the shoulder keeps its wording; every other region says "this area" |
+| Typed-danger phrases | shoulder only | see below |
+
+**Typed dangers are still caught.** The phrase detector had phrases only for the shoulder, so chat for another region would have missed a danger typed in free
+text. Two questions mean the **same thing in every bank**: `chest` (chest pain or pressure) and `breathing` (struggling to breathe): each is a yes/no hard stop
+with "yes" as the danger answer in every bank that asks it, and their phrases (English, Urdu, Roman Urdu) name no body part. `phrase_detector.UNIVERSAL_QUESTIONS`
+lists them, and their phrases serve every region whose bank asks that question the same way (checked in code). Tests pin both facts: the questions are identical in
+type, tier and danger answer in every bank, and no universal phrase names a body part.
+
+**Region-specific phrases are never reused.** "my shoulder is dislocated" (the `shape` question) belongs to the shoulder and must never open a knee question. Every
+other phrase serves only the region its entry names. A phrase hit still never answers anything: it opens the fixed question of that region's bank (formats v3).
+
+**What is NOT done, and is Zaid's content:** phrase lists for the region-specific questions of the other regions (numbness, a changed shape, swelling, tingling, a cold
+limb, in en, ur and roman). Until they exist, typed text in those regions is only caught for chest pain and breathing; the app still asks every fixed red-flag question.
+To add one, give an entry in `shared/red_flag_phrases.json` a `"region"` (the registry key); the loader checks it against that region's own bank. A region whose bank has
+no applicable phrase at all keeps chat, check-in and the matcher **off** (`409 REGION_NOT_ENABLED`): that is the safety rail, and a test simulates it.
+
+Also: `evidence.GENERIC` now lists every region name, so a region word alone never makes a reference sentence "about this condition".
+

@@ -150,16 +150,19 @@ def test_the_gate_run_is_audited_with_the_hold(api, safe):
 
 # ---------------------------------------------------------------- the detector reads each region's own list
 
-def test_only_the_shoulder_has_a_phrase_list_today():
-    assert phrase_detector.supports("shoulder")
-    assert not any(phrase_detector.supports(r) for r in ("knee", "lumbar", "ankle", "hip", "neck", "elbow", "wrist", "head", "nonsense"))
-    assert phrase_detector.supports(None) is False and phrase_detector.supports(["shoulder"]) is False
+def test_every_region_has_a_phrase_list_through_the_universal_questions_and_nothing_else_does():
+    assert all(phrase_detector.supports(region) for region in gate_module.BANKS)
+    assert not any(phrase_detector.supports(r) for r in ("nonsense", "", "Knee", "KNEE", "knee "))  # a region name is exact
+    assert phrase_detector.supports(None) is False and phrase_detector.supports(["shoulder"]) is False and phrase_detector.supports(3) is False
+    shape = next(e for e in phrase_detector.ENTRIES if e["questionId"] == "shape")  # a region-specific entry stays with its own region
+    assert phrase_detector._serves(shape, "shoulder") and not any(phrase_detector._serves(shape, r) for r in gate_module.BANKS if r != "shoulder")
 
 
-def test_a_region_without_a_list_finds_nothing_even_in_the_words_of_another_region():
-    assert phrase_detector.detect("I have chest pain", "shoulder")
-    assert phrase_detector.detect("I have chest pain", "knee") == []
-    assert phrase_detector.detect("I have chest pain", "not-a-region") == []
+def test_a_universal_phrase_serves_every_region_but_a_region_specific_one_never_leaves_its_region():
+    assert [h.question_id for h in phrase_detector.detect("I have chest pain", "shoulder")] == ["chest"]
+    assert [h.question_id for h in phrase_detector.detect("I have chest pain", "knee")] == ["chest"]  # chest pain means the same in every bank
+    assert phrase_detector.detect("my shoulder is dislocated", "knee") == []  # but a shoulder phrase is not a knee phrase
+    assert phrase_detector.detect("I have chest pain", "not-a-region") == []  # and an unregistered region is never read as another one
 
 
 def entry(region, question_id, value=True, entry_id="t1"):
@@ -183,12 +186,14 @@ def test_entries_without_a_region_are_shoulder_entries():
     assert all(e.get("region", "shoulder") == "shoulder" for e in data["entries"])
 
 
-def test_the_write_in_stays_off_for_a_region_without_a_list(api, patient):
+def test_the_write_in_works_for_another_region_and_stays_off_only_when_that_region_has_no_phrases(api, patient, monkeypatch):
     first = gate_module.bank_for("knee").questions[0]
     event = {"idempotencyKey": "k1", "intakeId": "knee-intake", "contentVersion": gate_module.BANKS["knee"].content_version, "region": "knee",
              "answer": {"questionId": first["questionId"], "type": first["type"], "value": None, "state": "unknown"}}
     assert api.post("/sync/answers", json=event, headers=patient).status_code == 200
-    reply = api.post("/answers/match", json={"intake_id": "knee-intake", "question_id": first["questionId"],
-                                             "text": "no", "lang": "en"}, headers=patient)
+    body = {"intake_id": "knee-intake", "question_id": first["questionId"], "text": "no", "lang": "en"}
+    assert api.post("/answers/match", json=body, headers=patient).status_code == 200  # the knee has phrases (the universal ones)
+    monkeypatch.setattr(phrase_detector, "supports", lambda region: False)  # a region that would have none
+    reply = api.post("/answers/match", json=body, headers=patient)
     assert reply.status_code == 409 and reply.json()["detail"]["code"] == "REGION_NOT_ENABLED"
     assert store.NO_PHRASE_LIST_MESSAGE in reply.text

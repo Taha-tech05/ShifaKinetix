@@ -23,6 +23,19 @@ UNCLEAR = (
     "Some safety answers are still unclear, so we cannot continue to the movements. "
     "You can review your answers, or talk to a doctor about your shoulder."
 )
+UNCLEAR_GENERIC = (
+    "Some safety answers are still unclear, so we cannot continue to the movements. "
+    "You can review your answers, or talk to a doctor about this area."
+)
+
+
+def referral_for(region: str) -> str:
+    """The fixed referral sentence. The shoulder keeps its own wording; every other region gets one that names no body part."""
+    return REFERRAL if region == "shoulder" else REFERRAL_GENERIC
+
+
+def unclear_for(region: str) -> str:
+    return UNCLEAR if region == "shoulder" else UNCLEAR_GENERIC
 
 
 def build_patient_report(narrowing: dict[str, Any]) -> dict[str, Any]:

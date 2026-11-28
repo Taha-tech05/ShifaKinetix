@@ -15,8 +15,8 @@ from typing import Any
 from fastapi import Body, Depends, FastAPI
 from sqlalchemy import Engine
 
-from app import chat, store, threads
-from app.gate import CONTENT_VERSION
+from app import chat, phrase_detector, store, threads
+from app.gate import CONTENT_VERSION, bank_for
 
 
 def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Callable, current_user: Callable,
@@ -60,8 +60,9 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 store.create_intake(c, intake_id, user["id"], CONTENT_VERSION)
             elif intake["patient_id"] != user["id"]:
                 raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
-            if not store.shoulder_only(intake):  # the phrase lists and the agent's questions are the shoulder's
-                raise error(409, "REGION_NOT_ENABLED", store.SHOULDER_ONLY_MESSAGE)
+            region = intake["region"] if intake else store.DEFAULT_REGION
+            if bank_for(region) is None or not phrase_detector.supports(region):  # no bank, or nothing to catch a typed danger: stay off
+                raise error(409, "REGION_NOT_ENABLED", store.NO_PHRASE_LIST_MESSAGE)
             return chat.handle_patient_message(c, intake_id, user["id"], text, lang)
 
     @app.get("/intakes/{intake_id}/chat")
