@@ -1,0 +1,1011 @@
+{
+  "schemaVersion": 1,
+  "label": "draft, awaiting clinician review",
+  "note": "Merge cases for the shared universal block. Both evaluators (server/app/gate.py merge_universal and mobile/src/gate/evaluate.ts mergeUniversal) are tested against this file, so the two merges cannot drift. Synthetic data, not clinical.",
+  "universal": {
+    "questions": [
+      {
+        "questionId": "u1",
+        "type": "yesno",
+        "tier": "hardStop",
+        "wording": "universal one",
+        "required": true,
+        "source": "s",
+        "label": "L",
+        "dangerAnswers": [
+          true
+        ]
+      },
+      {
+        "questionId": "u2",
+        "type": "yesno",
+        "tier": "hardStop",
+        "wording": "universal two",
+        "required": true,
+        "source": "s",
+        "label": "L",
+        "dangerAnswers": [
+          true
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "E_u1",
+        "description": "rule one",
+        "all": [
+          {
+            "questionId": "u1",
+            "equals": true
+          }
+        ],
+        "level": "EMERGENCY",
+        "source": "s",
+        "label": "L"
+      },
+      {
+        "ruleId": "E_u2",
+        "description": "rule two",
+        "all": [
+          {
+            "questionId": "u2",
+            "equals": true
+          }
+        ],
+        "level": "EMERGENCY",
+        "source": "s",
+        "label": "L"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "no includes leaves the bank as it is",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "questions": [
+          [
+            "own1",
+            "own"
+          ]
+        ],
+        "rules": [
+          [
+            "H_own1",
+            "own rule"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "includes null leaves the bank as it is",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": null
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "questions": [
+          [
+            "own1",
+            "own"
+          ]
+        ],
+        "rules": [
+          [
+            "H_own1",
+            "own rule"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "includes universal puts both questions and rules first",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "questions": [
+          [
+            "u1",
+            "universal one"
+          ],
+          [
+            "u2",
+            "universal two"
+          ],
+          [
+            "own1",
+            "own"
+          ]
+        ],
+        "rules": [
+          [
+            "E_u1",
+            "rule one"
+          ],
+          [
+            "E_u2",
+            "rule two"
+          ],
+          [
+            "H_own1",
+            "own rule"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "one id only",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal:u2"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "questions": [
+          [
+            "u2",
+            "universal two"
+          ],
+          [
+            "own1",
+            "own"
+          ]
+        ],
+        "rules": [
+          [
+            "E_u2",
+            "rule two"
+          ],
+          [
+            "H_own1",
+            "own rule"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ids keep the shared order whatever order they are listed",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal:u2,u1"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "questions": [
+          [
+            "u1",
+            "universal one"
+          ],
+          [
+            "u2",
+            "universal two"
+          ],
+          [
+            "own1",
+            "own"
+          ]
+        ],
+        "rules": [
+          [
+            "E_u1",
+            "rule one"
+          ],
+          [
+            "E_u2",
+            "rule two"
+          ],
+          [
+            "H_own1",
+            "own rule"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "a region may reword a universal question and its rule",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal"
+        ],
+        "universalText": {
+          "u1": {
+            "wording": "region wording",
+            "clarification": "c"
+          }
+        }
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ],
+        "universalRuleText": {
+          "E_u1": {
+            "description": "region reason"
+          }
+        }
+      },
+      "expect": {
+        "questions": [
+          [
+            "u1",
+            "region wording"
+          ],
+          [
+            "u2",
+            "universal two"
+          ],
+          [
+            "own1",
+            "own"
+          ]
+        ],
+        "rules": [
+          [
+            "E_u1",
+            "region reason"
+          ],
+          [
+            "E_u2",
+            "rule two"
+          ],
+          [
+            "H_own1",
+            "own rule"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "an unknown include fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "other"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "an empty include list fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": []
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "includes that is not a list fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": "universal"
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "an id the block does not have fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal:nope"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "a safety field cannot be overridden",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal"
+        ],
+        "universalText": {
+          "u1": {
+            "tier": "weighted"
+          }
+        }
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "dangerAnswers cannot be overridden",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal"
+        ],
+        "universalText": {
+          "u1": {
+            "dangerAnswers": []
+          }
+        }
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "a text override for a question that is not included fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal:u1"
+        ],
+        "universalText": {
+          "u2": {
+            "wording": "x"
+          }
+        }
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "a rule override may not change the level",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ],
+        "universalRuleText": {
+          "E_u1": {
+            "level": "URGENT"
+          }
+        }
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "a rule override for a rule that is not included fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal:u1"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ],
+        "universalRuleText": {
+          "E_u2": {
+            "description": "x"
+          }
+        }
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "a universal question listed again in the bank fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "u1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "a universal rule listed again in the bank fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "E_u1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    }
+  ]
+}
