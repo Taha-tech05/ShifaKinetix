@@ -422,7 +422,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### S6. The shared universal-questions block in both evaluators
 
-- **Status: PR to be linked** (written by Zaid; frozen core, needs Saud's approval). Both evaluators merge the shared block (`shared/questions_universal.json`, `shared/gate_rules_universal.json`) for a bank that lists `includes`; text-only overrides; anything unclear fails closed. Both merges are tested against `shared/universal_merge_cases.json`. No bank includes the block yet, so no output changes. It no longer waits on the doctor (Z2 package and the provisional D4 flags are in). Next: Z7, one region at a time.
+- **Status: PR #93 open** (written by Zaid; frozen core, needs Saud's approval). Both evaluators merge the shared block (`shared/questions_universal.json`, `shared/gate_rules_universal.json`) for a bank that lists `includes`; text-only overrides; anything unclear fails closed. Both merges are tested against `shared/universal_merge_cases.json`. No bank includes the block yet, so no output changes. It no longer waits on the doctor (Z2 package and the provisional D4 flags are in). Next: Z7, one region at a time.
 
 - **Priority:** CAN SLIP. **Blocked by:** Z1, and Z2 (the doctor sets the flags and levels). **Unblocks:** Z7.
 - **What.** A bank may list `"includes": ["universal"]`; both loaders merge `shared/questions_universal.json` and `shared/gate_rules_universal.json` when the bank loads, so the
