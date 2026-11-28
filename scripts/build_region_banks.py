@@ -10,7 +10,11 @@ doctor to confirm": no medical source gives them. Run from the repo root:  pytho
 """
 
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from region_bank_text_more import EN_OVERRIDE, TEXT_MORE  # noqa: E402
 
 SHARED = Path(__file__).resolve().parents[1] / "shared"
 LABEL = "draft, awaiting clinician review"
@@ -99,19 +103,38 @@ LEG = {"TINGLE": ("Do you feel tingling in your leg or foot?", "کیا آپ کو
                 "Kya taang ya paon ka koi hissa sunn mehsoos hota hai?")}
 
 
-def joint_questions(en, ur_nom, rom_nom, ur_gen, rom_gen):
-    """Questions that read the same for a joint: en = 'knee'; ur_nom 'گھٹنا'; ur_gen 'گھٹنے'."""
+def joint_questions(en, ur_nom, rom_nom, ur_gen, rom_gen, fem=False):
+    """Questions that read the same for a joint: en = 'knee'; ur_nom 'گھٹنا'; ur_gen 'گھٹنے' (the form before 'کے'). fem for a feminine noun."""
+    atak, jawab = ("اٹک جاتی ہے", "جواب دے دیتی ہے") if fem else ("اٹک جاتا ہے", "جواب دے دیتا ہے")
+    r_atak, r_jawab = ("atak jati hai", "jawab de deti hai") if fem else ("atak jata hai", "jawab de deta hai")
     return {
         "BONE_POINT": (f"Is there one small spot on a bone around your {en} that is very sore when you press it?",
-                       f"کیا {ur_gen} آس پاس ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
-                       f"Kya {rom_gen} aas paas haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"),
-        "CATCH": (f"Does your {en} catch when you move it?", f"کیا حرکت کرنے پر {ur_nom} اٹک جاتا ہے؟",
-                  f"Kya harkat karne par {rom_nom} atak jata hai?"),
-        "GIVEWAY": (f"Does your {en} feel like it gives way?", f"کیا ایسا لگتا ہے کہ {ur_nom} جواب دے دیتا ہے؟",
-                    f"Kya aisa lagta hai ke {rom_nom} jawab de deta hai?"),
+                       f"کیا {ur_gen} کے آس پاس ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+                       f"Kya {rom_gen} ke aas paas haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"),
+        "CATCH": (f"Does your {en} catch when you move it?", f"کیا حرکت کرنے پر {ur_nom} {atak}؟",
+                  f"Kya harkat karne par {rom_nom} {r_atak}?"),
+        "GIVEWAY": (f"Does your {en} feel like it gives way?", f"کیا ایسا لگتا ہے کہ {ur_nom} {jawab}؟",
+                    f"Kya aisa lagta hai ke {rom_nom} {r_jawab}?"),
         "CLICK": (f"Does your {en} click when you move it?", f"کیا حرکت کرنے پر {ur_gen} سے کلک کی آواز آتی ہے؟",
                   f"Kya harkat karne par {rom_gen} se click ki awaz aati hai?"),
     }
+
+
+ARM = {"TINGLE": ("Do you feel tingling in your arm or hand?", "کیا آپ کو بازو یا ہاتھ میں جھنجھناہٹ محسوس ہوتی ہے؟",
+                  "Kya aapko bazu ya hath mein jhunjhunahat mehsoos hoti hai?"),
+       "NUMB": ("Does any part of your arm or hand feel numb?", "کیا بازو یا ہاتھ کا کوئی حصہ سن محسوس ہوتا ہے؟",
+                "Kya bazu ya hath ka koi hissa sunn mehsoos hota hai?")}
+FACE = {"TINGLE": ("Do you feel tingling in your face or jaw?", "کیا آپ کو چہرے یا جبڑے میں جھنجھناہٹ محسوس ہوتی ہے؟",
+                   "Kya aapko chehre ya jabre mein jhunjhunahat mehsoos hoti hai?"),
+        "NUMB": ("Does any part of your face or jaw feel numb?", "کیا چہرے یا جبڑے کا کوئی حصہ سن محسوس ہوتا ہے؟",
+                 "Kya chehre ya jabre ka koi hissa sunn mehsoos hota hai?")}
+LEG_GIVE = ("Does your leg feel like it gives way?", "کیا ایسا لگتا ہے کہ ٹانگ جواب دے دیتی ہے؟", "Kya aisa lagta hai ke taang jawab de deti hai?")
+
+
+def bone(en, ur, roman):
+    return (f"Is there one small spot on {en} that is very sore when you press it?",
+            f"کیا {ur} پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            f"Kya {roman} par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?")
 
 
 def structure_plan(region):
@@ -122,6 +145,37 @@ def structure_plan(region):
         give = ("Does your leg feel like it gives way?", "کیا ایسا لگتا ہے کہ ٹانگ جواب دے دیتی ہے؟",
                 "Kya aisa lagta hai ke taang jawab de deti hai?")
         return [("BONE_POINT", spine), ("NIGHT", NIGHT), ("TINGLE", LEG["TINGLE"]), ("NUMB", LEG["NUMB"]), ("GIVEWAY", give)]
+    if region == "neck":
+        return [("NIGHT", NIGHT), ("TINGLE", ARM["TINGLE"]), ("NUMB", ARM["NUMB"])]
+    if region == "hip":
+        j = joint_questions("hip", "کولہا", "koolha", "کولہے", "koolhe")
+        return [("BONE_POINT", bone("the bony part of your hip", "کولہے کی ہڈی", "koolhe ki haddi")), ("NIGHT", NIGHT),
+                ("TINGLE", LEG["TINGLE"]), ("NUMB", LEG["NUMB"]), ("CATCH", j["CATCH"]), ("GIVEWAY", j["GIVEWAY"]), ("CLICK", j["CLICK"])]
+    if region in ("elbow", "wrist"):
+        ur, rom = ("کہنی", "kohni") if region == "elbow" else ("کلائی", "kalai")
+        j = joint_questions(region, ur, rom, ur, rom, fem=True)
+        return [("BONE_POINT", j["BONE_POINT"]), ("NIGHT", NIGHT), ("TINGLE", ARM["TINGLE"]), ("NUMB", ARM["NUMB"]),
+                ("CATCH", j["CATCH"]), ("CLICK", j["CLICK"])]
+    if region == "calf":
+        return [("BONE_POINT", bone("the bone of your shin", "پنڈلی کی ہڈی", "pindli ki haddi")), ("NIGHT", NIGHT),
+                ("TINGLE", LEG["TINGLE"]), ("NUMB", LEG["NUMB"]), ("GIVEWAY", LEG_GIVE)]
+    if region == "forearm":
+        return [("BONE_POINT", bone("a bone of your forearm", "بازو کی ہڈی", "bazu ki haddi")), ("NIGHT", NIGHT),
+                ("TINGLE", ARM["TINGLE"]), ("NUMB", ARM["NUMB"])]
+    if region == "chest":
+        click = ("Do you hear or feel clicking or popping at the front of your chest, near the breastbone?",
+                 "کیا آپ کو سینے کے سامنے، سینے کی ہڈی کے قریب، کلک یا پاپ کی آواز آتی یا محسوس ہوتی ہے؟",
+                 "Kya aapko seene ke samne, seene ki haddi ke qareeb, click ya pop ki awaz aati ya mehsoos hoti hai?")
+        return [("BONE_POINT", bone("a rib", "کسی پسلی", "kisi pasli")), ("NIGHT", NIGHT), ("CLICK", click)]
+    if region == "abdomen":
+        return [("BONE_POINT", bone("the lower edge of your ribs", "پسلیوں کے نچلے کنارے", "pasliyon ke nichle kinare")), ("NIGHT", NIGHT)]
+    if region == "head":
+        catch = ("Does your jaw catch when you open or close your mouth?", "کیا منہ کھولنے یا بند کرنے پر جبڑا اٹک جاتا ہے؟",
+                 "Kya munh kholne ya band karne par jabra atak jata hai?")
+        click = ("Does your jaw click when you open or close your mouth?", "کیا منہ کھولنے یا بند کرنے پر جبڑے سے کلک کی آواز آتی ہے؟",
+                 "Kya munh kholne ya band karne par jabre se click ki awaz aati hai?")
+        return [("BONE_POINT", bone("your jaw joint, just in front of your ear,", "کان کے بالکل آگے جبڑے کے جوڑ", "kaan ke bilkul aage jabre ke jod")),
+                ("NIGHT", NIGHT), ("CATCH", catch), ("CLICK", click), ("TINGLE", FACE["TINGLE"]), ("NUMB", FACE["NUMB"])]
     j = (joint_questions("knee", "گھٹنا", "ghutna", "گھٹنے", "ghutne") if region == "knee"
          else joint_questions("ankle", "ٹخنا", "takhna", "ٹخنے", "takhne"))
     return [("BONE_POINT", j["BONE_POINT"]), ("NIGHT", NIGHT), ("TINGLE", LEG["TINGLE"]), ("NUMB", LEG["NUMB"]),
@@ -142,23 +196,41 @@ def dump(path, doc):
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+REGIONS = ["knee", "ankle", "lumbar", "neck", "hip", "elbow", "wrist", "chest", "abdomen", "calf", "forearm", "head"]
+#: Hard rule: no self-performed movements for these four, so their bank questions ask what the patient has noticed.
+NO_SELF_TESTS = {"neck", "chest", "abdomen", "head"}
+NO_SELF_TEST_NOTE = (" Hard rule for this region: the bank never asks the patient to perform a movement. Questions that told the patient to do "
+                     "something in the region file are asked as what the patient has noticed in daily life; the original wording is kept in "
+                     "`sourceWording`.")
+
+
 def main():
-    for region in ("knee", "ankle", "lumbar"):
+    for region in REGIONS:
         spec = json.loads((SHARED / f"narrowing_{region}.json").read_text(encoding="utf-8"))
         questions = []
         for q in spec["questions"]:
-            ur, roman = TEXT[q["questionId"]]
+            qid = q["questionId"]
+            extra = {}
+            if qid in EN_OVERRIDE:
+                en, ur, roman = EN_OVERRIDE[qid]
+                extra["sourceWording"] = q["text"]["en"]
+            else:
+                en = q["text"]["en"]
+                ur, roman = TEXT.get(qid) or TEXT_MORE[qid]
             kind = "location" if q["basis"].startswith("location") else "action"
             questions.append({
-                "questionId": q["questionId"], "order": q["order"], "type": q["type"],
-                "text": {"en": q["text"]["en"], "ur": ur, "roman": roman},
-                "supports": q["supports"], "why": WHY[kind],
+                "questionId": qid, "order": q["order"], "type": q["type"],
+                "text": {"en": en, "ur": ur, "roman": roman},
+                "supports": q["supports"], "why": WHY[kind], **extra,
                 "source": q["source"], "label": LABEL,
             })
+        note = NARROW_NOTE.replace("{region}", region) + (NO_SELF_TEST_NOTE if region in NO_SELF_TESTS else "")
+        result = ("Questions are the ones already in the region file; none was added or split."
+                  + (" Wording changed for the questions that carry `sourceWording`, so no patient is asked to move."
+                     if region in NO_SELF_TESTS else " English text is unchanged."))
         dump(SHARED / f"narrowing_bank_{region}.json", {
-            "label": LABEL, "region": region, "note": NARROW_NOTE.replace("{region}", region),
-            "audit": {"checked": f"shared/narrowing_{region}.json", "doubleBarrelled": [],
-                      "result": "Questions are the ones already in the region file; no question was added, split or reworded in English."},
+            "label": LABEL, "region": region, "note": note,
+            "audit": {"checked": f"shared/narrowing_{region}.json", "doubleBarrelled": [], "result": result},
             "questions": questions})
 
         st = []
@@ -169,6 +241,8 @@ def main():
         cats = dict(CATEGORIES)
         if region == "lumbar":
             cats["NERVE_NECK"] = LUMBAR_NERVE
+        if region == "neck":
+            cats["NERVE_NECK"] = {"en": "Nerve or neck", "ur": "عصب یا گردن", "roman": "Asab ya gardan"}
         dump(SHARED / f"structure_type_bank_{region}.json", {
             "label": LABEL, "region": region,
             "note": ("Fixed questions for the structure-type step, one idea each, one structured answer each {questionId, type, value, "

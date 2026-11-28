@@ -1,0 +1,202 @@
+{
+  "label": "draft, awaiting clinician review",
+  "region": "abdomen",
+  "note": "One idea per question; each stores one structured answer {questionId, type, value, state}. 'Not sure' and 'Skip' are state unknown and never count as 'no'. 'supports' lists the muscles for which a 'yes' is a matching criterion and a 'no' is a non-matching one. English text, supports and source are copied from shared/narrowing_abdomen.json. Urdu and Roman Urdu are machine-written and need a native speaker's review. Hard rule for this region: the bank never asks the patient to perform a movement. Questions that told the patient to do something in the region file are asked as what the patient has noticed in daily life; the original wording is kept in `sourceWording`.",
+  "audit": {
+    "checked": "shared/narrowing_abdomen.json",
+    "doubleBarrelled": [],
+    "result": "Questions are the ones already in the region file; none was added or split. Wording changed for the questions that carry `sourceWording`, so no patient is asked to move."
+  },
+  "questions": [
+    {
+      "questionId": "Q_AB_CENTRE",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly in the middle of the front of your tummy, either side of the belly button?",
+        "ur": "کیا درد زیادہ تر پیٹ کے سامنے کے درمیان، ناف کے دونوں طرف ہے؟",
+        "roman": "Kya dard zyada tar pait ke samne ke darmiyan, naaf ke dono taraf hai?"
+      },
+      "supports": [
+        "rectus_abdominis"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AB_SIDE",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the side of your waist?",
+        "ur": "کیا درد زیادہ تر کمر کے کنارے، کولہے کے اوپر ہے؟",
+        "roman": "Kya dard zyada tar kamar ke kinare, koolhe ke upar hai?"
+      },
+      "supports": [
+        "external_oblique",
+        "internal_oblique",
+        "transversus_abdominis"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AB_LOW",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly low down, just above the pubic bone?",
+        "ur": "کیا درد زیادہ تر نیچے، زیر ناف ہڈی کے بالکل اوپر ہے؟",
+        "roman": "Kya dard zyada tar neeche, zer-e-naaf haddi ke bilkul upar hai?"
+      },
+      "supports": [
+        "rectus_abdominis",
+        "transversus_abdominis"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AB_SITUP",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you sit up from lying down, for example getting out of bed?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ لیٹنے کے بعد اٹھ کر بیٹھتے وقت، مثلاً بستر سے اٹھتے ہوئے، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke letne ke baad uth kar baithte waqt, masalan bistar se uthte hue, dard hota hai?"
+      },
+      "supports": [
+        "rectus_abdominis"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you sit up from lying down, or do a crunch?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AB_TWIST",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you turn your upper body, for example when looking behind you?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ جسم کے اوپری حصے کو موڑنے پر، مثلاً پیچھے دیکھتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke jism ke upri hisse ko morne par, masalan peeche dekhte waqt, dard hota hai?"
+      },
+      "supports": [
+        "external_oblique",
+        "internal_oblique"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you twist your upper body round at the waist?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AB_SIDE_BEND",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you bend sideways, for example when picking something up from beside you?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ ایک طرف جھکنے پر، مثلاً اپنے پاس سے کوئی چیز اٹھاتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke aik taraf jhukne par, masalan apne paas se koi cheez uthate waqt, dard hota hai?"
+      },
+      "supports": [
+        "external_oblique",
+        "internal_oblique"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you bend sideways at the waist?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AB_BREATH",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you cough or laugh hard?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ زور سے کھانسنے یا ہنسنے پر درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke zor se khansne ya hanske par dard hota hai?"
+      },
+      "supports": [
+        "transversus_abdominis"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you force the air out hard, as in a big cough or blowing up a balloon?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AB_STRAIN",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Does it hurt when you strain to poo or pass urine?",
+        "ur": "کیا پاخانہ یا پیشاب کے لیے زور لگانے پر درد ہوتا ہے؟",
+        "roman": "Kya pakhana ya peshab ke liye zor lagane par dard hota hai?"
+      },
+      "supports": [
+        "transversus_abdominis"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_AB_DRAW_IN",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you tighten your tummy, for example when doing up tight trousers?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ پیٹ کو سخت کرنے پر، مثلاً تنگ پتلون کا بٹن بند کرتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke pait ko sakht karne par, masalan tang patloon ka button band karte waqt, dard hota hai?"
+      },
+      "supports": [
+        "transversus_abdominis"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you pull your tummy in tightly?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

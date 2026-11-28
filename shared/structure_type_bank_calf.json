@@ -1,0 +1,128 @@
+{
+  "label": "draft, awaiting clinician review",
+  "region": "calf",
+  "note": "Fixed questions for the structure-type step, one idea each, one structured answer each {questionId, type, value, state}. 'yes' and 'no' give each category a signed weight (the expected-response table); 'Not sure' and 'Skip' are state unknown, add nothing and never lower a category. The weights are software policy and need the doctor to confirm them. The category id NERVE_NECK is kept so the phone code is shared with the shoulder. Urdu and Roman Urdu are machine-written and need a native speaker's review.",
+  "categories": {
+    "MUSCLE_TENDON": {
+      "en": "Muscle or tendon",
+      "ur": "پٹھا یا ٹینڈن",
+      "roman": "Patthah ya tendon"
+    },
+    "JOINT_CAPSULE": {
+      "en": "Joint or capsule",
+      "ur": "جوڑ یا کیپسول",
+      "roman": "Jod ya capsule"
+    },
+    "BONE": {
+      "en": "Bone",
+      "ur": "ہڈی",
+      "roman": "Haddi"
+    },
+    "NERVE_NECK": {
+      "en": "Nerve",
+      "ur": "عصب",
+      "roman": "Asab"
+    },
+    "UNCLEAR": {
+      "en": "Unclear",
+      "ur": "غیر واضح",
+      "roman": "Ghair wazeh"
+    }
+  },
+  "questions": [
+    {
+      "questionId": "Q_ST_BONE_POINT",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is there one small spot on the bone of your shin that is very sore when you press it?",
+        "ur": "کیا پنڈلی کی ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+        "roman": "Kya pindli ki haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+      },
+      "yes": {
+        "BONE": 1.5,
+        "MUSCLE_TENDON": -0.25
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.5,
+        "JOINT_CAPSULE": 0.25,
+        "BONE": -0.5
+      },
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_NIGHT",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Does the pain wake you at night?",
+        "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+        "roman": "Kya dard aapko raat ko jaga deta hai?"
+      },
+      "yes": {
+        "JOINT_CAPSULE": 0.5,
+        "MUSCLE_TENDON": 0.5,
+        "BONE": 0.25
+      },
+      "no": {},
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_TINGLE",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Do you feel tingling in your leg or foot?",
+        "ur": "کیا آپ کو ٹانگ یا پاؤں میں جھنجھناہٹ محسوس ہوتی ہے؟",
+        "roman": "Kya aapko taang ya paon mein jhunjhunahat mehsoos hoti hai?"
+      },
+      "yes": {
+        "NERVE_NECK": 1.0
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.25,
+        "NERVE_NECK": -0.5
+      },
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_NUMB",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Does any part of your leg or foot feel numb?",
+        "ur": "کیا ٹانگ یا پاؤں کا کوئی حصہ سن محسوس ہوتا ہے؟",
+        "roman": "Kya taang ya paon ka koi hissa sunn mehsoos hota hai?"
+      },
+      "yes": {
+        "NERVE_NECK": 1.0
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.25,
+        "NERVE_NECK": -0.5
+      },
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_GIVEWAY",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Does your leg feel like it gives way?",
+        "ur": "کیا ایسا لگتا ہے کہ ٹانگ جواب دے دیتی ہے؟",
+        "roman": "Kya aisa lagta hai ke taang jawab de deti hai?"
+      },
+      "yes": {
+        "JOINT_CAPSULE": 0.75,
+        "MUSCLE_TENDON": 0.25
+      },
+      "no": {},
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "label": "draft, awaiting clinician review",
+  "region": "chest",
+  "note": "One idea per question; each stores one structured answer {questionId, type, value, state}. 'Not sure' and 'Skip' are state unknown and never count as 'no'. 'supports' lists the muscles for which a 'yes' is a matching criterion and a 'no' is a non-matching one. English text, supports and source are copied from shared/narrowing_chest.json. Urdu and Roman Urdu are machine-written and need a native speaker's review. Hard rule for this region: the bank never asks the patient to perform a movement. Questions that told the patient to do something in the region file are asked as what the patient has noticed in daily life; the original wording is kept in `sourceWording`.",
+  "audit": {
+    "checked": "shared/narrowing_chest.json",
+    "doubleBarrelled": [],
+    "result": "Questions are the ones already in the region file; none was added or split. Wording changed for the questions that carry `sourceWording`, so no patient is asked to move."
+  },
+  "questions": [
+    {
+      "questionId": "Q_CH_FRONT",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly at the front of the chest, near the breastbone or collarbone?",
+        "ur": "کیا درد زیادہ تر سینے کے سامنے، سینے کی ہڈی یا ہنسلی کی ہڈی کے قریب ہے؟",
+        "roman": "Kya dard zyada tar seene ke samne, seene ki haddi ya hansli ki haddi ke qareeb hai?"
+      },
+      "supports": [
+        "pectoralis_major",
+        "pectoralis_minor",
+        "subclavius"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CH_SIDE",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain mostly on the side of the chest, under the arm?",
+        "ur": "کیا درد زیادہ تر سینے کے کنارے، بازو کے نیچے ہے؟",
+        "roman": "Kya dard zyada tar seene ke kinare, bazu ke neeche hai?"
+      },
+      "supports": [
+        "serratus_anterior",
+        "external_intercostals",
+        "internal_intercostals",
+        "innermost_intercostals"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CH_RIBS",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Is the pain a sharp line between two ribs?",
+        "ur": "کیا درد دو پسلیوں کے درمیان ایک تیز لکیر کی طرح ہے؟",
+        "roman": "Kya dard do pasliyon ke darmiyan aik tez lakeer ki tarah hai?"
+      },
+      "supports": [
+        "external_intercostals",
+        "internal_intercostals",
+        "innermost_intercostals"
+      ],
+      "why": {
+        "en": "Where the pain sits matches the muscles in that area.",
+        "ur": "درد کی جگہ اس حصے کے پٹھوں سے ملتی ہے۔",
+        "roman": "Dard ki jagah us hisse ke patthon se milti hai."
+      },
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CH_BREATHE_IN",
+      "order": 4,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed that the pain gets worse when you breathe in deeply?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ گہری سانس لینے پر درد بڑھ جاتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke gehri saans lene par dard barh jata hai?"
+      },
+      "supports": [
+        "diaphragm",
+        "external_intercostals",
+        "pectoralis_minor",
+        "serratus_anterior"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does the pain get worse when you take a deep breath in?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CH_BREATHE_OUT",
+      "order": 5,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed that the pain gets worse when you breathe out forcefully, such as when you sigh or laugh?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ زور سے سانس باہر نکالنے پر، جیسے آہ بھرتے یا ہنستے وقت، درد بڑھ جاتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke zor se saans bahar nikalne par, jaise aah bharte ya hanste waqt, dard barh jata hai?"
+      },
+      "supports": [
+        "diaphragm",
+        "internal_intercostals",
+        "innermost_intercostals"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does the pain get worse when you push the air out hard, as when blowing out candles?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CH_COUGH",
+      "order": 6,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed that the pain gets worse when you cough or sneeze?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ کھانسنے یا چھینکنے پر درد بڑھ جاتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke khansne ya chheenkne par dard barh jata hai?"
+      },
+      "supports": [
+        "diaphragm",
+        "internal_intercostals",
+        "innermost_intercostals"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does the pain get worse when you cough or sneeze?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CH_HOLD",
+      "order": 7,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed that the pain gets worse when you hold your breath, for example when lifting something heavy?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ سانس روکنے پر، مثلاً کوئی بھاری چیز اٹھاتے وقت، درد بڑھ جاتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke saans rokne par, masalan koi bhari cheez uthate waqt, dard barh jata hai?"
+      },
+      "supports": [
+        "diaphragm"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does the pain get worse when you hold your breath?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CH_HUG",
+      "order": 8,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you hug someone or reach across your body?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ کسی کو گلے لگاتے یا جسم کے آر پار ہاتھ بڑھاتے وقت درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke kisi ko gale lagate ya jism ke aar paar hath barhate waqt dard hota hai?"
+      },
+      "supports": [
+        "pectoralis_major"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you bring your arms together across your chest, or lift your elbows up, as in a hug?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CH_PUSH",
+      "order": 9,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you push or throw something, for example when opening a heavy door?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ کوئی چیز دھکیلتے یا پھینکتے وقت، مثلاً بھاری دروازہ کھولتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke koi cheez dhakelte ya phenkte waqt, masalan bhari darwaza kholte waqt, dard hota hai?"
+      },
+      "supports": [
+        "serratus_anterior",
+        "pectoralis_minor"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you push your arm forward from your side, as in punching or throwing?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_CH_DOWN",
+      "order": 10,
+      "type": "yesno",
+      "text": {
+        "en": "Have you noticed pain when you push yourself up from a chair with your arms?",
+        "ur": "کیا آپ نے محسوس کیا ہے کہ بازوؤں کے سہارے کرسی سے اٹھتے وقت درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke bazuon ke sahare kursi se uthte waqt dard hota hai?"
+      },
+      "supports": [
+        "pectoralis_minor",
+        "subclavius"
+      ],
+      "why": {
+        "en": "Pain with this movement matches the muscles that do it.",
+        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+      },
+      "sourceWording": "Does it hurt when you press your shoulders down, as when pushing yourself up from a chair?",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

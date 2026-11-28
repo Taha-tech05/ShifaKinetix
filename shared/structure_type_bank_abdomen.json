@@ -1,0 +1,73 @@
+{
+  "label": "draft, awaiting clinician review",
+  "region": "abdomen",
+  "note": "Fixed questions for the structure-type step, one idea each, one structured answer each {questionId, type, value, state}. 'yes' and 'no' give each category a signed weight (the expected-response table); 'Not sure' and 'Skip' are state unknown, add nothing and never lower a category. The weights are software policy and need the doctor to confirm them. The category id NERVE_NECK is kept so the phone code is shared with the shoulder. Urdu and Roman Urdu are machine-written and need a native speaker's review.",
+  "categories": {
+    "MUSCLE_TENDON": {
+      "en": "Muscle or tendon",
+      "ur": "پٹھا یا ٹینڈن",
+      "roman": "Patthah ya tendon"
+    },
+    "JOINT_CAPSULE": {
+      "en": "Joint or capsule",
+      "ur": "جوڑ یا کیپسول",
+      "roman": "Jod ya capsule"
+    },
+    "BONE": {
+      "en": "Bone",
+      "ur": "ہڈی",
+      "roman": "Haddi"
+    },
+    "NERVE_NECK": {
+      "en": "Nerve",
+      "ur": "عصب",
+      "roman": "Asab"
+    },
+    "UNCLEAR": {
+      "en": "Unclear",
+      "ur": "غیر واضح",
+      "roman": "Ghair wazeh"
+    }
+  },
+  "questions": [
+    {
+      "questionId": "Q_ST_BONE_POINT",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is there one small spot on the lower edge of your ribs that is very sore when you press it?",
+        "ur": "کیا پسلیوں کے نچلے کنارے پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+        "roman": "Kya pasliyon ke nichle kinare par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+      },
+      "yes": {
+        "BONE": 1.5,
+        "MUSCLE_TENDON": -0.25
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.5,
+        "JOINT_CAPSULE": 0.25,
+        "BONE": -0.5
+      },
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_NIGHT",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Does the pain wake you at night?",
+        "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+        "roman": "Kya dard aapko raat ko jaga deta hai?"
+      },
+      "yes": {
+        "JOINT_CAPSULE": 0.5,
+        "MUSCLE_TENDON": 0.5,
+        "BONE": 0.25
+      },
+      "no": {},
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

@@ -100,7 +100,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z2. Doctor decisions package and review log
 
-- **Status: OPEN.** The session has not been held. The doctor was unavailable until about 2026-12-02 (see Z4). A one-sitting checklist, `docs/doctor-session.md`, is in PR #88 (open).
+- **Status: PACKAGE DONE, session still to hold** (Zaid, PR #88, merged): `docs/doctor-session.md` is a one-sitting checklist of 22 items, each with what is drafted now, the PR that follows if the doctor changes it, and a place for the answer. Every item is already drafted provisionally (`docs/provisional-until-doctor.md`), so nothing waits on the session for the deadline. The doctor's name and date go in a row only when the doctor answered it. S6 and Z7 no longer wait on this task.
 
 - **Priority:** DEMO-CRITICAL for the process (every other content task waits on a doctor answer). **Blocked by:** nothing. **Unblocks:** Z4, Z7, S6, release of any region.
 - **What and why.** The audit and #47 list decisions only the doctor can make (section 6 of this file). Zaid books the session, brings
@@ -217,9 +217,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z5. Mode A discriminator banks and structure banks for the phone (per region)
 
-- **Other nine regions: PR #88 open** (Zaid): banks for neck, hip, elbow, wrist, chest, abdomen, calf, forearm and head. Needs review.
-
-- **Status: DONE for knee, ankle and lumbar** (Zaid, PR #72, merged). `shared/narrowing_bank_<region>.json` (the region's questions, en/ur/roman text and a `why`) and `shared/structure_type_bank_<region>.json` (7 questions for knee and ankle, 5 for lumbar; weights copied from the shoulder table and marked "software policy, doctor to confirm"), built by `scripts/build_region_banks.py`, checked by `server/tests/test_region_banks.py`. Urdu and Roman Urdu are machine-written and not reviewed. The other nine regions are not done. Taha's T3 can now read these files. The phone code still reads only the shoulder files.
+- **Status: DONE for all 12 regions except the shoulder** (Zaid; knee, ankle and lumbar in PR #72, merged; the other nine in PR #88, which adds `shared/narrowing_bank_<region>.json` and `shared/structure_type_bank_<region>.json` for neck, hip, elbow, wrist, chest, abdomen, calf, forearm and head). Built by `scripts/build_region_banks.py` (text in `scripts/region_bank_text_more.py`), checked by `server/tests/test_region_banks.py`. The structure-type weights are copied from the shoulder table and marked "software policy, doctor to confirm". Urdu and Roman Urdu are machine-written and not reviewed. **Hard rule kept:** for neck, chest, abdomen and head or jaw the bank never asks the patient to perform a movement; 25 questions that told the patient to do something are asked as "Have you noticed ..." and keep the original in `sourceWording` (row 4 of `docs/provisional-until-doctor.md`). A small fix to the knee and ankle bone-spot Urdu (a missing "ke") is in the same PR. The phone code still reads only the shoulder files: wiring is T3.
 
 - **Priority:** DEMO-CRITICAL for knee, ankle, lumbar; CAN SLIP for the nine others. **Blocked by:** nothing now: T2 is done, so the structure ids exist (`mobile/src/regions/data/regions_<region>.json`). **Unblocks:** T3.
 - **What and why.** The phone's narrowing questions come from `shared/narrowing_bank_shoulder.json` (`mobile/src/narrowing/bank.ts` line 7) and its

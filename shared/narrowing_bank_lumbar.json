@@ -5,7 +5,7 @@
   "audit": {
     "checked": "shared/narrowing_lumbar.json",
     "doubleBarrelled": [],
-    "result": "Questions are the ones already in the region file; no question was added, split or reworded in English."
+    "result": "Questions are the ones already in the region file; none was added or split. English text is unchanged."
   },
   "questions": [
     {
