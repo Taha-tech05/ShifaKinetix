@@ -266,30 +266,15 @@ def test_the_shoulder_doctor_report_is_unchanged(api, patient, doctor):
     assert report["region"] == "shoulder" and report["downstream"] == "ranked" and report["differential"]
 
 
-# ---------------------------------------------------------------- chat, check-in and write-in follow the phrase list of the intake's region
+# ---------------------------------------------------------------- endpoints whose question lists are the shoulder's
 
-CHAT_CALLS = (("/intakes/kg/chat", {"text": "hello"}),
-              ("/intakes/kg/check-in", {"checkInId": "c1", "status": "same", "answers": []}),
-              ("/answers/match", {"intake_id": "kg", "question_id": "breathing", "text": "a heavy feeling", "lang": "en"}))
-
-
-def test_chat_check_in_and_write_in_are_available_for_another_region(api, patient):
-    """They used to answer 409 for every region but the shoulder (the agent, wording and phrases were the shoulder's). See tests/test_all_regions.py."""
+def test_chat_check_in_and_write_in_are_not_available_for_another_region_yet(api, patient):
     sync_all(api, patient, "kg", safe_answers("knee")[:2], "knee")
-    for path, body in CHAT_CALLS:
-        reply = api.post(path, json=body, headers=patient)
-        assert reply.status_code == 200, (path, reply.text)
-
-
-def test_a_region_with_no_phrase_list_keeps_chat_check_in_and_write_in_off(api, patient, monkeypatch):
-    """The safety rail: without a phrase list nothing would catch a danger typed in free text, so these stay off for that region."""
-    from app import phrase_detector, store
-    sync_all(api, patient, "kg", safe_answers("knee")[:2], "knee")
-    monkeypatch.setattr(phrase_detector, "supports", lambda region: False)
-    for path, body in CHAT_CALLS:
+    for path, body in (("/intakes/kg/chat", {"text": "hello"}),
+                       ("/intakes/kg/check-in", {"checkInId": "c1", "status": "same", "answers": []}),
+                       ("/answers/match", {"intake_id": "kg", "question_id": "chest", "text": "a heavy feeling", "lang": "en"})):
         reply = api.post(path, json=body, headers=patient)
         assert reply.status_code == 409 and reply.json()["detail"]["code"] == "REGION_NOT_ENABLED", path
-        assert store.NO_PHRASE_LIST_MESSAGE in reply.text
 
 
 def test_chat_for_a_shoulder_intake_still_works(api, patient):

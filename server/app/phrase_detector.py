@@ -98,6 +98,11 @@ _PATTERNS = _compile(ENTRIES)
 #: region its entry names and is NEVER reused for another region ("my shoulder is dislocated" must not open a knee question). Tests pin both facts.
 UNIVERSAL_QUESTIONS = frozenset({"chest", "breathing"})
 
+#: Regions where typed text is switched on (chat, check-in and the write-in matcher). The universal phrases alone are NOT enough: they miss every other danger
+#: a patient may type (numbness, "cannot move my arms"), and the chest and abdomen banks do not even ask `chest`. Add a region here only when Zaid's phrase list
+#: for it is in shared/red_flag_phrases.json. A tap or a phrase file edit alone never switches a region on.
+READY_REGIONS = frozenset({"shoulder"})
+
 
 def _serves(entry: dict[str, Any], region: str) -> bool:
     """Does this phrase entry apply to `region`: it is that region's own, or it is a universal question that region's bank also asks."""
@@ -120,9 +125,9 @@ def _patterns_for(region: str) -> tuple[tuple[dict[str, Any], str, re.Pattern[st
 
 
 def supports(region: Any) -> bool:
-    """True if this region has a phrase list (its own, or the universal chest and breathing phrases its bank also asks).
-    A region without one must keep the detector-based endpoints off: typed text there could hide a danger nobody would catch."""
-    return isinstance(region, str) and bool(_patterns_for(region))
+    """True if the detector-based endpoints may be on for this region: it is marked ready (READY_REGIONS) and has phrases.
+    Any other region keeps them off: typed text there could hide a danger nobody would catch."""
+    return isinstance(region, str) and region in READY_REGIONS and bool(_patterns_for(region))
 
 
 def detect(text: Any, region: str = DEFAULT_REGION) -> list[Hit]:
@@ -131,7 +136,7 @@ def detect(text: Any, region: str = DEFAULT_REGION) -> list[Hit]:
         return []
     norm = normalize(text[:MAX_TEXT])
     hits: dict[str, Hit] = {}
-    for entry, phrase, pattern in _patterns_for(region) if isinstance(region, str) else ():
+    for entry, phrase, pattern in _patterns_for(region) if supports(region) else ():
         if entry["questionId"] not in hits and pattern.search(norm):
             hits[entry["questionId"]] = Hit(entry["questionId"], entry["value"], entry["id"], entry["lang"], phrase)
     return list(hits.values())

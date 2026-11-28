@@ -1,8 +1,9 @@
 # ruff: noqa: F811 - the fixtures are imported from test_api and used as test arguments
-"""Chat, check-in, the write-in matcher and the agent work for EVERY region, not only the shoulder. Draft, awaiting clinician review.
+"""Chat, check-in, the write-in matcher and the agent read EVERY part from the intake's own region. Draft, awaiting clinician review.
 
-Until now these endpoints answered 409 REGION_NOT_ENABLED for any region but the shoulder, because the agent, the wording and the typed-danger
-phrases were all the shoulder's. Each is now read from the intake's OWN region. What stays the same, and is pinned here:
+Only the shoulder is switched on (phrase_detector.READY_REGIONS): the other regions have no phrase list of their own yet, so they still answer
+409 REGION_NOT_ENABLED. The tests below switch every region on, to prove the server is ready for each one. What is pinned here:
+  * by default only the shoulder is on, and a phrase file edit or the universal phrases alone never switch a region on;
   * the shoulder behaves exactly as before (its own wording, its own phrases);
   * a typed danger is still caught: the universal questions (chest, breathing) have region-neutral phrases that serve every region whose
     bank asks them, and a region-specific phrase ("my shoulder is dislocated") is NEVER reused for another region;
@@ -58,8 +59,33 @@ def test_the_shoulder_only_guard_no_longer_exists():
     assert not hasattr(store, "shoulder_only") and not hasattr(store, "SHOULDER_ONLY_MESSAGE")
 
 
+DEFAULT_READY = phrase_detector.READY_REGIONS
+
+
+@pytest.fixture(autouse=True)
+def every_region_ready(monkeypatch):
+    """Switch every region on for this file only, as if each had its phrase list, to test the per-region plumbing behind the switch."""
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset(ALL))
+
+
+def test_only_the_shoulder_is_switched_on_by_default():
+    assert DEFAULT_READY == frozenset({"shoulder"})
+
+
+@pytest.mark.parametrize("region", OTHERS)
+def test_by_default_another_region_keeps_chat_check_in_and_write_in_off(api, patient, monkeypatch, region):
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", DEFAULT_READY)
+    intake = safe_intake(api, patient, region, f"off-{region}")
+    calls = ((f"/intakes/{intake}/chat", {"text": "hello"}),
+             (f"/intakes/{intake}/check-in", {"checkInId": "c1", "status": "same", "answers": []}),
+             ("/answers/match", {"intake_id": intake, "question_id": safe_answers(region)[0]["questionId"], "text": "no", "lang": "en"}))
+    for path, body in calls:
+        reply = api.post(path, json=body, headers=patient)
+        assert reply.status_code == 409 and reply.json()["detail"]["code"] == "REGION_NOT_ENABLED", (path, reply.text)
+
+
 @pytest.mark.parametrize("region", ALL)
-def test_every_region_has_a_phrase_list_to_catch_a_typed_danger_so_chat_may_be_on(region):
+def test_every_region_can_be_switched_on(region):
     assert phrase_detector.supports(region)
 
 
