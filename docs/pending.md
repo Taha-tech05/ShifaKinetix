@@ -139,7 +139,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - Keep "the server has a record" (typed matching) apart from "finished case" (case lists, "Sent to the server"). Cover retry, leftover upload and manual sync (`gate/AssessmentSync.tsx`).
 - Also fix known limits: the retry list is lost with the app (memory only), and a server "see a doctor soon" level is not applied over the phone's result.
 - Done when: partial upload, offline, app closed, retry, changed answer and mid-way red flag are tested (mobile, storage, real-server integration). Zaid and Saud review.
-- **Status: (a) only, on branch `feature/taha-ta6a-finished-state`, not reviewed, not on a phone. (b) to (d) not started.**
+- **Status: (a) only, in PR #105, not reviewed, not on a phone. (b) to (d) not started.**
   The phone saves "finished" in its own table when an end screen (result, unclear, urgent) opens, also with automatic upload off.
   A saved safety answer or changed uploaded evidence reopens it; a change of the phone's gate summary alone does not. A server
   CLARIFY or SAFE counts only for a finished assessment with an empty queue; a server red flag still applies at once. Tests:
