@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Page, useSafetyStyles } from '../components/SafetyUI';
+import { movementsFor } from '../movement/regionMovements';
+import { REGIONS } from '../regions/registry';
+import type { RegionKey } from '../regions/registry';
 import { useT } from '../store/settings';
 import { useTheme } from '../ui/ThemeProvider';
 import type { Palette } from '../ui/theme';
@@ -52,6 +55,9 @@ function ReportBody({ report, t, styles, extra }: {
   const noTable = !stopped && (report.downstream === 'no_condition_table' || report.differential.length === 0);
   const ranked = !stopped && !noTable;
   const narrowing = stopped ? null : report.narrowing;
+  // in most regions nobody moves: there the muscles come from the fixed muscle questions, and the wording must say so
+  const key = report.region && report.region in REGIONS ? (report.region as RegionKey) : null;
+  const fromQuestions = key !== null && movementsFor(key).length === 0;
   return <>
     <View style={styles.card} accessible accessibilityLabel={`${t('doctorReport.demoOnly')} ${t('doctorReport.draft')}`}>
       {report.region ? <Text style={styles.body}>{t('doctorReport.region', { region: regionName(report.region) })}</Text> : null}
@@ -79,13 +85,13 @@ function ReportBody({ report, t, styles, extra }: {
     {stopped ? <View style={styles.card}><Text style={styles.body}>{t('doctorReport.blocked')}</Text></View> : <>
       <View style={styles.card}>
         <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.narrowingTitle')}</Text>
-        <Text style={styles.caption}>{t('doctorReport.narrowingHint')}</Text>
+        <Text style={styles.caption}>{t(fromQuestions ? 'doctorReport.narrowingHintQuestions' : 'doctorReport.narrowingHint')}</Text>
         {narrowing && narrowing.candidates.length > 0 ? <>
-          {narrowing.cluster ? <Text style={styles.body}>{t('doctorReport.cluster')}</Text> : null}
+          {narrowing.cluster ? <Text style={styles.body}>{t(fromQuestions ? 'doctorReport.clusterQuestions' : 'doctorReport.cluster')}</Text> : null}
           {narrowing.candidates.map((c) => <View key={c.muscleId} style={extra.item}>
             <Text style={styles.body}>{regionName(c.muscleId)}</Text><Text style={styles.caption}>{c.reason}</Text>
           </View>)}
-        </> : <Text style={styles.body}>{t('doctorReport.narrowingNone')}</Text>}
+        </> : <Text style={styles.body}>{t(fromQuestions ? 'doctorReport.narrowingNoneQuestions' : 'doctorReport.narrowingNone')}</Text>}
         {report.movementsNotUsed && report.movementsNotUsed.length > 0
           ? <Text style={styles.caption}>{t('doctorReport.movementsNotUsed', { list: list(report.movementsNotUsed) })}</Text> : null}
       </View>

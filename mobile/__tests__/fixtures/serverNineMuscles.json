@@ -1,0 +1,2435 @@
+{
+ "abdomen": {
+  "audience": "doctor",
+  "label": "draft, awaiting clinician review",
+  "intakeId": "nine-abdomen",
+  "region": "abdomen",
+  "facts": [
+   {
+    "label": "Tapped region",
+    "value": "Not recorded"
+   },
+   {
+    "label": "Did the tummy pain start suddenly, and is it severe?",
+    "value": "No"
+   },
+   {
+    "label": "Are you struggling to breathe now?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have spots or a rash that does not fade when you press a glass on it, or are you confused, or is your skin blotchy or paler than usual?",
+    "value": "No"
+   },
+   {
+    "label": "Have you vomited blood, or vomit that looks green or like ground coffee, or have you had blood from your bottom, black sticky poo, or blood in your poo?",
+    "value": "No"
+   },
+   {
+    "label": "Are you unable to pee at all, or unable to poo or fart at all?",
+    "value": "No"
+   },
+   {
+    "label": "Are you pregnant, or do you have unusual bleeding or abnormal discharge from your vagina? (Answer No if this does not apply to you.)",
+    "value": "No"
+   },
+   {
+    "label": "Has the tummy pain suddenly got much worse?",
+    "value": "No"
+   },
+   {
+    "label": "Has the pain moved to the lower right side of your tummy?",
+    "value": "No"
+   },
+   {
+    "label": "Have you had diarrhoea or vomiting that has not gone away after a few days?",
+    "value": "No"
+   },
+   {
+    "label": "Is the pain gradually getting worse, or does it not go away?",
+    "value": "Yes"
+   },
+   {
+    "label": "Do you have stomach pain, bloating or indigestion that does not go away or keeps coming back?",
+    "value": "No"
+   },
+   {
+    "label": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease?",
+    "value": "No"
+   },
+   {
+    "label": "Have you lost weight without trying to?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have a lump in your tummy?",
+    "value": "No"
+   },
+   {
+    "label": "Did severe tummy or back pain start suddenly, with feeling faint or a throbbing lump in your tummy?",
+    "value": "No"
+   },
+   {
+    "label": "Did the tummy pain start after a blow, fall or accident?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have new weakness, numbness or loss of feeling in an arm or a leg?",
+    "value": "No"
+   },
+   {
+    "label": "Has an arm or a leg suddenly turned cold, pale or blue?",
+    "value": "No"
+   },
+   {
+    "label": "App answer Q_AB_CENTRE",
+    "value": "Yes"
+   }
+  ],
+  "gate": {
+   "verdict": "SAFE",
+   "level": "SOON",
+   "score": 2,
+   "firedRules": [
+    {
+     "ruleId": "P_gradually_worse",
+     "matchedAnswers": [
+      "gradually_worse"
+     ],
+     "source": "https://www.nhs.uk/conditions/appendicitis/",
+     "reason": "Pain that is gradually getting worse or does not go away.",
+     "points": 2
+    }
+   ]
+  },
+  "differential": [
+   {
+    "condition": "Strain of the tummy muscles",
+    "reason": "No specific findings support a strain, and the provocative maneuvers (sit‑up, trunk twist, side bend, forceful breath out) remain unknown. (0 of 4 features confirmed, 4 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+    "conditionId": "abdominal_wall_strain",
+    "rank": 1,
+    "flagged": false,
+    "score": 0.0,
+    "matchedFacts": [],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "sit_up",
+     "trunk_twist",
+     "side_bend",
+     "forceful_breath_out"
+    ],
+    "rankRationale": "Score 0.00 = base 0.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible hernia that is trapped or painful",
+    "reason": "A palpable lump is absent, making a trapped hernia less likely, and the effect of a sit‑up is unknown. (0 of 3 features confirmed, 2 contradicted, 1 unknown.)",
+    "source": "https://www.nhs.uk/conditions/hernia/",
+    "conditionId": "trapped_hernia",
+    "rank": 2,
+    "flagged": false,
+    "score": -0.83,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "lump_symptoms=false",
+     "lump=false"
+    ],
+    "unknownFacts": [
+     "sit_up"
+    ],
+    "rankRationale": "Score -0.83 = base -0.83.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible swollen or torn main blood vessel",
+    "reason": "Typical aortic aneurysm signs (aortic findings, sudden severe pain, rapid worsening) are all absent. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+    "conditionId": "aortic_aneurysm",
+    "rank": 3,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "aortic_signs=false",
+     "sudden_severe=false",
+     "worse_suddenly=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible appendicitis",
+    "reason": "Key appendicitis features—right‑lower‑quadrant pain, sudden severe pain, and diarrhoea/vomiting—are not present. (0 of 4 features confirmed, 4 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/conditions/appendicitis/",
+    "conditionId": "appendicitis",
+    "rank": 4,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "moves_lower_right=false",
+     "worse_suddenly=false",
+     "sudden_severe=false",
+     "diarrhoea_vomiting=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible blocked bowel",
+    "reason": "There is no evidence of blockage: stool/gas passage is normal and no vomiting of blood is reported. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+    "conditionId": "bowel_obstruction",
+    "rank": 5,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "blocked=false",
+     "cannot_poo_fart=false",
+     "vomit_blood=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible bleeding in the gut",
+    "reason": "No overt bleeding signs (blood in stool, vomit, or perianal) are reported. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+    "conditionId": "gut_bleeding",
+    "rank": 6,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "blood=false",
+     "vomit_blood=false",
+     "bottom_blood=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible serious abdominal emergency",
+    "reason": "Sudden severe pain, rapid worsening, and sepsis signs are all absent, reducing concern for peritonitis or perforation. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+    "conditionId": "peritonitis_or_perforation",
+    "rank": 7,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "sudden_severe=false",
+     "worse_suddenly=false",
+     "sepsis_signs=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible pregnancy-related emergency",
+    "reason": "The patient is not pregnant and has no vaginal bleeding, making pregnancy‑related emergencies unlikely. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+    "conditionId": "pregnancy_related_emergency",
+    "rank": 8,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "pregnant_or_bleeding=false",
+     "vaginal_bleeding=false",
+     "pregnant=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   }
+  ],
+  "banner": "Demo only, not for real patients.",
+  "downstream": "ranked",
+  "narrowing": {
+   "cluster": false,
+   "candidates": [
+    {
+     "muscleId": "rectus_abdominis",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. matched: Q_AB_CENTRE; unmatched: none; unknown: Q_AB_LOW, Q_AB_SITUP."
+    }
+   ]
+  },
+  "muscleNote": "The fixed muscle questions point to rectus_abdominis (From the fixed muscle questions; no movements were done. matched: Q_AB_CENTRE; unmatched: none; unknown: Q_AB_LOW, Q_AB_SITUP.)",
+  "movementsNotUsed": [],
+  "evidence": null,
+  "writeUpBy": "llm"
+ },
+ "calf": {
+  "audience": "doctor",
+  "label": "draft, awaiting clinician review",
+  "intakeId": "nine-calf",
+  "region": "calf",
+  "facts": [
+   {
+    "label": "Tapped region",
+    "value": "Not recorded"
+   },
+   {
+    "label": "Do you have chest pain, pressure or tightness now?",
+    "value": "No"
+   },
+   {
+    "label": "Are you short of breath or struggling to breathe now?",
+    "value": "No"
+   },
+   {
+    "label": "How did the calf or leg pain start?",
+    "value": "gradual"
+   },
+   {
+    "label": "Can you not put any weight on your leg?",
+    "value": "No"
+   },
+   {
+    "label": "Has your calf suddenly become swollen, red, hot and painful?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have throbbing pain or swelling in one leg, usually the calf or thigh, or red, blue or darkened skin, or swollen veins?",
+    "value": "No"
+   },
+   {
+    "label": "In the last 4 weeks, have you had any new change in bladder or bowel control, numbness around your back passage or genitals or between your inner thighs, or a change in sexual function?",
+    "value": "No"
+   },
+   {
+    "label": "Is your calf or lower leg very painful, hard and tight, and much worse when you move your foot or toes?",
+    "value": "No"
+   },
+   {
+    "label": "Is there weakness in your leg that is getting worse?",
+    "value": "Yes"
+   },
+   {
+    "label": "Have you ever had cancer, HIV, TB (tuberculosis) or inflammatory arthritis?",
+    "value": "No"
+   },
+   {
+    "label": "Do you feel unwell, or have a loss of appetite, a fever, unexplained weight loss or night sweats?",
+    "value": "No"
+   },
+   {
+    "label": "Does the pain not improve with rest, or is it worse at night?",
+    "value": "No"
+   },
+   {
+    "label": "App answer Q_CF_BACK",
+    "value": "Yes"
+   }
+  ],
+  "gate": {
+   "verdict": "SAFE",
+   "level": "SOON",
+   "score": 2,
+   "firedRules": [
+    {
+     "ruleId": "P_leg_weakness_worse",
+     "matchedAnswers": [
+      "leg_weakness_worse"
+     ],
+     "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+     "reason": "Weakness in the leg that is getting worse.",
+     "points": 2
+    }
+   ]
+  },
+  "differential": [
+   {
+    "condition": "Overloaded muscles at the front of the shin",
+    "reason": "Gradual onset supports overloaded front‑shin muscles, but the exact front region and sole involvement remain unknown. (1 of 3 features confirmed, 2 unknown.)",
+    "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+    "conditionId": "shin_splints",
+    "rank": 1,
+    "flagged": false,
+    "score": 0.4,
+    "matchedFacts": [
+     "onset=gradual"
+    ],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "region_front",
+     "sole_in"
+    ],
+    "rankRationale": "Score 0.40 = base 0.40.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Leg pain coming from the lower back",
+    "reason": "Leg weakness that worsens is present, suggesting a possible lumbar source, while the ability to raise the knee straight and the back region are still unknown. (1 of 3 features confirmed, 2 unknown.)",
+    "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+    "conditionId": "back_referred_leg_pain",
+    "rank": 2,
+    "flagged": false,
+    "score": 0.33,
+    "matchedFacts": [
+     "leg_weakness_worse=true"
+    ],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "raise_knee_straight",
+     "region_back"
+    ],
+    "rankRationale": "Score 0.33 = base 0.33.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Strain of the tendons on the outer lower leg",
+    "reason": "No confirming features are present; both the outer region and sole involvement are unknown, leaving this strain possible but unsubstantiated. (0 of 2 features confirmed, 2 unknown.)",
+    "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+    "conditionId": "outer_leg_tendon_strain",
+    "rank": 3,
+    "flagged": false,
+    "score": 0.0,
+    "matchedFacts": [],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "region_outer",
+     "sole_out"
+    ],
+    "rankRationale": "Score 0.00 = base 0.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible pressure on the nerves at the base of the spine",
+    "reason": "Leg weakness is noted, but the absence of saddle‑bladder symptoms contradicts this serious spinal nerve compression, reducing its likelihood. (1 of 2 features confirmed, 1 contradicted, 0 unknown.)",
+    "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+    "conditionId": "cauda_equina_syndrome",
+    "rank": 4,
+    "flagged": false,
+    "score": -0.2,
+    "matchedFacts": [
+     "leg_weakness_worse=true"
+    ],
+    "contradictedFacts": [
+     "saddle_bladder=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -0.20 = base -0.20.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Strain of the calf muscle",
+    "reason": "Gradual onset is contradicted, and while back region and toe‑curl findings are unknown, the lack of supporting features makes this less likely. (0 of 3 features confirmed, 1 contradicted, 2 unknown.)",
+    "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+    "conditionId": "calf_muscle_strain",
+    "rank": 5,
+    "flagged": false,
+    "score": -0.4,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "onset=gradual"
+    ],
+    "unknownFacts": [
+     "region_back",
+     "toe_curl"
+    ],
+    "rankRationale": "Score -0.40 = base -0.40.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible broken bone or severe injury",
+    "reason": "Inability to bear weight and severe post‑injury onset are both contradicted, and gradual onset is also absent, arguing against a fracture or severe injury. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+    "conditionId": "calf_fracture_or_severe_injury",
+    "rank": 6,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "cannot_bear_weight=false",
+     "severe_after_injury=false",
+     "onset=gradual"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible blood clot in the leg",
+    "reason": "Both classic clot signs and sudden hot swelling are absent, making a DVT unlikely. (0 of 2 features confirmed, 2 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+    "conditionId": "deep_vein_thrombosis",
+    "rank": 7,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "dvt_signs=false",
+     "sudden_hot_swollen=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible infection or serious cause",
+    "reason": "Systemic signs and serious history are both absent, reducing concern for infection or tumour. (0 of 2 features confirmed, 2 contradicted, 0 unknown.)",
+    "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/06/LPT-CHSMSK19-Leg-Pain.pdf",
+    "conditionId": "infection_or_tumour",
+    "rank": 8,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "systemic=false",
+     "history_serious=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   }
+  ],
+  "banner": "Demo only, not for real patients.",
+  "downstream": "ranked",
+  "narrowing": {
+   "cluster": true,
+   "candidates": [
+    {
+     "muscleId": "gastrocnemius",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_CF_BACK; unmatched: none; unknown: Q_CF_KNEE, Q_CF_TIPTOE, Q_CF_STRAIGHT."
+    },
+    {
+     "muscleId": "soleus",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_CF_BACK; unmatched: none; unknown: Q_CF_DEEP, Q_CF_TIPTOE."
+    }
+   ]
+  },
+  "muscleNote": "The fixed muscle questions could not settle on one muscle: if gastrocnemius: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_CF_BACK; unmatched: none; unknown: Q_CF_KNEE, Q_CF_TIPTOE, Q_CF_STRAIGHT.; if soleus: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_CF_BACK; unmatched: none; unknown: Q_CF_DEEP, Q_CF_TIPTOE.",
+  "movementsNotUsed": [],
+  "evidence": null,
+  "writeUpBy": "llm"
+ },
+ "chest": {
+  "audience": "doctor",
+  "label": "draft, awaiting clinician review",
+  "intakeId": "nine-chest",
+  "region": "chest",
+  "facts": [
+   {
+    "label": "Tapped region",
+    "value": "Not recorded"
+   },
+   {
+    "label": "Did the chest pain or discomfort start suddenly and not go away, feeling like squeezing, pressure, burning or indigestion?",
+    "value": "No"
+   },
+   {
+    "label": "Does the pain spread to your left or right arm, or to your neck, jaw, stomach or back?",
+    "value": "No"
+   },
+   {
+    "label": "With the chest pain, do you feel sweaty, sick, light headed or short of breath?",
+    "value": "No"
+   },
+   {
+    "label": "Are you struggling to breathe now?",
+    "value": "No"
+   },
+   {
+    "label": "With the chest pain, is your heart beating fast, or are you coughing up blood?",
+    "value": "No"
+   },
+   {
+    "label": "Is it a sudden chest or back pain that feels like something tearing inside, with shortness of breath or problems walking, seeing or speaking?",
+    "value": "No"
+   },
+   {
+    "label": "Did the chest pain start after a blow, fall or accident?",
+    "value": "No"
+   },
+   {
+    "label": "Did sudden sharp chest pain start together with sudden shortness of breath?",
+    "value": "No"
+   },
+   {
+    "label": "Is one of your legs swollen, painful or red?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have new weakness, numbness or loss of feeling in an arm or a leg?",
+    "value": "No"
+   },
+   {
+    "label": "Has an arm or a leg suddenly turned cold, pale or blue?",
+    "value": "No"
+   },
+   {
+    "label": "Does the chest pain come and go?",
+    "value": "No"
+   },
+   {
+    "label": "Does the pain go away quickly, but you are still worried about it?",
+    "value": "No"
+   },
+   {
+    "label": "Has the chest pain not gone away?",
+    "value": "Yes"
+   },
+   {
+    "label": "Are you coughing up yellow or green mucus, or do you have a high temperature?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have a tingling feeling on the skin, or a rash that turns into blisters?",
+    "value": "No"
+   },
+   {
+    "label": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease?",
+    "value": "No"
+   },
+   {
+    "label": "Have you lost weight without trying to?",
+    "value": "No"
+   },
+   {
+    "label": "App answer Q_CH_FRONT",
+    "value": "Yes"
+   }
+  ],
+  "gate": {
+   "verdict": "SAFE",
+   "level": "SOON",
+   "score": 2,
+   "firedRules": [
+    {
+     "ruleId": "P_persistent",
+     "matchedAnswers": [
+      "persistent"
+     ],
+     "source": "https://www.nhs.uk/conditions/costochondritis/",
+     "reason": "Unexplained chest pain that has not gone away.",
+     "points": 2
+    }
+   ]
+  },
+  "differential": [
+   {
+    "condition": "Inflamed cartilage of the chest wall",
+    "reason": "Persistent pain and lack of change with movement support costochondritis, though the effect of deep breathing and arm position remains unknown. (2 of 4 features confirmed, 2 unknown.)",
+    "source": "https://www.nhs.uk/conditions/costochondritis/",
+    "conditionId": "costochondritis",
+    "rank": 1,
+    "flagged": false,
+    "score": 0.4,
+    "matchedFacts": [
+     "persistent=true",
+     "comes_goes=false"
+    ],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "deep_breath_in",
+     "arms_together"
+    ],
+    "rankRationale": "Score 0.40 = base 0.40.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Strain of the chest or rib muscles",
+    "reason": "No confirming features are present; it is unclear whether pain worsens with pushing forward, shoulders down, or forced exhalation, which could indicate a muscle strain. (0 of 3 features confirmed, 3 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/chest-pain/",
+    "conditionId": "chest_wall_muscle_strain",
+    "rank": 2,
+    "flagged": false,
+    "score": 0.0,
+    "matchedFacts": [],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "push_forward",
+     "shoulders_down",
+     "forced_breath_out"
+    ],
+    "rankRationale": "Score 0.00 = base 0.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible heart attack",
+    "reason": "Key acute coronary signs such as sudden pressure, radiation, and sweating are absent, making this diagnosis unlikely. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/chest-pain/",
+    "conditionId": "acute_coronary_syndrome",
+    "rank": 3,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "sudden_pressure=false",
+     "spreads=false",
+     "sweaty_sick=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible reduced blood flow to the heart",
+    "reason": "Typical angina characteristics—pain that comes and goes, radiation, and associated sweating—are not reported. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/chest-pain/",
+    "conditionId": "angina",
+    "rank": 4,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "comes_goes=false",
+     "spreads=false",
+     "sweaty_sick=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible tear in the main blood vessel",
+    "reason": "The characteristic tearing sensation is denied, arguing against aortic dissection. (0 of 1 features confirmed, 1 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/conditions/costochondritis/",
+    "conditionId": "aortic_dissection",
+    "rank": 5,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "tearing=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible chest infection",
+    "reason": "Both a chest infection and breathing difficulty are denied, reducing its likelihood. (0 of 2 features confirmed, 2 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/chest-pain/",
+    "conditionId": "chest_infection",
+    "rank": 6,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "chest_infection=false",
+     "breathing=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible collapsed lung",
+    "reason": "No signs of pneumothorax, breathing difficulty, or recent trauma are reported. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/chest-pain/",
+    "conditionId": "pneumothorax",
+    "rank": 7,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "pneumothorax_signs=false",
+     "breathing=false",
+     "trauma=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible blood clot in the lung",
+    "reason": "Typical PE signs, breathing difficulty, and sweating are absent, making pulmonary embolism unlikely. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/conditions/costochondritis/",
+    "conditionId": "pulmonary_embolism",
+    "rank": 8,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "pe_signs=false",
+     "breathing=false",
+     "sweaty_sick=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   }
+  ],
+  "banner": "Demo only, not for real patients.",
+  "downstream": "ranked",
+  "narrowing": {
+   "cluster": true,
+   "candidates": [
+    {
+     "muscleId": "pectoralis_major",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_CH_FRONT; unmatched: none; unknown: Q_CH_HUG."
+    },
+    {
+     "muscleId": "pectoralis_minor",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_CH_FRONT; unmatched: none; unknown: Q_CH_BREATHE_IN, Q_CH_PUSH, Q_CH_DOWN."
+    },
+    {
+     "muscleId": "subclavius",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_CH_FRONT; unmatched: none; unknown: Q_CH_DOWN."
+    }
+   ]
+  },
+  "muscleNote": "The fixed muscle questions could not settle on one muscle: if pectoralis_major: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_CH_FRONT; unmatched: none; unknown: Q_CH_HUG.; if pectoralis_minor: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_CH_FRONT; unmatched: none; unknown: Q_CH_BREATHE_IN, Q_CH_PUSH, Q_CH_DOWN.; if subclavius: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_CH_FRONT; unmatched: none; unknown: Q_CH_DOWN.",
+  "movementsNotUsed": [],
+  "evidence": null,
+  "writeUpBy": "llm"
+ },
+ "elbow": {
+  "audience": "doctor",
+  "label": "draft, awaiting clinician review",
+  "intakeId": "nine-elbow",
+  "region": "elbow",
+  "facts": [
+   {
+    "label": "Tapped region",
+    "value": "Not recorded"
+   },
+   {
+    "label": "Do you have chest pressure, heaviness or squeezing now?",
+    "value": "No"
+   },
+   {
+    "label": "Are you struggling to breathe or suddenly short of breath now?",
+    "value": "No"
+   },
+   {
+    "label": "How did the elbow or arm pain start?",
+    "value": "injury"
+   },
+   {
+    "label": "Did you hear a snapping noise when you were injured, or has your elbow or arm changed shape or look out of place?",
+    "value": "No"
+   },
+   {
+    "label": "Since the fall or injury, is it painful or difficult to move your elbow?",
+    "value": "Yes"
+   },
+   {
+    "label": "Does your arm hurt when you exercise or walk, and does the pain go away when you rest?",
+    "value": "No"
+   },
+   {
+    "label": "Is the pain in your arm severe, and is it difficult to move?",
+    "value": "No"
+   },
+   {
+    "label": "Does your arm tingle or feel numb, or have you suddenly lost strength or feeling in it?",
+    "value": "No"
+   },
+   {
+    "label": "Is your elbow or arm swollen, red or hot, or do you feel feverish, shivery or unwell, or have night sweats, loss of appetite or weight loss?",
+    "value": "No"
+   },
+   {
+    "label": "Have you ever had cancer, HIV, TB (tuberculosis) or inflammatory arthritis?",
+    "value": "No"
+   },
+   {
+    "label": "Are both elbows painful, with a lot of stiffness in the morning?",
+    "value": "No"
+   },
+   {
+    "label": "Has the pain lasted more than a few weeks without getting better?",
+    "value": "No"
+   },
+   {
+    "label": "Does the pain not improve with rest, or is it worse at night?",
+    "value": "No"
+   },
+   {
+    "label": "Is the pain severe and did it start suddenly, or is it getting worse quickly?",
+    "value": "No"
+   },
+   {
+    "label": "App answer Q_EL_OUTER",
+    "value": "Yes"
+   }
+  ],
+  "gate": {
+   "verdict": "SAFE",
+   "level": "SOON",
+   "score": 2,
+   "firedRules": [
+    {
+     "ruleId": "P_move_after_injury",
+     "matchedAnswers": [
+      "move_after_injury"
+     ],
+     "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+     "reason": "Pain or difficulty moving the elbow after a fall or injury.",
+     "points": 2
+    }
+   ]
+  },
+  "differential": [
+   {
+    "condition": "Possible broken bone or dislocated elbow",
+    "reason": "Movement after injury and injury onset support a fracture or dislocation, but the absence of a snap‑shaped deformity lowers its likelihood. (2 of 3 features confirmed, 1 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "elbow_fracture_or_dislocation",
+    "rank": 1,
+    "flagged": false,
+    "score": 0.14,
+    "matchedFacts": [
+     "move_after_injury=true",
+     "onset=injury"
+    ],
+    "contradictedFacts": [
+     "snap_shape=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score 0.14 = base 0.14.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Strain of the muscles that bend or straighten the elbow",
+    "reason": "No confirming features are present; the strain remains possible but lacks supporting evidence. (0 of 4 features confirmed, 4 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "elbow_muscle_strain",
+    "rank": 2,
+    "flagged": false,
+    "score": 0.0,
+    "matchedFacts": [],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "elbow_curl",
+     "elbow_straighten",
+     "region_front",
+     "region_back"
+    ],
+    "rankRationale": "Score 0.00 = base 0.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Overloaded tendons on the outer elbow (tennis elbow)",
+    "reason": "The typical overuse onset is absent, making tennis elbow less likely, though outer‑elbow location and wrist actions are still unknown. (0 of 4 features confirmed, 1 contradicted, 3 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "lateral_epicondylitis",
+    "rank": 3,
+    "flagged": false,
+    "score": -0.17,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "onset=injury"
+    ],
+    "unknownFacts": [
+     "region_outer",
+     "wrist_lift",
+     "palm_down_turn"
+    ],
+    "rankRationale": "Score -0.17 = base -0.17.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Overloaded tendons on the inner elbow (golfer's elbow)",
+    "reason": "Lack of an injury‑onset pattern reduces the probability of golfer's elbow, with inner‑elbow location and wrist curl still uncertain. (0 of 3 features confirmed, 1 contradicted, 2 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "medial_epicondylitis",
+    "rank": 4,
+    "flagged": false,
+    "score": -0.2,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "onset=injury"
+    ],
+    "unknownFacts": [
+     "region_inner",
+     "wrist_curl"
+    ],
+    "rankRationale": "Score -0.20 = base -0.20.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible referred pain from the heart or a blood vessel",
+    "reason": "Pain does not increase with exertion and there are no chest or breathing symptoms, arguing against a cardiac or vascular referral. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "cardiac_or_vessel_referral",
+    "rank": 5,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "exertion_pain=false",
+     "chest=false",
+     "breathing=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible inflammatory joint disease",
+    "reason": "Absence of bilateral involvement, systemic signs, and chronic duration makes inflammatory arthritis unlikely. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "inflammatory_arthritis",
+    "rank": 6,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "both_elbows=false",
+     "systemic=false",
+     "weeks=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible nerve or blood-supply problem in the arm",
+    "reason": "No numbness or severe movement limitation is reported, decreasing the chance of a neurovascular problem. (0 of 2 features confirmed, 2 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "nerve_or_blood_supply_problem",
+    "rank": 7,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "numb_arm=false",
+     "severe_move=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible joint infection",
+    "reason": "Missing swelling, fever, or inflammatory signs makes joint infection improbable. (0 of 2 features confirmed, 2 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "septic_joint",
+    "rank": 8,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "swelling_fever=false",
+     "inflammation=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   }
+  ],
+  "banner": "Demo only, not for real patients.",
+  "downstream": "ranked",
+  "narrowing": {
+   "cluster": true,
+   "candidates": [
+    {
+     "muscleId": "anconeus",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 7 muscles are this close; 3 are shown, equal scores in name order. matched: Q_EL_OUTER; unmatched: none; unknown: Q_EL_BACK, Q_EL_PUNCH."
+    },
+    {
+     "muscleId": "brachioradialis",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 7 muscles are this close; 3 are shown, equal scores in name order. matched: Q_EL_OUTER; unmatched: none; unknown: Q_EL_CURL."
+    },
+    {
+     "muscleId": "extensor_carpi_radialis_brevis",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 7 muscles are this close; 3 are shown, equal scores in name order. matched: Q_EL_OUTER; unmatched: none; unknown: Q_EL_WRIST_BACK, Q_EL_GRIP."
+    }
+   ]
+  },
+  "muscleNote": "The fixed muscle questions could not settle on one muscle: if anconeus: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 7 muscles are this close; 3 are shown, equal scores in name order. matched: Q_EL_OUTER; unmatched: none; unknown: Q_EL_BACK, Q_EL_PUNCH.; if brachioradialis: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 7 muscles are this close; 3 are shown, equal scores in name order. matched: Q_EL_OUTER; unmatched: none; unknown: Q_EL_CURL.; if extensor_carpi_radialis_brevis: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 7 muscles are this close; 3 are shown, equal scores in name order. matched: Q_EL_OUTER; unmatched: none; unknown: Q_EL_WRIST_BACK, Q_EL_GRIP.",
+  "movementsNotUsed": [],
+  "evidence": null,
+  "writeUpBy": "llm"
+ },
+ "forearm": {
+  "audience": "doctor",
+  "label": "draft, awaiting clinician review",
+  "intakeId": "nine-forearm",
+  "region": "forearm",
+  "facts": [
+   {
+    "label": "Tapped region",
+    "value": "Not recorded"
+   },
+   {
+    "label": "Do you have chest pressure, heaviness or squeezing now?",
+    "value": "No"
+   },
+   {
+    "label": "Are you struggling to breathe or suddenly short of breath now?",
+    "value": "No"
+   },
+   {
+    "label": "How did the forearm pain start?",
+    "value": "gradual"
+   },
+   {
+    "label": "Does your forearm hurt when you exercise or walk, and does the pain go away when you rest?",
+    "value": "No"
+   },
+   {
+    "label": "Is the pain in your forearm severe, and is it difficult to move?",
+    "value": "No"
+   },
+   {
+    "label": "Does your forearm tingle or feel numb, or have you suddenly lost strength or feeling in it?",
+    "value": "No"
+   },
+   {
+    "label": "Is your forearm swollen, red or hot, or do you feel feverish, shivery or unwell, or have night sweats, loss of appetite or weight loss?",
+    "value": "No"
+   },
+   {
+    "label": "Is your forearm very painful, hard and tight, and much worse when you move your fingers or wrist?",
+    "value": "No"
+   },
+   {
+    "label": "Have you ever had cancer, HIV, TB (tuberculosis) or inflammatory arthritis?",
+    "value": "Yes"
+   },
+   {
+    "label": "Has the pain lasted more than a few weeks without getting better?",
+    "value": "No"
+   },
+   {
+    "label": "Does the pain not improve with rest, or is it worse at night?",
+    "value": "No"
+   },
+   {
+    "label": "Is the pain severe and did it start suddenly, or is it getting worse quickly?",
+    "value": "No"
+   },
+   {
+    "label": "App answer Q_FA_FRONT",
+    "value": "Yes"
+   }
+  ],
+  "gate": {
+   "verdict": "SAFE",
+   "level": "SOON",
+   "score": 2,
+   "firedRules": [
+    {
+     "ruleId": "P_history_serious",
+     "matchedAnswers": [
+      "history_serious"
+     ],
+     "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf",
+     "reason": "A history of cancer, HIV, TB or inflammatory arthritis with new forearm pain.",
+     "points": 2
+    }
+   ]
+  },
+  "differential": [
+   {
+    "condition": "Overloaded forearm tendons",
+    "reason": "Gradual onset of pain aligns with tendon overload, but the absence of a multi‑week duration and the unknown ability to make a fist or open fingers limit confidence. (1 of 4 features confirmed, 1 contradicted, 2 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "overuse_tendon_pain",
+    "rank": 1,
+    "flagged": false,
+    "score": 0.2,
+    "matchedFacts": [
+     "onset=gradual"
+    ],
+    "contradictedFacts": [
+     "weeks=false"
+    ],
+    "unknownFacts": [
+     "make_fist",
+     "open_fingers"
+    ],
+    "rankRationale": "Score 0.20 = base 0.20.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Strain of the muscles that turn the forearm",
+    "reason": "Pain may involve the muscles that rotate the forearm, although the patient's capacity to turn the palm up or down has not been assessed. (0 of 2 features confirmed, 2 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "forearm_rotation_strain",
+    "rank": 2,
+    "flagged": false,
+    "score": 0.0,
+    "matchedFacts": [],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "palm_down_turn",
+     "palm_up_turn"
+    ],
+    "rankRationale": "Score 0.00 = base 0.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Strain of the forearm muscles",
+    "reason": "A non‑gradual onset is less typical for a simple strain, and the lack of information on wrist lifting or curling leaves uncertainty. (0 of 3 features confirmed, 1 contradicted, 2 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "forearm_muscle_strain",
+    "rank": 3,
+    "flagged": false,
+    "score": -0.25,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "onset=gradual"
+    ],
+    "unknownFacts": [
+     "wrist_lift",
+     "wrist_curl"
+    ],
+    "rankRationale": "Score -0.25 = base -0.25.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible broken bone in the forearm",
+    "reason": "The lack of a snapping injury, gradual onset, and severe pain with movement argue against a forearm fracture. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "forearm_fracture",
+    "rank": 4,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "snap_shape=false",
+     "onset=gradual",
+     "severe_move=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible nerve or blood-supply problem in the arm",
+    "reason": "No reported numbness in the arm makes a primary nerve or vascular problem less likely. (0 of 1 features confirmed, 1 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "nerve_or_blood_supply_problem",
+    "rank": 5,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "numb_arm=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible infection",
+    "reason": "Absence of swelling, fever, or other inflammatory signs reduces the likelihood of infection. (0 of 2 features confirmed, 2 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "septic_joint_or_soft_tissue",
+    "rank": 6,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "swelling_fever=false",
+     "inflammation=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible blood-vessel problem or referred pain",
+    "reason": "No pain on exertion, chest symptoms, or breathing difficulty makes a vascular or referred cardiac source unlikely. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+    "conditionId": "vessel_or_cardiac_referral",
+    "rank": 7,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "exertion_pain=false",
+     "chest=false",
+     "breathing=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   }
+  ],
+  "banner": "Demo only, not for real patients.",
+  "downstream": "ranked",
+  "narrowing": {
+   "cluster": true,
+   "candidates": [
+    {
+     "muscleId": "flexor_carpi_radialis",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 8 muscles are this close; 3 are shown, equal scores in name order. matched: Q_FA_FRONT; unmatched: none; unknown: Q_FA_WRIST_FWD."
+    },
+    {
+     "muscleId": "flexor_carpi_ulnaris",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 8 muscles are this close; 3 are shown, equal scores in name order. matched: Q_FA_FRONT; unmatched: none; unknown: Q_FA_INNER, Q_FA_WRIST_FWD."
+    },
+    {
+     "muscleId": "flexor_digitorum_profundus",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 8 muscles are this close; 3 are shown, equal scores in name order. matched: Q_FA_FRONT; unmatched: none; unknown: Q_FA_WRIST_FWD, Q_FA_FIST."
+    }
+   ]
+  },
+  "muscleNote": "The fixed muscle questions could not settle on one muscle: if flexor_carpi_radialis: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 8 muscles are this close; 3 are shown, equal scores in name order. matched: Q_FA_FRONT; unmatched: none; unknown: Q_FA_WRIST_FWD.; if flexor_carpi_ulnaris: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 8 muscles are this close; 3 are shown, equal scores in name order. matched: Q_FA_FRONT; unmatched: none; unknown: Q_FA_INNER, Q_FA_WRIST_FWD.; if flexor_digitorum_profundus: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 8 muscles are this close; 3 are shown, equal scores in name order. matched: Q_FA_FRONT; unmatched: none; unknown: Q_FA_WRIST_FWD, Q_FA_FIST.",
+  "movementsNotUsed": [],
+  "evidence": null,
+  "writeUpBy": "llm"
+ },
+ "head": {
+  "audience": "doctor",
+  "label": "draft, awaiting clinician review",
+  "intakeId": "nine-head",
+  "region": "head",
+  "facts": [
+   {
+    "label": "Tapped region",
+    "value": "Not recorded"
+   },
+   {
+    "label": "Do you have chest pain, pressure or tightness now?",
+    "value": "No"
+   },
+   {
+    "label": "Are you struggling to breathe or suddenly short of breath now?",
+    "value": "No"
+   },
+   {
+    "label": "How did the head or jaw pain start?",
+    "value": "gradual"
+   },
+   {
+    "label": "Did the pain start suddenly and is it extremely painful?",
+    "value": "No"
+   },
+   {
+    "label": "Have you had a seizure (fit) with this pain?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have numbness or weakness in your face or body, or trouble speaking, balancing, walking or remembering things?",
+    "value": "No"
+   },
+   {
+    "label": "Have you lost vision, in one eye or both?",
+    "value": "No"
+   },
+   {
+    "label": "Do you feel drowsy or confused?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have a rash that does not fade when a glass is rolled over it?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have a very high temperature, a stiff neck, or are bright lights bothering you?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have a headache and have you had a head injury in the last 3 months, such as a fall or an accident?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have vision or eye problems, such as blurred or double vision?",
+    "value": "No"
+   },
+   {
+    "label": "Is the pain triggered or made worse by coughing, sneezing, bending down or exercising?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have a headache and are you being sick (vomiting)?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have jaw pain when eating, or a sore or tender scalp or temple?",
+    "value": "No"
+   },
+   {
+    "label": "Are you unable to eat or drink because of the pain?",
+    "value": "No"
+   },
+   {
+    "label": "Does your jaw pain come on when you exert yourself, for example walking fast or climbing stairs, and ease when you rest?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have difficulty opening your mouth fully, or does your jaw lock?",
+    "value": "Yes"
+   },
+   {
+    "label": "Do you have frequent, severe headaches?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have clicking, popping or grinding noises when you move your jaw?",
+    "value": "No"
+   },
+   {
+    "label": "Have you tried treating the headache yourself and is it not getting better, or getting worse?",
+    "value": "No"
+   },
+   {
+    "label": "Do you regularly get headaches?",
+    "value": "No"
+   },
+   {
+    "label": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease?",
+    "value": "No"
+   },
+   {
+    "label": "Have you lost weight without trying to?",
+    "value": "No"
+   },
+   {
+    "label": "App answer Q_HJ_CHEEK",
+    "value": "Yes"
+   }
+  ],
+  "gate": {
+   "verdict": "SAFE",
+   "level": "SOON",
+   "score": 2,
+   "firedRules": [
+    {
+     "ruleId": "P_jaw_locking",
+     "matchedAnswers": [
+      "jaw_locking"
+     ],
+     "source": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+     "reason": "Difficulty opening the mouth fully, or the jaw locking.",
+     "points": 2
+    }
+   ]
+  },
+  "differential": [
+   {
+    "condition": "Jaw joint pain (temporomandibular disorder)",
+    "reason": "Jaw locking is present while clicking is absent; other functional findings (wide opening, clenching, side‑to‑side movement) are unknown, leaving temporomandibular disorder possible but not confirmed. (1 of 5 features confirmed, 1 contradicted, 3 unknown.)",
+    "source": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+    "conditionId": "jaw_joint_disorder",
+    "rank": 1,
+    "flagged": false,
+    "score": 0.0,
+    "matchedFacts": [
+     "jaw_locking=true"
+    ],
+    "contradictedFacts": [
+     "clicking=false"
+    ],
+    "unknownFacts": [
+     "open_wide",
+     "clench_teeth",
+     "jaw_side_to_side"
+    ],
+    "rankRationale": "Score 0.00 = base 0.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Tension-type headache",
+    "reason": "Typical features such as regularity and lack of improvement are absent, and facial tension signs are unknown, making tension‑type headache less likely. (0 of 4 features confirmed, 2 contradicted, 2 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/headaches/",
+    "conditionId": "tension_type_headache",
+    "rank": 2,
+    "flagged": false,
+    "score": -0.6,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "regular=false",
+     "not_improving=false"
+    ],
+    "unknownFacts": [
+     "frown",
+     "raise_brows"
+    ],
+    "rankRationale": "Score -0.60 = base -0.60.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible inflamed blood vessels in the head",
+    "reason": "Absence of jaw claudication, visual disturbances, and vision loss argues against giant cell arteritis. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/headaches/",
+    "conditionId": "giant_cell_arteritis",
+    "rank": 3,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "jaw_eating_scalp=false",
+     "vision_problems=false",
+     "vision_loss=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible serious effect of a head injury",
+    "reason": "No history of recent head trauma, loss of consciousness, or neurological changes makes a head‑injury complication unlikely. (0 of 7 features confirmed, 7 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/headaches/",
+    "conditionId": "head_injury_complication",
+    "rank": 4,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "head_injury_3m=false",
+     "inj_conscious=false",
+     "inj_mechanism=false",
+     "inj_skull=false",
+     "inj_senses=false",
+     "inj_behaviour=false",
+     "inj_111=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible referred pain from the heart",
+    "reason": "Lack of exertional jaw pain, chest discomfort, or dyspnea reduces the likelihood of cardiac referred pain. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/conditions/heart-attack/",
+    "conditionId": "jaw_pain_from_the_heart",
+    "rank": 5,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "jaw_exertion=false",
+     "chest=false",
+     "breathing=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible infection around the brain",
+    "reason": "Absence of fever, neck stiffness, rash, or vomiting makes meningitis improbable. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/headaches/",
+    "conditionId": "meningitis",
+    "rank": 6,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "fever_stiff_neck=false",
+     "rash=false",
+     "sick_vomiting=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible stroke",
+    "reason": "No stroke signs, visual loss, or altered mental status are present, decreasing stroke probability. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/headaches/",
+    "conditionId": "stroke",
+    "rank": 7,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "stroke_signs=false",
+     "vision_loss=false",
+     "drowsy_confused=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible bleeding around the brain",
+    "reason": "Lack of sudden severe headache, seizures, or visual loss argues against subarachnoid hemorrhage. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/headaches/",
+    "conditionId": "sudden_severe_headache",
+    "rank": 8,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "sudden_severe=false",
+     "seizure=false",
+     "vision_loss=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   }
+  ],
+  "banner": "Demo only, not for real patients.",
+  "downstream": "ranked",
+  "narrowing": {
+   "cluster": false,
+   "candidates": [
+    {
+     "muscleId": "masseter",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. matched: Q_HJ_CHEEK; unmatched: none; unknown: Q_HJ_CLENCH."
+    }
+   ]
+  },
+  "muscleNote": "The fixed muscle questions point to masseter (From the fixed muscle questions; no movements were done. matched: Q_HJ_CHEEK; unmatched: none; unknown: Q_HJ_CLENCH.)",
+  "movementsNotUsed": [],
+  "evidence": null,
+  "writeUpBy": "llm"
+ },
+ "hip": {
+  "audience": "doctor",
+  "label": "draft, awaiting clinician review",
+  "intakeId": "nine-hip",
+  "region": "hip",
+  "facts": [
+   {
+    "label": "Tapped region",
+    "value": "Not recorded"
+   },
+   {
+    "label": "Do you have chest pain, pressure or tightness now?",
+    "value": "No"
+   },
+   {
+    "label": "Are you struggling to breathe or suddenly short of breath now?",
+    "value": "No"
+   },
+   {
+    "label": "How did the hip or groin pain start?",
+    "value": "sudden"
+   },
+   {
+    "label": "Are you unable to walk or put weight on this leg?",
+    "value": "No"
+   },
+   {
+    "label": "Is your hip swollen, hot or a different colour, or do you feel generally unwell or feverish?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have a bulge or lump in your groin?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have pain, a lump or swelling in a testicle? (Answer No if this does not apply to you.)",
+    "value": "No"
+   },
+   {
+    "label": "Is the pain stopping you doing normal activities or affecting your sleep?",
+    "value": "No"
+   },
+   {
+    "label": "Is the pain getting worse or does it keep coming back?",
+    "value": "No"
+   },
+   {
+    "label": "Is your hip stiff for more than 30 minutes after waking up?",
+    "value": "No"
+   },
+   {
+    "label": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease?",
+    "value": "No"
+   },
+   {
+    "label": "Have you lost weight without trying to?",
+    "value": "No"
+   },
+   {
+    "label": "Does the pain not improve with rest, or is it worse at night?",
+    "value": "No"
+   },
+   {
+    "label": "On a scale from 0 to 10, how much does your hip or groin hurt?",
+    "value": "8 score"
+   },
+   {
+    "label": "App answer Q_HP_GROIN",
+    "value": "Yes"
+   }
+  ],
+  "gate": {
+   "verdict": "SAFE",
+   "level": "SOON",
+   "score": 2,
+   "firedRules": [
+    {
+     "ruleId": "P_pain_very_bad",
+     "matchedAnswers": [
+      "pain_score"
+     ],
+     "source": "https://www.nhs.uk/symptoms/hip-pain/",
+     "reason": "Very bad pain (8 to 10 out of 10).",
+     "points": 2
+    }
+   ]
+  },
+  "differential": [
+   {
+    "condition": "Pain from the deep muscles of the buttock",
+    "reason": "Possible deep buttock muscle pain but none of the key features (seated leg turn out/in, back region) are confirmed, leaving high uncertainty. (0 of 3 features confirmed, 3 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hip-pain/",
+    "conditionId": "deep_buttock_muscle_pain",
+    "rank": 1,
+    "flagged": false,
+    "score": 0.0,
+    "matchedFacts": [],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "seated_leg_turn_out",
+     "region_back",
+     "seated_leg_turn_in"
+    ],
+    "rankRationale": "Score 0.00 = base 0.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Strain of the muscles at the front of the hip or inner thigh",
+    "reason": "Possible strain of front hip/inner‑thigh muscles; however, seated knee lift, knee squeeze and front/inner region findings are all unknown, so certainty is low. (0 of 4 features confirmed, 4 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hip-pain/",
+    "conditionId": "groin_or_hip_flexor_strain",
+    "rank": 2,
+    "flagged": false,
+    "score": 0.0,
+    "matchedFacts": [],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "seated_knee_lift",
+     "knee_squeeze",
+     "region_front",
+     "region_inner"
+    ],
+    "rankRationale": "Score 0.00 = base 0.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Pain from the tendons on the outer hip",
+    "reason": "Pain from gluteal tendons is less likely because the sudden onset is contradicted, and the outer‑hip region and side‑lying leg lift are unknown. (0 of 3 features confirmed, 1 contradicted, 2 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hip-pain/",
+    "conditionId": "gluteal_tendon_pain",
+    "rank": 3,
+    "flagged": false,
+    "score": -0.25,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "onset=sudden"
+    ],
+    "unknownFacts": [
+     "region_outer",
+     "side_lying_leg_lift"
+    ],
+    "rankRationale": "Score -0.25 = base -0.25.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible broken bone or dislocated hip",
+    "reason": "A fracture or dislocation is unlikely as weight‑bearing ability, leg numbness and sudden onset are all contradicted. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hip-pain/",
+    "conditionId": "hip_fracture_or_dislocation",
+    "rank": 4,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "weight_bearing=false",
+     "numb_leg=false",
+     "onset=sudden"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible wear-related hip joint pain",
+    "reason": "Hip osteoarthritis is unlikely given that morning stiffness, activity limitation, sudden onset and worsening are all contradicted. (0 of 4 features confirmed, 4 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hip-pain/",
+    "conditionId": "hip_osteoarthritis",
+    "rank": 5,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "morning_stiffness=false",
+     "limits_activity=false",
+     "onset=sudden",
+     "worsening=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible joint infection",
+    "reason": "Joint infection is unlikely because swelling, heat, fever and discoloration are all contradicted. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hip-pain/",
+    "conditionId": "septic_hip",
+    "rank": 6,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "swollen_hot=false",
+     "fever_unwell=false",
+     "colour=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible hernia that is trapped",
+    "reason": "A trapped hernia is unlikely since the presence of a painful groin lump and other lump findings are all contradicted. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/conditions/hernia/",
+    "conditionId": "strangulated_hernia",
+    "rank": 7,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "lump_other=false",
+     "lump_painful=false",
+     "groin_lump=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible twisted testicle",
+    "reason": "Twisted testicle is unlikely as severe pain, systemic symptoms and lasting issues are all contradicted. (0 of 4 features confirmed, 4 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/testicle-pain/",
+    "conditionId": "testicular_torsion",
+    "rank": 8,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "testicle_severe=false",
+     "testicle_sick=false",
+     "testicle_lasting=false",
+     "testicle_issue=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   }
+  ],
+  "banner": "Demo only, not for real patients.",
+  "downstream": "ranked",
+  "narrowing": {
+   "cluster": true,
+   "candidates": [
+    {
+     "muscleId": "adductor_longus",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 6 muscles are this close; 3 are shown, equal scores in name order. matched: Q_HP_GROIN; unmatched: none; unknown: Q_HP_INNER, Q_HP_KNEE_UP, Q_HP_SQUEEZE."
+    },
+    {
+     "muscleId": "iliacus",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 6 muscles are this close; 3 are shown, equal scores in name order. matched: Q_HP_GROIN; unmatched: none; unknown: Q_HP_KNEE_UP, Q_HP_TURN_OUT."
+    },
+    {
+     "muscleId": "pectineus",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 6 muscles are this close; 3 are shown, equal scores in name order. matched: Q_HP_GROIN; unmatched: none; unknown: Q_HP_INNER, Q_HP_KNEE_UP, Q_HP_SQUEEZE, Q_HP_TURN_IN."
+    }
+   ]
+  },
+  "muscleNote": "The fixed muscle questions could not settle on one muscle: if adductor_longus: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 6 muscles are this close; 3 are shown, equal scores in name order. matched: Q_HP_GROIN; unmatched: none; unknown: Q_HP_INNER, Q_HP_KNEE_UP, Q_HP_SQUEEZE.; if iliacus: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 6 muscles are this close; 3 are shown, equal scores in name order. matched: Q_HP_GROIN; unmatched: none; unknown: Q_HP_KNEE_UP, Q_HP_TURN_OUT.; if pectineus: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 6 muscles are this close; 3 are shown, equal scores in name order. matched: Q_HP_GROIN; unmatched: none; unknown: Q_HP_INNER, Q_HP_KNEE_UP, Q_HP_SQUEEZE, Q_HP_TURN_IN.",
+  "movementsNotUsed": [],
+  "evidence": null,
+  "writeUpBy": "llm"
+ },
+ "neck": {
+  "audience": "doctor",
+  "label": "draft, awaiting clinician review",
+  "intakeId": "nine-neck",
+  "region": "neck",
+  "facts": [
+   {
+    "label": "Tapped region",
+    "value": "Not recorded"
+   },
+   {
+    "label": "Do you have chest pain, pressure or tightness now?",
+    "value": "No"
+   },
+   {
+    "label": "Are you struggling to breathe or suddenly short of breath now?",
+    "value": "No"
+   },
+   {
+    "label": "How did the neck pain start?",
+    "value": "gradual"
+   },
+   {
+    "label": "Do you feel feverish, shivery or very unwell, or do you have a very bad headache or a rash?",
+    "value": "Yes"
+   },
+   {
+    "label": "Is your neck stiff and does bright light hurt your eyes?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have spots or a rash that does not fade when you press a glass on it?",
+    "value": "No"
+   },
+   {
+    "label": "Are you confused, is your speech slurred, or are you very sleepy and hard to wake?",
+    "value": "No"
+   },
+   {
+    "label": "Are both hands clumsy or weak, for example trouble with buttons or writing?",
+    "value": "No"
+   },
+   {
+    "label": "Is your walking unsteady, or are your legs weak or stiff, since the neck pain started?",
+    "value": "No"
+   },
+   {
+    "label": "Did the neck pain start suddenly and severely, together with dizziness, double vision, a drooping eyelid or a drooping face?",
+    "value": "No"
+   },
+   {
+    "label": "Has your neck changed shape or does it look out of place?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have a very high temperature, or feel hot, cold or shivery?",
+    "value": "Yes"
+   },
+   {
+    "label": "Do you have a very painful headache?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have pins and needles or a cold arm?",
+    "value": "No"
+   },
+   {
+    "label": "Have painkillers like paracetamol or ibuprofen not helped?",
+    "value": "No"
+   },
+   {
+    "label": "Has a doctor ever told you that you had cancer, HIV, TB (tuberculosis) or an inflammatory joint disease?",
+    "value": "No"
+   },
+   {
+    "label": "Have you lost weight without trying to?",
+    "value": "No"
+   },
+   {
+    "label": "Does the pain not improve with rest, or is it worse at night?",
+    "value": "No"
+   },
+   {
+    "label": "Is the pain severe and did it start suddenly, or is it getting worse quickly?",
+    "value": "No"
+   },
+   {
+    "label": "App answer Q_NK_FRONT_SIDE",
+    "value": "Yes"
+   }
+  ],
+  "gate": {
+   "verdict": "SAFE",
+   "level": "SOON",
+   "score": 2,
+   "firedRules": [
+    {
+     "ruleId": "P_fever",
+     "matchedAnswers": [
+      "fever"
+     ],
+     "source": "https://www.nhs.uk/conditions/meningitis/",
+     "reason": "A very high temperature, or feeling hot, cold or shivery.",
+     "points": 2
+    }
+   ]
+  },
+  "differential": [
+   {
+    "condition": "Strain of the neck muscles",
+    "reason": "Gradual onset supports a muscle strain, but the lack of information on side tilt, back region involvement, and shoulder shrug leaves some uncertainty. (1 of 4 features confirmed, 3 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+    "conditionId": "neck_muscle_strain",
+    "rank": 1,
+    "flagged": false,
+    "score": 0.17,
+    "matchedFacts": [
+     "onset=gradual"
+    ],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "side_tilt",
+     "region_back",
+     "shoulder_shrug"
+    ],
+    "rankRationale": "Score 0.17 = base 0.17.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible wear-related neck pain",
+    "reason": "Gradual onset is compatible with wear‑related pain, yet being younger than 65 and having pain relief with analgesics argue against typical degenerative changes; resisted head‑back movement is unknown. (1 of 4 features confirmed, 2 contradicted, 1 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+    "conditionId": "neck_joint_wear",
+    "rank": 2,
+    "flagged": false,
+    "score": 0.0,
+    "matchedFacts": [
+     "onset=gradual"
+    ],
+    "contradictedFacts": [
+     "age65=false",
+     "painkillers_failed=false"
+    ],
+    "unknownFacts": [
+     "resisted_head_back"
+    ],
+    "rankRationale": "Score 0.00 = base 0.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible infection around the brain",
+    "reason": "Fever is present, but the absence of rash, photophobia, headache, and confusion makes meningitis unlikely. (1 of 5 features confirmed, 4 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/conditions/meningitis/",
+    "conditionId": "meningitis",
+    "rank": 3,
+    "flagged": false,
+    "score": -0.6,
+    "matchedFacts": [
+     "fever=true"
+    ],
+    "contradictedFacts": [
+     "rash=false",
+     "light=false",
+     "headache=false",
+     "confused=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -0.60 = base -0.60.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible neck sprain after an injury",
+    "reason": "The injury is not of gradual onset and the patient can turn the neck, which reduces the likelihood of whiplash; turning toward and back‑region pain remain unknown. (0 of 4 features confirmed, 2 contradicted, 2 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+    "conditionId": "whiplash_sprain",
+    "rank": 4,
+    "flagged": false,
+    "score": -0.6,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "onset=gradual",
+     "cannot_turn=false"
+    ],
+    "unknownFacts": [
+     "head_turn_toward",
+     "region_back"
+    ],
+    "rankRationale": "Score -0.60 = base -0.60.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Irritated nerve in the neck",
+    "reason": "No arm symptoms and pain relief with analgesics decrease the suspicion for nerve irritation; response to turning the head away is unknown. (0 of 3 features confirmed, 2 contradicted, 1 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+    "conditionId": "neck_nerve_irritation",
+    "rank": 5,
+    "flagged": false,
+    "score": -0.75,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "arm_signs=false",
+     "painkillers_failed=false"
+    ],
+    "unknownFacts": [
+     "head_turn_away"
+    ],
+    "rankRationale": "Score -0.75 = base -0.75.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible referred pain from the heart",
+    "reason": "Absence of chest pain, breathing difficulty, and arm signs makes a cardiac referred pain source improbable. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/conditions/heart-attack/",
+    "conditionId": "cardiac_referral",
+    "rank": 6,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "chest=false",
+     "breathing=false",
+     "arm_signs=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible tear in a neck blood vessel, or a stroke",
+    "reason": "No dissection signs, confusion, headache, and the gradual onset all argue against a vascular tear or stroke. (0 of 4 features confirmed, 4 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+    "conditionId": "neck_artery_tear_or_stroke",
+    "rank": 7,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "dissection_signs=false",
+     "confused=false",
+     "headache=false",
+     "onset=gradual"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible broken bone or injury in the neck",
+    "reason": "Lack of a dangerous mechanism, limb tingling, inability to turn, being under 65, and gradual onset all make fracture or instability unlikely. (0 of 5 features confirmed, 5 contradicted, 0 unknown.)",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/11597285/",
+    "conditionId": "neck_fracture_or_instability",
+    "rank": 8,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "dangerous_mechanism=false",
+     "limb_tingling=false",
+     "cannot_turn=false",
+     "age65=false",
+     "onset=gradual"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   }
+  ],
+  "banner": "Demo only, not for real patients.",
+  "downstream": "ranked",
+  "narrowing": {
+   "cluster": true,
+   "candidates": [
+    {
+     "muscleId": "scalenes",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_NK_FRONT_SIDE; unmatched: none; unknown: Q_NK_TURN_TOWARD, Q_NK_CHIN_DOWN, Q_NK_DEEP_BREATH, Q_NK_EAR_SHOULDER."
+    },
+    {
+     "muscleId": "sternocleidomastoid",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_NK_FRONT_SIDE; unmatched: none; unknown: Q_NK_TURN_AWAY, Q_NK_CHIN_DOWN, Q_NK_EAR_SHOULDER."
+    }
+   ]
+  },
+  "muscleNote": "The fixed muscle questions could not settle on one muscle: if scalenes: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_NK_FRONT_SIDE; unmatched: none; unknown: Q_NK_TURN_TOWARD, Q_NK_CHIN_DOWN, Q_NK_DEEP_BREATH, Q_NK_EAR_SHOULDER.; if sternocleidomastoid: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. matched: Q_NK_FRONT_SIDE; unmatched: none; unknown: Q_NK_TURN_AWAY, Q_NK_CHIN_DOWN, Q_NK_EAR_SHOULDER.",
+  "movementsNotUsed": [],
+  "evidence": null,
+  "writeUpBy": "llm"
+ },
+ "wrist": {
+  "audience": "doctor",
+  "label": "draft, awaiting clinician review",
+  "intakeId": "nine-wrist",
+  "region": "wrist",
+  "facts": [
+   {
+    "label": "Tapped region",
+    "value": "Not recorded"
+   },
+   {
+    "label": "Do you have chest pain, pressure or tightness now?",
+    "value": "No"
+   },
+   {
+    "label": "Are you struggling to breathe or suddenly short of breath now?",
+    "value": "No"
+   },
+   {
+    "label": "How did the wrist or hand pain start?",
+    "value": "injury"
+   },
+   {
+    "label": "Did you hear a snap, grinding or popping noise when you were injured?",
+    "value": "No"
+   },
+   {
+    "label": "Since the fall or injury, is it painful or difficult to move your wrist, hand, fingers or thumb?",
+    "value": "Yes"
+   },
+   {
+    "label": "Is the pain in your wrist or hand severe?",
+    "value": "No"
+   },
+   {
+    "label": "Are you unable to move your wrist, thumb or fingers, or to hold things?",
+    "value": "No"
+   },
+   {
+    "label": "Have you lost the feeling in part or all of your hand, or suddenly lost strength or feeling in it?",
+    "value": "No"
+   },
+   {
+    "label": "Has your wrist, hand, finger or thumb changed shape or colour?",
+    "value": "No"
+   },
+   {
+    "label": "Is the feeling reduced in both hands, with increasing clumsiness, such as trouble with buttons or handling money?",
+    "value": "No"
+   },
+   {
+    "label": "Is your wrist or hand swollen, warm, red or stiff, or is there a lump; or do you feel faint, dizzy, sick, feverish or unwell, or have night sweats, loss of appetite or weight loss?",
+    "value": "No"
+   },
+   {
+    "label": "After the fall or injury, is the base of your thumb, just below the wrist on the thumb side, very sore when you press it?",
+    "value": "No"
+   },
+   {
+    "label": "Is one finger swollen, red and painful, held slightly bent, with pain when you try to straighten it?",
+    "value": "No"
+   },
+   {
+    "label": "Have you ever had cancer, HIV, TB (tuberculosis) or inflammatory arthritis?",
+    "value": "No"
+   },
+   {
+    "label": "Are both hands painful, with a lot of stiffness in the morning?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have any tingling or loss of sensation in your hand or wrist?",
+    "value": "No"
+   },
+   {
+    "label": "Do you have diabetes?",
+    "value": "No"
+   },
+   {
+    "label": "Has the pain not improved after treating it at home for 2 weeks?",
+    "value": "No"
+   },
+   {
+    "label": "Does the pain not improve with rest, or is it worse at night?",
+    "value": "No"
+   },
+   {
+    "label": "Is the pain severe and did it start suddenly, or is it getting worse quickly?",
+    "value": "No"
+   },
+   {
+    "label": "App answer Q_WR_PALM",
+    "value": "Yes"
+   }
+  ],
+  "gate": {
+   "verdict": "SAFE",
+   "level": "SOON",
+   "score": 2,
+   "firedRules": [
+    {
+     "ruleId": "P_move_after_injury",
+     "matchedAnswers": [
+      "move_after_injury"
+     ],
+     "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+     "reason": "Pain or difficulty moving after a fall or injury.",
+     "points": 2
+    }
+   ]
+  },
+  "differential": [
+   {
+    "condition": "Possible wrist sprain",
+    "reason": "A wrist sprain is plausible because the injury onset is confirmed, but key functional tests (wrist lift, wrist curl) are unknown, leaving some uncertainty. (1 of 3 features confirmed, 2 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+    "conditionId": "wrist_sprain",
+    "rank": 1,
+    "flagged": false,
+    "score": 0.5,
+    "matchedFacts": [
+     "onset=injury"
+    ],
+    "contradictedFacts": [],
+    "unknownFacts": [
+     "wrist_lift",
+     "wrist_curl"
+    ],
+    "rankRationale": "Score 0.50 = base 0.50.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Strain of the muscles and tendons of the hand",
+    "reason": "Strain of hand muscles/tendons is less likely as the duration of weeks is contradicted and no positive findings are confirmed; functional tests (make fist, open fingers) remain unknown. (0 of 3 features confirmed, 1 contradicted, 2 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+    "conditionId": "hand_tendon_strain",
+    "rank": 2,
+    "flagged": false,
+    "score": -0.25,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "weeks=false"
+    ],
+    "unknownFacts": [
+     "make_fist",
+     "open_fingers"
+    ],
+    "rankRationale": "Score -0.25 = base -0.25.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Overloaded tendons on the thumb side of the wrist",
+    "reason": "Overloaded thumb‑side tendons are unlikely because the injury onset is contradicted, and specific thumb movements are unknown. (0 of 3 features confirmed, 1 contradicted, 2 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+    "conditionId": "thumb_side_tendon_pain",
+    "rank": 3,
+    "flagged": false,
+    "score": -0.25,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "onset=injury"
+    ],
+    "unknownFacts": [
+     "thumb_tip_bend",
+     "thumb_to_little_finger"
+    ],
+    "rankRationale": "Score -0.25 = base -0.25.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible broken bone in the wrist or hand",
+    "reason": "A wrist or hand fracture is possible given confirmed injury onset and ability to move after injury, but the absence of snap, deformity, or inability to move reduces likelihood. (2 of 5 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+    "conditionId": "wrist_fracture",
+    "rank": 4,
+    "flagged": false,
+    "score": -0.4,
+    "matchedFacts": [
+     "onset=injury",
+     "move_after_injury=true"
+    ],
+    "contradictedFacts": [
+     "snap=false",
+     "shape_colour=false",
+     "cannot_move=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -0.40 = base -0.40.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Pressure on the nerve at the wrist (carpal tunnel)",
+    "reason": "Carpal tunnel is unlikely; the injury onset is contradicted and typical tingling is absent, though thumb‑to‑little‑finger testing is still unknown. (0 of 4 features confirmed, 3 contradicted, 1 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+    "conditionId": "carpal_tunnel_syndrome",
+    "rank": 5,
+    "flagged": false,
+    "score": -0.83,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "tingling=false",
+     "onset=injury",
+     "diabetes=false"
+    ],
+    "unknownFacts": [
+     "thumb_to_little_finger"
+    ],
+    "rankRationale": "Score -0.83 = base -0.83.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible inflammatory joint disease",
+    "reason": "Inflammatory arthritis is unlikely as all systemic and joint signs (bilateral stiffness, warmth, swelling, systemic symptoms) are contradicted. (0 of 4 features confirmed, 4 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+    "conditionId": "inflammatory_arthritis",
+    "rank": 6,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "both_hands_stiff=false",
+     "warm_swollen=false",
+     "systemic=false",
+     "weeks=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible nerve injury or pressure on the spinal cord",
+    "reason": "Nerve or spinal cord injury is unlikely because loss of feeling and clumsiness are contradicted. (0 of 2 features confirmed, 2 contradicted, 0 unknown.)",
+    "source": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+    "conditionId": "nerve_or_cord_problem",
+    "rank": 7,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "lost_feeling=false",
+     "both_hands_clumsy=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   },
+   {
+    "condition": "Possible joint infection",
+    "reason": "Joint infection is unlikely as swelling, fever, and painful lump are all contradicted. (0 of 3 features confirmed, 3 contradicted, 0 unknown.)",
+    "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK05-Wrist-and-Hand-Pain.pdf",
+    "conditionId": "septic_joint",
+    "rank": 8,
+    "flagged": false,
+    "score": -1.0,
+    "matchedFacts": [],
+    "contradictedFacts": [
+     "swelling_fever=false",
+     "lump_painful=false",
+     "warm_swollen=false"
+    ],
+    "unknownFacts": [],
+    "rankRationale": "Score -1.00 = base -1.00.",
+    "label": "draft, awaiting clinician review"
+   }
+  ],
+  "banner": "Demo only, not for real patients.",
+  "downstream": "ranked",
+  "narrowing": {
+   "cluster": true,
+   "candidates": [
+    {
+     "muscleId": "flexor_carpi_radialis",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 10 muscles are this close; 3 are shown, equal scores in name order. matched: Q_WR_PALM; unmatched: none; unknown: Q_WR_WRIST_FWD."
+    },
+    {
+     "muscleId": "flexor_carpi_ulnaris",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 10 muscles are this close; 3 are shown, equal scores in name order. matched: Q_WR_PALM; unmatched: none; unknown: Q_WR_LITTLE, Q_WR_WRIST_FWD."
+    },
+    {
+     "muscleId": "flexor_digitorum_profundus",
+     "confidence": 0.5,
+     "reason": "From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 10 muscles are this close; 3 are shown, equal scores in name order. matched: Q_WR_PALM; unmatched: none; unknown: Q_WR_WRIST_FWD, Q_WR_FIST."
+    }
+   ]
+  },
+  "muscleNote": "The fixed muscle questions could not settle on one muscle: if flexor_carpi_radialis: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 10 muscles are this close; 3 are shown, equal scores in name order. matched: Q_WR_PALM; unmatched: none; unknown: Q_WR_WRIST_FWD.; if flexor_carpi_ulnaris: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 10 muscles are this close; 3 are shown, equal scores in name order. matched: Q_WR_PALM; unmatched: none; unknown: Q_WR_LITTLE, Q_WR_WRIST_FWD.; if flexor_digitorum_profundus: confidence 0.5, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. 10 muscles are this close; 3 are shown, equal scores in name order. matched: Q_WR_PALM; unmatched: none; unknown: Q_WR_WRIST_FWD, Q_WR_FIST.",
+  "movementsNotUsed": [],
+  "evidence": null,
+  "writeUpBy": "llm"
+ }
+}
