@@ -206,6 +206,14 @@ PHRASES = {
 PHRASES.update({region: {question_id: p(True, *(text.split("|") for text in texts)) for question_id, texts in questions.items()}
                 for region, questions in MORE.items()})
 
+#: Found by a trial run with everything switched on: the rule behind these questions only stops the flow after an injury.
+STOPS_ONLY_AFTER_INJURY = {
+    "knee": ("ottawa_age", "fibula_tender", "patella_tender", "numb_injury", "colour_injury"),
+    "ankle": ("crack", "malleolus_tender", "midfoot_tender", "numb"),
+    "neck": ("age65", "dangerous_mechanism", "limb_tingling", "cannot_turn"),
+    "hip": ("numb_leg",),
+}
+
 #: Notes shown to the reviewers next to a question.
 FLAGS = {
     ("knee", "ottawa_age"): "Unlikely to be typed, and only these fixed wordings are caught (\"I am 60\" is not). Keep or drop?",
@@ -227,7 +235,54 @@ FLAGS = {
     ("hip", "testicle_severe"): "Sensitive Urdu and Roman Urdu wording: a native speaker must check it.",
     ("abdomen", "vaginal_bleeding"): "Sensitive Urdu and Roman Urdu wording: a native speaker must check it.",
     ("calf", "saddle_bladder"): "Sensitive Urdu and Roman Urdu wording: a native speaker must check it.",
+    ("calf", "compartment_signs"): "\"Calf is tight\" opens this, so ordinary tightness after a walk opens it too. Keep or remove?",
 }
+
+
+#: Wordings added 2026-11-29 from made-up test sentences the lists missed (machine-written, awaiting clinician review). Left out on
+#: purpose, for the reviewers to decide: "my toes look purple" (the knee question says blue, grey or cold) and a fall down stairs as
+#: the way back pain started.
+ADDED = {
+    ("knee", "weight_bearing"): {"en": ["not able to walk", "walking is impossible", "cant stand up on it", "cant put any weight on this knee",
+                                        "cant put any weight on my knee",
+                                        "cannot put any weight on my knee"], "roman": ["mujh se chala nahi jata"]},
+    ("knee", "bend"): {"en": ["knee wont fold", "knee will not fold", "cant fold my knee"]},
+    ("knee", "mechanical"): {"en": ["knee keeps locking", "knee is jammed", "cant get it straight"]},
+    ("knee", "shape"): {"en": ["knee looks a weird shape", "knee looks a strange shape", "kneecap looks out of place"]},
+    ("knee", "swelling"): {"en": ["knee is really swollen", "knee is swollen like a balloon", "knee is hugely swollen"]},
+    ("knee", "numb_injury"): {"en": ["numbness below the knee", "toes feel tingly", "foot feels tingly", "leg feels tingly"]},
+    ("knee", "calf"): {"roman": ["pindli soja hua", "pindli soji hui"]},
+    ("ankle", "weight_bearing"): {"en": ["unable to put weight on my ankle", "unable to put weight on my foot", "couldnt put my foot down",
+                                         "cant put my foot down"], "roman": ["paon zameen par nahi rakh sakta"]},
+    ("ankle", "crack"): {"en": ["heard a loud crack", "heard something crack", "popping sound", "cracking sound", "snapping sound"]},
+    ("ankle", "shape"): {"en": ["ankle is bent the wrong way", "ankle looks crooked"]},
+    ("ankle", "colour"): {"en": ["foot looks blue", "foot looks bluish", "foot looks grey"]},
+    ("lumbar", "bladder_bowel"): {"en": ["unable to pee", "cant control my pee", "wet my pants", "wet myself by accident", "lost bladder control",
+                                         "lost bowel control", "leaking urine"], "roman": ["peshab nikal jata"]},
+    ("lumbar", "both_legs"): {"en": ["both of my legs feel numb", "numbness in both of my legs"]},
+    ("lumbar", "saddle"): {"en": ["no feeling down there", "groin has gone numb", "groin is numb", "private parts feel numb", "private parts are numb"]},
+    ("lumbar", "leg_weakness"): {"en": ["foot keeps dragging", "legs feel like they will collapse", "legs have become very weak"]},
+    ("lumbar", "onset"): {"en": ["fell off the roof", "hit by a car"]},
+    ("neck", "limb_tingling"): {"en": ["arms have been tingling", "legs have been tingling"]},
+    ("neck", "hands_clumsy"): {"en": ["dropping things with both hands"]},
+    ("elbow", "severe_move"): {"en": ["pain is awful"]},
+    ("wrist", "snap"): {"en": ["something cracked"]},
+    ("wrist", "severe_pain"): {"en": ["pain in my wrist is unbearable", "pain in my hand is unbearable", "pain is unbearable"]},
+    ("wrist", "shape_colour"): {"en": ["wrist looks bent", "wrist looks crooked"]},
+    ("chest", "sudden_pressure"): {"en": ["chest feels like it is being squeezed", "chest is being squeezed"]},
+    ("chest", "spreads"): {"en": ["pain goes down my left arm", "pain goes down my right arm", "pain goes down my arm"]},
+    ("chest", "pe_signs"): {"en": ["coughed up some blood", "coughing up some blood"]},
+    ("abdomen", "cannot_pee"): {"en": ["not been able to pee", "havent been able to pee"]},
+    ("abdomen", "blood_in_poo"): {"en": ["blood when i went to the toilet"]},
+    ("calf", "compartment_signs"): {"en": ["shin feels rock hard", "calf feels rock hard"]},
+    ("calf", "dvt_signs"): {"en": ["one leg is much more swollen", "one leg is more swollen"]},
+    ("calf", "sudden_hot_swollen"): {"en": ["calf suddenly became red", "calf suddenly became hot", "calf suddenly became swollen"]},
+    ("forearm", "snap_shape"): {"en": ["forearm looks crooked", "forearm looks bent"]},
+    ("head", "drowsy_confused"): {"en": ["really sleepy", "feel muddled"]},
+}
+for (_region, _question), _langs in ADDED.items():
+    for _lang, _phrases in _langs.items():
+        PHRASES[_region][_question][_lang] = list(dict.fromkeys([*PHRASES[_region][_question][_lang], *_phrases]))
 
 
 #: Predictable English variations, applied to every English phrase above, so the lists above stay short enough to check.
@@ -252,7 +307,33 @@ def variations(phrase):
             for other in DETERMINERS:
                 if f" {det} " in text:
                     found.append(text.replace(f" {det} ", f" {other} "))
-    return list(dict.fromkeys(found))
+    return list(dict.fromkeys(with_extra_words(found)))
+
+
+#: Body parts a person may call "left" or "right".
+SIDED = ("knee", "kneecap", "ankle", "foot", "toes", "leg", "calf", "lower leg", "hip", "elbow", "wrist", "hand", "finger", "fingers",
+         "arm", "forearm", "testicle", "thigh")
+
+
+def with_extra_words(phrases):
+    """Matching needs the exact words in order, so one added word hides a phrase. Add the same meaning with a side ("my left knee"),
+    "even" after cant/cannot, and "just" before wont/will not. A phrase that STARTS with the body part needs no side: "left knee is
+    locked" already contains "knee is locked"."""
+    found = list(phrases)
+    for text in phrases:
+        padded = f" {text} "
+        for det in DETERMINERS:
+            for part in SIDED:
+                if f" {det} {part} " in padded:
+                    found += [padded.replace(f" {det} {part} ", f" {det} {side} {part} ").strip() for side in ("left", "right")]
+    for text in list(found):
+        words = text.split()
+        for i, word in enumerate(words):
+            if word in ("cant", "cannot"):
+                found.append(" ".join([*words[:i + 1], "even", *words[i + 1:]]))
+            elif i and (word == "wont" or words[i:i + 2] == ["will", "not"]):
+                found.append(" ".join([*words[:i], "just", *words[i:]]))
+    return found
 
 
 def english(phrases):
@@ -300,11 +381,23 @@ def sheet():
         "For each question: are any phrases wrong, and what is missing? Urdu and Roman Urdu need a native speaker.",
         "Roman Urdu has many spellings, and verb endings change with gender and number: check both.", "",
         "The English lists below are the base phrases. The script also adds predictable variations (\"my / the / this\", and",
-        "\"is / has gone / has become / has turned / went / feels / is really / is very\" after a body part). The JSON holds them all.", "",
+        "\"is / has gone / has become / has turned / went / feels / is really / is very\" after a body part, \"left / right\" before",
+        "many body parts, \"even\" after cant or cannot, and \"just\" before wont or will not). The JSON holds them all.", "",
         "`chest` and `breathing` use the existing phrases in the regions whose banks ask them.", "",
         "## A gap that phrases cannot fix", "",
         ("**The abdomen bank does not ask `chest`.** Typed chest pain in an abdomen chat opens nothing. A phrase can only open a question the bank "
         "already asks, so Zaid, Saud and the doctor need to decide what should happen before the abdomen is switched on."), "",
+        "## Trial run with everything switched on (2026-11-29, temporary copy)", "",
+        ("Each of the 363 draft entries had its first phrase typed into chat, in an otherwise SAFE intake. All opened their question, and the "
+         "low-risk answers to whatever opened returned the result to SAFE. With the danger answer, 321 gave RED_FLAG and 42 stayed SAFE: "
+         "14 questions in three languages, marked **Check** below. In these intakes the recorded start was not an injury."), "",
+        ("With the start recorded as an injury, the English phrase and danger answer gave RED_FLAG for all 14. So this follows the existing "
+         "gate rules, which this work does not change. **To decide (Zaid, Saud, doctor):** a patient may record a gradual or sudden start and "
+         "then type something that happened after an injury. They may then be asked a \"since the injury\" question, answer Yes, and still "
+         "get SAFE. Should chat ask again how it started?"), "",
+        ("The trial was run again on 2026-11-29 with the added wordings, on `develop` after #95: the same 321 and 42. An earlier run of the "
+         "8 English shoulder questions on the live list (before #95) all gave RED_FLAG with the danger answer. Only the first phrase of each "
+         "entry was tried."), "",
     ]
     for region, questions in PHRASES.items():
         bank = bank_for(region)
@@ -312,29 +405,44 @@ def sheet():
         for question_id, spec in questions.items():
             lines += [f"### `{region}.{question_id}`: {bank.by_id[question_id]['wording']}", "",
                       f"A hit opens this question (danger answer: `{json.dumps(spec['value'])}`)."]
+            if question_id in STOPS_ONLY_AFTER_INJURY.get(region, ()):
+                lines.append("**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE "
+                             "(see the trial run section).")
             if (region, question_id) in FLAGS:
                 lines.append(f"**Note:** {FLAGS[region, question_id]}")
             lines.append("")
             lines += [f"- **{lang}:** " + "; ".join(spec[lang]) for lang in LANGS]
             lines += ["", "- [ ] Zaid checked", "- [ ] Saud checked", "- [ ] Native speaker checked (Urdu, Roman Urdu)", ""]
-    lines += ["## Known weakness", "",
-              ("In a test with 24 everyday sentences written before the English variations were added, the draft caught 3 before and 9 after. "
-              "The sentences were written by Claude, not collected from patients, so this is a rough sign only. Missed examples: "
-              "\"I am not able to walk\", \"my knee is really swollen\", \"I have lost bladder control\", \"my groin has gone numb\", "
-              "\"my legs have become very weak\". **Real wordings from reviewers and native speakers are needed before any region is switched on.**"),
-              "",
-              ("That test covered knee, ankle and lumbar. For the other nine regions, 49 sentences were written before their lists, and 33 were "
-              "caught. **That score is too high to trust:** the same author wrote the lists straight after the sentences. Misses included "
-              "\"my chest feels like it is being squeezed\", \"the pain goes down my left arm\", \"I coughed up some blood\" and "
-              "\"my calf suddenly became red and hot\". Urdu and Roman Urdu were not tested at all."),
-              "",
-              ("The same kind of test on the **live shoulder list** caught 2 of 10 (missed, for example, \"my arm has gone cold\" and "
-              "\"my arm will not move\"). The shoulder list was not changed. The fixed safety questions are still asked."), "",
+    lines += ["## Known weakness: new wording is still missed", "",
+              ("**On 26 new made-up danger sentences, written before the 2026-11-29 wordings were added and not used to choose them, the "
+              "draft caught 2, both before and after.** Adding single missed sentences did not help with wording the list had not seen. "
+              "Claude wrote the sentences and had already seen the lists, so this is a rough sign only, not a real-world catch rate. "
+              "**Reviewers should expect free wording to be missed often.** Whether word-for-word matching is enough is a team decision. "
+              "The fixed safety questions are still asked. **Real wordings from reviewers and native speakers are needed.**"), "",
+              ("Examples still missed: \"my leg wont hold my weight\", \"i lost control and peed in bed\", \"the pain travels into my jaw\", "
+              "\"i have been vomiting blood\", \"i had a seizure this morning\"."), "",
+              ("**Adding one extra word:** of 10 made-up sentences with \"left\", \"right\", \"even\", \"just\" or similar added, the draft "
+              "caught 0 before and 8 after. The change was designed for these words, so this only shows that it works as intended."), "",
+              ("**Older test sentences:** many that were missed have now been added as phrases, so they can no longer measure anything. "
+              "Urdu and Roman Urdu have not been properly tested."), "",
+              ("**Ordinary sentences:** 5 of 21 opened a question, the same before and after: \"i cant bend my knee all the way\", "
+              "\"i cant walk very far because it aches\", \"i cant walk as fast as before\", \"i cant turn my head all the way\" and "
+              "\"my calf is tight after a walk\". Opening a question does not answer it, but it holds the result until the patient does."), "",
               "## Switching a region on (only after the boxes above)", "",
               "1. Move that region's entries from `shared/red_flag_phrases_draft_s10.json` into `shared/red_flag_phrases.json`.",
               "2. Add the region to `READY_REGIONS` in `server/app/phrase_detector.py`.",
-              ("3. Update the tests that pin today's state (`test_entries_without_a_region_are_shoulder_entries`, "
-              "`test_only_the_shoulder_has_a_phrase_list_today`, the default in `test_all_regions.py`), and run `pytest -q`."), ""]
+              ("3. Update the tests that pin today's state, then run `pytest -q`. With **every** region on in the trial, these failed "
+              "(switching on one region should fail only some of them):"), "",
+              ("   - `test_all_regions.py`: `test_by_default_another_region_keeps_chat_check_in_and_write_in_off`, "
+              "`test_only_the_shoulder_is_switched_on_by_default`, and "
+              "`test_a_phrase_that_belongs_to_the_shoulder_is_never_used_for_another_region` (elbow, wrist, forearm: **decide first**, "
+              "see the wrist note)"),
+              ("   - `test_detector_hits.py`: `test_a_region_without_a_list_finds_nothing_even_in_the_words_of_another_region`, "
+              "`test_entries_without_a_region_are_shoulder_entries`, `test_only_the_shoulder_has_a_phrase_list_today`, "
+              "`test_the_write_in_stays_off_for_a_region_without_a_list`"),
+              ("   - `test_region_phrases.py`: `test_the_draft_is_not_loaded_and_does_not_switch_a_region_on`, and "
+              "`test_every_new_entry_is_marked_as_not_reviewed` (it failed only because the trial left a second copy in the draft file)"),
+              "   - `test_region_sync.py`: `test_chat_check_in_and_write_in_are_not_available_for_another_region_yet`", ""]
     return "\n".join(lines)
 
 

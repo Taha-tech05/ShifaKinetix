@@ -12,7 +12,8 @@ For each question: are any phrases wrong, and what is missing? Urdu and Roman Ur
 Roman Urdu has many spellings, and verb endings change with gender and number: check both.
 
 The English lists below are the base phrases. The script also adds predictable variations ("my / the / this", and
-"is / has gone / has become / has turned / went / feels / is really / is very" after a body part). The JSON holds them all.
+"is / has gone / has become / has turned / went / feels / is really / is very" after a body part, "left / right" before
+many body parts, "even" after cant or cannot, and "just" before wont or will not). The JSON holds them all.
 
 `chest` and `breathing` use the existing phrases in the regions whose banks ask them.
 
@@ -20,14 +21,22 @@ The English lists below are the base phrases. The script also adds predictable v
 
 **The abdomen bank does not ask `chest`.** Typed chest pain in an abdomen chat opens nothing. A phrase can only open a question the bank already asks, so Zaid, Saud and the doctor need to decide what should happen before the abdomen is switched on.
 
+## Trial run with everything switched on (2026-11-29, temporary copy)
+
+Each of the 363 draft entries had its first phrase typed into chat, in an otherwise SAFE intake. All opened their question, and the low-risk answers to whatever opened returned the result to SAFE. With the danger answer, 321 gave RED_FLAG and 42 stayed SAFE: 14 questions in three languages, marked **Check** below. In these intakes the recorded start was not an injury.
+
+With the start recorded as an injury, the English phrase and danger answer gave RED_FLAG for all 14. So this follows the existing gate rules, which this work does not change. **To decide (Zaid, Saud, doctor):** a patient may record a gradual or sudden start and then type something that happened after an injury. They may then be asked a "since the injury" question, answer Yes, and still get SAFE. Should chat ask again how it started?
+
+The trial was run again on 2026-11-29 with the added wordings, on `develop` after #95: the same 321 and 42. An earlier run of the 8 English shoulder questions on the live list (before #95) all gave RED_FLAG with the danger answer. Only the first phrase of each entry was tried.
+
 ## Knee (11 questions)
 
 ### `knee.weight_bearing`: Are you unable to take 4 steps on this leg, even with a limp?
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant walk; cannot walk; unable to walk; cant put weight on my knee; cant put weight on my leg; cant put any weight on it; cant bear weight; cannot bear weight; cant stand on my leg; cant take 4 steps; cant take four steps; unable to stand on it
-- **roman:** chal nahi sakta; chal nahi sakti; chal nahi pa raha; chal nahi pa rahi; taang par wazan nahi; ghutne par wazan nahi; taang par khara nahi ho sakta; chaar qadam nahi chal sakta
+- **en:** cant walk; cannot walk; unable to walk; cant put weight on my knee; cant put weight on my leg; cant put any weight on it; cant bear weight; cannot bear weight; cant stand on my leg; cant take 4 steps; cant take four steps; unable to stand on it; not able to walk; walking is impossible; cant stand up on it; cant put any weight on this knee; cant put any weight on my knee; cannot put any weight on my knee
+- **roman:** chal nahi sakta; chal nahi sakti; chal nahi pa raha; chal nahi pa rahi; taang par wazan nahi; ghutne par wazan nahi; taang par khara nahi ho sakta; chaar qadam nahi chal sakta; mujh se chala nahi jata
 - **ur:** چل نہیں سکتا; چل نہیں سکتی; چل نہیں پا رہا; چل نہیں پا رہی; ٹانگ پر وزن نہیں; گھٹنے پر وزن نہیں; ٹانگ پر کھڑا نہیں ہو سکتا; چار قدم نہیں چل سکتا
 
 - [ ] Zaid checked
@@ -38,7 +47,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant bend my knee; cannot bend my knee; unable to bend my knee; knee wont bend; knee will not bend; knee does not bend; cant bend it past halfway
+- **en:** cant bend my knee; cannot bend my knee; unable to bend my knee; knee wont bend; knee will not bend; knee does not bend; cant bend it past halfway; knee wont fold; knee will not fold; cant fold my knee
 - **roman:** ghutna nahi mur raha; ghutna mur nahi sakta; ghutna nahi mor sakta; ghutna nahi mor sakti; ghutna band nahi hota; ghutna morh nahi sakta
 - **ur:** گھٹنا نہیں مڑ رہا; گھٹنا نہیں مڑتا; گھٹنا نہیں موڑ سکتا; گھٹنا نہیں موڑ سکتی; گھٹنا موڑا نہیں جاتا
 
@@ -50,7 +59,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `"locks"`).
 
-- **en:** knee locks; knee is locked; knee gets locked; knee got locked; knee is stuck; knee gets stuck; cant straighten my knee; cannot straighten my knee; knee wont straighten
+- **en:** knee locks; knee is locked; knee gets locked; knee got locked; knee is stuck; knee gets stuck; cant straighten my knee; cannot straighten my knee; knee wont straighten; knee keeps locking; knee is jammed; cant get it straight
 - **roman:** ghutna lock ho gaya; ghutna lock ho jata; ghutna atak gaya; ghutna atak jata; ghutna jam ho gaya; ghutna seedha nahi hota; ghutna seedha nahi ho raha
 - **ur:** گھٹنا لاک ہو گیا; گھٹنا لاک ہو جاتا; گھٹنا اٹک گیا; گھٹنا اٹک جاتا; گھٹنا جام ہو گیا; گھٹنا سیدھا نہیں ہوتا; گھٹنا سیدھا نہیں ہو رہا
 
@@ -62,7 +71,7 @@ A hit opens this question (danger answer: `"locks"`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** knee changed shape; knee has changed shape; knee looks deformed; deformed knee; knee is out of place; knee looks out of place; kneecap out of place; kneecap has moved; dislocated knee; knee is dislocated; dislocated kneecap; bone sticking out
+- **en:** knee changed shape; knee has changed shape; knee looks deformed; deformed knee; knee is out of place; knee looks out of place; kneecap out of place; kneecap has moved; dislocated knee; knee is dislocated; dislocated kneecap; bone sticking out; knee looks a weird shape; knee looks a strange shape; kneecap looks out of place
 - **roman:** ghutne ki shakal badal gayi; ghutna tedha ho gaya; ghutna apni jagah se hil gaya; ghutna utar gaya; ghutna nikal gaya; chapni apni jagah se hil gayi; haddi bahar nikli
 - **ur:** گھٹنے کی شکل بدل گئی; گھٹنا ٹیڑھا; گھٹنا اپنی جگہ سے ہٹ گیا; گھٹنا اتر گیا; گھٹنا نکل گیا; چپنی اپنی جگہ سے ہٹ گئی; ہڈی باہر نکلی
 
@@ -73,6 +82,7 @@ A hit opens this question (danger answer: `true`).
 ### `knee.ottawa_age`: Are you 55 years old or older?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 **Note:** Unlikely to be typed, and only these fixed wordings are caught ("I am 60" is not). Keep or drop?
 
 - **en:** i am over 55; im over 55; i am older than 55; im older than 55; i am above 55
@@ -86,6 +96,7 @@ A hit opens this question (danger answer: `true`).
 ### `knee.fibula_tender`: Press gently on the bony bump on the outer side of your leg, just below the knee. Is that spot very sore?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 **Note:** A press-and-check question: unlikely to be typed unprompted.
 
 - **en:** bone below my knee is very sore; bump below my knee is sore; bony bump below the knee hurts; hurts to press below my knee on the outside
@@ -99,6 +110,7 @@ A hit opens this question (danger answer: `true`).
 ### `knee.patella_tender`: Press gently on your kneecap. Is the kneecap itself very sore, while the rest of the knee is not?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 **Note:** A press-and-check question: unlikely to be typed unprompted.
 
 - **en:** kneecap is very sore; kneecap hurts when i press; pain when i press my kneecap; kneecap is tender; sore kneecap
@@ -112,9 +124,10 @@ A hit opens this question (danger answer: `true`).
 ### `knee.numb_injury`: Since the injury, is your leg or foot numb, tingling or full of pins and needles?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 **Note:** A bare "numb" / "numbness" is NOT caught: the phrase must name the leg, foot or toes.
 
-- **en:** leg is numb; leg feels numb; foot is numb; foot feels numb; toes are numb; numb leg; numb foot; cant feel my leg; cant feel my foot; cant feel my toes; pins and needles in my leg; pins and needles in my foot; tingling in my leg; tingling in my foot; leg went numb; foot went numb
+- **en:** leg is numb; leg feels numb; foot is numb; foot feels numb; toes are numb; numb leg; numb foot; cant feel my leg; cant feel my foot; cant feel my toes; pins and needles in my leg; pins and needles in my foot; tingling in my leg; tingling in my foot; leg went numb; foot went numb; numbness below the knee; toes feel tingly; foot feels tingly; leg feels tingly
 - **roman:** taang sunn; taang sun ho gayi; paon sunn; pair sunn; paon sun ho gaya; taang mein jhunjhuni; paon mein jhunjhuni; taang mehsoos nahi; paon mehsoos nahi
 - **ur:** ٹانگ سن; پاؤں سن; ٹانگ میں جھنجھناہٹ; پاؤں میں جھنجھناہٹ; ٹانگ محسوس نہیں; پاؤں محسوس نہیں
 
@@ -125,6 +138,7 @@ A hit opens this question (danger answer: `true`).
 ### `knee.colour_injury`: Since the injury, has the skin of your leg or foot turned blue or grey, or does it feel cold to touch?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 
 - **en:** leg is blue; foot is blue; leg turned blue; foot turned blue; toes are blue; leg is grey; foot is grey; leg is cold; foot is cold; cold foot; cold leg; leg feels cold; foot feels cold
 - **roman:** taang neeli; paon neela; pair neela; taang thandi; paon thanda; pair thanda
@@ -138,7 +152,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `"severe"`).
 
-- **en:** knee is badly swollen; badly swollen; very swollen; severely swollen; huge swelling; swollen a lot; big swelling; knee swelled up a lot
+- **en:** knee is badly swollen; badly swollen; very swollen; severely swollen; huge swelling; swollen a lot; big swelling; knee swelled up a lot; knee is really swollen; knee is swollen like a balloon; knee is hugely swollen
 - **roman:** bohat soojan; bahut sujan; bahut soojan; bohat zyada soojan; ghutna bohat sooj gaya
 - **ur:** بہت سوجن; شدید سوجن; بہت زیادہ سوجن; گھٹنا بہت سوج گیا
 
@@ -151,7 +165,7 @@ A hit opens this question (danger answer: `"severe"`).
 A hit opens this question (danger answer: `true`).
 
 - **en:** calf is swollen; swollen calf; calf is red; red calf; calf is throbbing; throbbing calf; lower leg is swollen; lower leg is red; calf is hot and swollen; calf has gone dark
-- **roman:** pindli sooj gayi; pindli mein soojan; pindli laal; pindli mein dhadakta dard; pindli neeli
+- **roman:** pindli sooj gayi; pindli mein soojan; pindli laal; pindli mein dhadakta dard; pindli neeli; pindli soja hua; pindli soji hui
 - **ur:** پنڈلی سوج گئی; پنڈلی میں سوجن; پنڈلی لال; پنڈلی میں دھڑکتا درد; پنڈلی نیلی
 
 - [ ] Zaid checked
@@ -164,8 +178,8 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant walk; cannot walk; unable to walk; cant put weight on my ankle; cant put weight on my foot; cant put any weight on it; cant bear weight; cannot bear weight; cant stand on my foot; cant take 4 steps; cant take four steps; unable to stand on it
-- **roman:** chal nahi sakta; chal nahi sakti; chal nahi pa raha; chal nahi pa rahi; paon par wazan nahi; pair par wazan nahi; paon par khara nahi ho sakta; chaar qadam nahi chal sakta
+- **en:** cant walk; cannot walk; unable to walk; cant put weight on my ankle; cant put weight on my foot; cant put any weight on it; cant bear weight; cannot bear weight; cant stand on my foot; cant take 4 steps; cant take four steps; unable to stand on it; unable to put weight on my ankle; unable to put weight on my foot; couldnt put my foot down; cant put my foot down
+- **roman:** chal nahi sakta; chal nahi sakti; chal nahi pa raha; chal nahi pa rahi; paon par wazan nahi; pair par wazan nahi; paon par khara nahi ho sakta; chaar qadam nahi chal sakta; paon zameen par nahi rakh sakta
 - **ur:** چل نہیں سکتا; چل نہیں سکتی; چل نہیں پا رہا; چل نہیں پا رہی; پاؤں پر وزن نہیں; پاؤں پر کھڑا نہیں ہو سکتا; چار قدم نہیں چل سکتا
 
 - [ ] Zaid checked
@@ -176,7 +190,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** ankle changed shape; ankle has changed shape; foot has changed shape; ankle looks deformed; deformed ankle; deformed foot; ankle is out of place; ankle looks out of place; ankle is at an odd angle; foot is at an odd angle; foot is pointing the wrong way; dislocated ankle; ankle is dislocated; bone sticking out
+- **en:** ankle changed shape; ankle has changed shape; foot has changed shape; ankle looks deformed; deformed ankle; deformed foot; ankle is out of place; ankle looks out of place; ankle is at an odd angle; foot is at an odd angle; foot is pointing the wrong way; dislocated ankle; ankle is dislocated; bone sticking out; ankle is bent the wrong way; ankle looks crooked
 - **roman:** takhne ki shakal badal gayi; takhna tedha ho gaya; paon tedha ho gaya; takhna apni jagah se hil gaya; takhna utar gaya; takhna nikal gaya; haddi bahar nikli
 - **ur:** ٹخنے کی شکل بدل گئی; ٹخنا ٹیڑھا; پاؤں ٹیڑھا; ٹخنا اپنی جگہ سے ہٹ گیا; ٹخنا اتر گیا; ٹخنا نکل گیا; ہڈی باہر نکلی
 
@@ -187,8 +201,9 @@ A hit opens this question (danger answer: `true`).
 ### `ankle.crack`: Did you hear a crack, snap or popping noise when you were injured?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 
-- **en:** heard a crack; heard a snap; heard a pop; heard a popping; heard a cracking; heard it crack; heard it snap; felt a snap; felt a pop; something snapped; something popped; grinding noise
+- **en:** heard a crack; heard a snap; heard a pop; heard a popping; heard a cracking; heard it crack; heard it snap; felt a snap; felt a pop; something snapped; something popped; grinding noise; heard a loud crack; heard something crack; popping sound; cracking sound; snapping sound
 - **roman:** karak ki awaz; tarak ki awaz; tootne ki awaz; chatakne ki awaz; karak sunai di
 - **ur:** کڑک کی آواز; تڑخ کی آواز; ٹوٹنے کی آواز; چٹخنے کی آواز
 
@@ -199,6 +214,7 @@ A hit opens this question (danger answer: `true`).
 ### `ankle.malleolus_tender`: Press gently on the back edge or tip of the bony bump on either side of your ankle. Is that spot very sore?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 **Note:** A press-and-check question: unlikely to be typed unprompted.
 
 - **en:** ankle bone is very sore; ankle bone is tender; pain when i press my ankle bone; ankle bone hurts to touch; bump on my ankle is very sore
@@ -212,6 +228,7 @@ A hit opens this question (danger answer: `true`).
 ### `ankle.midfoot_tender`: Press gently on the bony bump halfway along the outer edge of your foot, and on the bony bump on the inner side of your foot in front of the ankle. Is either spot very sore?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 **Note:** A press-and-check question: unlikely to be typed unprompted.
 
 - **en:** bone on the side of my foot is very sore; side of my foot is very sore; pain when i press the side of my foot; bone in the middle of my foot is sore
@@ -225,6 +242,7 @@ A hit opens this question (danger answer: `true`).
 ### `ankle.numb`: Is your foot numb, tingling or full of pins and needles?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 **Note:** A bare "numb" / "numbness" is NOT caught: the phrase must name the foot, ankle or toes. An existing test requires that "my hand went numb" finds nothing here. Is that right for a patient?
 
 - **en:** foot is numb; foot feels numb; numb foot; foot went numb; ankle is numb; toes are numb; toes feel numb; cant feel my foot; cant feel my toes; pins and needles in my foot; pins and needles in my toes; tingling in my foot; tingling in my toes; no feeling in my foot
@@ -239,7 +257,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** foot is blue; foot turned blue; foot has gone blue; toes are blue; toes turned blue; foot is grey; foot turned grey; foot is cold; cold foot; foot feels cold; toes are cold
+- **en:** foot is blue; foot turned blue; foot has gone blue; toes are blue; toes turned blue; foot is grey; foot turned grey; foot is cold; cold foot; foot feels cold; toes are cold; foot looks blue; foot looks bluish; foot looks grey
 - **roman:** paon neela; pair neela; ungliyan neeli; paon thanda; pair thanda
 - **ur:** پاؤں نیلا; انگلیاں نیلی; پاؤں ٹھنڈا
 
@@ -265,7 +283,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `"serious_accident"`).
 
-- **en:** car accident; car crash; road accident; traffic accident; bike accident; motorbike accident; fell from a height; fell from the roof; fell off a ladder; fell from a ladder; serious accident; bad fall
+- **en:** car accident; car crash; road accident; traffic accident; bike accident; motorbike accident; fell from a height; fell from the roof; fell off a ladder; fell from a ladder; serious accident; bad fall; fell off the roof; hit by a car
 - **roman:** gari ka hadsa; car ka accident; road accident; bike ka accident; chhat se gir; seerhi se gir; unchai se gir
 - **ur:** گاڑی کا حادثہ; ٹریفک حادثہ; موٹر سائیکل کا حادثہ; چھت سے گر; سیڑھی سے گر; اونچائی سے گر
 
@@ -277,7 +295,7 @@ A hit opens this question (danger answer: `"serious_accident"`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant pee; cannot pee; difficulty peeing; trouble peeing; cant urinate; difficulty urinating; wet myself; wetting myself; peed myself; lost control of my bladder; lost control of my bowels; soiled myself; pooed myself; cant control my bladder; cant control my bowel; bladder problem; cant hold my urine; incontinence
+- **en:** cant pee; cannot pee; difficulty peeing; trouble peeing; cant urinate; difficulty urinating; wet myself; wetting myself; peed myself; lost control of my bladder; lost control of my bowels; soiled myself; pooed myself; cant control my bladder; cant control my bowel; bladder problem; cant hold my urine; incontinence; unable to pee; cant control my pee; wet my pants; wet myself by accident; lost bladder control; lost bowel control; leaking urine
 - **roman:** peshab nahi aa raha; peshab karne mein mushkil; peshab ruk gaya; peshab nikal jata; peshab par control nahi; pakhana nikal jata; pakhana par control nahi; peshab rok nahi
 - **ur:** پیشاب نہیں آ رہا; پیشاب کرنے میں مشکل; پیشاب رک گیا; پیشاب نکل جاتا; پیشاب پر قابو نہیں; پاخانہ نکل جاتا; پاخانے پر قابو نہیں; پیشاب روک نہیں
 
@@ -289,7 +307,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** both legs are numb; both my legs are numb; numbness in both legs; pain in both legs; pain down both legs; tingling in both legs; weakness in both legs; both legs are weak; both my legs are weak; both legs hurt; pins and needles in both legs
+- **en:** both legs are numb; both my legs are numb; numbness in both legs; pain in both legs; pain down both legs; tingling in both legs; weakness in both legs; both legs are weak; both my legs are weak; both legs hurt; pins and needles in both legs; both of my legs feel numb; numbness in both of my legs
 - **roman:** dono taangein sunn; dono taangon mein dard; dono taangon mein jhunjhuni; dono taangon mein kamzori; dono taangein kamzor; dono taangon mein sunn
 - **ur:** دونوں ٹانگیں سن; دونوں ٹانگوں میں درد; دونوں ٹانگوں میں جھنجھناہٹ; دونوں ٹانگوں میں کمزوری; دونوں ٹانگیں کمزور
 
@@ -301,7 +319,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** numb between my legs; numbness between my legs; numb around my genitals; numb genitals; numb groin; numb buttocks; numb bottom; numb around my bottom; numb around my anus; cant feel my genitals; cant feel when i wipe; saddle numbness
+- **en:** numb between my legs; numbness between my legs; numb around my genitals; numb genitals; numb groin; numb buttocks; numb bottom; numb around my bottom; numb around my anus; cant feel my genitals; cant feel when i wipe; saddle numbness; no feeling down there; groin has gone numb; groin is numb; private parts feel numb; private parts are numb
 - **roman:** taangon ke darmiyan sunn; sharamgah sunn; sharamgah ke aas paas sunn; koolhe sunn; peeche ki jagah sunn
 - **ur:** ٹانگوں کے درمیان سن; شرمگاہ سن; شرمگاہ کے آس پاس سن; کولہے سن
 
@@ -326,7 +344,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** legs are very weak; severe weakness in my legs; severe weakness in my leg; leg gives way; legs give way; leg keeps giving way; foot drop; foot is dragging; foot drags; dragging my foot; foot slaps; cant lift my foot; cannot lift my foot; cant move my legs; cannot move my legs; cant move my leg; cant move my ankle
+- **en:** legs are very weak; severe weakness in my legs; severe weakness in my leg; leg gives way; legs give way; leg keeps giving way; foot drop; foot is dragging; foot drags; dragging my foot; foot slaps; cant lift my foot; cannot lift my foot; cant move my legs; cannot move my legs; cant move my leg; cant move my ankle; foot keeps dragging; legs feel like they will collapse; legs have become very weak
 - **roman:** taangon mein bohat kamzori; taang mein bohat kamzori; taang jawab de jati; paon ghisat raha; paon nahi utha sakta; taang nahi hil rahi; taangein nahi hil rahi; paon nahi hil raha
 - **ur:** ٹانگوں میں بہت کمزوری; ٹانگ میں بہت کمزوری; ٹانگ جواب دے جاتی; پاؤں گھسٹ رہا; پاؤں نہیں اٹھا سکتا; ٹانگ نہیں ہل رہی; ٹانگیں نہیں ہل رہی; پاؤں نہیں ہل رہا
 
@@ -339,6 +357,7 @@ A hit opens this question (danger answer: `true`).
 ### `neck.age65`: Are you 65 years old or older?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 **Note:** Unlikely to be typed, and only these fixed wordings are caught.
 
 - **en:** i am over 65; im over 65; i am older than 65; im older than 65
@@ -352,6 +371,7 @@ A hit opens this question (danger answer: `true`).
 ### `neck.dangerous_mechanism`: Was it a dangerous accident, such as a fall from a height or down stairs, a fast car crash or rollover, or a diving injury?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 
 - **en:** car crash; car accident; road accident; bike accident; fell from a height; fell down the stairs; fell down stairs; fell off a ladder; diving accident; car rolled over
 - **roman:** gari ka hadsa; road accident; seerhiyon se gir; unchai se gir; chhat se gir; ghota lagate hue chot
@@ -364,8 +384,9 @@ A hit opens this question (danger answer: `true`).
 ### `neck.limb_tingling`: Since the injury, have you had pins and needles or tingling in your arms or legs?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 
-- **en:** tingling in my arm; tingling in my arms; tingling in my leg; tingling in my legs; pins and needles in my arms; pins and needles in my legs; pins and needles in my arm; arms are tingling; legs are tingling
+- **en:** tingling in my arm; tingling in my arms; tingling in my leg; tingling in my legs; pins and needles in my arms; pins and needles in my legs; pins and needles in my arm; arms are tingling; legs are tingling; arms have been tingling; legs have been tingling
 - **roman:** bazu mein jhunjhuni; taangon mein jhunjhuni; haathon mein jhunjhuni
 - **ur:** بازو میں جھنجھناہٹ; ٹانگوں میں جھنجھناہٹ; ہاتھوں میں جھنجھناہٹ
 
@@ -376,6 +397,7 @@ A hit opens this question (danger answer: `true`).
 ### `neck.cannot_turn`: Since the injury, have you been unable to turn your head halfway to look over your shoulder, to the left and to the right, because of pain or stiffness? Please do not try it now.
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 
 - **en:** cant turn my head; cannot turn my head; unable to turn my head; cant turn my neck; cannot turn my neck; unable to turn my neck; neck is too stiff to turn
 - **roman:** gardan nahi ghuma sakta; gardan nahi ghoomti; sar nahi ghuma sakta; gardan mur nahi rahi
@@ -425,7 +447,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** both hands are weak; both hands are clumsy; hands are clumsy; cant do up buttons; cant do my buttons; trouble with buttons; trouble writing; cant write properly
+- **en:** both hands are weak; both hands are clumsy; hands are clumsy; cant do up buttons; cant do my buttons; trouble with buttons; trouble writing; cant write properly; dropping things with both hands
 - **roman:** dono haath kamzor; button band nahi hote; likhne mein mushkil; haathon se cheezein girti
 - **ur:** دونوں ہاتھ کمزور; بٹن بند نہیں ہوتے; لکھنے میں مشکل; ہاتھوں سے چیزیں گرتی
 
@@ -486,6 +508,7 @@ A hit opens this question (danger answer: `true`).
 ### `hip.numb_leg`: Since the fall or injury, do you have tingling or loss of feeling in your hip or leg?
 
 A hit opens this question (danger answer: `true`).
+**Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 
 - **en:** leg is numb; hip is numb; numb leg; cant feel my leg; tingling in my leg; tingling in my hip; pins and needles in my leg; lost feeling in my leg
 - **roman:** taang sunn; koolha sunn; taang mein jhunjhuni; taang mehsoos nahi
@@ -634,7 +657,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** severe pain; unbearable pain; cant move my arm; cannot move my arm; cant move my elbow; cannot move my elbow
+- **en:** severe pain; unbearable pain; cant move my arm; cannot move my arm; cant move my elbow; cannot move my elbow; pain is awful
 - **roman:** shadeed dard; bazu nahi hil raha; kohni nahi hil rahi
 - **ur:** شدید درد; بازو نہیں ہل رہا; کہنی نہیں ہل رہی
 
@@ -673,7 +696,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** heard a snap; heard a pop; heard a crack; heard a grinding; heard it snap; something snapped; something popped; grinding noise
+- **en:** heard a snap; heard a pop; heard a crack; heard a grinding; heard it snap; something snapped; something popped; grinding noise; something cracked
 - **roman:** tootne ki awaz; karak ki awaz; tarak ki awaz
 - **ur:** ٹوٹنے کی آواز; کڑک کی آواز; تڑخ کی آواز
 
@@ -685,7 +708,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** severe pain; unbearable pain; worst pain; pain is very bad; excruciating
+- **en:** severe pain; unbearable pain; worst pain; pain is very bad; excruciating; pain in my wrist is unbearable; pain in my hand is unbearable; pain is unbearable
 - **roman:** shadeed dard; na qabil e bardasht dard; bohat zyada dard
 - **ur:** شدید درد; ناقابل برداشت درد; بہت زیادہ درد
 
@@ -722,7 +745,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** wrist changed shape; wrist looks deformed; hand looks deformed; finger is bent the wrong way; wrist is out of place; bone sticking out; hand is blue; fingers are blue; hand is white; fingers are white; hand changed colour
+- **en:** wrist changed shape; wrist looks deformed; hand looks deformed; finger is bent the wrong way; wrist is out of place; bone sticking out; hand is blue; fingers are blue; hand is white; fingers are white; hand changed colour; wrist looks bent; wrist looks crooked
 - **roman:** kalai tedhi ho gayi; ungli tedhi ho gayi; haath neela; ungliyan neeli; haath ka rang badal
 - **ur:** کلائی ٹیڑھی; انگلی ٹیڑھی; ہاتھ نیلا; انگلیاں نیلی; ہاتھ کا رنگ بدل
 
@@ -797,7 +820,7 @@ A hit opens this question (danger answer: `true`).
 A hit opens this question (danger answer: `true`).
 **Note:** This bank has no `chest` question, so plain "chest pain" opens this one, which asks about sudden pain that has not gone away. A patient may then answer No. Is another route needed?
 
-- **en:** chest pain; pain in my chest; chest pressure; chest tightness; tight chest; heart attack; chest hurts; crushing chest; pressure on my chest; heavy chest; chest feels tight; squeezing in my chest; burning in my chest
+- **en:** chest pain; pain in my chest; chest pressure; chest tightness; tight chest; heart attack; chest hurts; crushing chest; pressure on my chest; heavy chest; chest feels tight; squeezing in my chest; burning in my chest; chest feels like it is being squeezed; chest is being squeezed
 - **roman:** seene mein dard; seene me dard; seene mein jakran; seene par bojh; chhati mein dard; dil mein dard; seene mein dabao
 - **ur:** سینے میں درد; سینے میں جکڑن; سینے پر بوجھ; دل میں درد; سینے میں دباؤ; چھاتی میں درد
 
@@ -809,7 +832,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** pain spreads to my arm; pain in my left arm; pain down my arm; pain down my left arm; pain in my jaw; spreads to my neck; spreads to my jaw; spreads to my back
+- **en:** pain spreads to my arm; pain in my left arm; pain down my arm; pain down my left arm; pain in my jaw; spreads to my neck; spreads to my jaw; spreads to my back; pain goes down my left arm; pain goes down my right arm; pain goes down my arm
 - **roman:** dard bazu tak; bayen bazu mein dard; jabre mein dard; dard gardan tak; dard kamar tak
 - **ur:** درد بازو تک; بائیں بازو میں درد; جبڑے میں درد; درد گردن تک; درد کمر تک
 
@@ -833,7 +856,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** coughing up blood; coughing blood; coughed up blood; blood when i cough; heart is racing; racing heart; heart is beating fast; heart beating very fast
+- **en:** coughing up blood; coughing blood; coughed up blood; blood when i cough; heart is racing; racing heart; heart is beating fast; heart beating very fast; coughed up some blood; coughing up some blood
 - **roman:** khansi mein khoon; dil tez dharak; dil ki dharkan tez
 - **ur:** کھانسی میں خون; دل تیز دھڑک; دل کی دھڑکن تیز
 
@@ -967,7 +990,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** blood in my poo; blood in poo; blood in my stool; blood in stool; bloody poo; bloody stool
+- **en:** blood in my poo; blood in poo; blood in my stool; blood in stool; bloody poo; bloody stool; blood when i went to the toilet
 - **roman:** pakhane mein khoon; potty mein khoon
 - **ur:** پاخانے میں خون
 
@@ -979,7 +1002,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant pee; cannot pee; unable to pee; cant urinate; cannot urinate; unable to urinate
+- **en:** cant pee; cannot pee; unable to pee; cant urinate; cannot urinate; unable to urinate; not been able to pee; havent been able to pee
 - **roman:** peshab nahi aa raha; peshab ruk gaya; peshab band
 - **ur:** پیشاب نہیں آ رہا; پیشاب رک گیا; پیشاب بند
 
@@ -1150,7 +1173,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** calf suddenly swelled; calf is swollen; swollen calf; calf is red; calf is hot; red hot calf
+- **en:** calf suddenly swelled; calf is swollen; swollen calf; calf is red; calf is hot; red hot calf; calf suddenly became red; calf suddenly became hot; calf suddenly became swollen
 - **roman:** pindli achanak sooj; pindli garam; pindli laal
 - **ur:** پنڈلی اچانک سوج; پنڈلی گرم; پنڈلی لال
 
@@ -1162,7 +1185,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** leg is swollen; swollen leg; calf is throbbing; throbbing pain in my leg; leg is red; skin is darker; swollen veins; thigh is swollen
+- **en:** leg is swollen; swollen leg; calf is throbbing; throbbing pain in my leg; leg is red; skin is darker; swollen veins; thigh is swollen; one leg is much more swollen; one leg is more swollen
 - **roman:** taang sooj; taang mein dhadakta dard; taang laal; raggen sooj
 - **ur:** ٹانگ سوج; ٹانگ میں دھڑکتا درد; ٹانگ لال; رگیں سوج
 
@@ -1186,8 +1209,9 @@ A hit opens this question (danger answer: `true`).
 ### `calf.compartment_signs`: Is your calf or lower leg very painful, hard and tight, and much worse when you move your foot or toes?
 
 A hit opens this question (danger answer: `true`).
+**Note:** "Calf is tight" opens this, so ordinary tightness after a walk opens it too. Keep or remove?
 
-- **en:** calf is hard; calf is tight; leg is hard and tight; lower leg is tight; hurts to move my toes; hurts to move my foot
+- **en:** calf is hard; calf is tight; leg is hard and tight; lower leg is tight; hurts to move my toes; hurts to move my foot; shin feels rock hard; calf feels rock hard
 - **roman:** pindli sakht; pindli tani hui; paon hilane se shadeed dard
 - **ur:** پنڈلی سخت; پنڈلی تنی ہوئی; پاؤں ہلانے سے شدید درد
 
@@ -1201,7 +1225,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** heard a snap; heard a snapping; heard something snap; arm changed shape; arm looks out of place; arm is out of place; arm looks deformed; bone sticking out
+- **en:** heard a snap; heard a snapping; heard something snap; arm changed shape; arm looks out of place; arm is out of place; arm looks deformed; bone sticking out; forearm looks crooked; forearm looks bent
 - **roman:** tootne ki awaz; karak ki awaz; bazu ki shakal badal gayi; bazu tedha ho gaya; haddi bahar nikli
 - **ur:** ٹوٹنے کی آواز; کڑک کی آواز; بازو کی شکل بدل گئی; بازو ٹیڑھا; ہڈی باہر نکلی
 
@@ -1324,7 +1348,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** drowsy; i am confused; feel confused; feeling confused; very sleepy; cant think clearly
+- **en:** drowsy; i am confused; feel confused; feeling confused; very sleepy; cant think clearly; really sleepy; feel muddled
 - **roman:** ghunoodgi; bohat neend; samajh nahi aa raha
 - **ur:** غنودگی; بہت نیند; سمجھ نہیں آ رہا
 
@@ -1512,16 +1536,25 @@ A hit opens this question (danger answer: `true`).
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
-## Known weakness
+## Known weakness: new wording is still missed
 
-In a test with 24 everyday sentences written before the English variations were added, the draft caught 3 before and 9 after. The sentences were written by Claude, not collected from patients, so this is a rough sign only. Missed examples: "I am not able to walk", "my knee is really swollen", "I have lost bladder control", "my groin has gone numb", "my legs have become very weak". **Real wordings from reviewers and native speakers are needed before any region is switched on.**
+**On 26 new made-up danger sentences, written before the 2026-11-29 wordings were added and not used to choose them, the draft caught 2, both before and after.** Adding single missed sentences did not help with wording the list had not seen. Claude wrote the sentences and had already seen the lists, so this is a rough sign only, not a real-world catch rate. **Reviewers should expect free wording to be missed often.** Whether word-for-word matching is enough is a team decision. The fixed safety questions are still asked. **Real wordings from reviewers and native speakers are needed.**
 
-That test covered knee, ankle and lumbar. For the other nine regions, 49 sentences were written before their lists, and 33 were caught. **That score is too high to trust:** the same author wrote the lists straight after the sentences. Misses included "my chest feels like it is being squeezed", "the pain goes down my left arm", "I coughed up some blood" and "my calf suddenly became red and hot". Urdu and Roman Urdu were not tested at all.
+Examples still missed: "my leg wont hold my weight", "i lost control and peed in bed", "the pain travels into my jaw", "i have been vomiting blood", "i had a seizure this morning".
 
-The same kind of test on the **live shoulder list** caught 2 of 10 (missed, for example, "my arm has gone cold" and "my arm will not move"). The shoulder list was not changed. The fixed safety questions are still asked.
+**Adding one extra word:** of 10 made-up sentences with "left", "right", "even", "just" or similar added, the draft caught 0 before and 8 after. The change was designed for these words, so this only shows that it works as intended.
+
+**Older test sentences:** many that were missed have now been added as phrases, so they can no longer measure anything. Urdu and Roman Urdu have not been properly tested.
+
+**Ordinary sentences:** 5 of 21 opened a question, the same before and after: "i cant bend my knee all the way", "i cant walk very far because it aches", "i cant walk as fast as before", "i cant turn my head all the way" and "my calf is tight after a walk". Opening a question does not answer it, but it holds the result until the patient does.
 
 ## Switching a region on (only after the boxes above)
 
 1. Move that region's entries from `shared/red_flag_phrases_draft_s10.json` into `shared/red_flag_phrases.json`.
 2. Add the region to `READY_REGIONS` in `server/app/phrase_detector.py`.
-3. Update the tests that pin today's state (`test_entries_without_a_region_are_shoulder_entries`, `test_only_the_shoulder_has_a_phrase_list_today`, the default in `test_all_regions.py`), and run `pytest -q`.
+3. Update the tests that pin today's state, then run `pytest -q`. With **every** region on in the trial, these failed (switching on one region should fail only some of them):
+
+   - `test_all_regions.py`: `test_by_default_another_region_keeps_chat_check_in_and_write_in_off`, `test_only_the_shoulder_is_switched_on_by_default`, and `test_a_phrase_that_belongs_to_the_shoulder_is_never_used_for_another_region` (elbow, wrist, forearm: **decide first**, see the wrist note)
+   - `test_detector_hits.py`: `test_a_region_without_a_list_finds_nothing_even_in_the_words_of_another_region`, `test_entries_without_a_region_are_shoulder_entries`, `test_only_the_shoulder_has_a_phrase_list_today`, `test_the_write_in_stays_off_for_a_region_without_a_list`
+   - `test_region_phrases.py`: `test_the_draft_is_not_loaded_and_does_not_switch_a_region_on`, and `test_every_new_entry_is_marked_as_not_reviewed` (it failed only because the trial left a second copy in the draft file)
+   - `test_region_sync.py`: `test_chat_check_in_and_write_in_are_not_available_for_another_region_yet`
