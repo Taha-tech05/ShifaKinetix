@@ -27,6 +27,8 @@ Draft, awaiting clinician review. Demo only, not for real patients.
 Those sections stay below for detail and history. Where they disagree with this section, this section is right.
 A new piece of work is added **here**, or it is not tracked.
 
+**2026-11-30: read 0.0 first.** Taha's first phone test found five gaps (PT-1 to PT-5). None is fixed.
+
 **Checked against:** `develop` at `cdafa72` (after #93, #95 and #96) and GitHub on 2026-11-29. #97 and #98 were open when this list was written.
 
 **2026-11-29, later: #99, #101, #102, #103 and #105 are merged into `develop`.** No GitHub review was seen on #101, #102, #103
@@ -34,10 +36,10 @@ or #105 before they were merged on Taha's instruction, and none is recorded for 
 none of their tasks is Done by this file's meaning. The merged code was checked on a laptop (**not a CI pass**; PostgreSQL tests
 and Docker build not run). Open: **#100** (Zaid, ZD-2; GitHub showed a conflict with `develop` after the merges) and **#104**
 (Saud, drafts; to be updated after #100). Where a line below says "in #99" or "in open pull requests", it means merged now.
-Taha's next work (TA-7, TA-9 first step, TA-13) is on branch `feature/taha-ta7-ta9-ta13`: **committed, not pushed, not reviewed.**
+Taha's next work (TA-7, TA-9 first step, TA-13) is on branch `feature/taha-ta7-ta9-ta13`: **open as #107, no review recorded.**
 
-**2026-11-29, Taha's remaining work (branch `feature/taha-remaining-work`, built on #107; not committed, not reviewed, not on a
-phone).** Taha's instruction: the plan's open points are agreed, the demo needs no doctor check for its features, Taha checks the
+**2026-11-29, Taha's remaining work (branch `feature/taha-remaining-work`, open as #109, built on #107; no review recorded;
+first phone test on 2026-11-30, see 0.0).** Taha's instruction: the plan's open points are agreed, the demo needs no doctor check for its features, Taha checks the
 Urdu and Roman Urdu phrases as a native speaker, there is no time for a team meeting, Zaid's and Saud's tasks stay theirs, and
 the Exercises tab stays as it is. **Zaid's and Saud's own agreement is not recorded.** No native review has happened yet, so
 nothing is marked reviewed. Every new angle, placement and wording stays draft.
@@ -62,7 +64,7 @@ nothing is marked reviewed. Every new angle, placement and wording stays draft.
 - **TA-8, release APK: NOT BUILT.** Four tries on 2026-11-29: one failed on a download from `dl.google.com` (it worked later);
   one reached the C++ build and failed on the Windows path-length limit (`react-native-reanimated`); two tries to move the C++
   build folder from Gradle were refused by Gradle. Not tried: building a copy of the project from a short folder such as `D:\sk`.
-  The `android` folder was made again for SDK 58; the old one is in `D:\shifakinetixndroid-sdk57-backup`.
+  The `android` folder was made again for SDK 58; the old one is in `D:\shifakinetix\android-sdk57-backup`.
 - **Not built, waiting on others:** TA-6 (b) to (d) (SA-7); TA-10 (needs `shared/formats.md` version 4 from all three, a mapping
   file from Zaid, gate-folder and storage changes for both, and SA-8); "not available" disappearing per region (SA-6).
 
@@ -84,6 +86,86 @@ unrecorded can still be missing. Some items need people outside the team (0.7): 
 **Words used.** P0 = needed for a safe, working demo. P1 = needed for "every feature in every region". P2 = after P0 and P1, or
 cut first. **The priorities are a proposal until all three agree them.** "Done" means merged into `develop`, reviewed by a
 different member who read the content, with the named checks run and their result written in the PR.
+
+### 0.0 Found in Taha's first phone test (2026-11-30). Not fixed
+
+Expo Go on a Pixel 7a over USB, branch `feature/taha-remaining-work` (#109), with `EXPO_PUBLIC_DEV_ANIM=1`,
+`EXPO_PUBLIC_PAIN_TRACE=1` and `EXPO_PUBLIC_CHAT_UI=1`, against a server on the laptop. Taha reported five problems. The causes
+below were checked in the code, the server log and the local test database. No code was changed. This was not a full device test:
+nothing else is recorded here as checked on a phone.
+
+**What they share:** several screens exist, but the step that links them is missing. The automated tests did not walk a new
+assessment from start to end against the server.
+
+| ID | P (proposed) | Problem | Owner (proposed) | Waits on |
+|---|---|---|---|---|
+| PT-1 | P0 | A safe or unclear assessment cannot be sent to a doctor, and the doctor cannot reply | Taha (phone), Saud (server) | agreement on the server route |
+| PT-2 | P1 | Typing is off | Taha, Saud | SA-7 for the shoulder; SA-6 and Zaid for other areas |
+| PT-3 | P1 | Pain tracing is not asked at the start and changes nothing | Taha; Zaid and Saud agree first | the two decisions under PT-3 |
+| PT-4 | P1 | The patient is never asked for a description | Taha, Saud, Zaid | TEAM-6, SA-8, Zaid's mapping file |
+| PT-5 | P1 | The AI chat does not work outside the shoulder, and is very limited on it | Saud, Zaid, Taha | SA-6 |
+
+**PT-1. Sending to a doctor.** The patient sees only "No reply from a doctor yet."
+- `care/ConnectDoctor.tsx` shows the send button only when the verdict is `RED_FLAG`. After a safe or an unclear result the
+  screen has Rescue 1122 and the reply area only.
+- A doctor can draft and approve a reply only on an escalated thread (`server/app/chat_api.py`). A safe upload makes no thread.
+  The assessment is in Latest cases, but it cannot be answered.
+- **Mode A is incomplete because of this:** when the questions cannot separate the muscles, "Connect to a doctor" opens a screen
+  that cannot send the assessment. The Mode A entry below says only that the case is not put on the urgent list.
+- The calf assessment from this test was uploaded and has no thread. The one thread in the test database is older (2026-11-27,
+  shared demo account) and its draft was never approved.
+- **Needs:** a way to send any finished assessment to the doctor's list and get an approved reply, on the server and the phone.
+  It must not use typed words or change the gate's verdict.
+- **Done when:** on a phone, a safe, an unclear and a red-flag assessment can each be sent, the doctor can reply, and the patient
+  reads the reply. Check it in a shoulder and a non-shoulder area.
+
+**PT-2. Typing is off.** The server received no `POST /answers/match` during the test.
+- Basic questions: the matcher accepts safety questions only.
+- Safety questions on a new assessment: the server must already have the assessment, but the phone uploads it only when the flow
+  reaches an end screen (result, unclear or urgent). That is after the safety questions, so typing is off while they are asked.
+- Areas other than the shoulder: the server refuses the matcher (`READY_REGIONS` in `server/app/phrase_detector.py`).
+- So the second-question fix (Saud's T8b finding) cannot be tried on a new assessment today. Only its automated test covers it.
+- **Needs:** SA-7 and TA-6 (b) to (d) for early upload; SA-6 and Zaid's phrase work for each further area. Typing on safety
+  questions stays behind the developer flag.
+- **Done when:** on a phone, a new shoulder assessment accepts a typed safety answer, and a message that opens two questions
+  gets both asked unless a red flag stops the check.
+
+**PT-3. Pain tracing at the start.** Taha's requirement (2026-11-30): while the patient pinpoints, ask whether the pain is at one
+point or at several. If several, the patient traces it. The trace shortlists the muscles and regions, and the further questions
+come from that shortlist.
+- Today: the trace screen comes after a safe result (the order in `docs/trace-and-description-plan.md` section 5), the app never
+  asks "one point or several", and only the trace screen reads the trace. It changes no muscle list and no question, and it is
+  not uploaded. It is also off unless the build sets `EXPO_PUBLIC_PAIN_TRACE=1`.
+- **Decide first (Zaid, Saud, Taha):** (a) when the points are in more than one body region, which regions' red-flag questions
+  are asked and how their results combine; (b) how a shortlist chooses the narrowing questions.
+- **Order stays** (`CLAUDE.md` section 3): region select, confirm, red-flag questions, gate, and only if safe the narrowing.
+  The shortlist is used only after a safe result. The trace never answers a safety question or lowers care.
+- **Needs:** the plan updated; the choice and the trace at the pinpoint step; narrowing that reads the shortlist; for a doctor to
+  see it, a server field with validation (Saud).
+- **Done when:** on a phone, choosing "several places" leads to tracing, and two different traces give a different shortlist and
+  different follow-up questions.
+
+**PT-4. Description.** The screen was never built (TA-10), although Taha had asked for every screen. Section 7 of
+`docs/trace-and-description-plan.md` describes the flow.
+- **Needs:** `shared/formats.md` version 4 (all three, frozen core), the server route and storage (SA-8), a mapping file from
+  Zaid, a local phrase check with Python parity, consent, and gate-folder and storage changes (Zaid and Saud review).
+- **Done when:** on a phone, after a safe result the patient is asked for a description, can decline, and the doctor sees what was
+  sent. A danger phrase in it opens the fixed question or escalates, and never lowers care.
+
+**PT-5. AI chat.**
+- The calf message in this test got `409` from the server. The server allows chat only where typed danger signs can be checked,
+  which is the shoulder today. The phone still shows the input, because it checks the region registry (all 13 enabled). The
+  message was refused before any model call, so this test did not exercise the Groq key.
+- On the shoulder: replies are fixed sentences and the model only picks the next step. A chat message is not saved as an answer,
+  so the same question can come back (the stored 2026-11-27 chat asked how many days the pain had lasted twice). That chat then
+  referred the patient to a doctor. An escalated thread gets no new AI reply.
+- **Needs:** the phone says before typing where chat is not available (Taha); SA-6 for each further area (Saud, Zaid); a team
+  decision on what the shoulder chat should do when the answer to its question is typed. No model may decide or skip a safety
+  step, and typed words are never saved as an answer without the patient's confirmation.
+- **Done when:** on a phone, an unavailable area says so before the patient types, and a shoulder chat does not repeat a question
+  the patient has already replied to.
+
+**Proposed order:** PT-1, then SA-7 for PT-2, then PT-3, PT-4, and the further areas for PT-2 and PT-5.
 
 ### 0.1 Where things stand
 
