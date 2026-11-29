@@ -40,14 +40,16 @@ def template_explanation(item: dict[str, Any]) -> str:
     )
 
 
-def template_muscle_note(narrowing: dict[str, Any] | None) -> str:
+def template_muscle_note(narrowing: dict[str, Any] | None, from_questions: bool = False) -> str:
+    """The muscle sentence built by code. It names where the ranking came from: movements, or the fixed muscle questions."""
+    what, plural = ("The fixed muscle questions", True) if from_questions else ("Movement testing", False)
     candidates = (narrowing or {}).get("candidates") or []
     if not candidates:
-        return "Movement testing did not point to a specific muscle."
+        return f"{what} did not point to a specific muscle."
     if len(candidates) == 1:
-        return f"Movement testing points to {candidates[0]['muscleId']} ({candidates[0]['reason']})"
+        return f"{what} {'point' if plural else 'points'} to {candidates[0]['muscleId']} ({candidates[0]['reason']})"
     branches = "; ".join(f"if {c['muscleId']}: confidence {c['confidence']}, {c['reason']}" for c in candidates)
-    return f"Movement testing could not settle on one muscle: {branches}"
+    return f"{what} could not settle on one muscle: {branches}"
 
 
 def _acceptable(text: Any) -> bool:
@@ -58,8 +60,12 @@ def write_doctor_summary(
     ranking: list[dict[str, Any]],
     narrowing: dict[str, Any] | None = None,
     llm: LLM | None = None,
+    from_questions: bool = False,
 ) -> dict[str, Any]:
-    """Explain the ranking. The order and membership of items always equal the ranking's."""
+    """Explain the ranking. The order and membership of items always equal the ranking's.
+
+    `from_questions`: the muscles come from the fixed muscle questions, not from movements. The muscle sentence is then always
+    the code's own, so a model can never say that movements were tested when none were."""
     by = "llm"
     if llm is None and groq_llm.available():
         by = "mock" if groq_llm.mock_enabled() else "llm"
@@ -96,7 +102,8 @@ def write_doctor_summary(
         "label": LABEL,
         "generatedBy": "template" if len(replaced) == len(ranking) else by if not replaced else "mixed",
         "items": items,
-        "muscleNote": muscle_note.strip() if _acceptable(muscle_note) else template_muscle_note(narrowing),
+        "muscleNote": muscle_note.strip() if _acceptable(muscle_note) and not from_questions
+        else template_muscle_note(narrowing, from_questions),
         "replacedWithTemplate": replaced,
         "discardedFromModel": sorted(str(key) for key in explanations if key not in known),
         "modelError": model_error,

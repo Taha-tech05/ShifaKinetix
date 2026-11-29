@@ -26,6 +26,7 @@ from app import (
     db,
     evidence,
     matcher_api,
+    question_muscles,
     store,
     threads,
 )
@@ -300,12 +301,19 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
         if gate_output["verdict"] != "SAFE":
             return report  # no narrowing, ranking or model output for a patient the gate has stopped
 
+        def muscles(movements: list[dict[str, Any]]) -> tuple[dict[str, Any], bool]:
+            """(narrowing, from_questions). A region whose patients do no movements is ranked from the fixed muscle questions
+            (app/question_muscles.py); every other region, and any intake that did upload movements, from the movements."""
+            if region in question_muscles.BANKS and not movements:
+                return question_muscles.narrow_from_answers(context.get("appAnswers"), region), True
+            return narrow(movements, region), False
+
         if conditions_for(region) is None or region not in SPECS:
             # No condition table exists for this region yet, so there is NO ranked differential, no write-up and no evidence:
             # the doctor gets the gate result, the facts and the movement narrowing only. (Never another region's conditions.)
             if region in SPECS:
                 movements, ignored = store.usable_movements(context.get("movements"), region)
-                report.update(downstream="no_condition_table", narrowing=narrow(movements, region), movementsNotUsed=ignored)
+                report.update(downstream="no_condition_table", narrowing=muscles(movements)[0], movementsNotUsed=ignored)
             else:
                 report.update(downstream="no_condition_table")
             return report
@@ -315,8 +323,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             ranking = rank(canonical, movements, context.get("regionId"), region)
         except ValueError:
             ranking = rank(canonical, movements, None, region)  # an unrecognised tapped id is treated as not recorded
-        narrowing = narrow(movements, region)
-        write_up = write_doctor_summary(ranking, narrowing, writer)
+        narrowing, from_questions = muscles(movements)
+        write_up = write_doctor_summary(ranking, narrowing, writer, from_questions=from_questions)
         explained = {item["conditionId"]: item["explanation"] for item in write_up["items"]}
         report.update(
             downstream="ranked",
