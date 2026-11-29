@@ -42,7 +42,8 @@ export function useTypedCheck(active: boolean, question: ChatQuestion | null): T
   }, [active, down, api]);
 
   if (!active) return null;
-  if (question && !matchable(question)) return 'care.typedOffNotForThis';
+  // the server's matcher knows only the fixed safety questions (it answers 422 for any other), so nothing else is offered typing
+  if (question && (question.type !== 'red_flag' || !matchable(question))) return 'care.typedOffNotForThis';
   if (!api) return 'care.typedOffNotConnected';
   if (down) return 'care.typedOffUnreachable';
   if (uploaded.length === 0 || (record?.key === key && record.missing)) return 'care.typedOffNoRecord';
