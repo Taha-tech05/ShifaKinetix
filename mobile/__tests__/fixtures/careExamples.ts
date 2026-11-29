@@ -12,6 +12,12 @@ export const CHAT_ESCALATED = {
   gate: { verdict: 'RED_FLAG', level: 'EMERGENCY' },
   next: { action: 'escalate', message: 'Please talk to a doctor about your shoulder before trying any movements.' }, detected: [],
 };
+/** What the server sends for a later message on an escalated thread (copied from a temporary server): no next step. */
+export const CHAT_NOTICE = {
+  aiLabel: 'AI-generated, not a diagnosis', threadStatus: 'escalated', escalated: true,
+  reply: { text: 'A doctor has been asked to look at your messages. Please wait for their reply, and seek urgent care if you feel worse.', kind: 'notice' },
+  gate: { verdict: 'RED_FLAG', level: 'EMERGENCY' }, next: null, detected: [],
+};
 export const CHAT_PAGE = {
   intakeId: 'demo-chat-1', status: 'open',
   messages: [

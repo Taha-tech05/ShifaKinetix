@@ -13,7 +13,8 @@ export interface ChatReply {
   escalated: boolean;
   reply: { text: string; kind: string };
   gate: { verdict: 'RED_FLAG' | 'SAFE' | 'CLARIFY'; level: string | null };
-  next: { action: string; questionId?: string; clarification?: boolean; message?: string };
+  /** Null when there is no next step, such as the fixed notice on a thread already with the doctor. */
+  next: { action: string; questionId?: string; clarification?: boolean; message?: string } | null;
   detected: string[];
 }
 export interface ChatMessageRow { id: number; role: 'patient' | 'assistant' | 'doctor'; kind: string; text: string; at: string; meta: Record<string, unknown> }
@@ -35,9 +36,9 @@ export function parseChatReply(v: unknown): ChatReply {
   if (!isObj(reply) || !onlyKeys(reply, ['text', 'kind']) || !str(reply.text) || !str(reply.kind)) invalid();
   if (!isObj(gate) || !onlyKeys(gate, ['verdict', 'level']) || !['RED_FLAG', 'SAFE', 'CLARIFY'].includes(gate.verdict as string)
     || !(gate.level === null || str(gate.level))) invalid();
-  if (!isObj(next) || !onlyKeys(next, ['action'], ['questionId', 'clarification', 'message']) || !str(next.action)
+  if (next !== null && (!isObj(next) || !onlyKeys(next, ['action'], ['questionId', 'clarification', 'message']) || !str(next.action)
     || ('questionId' in next && !str(next.questionId)) || ('clarification' in next && typeof next.clarification !== 'boolean')
-    || ('message' in next && !str(next.message))) invalid();
+    || ('message' in next && !str(next.message)))) invalid();
   if (!Array.isArray(detected) || !detected.every(str)) invalid();
   return v as unknown as ChatReply;
 }
