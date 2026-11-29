@@ -42,6 +42,7 @@ Tick Keep, Change or Remove in the last column. "Drafted as" is what the app doe
 | 20 | Knee questions `numb_injury` and `colour_injury`; calf second source (Plymouth leaflet) | As in the knee and calf banks | One PR | Keep / Change: |
 | 21 | Shoulder flags and the shoulder-tip pain question | **Not drafted.** The shoulder is the live region: a new question changes the phone flow and its Urdu text | Needs Taha, then one PR | Add / Not needed: |
 | 22 | Urdu and Roman Urdu wording | Machine-written. Needs a native speaker, not the doctor | Strings in `shared/` and `mobile/src/i18n/` | Native speaker's name and date: |
+| 23 | D11: an unfinished assessment with a red flag (`docs/pending.md` sections 6 and 7b). (a) Should a doctor be told? If yes, how and how soon? (b) How long is an unfinished record kept before it expires? | **Not drafted.** No answer and no time limit has been chosen. The phone uploads on its own only at the end of an assessment, though typed-answer matching and chat can create a server record earlier. No expiry was found for these records. Earlier upload is a proposal, not agreed (section 7b) | Part of the earlier-upload work (S-F), after all three owners agree the design | (a) Tell / Do not tell: (b) Keep for: |
 
 ## After the session
 

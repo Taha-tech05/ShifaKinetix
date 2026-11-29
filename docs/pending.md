@@ -106,7 +106,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z2. Doctor decisions package and review log
 
-- **Status: PACKAGE DONE, session still to hold** (Zaid, PR #88, merged): `docs/doctor-session.md` is a one-sitting checklist of 22 items, each with what is drafted now, the PR that follows if the doctor changes it, and a place for the answer. Every item is already drafted provisionally (`docs/provisional-until-doctor.md`), so nothing waits on the session for the deadline. The doctor's name and date go in a row only when the doctor answered it. S6 and Z7 no longer wait on this task.
+- **Status: PACKAGE DONE, session still to hold** (Zaid, PR #88, merged): `docs/doctor-session.md` is a one-sitting checklist of 22 items (23 since D11 was added on 2026-11-29; D11 is not drafted), each with what is drafted now, the PR that follows if the doctor changes it, and a place for the answer. Each of the first 22 items is already drafted provisionally (`docs/provisional-until-doctor.md`), so nothing waits on the session for the deadline. The doctor's name and date go in a row only when the doctor answered it. S6 and Z7 no longer wait on this task.
 
 - **Priority:** DEMO-CRITICAL for the process (every other content task waits on a doctor answer). **Blocked by:** nothing. **Unblocks:** Z4, Z7, S6, release of any region.
 - **What and why.** The audit and #47 list decisions only the doctor can make (section 6 of this file). Zaid books the session, brings
@@ -756,7 +756,7 @@ Read in the code on `develop` at `902289f`. No server or phone test suite was ru
 1. Get **#95** (shoulder phrases, Z-B; open) reviewed by Saud. It also corrects the Z-B row in 7a: "my arm has gone numb" **is** caught on `develop` (tried 2026-11-29); "my arm will not move" is not.
 2. Get **#93** (S6, frozen core; open) reviewed by Saud.
 3. Record your review of **#92** (Z-A): its gate-folder edits need Zaid AND Saud, and GitHub shows no review.
-4. With Saud and Taha, agree the design above (step 1). Add D11 to the doctor session list (`docs/doctor-session.md`).
+4. With Saud and Taha, agree the design above (step 1). D11 is on the doctor session list (`docs/doctor-session.md`, row 23): **DONE, in PR #95 (open)**; the design is not agreed yet.
 5. Continue the phrase lists (Z-C, Z-D). Also try "my arm has gone cold" (not caught on `develop`; not tried on #95).
 
 **Saud**
