@@ -42,3 +42,7 @@ Two things make plain `http://` to the laptop work in this build, and both are f
 - `android:usesCleartextTraffic="true"` on the `<application>` element of `android/app/src/main/AndroidManifest.xml`. Android blocks plain http in release builds without it. It is a local edit of a generated file; add it again after `expo prebuild`.
 
 Set `EXPO_PUBLIC_AUTO_UPLOAD=off` at build time to switch off the automatic upload at the end of the safety flow.
+
+Set `EXPO_PUBLIC_PAIN_TRACE=1` at build time (or before `npx expo start`) to show the pain trace step after a safe result. It is
+off otherwise. After an Expo SDK upgrade, make the `android` folder again with `npx expo prebuild -p android --no-install`, then
+add the cleartext line back; the command also edits `app.json` and `package.json`, which should not be committed.

@@ -36,6 +36,36 @@ and Docker build not run). Open: **#100** (Zaid, ZD-2; GitHub showed a conflict 
 (Saud, drafts; to be updated after #100). Where a line below says "in #99" or "in open pull requests", it means merged now.
 Taha's next work (TA-7, TA-9 first step, TA-13) is on branch `feature/taha-ta7-ta9-ta13`: **committed, not pushed, not reviewed.**
 
+**2026-11-29, Taha's remaining work (branch `feature/taha-remaining-work`, built on #107; not committed, not reviewed, not on a
+phone).** Taha's instruction: the plan's open points are agreed, the demo needs no doctor check for its features, Taha checks the
+Urdu and Roman Urdu phrases as a native speaker, there is no time for a team meeting, Zaid's and Saud's tasks stay theirs, and
+the Exercises tab stays as it is. **Zaid's and Saud's own agreement is not recorded.** No native review has happened yet, so
+nothing is marked reviewed. Every new angle, placement and wording stays draft.
+- **Not changed:** free text on red-flag questions stays behind the developer flag (`CLAUDE.md` section 3). The instruction above
+  was not read as changing that safety rule; changing it needs an explicit decision.
+- **Built:** check-in screen (from My Care; the fixed always-asked hard-stop questions, no typed note, the phone's gate after each
+  answer); pain trace state, drawing, screen and list (`EXPO_PUBLIC_PAIN_TRACE=1`); pictures of the 15 knee, ankle and lower-back
+  movements (draft test angles, checked in offline renders and tests, never on a phone); map fixes (`docs/trace-measurement.md`);
+  typing offered only on safety questions (TA-5 tests moved to the safety screen); Mode A below.
+- **Mode A (the nine regions with no movements):** narrowed by questions only (already true; now tested in all nine). When the
+  questions cannot separate the muscles, "see a doctor" and "Connect to a doctor" are the main action. A non-urgent case is **not**
+  put on the doctor's urgent list by this (the server only raises red flags or chat escalations; the case is in Latest cases).
+- **Depth selector (superficial or deep): NOT implemented.** The body has Muscle and Bone only. A depth question exists in
+  `mobile/src/dev/followUpQuestions.ts` but nothing asks it, and the scoring ignores a depth answer. The pack's superficial and
+  deep layers are a geometry guess, used only to fade muscles lying over a deep one. The narrowing files hold a `depth` per muscle
+  that no screen uses.
+- **Saud's T8b finding (#106), the skipped second safety question: fixed.** When one typed message opens several questions, the
+  safety screen now asks every one before it moves on, also one the normal path skips; a red flag still goes to the urgent screen
+  at once. Reproduced by a test that fails without the fix. **It edits the gate folder (`SafetyQuestionnaire.tsx`): Zaid AND
+  Saud.** Limit: the waiting questions are kept in memory, so closing the app forgets them (the server still holds its result).
+  Saud's other three asks (send `region`, accept `next: null`, use `GET /intakes`) are in #107.
+- **TA-8, release APK: NOT BUILT.** Four tries on 2026-11-29: one failed on a download from `dl.google.com` (it worked later);
+  one reached the C++ build and failed on the Windows path-length limit (`react-native-reanimated`); two tries to move the C++
+  build folder from Gradle were refused by Gradle. Not tried: building a copy of the project from a short folder such as `D:\sk`.
+  The `android` folder was made again for SDK 58; the old one is in `D:\shifakinetixndroid-sdk57-backup`.
+- **Not built, waiting on others:** TA-6 (b) to (d) (SA-7); TA-10 (needs `shared/formats.md` version 4 from all three, a mapping
+  file from Zaid, gate-folder and storage changes for both, and SA-8); "not available" disappearing per region (SA-6).
+
 **2026-11-29, PR #99 open** (`feature/taha-ta-batch` into `develop`). #97 and #98 have since been merged (#97 by Zaid with a
 review comment; #98 by Saud with no review recorded). TA-2, TA-4, TA-5 with DEC-7 step 1, TA-11 and the sign-in errors part of
 TA-7 are **in #99. None is Done:** not merged, not reviewed, not tried on a phone. TA-4 edits the gate folder and DEC-7 changes
@@ -111,10 +141,10 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 | TA-6 | P1 | Phone side of early upload. (a) merged (#105), not reviewed | (b) to (d) SA-7 |
 | TA-7 | P1 | Phone side of the server tasks. Built on Taha's branch, not reviewed | removing "not available yet": SA-6 |
 | TA-8 | P0 | Demo build and dates | DEC-8 |
-| TA-9 | P2 | Pain trace. Snapping and measurement built; nothing else | an agreed pass mark |
+| TA-9 | P2 | Pain trace. Built (state, drawing, screen, list), off unless switched on; not on a phone | Zaid and Saud review; a phone; the hand-labelled set |
 | TA-10 | P2 | Typed description, phone side | TEAM-6 |
 | TA-11 | P1 | Correct the privacy wording. **In #99** | Zaid's review |
-| TA-12 | P2 | Animated leg movements (phase 2) | a phone frame-rate test |
+| TA-12 | P2 | Animated leg and lower-back movements. Built, 15 movements, draft angles; not on a phone | a phone frame-rate test; Zaid checks each against its written step |
 | TA-13 | P2 | Change button on earlier answers (DEC-7 step 2). Built on Taha's branch | Zaid's review |
 
 **TA-1. #97: missing muscles and abdomen map.** Branch `feature/taha-missing-structures`.
