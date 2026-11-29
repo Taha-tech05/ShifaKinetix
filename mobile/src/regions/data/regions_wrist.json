@@ -93,7 +93,6 @@
      "scaphoid_bone_right",
      "trapezium_bone_right",
      "trapezoid_bone_right",
-     "trapezoid_ligament_right",
      "trapezoideocapitate_interosseus_ligament_right",
      "triquetrocapitate_ligament_right",
      "triquetrohamate_ligament_right",
@@ -112,13 +111,13 @@
      "scaphoid_bone_right",
      "trapezium_bone_right",
      "trapezoid_bone_right",
-     "trapezoid_ligament_right",
      "trapezoideocapitate_interosseus_ligament_right",
      "triquetrocapitate_ligament_right",
      "triquetrohamate_ligament_right",
      "triquetrum_bone_right"
     ],
     "inner": [
+     "abductor_digiti_minimi_right",
      "flexor_digiti_minimi_of_hand_right",
      "humeral_head_of_extensor_carpi_ulnaris_right",
      "humeral_head_of_flexor_carpi_ulnaris_right",
@@ -162,7 +161,6 @@
      "scaphoid_bone_left",
      "trapezium_bone_left",
      "trapezoid_bone_left",
-     "trapezoid_ligament_left",
      "trapezoideocapitate_interosseus_ligament_left",
      "triquetrocapitate_ligament_left",
      "triquetrohamate_ligament_left",
@@ -181,13 +179,13 @@
      "scaphoid_bone_left",
      "trapezium_bone_left",
      "trapezoid_bone_left",
-     "trapezoid_ligament_left",
      "trapezoideocapitate_interosseus_ligament_left",
      "triquetrocapitate_ligament_left",
      "triquetrohamate_ligament_left",
      "triquetrum_bone_left"
     ],
     "inner": [
+     "abductor_digiti_minimi_left",
      "flexor_digiti_minimi_of_hand_left",
      "humeral_head_of_extensor_carpi_ulnaris_left",
      "humeral_head_of_flexor_carpi_ulnaris_left",
@@ -209,6 +207,42 @@
   }
  ],
  "structures": {
+  "abductor_digiti_minimi_left": {
+   "label": "Abductor Digiti Minimi (Left)",
+   "name": "Abductor Digiti Minimi",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "little-finger-muscles"
+   ],
+   "meshNames": [
+    "Abductor_digiti_minimil_Generated_Mesh_From_X3D1018_1",
+    "Abductor_digiti_minimil_Generated_Mesh_From_X3D1018_2"
+   ],
+   "source": "name rule little-finger-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "abductor_digiti_minimi_right": {
+   "label": "Abductor Digiti Minimi (Right)",
+   "name": "Abductor Digiti Minimi",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "little-finger-muscles"
+   ],
+   "meshNames": [
+    "Abductor_digiti_minimir_Generated_Mesh_From_X3D1018_1",
+    "Abductor_digiti_minimir_Generated_Mesh_From_X3D1018_2"
+   ],
+   "source": "name rule little-finger-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "abductor_pollicis_brevis_left": {
    "label": "Abductor Pollicis Brevis (Left)",
    "name": "Abductor Pollicis Brevis",
@@ -1047,42 +1081,6 @@
    "meshNames": [
     "Trapezoid_boner_Generated_Mesh_From_X3D701_1",
     "Trapezoid_boner_Generated_Mesh_From_X3D701_2"
-   ],
-   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "trapezoid_ligament_left": {
-   "label": "Trapezoid Ligament (Left)",
-   "name": "Trapezoid Ligament",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "front",
-    "back"
-   ],
-   "rules": [
-    "carpal-bones"
-   ],
-   "meshNames": [
-    "Trapezoid_ligamentl_Plane250"
-   ],
-   "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "trapezoid_ligament_right": {
-   "label": "Trapezoid Ligament (Right)",
-   "name": "Trapezoid Ligament",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "front",
-    "back"
-   ],
-   "rules": [
-    "carpal-bones"
-   ],
-   "meshNames": [
-    "Trapezoid_ligamentr_Plane250"
    ],
    "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
