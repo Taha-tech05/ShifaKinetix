@@ -9,6 +9,8 @@ interface Props {
   icon?: keyof typeof Ionicons.glyphMap;
   selected?: boolean;
   onPress?: () => void;
+  /** What a screen reader says, when the visible label alone would not tell two chips apart. Default: the label. */
+  accessibilityLabel?: string;
   /** A large chip for answers inside the chat (min height 52). */
   large?: boolean;
   /** A tighter chip for inline chat answers (min height 44, with hit slop so the touch target stays comfortable). */
@@ -22,7 +24,7 @@ interface Props {
 }
 
 /** Pill chip (filter or answer). Unselected: outlined. Selected: solid accent. Tags can carry a colour role. */
-export function Chip({ label, icon, selected = false, onPress, large = false, compact = false, emphasis, disabled = false, tone = 'default', style }: Props) {
+export function Chip({ label, icon, selected = false, onPress, accessibilityLabel, large = false, compact = false, emphasis, disabled = false, tone = 'default', style }: Props) {
   const { colors } = useTheme();
   const role =
     tone === 'region' ? { bg: colors.pin, fg: colors.onAccent, border: colors.pin }
@@ -36,7 +38,7 @@ export function Chip({ label, icon, selected = false, onPress, large = false, co
   return (
     <Pressable
       accessibilityRole={onPress ? 'button' : 'text'}
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ selected, disabled }}
       disabled={disabled || !onPress}
       hitSlop={compact ? { top: 2, bottom: 2 } : undefined}

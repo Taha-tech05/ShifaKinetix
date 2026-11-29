@@ -173,6 +173,19 @@ test('the doctors latest cases come from the seeded demo cases, judged by the re
   expect(JSON.stringify(safeReport)).not.toMatch(/differential|condition|score|firedRules/);
 }, 30000);
 
+// TA-13: changing an earlier answer adds a new event. The server keeps the first value and the changed one.
+test('a changed safety answer: the server history keeps the first and the changed value, and judges the changed one', async () => {
+  const id = `http-change-${++sequence}`;
+  await opened.store.createIntake(id, 'shoulder');
+  await opened.store.saveAnswer(id, negative('numb'));
+  await opened.store.syncOrdered(id, 'fictional-patient', (e) => patient.send(e));
+  await opened.store.saveAnswer(id, { ...negative('numb'), value: true }); // the patient taps Change
+  await opened.store.syncOrdered(id, 'fictional-patient', (e) => patient.send(e));
+  const history = (await doctor.audit(id)).answerHistory.filter((a) => a.questionId === 'numb');
+  expect(history.map((a) => a.answer.value)).toEqual([false, true]);
+  expect(await patient.gate(id)).toEqual(await opened.store.savedGate(id));
+}, 30000);
+
 // T6: a knee intake is uploaded with its region and judged by the SERVER under the knee bank; the answers are the same ones the phone judged.
 test('a knee intake uploads with its region, the server agrees with the phone, and a wrong region is refused in plain words', async () => {
   const safe = (kneeCases.cases as { answers: SafetyAnswer[]; expectedOutput: { verdict: string } }[]).find((c) => c.expectedOutput.verdict === 'SAFE')!;

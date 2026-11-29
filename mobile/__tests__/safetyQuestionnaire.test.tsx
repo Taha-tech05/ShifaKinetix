@@ -246,3 +246,18 @@ test('an accidentally entered danger answer can be reviewed without bypassing th
   expect(replace).not.toHaveBeenCalledWith('/report/safe');
   params.mockRestore(); push.mockRestore();
 });
+
+// TA-13: Change on an earlier answer opens this same review. A later danger answer must stop at once.
+test('changing an earlier low-risk answer to a danger answer is urgent at once, and the review offers no Skip', async () => {
+  await start();
+  for (const [id, label] of LOW_RISK.slice(0, 2)) await answer(id, label);
+  const params = jest.spyOn(Router, 'useLocalSearchParams').mockReturnValue({ review: 'chest' });
+  await act(async () => { tree.update(<SafetyQuestionnaire />); });
+  expect(text()).toContain(wording('chest'));
+  expect(text()).not.toContain('"Skip"');
+  await press('Yes');
+  expect(saved.get('chest')).toMatchObject({ value: true, state: 'answered' });
+  expect(useSession.getState().gateVerdict).toBe('RED_FLAG');
+  expect(replace).toHaveBeenLastCalledWith('/report/urgent');
+  params.mockRestore();
+});
