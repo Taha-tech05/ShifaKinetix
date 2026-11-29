@@ -10,6 +10,10 @@ import type { IntakeStore } from '../src/storage/intakeStore';
 import { useSession } from '../src/store/session';
 import { submitMovement, submitQuestionDurable } from '../src/flow/live';
 import { SafetyStopNotice } from '../src/gate/SafetyStopNotice';
+import { dangerLive } from '../src/chat/liveAdapters';
+import { startWriteIn, useWriteIn } from '../src/chat/live/writeInFlow';
+import { dangerQuestions } from '../src/flow/dangerQuestions';
+import type { ApiClient } from '../src/storage/apiClient';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'fictional-intake' }));
 jest.mock('../src/gate/safetySession', () => ({ ...jest.requireActual('../src/gate/safetySession'), openSafetySession: jest.fn() }));
@@ -260,4 +264,30 @@ test('changing an earlier low-risk answer to a danger answer is urgent at once, 
   expect(useSession.getState().gateVerdict).toBe('RED_FLAG');
   expect(replace).toHaveBeenLastCalledWith('/report/urgent');
   params.mockRestore();
+});
+
+// Saud's T8b finding: one typed message can open two safety questions. Both must be asked, even one the normal flow would skip.
+test('every question a typed message opened is asked before the flow moves on, also one the normal path skips', async () => {
+  useWriteIn.getState().reset();
+  await start();
+  const match = { match_id: 1, option_id: null, confidence: 0.2, needs_confirm: true, red_flag_hit: true, result: 'unknown', escalated: false,
+    opened_question_ids: ['unable', 'numb'] };
+  const api = { call: jest.fn(async () => match) } as unknown as ApiClient;
+  const push = jest.spyOn(router, 'push');
+  const chest = dangerQuestions('shoulder_right').find((q) => q.questionId === 'chest')!;
+  await act(async () => {
+    await startWriteIn({ question: dangerLive(chest, { freeTextOnRedFlag: true }).chat, regionId: 'shoulder_right', recordConfirmed: () => undefined, recordUnknown: () => undefined },
+      'fictional words', { api, intakeId: 'fictional-intake', lang: 'en', flags: { composer: true, redFlag: true } });
+  });
+  // the typed message really reached the matcher and opened a question (otherwise this test would prove nothing)
+  expect(api.call).toHaveBeenCalledTimes(1);
+  expect(push).toHaveBeenCalledWith({ pathname: '/report/danger', params: { review: 'unable' } });
+  await answer('chest', 'No');
+  await answer('unable', 'No');
+  expect(replace).not.toHaveBeenCalled(); // "numb" is still waiting
+  await answer('numb', 'No'); // "sensation" has not been answered Yes: only the typed message opens this question
+  expect(saved.get('numb')).toMatchObject({ value: false, state: 'answered' });
+  for (const [id, label] of LOW_RISK.filter(([id]) => !['chest', 'unable'].includes(id))) await answer(id, label);
+  expect(replace).toHaveBeenLastCalledWith('/report/safe');
+  push.mockRestore();
 });
