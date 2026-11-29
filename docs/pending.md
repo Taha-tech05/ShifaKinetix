@@ -29,6 +29,13 @@ A new piece of work is added **here**, or it is not tracked.
 
 **Checked against:** `develop` at `cdafa72` (after #93, #95 and #96) and GitHub on 2026-11-29. #97 and #98 were open when this list was written.
 
+**2026-11-29, later: #99, #101, #102, #103 and #105 are merged into `develop`.** No GitHub review was seen on #101, #102, #103
+or #105 before they were merged on Taha's instruction, and none is recorded for #99. All five are in the TEAM-3 backlog, and
+none of their tasks is Done by this file's meaning. The merged code was checked on a laptop (**not a CI pass**; PostgreSQL tests
+and Docker build not run). Open: **#100** (Zaid, ZD-2; GitHub showed a conflict with `develop` after the merges) and **#104**
+(Saud, drafts; to be updated after #100). Where a line below says "in #99" or "in open pull requests", it means merged now.
+Taha's next work (TA-7, TA-9 first step, TA-13) is on branch `feature/taha-ta7-ta9-ta13`: **committed, not pushed, not reviewed.**
+
 **2026-11-29, PR #99 open** (`feature/taha-ta-batch` into `develop`). #97 and #98 have since been merged (#97 by Zaid with a
 review comment; #98 by Saud with no review recorded). TA-2, TA-4, TA-5 with DEC-7 step 1, TA-11 and the sign-in errors part of
 TA-7 are **in #99. None is Done:** not merged, not reviewed, not tried on a phone. TA-4 edits the gate folder and DEC-7 changes
@@ -74,7 +81,7 @@ Write the answer, the date and who agreed in the last column. **A recommendation
 | ID | Question | Recommendation | Who decides | Blocks | Answer |
 |---|---|---|---|---|---|
 | DEC-1 | Does "nothing shoulder only" include guided movements in all regions? | **No.** Keep movements and pain-after-movement pointing to shoulder, knee, ankle, lower back. Every region still gets questions and muscle results. Changing this breaks a hard rule in `CLAUDE.md` and needs the team and a clinician | all three | SA-5 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): go with the recommendation. |
-| DEC-2 | When are typed features switched on outside the shoulder? | After Zaid checks each region's phrases, one region at a time. A native speaker should check Urdu and Roman Urdu. The other choice (unchecked drafts, demo only) still needs SA-5, ZD-2 and Zaid's agreement | all three | SA-6 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **switch it on.** Read as the table's other choice: switch on for the demo without waiting for the phrase checks. By the recommendation column that still needs SA-5, ZD-2 and **Zaid's agreement**. **Nothing is switched on yet** (server work, SA-6). The drafts are unchecked and missed many test sentences (S10), so they stay labelled draft. |
+| DEC-2 | When are typed features switched on outside the shoulder? | After Zaid checks each region's phrases, one region at a time. A native speaker should check Urdu and Roman Urdu. The other choice (unchecked drafts, demo only) still needs SA-5, ZD-2 and Zaid's agreement | all three | SA-6 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **switch it on.** Read as the table's other choice: switch on for the demo without waiting for the phrase checks. By the recommendation column that still needs SA-5, ZD-2 and **Zaid's agreement**. **Nothing is switched on yet** (server work, SA-6). The drafts are unchecked and missed many test sentences (S10), so they stay labelled draft. **2026-11-29, Taha, again:** keep typed features switched on, and make the checking strong; the app is not used by patients, it is a demo (Zaid's agreement still not recorded). |
 | DEC-3 | Early upload: agree section 7b, including the finalize call, how old intakes are marked, and whether the patient is told that unfinished answers are sent | Agree it, or drop early upload for the demo and keep typed answers developer-only | all three | SA-7, TA-6 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): agree section 7b. **Still not answered:** whether the patient is told that unfinished answers are sent, and how old intakes are marked. |
 | DEC-4 | Pain trace and typed description: are they in the demo build? As planned they need `__DEV__`, so **a release APK shows neither** | Trace first. Description only if P0 is finished. Anything shown in the demo needs a release switch and its own testing | all three | TA-9, TA-10 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **show everything in the demo**, so each shown feature needs a release switch and its own testing. **Not covered:** free text on red-flag questions stays behind the dev flag until the doctor decides (D10, `CLAUDE.md` section 3). |
 | DEC-5 | A typed danger with no fixed question to open | Keep `shared/formats.md` rule 4: the full escalation, not a softer screen. The contract says this path also needs the doctor's approval | all three (doctor later) | TA-10, SA-8 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): the recommendation (full escalation). The doctor's approval of this path is **not recorded**. |
@@ -100,15 +107,15 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 | TA-2 | P0 | Fix the hip and forearm map errors. **In #99** | Zaid's review (#99) |
 | TA-3 | P0 | Phone checks, D1 to D46 | a phone |
 | TA-4 | P1 | Non-shoulder stop notice test and the shoulder list leftovers. **In #99** | Zaid and Saud review |
-| TA-5 | P1 | Clear feedback when a typed answer cannot be checked, with DEC-7 step 1. **In #99** | Zaid and Saud review |
-| TA-6 | P1 | Phone side of early upload | (a) none; (b) to (d) SA-7 |
-| TA-7 | P1 | Phone side of the server tasks. Sign-in errors **in #99**; the rest open | SA-3, SA-4, SA-6, SA-9 |
+| TA-5 | P1 | Clear feedback when a typed answer cannot be checked, with DEC-7 step 1. Merged (#99); follow-up on Taha's branch | Zaid and Saud review |
+| TA-6 | P1 | Phone side of early upload. (a) merged (#105), not reviewed | (b) to (d) SA-7 |
+| TA-7 | P1 | Phone side of the server tasks. Built on Taha's branch, not reviewed | removing "not available yet": SA-6 |
 | TA-8 | P0 | Demo build and dates | DEC-8 |
-| TA-9 | P2 | Pain trace | TA-2 merged (#99) |
+| TA-9 | P2 | Pain trace. Snapping and measurement built; nothing else | an agreed pass mark |
 | TA-10 | P2 | Typed description, phone side | TEAM-6 |
 | TA-11 | P1 | Correct the privacy wording. **In #99** | Zaid's review |
 | TA-12 | P2 | Animated leg movements (phase 2) | a phone frame-rate test |
-| TA-13 | P2 | Change button on earlier answers (DEC-7 step 2) | if time allows |
+| TA-13 | P2 | Change button on earlier answers (DEC-7 step 2). Built on Taha's branch | Zaid's review |
 
 **TA-1. #97: missing muscles and abdomen map.** Branch `feature/taha-missing-structures`.
 - Done on the branch: all 45 missing ids are in a map; the forearm gets its "carpi" muscles; eye muscles and the oblique cord are out of the abdomen; its centre sits on the abdominal muscles; search radius 0.3 -> 0.4 (software policy / to confirm).
@@ -196,10 +203,29 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
   raises a doctor thread), SA-9 (no `GET /intakes`), SA-4 (muscles still come from movement results; no key added), SA-6 (only
   the shoulder is in `READY_REGIONS`).
 
+- **Status: PARTLY, on `feature/taha-ta7-ta9-ta13`, not reviewed, not on a phone** (replaces the "Open" list above; SA-3, SA-4
+  and SA-9 are merged). (1) The phone accepts the chat reply with `next: null`; the old code rejected it (reproduced by a test).
+  (2) Chat sends the region stored on that assessment; the matcher sends the region of the spot; unknown is left out. (3) "Connect
+  to a doctor" reads the thread first: an uploaded red flag is already with the doctor in every region, while a chat message is
+  refused outside the shoulder (seen on a temporary server). If a different assessment is open and has not arrived, nothing is sent
+  or reported as sent. (4) The doctor's case list and My Care read `GET /intakes`. **The shared `demo-patient` account never lists
+  in My Care** (it holds other phones' assessments), so after "Continue offline" My Care still forgets on restart. (5) The nine
+  regions' muscle lists pass the phone's checks (real server reports as test data), but the screen said they came from movements:
+  fixed. **Open:** SA-6 wording as regions go live.
+- **Typed answers in a release build (2026-11-29).** `POST /answers/match` takes only the fixed safety questions: a basics and a
+  muscle question got 422 on a temporary server, a safety question was matched. Typed text on safety questions stays developer-only
+  (D10), so a release switch for typed answers would show nothing that works: **not built.** In release builds typed words go only
+  to the AI chat (shoulder). Showing typed answers in a release needs the team to change the D10 rule first. Developer builds no
+  longer offer typing under basics or muscle questions, where it could only fail.
+
 **TA-8. Demo build and dates.** Fill `DEMO_FREEZE` and `CONTENT_DUE`. Build the release APK; write the demo script (accounts, laptop address, seeded cases, offline fallback); rehearse on the real phone; keep a tested APK copy. After the freeze, fixes only.
 
 **TA-9. Pain trace** (`docs/trace-and-description-plan.md` section 6, with the changes in 0.6). PRs: snapping and measurement -> state -> drawing -> screen and accessible list. Local only until the server validates the field. Never changes the gate.
 - Done when: the pass mark agreed before the screen is built is met on both bodies; gate output is unchanged with any trace; 60 fps, TalkBack, 44pt, reduced motion and Urdu are checked on a phone; the release switch follows DEC-4.
+
+- **Status: first step only (snapping and measurement), on `feature/taha-ta7-ta9-ta13`, not reviewed.** `mobile/src/trace/snap.ts`
+  is called by nothing: no state, drawing or screen. Numbers and a proposed pass mark: `docs/trace-measurement.md`. **No pass mark
+  is agreed**, so the screen is not to be built yet.
 
 **TA-10. Typed description, phone side** (plan sections 7 to 12, with 0.6): local phrase screening with Python parity, consent, local save, the hold, upload that never blocks safety events, doctor view. Zaid and Saud review.
 
@@ -216,6 +242,9 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - Tapping an earlier answer reopens that question and the new answer replaces it, as Basics already allows.
 - The gate re-runs on every change; the server keeps both the first and the changed value (check this, do not assume it);
   red-flag questions keep no Skip. Zaid reviews (it touches answer history). If it needs `src/gate/`, Saud reviews too.
+- **Status: BUILT on `feature/taha-ta7-ta9-ta13`, not reviewed, not on a phone.** For the safety questions, while they are being
+  asked: Change opens the existing review of that question. Not offered later (movements, muscle questions) or on the urgent and
+  unclear screens. No `src/gate/` file changed. Checked on a temporary real server: the history keeps both values. **Zaid reviews.**
 
 ### 0.5a Zaid (safety content, questions, phrases, tests)
 
@@ -316,7 +345,7 @@ it, with caught, missed and false alarms recorded, and tests pass with the metho
 | SA-9 | Code and tests: `GET /intakes` | TA-7: the phone's case list and My Care |
 | SA-10 | `docs/server-api.md` updated | The deletion and physiotherapist questions need the team and the doctor |
 
-- **For TA-7 (from reading the code, not run):** `parseChatReply` in `mobile/src/care/chatApi.ts` rejects `next: null`, which the server sends for every chat message after a thread is escalated (the `notice` reply).
+- **For TA-7:** `parseChatReply` rejected `next: null`, which the server sends for later chat messages on an escalated thread. Fixed on `feature/taha-ta7-ta9-ta13` (not reviewed).
 - **For ZD-3 (S10 drafts):** the drafts now also match with "left/right", "even" and "just" added, and hold more English wordings. **On 26 new made-up sentences they caught 2, before and after those wordings.** With every region on in a temporary copy, 14 knee, ankle, neck and hip questions stayed SAFE after the danger answer, and gave RED_FLAG when the start was recorded as an injury (existing gate rules, unchanged). Details: `docs/review/s10-region-phrases.md`. Nothing is switched on.
 
 ### 0.5c Whole team
