@@ -267,6 +267,29 @@ describe('the knee, ankle and lower-back content lines up with the maps', () => 
   });
 });
 
+describe('every muscle the narrowing files name can be found on the body', () => {
+  it('each structure id of every shared/narrowing_<region>.json muscle (both sides) is in a region map', () => {
+    const inAnyMap = new Set(REGION_KEYS.flatMap((key) => Object.keys(mapOf(key).structures)));
+    const missing: string[] = [];
+    let checked = 0;
+    for (const key of REGION_KEYS.filter((k) => k !== 'shoulder')) {
+      const muscles: { structureIds: { right: string[]; left: string[] } }[] = readJson(path.join(ROOT, 'shared', `narrowing_${key}.json`)).muscles;
+      for (const m of muscles) {
+        for (const id of [...m.structureIds.right, ...m.structureIds.left]) {
+          checked++;
+          if (!inAnyMap.has(id)) missing.push(`${key}: ${id}`);
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+    expect(missing).toEqual([]);
+  });
+
+  it('no structure id keeps a model group suffix, which would hide its left or right side', () => {
+    for (const key of REGION_KEYS) expect(Object.keys(mapOf(key).structures).filter((id) => /_grp\d/.test(id))).toEqual([]);
+  });
+});
+
 describe('the build is reproducible', () => {
   it('node scripts/build-region-maps.mjs --check finds no difference (files on disk equal what the script writes)', () => {
     execFileSync(process.execPath, ['scripts/build-region-maps.mjs', '--check'], { cwd: MOBILE, stdio: 'pipe' });
@@ -300,4 +323,4 @@ describe('no hard-coded shoulder in generic screens', () => {
 
 const SHOULDER_MAP_SHA = 'ffda2212b83fff040201f29baee422769c811094bb81ffdb2d4373d1058b5f37';
 /** Meshes (of 1610) that no region map holds: face and eye parts, hand and finger muscles, most of the upper back and upper arm. See docs/region-maps-report.md. */
-const MESHES_WITHOUT_A_REGION = 443;
+const MESHES_WITHOUT_A_REGION = 370;

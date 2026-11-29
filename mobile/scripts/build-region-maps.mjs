@@ -26,6 +26,7 @@ const CHECK = process.argv.includes('--check');
 function strip(name) {
   let n = name;
   n = n.replace(/_?Generated_Mesh_From_X3D\d+/gi, '');
+  n = n.replace(/_grp\d+(?=(_[12])?$)/i, ''); // a group suffix would otherwise hide the _l / _r side
   n = n.replace(/_(Cube|Cone|Plane|Cylinder|BezierCurve|Sphere|Circle)\d+/gi, '');
   n = n.replace(/_[12]$/, '');
   n = n.replace(/_?0*\d{2,3}$/, '');

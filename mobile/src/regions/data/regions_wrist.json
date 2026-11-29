@@ -80,9 +80,13 @@
    "subRegions": {
     "front": [
      "capitate_bone_right",
+     "dorsal_interossei_muscles_of_hand_right",
      "hamate_bone_right",
+     "lumbricals_muscles_of_hand_right",
      "lunate_bone_right",
      "palmar_carpometacarpal_ligaments_right",
+     "palmar_interossei_muscles_of_hand_right",
+     "palmaris_longus_muscle_right",
      "pisiform_bone_right",
      "pisohamate_ligament_right",
      "pisometacarpal_ligament_right",
@@ -98,9 +102,11 @@
     "back": [
      "capitate_bone_right",
      "dorsal_carpometacarpal_ligaments_right",
+     "dorsal_interossei_muscles_of_hand_right",
      "dorsal_radiocarpal_ligament_right",
      "hamate_bone_right",
      "lunate_bone_right",
+     "palmar_interossei_muscles_of_hand_right",
      "pisiform_bone_right",
      "pisohamate_ligament_right",
      "scaphoid_bone_right",
@@ -113,9 +119,17 @@
      "triquetrum_bone_right"
     ],
     "inner": [
-     "ulnar_collateral_ligament_of_wrist_joint_right"
+     "flexor_digiti_minimi_of_hand_right",
+     "humeral_head_of_extensor_carpi_ulnaris_right",
+     "humeral_head_of_flexor_carpi_ulnaris_right",
+     "opponens_digiti_minimi_of_hand_right",
+     "ulnar_collateral_ligament_of_wrist_joint_right",
+     "ulnar_head_of_extensor_carpi_ulnaris_right",
+     "ulnar_head_of_flexor_carpi_ulnaris_right"
     ],
     "outer": [
+     "abductor_pollicis_brevis_right",
+     "opponens_pollicis_muscle_right",
      "radial_collateral_ligament_of_wrist_joint_right"
     ],
     "top": [],
@@ -135,9 +149,13 @@
    "subRegions": {
     "front": [
      "capitate_bone_left",
+     "dorsal_interossei_muscles_of_hand_left",
      "hamate_bone_left",
+     "lumbricals_muscles_of_hand_left",
      "lunate_bone_left",
      "palmar_carpometacarpal_ligaments_left",
+     "palmar_interossei_muscles_of_hand_left",
+     "palmaris_longus_muscle_left",
      "pisiform_bone_left",
      "pisohamate_ligament_left",
      "pisometacarpal_ligament_left",
@@ -153,9 +171,11 @@
     "back": [
      "capitate_bone_left",
      "dorsal_carpometacarpal_ligaments_left",
+     "dorsal_interossei_muscles_of_hand_left",
      "dorsal_radiocarpal_ligament_left",
      "hamate_bone_left",
      "lunate_bone_left",
+     "palmar_interossei_muscles_of_hand_left",
      "pisiform_bone_left",
      "pisohamate_ligament_left",
      "scaphoid_bone_left",
@@ -168,9 +188,17 @@
      "triquetrum_bone_left"
     ],
     "inner": [
-     "ulnar_collateral_ligament_of_wrist_joint_left"
+     "flexor_digiti_minimi_of_hand_left",
+     "humeral_head_of_extensor_carpi_ulnaris_left",
+     "humeral_head_of_flexor_carpi_ulnaris_left",
+     "opponens_digiti_minimi_of_hand_left",
+     "ulnar_collateral_ligament_of_wrist_joint_left",
+     "ulnar_head_of_extensor_carpi_ulnaris_left",
+     "ulnar_head_of_flexor_carpi_ulnaris_left"
     ],
     "outer": [
+     "abductor_pollicis_brevis_left",
+     "opponens_pollicis_muscle_left",
      "radial_collateral_ligament_of_wrist_joint_left"
     ],
     "top": [],
@@ -181,6 +209,42 @@
   }
  ],
  "structures": {
+  "abductor_pollicis_brevis_left": {
+   "label": "Abductor Pollicis Brevis (Left)",
+   "name": "Abductor Pollicis Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "thumb-side-muscles"
+   ],
+   "meshNames": [
+    "Abductor_pollicis_brevisl_Generated_Mesh_From_X3D1016_1",
+    "Abductor_pollicis_brevisl_Generated_Mesh_From_X3D1016_2"
+   ],
+   "source": "name rule thumb-side-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "abductor_pollicis_brevis_right": {
+   "label": "Abductor Pollicis Brevis (Right)",
+   "name": "Abductor Pollicis Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "thumb-side-muscles"
+   ],
+   "meshNames": [
+    "Abductor_pollicis_brevisr_Generated_Mesh_From_X3D1016_1",
+    "Abductor_pollicis_brevisr_Generated_Mesh_From_X3D1016_2"
+   ],
+   "source": "name rule thumb-side-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "capitate_bone_left": {
    "label": "Capitate Bone (Left)",
    "name": "Capitate Bone",
@@ -253,6 +317,46 @@
    "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "dorsal_interossei_muscles_of_hand_left": {
+   "label": "Dorsal Interossei Muscles Of Hand (Left)",
+   "name": "Dorsal Interossei Muscles Of Hand",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "front"
+   ],
+   "rules": [
+    "dorsal",
+    "interossei"
+   ],
+   "meshNames": [
+    "dorsal_interossei_muscles_of_handl_Generated_Mesh_From_X3D979_1",
+    "dorsal_interossei_muscles_of_handl_Generated_Mesh_From_X3D979_2"
+   ],
+   "source": "name rule dorsal, interossei: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "dorsal_interossei_muscles_of_hand_right": {
+   "label": "Dorsal Interossei Muscles Of Hand (Right)",
+   "name": "Dorsal Interossei Muscles Of Hand",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "front"
+   ],
+   "rules": [
+    "dorsal",
+    "interossei"
+   ],
+   "meshNames": [
+    "dorsal_interossei_muscles_of_handr_Generated_Mesh_From_X3D979_1",
+    "dorsal_interossei_muscles_of_handr_Generated_Mesh_From_X3D979_2"
+   ],
+   "source": "name rule dorsal, interossei: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "dorsal_radiocarpal_ligament_left": {
    "label": "Dorsal Radiocarpal Ligament (Left)",
    "name": "Dorsal Radiocarpal Ligament",
@@ -285,6 +389,42 @@
     "Dorsal_radiocarpal_ligamentr_Plane329"
    ],
    "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digiti_minimi_of_hand_left": {
+   "label": "Flexor Digiti Minimi Of Hand (Left)",
+   "name": "Flexor Digiti Minimi Of Hand",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "little-finger-muscles"
+   ],
+   "meshNames": [
+    "Flexor_digiti_minimi_of_handl_Generated_Mesh_From_X3D584_1",
+    "Flexor_digiti_minimi_of_handl_Generated_Mesh_From_X3D584_2"
+   ],
+   "source": "name rule little-finger-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digiti_minimi_of_hand_right": {
+   "label": "Flexor Digiti Minimi Of Hand (Right)",
+   "name": "Flexor Digiti Minimi Of Hand",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "little-finger-muscles"
+   ],
+   "meshNames": [
+    "Flexor_digiti_minimi_of_handr_Generated_Mesh_From_X3D584_1",
+    "Flexor_digiti_minimi_of_handr_Generated_Mesh_From_X3D584_2"
+   ],
+   "source": "name rule little-finger-muscles: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "hamate_bone_left": {
@@ -325,6 +465,114 @@
    "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "humeral_head_of_extensor_carpi_ulnaris_left": {
+   "label": "Humeral Head Of Extensor Carpi Ulnaris (Left)",
+   "name": "Humeral Head Of Extensor Carpi Ulnaris",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "extensor-carpi-ulnaris"
+   ],
+   "meshNames": [
+    "Humeral_head_of_extensor_carpi_ulnarisl_grp1016_1",
+    "Humeral_head_of_extensor_carpi_ulnarisl_grp1016_2"
+   ],
+   "source": "name rule extensor-carpi-ulnaris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "humeral_head_of_extensor_carpi_ulnaris_right": {
+   "label": "Humeral Head Of Extensor Carpi Ulnaris (Right)",
+   "name": "Humeral Head Of Extensor Carpi Ulnaris",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "extensor-carpi-ulnaris"
+   ],
+   "meshNames": [
+    "Humeral_head_of_extensor_carpi_ulnarisr_grp1016_1",
+    "Humeral_head_of_extensor_carpi_ulnarisr_grp1016_2"
+   ],
+   "source": "name rule extensor-carpi-ulnaris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "humeral_head_of_flexor_carpi_ulnaris_left": {
+   "label": "Humeral Head Of Flexor Carpi Ulnaris (Left)",
+   "name": "Humeral Head Of Flexor Carpi Ulnaris",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "flexor-carpi-ulnaris"
+   ],
+   "meshNames": [
+    "Humeral_head_of_flexor_carpi_ulnarisl_Generated_Mesh_From_X3D480_1",
+    "Humeral_head_of_flexor_carpi_ulnarisl_Generated_Mesh_From_X3D480_2"
+   ],
+   "source": "name rule flexor-carpi-ulnaris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "humeral_head_of_flexor_carpi_ulnaris_right": {
+   "label": "Humeral Head Of Flexor Carpi Ulnaris (Right)",
+   "name": "Humeral Head Of Flexor Carpi Ulnaris",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "flexor-carpi-ulnaris"
+   ],
+   "meshNames": [
+    "Humeral_head_of_flexor_carpi_ulnarisr_Generated_Mesh_From_X3D480_1",
+    "Humeral_head_of_flexor_carpi_ulnarisr_Generated_Mesh_From_X3D480_2"
+   ],
+   "source": "name rule flexor-carpi-ulnaris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lumbricals_muscles_of_hand_left": {
+   "label": "Lumbricals Muscles Of Hand (Left)",
+   "name": "Lumbricals Muscles Of Hand",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "palm-muscles"
+   ],
+   "meshNames": [
+    "Lumbricals_muscles_of_handl_Generated_Mesh_From_X3D361_1",
+    "Lumbricals_muscles_of_handl_Generated_Mesh_From_X3D361_2"
+   ],
+   "source": "name rule palm-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lumbricals_muscles_of_hand_right": {
+   "label": "Lumbricals Muscles Of Hand (Right)",
+   "name": "Lumbricals Muscles Of Hand",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "palm-muscles"
+   ],
+   "meshNames": [
+    "Lumbricals_muscles_of_handr_Generated_Mesh_From_X3D361_1",
+    "Lumbricals_muscles_of_handr_Generated_Mesh_From_X3D361_2"
+   ],
+   "source": "name rule palm-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "lunate_bone_left": {
    "label": "Lunate Bone (Left)",
    "name": "Lunate Bone",
@@ -363,6 +611,78 @@
    "source": "name rule carpal-bones: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "opponens_digiti_minimi_of_hand_left": {
+   "label": "Opponens Digiti Minimi Of Hand (Left)",
+   "name": "Opponens Digiti Minimi Of Hand",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "little-finger-muscles"
+   ],
+   "meshNames": [
+    "Opponens_digiti_minimi_of_handl_Generated_Mesh_From_X3D316_1",
+    "Opponens_digiti_minimi_of_handl_Generated_Mesh_From_X3D316_2"
+   ],
+   "source": "name rule little-finger-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "opponens_digiti_minimi_of_hand_right": {
+   "label": "Opponens Digiti Minimi Of Hand (Right)",
+   "name": "Opponens Digiti Minimi Of Hand",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "little-finger-muscles"
+   ],
+   "meshNames": [
+    "Opponens_digiti_minimi_of_handr_Generated_Mesh_From_X3D316_1",
+    "Opponens_digiti_minimi_of_handr_Generated_Mesh_From_X3D316_2"
+   ],
+   "source": "name rule little-finger-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "opponens_pollicis_muscle_left": {
+   "label": "Opponens Pollicis Muscle (Left)",
+   "name": "Opponens Pollicis Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "thumb-side-muscles"
+   ],
+   "meshNames": [
+    "Opponens_pollicis_musclel_Generated_Mesh_From_X3D314_1",
+    "Opponens_pollicis_musclel_Generated_Mesh_From_X3D314_2"
+   ],
+   "source": "name rule thumb-side-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "opponens_pollicis_muscle_right": {
+   "label": "Opponens Pollicis Muscle (Right)",
+   "name": "Opponens Pollicis Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "thumb-side-muscles"
+   ],
+   "meshNames": [
+    "Opponens_pollicis_muscler_Generated_Mesh_From_X3D314_1",
+    "Opponens_pollicis_muscler_Generated_Mesh_From_X3D314_2"
+   ],
+   "source": "name rule thumb-side-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "palmar_carpometacarpal_ligaments_left": {
    "label": "Palmar Carpometacarpal Ligaments (Left)",
    "name": "Palmar Carpometacarpal Ligaments",
@@ -395,6 +715,82 @@
     "Palmar_carpometacarpal_ligamentsr_Plane298"
    ],
    "source": "name rule palmar: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palmar_interossei_muscles_of_hand_left": {
+   "label": "Palmar Interossei Muscles Of Hand (Left)",
+   "name": "Palmar Interossei Muscles Of Hand",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "palmar",
+    "interossei"
+   ],
+   "meshNames": [
+    "Palmar_interossei_muscles_of_handl_Generated_Mesh_From_X3D308"
+   ],
+   "source": "name rule palmar, interossei: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palmar_interossei_muscles_of_hand_right": {
+   "label": "Palmar Interossei Muscles Of Hand (Right)",
+   "name": "Palmar Interossei Muscles Of Hand",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "back"
+   ],
+   "rules": [
+    "palmar",
+    "interossei"
+   ],
+   "meshNames": [
+    "Palmar_interossei_muscles_of_handr_Generated_Mesh_From_X3D308"
+   ],
+   "source": "name rule palmar, interossei: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palmaris_longus_muscle_left": {
+   "label": "Palmaris Longus Muscle (Left)",
+   "name": "Palmaris Longus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "palmar",
+    "palm-muscles"
+   ],
+   "meshNames": [
+    "Palmaris_longus_musclel_Generated_Mesh_From_X3D306_1",
+    "Palmaris_longus_musclel_Generated_Mesh_From_X3D306_2"
+   ],
+   "source": "name rule palmar, palm-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palmaris_longus_muscle_right": {
+   "label": "Palmaris Longus Muscle (Right)",
+   "name": "Palmaris Longus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "palmar",
+    "palm-muscles"
+   ],
+   "meshNames": [
+    "Palmaris_longus_muscler_Generated_Mesh_From_X3D306_1",
+    "Palmaris_longus_muscler_Generated_Mesh_From_X3D306_2"
+   ],
+   "source": "name rule palmar, palm-muscles: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "pisiform_bone_left": {
@@ -869,6 +1265,78 @@
     "Ulnar_collateral_ligament_of_wrist_jointr_Plane246"
    ],
    "source": "name rule ulnar-side: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulnar_head_of_extensor_carpi_ulnaris_left": {
+   "label": "Ulnar Head Of Extensor Carpi Ulnaris (Left)",
+   "name": "Ulnar Head Of Extensor Carpi Ulnaris",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "extensor-carpi-ulnaris"
+   ],
+   "meshNames": [
+    "Ulnar_head_of_extensor_carpi_ulnarisl_grp1003_1",
+    "Ulnar_head_of_extensor_carpi_ulnarisl_grp1003_2"
+   ],
+   "source": "name rule extensor-carpi-ulnaris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulnar_head_of_extensor_carpi_ulnaris_right": {
+   "label": "Ulnar Head Of Extensor Carpi Ulnaris (Right)",
+   "name": "Ulnar Head Of Extensor Carpi Ulnaris",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "extensor-carpi-ulnaris"
+   ],
+   "meshNames": [
+    "Ulnar_head_of_extensor_carpi_ulnarisr_grp1003_1",
+    "Ulnar_head_of_extensor_carpi_ulnarisr_grp1003_2"
+   ],
+   "source": "name rule extensor-carpi-ulnaris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulnar_head_of_flexor_carpi_ulnaris_left": {
+   "label": "Ulnar Head Of Flexor Carpi Ulnaris (Left)",
+   "name": "Ulnar Head Of Flexor Carpi Ulnaris",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "flexor-carpi-ulnaris"
+   ],
+   "meshNames": [
+    "Ulnar_head_of_flexor_carpi_ulnarisl_Generated_Mesh_From_X3D132_1",
+    "Ulnar_head_of_flexor_carpi_ulnarisl_Generated_Mesh_From_X3D132_2"
+   ],
+   "source": "name rule flexor-carpi-ulnaris: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulnar_head_of_flexor_carpi_ulnaris_right": {
+   "label": "Ulnar Head Of Flexor Carpi Ulnaris (Right)",
+   "name": "Ulnar Head Of Flexor Carpi Ulnaris",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner"
+   ],
+   "rules": [
+    "flexor-carpi-ulnaris"
+   ],
+   "meshNames": [
+    "Ulnar_head_of_flexor_carpi_ulnarisr_Generated_Mesh_From_X3D132_1",
+    "Ulnar_head_of_flexor_carpi_ulnarisr_Generated_Mesh_From_X3D132_2"
+   ],
+   "source": "name rule flexor-carpi-ulnaris: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   }
  },

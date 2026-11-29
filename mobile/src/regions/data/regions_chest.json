@@ -136,6 +136,8 @@
      "sternocostal_head_of_pectoralis_major_muscle_left",
      "sternocostal_head_of_pectoralis_major_muscle_right",
      "sternum_right",
+     "subclavius_muscle_left",
+     "subclavius_muscle_right",
      "xiphoid_process"
     ],
     "back": [
@@ -224,7 +226,8 @@
      "pectoralis_minor_muscle_left",
      "radiate_ligament_of_head_of_rib_left",
      "serratus_anterior_muscle_left",
-     "sternocostal_head_of_pectoralis_major_muscle_left"
+     "sternocostal_head_of_pectoralis_major_muscle_left",
+     "subclavius_muscle_left"
     ],
     "right": [
      "10th_rib_right",
@@ -254,10 +257,13 @@
      "pectoralis_minor_muscle_right",
      "radiate_ligament_of_head_of_rib_right",
      "serratus_anterior_muscle_right",
-     "sternocostal_head_of_pectoralis_major_muscle_right"
+     "sternocostal_head_of_pectoralis_major_muscle_right",
+     "subclavius_muscle_right"
     ],
     "top": [],
-    "bottom": []
+    "bottom": [
+     "diaphragm"
+    ]
    },
    "review": "draft, awaiting clinician review",
    "urduNeedsNativeReview": true
@@ -879,6 +885,23 @@
    "source": "name rule ribs: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "diaphragm": {
+   "label": "Diaphragm",
+   "name": "Diaphragm",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "bottom"
+   ],
+   "rules": [
+    "diaphragm"
+   ],
+   "meshNames": [
+    "Diaphragm_Generated_Mesh_From_X3D981"
+   ],
+   "source": "name rule diaphragm: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "external_intercostal_membrane_left": {
    "label": "External Intercostal Membrane (Left)",
    "name": "External Intercostal Membrane",
@@ -1377,6 +1400,42 @@
     "Sternumr_Cone021_2"
    ],
    "source": "name rule sternum: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "subclavius_muscle_left": {
+   "label": "Subclavius Muscle (Left)",
+   "name": "Subclavius Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left"
+   ],
+   "rules": [
+    "subclavius"
+   ],
+   "meshNames": [
+    "Subclavius_musclel_Generated_Mesh_From_X3D188"
+   ],
+   "source": "name rule subclavius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "subclavius_muscle_right": {
+   "label": "Subclavius Muscle (Right)",
+   "name": "Subclavius Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "right"
+   ],
+   "rules": [
+    "subclavius"
+   ],
+   "meshNames": [
+    "Subclavius_muscler_Generated_Mesh_From_X3D188"
+   ],
+   "source": "name rule subclavius: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "t": {

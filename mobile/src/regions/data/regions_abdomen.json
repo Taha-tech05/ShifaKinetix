@@ -83,8 +83,8 @@
     "front": [
      "external_abdominal_oblique_left",
      "external_abdominal_oblique_right",
-     "inferior_oblique_musclel_grp1",
-     "inferior_oblique_muscler_grp1",
+     "inferior_oblique_muscle_left",
+     "inferior_oblique_muscle_right",
      "inguinal_ligament_left",
      "inguinal_ligament_right",
      "internal_abdominal_oblique_left",
@@ -94,37 +94,31 @@
      "oblique_cord_right",
      "rectus_abdominis_muscle_left",
      "rectus_abdominis_muscle_right",
-     "superior_oblique_musclel_grp1",
-     "superior_oblique_muscler_grp1",
+     "superior_oblique_muscle_left",
+     "superior_oblique_muscle_right",
      "transversus_abdominis_muscle_left",
      "transversus_abdominis_muscle_right",
-     "trochlea_of_superior_oblique_musclel_grp1",
-     "trochlea_of_superior_oblique_muscler_grp1"
+     "trochlea_of_superior_oblique_muscle_left",
+     "trochlea_of_superior_oblique_muscle_right"
     ],
     "back": [],
     "left": [
      "external_abdominal_oblique_left",
-     "inferior_oblique_musclel_grp1",
-     "inferior_oblique_muscler_grp1",
+     "inferior_oblique_muscle_left",
      "internal_abdominal_oblique_left",
      "oblique_cord_left",
-     "superior_oblique_musclel_grp1",
-     "superior_oblique_muscler_grp1",
+     "superior_oblique_muscle_left",
      "transversus_abdominis_muscle_left",
-     "trochlea_of_superior_oblique_musclel_grp1",
-     "trochlea_of_superior_oblique_muscler_grp1"
+     "trochlea_of_superior_oblique_muscle_left"
     ],
     "right": [
      "external_abdominal_oblique_right",
-     "inferior_oblique_musclel_grp1",
-     "inferior_oblique_muscler_grp1",
+     "inferior_oblique_muscle_right",
      "internal_abdominal_oblique_right",
      "oblique_cord_right",
-     "superior_oblique_musclel_grp1",
-     "superior_oblique_muscler_grp1",
+     "superior_oblique_muscle_right",
      "transversus_abdominis_muscle_right",
-     "trochlea_of_superior_oblique_musclel_grp1",
-     "trochlea_of_superior_oblique_muscler_grp1"
+     "trochlea_of_superior_oblique_muscle_right"
     ],
     "top": [],
     "bottom": [
@@ -173,15 +167,14 @@
    "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
-  "inferior_oblique_musclel_grp1": {
-   "label": "Inferior Oblique Musclel Grp1",
-   "name": "Inferior Oblique Musclel Grp1",
-   "side": null,
+  "inferior_oblique_muscle_left": {
+   "label": "Inferior Oblique Muscle (Left)",
+   "name": "Inferior Oblique Muscle",
+   "side": "left",
    "kind": "muscle",
    "subRegions": [
     "front",
-    "left",
-    "right"
+    "left"
    ],
    "rules": [
     "obliques"
@@ -192,14 +185,13 @@
    "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
-  "inferior_oblique_muscler_grp1": {
-   "label": "Inferior Oblique Muscler Grp1",
-   "name": "Inferior Oblique Muscler Grp1",
-   "side": null,
+  "inferior_oblique_muscle_right": {
+   "label": "Inferior Oblique Muscle (Right)",
+   "name": "Inferior Oblique Muscle",
+   "side": "right",
    "kind": "muscle",
    "subRegions": [
     "front",
-    "left",
     "right"
    ],
    "rules": [
@@ -372,15 +364,14 @@
    "source": "name rule rectus: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
-  "superior_oblique_musclel_grp1": {
-   "label": "Superior Oblique Musclel Grp1",
-   "name": "Superior Oblique Musclel Grp1",
-   "side": null,
+  "superior_oblique_muscle_left": {
+   "label": "Superior Oblique Muscle (Left)",
+   "name": "Superior Oblique Muscle",
+   "side": "left",
    "kind": "muscle",
    "subRegions": [
     "front",
-    "left",
-    "right"
+    "left"
    ],
    "rules": [
     "obliques"
@@ -391,14 +382,13 @@
    "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
-  "superior_oblique_muscler_grp1": {
-   "label": "Superior Oblique Muscler Grp1",
-   "name": "Superior Oblique Muscler Grp1",
-   "side": null,
+  "superior_oblique_muscle_right": {
+   "label": "Superior Oblique Muscle (Right)",
+   "name": "Superior Oblique Muscle",
+   "side": "right",
    "kind": "muscle",
    "subRegions": [
     "front",
-    "left",
     "right"
    ],
    "rules": [
@@ -446,15 +436,14 @@
    "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
-  "trochlea_of_superior_oblique_musclel_grp1": {
-   "label": "Trochlea Of Superior Oblique Musclel Grp1",
-   "name": "Trochlea Of Superior Oblique Musclel Grp1",
-   "side": null,
+  "trochlea_of_superior_oblique_muscle_left": {
+   "label": "Trochlea Of Superior Oblique Muscle (Left)",
+   "name": "Trochlea Of Superior Oblique Muscle",
+   "side": "left",
    "kind": "muscle",
    "subRegions": [
     "front",
-    "left",
-    "right"
+    "left"
    ],
    "rules": [
     "obliques"
@@ -465,14 +454,13 @@
    "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
-  "trochlea_of_superior_oblique_muscler_grp1": {
-   "label": "Trochlea Of Superior Oblique Muscler Grp1",
-   "name": "Trochlea Of Superior Oblique Muscler Grp1",
-   "side": null,
+  "trochlea_of_superior_oblique_muscle_right": {
+   "label": "Trochlea Of Superior Oblique Muscle (Right)",
+   "name": "Trochlea Of Superior Oblique Muscle",
+   "side": "right",
    "kind": "muscle",
    "subRegions": [
     "front",
-    "left",
     "right"
    ],
    "rules": [
