@@ -414,6 +414,15 @@ describe('no map holds a mesh that is far outside its region', () => {
       expect(mapOf('ankle').structures[`extensor_digitorum_brevis_${side}`].subRegions).toEqual(['top_of_foot']);
     }
   });
+
+  // #97 review follow-up: shared/narrowing_forearm.json places these two at "outer_back", so tapping either area must find them
+  it('the radial wrist extensors are in both the back and the outer forearm, as the narrowing file places them', () => {
+    for (const side of ['left', 'right']) {
+      for (const id of ['extensor_carpi_radialis_longus', 'extensor_carpi_radialis_brevis']) {
+        expect([...mapOf('forearm').structures[`${id}_${side}`].subRegions].sort()).toEqual(['back', 'outer']);
+      }
+    }
+  });
 });
 
 describe('the build is reproducible', () => {

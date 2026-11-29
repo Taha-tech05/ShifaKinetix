@@ -120,6 +120,8 @@
     ],
     "outer": [
      "brachioradialis_muscle_right",
+     "extensor_carpi_radialis_brevis_right",
+     "extensor_carpi_radialis_longus_right",
      "radius_right"
     ],
     "top": [],
@@ -179,6 +181,8 @@
     ],
     "outer": [
      "brachioradialis_muscle_left",
+     "extensor_carpi_radialis_brevis_left",
+     "extensor_carpi_radialis_longus_left",
      "radius_left"
     ],
     "top": [],
@@ -303,16 +307,18 @@
    "side": "left",
    "kind": "muscle",
    "subRegions": [
-    "back"
+    "back",
+    "outer"
    ],
    "rules": [
-    "extensors"
+    "extensors",
+    "radial-wrist-extensors"
    ],
    "meshNames": [
     "Extensor_carpi_radialis_brevisl_Generated_Mesh_From_X3D976_1",
     "Extensor_carpi_radialis_brevisl_Generated_Mesh_From_X3D976_2"
    ],
-   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule extensors, radial-wrist-extensors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "extensor_carpi_radialis_brevis_right": {
@@ -321,16 +327,18 @@
    "side": "right",
    "kind": "muscle",
    "subRegions": [
-    "back"
+    "back",
+    "outer"
    ],
    "rules": [
-    "extensors"
+    "extensors",
+    "radial-wrist-extensors"
    ],
    "meshNames": [
     "Extensor_carpi_radialis_brevisr_Generated_Mesh_From_X3D976_1",
     "Extensor_carpi_radialis_brevisr_Generated_Mesh_From_X3D976_2"
    ],
-   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule extensors, radial-wrist-extensors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "extensor_carpi_radialis_longus_left": {
@@ -339,16 +347,18 @@
    "side": "left",
    "kind": "muscle",
    "subRegions": [
-    "back"
+    "back",
+    "outer"
    ],
    "rules": [
-    "extensors"
+    "extensors",
+    "radial-wrist-extensors"
    ],
    "meshNames": [
     "Extensor_carpi_radialis_longusl_Generated_Mesh_From_X3D975_1",
     "Extensor_carpi_radialis_longusl_Generated_Mesh_From_X3D975_2"
    ],
-   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule extensors, radial-wrist-extensors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "extensor_carpi_radialis_longus_right": {
@@ -357,16 +367,18 @@
    "side": "right",
    "kind": "muscle",
    "subRegions": [
-    "back"
+    "back",
+    "outer"
    ],
    "rules": [
-    "extensors"
+    "extensors",
+    "radial-wrist-extensors"
    ],
    "meshNames": [
     "Extensor_carpi_radialis_longusr_Generated_Mesh_From_X3D975_1",
     "Extensor_carpi_radialis_longusr_Generated_Mesh_From_X3D975_2"
    ],
-   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule extensors, radial-wrist-extensors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "extensor_digiti_minimi_left": {

@@ -334,6 +334,7 @@ export const REGION_DEFS = {
       ['flexors', /flexor|pronator|palmaris/, ['front']],
       ['extensors', /extensor|supinator|anconeus|abductor pollicis longus/, ['back']],
       ['brachioradialis', /brachioradialis/, ['outer']],
+      ['radial-wrist-extensors', /extensor carpi radialis/, ['outer']], // also 'back' (extensors above): narrowing_forearm says outer_back
       ['interosseus-membrane', /interosseus membrane of forearm/, ['front', 'back']],
       ['distal-radioulnar-disc', /distal radio ulnar/, ['bottom']],
       ['radius', /^radius$/, ['outer', 'front', 'back']],

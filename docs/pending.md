@@ -53,7 +53,7 @@ different member who read the content, with the named checks run and their resul
 | Area | State |
 |---|---|
 | 13 regions: pick, red-flag questions, gate, questions, result, upload, doctor report | Wired on `develop`. Automated tests only. **Never checked on a phone** |
-| Muscles on the 3D body | 45 missing ids and the abdomen map are fixed (#97, merged). The TA-2 map errors are fixed in **#99 (open)**. One #97 review follow-up is open (TA-1) |
+| Muscles on the 3D body | 45 missing ids and the abdomen map are fixed (#97, merged). The TA-2 map errors are fixed in **#99 (open)**. #99 also fixes the #97 review follow-ups; two similar placements are open (TA-1) |
 | Guided movements and pain location | Shoulder, knee, ankle, lower back only (safety rule, DEC-1) |
 | Doctor report muscle ranking | Missing for the other nine regions (SA-4) |
 | Chat, check-in, typed-answer matcher, "Send my answers to the doctor" | **Shoulder only** (SA-5, ZD-3, SA-6) |
@@ -96,7 +96,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 
 | ID | P | Task | Waits on |
 |---|---|---|---|
-| TA-1 | P0 | #97 reviewed and merged. Left: one review follow-up, and D23 and D39 | a phone |
+| TA-1 | P0 | #97 reviewed and merged. Left: D23 and D39 (the review follow-up is in #99) | a phone |
 | TA-2 | P0 | Fix the hip and forearm map errors. **In #99** | Zaid's review (#99) |
 | TA-3 | P0 | Phone checks, D1 to D46 | a phone |
 | TA-4 | P1 | Non-shoulder stop notice test and the shoulder list leftovers. **In #99** | Zaid and Saud review |
@@ -115,9 +115,11 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - Left: Zaid checks the muscle placements, the radius, and that phone ranking can change for a tapped area. Merge with a merge commit.
 - Done when: reviewed, merged, and D23 and D39 are run on it (TA-3).
 - **Status: #97 MERGED** (2026-11-29, by Zaid, with a review of the muscle placements against the narrowing files; not an
-  anatomy review; the radius and ranking points are not mentioned in it). **Not Done:** D23 and D39 are not run. **Open
-  follow-up from that review:** extensor carpi radialis longus and brevis are `outer_back` in the narrowing file but only
-  `back` in the forearm map. Its other follow-up (leg and foot muscles in the forearm map) is TA-2.
+  anatomy review; the radius and ranking points are not mentioned in it). **Not Done:** D23 and D39 are not run. That review's
+  two follow-ups are **fixed in #99, not reviewed:** leg and foot muscles in the forearm map (TA-2), and extensor carpi radialis
+  longus and brevis, now in `outer` as well as `back` (the narrowing file says `outer_back`). **Same pattern, found while checking,
+  not changed (Zaid decides):** `supinator` is `outer_back` in the narrowing file but only `back` in the forearm map;
+  `pronator_teres` is `inner_front` but only `front`.
 
 **TA-2. Two more map errors** (confirmed from mesh positions, not fixed by #97).
 - The **forearm** map holds finger-or-toe flexor and extensor meshes (`flexor_digitorum_longus/brevis`, `extensor_digitorum_longus/brevis`) that sit in the **lower leg and foot**.
