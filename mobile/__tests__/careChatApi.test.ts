@@ -25,6 +25,13 @@ describe('sendChat', () => {
     expect(() => parseChatReply({ ...CHAT_NOTICE, next: 'escalate' })).toThrow();
     expect(() => parseChatReply({ ...CHAT_NOTICE, next: {} })).toThrow();
   });
+  test('the region of the assessment goes with the message, and is left out when unknown', async () => {
+    const f = jest.fn(async () => json(CHAT_REPLY));
+    await sendChat(client(f), 'i', 'hello', 'en', 'knee');
+    await sendChat(client(f), 'i', 'hello', undefined, undefined);
+    const bodies = f.mock.calls.map((c) => JSON.parse((c as unknown as [string, RequestInit])[1].body as string));
+    expect(bodies).toEqual([{ text: 'hello', lang: 'en', region: 'knee' }, { text: 'hello' }]);
+  });
   test.each([
     ['differential', { differential: [] }], ['score', { score: 0.7 }], ['draft', { draft: 'x' }], ['condition', { condition: 'Rotator cuff' }],
     ['conditionId', { conditionId: 'a' }], ['unknown field', { extra: 1 }],

@@ -10,6 +10,7 @@ import { useTheme } from '../ui/ThemeProvider';
 import { sendChat } from './chatApi';
 import { careError } from './careError';
 import { careErrorKey } from './careText';
+import { savedIntakeRegion } from './phoneAssessment';
 import { MyCareThread } from './MyCareThread';
 
 /** What is sent to the server to ask for a doctor. Fixed English text, so the doctor can read it and no typed words are involved. */
@@ -40,7 +41,7 @@ export function ConnectDoctor({ api, intakeId, urgent }: Props) {
     setState('sending');
     setProblem(null);
     try {
-      const reply = await sendChat(api, intakeId, ASK_DOCTOR_MESSAGE, 'en');
+      const reply = await sendChat(api, intakeId, ASK_DOCTOR_MESSAGE, 'en', await savedIntakeRegion(intakeId));
       if (!reply.escalated) { setState('idle'); setProblem('connectDoctor.notListed'); return; }
       setState('sent');
       setVersion((v) => v + 1);

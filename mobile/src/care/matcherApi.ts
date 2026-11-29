@@ -40,7 +40,7 @@ export function parseConfirmation(v: unknown): MatchConfirmation {
 }
 
 /** Ask the server which option the patient's words mean. Returns a proposal only; never an answer. The text is never logged. */
-export async function match(api: ApiClient, req: { intake_id: string; question_id: string; text: string; lang: ChatLang }): Promise<MatchProposal> {
+export async function match(api: ApiClient, req: { intake_id: string; question_id: string; text: string; lang: ChatLang; region?: string }): Promise<MatchProposal> {
   try { return parseMatch(await api.call('POST', '/answers/match', req)); } catch (e) { throw careError(e); }
 }
 

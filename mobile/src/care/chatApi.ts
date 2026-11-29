@@ -56,9 +56,13 @@ export function parseChatPage(v: unknown): ChatPage {
   return { ...(v as unknown as ChatPage), messages: (v.messages as ChatMessageRow[]).map((m) => ({ ...m, meta: m.meta ?? {} })) };
 }
 
-/** POST one patient message. The text is sent as typed and never logged. */
-export async function sendChat(api: ApiClient, intakeId: string, text: string, lang?: ChatLang): Promise<ChatReply> {
-  try { return parseChatReply(await api.call('POST', path(intakeId), lang ? { text, lang } : { text })); } catch (e) { throw careError(e); }
+/**
+ * POST one patient message. The text is sent as typed and never logged. `region` is the assessment's own region (a registry key):
+ * the server needs it to create an assessment it does not have yet. Left out when unknown.
+ */
+export async function sendChat(api: ApiClient, intakeId: string, text: string, lang?: ChatLang, region?: string): Promise<ChatReply> {
+  const body = { text, ...(lang ? { lang } : {}), ...(region ? { region } : {}) };
+  try { return parseChatReply(await api.call('POST', path(intakeId), body)); } catch (e) { throw careError(e); }
 }
 
 /** GET the conversation, or only what is newer than `since`. Keep `lastId` as the next `since`; `moreAvailable` says the page was cut by `limit`. */

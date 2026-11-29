@@ -13,6 +13,7 @@ import { getChat, sendChat } from './chatApi';
 import type { ChatLang } from './chatApi';
 import { CareError, careError } from './careError';
 import { careErrorKey } from './careText';
+import { savedIntakeRegion } from './phoneAssessment';
 
 interface Row { key: string; role: 'patient' | 'assistant'; text: string; aiLabel?: string }
 
@@ -77,7 +78,8 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
     const mine: Row = { key: `p${++counter.current}`, role: 'patient', text: value };
     setRows((r) => [...r, mine]);
     try {
-      const reply = await sendChat(api, intakeId, value, language ?? undefined);
+      // the region of THIS assessment, not of whatever is picked on the body now: they can differ
+      const reply = await sendChat(api, intakeId, value, language ?? undefined, await savedIntakeRegion(intakeId));
       if (reply.escalated || reply.gate.verdict === 'RED_FLAG' || reply.threadStatus === 'escalated') { setEscalated(true); return; }
       setRows((r) => [...r, { key: `a${++counter.current}`, role: 'assistant', text: reply.reply.text, aiLabel: reply.aiLabel }]);
     } catch (e) { fail(e); } finally { setBusy(false); }

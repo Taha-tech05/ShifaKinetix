@@ -45,4 +45,15 @@ test('a match is only a proposal; the answer exists only after confirm succeeds 
     expect(JSON.parse((f.mock.calls[2] as unknown as [string, RequestInit])[1].body as string)).toEqual({ confirmed: false });
   } finally { REGIONS.knee.enabled = false; }
 });
+test('the matcher is told the region of the spot, by its registry key', async () => {
+  const knee = REGIONS.knee.enabled; // an earlier test leaves it off
+  REGIONS.knee.enabled = true;
+  for (const [regionId, key] of [['shoulder_left', 'shoulder'], ['knee_right', 'knee'], ['neck', 'neck']]) {
+    const f = jest.fn(async () => json(MATCH_RESPONSE));
+    await proposeWriteIn(client(f), 'i', regionId, q('basics'), 'no', 'en', on);
+    expect(JSON.parse((f.mock.calls[0] as unknown as [string, RequestInit])[1].body as string))
+      .toEqual({ intake_id: 'i', question_id: 'fever', text: 'no', lang: 'en', region: key });
+  }
+  REGIONS.knee.enabled = knee;
+});
 const urlsOf = (f: jest.Mock) => f.mock.calls.map((c) => (c as unknown as [string])[0]);
