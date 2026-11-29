@@ -16,10 +16,10 @@ from typing import Any
 from fastapi import Body, Depends, FastAPI
 from sqlalchemy import Engine
 
+from app import chat_api, matcher, matches, phrase_detector, store, threads
 from app import llm as groq_llm
-from app import matcher, matches, phrase_detector, store, threads
-from app.gate import CONTENT_VERSION, Bank, bank_for
-from app.report import REFERRAL
+from app.gate import Bank, bank_for
+from app.report import referral_for
 
 LANGS = ("en", "ur", "roman")
 LIMIT_PER_HOUR = 30  # write-ins per intake per hour: a cost and abuse guard on the model
@@ -55,15 +55,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
         intake_id, text = intake_id.strip(), text.strip()
 
         with engine.begin() as c:
-            intake = store.get_intake(c, intake_id)
-            if intake is None:
-                store.create_intake(c, intake_id, user["id"], CONTENT_VERSION)
-            elif intake["patient_id"] != user["id"]:
-                raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
-            region = intake["region"] if intake else store.DEFAULT_REGION
+            region = chat_api.typed_text_intake(c, intake_id, user["id"], body.get("region"), error)
             bank = bank_for(region)
-            if bank is None or not phrase_detector.supports(region):  # this region has no phrase list: the write-in stays off
-                raise error(409, "REGION_NOT_ENABLED", store.NO_PHRASE_LIST_MESSAGE)
             question = question_for(body.get("question_id"), bank)  # the question is read from the intake's OWN bank
             if matches.recent_count(c, intake_id, datetime.now(UTC) - timedelta(hours=1)) >= LIMIT_PER_HOUR:
                 raise error(429, "RATE_LIMITED", "Too many answers in your own words. Please use the answer buttons.")
@@ -93,7 +86,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
             "result": result.result,
             "escalated": escalated,
             "opened_question_ids": opened,  # fixed questions a phrase hit opened: ask them now; nothing was answered
-            "message": REFERRAL if escalated and result.red_flag_hit else None,
+            "message": referral_for(region) if escalated and result.red_flag_hit else None,
         }
 
     @app.post("/answers/match/{match_id}/confirm")
@@ -123,7 +116,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
                     raise error(422, "CONFIRM_MALFORMED", "final_option_id is not an option of this question.")
                 store.add_answer_event(c, {
                     "idempotencyKey": f"matchconfirm-{match_id}", "intakeId": found["intake_id"],
-                    "contentVersion": CONTENT_VERSION,
+                    "contentVersion": bank.content_version,  # the intake's own bank, never always the shoulder's
                     "answer": {"questionId": question["questionId"], "type": question["type"],
                                "value": options[option]["value"], "state": "answered"}})
             matches.record_confirmation(c, found, confirmed, option)

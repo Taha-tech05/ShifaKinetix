@@ -16,19 +16,34 @@ from fastapi import Body, Depends, FastAPI
 from sqlalchemy import Engine
 
 from app import chat, phrase_detector, store, threads
-from app.gate import CONTENT_VERSION, bank_for
+from app.gate import bank_for
 
 
-def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Callable, current_user: Callable,
-               readable_intake: Callable, error: Callable) -> None:
+def typed_text_intake(c, intake_id: str, patient_id: str, asked: Any, error) -> str:
+    """The region of the intake that typed words (chat or the write-in matcher) are for, creating the intake if needed.
 
-    def escalated_thread(c, intake_id: str) -> dict[str, Any]:
-        thread = threads.get_thread(c, intake_id)
-        if thread is None:
-            raise error(404, "THREAD_NOT_FOUND", "No chat thread for this intake.")
-        if thread["status"] == threads.OPEN:
-            raise error(409, "THREAD_NOT_ESCALATED", "This thread has not been escalated to a doctor.")
-        return thread
+    `asked` is the request's optional `region`. Absent means what it always meant: an existing intake keeps its own region and a
+    new one is the shoulder. A phone that works on another region must SEND it, or an intake not uploaded yet would be created as
+    a shoulder one and its later upload refused (409 REGION_MISMATCH). Nothing is created when the request is refused.
+    """
+    if asked is not None and (not isinstance(asked, str) or bank_for(asked) is None):
+        raise error(422, "REGION_UNSUPPORTED", "The server has no safety questions for this region; nothing was stored.")
+    intake = store.get_intake(c, intake_id)
+    if intake is not None and intake["patient_id"] != patient_id:
+        raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
+    if intake is not None and asked is not None and asked != intake["region"]:
+        raise error(409, "REGION_MISMATCH", "This intake was started for a different body region.")
+    region = intake["region"] if intake else asked or store.DEFAULT_REGION
+    bank = bank_for(region)
+    if bank is None or not phrase_detector.supports(region):  # no bank, or nothing to catch a typed danger: stay off
+        raise error(409, "REGION_NOT_ENABLED", store.NO_PHRASE_LIST_MESSAGE)
+    if intake is None:
+        store.create_intake(c, intake_id, patient_id, bank.content_version, region)
+    return region
+
+
+def paging_number(error):
+    """The check for a paging query value, bound to the API's error maker."""
 
     def whole_number(value: Any, name: str, lowest: int, highest: int | None = None) -> int | None:
         """A query value that must be a whole number in range, or absent. Anything else is a 422, never a guess."""
@@ -43,6 +58,22 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             raise error(422, "PAGING_MALFORMED", f"{name} must be a whole number of at least {lowest}{top}.")
         return number
 
+    return whole_number
+
+
+def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Callable, current_user: Callable,
+               readable_intake: Callable, error: Callable) -> None:
+
+    def escalated_thread(c, intake_id: str) -> dict[str, Any]:
+        thread = threads.get_thread(c, intake_id)
+        if thread is None:
+            raise error(404, "THREAD_NOT_FOUND", "No chat thread for this intake.")
+        if thread["status"] == threads.OPEN:
+            raise error(409, "THREAD_NOT_ESCALATED", "This thread has not been escalated to a doctor.")
+        return thread
+
+    whole_number = paging_number(error)
+
     # ------------------------------------------------------------ patient chat
 
     @app.post("/intakes/{intake_id}/chat")
@@ -55,14 +86,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
         if lang is not None and lang not in ("en", "ur", "roman"):
             raise error(422, "MESSAGE_MALFORMED", "lang must be 'en', 'ur' or 'roman'.")
         with engine.begin() as c:
-            intake = store.get_intake(c, intake_id)
-            if intake is None:
-                store.create_intake(c, intake_id, user["id"], CONTENT_VERSION)
-            elif intake["patient_id"] != user["id"]:
-                raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
-            region = intake["region"] if intake else store.DEFAULT_REGION
-            if bank_for(region) is None or not phrase_detector.supports(region):  # no bank, or nothing to catch a typed danger: stay off
-                raise error(409, "REGION_NOT_ENABLED", store.NO_PHRASE_LIST_MESSAGE)
+            typed_text_intake(c, intake_id, user["id"], body.get("region"), error)
             return chat.handle_patient_message(c, intake_id, user["id"], text, lang)
 
     @app.get("/intakes/{intake_id}/chat")
