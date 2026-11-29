@@ -78,6 +78,7 @@ describe('no hard-coded "shoulder" in the shared strings', () => {
   const SHOULDER_KEYS = new Set([
     'body.rightShoulder', 'body.leftShoulder', 'movement.shoulderBlade', 'confirm.scapular', 'subRegions.scapular',
     'regions.shoulder_right', 'regions.shoulder_left', 'regionNames.shoulder',
+    'care.area.shoulder', // one of the 13 area names in My Care's list
   ]);
   const flat = (o: unknown, prefix = ''): [string, string][] =>
     Object.entries(o as Record<string, unknown>).flatMap(([k, v]) => (typeof v === 'string' ? [[prefix + k, v] as [string, string]] : flat(v, `${prefix}${k}.`)));

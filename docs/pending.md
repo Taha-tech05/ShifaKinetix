@@ -215,8 +215,10 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - **Typed answers in a release build (2026-11-29).** `POST /answers/match` takes only the fixed safety questions: a basics and a
   muscle question got 422 on a temporary server, a safety question was matched. Typed text on safety questions stays developer-only
   (D10), so a release switch for typed answers would show nothing that works: **not built.** In release builds typed words go only
-  to the AI chat (shoulder). Showing typed answers in a release needs the team to change the D10 rule first. Developer builds no
-  longer offer typing under basics or muscle questions, where it could only fail.
+  to the AI chat (shoulder). Showing typed answers in a release needs the team to change the D10 rule first. **Follow-up, not fixed:**
+  developer builds still offer typing under basics and muscle questions, where it can only fail (against DEC-7 step 1). A fix
+  was tried and reverted: the TA-5 tests (`typedCheck.test.tsx`) use a basics question, so they must move to a safety question
+  first, with Zaid's review.
 
 **TA-8. Demo build and dates.** Fill `DEMO_FREEZE` and `CONTENT_DUE`. Build the release APK; write the demo script (accounts, laptop address, seeded cases, offline fallback); rehearse on the real phone; keep a tested APK copy. After the freeze, fixes only.
 
