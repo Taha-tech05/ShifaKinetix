@@ -83,8 +83,6 @@
     "front": [
      "deep_head_of_flexor_pollicis_brevis_right",
      "flexor_carpi_radialis_right",
-     "flexor_digitorum_brevis_right",
-     "flexor_digitorum_longus_right",
      "flexor_digitorum_profundus_right",
      "flexor_digitorum_superficialis_right",
      "flexor_pollicis_longus_right",
@@ -103,8 +101,6 @@
      "extensor_carpi_radialis_longus_right",
      "extensor_digiti_minimi_right",
      "extensor_digitorum_right",
-     "extensor_digitorum_brevis_right",
-     "extensor_digitorum_longus_right",
      "extensor_indicis_right",
      "extensor_pollicis_brevis_right",
      "extensor_pollicis_longus_right",
@@ -146,8 +142,6 @@
     "front": [
      "deep_head_of_flexor_pollicis_brevis_left",
      "flexor_carpi_radialis_left",
-     "flexor_digitorum_brevis_left",
-     "flexor_digitorum_longus_left",
      "flexor_digitorum_profundus_left",
      "flexor_digitorum_superficialis_left",
      "flexor_pollicis_longus_left",
@@ -166,8 +160,6 @@
      "extensor_carpi_radialis_longus_left",
      "extensor_digiti_minimi_left",
      "extensor_digitorum_left",
-     "extensor_digitorum_brevis_left",
-     "extensor_digitorum_longus_left",
      "extensor_indicis_left",
      "extensor_pollicis_brevis_left",
      "extensor_pollicis_longus_left",
@@ -449,78 +441,6 @@
    "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
-  "extensor_digitorum_brevis_left": {
-   "label": "Extensor Digitorum Brevis (Left)",
-   "name": "Extensor Digitorum Brevis",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "back"
-   ],
-   "rules": [
-    "extensors"
-   ],
-   "meshNames": [
-    "Extensor_digitorum_brevisl_Generated_Mesh_From_X3D973_1",
-    "Extensor_digitorum_brevisl_Generated_Mesh_From_X3D973_2"
-   ],
-   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "extensor_digitorum_brevis_right": {
-   "label": "Extensor Digitorum Brevis (Right)",
-   "name": "Extensor Digitorum Brevis",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "back"
-   ],
-   "rules": [
-    "extensors"
-   ],
-   "meshNames": [
-    "Extensor_digitorum_brevisr_Generated_Mesh_From_X3D973_1",
-    "Extensor_digitorum_brevisr_Generated_Mesh_From_X3D973_2"
-   ],
-   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "extensor_digitorum_longus_left": {
-   "label": "Extensor Digitorum Longus (Left)",
-   "name": "Extensor Digitorum Longus",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "back"
-   ],
-   "rules": [
-    "extensors"
-   ],
-   "meshNames": [
-    "Extensor_digitorum_longusl_Generated_Mesh_From_X3D972_1",
-    "Extensor_digitorum_longusl_Generated_Mesh_From_X3D972_2"
-   ],
-   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "extensor_digitorum_longus_right": {
-   "label": "Extensor Digitorum Longus (Right)",
-   "name": "Extensor Digitorum Longus",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "back"
-   ],
-   "rules": [
-    "extensors"
-   ],
-   "meshNames": [
-    "Extensor_digitorum_longusr_Generated_Mesh_From_X3D972_1",
-    "Extensor_digitorum_longusr_Generated_Mesh_From_X3D972_2"
-   ],
-   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
   "extensor_indicis_left": {
    "label": "Extensor Indicis (Left)",
    "name": "Extensor Indicis",
@@ -661,78 +581,6 @@
    "meshNames": [
     "Flexor_carpi_radialisr_Generated_Mesh_From_X3D737_1",
     "Flexor_carpi_radialisr_Generated_Mesh_From_X3D737_2"
-   ],
-   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "flexor_digitorum_brevis_left": {
-   "label": "Flexor Digitorum Brevis (Left)",
-   "name": "Flexor Digitorum Brevis",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "front"
-   ],
-   "rules": [
-    "flexors"
-   ],
-   "meshNames": [
-    "Flexor_digitorum_brevisl_Generated_Mesh_From_X3D504_2",
-    "Flexor_digitorum_brevisl_Generated_Mesh_From_X3D504_1"
-   ],
-   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "flexor_digitorum_brevis_right": {
-   "label": "Flexor Digitorum Brevis (Right)",
-   "name": "Flexor Digitorum Brevis",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "front"
-   ],
-   "rules": [
-    "flexors"
-   ],
-   "meshNames": [
-    "Flexor_digitorum_brevisr_Generated_Mesh_From_X3D504_2",
-    "Flexor_digitorum_brevisr_Generated_Mesh_From_X3D504_1"
-   ],
-   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "flexor_digitorum_longus_left": {
-   "label": "Flexor Digitorum Longus (Left)",
-   "name": "Flexor Digitorum Longus",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "front"
-   ],
-   "rules": [
-    "flexors"
-   ],
-   "meshNames": [
-    "Flexor_digitorum_longusl_Generated_Mesh_From_X3D502_1",
-    "Flexor_digitorum_longusl_Generated_Mesh_From_X3D502_2"
-   ],
-   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "flexor_digitorum_longus_right": {
-   "label": "Flexor Digitorum Longus (Right)",
-   "name": "Flexor Digitorum Longus",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "front"
-   ],
-   "rules": [
-    "flexors"
-   ],
-   "meshNames": [
-    "Flexor_digitorum_longusr_Generated_Mesh_From_X3D502_1",
-    "Flexor_digitorum_longusr_Generated_Mesh_From_X3D502_2"
    ],
    "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"

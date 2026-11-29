@@ -325,6 +325,97 @@ describe('the abdomen sits on the abdominal muscles', () => {
   });
 });
 
+describe('no map holds a mesh that is far outside its region', () => {
+  // From the pack manifests (a bounding box per mesh), so it needs no model binary. All limits are software policy / to confirm.
+  type Box = { lo: number[]; hi: number[] };
+  const boxesOf = (file: string) => {
+    const pk = readJson(path.join(MOBILE, 'assets', 'models', 'pack', file)) as { parts: { center: number[]; half: number[]; meshes: (string | number)[][] }[] };
+    return new Map<string, Box>(pk.parts.flatMap((p) => p.meshes.map((e) => {
+      const end = (from: number) => [0, 1, 2].map((i) => p.center[i] + (e[from + i] as number) * p.half[i]);
+      return [e[0] as string, { lo: end(5), hi: end(8) }] as const;
+    })));
+  };
+  const packBoxes = { male: boxesOf('body-lite.json'), female: boxesOf('body-lite-female.json') };
+
+  /** Distance from the region's anchor to the nearest point of the mesh's box (the structure's own side, or the nearer one). */
+  const reach = (key: ReturnType<typeof geometryKeys>[number], structureSide: string | null, box: Box, sex: BodySex) => {
+    const sides = !geometryOf(key).sided ? [null] : structureSide ? [structureSide as 'left' | 'right'] : (['left', 'right'] as const);
+    return Math.min(...sides.map((side) => {
+      const a = anchorFor(key, side, sex);
+      return Math.hypot(...[a.x, a.y, a.z].map((v, i) => Math.max(box.lo[i] - v, 0, v - box.hi[i])));
+    }));
+  };
+
+  // Looked at one by one and kept: the nearest part of the mesh is beyond the radius, but the structure belongs to the region by name.
+  // The number is the most it may reach (metres). For Zaid's review: draft, awaiting clinician review.
+  const KEPT: Record<string, number> = {
+    // the lower end of the lower leg, below a calf anchor that sits high up on the gastrocnemius
+    'calf:calcaneofibular_ligament': 0.3,
+    'calf:transverse_tibiofibular_ligament': 0.3,
+    'calf:anterior_tibiofibular_ligament': 0.3,
+    'calf:fibularis_brevis': 0.3,
+    'calf:fibularis_tertius': 0.3,
+    'calf:tibialis_posterior_muscle': 0.3,
+    // at the hip end of the outer thigh; the knee map takes it for the "outer_thigh" zone
+    'knee:tensor_fasciae_latae': 0.5,
+    // ONE structure whose meshes run the whole length of the spine; the map cannot take the lower-back ones alone
+    'lumbar:nucleus_pulposus': 0.48,
+  };
+
+  it('every mapped mesh comes within its region radius of the anchor, on both bodies, except the ones listed by name', () => {
+    const far: string[] = [];
+    const used = new Set<string>();
+    let checked = 0;
+    for (const key of geometryKeys()) {
+      for (const [id, s] of Object.entries(mapOf(key).structures)) {
+        for (const sex of sexes) {
+          for (const mesh of s.meshNames) {
+            const d = reach(key, s.side ?? null, packBoxes[sex].get(mesh)!, sex);
+            checked++;
+            if (d <= geometryOf(key).radius) continue;
+            const name = `${key}:${id.replace(/_(left|right)$/, '')}`;
+            if (d <= (KEPT[name] ?? 0)) used.add(name);
+            else far.push(`${key}: ${id} (${sex}) ${d.toFixed(2)} m, radius ${geometryOf(key).radius}`);
+          }
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(1000);
+    expect([...new Set(far)]).toEqual([]);
+    expect([...used].sort()).toEqual(Object.keys(KEPT).sort()); // a listed exception that is no longer needed must be removed
+  });
+
+  // The radius alone does not catch an arm mesh in the hip map: the arm hangs beside the hip. No leg or trunk mesh that
+  // lies below chest height comes out as far as the arm does (the widest leg mesh stays within 0.14 m of the centre line).
+  const HANGING_ARM = { insideEdgeFromCentre: 0.16, below: 1.2 };
+  it('no leg or trunk map holds a mesh that lies out where the arm hangs', () => {
+    const onTheArm: string[] = [];
+    for (const key of ['hip', 'knee', 'ankle', 'calf', 'lumbar', 'abdomen', 'chest'] as const) {
+      for (const [id, s] of Object.entries(mapOf(key).structures)) {
+        for (const sex of sexes) {
+          for (const mesh of s.meshNames) {
+            const { lo, hi } = packBoxes[sex].get(mesh)!;
+            const insideEdge = lo[0] > 0 ? lo[0] : hi[0] < 0 ? -hi[0] : 0;
+            if (hi[1] < HANGING_ARM.below && insideEdge > HANGING_ARM.insideEdgeFromCentre) onTheArm.push(`${key}: ${id}`);
+          }
+        }
+      }
+    }
+    expect([...new Set(onTheArm)]).toEqual([]);
+  });
+
+  it('a muscle moved out of a wrong map is still in the right one', () => {
+    for (const side of ['left', 'right']) {
+      expect(mapOf('wrist').structures[`abductor_digiti_minimi_${side}`].subRegions).toEqual(['inner']); // a hand muscle (narrowing_wrist: little finger side)
+      for (const id of ['flexor_digitorum_longus', 'extensor_digitorum_longus']) {
+        for (const key of ['calf', 'ankle'] as const) expect(mapOf(key).structures[`${id}_${side}`]).toBeDefined();
+      }
+      expect(mapOf('ankle').structures[`flexor_digitorum_brevis_${side}`].subRegions).toEqual(['sole_of_foot']);
+      expect(mapOf('ankle').structures[`extensor_digitorum_brevis_${side}`].subRegions).toEqual(['top_of_foot']);
+    }
+  });
+});
+
 describe('the build is reproducible', () => {
   it('node scripts/build-region-maps.mjs --check finds no difference (files on disk equal what the script writes)', () => {
     execFileSync(process.execPath, ['scripts/build-region-maps.mjs', '--check'], { cwd: MOBILE, stdio: 'pipe' });
@@ -357,5 +448,5 @@ describe('no hard-coded shoulder in generic screens', () => {
 });
 
 const SHOULDER_MAP_SHA = 'ffda2212b83fff040201f29baee422769c811094bb81ffdb2d4373d1058b5f37';
-/** Meshes (of 1610) that no region map holds: face and eye parts, hand and finger muscles, most of the upper back and upper arm. See docs/region-maps-report.md. */
-const MESHES_WITHOUT_A_REGION = 378;
+/** Meshes (of 1610) that no region map holds: face and eye parts, hand and finger muscles, most of the upper back and upper arm, and the mislabelled arm "adductor pollicis longus" and the collar-bone "trapezoid ligament" (TA-2). See docs/region-maps-report.md. */
+const MESHES_WITHOUT_A_REGION = 384;

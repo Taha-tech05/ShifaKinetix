@@ -99,7 +99,6 @@
      "palmaris_longus_muscle_right",
      "ulna_right",
      "ulnar_collateral_ligament_right",
-     "ulnar_collateral_ligament_of_wrist_joint_right",
      "ulnar_head_of_flexor_carpi_ulnaris_right"
     ],
     "outer": [
@@ -111,7 +110,6 @@
      "humeral_head_of_extensor_carpi_ulnaris_right",
      "humerus_right",
      "radial_collateral_ligament_right",
-     "radial_collateral_ligament_of_wrist_joint_right",
      "radius_right",
      "supinator_right",
      "ulnar_head_of_extensor_carpi_ulnaris_right"
@@ -155,7 +153,6 @@
      "palmaris_longus_muscle_left",
      "ulna_left",
      "ulnar_collateral_ligament_left",
-     "ulnar_collateral_ligament_of_wrist_joint_left",
      "ulnar_head_of_flexor_carpi_ulnaris_left"
     ],
     "outer": [
@@ -167,7 +164,6 @@
      "humeral_head_of_extensor_carpi_ulnaris_left",
      "humerus_left",
      "radial_collateral_ligament_left",
-     "radial_collateral_ligament_of_wrist_joint_left",
      "radius_left",
      "supinator_left",
      "ulnar_head_of_extensor_carpi_ulnaris_left"
@@ -661,40 +657,6 @@
    "source": "name rule outer-forearm: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
-  "radial_collateral_ligament_of_wrist_joint_left": {
-   "label": "Radial Collateral Ligament Of Wrist Joint (Left)",
-   "name": "Radial Collateral Ligament Of Wrist Joint",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "outer"
-   ],
-   "rules": [
-    "outer-forearm"
-   ],
-   "meshNames": [
-    "Radial_collateral_ligament_of_wrist_jointl_Plane272"
-   ],
-   "source": "name rule outer-forearm: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "radial_collateral_ligament_of_wrist_joint_right": {
-   "label": "Radial Collateral Ligament Of Wrist Joint (Right)",
-   "name": "Radial Collateral Ligament Of Wrist Joint",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "outer"
-   ],
-   "rules": [
-    "outer-forearm"
-   ],
-   "meshNames": [
-    "Radial_collateral_ligament_of_wrist_jointr_Plane272"
-   ],
-   "source": "name rule outer-forearm: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
   "radius_left": {
    "label": "Radius (Left)",
    "name": "Radius",
@@ -837,40 +799,6 @@
    ],
    "meshNames": [
     "Ulnar_collateral_ligamentr_Cube073"
-   ],
-   "source": "name rule inner-forearm: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "ulnar_collateral_ligament_of_wrist_joint_left": {
-   "label": "Ulnar Collateral Ligament Of Wrist Joint (Left)",
-   "name": "Ulnar Collateral Ligament Of Wrist Joint",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "inner"
-   ],
-   "rules": [
-    "inner-forearm"
-   ],
-   "meshNames": [
-    "Ulnar_collateral_ligament_of_wrist_jointl_Plane246"
-   ],
-   "source": "name rule inner-forearm: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "ulnar_collateral_ligament_of_wrist_joint_right": {
-   "label": "Ulnar Collateral Ligament Of Wrist Joint (Right)",
-   "name": "Ulnar Collateral Ligament Of Wrist Joint",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "inner"
-   ],
-   "rules": [
-    "inner-forearm"
-   ],
-   "meshNames": [
-    "Ulnar_collateral_ligament_of_wrist_jointr_Plane246"
    ],
    "source": "name rule inner-forearm: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
