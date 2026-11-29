@@ -109,6 +109,7 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'care.matchUnreachable',
   'care.matchNotConfirmed',
   'care.matchNext',
+  'care.typedOffNotForThis',
   'care.typedOffNotConnected',
   'care.typedOffNoRecord',
   'care.typedOffUnreachable',

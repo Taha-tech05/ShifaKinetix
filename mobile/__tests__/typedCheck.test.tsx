@@ -128,13 +128,12 @@ it('losing the connection mid-question says the words were not checked, turns ty
   await typeAndSend(SECRET);
   expect(useWriteIn.getState().entries.at(-1)!.notice).toBe('care.matchUnreachable');
   expect(shown()).toContain(`${t('care.matchUnreachable')} ${t('care.matchNext')}`);
-  // unchanged saving: unknown, value null, never "no"
-  expect(useSession.getState().answers).toEqual([expect.objectContaining({ questionId: 'Q_BASICS_WHEN', value: null, state: 'unknown' })]);
+  // the matcher could not run: nothing is saved and the question stays open
+  expect(useSession.getState().answers).toEqual([]);
   expect(input().props.editable).toBe(false);
   expect(shown()).toContain(t('care.typedOffUnreachable'));
 
-  // the question that moved on can still be changed with a button
-  await press(t('chat.change'));
+  // the same question is still open for a tap
   await press(t('basics.longer'));
   await press(t('chat.send'));
   expect(useSession.getState().answers.find((a) => a.questionId === 'Q_BASICS_WHEN')).toMatchObject({ value: 'longer', state: 'answered' });

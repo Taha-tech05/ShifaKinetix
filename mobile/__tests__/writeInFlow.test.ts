@@ -62,11 +62,11 @@ describe('a match is a proposal, never an answer', () => {
     expect(log).toEqual(['confirmed:no']);
   });
 
-  it('a server error on confirm records unknown (value null), never the proposed option', async () => {
+  it('a server error on confirm records nothing, never the proposed option: the question stays open', async () => {
     await send(host(basicsQ));
     reply = () => json({ detail: 'x' }, 500);
     await confirmEntry(entry().id, 'no');
-    expect(log).toEqual(['unknown']);
+    expect(log).toEqual([]);
     expect(entry().notice).toBe('care.matchNotConfirmed');
   });
 
@@ -99,18 +99,18 @@ describe('a match is a proposal, never an answer', () => {
     expect(log).toEqual(['unknown']);
   });
 
-  it('server error on match records unknown', async () => {
+  it('server error on match records nothing: the question stays open', async () => {
     reply = () => json({ detail: 'x' }, 500);
     await send(host(basicsQ));
-    expect(log).toEqual(['unknown']);
+    expect(log).toEqual([]);
     expect(entry().notice).toBe('care.matchFailed');
   });
 
-  it('not connected, or the intake is not on the server yet: nothing is sent, unknown is recorded, the patient is told', async () => {
+  it('not connected, or the intake is not on the server yet: nothing is sent or recorded, the patient is told', async () => {
     await send(host(basicsQ), deps({ api: null }));
     await send(host(basicsQ), deps({ intakeId: null }));
     expect(calls).toEqual([]);
-    expect(log).toEqual(['unknown', 'unknown']);
+    expect(log).toEqual([]);
     expect(useWriteIn.getState().entries.map((e) => e.notice)).toEqual(['care.matchOffline', 'care.matchNoRecord']);
   });
 
@@ -131,11 +131,12 @@ describe('a match is a proposal, never an answer', () => {
     expect(log).toEqual([]);
   });
 
-  it('questions with several answers or movements are never sent: unknown and a plain sentence', async () => {
+  it('questions with several answers or movements are never sent: nothing recorded and a plain sentence', async () => {
     await send(host({ ...basicsQ, input: 'multi' } as ChatQuestion));
     await send(host({ ...basicsQ, type: 'movement' } as ChatQuestion));
     expect(calls).toEqual([]);
-    expect(log).toEqual(['unknown', 'unknown']);
+    expect(log).toEqual([]);
+    expect(useWriteIn.getState().entries.map((e) => e.notice)).toEqual(['care.matchNotForThis', 'care.matchNotForThis']);
   });
 });
 

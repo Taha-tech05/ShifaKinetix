@@ -89,6 +89,11 @@ it('the proposal answers nothing; only the confirm saves the chip answer, throug
   expect(calls).toEqual(['https://demo.example/answers/match', 'https://demo.example/answers/match/1/confirm']);
 });
 
+const stillOpen = (id: string) => {
+  expect(saved.size).toBe(0);
+  expect(chat().question.id).toBe(id);
+};
+
 const notNo = (id: string) => {
   // Not sure on a hard-stop question first explains itself; either way the answer is never a "no" and never answered
   expect(saved.get(id)?.value ?? null).toBeNull();
@@ -105,21 +110,24 @@ it('"None of these" tells the server and takes the Not sure path, never "no"', a
   notNo(id);
 });
 
-it('a server error takes the Not sure path and tells the patient', async () => {
+it('a server error saves nothing, keeps the same question open and tells the patient', async () => {
   const id = chat().question.id;
   reply = () => json({ detail: 'x' }, 500);
   await type(SECRET);
   expect(entry().notice).toBe('care.matchFailed');
-  notNo(id);
+  stillOpen(id);
 });
 
-it('offline (not signed in as a patient) sends nothing and takes the Not sure path', async () => {
+it('offline (not signed in as a patient) sends nothing, saves nothing and keeps the question open; a tap still answers it', async () => {
   const id = chat().question.id;
   connect(false);
   await type(SECRET);
   expect(calls).toEqual([]);
   expect(entry().notice).toBe('care.matchOffline');
-  notNo(id);
+  stillOpen(id);
+  await press('No');
+  await act(async () => { useScene.getState().sendDraft(); await settle(); });
+  expect(saved.get(id)).toMatchObject({ value: false, state: 'answered' });
 });
 
 it('a danger hit is never an answer; the fixed question the server opened is asked next as a normal question', async () => {

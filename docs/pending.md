@@ -73,14 +73,14 @@ Write the answer, the date and who agreed in the last column. **A recommendation
 
 | ID | Question | Recommendation | Who decides | Blocks | Answer |
 |---|---|---|---|---|---|
-| DEC-1 | Does "nothing shoulder only" include guided movements in all regions? | **No.** Keep movements and pain-after-movement pointing to shoulder, knee, ankle, lower back. Every region still gets questions and muscle results. Changing this breaks a hard rule in `CLAUDE.md` and needs the team and a clinician | all three | SA-5 | |
-| DEC-2 | When are typed features switched on outside the shoulder? | After Zaid checks each region's phrases, one region at a time. A native speaker should check Urdu and Roman Urdu. The other choice (unchecked drafts, demo only) still needs SA-5, ZD-2 and Zaid's agreement | all three | SA-6 | |
-| DEC-3 | Early upload: agree section 7b, including the finalize call, how old intakes are marked, and whether the patient is told that unfinished answers are sent | Agree it, or drop early upload for the demo and keep typed answers developer-only | all three | SA-7, TA-6 | |
-| DEC-4 | Pain trace and typed description: are they in the demo build? As planned they need `__DEV__`, so **a release APK shows neither** | Trace first. Description only if P0 is finished. Anything shown in the demo needs a release switch and its own testing | all three | TA-9, TA-10 | |
-| DEC-5 | A typed danger with no fixed question to open | Keep `shared/formats.md` rule 4: the full escalation, not a softer screen. The contract says this path also needs the doctor's approval | all three (doctor later) | TA-10, SA-8 | |
-| DEC-6 | Phrase matching is word for word and misses other wordings. Change the method? | Decide after ZD-3 measures real wordings | Zaid, Saud | none | |
-| DEC-7 | Offline typed answer: the code saves "Not sure" at once | Keep the rule (`CLAUDE.md`: unmatched is unknown), but make sure the patient can still tap the right answer (TA-5). **Found in TA-5:** a hard-stop safety question stays open after the first "Not sure" and Basics has Change, but other safety questions move on and no mid-flow Change button was found (the stop screen offers Review only for answers that fired a rule). The message now says so. Holding the question open changes what is saved and needs a gate-folder edit | all three | the rest of TA-5 | |
-| DEC-8 | `DEMO_FREEZE` and `CONTENT_DUE` | Content due before the freeze; leave time after the freeze for phone fixes and a rehearsal. No date is chosen | Taha with the team | planning | |
+| DEC-1 | Does "nothing shoulder only" include guided movements in all regions? | **No.** Keep movements and pain-after-movement pointing to shoulder, knee, ankle, lower back. Every region still gets questions and muscle results. Changing this breaks a hard rule in `CLAUDE.md` and needs the team and a clinician | all three | SA-5 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): go with the recommendation. |
+| DEC-2 | When are typed features switched on outside the shoulder? | After Zaid checks each region's phrases, one region at a time. A native speaker should check Urdu and Roman Urdu. The other choice (unchecked drafts, demo only) still needs SA-5, ZD-2 and Zaid's agreement | all three | SA-6 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **switch it on.** Read as the table's other choice: switch on for the demo without waiting for the phrase checks. By the recommendation column that still needs SA-5, ZD-2 and **Zaid's agreement**. **Nothing is switched on yet** (server work, SA-6). The drafts are unchecked and missed many test sentences (S10), so they stay labelled draft. |
+| DEC-3 | Early upload: agree section 7b, including the finalize call, how old intakes are marked, and whether the patient is told that unfinished answers are sent | Agree it, or drop early upload for the demo and keep typed answers developer-only | all three | SA-7, TA-6 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): agree section 7b. **Still not answered:** whether the patient is told that unfinished answers are sent, and how old intakes are marked. |
+| DEC-4 | Pain trace and typed description: are they in the demo build? As planned they need `__DEV__`, so **a release APK shows neither** | Trace first. Description only if P0 is finished. Anything shown in the demo needs a release switch and its own testing | all three | TA-9, TA-10 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **show everything in the demo**, so each shown feature needs a release switch and its own testing. **Not covered:** free text on red-flag questions stays behind the dev flag until the doctor decides (D10, `CLAUDE.md` section 3). |
+| DEC-5 | A typed danger with no fixed question to open | Keep `shared/formats.md` rule 4: the full escalation, not a softer screen. The contract says this path also needs the doctor's approval | all three (doctor later) | TA-10, SA-8 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): the recommendation (full escalation). The doctor's approval of this path is **not recorded**. |
+| DEC-6 | Phrase matching is word for word and misses other wordings. Change the method? | Decide after ZD-3 measures real wordings | Zaid, Saud | none | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **check meaning, not word for word** (SA-11). This is Taha's position; the table gives this decision to Zaid and Saud. |
+| DEC-7 | Offline typed answer: the code saves "Not sure" at once | Keep the rule (`CLAUDE.md`: unmatched is unknown), but make sure the patient can still tap the right answer (TA-5). **Found in TA-5:** a hard-stop safety question stays open after the first "Not sure" and Basics has Change, but other safety questions move on and no mid-flow Change button was found (the stop screen offers Review only for answers that fired a rule). The message now says so. Holding the question open changes what is saved and needs a gate-folder edit | all three | the rest of TA-5 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): three steps in order. (1) **Now:** when the matcher cannot run, do not offer typing; if it fails after Send, save nothing and keep the question open. The change is in the chat layer, not `src/gate/`: **on branch**. (2) A Change button on earlier answers, if time allows (TA-13). (3) **Later, not started:** keep the question open when the matcher ran but nothing matched or the patient said "None of these" (that still saves "Not sure"; gate-folder change, Zaid and Saud, parity tests, contract note). |
+| DEC-8 | `DEMO_FREEZE` and `CONTENT_DUE` | Content due before the freeze; leave time after the freeze for phone fixes and a rehearsal. No date is chosen | Taha with the team | planning | **2026-11-29, Taha:** left open. |
 
 ### 0.3 Order of work
 
@@ -100,14 +100,15 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 | TA-2 | P0 | Fix the hip and forearm map errors. **On branch** | TA-1 merge, Zaid's review |
 | TA-3 | P0 | Phone checks, D1 to D46 | a phone |
 | TA-4 | P1 | Non-shoulder stop notice test and the shoulder list leftovers. **On branch** | Zaid and Saud review |
-| TA-5 | P1 | Clear feedback when a typed answer cannot be checked. **On branch** | Zaid's wording approval; DEC-7 for behaviour |
-| TA-6 | P1 | Phone side of early upload | DEC-3, SA-7 |
+| TA-5 | P1 | Clear feedback when a typed answer cannot be checked, with DEC-7 step 1. **On branch** | Zaid and Saud review |
+| TA-6 | P1 | Phone side of early upload | (a) none; (b) to (d) SA-7 |
 | TA-7 | P1 | Phone side of the server tasks. Sign-in errors **on branch**; the rest open | SA-3, SA-4, SA-6, SA-9 |
 | TA-8 | P0 | Demo build and dates | DEC-8 |
-| TA-9 | P2 | Pain trace | DEC-4, TA-2 |
-| TA-10 | P2 | Typed description, phone side | DEC-4, DEC-5, TEAM-6 |
+| TA-9 | P2 | Pain trace | TA-2 merged |
+| TA-10 | P2 | Typed description, phone side | TEAM-6 |
 | TA-11 | P1 | Correct the privacy wording. **On branch** | Zaid's review |
 | TA-12 | P2 | Animated leg movements (phase 2) | a phone frame-rate test |
+| TA-13 | P2 | Change button on earlier answers (DEC-7 step 2) | if time allows |
 
 **TA-1. #97: missing muscles and abdomen map.** Branch `feature/taha-missing-structures`.
 - Done on the branch: all 45 missing ids are in a map; the forearm gets its "carpi" muscles; eye muscles and the oblique cord are out of the abdomen; its centre sits on the abdominal muscles; search radius 0.3 -> 0.4 (software policy / to confirm).
@@ -157,7 +158,13 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
   the gate and the flags are unchanged. Tests: offline from the start, loss mid-question and reconnect (English); offline wording
   in `ur` and `roman`, so loss and reconnect are **not** tested in those two. In dev builds typing is now usually off during the
   safety questions, because the server does not have the assessment yet (TA-6).
-- **Left:** Zaid's wording approval; moving-on questions (DEC-7).
+- **DEC-7 step 1 (2026-11-29), on branch:** when the matcher cannot run (not signed in, no server record, unreachable, server
+  error, a question that takes no typed words) or the confirm fails, **nothing is saved** and the question stays open; the message
+  says to tap an answer and to see a doctor or call 1122 if urgent. Typing is also off for questions the matcher cannot take.
+  This closes the "moves on" gap for those cases and replaces the "Not sure is saved" behaviour in the lines above and in T8b.
+  No `src/gate/` file changed for it. A "no match" or "None of these" still saves "Not sure" (step 3). The messages keep TA-5's
+  "not checked for warning signs" wording instead of the shorter lines in the DEC-7 note. `CLAUDE.md` section 3 is updated.
+- **Left:** Zaid's wording approval; Saud's view of the changed rule; a phone check.
 
 **TA-6. Early upload, phone side** (section 7b). In this order, each its own PR:
 - (a) Store "assessment finished" separately from "upload queue empty". Today an empty queue counts as finished (`uploadAssessment.ts`), so a server CLARIFY on a half-finished assessment could take over the screens (`serverStop.ts`). A server red flag still applies at once. This may be built before SA-7 (tell Saud, and update 7b's order if so).
@@ -189,6 +196,11 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
   Not tested against a running server. New Urdu and Roman Urdu is machine-written and listed in `nativeReview.ts`.
 
 **TA-12. Animated leg movements.** P2, cut first.
+
+**TA-13. Change button on earlier answers** (DEC-7 step 2; helps after a mis-tap too).
+- Tapping an earlier answer reopens that question and the new answer replaces it, as Basics already allows.
+- The gate re-runs on every change; the server keeps both the first and the changed value (check this, do not assume it);
+  red-flag questions keep no Skip. Zaid reviews (it touches answer history). If it needs `src/gate/`, Saud reviews too.
 
 ### 0.5a Zaid (safety content, questions, phrases, tests)
 
@@ -246,6 +258,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 | SA-8 | P2 | Typed description, server side | DEC-4, DEC-5, TEAM-6 |
 | SA-9 | P1 | `GET /intakes` | none |
 | SA-10 | P2 | Smaller server items | none |
+| SA-11 | P1 | Meaning-based danger screening of typed words (DEC-6) | Zaid's and Saud's agreement on the method |
 
 **SA-1. Reviews.** #92 (gate-folder and region changes), #93 (**frozen core**: written by Zaid, you merged it, no review is recorded), #95, T8b with Zaid (section 4), the shared-folder and server changes in this list. Read the content; green CI is not a review.
 
@@ -266,6 +279,13 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 **SA-9. `GET /intakes`** (was S-C): all for a doctor, own for a patient, allow-list roles, paging. Without it the case list and My Care forget assessments after a restart.
 
 **SA-10. Smaller items.** `chat_messages` keeps the patient's words with no deletion path (decide with Zaid and the team). What a physiotherapist may see, and whether an invite code is limited to a number of accounts (doctor and Zaid; until then no access). Keep `docs/server-api.md` and `docs/gate-contract.md` current.
+
+**SA-11. Meaning-based danger screening** (DEC-6). No method is chosen. Existing rules limit it: only the deterministic gate
+decides, and `CLAUDE.md` section 6 forbids LLM calls in the red-flag path, so an LLM method needs that rule changed by the team
+first. Proposed limits, not yet agreed: it runs **on top of** the word list, never instead of it; it may only open a fixed
+question or escalate, never answer or clear one; if it cannot run, the words are reported as not checked. Say where it runs (an
+outside service would receive the patient's words). Done when it is measured on sentences written by someone who did not build
+it, with caught, missed and false alarms recorded, and tests pass with the method switched off or failing.
 
 ### 0.5c Whole team
 

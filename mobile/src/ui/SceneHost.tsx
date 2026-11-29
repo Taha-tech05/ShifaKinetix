@@ -446,7 +446,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
   useEffect(() => supersedeExcept(chatQuestionId), [chatQuestionId]);
   const typedAllowed = !!sheetChat?.onFreeText && composerAllowed(sheetChat.question, selection?.regionId);
   // typing is also off, with the reason shown first, when the app already knows the words could not be checked
-  const typedOff = useTypedCheck(chatUi && typedAllowed, chatQuestionId);
+  const typedOff = useTypedCheck(chatUi && typedAllowed, sheetChat?.question ?? null);
   const canType = typedAllowed && !typedOff;
   const draft = useScene((s) => s.draft);
   const processing = useScene((s) => s.processing);

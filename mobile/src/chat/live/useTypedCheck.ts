@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import type { TKey } from '../../i18n';
 import { useServer } from '../../server/connection';
 import { ApiClient } from '../../storage/apiClient';
-import { defaultWriteInDeps, useWriteIn } from './writeInFlow';
+import type { ChatQuestion } from '../types';
+import { defaultWriteInDeps, matchable, useWriteIn } from './writeInFlow';
 
 /** How often the server is asked again while it cannot be reached. */
 export const RECHECK_MS = 10_000;
@@ -12,7 +13,8 @@ export const RECHECK_MS = 10_000;
  * types, while typing is off. Buttons, questions and the phone's gate never depend on this. `active` is false wherever typed text is not
  * allowed anyway (the dev flags): then nothing is read and nothing is sent.
  */
-export function useTypedCheck(active: boolean, questionId: string | null): TKey | null {
+export function useTypedCheck(active: boolean, question: ChatQuestion | null): TKey | null {
+  const questionId = question?.id ?? null;
   const api = useServer((s) => (s.status === 'connected' && s.identity?.role === 'patient' ? s.api : null));
   const uploaded = useServer((s) => s.recentIntakeIds);
   const unreachable = useWriteIn((s) => s.unreachable);
@@ -40,6 +42,7 @@ export function useTypedCheck(active: boolean, questionId: string | null): TKey 
   }, [active, down, api]);
 
   if (!active) return null;
+  if (question && !matchable(question)) return 'care.typedOffNotForThis';
   if (!api) return 'care.typedOffNotConnected';
   if (down) return 'care.typedOffUnreachable';
   if (uploaded.length === 0 || (record?.key === key && record.missing)) return 'care.typedOffNoRecord';

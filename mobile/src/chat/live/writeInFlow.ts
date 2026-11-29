@@ -17,9 +17,10 @@ import { confirmWriteIn, proposeWriteIn, rejectWriteIn } from './writeInMatch';
  *
  *   propose -> "Did you mean ...?" (ConfirmMatchBubble) -> the patient taps -> confirm -> ONLY THEN the chip answer is recorded.
  *
- * A proposal is never an answer. Anything else (declined, no match, server error, offline, not connected, the intake not on the server yet,
- * a question the matcher cannot handle) records "unknown" (state unknown, value null: never No, never 0) and says why in plain words. The
- * screen may then move on (only a hard-stop safety question stays open the first time), so the wording never promises it is still open.
+ * A proposal is never an answer. Two outcomes, decided by whether the matcher ran (DEC-7):
+ *  - it ran and the patient declined or nothing matched: "unknown" is recorded (state unknown, value null: never No, never 0).
+ *  - it could not run (server error, offline, not connected, the intake not on the server yet, a question it cannot handle) or the confirm
+ *    failed: NOTHING is recorded. The question stays open for the patient's own tap, and the patient is told why in plain words.
  * The gate decides after every recorded answer exactly as before: nothing here touches it.
  * What the patient typed stays on this phone: it is sent to POST /answers/match and nowhere else, and it is never logged.
  */
@@ -58,7 +59,7 @@ export interface WriteInEntry {
   notice: TKey | null;
 }
 
-/** Notices after which the patient is also told what to do next (buttons, saved as Not sure, urgent help). */
+/** Notices for a matcher that could not run: nothing is recorded, and the patient is also told what to do next (tap, urgent help). */
 export const NOT_USED_NOTICES: ReadonlySet<TKey> = new Set<TKey>(['care.matchOffline', 'care.matchNoRecord', 'care.matchUnreachable',
   'care.matchFailed', 'care.matchNotConfirmed', 'care.matchNotForThis']);
 
@@ -133,8 +134,14 @@ function done(id: number, notice: TKey | null): void {
   live.delete(id);
 }
 
+/** The matcher ran, but no option was confirmed: "unknown". */
 function unmatched(id: number, host: WriteInHost, notice: TKey): void {
   if (host.stillOpen?.() ?? true) host.recordUnknown();
+  done(id, notice);
+}
+
+/** The matcher could not run or finish: nothing is recorded, so the question stays open and unanswered (never "no"). */
+function notRun(id: number, notice: TKey): void {
   done(id, notice);
 }
 
@@ -149,18 +156,18 @@ export function submitWriteIn(host: WriteInHost, text: string, legacy: () => voi
 
 export async function startWriteIn(host: WriteInHost, text: string, deps?: WriteInDeps): Promise<void> {
   const id = useWriteIn.getState().add({ questionId: host.question.id, text, question: host.question, status: 'working', match: null, notice: null });
-  if (!matchable(host.question)) return unmatched(id, host, 'care.matchNotForThis');
+  if (!matchable(host.question)) return notRun(id, 'care.matchNotForThis');
   const d = deps ?? await defaultWriteInDeps();
-  if (!d.api) return unmatched(id, host, 'care.matchOffline');
-  if (!d.intakeId) return unmatched(id, host, 'care.matchNoRecord');
+  if (!d.api) return notRun(id, 'care.matchOffline');
+  if (!d.intakeId) return notRun(id, 'care.matchNoRecord');
   let p;
   try { p = await proposeWriteIn(d.api, d.intakeId, host.regionId, host.question, text, d.lang, d.flags); } catch (e) {
     // only the kind of failure is read: the error is never shown or logged
-    if (!isUnreachable(e)) return unmatched(id, host, 'care.matchFailed');
+    if (!isUnreachable(e)) return notRun(id, 'care.matchFailed');
     useWriteIn.getState().setUnreachable(d.api);
-    return unmatched(id, host, 'care.matchUnreachable');
+    return notRun(id, 'care.matchUnreachable');
   }
-  if (!p) return unmatched(id, host, 'care.matchFailed');
+  if (!p) return notRun(id, 'care.matchFailed');
   useWriteIn.getState().setUnreachable(null);
   live.set(id, { host, api: d.api, matchId: p.matchId, opened: p.openedQuestionIds });
   if (p.result.redFlagHit) {
@@ -182,7 +189,7 @@ export async function confirmEntry(id: number, optionId: string): Promise<void> 
   // the words were already checked when the proposal was made: only the confirm failed
   try { await confirmWriteIn(c.api, c.matchId, optionId, false); } catch (e) {
     if (isUnreachable(e)) useWriteIn.getState().setUnreachable(c.api);
-    return unmatched(id, c.host, 'care.matchNotConfirmed');
+    return notRun(id, 'care.matchNotConfirmed');
   }
   if (c.host.stillOpen?.() ?? true) c.host.recordConfirmed(optionId);
   done(id, null);
