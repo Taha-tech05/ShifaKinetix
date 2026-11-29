@@ -7,10 +7,10 @@ import type { ApiClient } from '../storage/apiClient';
 import type { TKey } from '../i18n';
 import { useT } from '../store/settings';
 import { useTheme } from '../ui/ThemeProvider';
-import { sendChat } from './chatApi';
+import { getChat, sendChat } from './chatApi';
 import { careError } from './careError';
 import { careErrorKey } from './careText';
-import { savedIntakeRegion } from './phoneAssessment';
+import { openAssessmentId, savedIntakeRegion } from './phoneAssessment';
 import { MyCareThread } from './MyCareThread';
 
 /** What is sent to the server to ask for a doctor. Fixed English text, so the doctor can read it and no typed words are involved. */
@@ -24,10 +24,19 @@ interface Props {
   urgent: boolean;
 }
 
+/** Is this assessment's thread already with the doctor? False also when the server cannot say: sending is then still tried. */
+async function onDoctorList(api: ApiClient, intakeId: string): Promise<boolean> {
+  try {
+    const { status } = await getChat(api, intakeId, { limit: 1 });
+    return status === 'escalated' || status === 'doctor_replied';
+  } catch { return false; }
+}
+
 /**
  * Connect to a doctor. Rescue 1122 is always there and needs no server. After a danger sign the patient can send the assessment to the
- * doctor's list: the server raises the conversation from its OWN gate on the saved answers. No AI text and no advice is ever shown here
- * (MyCareThread shows the patient's messages and the doctor's APPROVED replies only).
+ * doctor's list: the server raises the conversation from its OWN gate on the saved answers. An uploaded red flag is already raised, in
+ * every region, so that is checked first: it needs no message, and messages are refused where typed text is not switched on. No AI text
+ * and no advice is ever shown here (MyCareThread shows the patient's messages and the doctor's APPROVED replies only).
  */
 export function ConnectDoctor({ api, intakeId, urgent }: Props) {
   const t = useT();
@@ -40,13 +49,20 @@ export function ConnectDoctor({ api, intakeId, urgent }: Props) {
     if (!api || !intakeId || state !== 'idle') return;
     setState('sending');
     setProblem(null);
+    const listed = () => { setState('sent'); setVersion((v) => v + 1); };
+    // `intakeId` is the latest assessment the server confirmed. If a different one is open here, that one has not arrived, and
+    // neither sending nor reporting the older one may be shown as these answers reaching a doctor.
+    const open = await openAssessmentId();
+    if (open && open !== intakeId) { setState('idle'); setProblem('connectDoctor.notUploaded'); return; }
+    if (await onDoctorList(api, intakeId)) { listed(); return; }
     try {
       const reply = await sendChat(api, intakeId, ASK_DOCTOR_MESSAGE, 'en', await savedIntakeRegion(intakeId));
       if (!reply.escalated) { setState('idle'); setProblem('connectDoctor.notListed'); return; }
-      setState('sent');
-      setVersion((v) => v + 1);
+      listed();
     } catch (e) {
       const error = careError(e);
+      // an upload that arrived while we were asking may have raised it
+      if (error.kind === 'region' && await onDoctorList(api, intakeId)) { listed(); return; }
       setState('idle');
       setProblem(error.kind === 'region' ? 'connectDoctor.areaNotAvailable' : careErrorKey(error));
     }

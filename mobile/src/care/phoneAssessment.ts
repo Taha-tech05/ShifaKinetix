@@ -12,3 +12,8 @@ export async function savedIntakeRegion(intakeId: string): Promise<string | unde
     return region && bankFor(region) ? region : undefined;
   } catch { return undefined; }
 }
+
+/** The assessment that is open on this phone now, or null when none is open or the phone cannot tell. */
+export async function openAssessmentId(): Promise<string | null> {
+  try { return (await (await import('../gate/safetySession')).openSafetySession()).activeId; } catch { return null; }
+}

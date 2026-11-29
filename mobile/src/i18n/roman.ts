@@ -568,6 +568,7 @@ export const roman: Translations = {
     sent: 'Bhej diya gaya. Ab doctor aap ke jawabat dekh sakta hai. Agar aap ko abhi madad chahiye to jawab ka intezar na karein.',
     notListed: 'Aap ka paighaam mehfooz ho gaya, lekin doctor ki fori fehrist mein shamil nahi hua. Baraye meherbani doctor se milein.',
     areaNotAvailable: 'Jism ke is hisse ke liye doctor ki fehrist mein bhejna abhi dastiyab nahi. Baraye meherbani doctor se milein.',
+    notUploaded: 'Ye jawabat abhi server tak nahi pohanche, is liye doctor inhein nahi dekh sakta. Baraye meherbani abhi doctor se milein. Emergency mein 1122 par call karein.',
   },
   regionReview: { notice: 'Musawwada, doctor ke jaaize ka muntazir' },
   regionUnavailable: {

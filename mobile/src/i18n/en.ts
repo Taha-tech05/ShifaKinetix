@@ -566,6 +566,7 @@ export const en = {
     sent: 'Sent. A doctor can now see your answers. Do not wait for a reply if you need help now.',
     notListed: "Your message was saved, but it was not added to the doctor's urgent list. Please see a doctor.",
     areaNotAvailable: "Sending to the doctor's list is not available for this body area yet. Please see a doctor.",
+    notUploaded: 'These answers have not reached the server yet, so a doctor cannot see them. Please see a doctor now. In an emergency call 1122.',
   },
   regionReview: { notice: 'Draft, awaiting clinician review' },
   regionUnavailable: {

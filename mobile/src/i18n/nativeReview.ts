@@ -9,6 +9,7 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'connectDoctor.sent',
   'connectDoctor.notListed',
   'connectDoctor.areaNotAvailable',
+  'connectDoctor.notUploaded',
   'fork.region',
   'triage.soonBody',
   'body.tapHint',
