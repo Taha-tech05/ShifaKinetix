@@ -25,6 +25,8 @@ import lumbarQuestions from '../../../shared/questions_lumbar.json';
 import neckQuestions from '../../../shared/questions_neck.json';
 import wristQuestions from '../../../shared/questions_wrist.json';
 import questionBank from '../../../shared/questions_shoulder.json';
+import universalQuestions from '../../../shared/questions_universal.json';
+import universalRules from '../../../shared/gate_rules_universal.json';
 
 export type Verdict = 'RED_FLAG' | 'SAFE' | 'CLARIFY';
 /** Care level. RED_FLAG is EMERGENCY or URGENT, SAFE is SOON or ROUTINE, CLARIFY has no level yet. */
@@ -106,9 +108,75 @@ export interface Bank {
   rules: Rule[];
   thresholds: { SOON: number; URGENT: number };
 }
-function makeBank(region: string, qFile: { contentVersion: string; questions: unknown }, rFile: { levels: unknown; rules: unknown }): Bank {
-  return { region, contentVersion: qFile.contentVersion, questions: qFile.questions as Question[],
-    rules: rFile.rules as Rule[], thresholds: rFile.levels as { SOON: number; URGENT: number } };
+/** A region may override only these text fields of an included universal question or rule. Every safety field comes from the shared block alone. */
+const UNIVERSAL_QUESTION_TEXT = ['wording', 'clarification', 'source', 'sourceSection', 'adaptation', 'label'];
+const UNIVERSAL_RULE_TEXT = ['description', 'source', 'label'];
+
+/** A bank asks for the shared universal block in a way the contract does not allow. The bank fails to load (fail closed). */
+export class UniversalBlockError extends Error {}
+
+type QuestionsDoc = { contentVersion: string; questions: unknown; includes?: unknown; universalText?: unknown };
+type RulesDoc = { levels: unknown; rules: unknown; universalRuleText?: unknown };
+const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+const onlyKeysIn = (o: Record<string, unknown>, allowed: string[]) => Object.keys(o).every((k) => allowed.includes(k));
+
+/**
+ * The questions and rules of a bank with the shared universal block merged in front of the bank's own (docs/gate-contract.md).
+ * `"includes": ["universal"]` takes every universal question; `"universal:breathing"` (ids after a colon, comma separated) takes only those.
+ * Must behave exactly like merge_universal in server/app/gate.py: shared/universal_merge_cases.json is checked by both.
+ */
+export function mergeUniversal(region: string, qDoc: QuestionsDoc, rDoc: RulesDoc, uQ: { questions: unknown }, uR: { rules: unknown }): { questions: Question[]; rules: Rule[] } {
+  const own = qDoc.questions as Question[];
+  const ownRules = rDoc.rules as Rule[];
+  if (qDoc.includes === undefined || qDoc.includes === null) return { questions: own, rules: ownRules };
+  const includes = qDoc.includes;
+  if (!Array.isArray(includes) || includes.length === 0 || !includes.every((i) => typeof i === 'string')) {
+    throw new UniversalBlockError(`${region}: includes must be a non-empty list of strings`);
+  }
+  const sharedQuestions = uQ.questions as Question[];
+  const shared = sharedQuestions.map((q) => q.questionId);
+  const wanted = new Set<string>();
+  for (const item of includes as string[]) {
+    const at = item.indexOf(':');
+    const name = at < 0 ? item : item.slice(0, at);
+    const ids = at < 0 ? '' : item.slice(at + 1);
+    if (name !== 'universal') throw new UniversalBlockError(`${region}: unknown include ${item}`);
+    const chosen = ids ? ids.split(',').filter((i) => i) : shared;
+    for (const id of chosen) {
+      if (!shared.includes(id)) throw new UniversalBlockError(`${region}: ${item} names a question the universal block does not have`);
+      wanted.add(id);
+    }
+  }
+  const text = qDoc.universalText ?? {};
+  const ruleText = rDoc.universalRuleText ?? {};
+  if (!isObject(text) || !isObject(ruleText)) throw new UniversalBlockError(`${region}: universalText and universalRuleText must be objects`);
+  for (const [id, fields] of Object.entries(text)) {
+    if (!wanted.has(id) || !isObject(fields) || !onlyKeysIn(fields, UNIVERSAL_QUESTION_TEXT)) {
+      throw new UniversalBlockError(`${region}: universalText for ${id} may only set ${UNIVERSAL_QUESTION_TEXT.join(', ')}`);
+    }
+  }
+  if (own.some((q) => wanted.has(q.questionId))) throw new UniversalBlockError(`${region}: a universal question is also listed in the bank`);
+  const mergedQuestions = sharedQuestions.filter((q) => wanted.has(q.questionId)).map((q) => ({ ...q, ...((text as Record<string, object>)[q.questionId] ?? {}) }) as Question);
+  const mergedRules: Rule[] = [];
+  for (const rule of uR.rules as Rule[]) {
+    if (rule.all.every((c) => wanted.has(c.questionId))) {
+      const fields = (ruleText as Record<string, unknown>)[rule.ruleId] ?? {};
+      if (!isObject(fields) || !onlyKeysIn(fields, UNIVERSAL_RULE_TEXT)) {
+        throw new UniversalBlockError(`${region}: universalRuleText for ${rule.ruleId} may only set ${UNIVERSAL_RULE_TEXT.join(', ')}`);
+      }
+      mergedRules.push({ ...rule, ...fields } as Rule);
+    }
+  }
+  const mergedIds = new Set(mergedRules.map((r) => r.ruleId));
+  if (Object.keys(ruleText).some((id) => !mergedIds.has(id))) throw new UniversalBlockError(`${region}: universalRuleText names a rule that is not included`);
+  if (ownRules.some((r) => mergedIds.has(r.ruleId))) throw new UniversalBlockError(`${region}: a universal rule is also listed in the bank`);
+  return { questions: [...mergedQuestions, ...own], rules: [...mergedRules, ...ownRules] };
+}
+
+function makeBank(region: string, qFile: QuestionsDoc, rFile: RulesDoc): Bank {
+  const merged = mergeUniversal(region, qFile, rFile, universalQuestions, universalRules);
+  return { region, contentVersion: qFile.contentVersion, questions: merged.questions,
+    rules: merged.rules, thresholds: rFile.levels as { SOON: number; URGENT: number } };
 }
 export const SHOULDER: Bank = makeBank('shoulder', questionBank, gateRules);
 /** Regions with a safety bank. A region missing here has no guided assessment yet. */

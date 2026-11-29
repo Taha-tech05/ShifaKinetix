@@ -39,11 +39,73 @@ class Bank:
 _FILES = {"shoulder": ("questions_shoulder.json", "gate_rules.json")}
 
 
+#: A region may override only these text fields of an included universal question or rule. Every safety field (type, tier, required,
+#: dangerAnswers, options, askWhen and so on) and every rule condition, level and point value comes from the shared block alone.
+UNIVERSAL_QUESTION_TEXT = ("wording", "clarification", "source", "sourceSection", "adaptation", "label")
+UNIVERSAL_RULE_TEXT = ("description", "source", "label")
+
+
+class UniversalBlockError(ValueError):
+    """A bank asks for the shared universal block in a way the contract does not allow. The bank fails to load (fail closed)."""
+
+
+def merge_universal(region: str, questions_doc: dict[str, Any], rules_doc: dict[str, Any],
+                    universal_questions: dict[str, Any], universal_rules: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """The questions and rules of a bank, with the shared universal block merged in front of the bank's own (docs/gate-contract.md).
+
+    `"includes": ["universal"]` takes every universal question; `"universal:breathing"` (ids after a colon, comma separated) takes
+    only those. The universal questions and their rules come first, in the shared file's order, so a bank that adopts the block asks
+    and fires in the order it did before. A bank without `includes` is returned unchanged. Anything unclear raises UniversalBlockError.
+    """
+    includes = questions_doc.get("includes")
+    if includes is None:
+        return questions_doc["questions"], rules_doc["rules"]
+    if not isinstance(includes, list) or not includes or not all(isinstance(i, str) for i in includes):
+        raise UniversalBlockError(f"{region}: includes must be a non-empty list of strings")
+    shared = {q["questionId"]: q for q in universal_questions["questions"]}
+    wanted: set[str] = set()
+    for item in includes:
+        name, _, ids = item.partition(":")
+        if name != "universal":
+            raise UniversalBlockError(f"{region}: unknown include {item!r}")
+        chosen = [i for i in ids.split(",") if i] if ids else list(shared)
+        for question_id in chosen:
+            if question_id not in shared:
+                raise UniversalBlockError(f"{region}: {item!r} names a question the universal block does not have")
+        wanted.update(chosen)
+    text = questions_doc.get("universalText", {})
+    rule_text = rules_doc.get("universalRuleText", {})
+    if not isinstance(text, dict) or not isinstance(rule_text, dict):
+        raise UniversalBlockError(f"{region}: universalText and universalRuleText must be objects")
+    for question_id, fields in text.items():
+        if question_id not in wanted or not isinstance(fields, dict) or not set(fields) <= set(UNIVERSAL_QUESTION_TEXT):
+            raise UniversalBlockError(f"{region}: universalText for {question_id!r} may only set {UNIVERSAL_QUESTION_TEXT}")
+    own_ids = {q["questionId"] for q in questions_doc["questions"]}
+    if own_ids & wanted:
+        raise UniversalBlockError(f"{region}: a universal question is also listed in the bank: {sorted(own_ids & wanted)}")
+    merged_questions = [{**q, **text.get(q["questionId"], {})} for q in universal_questions["questions"] if q["questionId"] in wanted]
+    merged_rules = []
+    for rule in universal_rules["rules"]:
+        if all(clause["questionId"] in wanted for clause in rule["all"]):
+            fields = rule_text.get(rule["ruleId"], {})
+            if not isinstance(fields, dict) or not set(fields) <= set(UNIVERSAL_RULE_TEXT):
+                raise UniversalBlockError(f"{region}: universalRuleText for {rule['ruleId']!r} may only set {UNIVERSAL_RULE_TEXT}")
+            merged_rules.append({**rule, **fields})
+    if set(rule_text) - {r["ruleId"] for r in merged_rules}:
+        raise UniversalBlockError(f"{region}: universalRuleText names a rule that is not included")
+    if {r["ruleId"] for r in merged_rules} & {r["ruleId"] for r in rules_doc["rules"]}:
+        raise UniversalBlockError(f"{region}: a universal rule is also listed in the bank")
+    return merged_questions + questions_doc["questions"], merged_rules + rules_doc["rules"]
+
+
 def load_bank(region: str) -> Bank:
     q_file, r_file = _FILES.get(region, (f"questions_{region}.json", f"gate_rules_{region}.json"))
     questions, rules = _load(q_file), _load(r_file)
-    return Bank(region, questions["contentVersion"], questions["questions"], rules["rules"], rules["levels"],
-                {q["questionId"]: q for q in questions["questions"]})
+    if questions.get("includes") is not None:
+        merged_q, merged_r = merge_universal(region, questions, rules, _load("questions_universal.json"), _load("gate_rules_universal.json"))
+    else:
+        merged_q, merged_r = questions["questions"], rules["rules"]
+    return Bank(region, questions["contentVersion"], merged_q, merged_r, rules["levels"], {q["questionId"]: q for q in merged_q})
 
 
 SHOULDER = load_bank("shoulder")

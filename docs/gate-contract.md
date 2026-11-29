@@ -331,3 +331,17 @@ Existing old-version outbox records are preserved, but the current client sync
 stops at them rather than sending or silently deleting them. Explicit migration
 or version-aware sync is still required with C. No automatic migration is claimed.
 The shared version change requires A/C review before merge.
+
+## The shared universal block (S6)
+
+`shared/questions_universal.json` and `shared/gate_rules_universal.json` hold the universal danger questions (`chest`, `breathing`) and their
+emergency rules (`E_chest`, `E_breathing`) once. A bank takes them with `"includes": ["universal"]` in its question file, or
+`"includes": ["universal:breathing"]` for chosen ids. Both evaluators merge the block when the bank loads:
+
+- The universal questions and rules come first, in the shared file's order, then the bank's own. Evaluation order, outputs and care levels are unchanged.
+- A bank may override text only: `universalText` (`wording`, `clarification`, `source`, `sourceSection`, `adaptation`, `label`) and, in its rule file,
+  `universalRuleText` (`description`, `source`, `label`). Type, tier, required, danger answers, rule conditions, levels and points cannot be overridden.
+- An unknown include, an unknown id, a forbidden override, or a question or rule listed both in the block and in the bank makes the bank fail to load (fail closed).
+- `shared/universal_merge_cases.json` is tested by both `server/tests/test_universal_block.py` and `mobile/__tests__/universalBlock.test.ts`.
+
+No bank includes the block yet. Each region moves onto it in its own change (Z7), with its content version bumped.
