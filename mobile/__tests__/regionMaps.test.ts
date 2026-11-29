@@ -14,6 +14,7 @@ import { anchorFor, approximatePointFor, subRegionFromPoint } from '../src/regio
 import type { BodySex } from '../src/regions/types';
 import { presetForBody, regionCameraPreset } from '../src/components/body3d/cameraRig';
 import shoulderGrid from './fixtures/shoulderPick.json';
+import { hasPack, loadMeshes } from './support/clearance';
 
 const ROOT = path.join(__dirname, '..', '..');
 const MOBILE = path.join(__dirname, '..');
@@ -267,6 +268,63 @@ describe('the knee, ankle and lower-back content lines up with the maps', () => 
   });
 });
 
+describe('every muscle the narrowing files name can be found on the body', () => {
+  it('each structure id of every shared/narrowing_<region>.json muscle (both sides) is in a region map', () => {
+    const inAnyMap = new Set(REGION_KEYS.flatMap((key) => Object.keys(mapOf(key).structures)));
+    const missing: string[] = [];
+    let checked = 0;
+    for (const key of REGION_KEYS.filter((k) => k !== 'shoulder')) {
+      const muscles: { structureIds: { right: string[]; left: string[] } }[] = readJson(path.join(ROOT, 'shared', `narrowing_${key}.json`)).muscles;
+      for (const m of muscles) {
+        for (const id of [...m.structureIds.right, ...m.structureIds.left]) {
+          checked++;
+          if (!inAnyMap.has(id)) missing.push(`${key}: ${id}`);
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+    expect(missing).toEqual([]);
+  });
+
+  it('no structure id keeps a model group suffix, which would hide its left or right side', () => {
+    for (const key of REGION_KEYS) expect(Object.keys(mapOf(key).structures).filter((id) => /_grp\d/.test(id))).toEqual([]);
+  });
+});
+
+describe('the abdomen sits on the abdominal muscles', () => {
+  const meshes = hasPack ? loadMeshes() : [];
+
+  it('its centre is within the height of the rectus abdominis (meshes the pack mislabels must not move it)', () => {
+    const ys = meshes.filter((m) => /^rectus_abdominis/i.test(m.name)).flatMap((m) => Array.from(m.pts).filter((_, i) => i % 3 === 1));
+    expect(ys.length).toBeGreaterThan(0);
+    const y = geometryOf('abdomen').anchor.male.y;
+    expect(y).toBeGreaterThan(ys.reduce((a, b) => Math.min(a, b)));
+    expect(y).toBeLessThan(ys.reduce((a, b) => Math.max(a, b)));
+  });
+
+  it('holds no eye muscle and no forearm ligament', () => {
+    expect(Object.keys(mapOf('abdomen').structures).filter((id) => /superior_oblique|inferior_oblique|oblique_cord/.test(id))).toEqual([]);
+  });
+
+  it('most taps on the front surface of the abdominal muscles resolve to the abdomen, not the lower back (male pack)', () => {
+    // the frontmost model point in each 2 cm cell of the front of the trunk: what a finger can touch
+    const front = new Map<string, { x: number; y: number; z: number; name: string }>();
+    for (const m of meshes) {
+      for (let i = 0; i < m.pts.length; i += 3) {
+        const [x, y, z] = [m.pts[i], m.pts[i + 1], m.pts[i + 2]];
+        if (y < 0.7 || y > 1.5 || Math.abs(x) > 0.17) continue;
+        const cell = `${Math.round(x / 0.02)},${Math.round(y / 0.02)}`;
+        const best = front.get(cell);
+        if (!best || z > best.z) front.set(cell, { x, y, z, name: m.name });
+      }
+    }
+    const taps = [...front.values()].filter((p) => /^(rectus_abdominis|external_abdominal_oblique|linea_alba)/i.test(p.name));
+    expect(taps.length).toBeGreaterThan(100);
+    const hits = taps.filter((p) => subRegionFromPoint(p, 'male', REGION_KEYS)?.regionId === 'abdomen').length; // every region competes, as in the app
+    expect(hits / taps.length).toBeGreaterThan(0.7); // 13% with the radius at 0.3
+  });
+});
+
 describe('the build is reproducible', () => {
   it('node scripts/build-region-maps.mjs --check finds no difference (files on disk equal what the script writes)', () => {
     execFileSync(process.execPath, ['scripts/build-region-maps.mjs', '--check'], { cwd: MOBILE, stdio: 'pipe' });
@@ -300,4 +358,4 @@ describe('no hard-coded shoulder in generic screens', () => {
 
 const SHOULDER_MAP_SHA = 'ffda2212b83fff040201f29baee422769c811094bb81ffdb2d4373d1058b5f37';
 /** Meshes (of 1610) that no region map holds: face and eye parts, hand and finger muscles, most of the upper back and upper arm. See docs/region-maps-report.md. */
-const MESHES_WITHOUT_A_REGION = 443;
+const MESHES_WITHOUT_A_REGION = 378;

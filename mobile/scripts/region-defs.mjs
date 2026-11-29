@@ -201,8 +201,10 @@ export const REGION_DEFS = {
   elbow: {
     sided: true,
     packRegions: ['elbow'],
-    extra: /^(biceps brachii|brachialis|triceps brachii|brachioradialis|pronator teres|anconeus|humerus$|radius$|ulna$|supinator|flexor carpi|extensor carpi radialis)/,
+    extra: /^(biceps brachii|brachialis|triceps brachii|brachioradialis|pronator teres|anconeus|humerus$|radius$|ulna$|supinator|flexor carpi|extensor carpi radialis|(humeral|ulnar) head of (flexor|extensor) carpi ulnaris|palmaris longus)/,
     rules: [
+      ['extensor-carpi-ulnaris', /head of extensor carpi ulnaris/, ['outer']],
+      ['palmaris-longus', /palmaris longus/, ['inner']],
       ['front-flexors', /biceps brachii|brachialis|pronator teres/, ['front']],
       ['triceps', /triceps brachii|anconeus/, ['back']],
       ['outer-forearm', /brachioradialis|extensor carpi radialis|supinator|radial collateral|annular/, ['outer']],
@@ -219,10 +221,11 @@ export const REGION_DEFS = {
   neck: {
     sided: false,
     packRegions: ['neck_cervical'],
-    extra: /^(sternocleidomastoid|scalene|longus colli|longus capitis|splenius|semispinalis (capitis|cervicis)|levator scapulae|rectus capitis|obliquus capitis|digastric|sternohyoid|sternothyroid|thyrohyoid|omohyoid)/,
+    extra: /^(sternocleidomastoid|scalen|longissimus capitis|longus colli|longus capitis|splenius|semispinalis (capitis|cervicis)|levator scapulae|rectus capitis|obliquus capitis|digastric|sternohyoid|sternothyroid|thyrohyoid|omohyoid)/,
     rules: [
       ['scm', /sternocleidomastoid/, ['front', '@side']],
-      ['scalenes', /scalene/, ['@side']],
+      ['scalenes', /scalen/, ['@side']],
+      ['longissimus-capitis', /longissimus capitis/, ['back', '@side']],
       ['prevertebral', /longus colli|longus capitis|hyoid|thyrohyoid|sternothyroid|digastric/, ['front']],
       ['posterior-neck', /splenius|semispinalis|rectus capitis|obliquus capitis|levator scapulae/, ['back', '@side']],
       ['thyroid-cartilage', /thyroid cartilage/, ['front']],
@@ -235,13 +238,20 @@ export const REGION_DEFS = {
   wrist: {
     sided: true,
     packRegions: [],
-    extra: /^(scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|flexor retinaculum|extensor retinaculum|palmar radiocarpal|dorsal radiocarpal|radiocarpal|ulnocarpal|radial collateral ligament of wrist|ulnar collateral ligament of wrist|carpal|intercarpal|pisohamate|pisometacarpal|palmar carpometacarpal|dorsal carpometacarpal)/,
+    extra: /^(abductor pollicis brevis|opponens pollicis|(flexor|opponens) digiti minimi of hand|(dorsal|palmar) interossei muscles of hand|lumbricals muscles of hand|palmaris longus|(humeral|ulnar) head of (flexor|extensor) carpi ulnaris|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|flexor retinaculum|extensor retinaculum|palmar radiocarpal|dorsal radiocarpal|radiocarpal|ulnocarpal|radial collateral ligament of wrist|ulnar collateral ligament of wrist|carpal|intercarpal|pisohamate|pisometacarpal|palmar carpometacarpal|dorsal carpometacarpal)/,
     rules: [
       ['carpal-bones', /scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate/, ['front', 'back']],
       ['palmar', /palmar|flexor retinaculum|pisohamate|pisometacarpal/, ['front']],
       ['dorsal', /dorsal|extensor retinaculum/, ['back']],
       ['radial-side', /radial collateral/, ['outer']],
       ['ulnar-side', /ulnar collateral|ulnocarpal/, ['inner']],
+      // muscle placements follow the subRegion of each muscle in shared/narrowing_wrist.json
+      ['thumb-side-muscles', /abductor pollicis brevis|opponens pollicis/, ['outer']],
+      ['little-finger-muscles', /(flexor|opponens) digiti minimi of hand/, ['inner']],
+      ['interossei', /interossei muscles of hand/, ['front', 'back']],
+      ['palm-muscles', /lumbricals muscles of hand|palmaris longus/, ['front']],
+      ['flexor-carpi-ulnaris', /head of flexor carpi ulnaris/, ['inner']],
+      ['extensor-carpi-ulnaris', /head of extensor carpi ulnaris/, ['inner']],
     ],
     subRegionIds: ['front', 'back', 'inner', 'outer', 'top', 'bottom'],
     anchor: A(/^radius$/, 0.5, 0.0, 0.5, [0, 0.02, 0], { layer: 'bone' }),
@@ -250,12 +260,14 @@ export const REGION_DEFS = {
   chest: {
     sided: false,
     packRegions: ['chest_ribcage'],
-    extra: /^(pectoralis|serratus anterior|intercostal|sternum|thoracic vertebra|t[1-9]$|t1[0-2]$)/,
+    extra: /^(subclavius|diaphragm|pectoralis|serratus anterior|intercostal|sternum|thoracic vertebra|t[1-9]$|t1[0-2]$)/,
     rules: [
       ['sternum', /^sternum|costal cartilage|sternocostal|xiphoid/, ['front']],
       ['ribs', /(?:^| |$)rib(?:^| |$)|costotransverse|radiate ligament|intra articular ligament of head of rib|^rib|costal/, ['front', 'back', '@side']],
       ['manubrium', /manubrium/, ['front']],
       ['pectorals', /pectoralis/, ['front', '@side']],
+      ['subclavius', /subclavius/, ['front', '@side']],
+      ['diaphragm', /^diaphragm/, ['bottom']],
       ['intercostals', /intercostal/, ['front', '@side']],
       ['serratus', /serratus anterior/, ['@side']],
       ['thoracic-vertebrae', /^(t[1-9]|t1[0-2])$|^t( generated.*)?$|^t[1-9] generated|thoracic vertebra/, ['back']],
@@ -268,6 +280,8 @@ export const REGION_DEFS = {
     sided: false,
     packRegions: ['core_abdomen'],
     extra: /^(rectus abdominis|external oblique|internal oblique|transversus abdominis|linea alba|inguinal)/,
+    // the pack tags some meshes "core_abdomen" that are not there: eye muscles (head height) and the forearm's oblique cord (on the arm)
+    exclude: /(superior|inferior) oblique|oblique cord/,
     rules: [
       ['rectus', /rectus abdominis|linea alba/, ['front']],
       ['obliques', /oblique|transversus abdominis/, ['front', '@side']],
@@ -275,7 +289,8 @@ export const REGION_DEFS = {
     ],
     subRegionIds: ['front', 'back', 'left', 'right', 'top', 'bottom'],
     anchor: A(null, 0.5, 0.5, 0.5, [0, 0, 0], { pack: 'core_abdomen' }),
-    radius: 0.3, boxes: generic(0.07, 0.07, true), camera: { offset: [0, 0.1, 1.5], zoom: 1, fov: 45 },
+    // 0.4, not 0.3: with the lower back's 0.45, a smaller radius gives most taps on the front of the belly to the lower back (software policy / to confirm)
+    radius: 0.4, boxes: generic(0.07, 0.07, true), camera: { offset: [0, 0.1, 1.5], zoom: 1, fov: 45 },
   },
   calf: {
     sided: true,
@@ -299,8 +314,11 @@ export const REGION_DEFS = {
   forearm: {
     sided: true,
     packRegions: ['forearm_wrist'],
-    exclude: /abductor pollicis brevis|ligament|capsule|retinaculum|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|carp/,
+    extra: /^(extensor digiti minimi$|extensor indicis|palmaris longus)/,
+    // "carp" drops the carpal bones and their joints; "carpi" (the wrist flexor and extensor muscles of the forearm) stays
+    exclude: /abductor pollicis brevis|ligament|capsule|retinaculum|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|carp(?!i (ulnaris|radialis))/,
     rules: [
+      ['ulnar-side-muscles', /head of (flexor|extensor) carpi ulnaris/, ['inner']],
       ['flexors', /flexor|pronator|palmaris/, ['front']],
       ['extensors', /extensor|supinator|anconeus|abductor pollicis longus/, ['back']],
       ['brachioradialis', /brachioradialis/, ['outer']],
@@ -316,6 +334,8 @@ export const REGION_DEFS = {
   head: {
     sided: false,
     packRegions: ['head_face_jaw'],
+    // face muscles the packs list as "unmapped"
+    extra: /^(frontalis|corrugator supercilii|(orbital|palpebral) part of orbicularis oculi)/,
     rules: [
       ['jaw', /mandible|temporomandibular|masseter|temporalis|pterygoid/, ['@side', 'bottom']],
       ['frontal', /frontal bone|frontalis|procerus|orbicularis oculi|corrugator/, ['front', 'top']],

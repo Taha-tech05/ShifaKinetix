@@ -105,8 +105,7 @@
      "intervertebral_disc_l3_l4",
      "intervertebral_disc_l4_l5",
      "intervertebral_disc_l5_s1",
-     "intervertebral_symphysis_lumbar_vertebrae001_grp1",
-     "intervertebral_symphysis_lumbar_vertebrae002_grp1",
+     "intervertebral_symphysis_lumbar_vertebrae",
      "l1",
      "l2",
      "l4",
@@ -802,9 +801,9 @@
    "source": "name rule lumbar-discs: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
-  "intervertebral_symphysis_lumbar_vertebrae001_grp1": {
-   "label": "Intervertebral Symphysis Lumbar Vertebrae001 Grp1",
-   "name": "Intervertebral Symphysis Lumbar Vertebrae001 Grp1",
+  "intervertebral_symphysis_lumbar_vertebrae": {
+   "label": "Intervertebral Symphysis Lumbar Vertebrae",
+   "name": "Intervertebral Symphysis Lumbar Vertebrae",
    "side": null,
    "kind": "bone",
    "subRegions": [
@@ -814,23 +813,7 @@
     "vertebrae"
    ],
    "meshNames": [
-    "Intervertebral_symphysis_Lumbar_vertebrae001_grp1013"
-   ],
-   "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "intervertebral_symphysis_lumbar_vertebrae002_grp1": {
-   "label": "Intervertebral Symphysis Lumbar Vertebrae002 Grp1",
-   "name": "Intervertebral Symphysis Lumbar Vertebrae002 Grp1",
-   "side": null,
-   "kind": "bone",
-   "subRegions": [
-    "low_back_centre"
-   ],
-   "rules": [
-    "vertebrae"
-   ],
-   "meshNames": [
+    "Intervertebral_symphysis_Lumbar_vertebrae001_grp1013",
     "Intervertebral_symphysis_Lumbar_vertebrae002_grp1002"
    ],
    "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
