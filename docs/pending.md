@@ -13,15 +13,296 @@ CONTENT_DUE: ____-__-__ (Taha fills in)
 > **Reviews:** no GitHub review is recorded on #75 to #77 or #80 to #86. #85 and #86 were merged on local checks while CI was
 > blocked. #85 edits the gate folder and still needs Zaid AND Saud.
 > Facts below were checked in the repo or on GitHub unless a line says **unverified**. Re-check a line reference before you rely on it: code moves.
-> **Update 2026-11-28: read section 7a first. It lists what is left for Zaid and Saud.** #87 to #91 are merged; Taha's all-regions
-> work is the PR from `feature/taha-t3-region-wiring`;  Team decision: this is a demo with no real patients, so **doctor
-> review is not required to show a region or a feature**; content stays labelled draft. Older text below that says a region waits for
-> the doctor is history.
-> **Update 2026-11-29: then read section 7b.** It has the proposed design for uploading assessments earlier (not agreed yet) and
-> what each person does now.
+> **Start at section 0, the MASTER LIST (2026-11-29).** It holds everything that is left, with an owner for each task, and
+> replaces the older lists. Everything after section 0 is reference and history: some of it is out of date.
+> Team decision (2026-11-28): this is a demo with no real patients, so **doctor review is not required to show a region or a
+> feature**; content stays labelled draft. Older text that says a region waits for the doctor is history.
 > Each task block has a **Status** line. DONE means merged to `develop` unless it says the PR is open. DONE does not mean reviewed, tested on a phone or checked by a doctor.
 
-## 1. Context (read this first)
+## 0. MASTER LIST: everything left (2026-11-29). Work from this section.
+
+Draft, awaiting clinician review. Demo only, not for real patients.
+
+**This section replaces every earlier "what is left" and "what to do now" list** (sections 4, 7, 7a and the order of work in 7b).
+Those sections stay below for detail and history. Where they disagree with this section, this section is right.
+A new piece of work is added **here**, or it is not tracked.
+
+**Checked against:** `develop` at `cdafa72` (after #93, #95 and #96) and GitHub on 2026-11-29. #97 was open.
+
+**What "everything" means.** It was collected from this file, `docs/trace-and-description-plan.md`, `docs/device-test-record.md`,
+`docs/doctor-session.md`, `docs/source-verification.md`, `docs/provisional-until-doctor.md`, `docs/person-a-fyp1-final-tasks.md`,
+`docs/person-a-handoff.md`, `docs/panel-action-register.md`, `docs/review/region-subregion-ids-for-zaid.md`, the phone-test
+lists in the UX findings docs, and review notes on #92 to #97. It was not a line-by-line audit of all code and docs, so something
+unrecorded can still be missing. Some items need people outside the team (0.7): finishing the team's tasks does not finish those.
+
+**Words used.** P0 = needed for a safe, working demo. P1 = needed for "every feature in every region". P2 = after P0 and P1, or
+cut first. **The priorities are a proposal until all three agree them.** "Done" means merged into `develop`, reviewed by a
+different member who read the content, with the named checks run and their result written in the PR.
+
+### 0.1 Where things stand
+
+| Area | State |
+|---|---|
+| 13 regions: pick, red-flag questions, gate, questions, result, upload, doctor report | Wired on `develop`. Automated tests only. **Never checked on a phone** |
+| Muscles on the 3D body | 45 missing ids and the abdomen map are fixed in **#97 (open)**. Two more map errors are open (TA-2) |
+| Guided movements and pain location | Shoulder, knee, ankle, lower back only (safety rule, DEC-1) |
+| Doctor report muscle ranking | Missing for the other nine regions (SA-4) |
+| Chat, check-in, typed-answer matcher, "Send my answers to the doctor" | **Shoulder only** (SA-5, ZD-3, SA-6) |
+| A red flag from the fixed questions reaching the doctor's messages | **Does not happen on upload** (SA-3) |
+| Shared universal block (#93) and shoulder phrases (#95) | Merged. **No bank uses the shared block** |
+| Chest and abdomen | Do **not** ask the general chest-pressure question (ZD-2) |
+| Early upload (section 7b) | Proposed, not agreed, not built |
+| Pain trace and typed description | Plan only, reviewed (0.6) |
+| CI | Jobs do not start (billing: seen on #97). Every check so far is a local run, **not a CI pass** |
+| Reviews | Many merged PRs have no recorded review (TEAM-3) |
+| Device record D1 to D46 | All Pending |
+| Doctor answers, native-speaker review | None recorded (0.7) |
+
+### 0.2 Decisions first (they block work)
+
+Write the answer, the date and who agreed in the last column. **A recommendation is not a decision.**
+
+| ID | Question | Recommendation | Who decides | Blocks | Answer |
+|---|---|---|---|---|---|
+| DEC-1 | Does "nothing shoulder only" include guided movements in all regions? | **No.** Keep movements and pain-after-movement pointing to shoulder, knee, ankle, lower back. Every region still gets questions and muscle results. Changing this breaks a hard rule in `CLAUDE.md` and needs the team and a clinician | all three | SA-5 | |
+| DEC-2 | When are typed features switched on outside the shoulder? | After Zaid checks each region's phrases, one region at a time. A native speaker should check Urdu and Roman Urdu. The other choice (unchecked drafts, demo only) still needs SA-5, ZD-2 and Zaid's agreement | all three | SA-6 | |
+| DEC-3 | Early upload: agree section 7b, including the finalize call, how old intakes are marked, and whether the patient is told that unfinished answers are sent | Agree it, or drop early upload for the demo and keep typed answers developer-only | all three | SA-7, TA-6 | |
+| DEC-4 | Pain trace and typed description: are they in the demo build? As planned they need `__DEV__`, so **a release APK shows neither** | Trace first. Description only if P0 is finished. Anything shown in the demo needs a release switch and its own testing | all three | TA-9, TA-10 | |
+| DEC-5 | A typed danger with no fixed question to open | Keep `shared/formats.md` rule 4: the full escalation, not a softer screen. The contract says this path also needs the doctor's approval | all three (doctor later) | TA-10, SA-8 | |
+| DEC-6 | Phrase matching is word for word and misses other wordings. Change the method? | Decide after ZD-3 measures real wordings | Zaid, Saud | none | |
+| DEC-7 | Offline typed answer: the code saves "Not sure" at once | Keep the rule (`CLAUDE.md`: unmatched is unknown), but make sure the patient can still tap the right answer (TA-5) | all three | TA-5 | |
+| DEC-8 | `DEMO_FREEZE` and `CONTENT_DUE` | Content due before the freeze; leave time after the freeze for phone fixes and a rehearsal. No date is chosen | Taha with the team | planning | |
+
+### 0.3 Order of work
+
+1. **Now, in parallel:** TEAM-1 (decisions) · TA-1 (#97) · TA-3 (first phone pass: safety rows) · SA-1 (reviews) · SA-3 · SA-4 · SA-5 · ZD-1 · ZD-2.
+2. **Next:** TA-2 · TA-4 · ZD-3 · ZD-4 · SA-2 · then SA-6 region by region as ZD-3 finishes each one.
+3. **After DEC-3:** SA-7 (server) · then TA-6 (phone). TA-5 can start now.
+4. **After DEC-4:** TA-9 (trace) · then TA-10 and SA-8 (description).
+5. **Last:** TA-8 and TEAM-4 (release build, full phone record, green checks, rehearsal), then the freeze.
+
+Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **DEC-3 -> SA-7 -> TA-6 -> phone test**.
+
+### 0.4 Taha (phone, 3D, UI)
+
+| ID | P | Task | Waits on |
+|---|---|---|---|
+| TA-1 | P0 | Get #97 reviewed and merged | Zaid |
+| TA-2 | P0 | Fix the hip and forearm map errors | TA-1 |
+| TA-3 | P0 | Phone checks, D1 to D46 | a phone |
+| TA-4 | P1 | Non-shoulder stop notice test and the shoulder list leftovers | none |
+| TA-5 | P1 | Clear feedback when a typed answer cannot be checked | DEC-7 for behaviour |
+| TA-6 | P1 | Phone side of early upload | DEC-3, SA-7 |
+| TA-7 | P1 | Phone side of the server tasks | SA-3, SA-4, SA-6, SA-9 |
+| TA-8 | P0 | Demo build and dates | DEC-8 |
+| TA-9 | P2 | Pain trace | DEC-4, TA-2 |
+| TA-10 | P2 | Typed description, phone side | DEC-4, DEC-5, TEAM-6 |
+| TA-11 | P1 | Correct the privacy wording | none |
+| TA-12 | P2 | Animated leg movements (phase 2) | a phone frame-rate test |
+
+**TA-1. #97: missing muscles and abdomen map.** Branch `feature/taha-missing-structures`.
+- Done on the branch: all 45 missing ids are in a map; the forearm gets its "carpi" muscles; eye muscles and the oblique cord are out of the abdomen; its centre sits on the abdominal muscles; search radius 0.3 -> 0.4 (software policy / to confirm).
+- Left: Zaid checks the muscle placements, the radius, and that phone ranking can change for a tapped area. Merge with a merge commit.
+- Done when: reviewed, merged, and D23 and D39 are run on it (TA-3).
+
+**TA-2. Two more map errors** (confirmed from mesh positions, not fixed by #97).
+- The **forearm** map holds finger-or-toe flexor and extensor meshes (`flexor_digitorum_longus/brevis`, `extensor_digitorum_longus/brevis`) that sit in the **lower leg and foot**.
+- The **hip** map holds `adductor_pollicis_longus`, which sits out **along the arm**.
+- Steps: exclude them in `mobile/scripts/region-defs.mjs` (never edit generated JSON); check whether they belong in another map; check every map for meshes far from its centre; check region centres and tapping before and after.
+- Done when: a test fails if a mesh far outside its region is mapped; `build-region-maps.mjs --check`, `npm test`, typecheck and lint pass; Zaid reviews.
+
+**TA-3. Phone checks** (`docs/device-test-record.md`; an emulator does not count).
+- Setup: release APK from the current `develop` (`docs/demo-apk.md`; re-add the cleartext line if the `android` folder was regenerated); server from the same commit with `SHIFA_LLM=mock` and `SHIFA_DEV_LOGIN=1`, demo cases seeded. Update the record's old "after PR #77" setup note.
+- Record per row: APK commit, phone, Android version, tester, date, answers, what appeared, pass or fail.
+- Passes, in this order: **A safety** D1-D11, D26, D29 · **B offline and resume** D17-D19, D41 · **C movements** D12-D16, D30, D31, D35-D37 · **D regions and 3D** D23-D25, D39, D40 · **E server and roles** D20-D22, D32-D34, D38, D42-D46 · **F language** D27, D28.
+- Also: the extra lists in `docs/movement-ux-findings.md` section 4 and `docs/narrowing-ux-findings.md` section 5; region boxes and camera framing on **both** bodies; abdomen taps (not measured on the female model); #89 (automatic upload, result stays on screen); T7 invite-code sign-up.
+- A failure in A or B, or a patient seeing doctor-only data, is urgent. Add device rows for every feature merged from this list.
+
+**TA-4. Leftovers from Zaid's #92 review.**
+- Add a test of the stop notice (`gate/SafetyStopNotice.tsx`) for a non-shoulder region; the two tests that render it use the shoulder.
+- `gate/SafetyQuestionnaire.tsx` still uses the shoulder list for a loop limit (line 28) and a backup progress count. No bank has more than 2 pre-filled questions against a limit of 21, so no fault is expected; use the region's own bank anyway.
+- Gate folder: **Zaid AND Saud** review.
+
+**TA-5. Feedback when a typed answer cannot be checked** (offline, server unreachable, no server record, error).
+- Today: one generic message, and "Not sure" is saved. `mobile/src` has **no phrase check**, so unsent words are not checked for danger at all.
+- Say why (cannot reach the server, or another failure), without blaming the patient's internet when the server is the problem.
+- Say the words **were not checked for warning signs**; point to the buttons, and to a doctor or 1122 if it feels urgent. Never imply the words are safe.
+- Confirm in the app that the patient can still answer that question with a button after the message. If the screen moves on, fix that or change the message.
+- If the app already knows the server is unavailable, say so before the patient types and turn typing off. Questions, buttons and the phone's gate keep working offline.
+- Done when: tested offline from the start, losing connection mid-question and reconnecting, in en, ur and roman. Zaid approves the wording; Urdu strings are listed in `nativeReview.ts`.
+
+**TA-6. Early upload, phone side** (section 7b). In this order, each its own PR:
+- (a) Store "assessment finished" separately from "upload queue empty". Today an empty queue counts as finished (`uploadAssessment.ts`), so a server CLARIFY on a half-finished assessment could take over the screens (`serverStop.ts`). A server red flag still applies at once. This may be built before SA-7 (tell Saud, and update 7b's order if so).
+- (b) Create the server record after the region is confirmed; offline, carry on and send later.
+- (c) Upload after each saved answer in the background; the phone gate never waits.
+- (d) Send finalize with the agreed count or hash.
+- Keep "the server has a record" (typed matching) apart from "finished case" (case lists, "Sent to the server"). Cover retry, leftover upload and manual sync (`gate/AssessmentSync.tsx`).
+- Also fix known limits: the retry list is lost with the app (memory only), and a server "see a doctor soon" level is not applied over the phone's result.
+- Done when: partial upload, offline, app closed, retry, changed answer and mid-way red flag are tested (mobile, storage, real-server integration). Zaid and Saud review.
+
+**TA-7. Phone side of server work.** SA-3: "Connect to a doctor" works in every region. SA-9: case list and My Care read `GET /intakes` (`server/cases.ts`, `(tabs)/my-care.tsx`). SA-4: the doctor report shows the new muscle list in the server's order (accept any new key **before** the server sends it; the phone rejects unknown keys). SA-6: remove "not available for this area yet" as each region goes live. Login and register errors are English in every language (`authApi.ts`): translate them.
+
+**TA-8. Demo build and dates.** Fill `DEMO_FREEZE` and `CONTENT_DUE`. Build the release APK; write the demo script (accounts, laptop address, seeded cases, offline fallback); rehearse on the real phone; keep a tested APK copy. After the freeze, fixes only.
+
+**TA-9. Pain trace** (`docs/trace-and-description-plan.md` section 6, with the changes in 0.6). PRs: snapping and measurement -> state -> drawing -> screen and accessible list. Local only until the server validates the field. Never changes the gate.
+- Done when: the pass mark agreed before the screen is built is met on both bodies; gate output is unchanged with any trace; 60 fps, TalkBack, 44pt, reduced motion and Urdu are checked on a phone; the release switch follows DEC-4.
+
+**TA-10. Typed description, phone side** (plan sections 7 to 12, with 0.6): local phrase screening with Python parity, consent, local save, the hold, upload that never blocks safety events, doctor view. Zaid and Saud review.
+
+**TA-11. Privacy wording** (plan section 11, from the plan; check each string first). `about.privacy` says answers are not sent, but upload is automatic; `consent.p2` and `consent.p3` promise privacy and withdrawal that were not found; the offline-demo note says nothing is sent. Fix in en, ur and roman; Zaid reviews; native review is recorded only when done.
+
+**TA-12. Animated leg movements.** P2, cut first.
+
+### 0.5a Zaid (safety content, questions, phrases, tests)
+
+| ID | P | Task | Waits on |
+|---|---|---|---|
+| ZD-1 | P0 | Reviews waiting on you | none |
+| ZD-2 | P0 | Chest and abdomen: the general chest-pressure question | Saud approves |
+| ZD-3 | P1 | Check the phrase lists for the 12 other regions | DEC-2 |
+| ZD-4 | P1 | Universal screening comparison and the rest of Z7 | ZD-2 |
+| ZD-5 | P1 | Pain-zone ids and body-area questions | Saud for ids |
+| ZD-6 | P1 | Question banks that are too short or blocked | none |
+| ZD-7 | P1 | Sources and review records | none |
+| ZD-8 | P1 | Urdu and Roman Urdu review | a native speaker |
+| ZD-9 | P2 | Doctor session | the doctor |
+
+**ZD-1. Reviews.** #97 (muscle placements, abdomen radius). T8b boxes with Saud (section 4: #85 edits the gate folder). S7: Z1 and Z3 content by a non-author (where you wrote them, Saud or Taha reviews), and who reviewed the knee change from #21. #89 (merged without a recorded review). TA-2, TA-4 and every gate, storage, phrase or wording PR from this list.
+
+**ZD-2. Chest and abdomen chest-pressure gap** (safety change: **Zaid AND Saud**).
+- Neither bank asks `chest`. The chest draft sends "chest pain" to `sudden_pressure` (sudden pain that has not gone away), so a patient can truthfully answer No; in the abdomen it opens nothing.
+- Proposed: both banks use `"includes": ["universal"]` (the full block), their own `breathing` question and rule removed (a duplicate makes the bank fail to load), content versions bumped. A "Yes" is then an EMERGENCY in these regions too: keep it labelled draft and add it to the doctor list.
+- Then fix the draft phrase mapping so chest phrases open `chest`. This does not switch typed features on and does not catch missed wordings.
+- Done when: gate parity, universal tests, server and mobile tests pass; old queued events with the old version are handled as `docs/gate-contract.md` says; case builders (not the JSON) are updated.
+
+**ZD-3. Phrase lists** (was Z-C and Z-D). The drafts for all 12 regions (`shared/red_flag_phrases_draft_s10.json`, sheet `docs/review/s10-region-phrases.md`) are machine-written and **not loaded**.
+- One region at a time, knee, ankle, lower back first: correct each question's phrases, add real patient-style wordings, tick the sheet, then move them into the live list through the build script.
+- Also check: wrist "hand is numb", elbow and forearm "arm is swollen" against the old tests in `test_all_regions.py`; "I cant feel my legs" for the lower back; abdomen and chest after ZD-2.
+- Measure with sentences written by someone who did not write the lists. Record caught and missed; never call it a real-world catch rate. Zero dangerous errors in the labelled set.
+- The live shoulder list: keep adding missed wordings (#95 fixed "my arm will not move" and "my arm has gone cold").
+- Done per region when: Zaid and Saud ticked, native review recorded or stated as not done, tests added. Then Saud runs SA-6 for it.
+
+**ZD-4. Universal screening ("C10").** The shared block holds only `chest` and `breathing`, and no bank uses it. Other topics (weight loss, cancer history, night symptoms, fever, rapid worsening) are asked by each region's own questions with different wording, grouping and effect, so a keyword search is not proof of coverage. Typed detection is shoulder only. Live phrase counts: chest 51, breathing 46.
+- (a) Table per region: exact wording, when asked, what each answer does, source. (b) Z7: move regions to the shared `chest` and `breathing` one at a time, versions bumped. (c) Making any other topic universal needs one agreed question and level: a clinical decision, not chosen here.
+
+**ZD-5. Pain zones and body areas** (was Z-E and the seven questions in `docs/review/region-subregion-ids-for-zaid.md`). Ankle has no `ankle.spreads`; the shoulder has no "spreads" or "elsewhere" id, so those picks are saved as unknown (a server test requires shoulder ids without a dot). Answer: `knee.ankle_heel` holds no structure; one body area has two ids; the lower back has no left or right; thin zones; zone placement and box sizes; misspelled model names. The shoulder muscle-to-zone section is empty until the doctor fills it. Z6 (zones for the other nine regions) stays **not planned** while DEC-1 is "no".
+
+**ZD-6. Banks.** Structure-type banks are short (abdomen 2, neck and chest 3; 2 answers are needed, so one "Not sure" in the abdomen gives "unclear"): add sourced questions or record that it is accepted. 17 bank strings are blocked by the patient-text filter in chat (listed in `server/tests/test_chat_question_wording.py`): decide each with the doctor or Saud, **before** SA-6 reaches that region, and never by weakening the filter without agreement. `shared/formats.md` still says chat saves a phrase hit as a yes, which is out of date (frozen file: all three agree the fix).
+
+**ZD-7. Sources and records** (`docs/source-verification.md`). Finding 2: a second source named only in the note (10 questions; ask Saud). Findings 5 and 6: severity levels and the "4 steps" number go on the doctor list. Shoulder sources still "TO VERIFY": verify or keep marked. Pain referral zones are empty (no free source): leave empty, never invent. Rerun `scripts/verify_sources.py` and regenerate the review log after any source change. Straight Leg Raise angle and criterion, knee weakness or foot drop, lumbar weight-loss level and the elbow fall level stay "doctor to confirm".
+
+**ZD-8. Native review.** Every Urdu and Roman Urdu string in `nativeReview.ts`, the question banks, region and zone labels, phrase lists and the new TA-5 and TA-11 strings. Record the reviewer and date only if it happened. RTL layout is checked on the phone (TA-3 pass F).
+
+**ZD-9. Doctor session** (`docs/doctor-session.md`, 23 rows). See 0.7. Each answer becomes its own small PR.
+
+### 0.5b Saud (server, ranking, chat, API)
+
+| ID | P | Task | Waits on |
+|---|---|---|---|
+| SA-1 | P0 | Record the missing reviews | none |
+| SA-2 | P0 | Green server checks, PostgreSQL included | none |
+| SA-3 | P0 | A red-flag upload reaches the doctor | D11 only for unfinished records |
+| SA-4 | P1 | Doctor-report muscles for the nine regions | none |
+| SA-5 | P0 before SA-6 | Chat must never ask for a movement that is not allowed | none |
+| SA-6 | P1 | Switch typed features on, region by region | DEC-2, SA-5, ZD-2, ZD-3, ZD-6 |
+| SA-7 | P1 | Early upload, server side | DEC-3 |
+| SA-8 | P2 | Typed description, server side | DEC-4, DEC-5, TEAM-6 |
+| SA-9 | P1 | `GET /intakes` | none |
+| SA-10 | P2 | Smaller server items | none |
+
+**SA-1. Reviews.** #92 (gate-folder and region changes), #93 (**frozen core**: written by Zaid, you merged it, no review is recorded), #95, T8b with Zaid (section 4), the shared-folder and server changes in this list. Read the content; green CI is not a review.
+
+**SA-2. Checks on `develop`.** `pytest -q`, `ruff check .`, the PostgreSQL tests, `check_gate_parity.py`, `check_app_signal_parity.py`, `check_mobile_sync.py` (its tests passed, then it crashed on Windows deleting its temporary database: fix the file lock), `scripts/review_pr8_boundaries.py`.
+
+**SA-3. Red flag to the doctor** (was S-B). A RED_FLAG from sync creates no doctor thread (seen on a temporary server: 0 threads). Today only the shoulder can send, through chat. Raise a thread from the sync path, or add a "please look at my assessment" route with no free text that works in every region. Once per intake, no duplicates on retry, no AI text to the patient. How an **unfinished** record is handled waits for D11. Done when tested for all 13 regions; `docs/server-api.md` and API examples updated.
+
+**SA-4. Doctor-report muscles** (was S-E). The server ranks muscles only from movement results, and nine regions collect none. Rank them from the narrowing question answers, using the same data as the phone. Doctor only; code ranks; unknown adds nothing; the patient report is unchanged. Tell Taha about new keys first (TA-7). Done when every region with a SAFE gate and positive answers returns muscles, a test covers each region, and shoulder output is unchanged.
+
+**SA-5. Chat movement rule** (found by reading `agent.py` `_movements_left` and `chat.py`; **not yet reproduced by a test**). Chat can pick any movement in a region's narrowing file and reply "please try the guided movement shown in the app". Nine regions must never be asked to move, and the other four may only be offered movements allowed in the patient flow (never the lumbar back arch, bridge, side-lying leg lift or a straight leg raise). Enforce it in code, add a test for all 13 regions, and keep the SOON rule.
+
+**SA-6. Switch on typed features** (was S10 and S-D). Only when, for that region: SA-5 merged, ZD-3 done, ZD-6 strings decided, and for chest and abdomen ZD-2. Check the chat agent's wording and ranking for the region, load the phrases, add it to `READY_REGIONS`, test chat, check-in, matcher and escalation. One region per PR. First fix: `/answers/match` and chat create a missing intake as a **shoulder** one (`matcher_api.py:59-60`, `chat_api.py:59-60`) and the match confirm stamps the shoulder content version (`matcher_api.py:126`). Fix the `phrase_detector.py` comment that mentions a TypeScript detector that does not exist.
+
+**SA-7. Early upload, server** (section 7b, after DEC-3): status `IN_PROGRESS`/`COMPLETE` beside the gate output (likely migration 0007); finalize with count or hash; no silent shoulder intake; no read treats `IN_PROGRESS` as safe; a red flag is returned at once; decide how old intakes are marked; expiry only after D11; tests and docs.
+
+**SA-8. Description, server** (plan PR 9, with 0.6): upload route, separate table (no append-only text), validation, consent, re-screening, translation with durable retry, late-hit marker, doctor-report keys after the phone accepts them. Do not copy "create the intake if missing". Hit audit with hash and length is required by formats v3; touching `audit.py` or its triggers is a frozen-core change.
+
+**SA-9. `GET /intakes`** (was S-C): all for a doctor, own for a patient, allow-list roles, paging. Without it the case list and My Care forget assessments after a restart.
+
+**SA-10. Smaller items.** `chat_messages` keeps the patient's words with no deletion path (decide with Zaid and the team). What a physiotherapist may see, and whether an invite code is limited to a number of accounts (doctor and Zaid; until then no access). Keep `docs/server-api.md` and `docs/gate-contract.md` current.
+
+### 0.5c Whole team
+
+| ID | P | Task | Done when |
+|---|---|---|---|
+| TEAM-1 | P0 | Hold one meeting and answer DEC-1 to DEC-8 | the 0.2 table is filled in |
+| TEAM-2 | P0 | GitHub billing, then CI (`mobile`, `offline-storage`, `server`, `server-postgres`, `gate-parity`). Taha is the repository owner | jobs start and are green on `develop`. Until then each PR says its checks were local |
+| TEAM-3 | P0 | Review backlog. No review is recorded in this file for #75 to #77 and #80 to #90; GitHub showed none for #91, #93 to #96; #92 has only Zaid's partial one. Gate, safety, storage and server changes first | each is reviewed by a non-author who read it, or listed as accepted without review. Old acceptance boxes in section 3 are ticked only by a real review |
+| TEAM-4 | P0 | Final check before the freeze: all commands in `CLAUDE.md` section 9 on the final commit, a Docker server build, the TA-3 rows rerun after fixes | results written in one PR with the commit id |
+| TEAM-5 | P1 | Repository and project records: protect `develop` and `main` (panel A07); look at the dependency audit findings without forced upgrades (A11); add real panel feedback to `docs/panel-action-register.md` and close or restate A01 to A11 (the register is old); confirm what the final report still needs (`docs/person-a-handoff.md` said it was not started, as of October) | the register and this file match reality |
+| TEAM-6 | P2 | PR 0 for trace and description (plan section 15): decision table with Zaid's and Saud's approval boxes; `shared/formats.md` version 4 and the mapping file need all three | approved item by item before dependent work merges |
+| TEAM-7 | P1 | Keep docs true: update this section in the PR that finishes a task; update `CLAUDE.md` when a rule or fact changes | no task here is finished without its row marked |
+
+### 0.6 Pain trace and typed description: review of the plan
+
+Source: `docs/trace-and-description-plan.md` (plan only, no code). **Where this list and the plan differ, agree it in PR 0.**
+
+**Keep:** the trace never changes the gate; typed text never answers a red-flag question; a failed check never means "no danger"; unknown stays unknown; the doctor sees the original first and the translation marked unverified.
+
+**Change or add:**
+1. **Snapping rule leaves about half unlabelled.** Evenly sampled surface points, male model, with #97's maps (not finger taps; female and phone not tested): front 51% one label, 35% several, 14% none; back 50% / 25% / 25%. Fix the maps (TA-2) and measure again; at review let the patient choose between the possible **body areas**, "Not sure" kept unresolved (this changes "candidates are doctor-only"); stop unresolved noise filling the 12-stop limit; agree a pass mark before building the screen.
+2. **Map errors** found while checking: TA-2.
+3. **Demo scope:** `__DEV__` flags never appear in a release APK (DEC-4).
+4. **Chest and abdomen:** #93 offers a fix (ZD-2). For any hit that still has no question, keep rule 4 (DEC-5). This does not fix missed phrases.
+5. **The hold:** from the code, every tap saves a new answer event, even with the same value. Record the latest event number when a hit is saved and release only after a later **tap**. Pre-filled answers use the same save path, so a newer event alone is not proof of a tap: reject mappings to pre-filled questions in version 1. Not run; test resume, Back and upload.
+6. **Early upload:** reference section 7b. No new mid-assessment upload before TA-6(a).
+7. **Cut version 1:** no suggested onset, character or aggravating fields (choices undefined) and no `/description/screen` preview route. **Trade-off:** a danger found only in the server's translation then arrives after upload, possibly much later; the team must accept this. Notification and retention stay open.
+8. **Offline wording:** say online checks did not run; keep buttons and urgent-help guidance (as TA-5).
+9. **Old facts in the plan:** #93, #95, #96 are merged; chest and breathing phrases are 51 and 46; "my arm will not move" is now covered; "I cant feel my legs" did not match the shoulder list when tried on #95; #97 addresses the 45 ids and the abdomen.
+10. Plan sections 16 (unverified items) and 17 (15 clinical questions) stay open and travel with each PR.
+
+**Plan PRs and owners here:** PR 0 = TEAM-6; PRs 1-4 = TA-9; PRs 5-8, 10, 11 = TA-10; PR 9 = SA-8; PR 12 = TA-11.
+
+### 0.7 Needs people outside the team
+
+No team member may fill these in. Until it happens, content stays "draft, awaiting clinician review". They do **not** block showing features in the demo, but they do block saying anything is reviewed.
+
+| What | Where the questions are |
+|---|---|
+| Orthopedic doctor: D1 to D11 (D11: tell a doctor about an unfinished red-flag record, and how long to keep it) | section 6; `docs/doctor-session.md` (23 rows) |
+| Doctor: provisional choices to confirm or change | `docs/provisional-until-doctor.md`; `docs/open-points-for-doctor.md` |
+| Doctor: shoulder-tip pain mimic question (not drafted), shoulder muscle-to-zone map | D1; `docs/shoulder-pain-zones-proposal.md` |
+| Doctor: trace and description questions | plan section 17 |
+| Doctor: free text on red-flag questions (off until answered) | D10 |
+| Native Urdu and Roman Urdu speaker | ZD-8 |
+| Retention, deletion and consent withdrawal (project and privacy decision, not only clinical) | plan section 11; SA-10 |
+
+### 0.8 Cut line (proposed; agree in TEAM-1)
+
+| Keep to the end | Cut first, in this order |
+|---|---|
+| All P0: phone safety checks, #97 and map fixes, chest and abdomen fix, red flag to doctor, chat movement rule, reviews, final checks, demo build | 1. TA-12 animated legs · 2. TA-10 and SA-8 typed description · 3. TA-9 trace · 4. SA-7 and TA-6 early upload (typed answers stay developer-only) · 5. SA-6 for regions beyond knee, ankle, lower back |
+
+A cut item stays in this list marked **CUT, with the date and why**, and the demo must say what is not available. Never cut a safety rule to save time.
+
+### 0.9 Where the old ids went
+
+| Old | New | Old | New |
+|---|---|---|---|
+| Z-A, S-A | SA-1 (Zaid's part recorded) | S-B | SA-3, TA-7 |
+| Z-B (#95 merged) | ZD-3 (keep adding wordings), DEC-6 | S-C | SA-9, TA-7 |
+| Z-C, Z-D | ZD-3 | S-D, S10 | SA-5, SA-6 |
+| Z-E | ZD-5 | S-E | SA-4 |
+| Z-F | ZD-6 | S-F, section 7b | DEC-3, SA-7, TA-6 |
+| Z-G, S7, T8b | ZD-1, SA-1, ZD-8 | S-G, S6 (#93 merged), Z7 | ZD-2, ZD-4 |
+| Z-H, Z2 | ZD-9, 0.7 | Z6 | ZD-5 (not planned) |
+| T3, T5, T7 checks | TA-3 | T10 | TA-3, ZD-8 |
+| 45 structures | TA-1, TA-2 | Phase 2 legs | TA-12 |
+| Billing, reviews, dates | TEAM-2, TEAM-3, DEC-8 | #89 open check | TA-3, ZD-1 |
+| Section 7 unchecked weekly items | TA-3, TEAM-2, TEAM-4, ZD-9 | D1 to D10, D11 | 0.7, ZD-9 |
+
+---
+
+## 1. Context (history; section 0 is current)
 
 - **Project.** ShifaKinetix is a musculoskeletal (MSK) triage demo: an Expo/React Native phone app with SQLite and a FastAPI server.
   It is a university FYP demo and not a medical device. Team: Zaid (Person A: safety, questions, content, tests), Saud (Person C:
@@ -428,7 +709,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### S6. The shared universal-questions block in both evaluators
 
-- **Status: PR #93 open** (written by Zaid; frozen core, needs Saud's approval). Both evaluators merge the shared block (`shared/questions_universal.json`, `shared/gate_rules_universal.json`) for a bank that lists `includes`; text-only overrides; anything unclear fails closed. Both merges are tested against `shared/universal_merge_cases.json`. No bank includes the block yet, so no output changes. It no longer waits on the doctor (Z2 package and the provisional D4 flags are in). Next: Z7, one region at a time.
+- **Status: MERGED** (#93, 2026-11-29; merged by Saud, no review recorded). Both evaluators merge the shared block. No bank includes it yet. What is left: section 0, ZD-2, ZD-4 and SA-1.
 
 - **Priority:** CAN SLIP. **Blocked by:** Z1, and Z2 (the doctor sets the flags and levels). **Unblocks:** Z7.
 - **What.** A bank may list `"includes": ["universal"]`; both loaders merge `shared/questions_universal.json` and `shared/gate_rules_universal.json` when the bank loads, so the
@@ -647,7 +928,7 @@ the app before finishing.
 - [ ] Should a doctor be told about the unfinished record? If yes, how and how soon?
 - [ ] How long is an unfinished record kept before it expires? (No number is chosen.)
 
-## 7a. Remaining work (2026-11-28): read this first
+## 7a. Remaining work (2026-11-28): HISTORY, replaced by section 0
 
 Draft, awaiting clinician review. Demo only, not for real patients.
 
@@ -664,7 +945,7 @@ lint and automated tests, including all 13 low-risk flows on the phone code with
 | # | Task | Why / what is blocked | Files to start from |
 |---|---|---|---|
 | Z-A | **ZAID'S REVIEW RECORDED** on #92 (2026-11-29, after merge; the safety-check changes and three related files only, not the whole PR, not on a phone). **Saud's review is still needed.** **Review Taha's PR.** Gate-folder edits need Zaid AND Saud: `gate/SafetyStopNotice.tsx`, `gate/SafetyQuestionnaire.tsx` (wording from the region's own bank; no evaluator or rule change). Also: all regions enabled, `ASSISTANT_ENABLED` true, one new shoulder zone, the demo rule added to `CLAUDE.md` | merge of the PR | the PR description |
-| Z-B | **DONE, PR #95 open.** Everyday wordings added to the live shoulder list (English forms such as "my arm will not move" and "i cannot feel my arm", plus some Roman Urdu and Urdu, machine-written and not native-reviewed). Before this change "my arm has gone numb" was already caught; "my arm will not move" was not. 24 made-up probe sentences: 0 caught before, 24 after, and none of 14 ordinary sentences opened a question. The phrases were added knowing the probes, so this is NOT a real-world catch rate. **Still open (with Saud):** matching is word for word, so other wordings are still missed; decide whether the method changes | typed-danger detection | `shared/red_flag_phrases.json`, `scripts/extend_phrase_lists.py`, `server/tests/test_shoulder_phrases.py` |
+| Z-B | **DONE, #95 merged (2026-11-29).** Everyday wordings added to the live shoulder list (English forms such as "my arm will not move" and "i cannot feel my arm", plus some Roman Urdu and Urdu, machine-written and not native-reviewed). Before this change "my arm has gone numb" was already caught; "my arm will not move" was not. 24 made-up probe sentences: 0 caught before, 24 after, and none of 14 ordinary sentences opened a question. The phrases were added knowing the probes, so this is NOT a real-world catch rate. **Still open (with Saud):** matching is word for word, so other wordings are still missed; decide whether the method changes | typed-danger detection | `shared/red_flag_phrases.json`, `scripts/extend_phrase_lists.py`, `server/tests/test_shoulder_phrases.py` |
 | Z-C | **Phrase lists, knee, ankle and lumbar:** correct Saud's drafts in #91, add real patient-style wordings, get Urdu and Roman Urdu checked by a native speaker | AI chat, check-in, typed-answer matcher and "Send my answers to the doctor" for these regions | #91 |
 | Z-D | **Phrase lists for the other nine regions**, including the chest-pain questions of the chest and abdomen banks | the same, for nine regions | `shared/questions_<region>.json` |
 | Z-E | Pain zone lists: ankle has no `ankle.spreads`, and the shoulder has no "spreads" or "elsewhere" id, so those picks are saved as unknown. Decide the ids with Saud (a server test requires shoulder ids without a dot) | location detail in the doctor report | `shared/pain_zones_{ankle,shoulder}.json`, `server/tests/test_pain_regions.py` |
@@ -750,31 +1031,11 @@ Read in the code on `develop` at `902289f`. No server or phone test suite was ru
 3. **Phone** (Taha), after step 2: split "queue empty" from "finished", then upload from the start, then finalize.
 4. **Check** (all three): a partial upload never gives SAFE; offline, closed-app and retry cases; a red flag partway. Only then discuss typed answers in normal builds. Free text on red-flag questions stays off until the doctor decides (D10).
 
-### What each person does now (in this order)
+### What each person does now
 
-**Zaid**
-1. Get **#95** (shoulder phrases, Z-B; open) reviewed by Saud. It also corrects the Z-B row in 7a: "my arm has gone numb" **is** caught on `develop` (tried 2026-11-29); "my arm will not move" is not.
-2. Get **#93** (S6, frozen core; open) reviewed by Saud.
-3. Record your review of **#92** (Z-A): **DONE 2026-11-29** (a review comment on #92, after merge). Its gate-folder edits also need Saud's review.
-4. With Saud and Taha, agree the design above (step 1). D11 is on the doctor session list (`docs/doctor-session.md`, row 23): **DONE, in PR #95 (open)**; the design is not agreed yet.
-5. Continue the phrase lists (Z-C, Z-D). Also try "my arm has gone cold" (not caught on `develop`; not tried on #95).
+Replaced by **section 0** (DEC-3, SA-7, TA-6 for this design; the rest of each person's work is there too).
 
-**Saud**
-1. Review **#95** and **#93**.
-2. Record your review of **#92** (S-A).
-3. **S-B:** a red-flag upload must be able to reach the doctor. How an unfinished record is handled waits for D11.
-4. With Zaid and Taha, agree the design above, then do step 2. S-C, S-D and S-E follow.
-
-**Taha**
-1. Agree the design above with Saud and Zaid. Do not turn on any mid-flow upload before step 2 is merged and "queue empty" is separate from "finished".
-2. Phone check: device record D1 to D46 (all Pending). This waits for nobody.
-3. Check the 45 structures that are in no region map.
-4. Fill in `DEMO_FREEZE` and `CONTENT_DUE`.
-5. After step 2, do step 3.
-
-**All three:** #93 and #95 also edit this file, so whichever merges later may need a conflict resolved. CI is still reported blocked by billing.
-
-## 7. Weekly checklist and cut line
+## 7. Weekly checklist and cut line (HISTORY: open items and the cut line are now in section 0)
 
 Tick in the PR that does the work. Dates are placeholders (DEMO_FREEZE, CONTENT_DUE).
 
