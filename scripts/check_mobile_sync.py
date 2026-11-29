@@ -18,6 +18,23 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def stop(process):
+    """Stop the disposable server AND anything it started, then wait.
+
+    On Windows a virtual environment's python.exe is a launcher that runs the real interpreter as a child. Ending only the
+    launcher left the server running with the database file open, so deleting the temporary folder failed (WinError 32).
+    """
+    if os.name == "nt" and process.poll() is None:
+        subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], capture_output=True, check=False)
+    else:
+        process.terminate()
+    try:
+        process.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--server-root", type=Path, default=ROOT / "server")
@@ -63,12 +80,7 @@ def main():
                                     "--testMatch", "**/__integration_tests__/mobileSync.test.ts"],
                                    cwd=ROOT / "mobile", env=env)
         finally:
-            process.terminate()
-            try:
-                process.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait()
+            stop(process)
 
 
 if __name__ == "__main__":

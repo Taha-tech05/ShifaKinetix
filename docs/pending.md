@@ -58,8 +58,8 @@ different member who read the content, with the named checks run and their resul
 | Doctor report muscle ranking | Missing for the other nine regions (SA-4) |
 | Chat, check-in, typed-answer matcher, "Send my answers to the doctor" | **Shoulder only** (SA-5, ZD-3, SA-6) |
 | A red flag from the fixed questions reaching the doctor's messages | **Does not happen on upload** (SA-3) |
-| Shared universal block (#93) and shoulder phrases (#95) | Merged. Only the chest and abdomen banks use the shared block (ZD-2, PR #100 open); the others do not yet |
-| Chest and abdomen | **ZD-2, PR #100 open:** both ask the general chest-pressure question. Needs Saud's approval |
+| Shared universal block (#93) and shoulder phrases (#95) | Merged. Only the chest and abdomen banks use the shared block (ZD-2, #100 merged); the others do not yet |
+| Chest and abdomen | **ZD-2 merged (#100):** both ask the general chest-pressure question. Not checked on a phone; no clinician review |
 | Early upload (section 7b) | Proposed, not agreed, not built |
 | Pain trace and typed description | Plan only, reviewed (0.6) |
 | CI | Jobs do not start (billing: seen on #97). Every check so far is a local run, **not a CI pass** |
@@ -182,6 +182,15 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - Keep "the server has a record" (typed matching) apart from "finished case" (case lists, "Sent to the server"). Cover retry, leftover upload and manual sync (`gate/AssessmentSync.tsx`).
 - Also fix known limits: the retry list is lost with the app (memory only), and a server "see a doctor soon" level is not applied over the phone's result.
 - Done when: partial upload, offline, app closed, retry, changed answer and mid-way red flag are tested (mobile, storage, real-server integration). Zaid and Saud review.
+- **Status: (a) only, in PR #105, not reviewed, not on a phone. (b) to (d) not started.**
+  The phone saves "finished" in its own table when an end screen (result, unclear, urgent) opens, also with automatic upload off.
+  A saved safety answer or changed uploaded evidence reopens it; a change of the phone's gate summary alone does not. A server
+  CLARIFY or SAFE counts only for a finished assessment with an empty queue; a server red flag still applies at once. Tests:
+  mobile and real SQLite with the real safety session. The real-server integration suite was run unchanged; it has no
+  half-finished case yet. **For (c):** an assessment saved before this change counts as unfinished until an end screen opens
+  again; leaving a movement review with Back after changing something leaves it unfinished until an end screen opens afresh;
+  "the server has a record" and "finished case" are **not** split yet; `gate/AssessmentSync.tsx` is not changed (no screen in
+  the app renders it, and it does not apply the server result). Needs **Zaid and Saud** review.
 
 **TA-7. Phone side of server work.** SA-3: "Connect to a doctor" works in every region. SA-9: case list and My Care read `GET /intakes` (`server/cases.ts`, `(tabs)/my-care.tsx`). SA-4: the doctor report shows the new muscle list in the server's order (accept any new key **before** the server sends it; the phone rejects unknown keys). SA-6: remove "not available for this area yet" as each region goes live. Login and register errors are English in every language (`authApi.ts`): translate them.
 - **Status: PARTLY, IN #99.** The login and register screens now translate their errors (the developer server screen stays
@@ -215,7 +224,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 | ID | P | Task | Waits on |
 |---|---|---|---|
 | ZD-1 | P0 | Reviews waiting on you (the #97 review is done) | none |
-| ZD-2 | P0 | Chest and abdomen: the general chest-pressure question. **Built, PR #100 open** | Saud approves |
+| ZD-2 | P0 | Chest and abdomen: the general chest-pressure question. **DONE, #100 merged** | none |
 | ZD-3 | P1 | Check the phrase lists for the 12 other regions | DEC-2 |
 | ZD-4 | P1 | Universal screening comparison and the rest of Z7 | ZD-2 |
 | ZD-5 | P1 | Pain-zone ids and body-area questions | Saud for ids |
@@ -227,7 +236,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 **ZD-1. Reviews.** #97 (muscle placements, abdomen radius). T8b boxes with Saud (section 4: #85 edits the gate folder). S7: Z1 and Z3 content by a non-author (where you wrote them, Saud or Taha reviews), and who reviewed the knee change from #21. #89 (merged without a recorded review). TA-2, TA-4 and every gate, storage, phrase or wording PR from this list.
 
 **ZD-2. Chest and abdomen chest-pressure gap** (safety change: **Zaid AND Saud**).
-- **Status: BUILT, PR #100 open, NOT done until Saud approves and it merges** (2026-11-29). `chest-4` and `abdomen-4` take the full shared block; each keeps its own breathing wording and source. Every earlier test case gives the same verdict, level, score and rules (only the order of missing answers changed). Chest draft phrases remapped. Typed features stay off in both regions. Added to the doctor list (row 24). Not checked on a phone. The points below describe the gap as it was.
+- **Status: DONE, #100 merged** (2026-11-29, by Zaid). Saud reviewed it in the team chat and reported no blocking problem; no review is recorded on GitHub. Local checks only, not a CI pass. `chest-4` and `abdomen-4` take the full shared block; each keeps its own breathing wording and source. Every earlier test case gives the same verdict, level, score and rules (only the order of missing answers changed). Chest draft phrases remapped. Typed features stay off in both regions. Added to the doctor list (row 24). Not checked on a phone. The points below describe the gap as it was.
 - Neither bank asks `chest`. The chest draft sends "chest pain" to `sudden_pressure` (sudden pain that has not gone away), so a patient can truthfully answer No; in the abdomen it opens nothing.
 - Proposed: both banks use `"includes": ["universal"]` (the full block), their own `breathing` question and rule removed (a duplicate makes the bank fail to load), content versions bumped. A "Yes" is then an EMERGENCY in these regions too: keep it labelled draft and add it to the doctor list.
 - Then fix the draft phrase mapping so chest phrases open `chest`. This does not switch typed features on and does not catch missed wordings.
@@ -296,6 +305,23 @@ first. Proposed limits, not yet agreed: it runs **on top of** the word list, nev
 question or escalate, never answer or clear one; if it cannot run, the words are reported as not checked. Say where it runs (an
 outside service would receive the patient's words). Done when it is measured on sentences written by someone who did not build
 it, with caught, missed and false alarms recorded, and tests pass with the method switched off or failing.
+
+**Status of Saud's tasks (2026-11-29). In open pull requests, not merged or reviewed, so none is "done".** Server contract: the last section of `docs/server-api.md`.
+
+| ID | State | Left |
+|---|---|---|
+| SA-1 | Not recorded. Notes for #92, #93 and #95 were prepared with Claude | Saud reads and posts them; T8b boxes with Zaid |
+| SA-2 | `check_mobile_sync.py` crash on Windows fixed (the venv launcher left the server running) | Results go in the PR; rerun on `develop` after merge |
+| SA-3 | Code and tests: an uploaded red flag escalates once, in all 13 regions; thread wording and draft now use the intake's own region | Unfinished records wait for D11 |
+| SA-4 | Code and tests: nine regions ranked from the fixed muscle questions, in the existing `narrowing` key (no new key for the phone) | The server leaves out the phone's tapped-spot starting value |
+| SA-5 | Reproduced by a test, then fixed; all 13 regions covered | none known |
+| SA-6 | First fix only: chat and the matcher accept an optional `region`; matcher uses the intake's content version and region wording; the comment is corrected | **TA-7: the phone must send `region`** (without it a new intake is still a shoulder one). Switching regions on waits for DEC-2, ZD-2, ZD-3, ZD-6 |
+| SA-7, SA-8 | Not started | DEC-3; DEC-4, DEC-5, TEAM-6 |
+| SA-9 | Code and tests: `GET /intakes` | TA-7: the phone's case list and My Care |
+| SA-10 | `docs/server-api.md` updated | The deletion and physiotherapist questions need the team and the doctor |
+
+- **For TA-7 (from reading the code, not run):** `parseChatReply` in `mobile/src/care/chatApi.ts` rejects `next: null`, which the server sends for every chat message after a thread is escalated (the `notice` reply).
+- **For ZD-3 (S10 drafts):** the drafts now also match with "left/right", "even" and "just" added, and hold more English wordings. **On 26 new made-up sentences they caught 2, before and after those wordings.** With every region on in a temporary copy, 14 knee, ankle, neck and hip questions stayed SAFE after the danger answer, and gave RED_FLAG when the start was recorded as an injury (existing gate rules, unchanged). Details: `docs/review/s10-region-phrases.md`. Nothing is switched on.
 
 ### 0.5c Whole team
 
@@ -1096,6 +1122,8 @@ Read in the code on `develop` at `902289f`. No server or phone test suite was ru
 1. **Agree** (all three): points 1 to 7, the finalize request, how old intakes are marked, and whether point 5 needs a new route, a phone check, or both.
 2. **Server** (Saud): status and finalize, no silent shoulder intake from chat or match, reads that never treat `IN_PROGRESS` as safe, tests, `docs/server-api.md`.
 3. **Phone** (Taha), after step 2: split "queue empty" from "finished", then upload from the start, then finalize.
+   - 2026-11-29: the first part of step 3 (split "queue empty" from "finished", TA-6a) is built **before** step 2, as TA-6(a)
+     allows. It needs no server change. The rest of step 3 still waits for step 2. **Saud has not been told yet.**
 4. **Check** (all three): a partial upload never gives SAFE; offline, closed-app and retry cases; a red flag partway. Only then discuss typed answers in normal builds. Free text on red-flag questions stays off until the doctor decides (D10).
 
 ### What each person does now

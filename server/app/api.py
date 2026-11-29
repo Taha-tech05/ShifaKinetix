@@ -19,7 +19,17 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import Engine
 from sqlalchemy.exc import IntegrityError
 
-from app import accounts_api, chat_api, checkin, db, evidence, matcher_api, store
+from app import (
+    accounts_api,
+    chat_api,
+    checkin,
+    db,
+    evidence,
+    matcher_api,
+    question_muscles,
+    store,
+    threads,
+)
 from app.conditions import conditions_for
 from app.gate import Bank, bank_for, is_valid_answer
 from app.narrowing import SPECS, narrow
@@ -144,6 +154,14 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
 
     # ------------------------------------------------------------ offline sync
 
+    def tell_the_doctor(c, intake_id: str, patient_id: str, gate: dict[str, Any]) -> None:
+        """A red flag from an upload reaches the doctor's messages, in every region: once per intake (a retry changes nothing),
+        no typed words, no AI text to the patient. The server has no "unfinished assessment" state, so every uploaded red flag
+        is raised (how to treat an unfinished record, once early upload exists, is doctor question D11)."""
+        if gate["verdict"] == "RED_FLAG":
+            threads.escalate_open_thread(c, intake_id, patient_id, gate, {"source": "sync", "detected": []}, {"sync": True},
+                                         reuse_gate=True)  # the upload's gate run is already in the audit log
+
     def sync(event: dict[str, Any], user: dict[str, Any], body_key: str, table, add) -> dict[str, Any]:
         bank = _check_envelope(event, body_key)
         for attempt in (1, 2):
@@ -158,6 +176,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
                         if intake is None or intake["patient_id"] != user["id"]:
                             raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
                         gate = store.run_gate(c, previous["intake_id"], f"{body_key}_sync_retry")
+                        tell_the_doctor(c, previous["intake_id"], user["id"], gate)
                         return {"status": "duplicate", "eventSeq": previous["seq"], "gate": gate}
                     intake = store.get_intake(c, event["intakeId"])
                     if intake is None:
@@ -169,6 +188,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
                                     "This intake was started for a different body region. Start a new assessment for this region.")
                     seq = add(c, event)
                     gate = store.run_gate(c, event["intakeId"], f"{body_key}_sync")
+                    tell_the_doctor(c, event["intakeId"], user["id"], gate)
                     return {"status": "stored", "eventSeq": seq, "gate": gate}
             except IntegrityError:
                 # Two copies of the same event (or of an intake's first event) arrived together: retry once,
@@ -207,6 +227,28 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
         return acknowledged(event, outcome)
 
     # ------------------------------------------------------------ reads
+
+    whole_number = chat_api.paging_number(error)
+
+    @app.get("/intakes")
+    def list_intakes(limit: str | None = None, offset: str | None = None,
+                     user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
+        """Assessments, newest first: all of them for a doctor, only their own for a patient, nobody else (an allow-list).
+
+        `lastGateVerdict` is the verdict of the last gate run in the audit log, or null if there is none. Listing runs no gate, and
+        null is never to be read as safe: open the assessment for a fresh result. `limit` 1 to 200 (default 50), `total` counts all.
+        """
+        if user["role"] not in ("patient", "doctor"):
+            raise error(403, "ROLE_NOT_ALLOWED", "This account type cannot read intakes.")
+        cap, skip = whole_number(limit, "limit", 1, 200), whole_number(offset, "offset", 0)
+        own = user["id"] if user["role"] == "patient" else None
+        with engine.begin() as c:
+            rows = store.list_intakes(c, own, cap or 50, skip or 0)
+            if own is None:
+                rows = [{**r, "patientName": threads.patient_name(c, r["patientId"])} for r in rows]
+            else:
+                rows = [{k: v for k, v in r.items() if k != "patientId"} for r in rows]
+            return {"intakes": rows, "total": store.count_intakes(c, own)}
 
     @app.get("/intakes/{intake_id}/gate")
     def gate(intake_id: str, user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
@@ -259,12 +301,19 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
         if gate_output["verdict"] != "SAFE":
             return report  # no narrowing, ranking or model output for a patient the gate has stopped
 
+        def muscles(movements: list[dict[str, Any]]) -> tuple[dict[str, Any], bool]:
+            """(narrowing, from_questions). A region whose patients do no movements is ranked from the fixed muscle questions
+            (app/question_muscles.py); every other region, and any intake that did upload movements, from the movements."""
+            if region in question_muscles.BANKS and not movements:
+                return question_muscles.narrow_from_answers(context.get("appAnswers"), region), True
+            return narrow(movements, region), False
+
         if conditions_for(region) is None or region not in SPECS:
             # No condition table exists for this region yet, so there is NO ranked differential, no write-up and no evidence:
             # the doctor gets the gate result, the facts and the movement narrowing only. (Never another region's conditions.)
             if region in SPECS:
                 movements, ignored = store.usable_movements(context.get("movements"), region)
-                report.update(downstream="no_condition_table", narrowing=narrow(movements, region), movementsNotUsed=ignored)
+                report.update(downstream="no_condition_table", narrowing=muscles(movements)[0], movementsNotUsed=ignored)
             else:
                 report.update(downstream="no_condition_table")
             return report
@@ -274,8 +323,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             ranking = rank(canonical, movements, context.get("regionId"), region)
         except ValueError:
             ranking = rank(canonical, movements, None, region)  # an unrecognised tapped id is treated as not recorded
-        narrowing = narrow(movements, region)
-        write_up = write_doctor_summary(ranking, narrowing, writer)
+        narrowing, from_questions = muscles(movements)
+        write_up = write_doctor_summary(ranking, narrowing, writer, from_questions=from_questions)
         explained = {item["conditionId"]: item["explanation"] for item in write_up["items"]}
         report.update(
             downstream="ranked",

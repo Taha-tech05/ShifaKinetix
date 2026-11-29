@@ -42,6 +42,14 @@ export const REGION_NOT_SYNCABLE_MESSAGE =
 export const UNRECOGNISED_REGION_MESSAGE =
   'This assessment\'s body region is not recognised, so it was not uploaded. Your answers are saved on this phone.';
 
+/** The evidence in a context snapshot: everything uploaded except the phone's own gate summary. */
+function evidenceOf(snapshot: string | null): string | null {
+  if (snapshot === null) return null;
+  const evidence = JSON.parse(snapshot) as Record<string, unknown>;
+  delete evidence.clientGate;
+  return JSON.stringify(evidence);
+}
+
 /** What the app bundles for a region, in the form it is cached: the shoulder keeps its original files, every other bank is its own. */
 function bundled(region: string): { version: string; questionsJson: string; rulesJson: string; questions: Question[] } | null {
   if (region === LEGACY_REGION) {
@@ -81,6 +89,7 @@ export class IntakeStore {
         intake_id TEXT PRIMARY KEY, payload TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS intake_sync_state (
         intake_id TEXT PRIMARY KEY, identity TEXT, last_context TEXT);
+      CREATE TABLE IF NOT EXISTS intake_finished (intake_id TEXT PRIMARY KEY);
       CREATE TABLE IF NOT EXISTS intake_event_history (
         id INTEGER PRIMARY KEY, intake_id TEXT NOT NULL, payload TEXT NOT NULL);
       CREATE TRIGGER IF NOT EXISTS intake_history_no_update BEFORE UPDATE ON intake_event_history
@@ -162,6 +171,8 @@ export class IntakeStore {
       'SELECT last_context FROM intake_sync_state WHERE intake_id = ?', id);
     await tx.runAsync('INSERT OR REPLACE INTO intake_context VALUES (?, ?)', id, JSON.stringify(context));
     if (sync && sync.last_context !== snapshot) {
+      // new evidence: the assessment is being worked on again. A change of the gate summary alone is not new evidence.
+      if (evidenceOf(sync.last_context) !== evidenceOf(snapshot)) await this.reopen(tx, id);
       await this.enqueue(tx, id,
         JSON.stringify({ contentVersion: version, kind: 'context',
           context: { ...JSON.parse(snapshot), recordedAt: new Date().toISOString() } }));
@@ -174,6 +185,23 @@ export class IntakeStore {
     const row = await tx.getFirstAsync<{ id: number }>('SELECT last_insert_rowid() AS id');
     if (!row) throw new Error('Could not record saved event.');
     await tx.runAsync('INSERT INTO intake_event_history VALUES (?, ?, ?)', row.id, id, payload);
+  }
+
+  /**
+   * "Finished" means the patient reached an end screen and nothing has changed since. It is stored apart from the upload queue: an
+   * empty queue only means that everything saved SO FAR was sent. A saved safety answer or new evidence makes it unfinished again.
+   * An intake that does not exist is never marked.
+   */
+  async markFinished(intakeId: string) {
+    await this.db.runAsync('INSERT OR IGNORE INTO intake_finished SELECT id FROM intake_sessions WHERE id = ?', intakeId);
+  }
+
+  async isFinished(intakeId: string): Promise<boolean> {
+    return !!(await this.db.getFirstAsync<{ intake_id: string }>('SELECT intake_id FROM intake_finished WHERE intake_id = ?', intakeId));
+  }
+
+  private async reopen(tx: SqlConnection, id: string) {
+    await tx.runAsync('DELETE FROM intake_finished WHERE intake_id = ?', id);
   }
 
   async history(intakeId: string) {
@@ -228,6 +256,7 @@ export class IntakeStore {
     if (!bank || !isValidAnswerFor(answer, bank)) throw new Error('Invalid answer. Nothing was saved.');
     await this.db.withExclusiveTransactionAsync(async (tx) => {
       const version = await this.checkIntake(tx, intakeId);
+      await this.reopen(tx, intakeId);
       // Evidence and its reviewing answer are enqueued in the SAME transaction.
       if (context) await this.writeContext(tx, intakeId, context, version);
       await tx.runAsync(`INSERT INTO intake_answers VALUES (?, ?, ?, ?, ?, ?)
