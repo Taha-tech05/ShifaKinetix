@@ -10,7 +10,7 @@ export interface ServerStop { verdict: 'RED_FLAG' | 'CLARIFY'; level: GateOutput
 
 export const useServerStops = create<{ stops: Record<string, ServerStop> }>(() => ({ stops: {} }));
 
-/** `complete` is false while the phone still has events to send: the server has then not judged everything the phone knows. */
+/** `complete` is false while the phone still has events to send, or the assessment is not finished: the server has then not judged all of it. */
 export function recordServerGate(intakeId: string, gate: { verdict: GateOutput['verdict']; level?: GateOutput['level'] }, complete: boolean): void {
   const stops = { ...useServerStops.getState().stops };
   if (gate.verdict === 'RED_FLAG' || (complete && gate.verdict === 'CLARIFY')) {

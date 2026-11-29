@@ -180,6 +180,15 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - Keep "the server has a record" (typed matching) apart from "finished case" (case lists, "Sent to the server"). Cover retry, leftover upload and manual sync (`gate/AssessmentSync.tsx`).
 - Also fix known limits: the retry list is lost with the app (memory only), and a server "see a doctor soon" level is not applied over the phone's result.
 - Done when: partial upload, offline, app closed, retry, changed answer and mid-way red flag are tested (mobile, storage, real-server integration). Zaid and Saud review.
+- **Status: (a) only, in PR #105, not reviewed, not on a phone. (b) to (d) not started.**
+  The phone saves "finished" in its own table when an end screen (result, unclear, urgent) opens, also with automatic upload off.
+  A saved safety answer or changed uploaded evidence reopens it; a change of the phone's gate summary alone does not. A server
+  CLARIFY or SAFE counts only for a finished assessment with an empty queue; a server red flag still applies at once. Tests:
+  mobile and real SQLite with the real safety session. The real-server integration suite was run unchanged; it has no
+  half-finished case yet. **For (c):** an assessment saved before this change counts as unfinished until an end screen opens
+  again; leaving a movement review with Back after changing something leaves it unfinished until an end screen opens afresh;
+  "the server has a record" and "finished case" are **not** split yet; `gate/AssessmentSync.tsx` is not changed (no screen in
+  the app renders it, and it does not apply the server result). Needs **Zaid and Saud** review.
 
 **TA-7. Phone side of server work.** SA-3: "Connect to a doctor" works in every region. SA-9: case list and My Care read `GET /intakes` (`server/cases.ts`, `(tabs)/my-care.tsx`). SA-4: the doctor report shows the new muscle list in the server's order (accept any new key **before** the server sends it; the phone rejects unknown keys). SA-6: remove "not available for this area yet" as each region goes live. Login and register errors are English in every language (`authApi.ts`): translate them.
 - **Status: PARTLY, IN #99.** The login and register screens now translate their errors (the developer server screen stays
@@ -1109,6 +1118,8 @@ Read in the code on `develop` at `902289f`. No server or phone test suite was ru
 1. **Agree** (all three): points 1 to 7, the finalize request, how old intakes are marked, and whether point 5 needs a new route, a phone check, or both.
 2. **Server** (Saud): status and finalize, no silent shoulder intake from chat or match, reads that never treat `IN_PROGRESS` as safe, tests, `docs/server-api.md`.
 3. **Phone** (Taha), after step 2: split "queue empty" from "finished", then upload from the start, then finalize.
+   - 2026-11-29: the first part of step 3 (split "queue empty" from "finished", TA-6a) is built **before** step 2, as TA-6(a)
+     allows. It needs no server change. The rest of step 3 still waits for step 2. **Saud has not been told yet.**
 4. **Check** (all three): a partial upload never gives SAFE; offline, closed-app and retry cases; a red flag partway. Only then discuss typed answers in normal builds. Free text on red-flag questions stays off until the doctor decides (D10).
 
 ### What each person does now

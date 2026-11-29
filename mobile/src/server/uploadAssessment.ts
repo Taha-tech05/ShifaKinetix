@@ -6,7 +6,7 @@ import type { IntakeStore } from '../storage/intakeStore';
 export interface SafetySessionLike { activeId: string | null; checkpoint: () => Promise<unknown> }
 export interface UploadDeps {
   openSession: () => Promise<SafetySessionLike>;
-  openStore: () => Promise<Pick<IntakeStore, 'latestIntake' | 'pending' | 'syncOrdered'>>;
+  openStore: () => Promise<Pick<IntakeStore, 'latestIntake' | 'pending' | 'syncOrdered' | 'markFinished' | 'isFinished'>>;
 }
 
 const defaults: UploadDeps = {
@@ -22,7 +22,21 @@ export async function savedAssessment(deps: UploadDeps = defaults): Promise<{ in
   return { intakeId, pending: intakeId ? (await store.pending(intakeId)).length : 0 };
 }
 
-export interface UploadResult { sent: number; remaining: number; serverVerdict: Verdict }
+/**
+ * The patient is on an end screen: remember on the phone that the open assessment is finished, whether or not it gets uploaded.
+ * The current context is saved first, so it cannot make the assessment unfinished a moment later. If that save fails it is marked
+ * all the same: "finished" only lets a stricter server result apply. With no open assessment nothing is marked, because the newest
+ * saved one may be half-done.
+ */
+export async function markAssessmentFinished(deps: UploadDeps = defaults): Promise<void> {
+  const session = await deps.openSession();
+  const intakeId = session.activeId;
+  if (!intakeId) return;
+  await session.checkpoint().catch(() => undefined);
+  await (await deps.openStore()).markFinished(intakeId);
+}
+
+export interface UploadResult { sent: number; remaining: number; finished: boolean; serverVerdict: Verdict }
 
 /**
  * Uploads the saved events in order and then asks the server for its own verdict on them. Same steps as the "Saved assessment and
@@ -41,7 +55,10 @@ export async function uploadSavedAssessment(api: ApiClient, expected: ApiIdentit
     await api.send(event);
   });
   const gate = await api.gate(intakeId);
-  // a stricter server result takes over at once (server/serverStop.ts); it can never make the phone's result less careful
-  recordServerGate(intakeId, gate, result.remaining === 0);
-  return { sent: result.sent, remaining: result.remaining, serverVerdict: gate.verdict };
+  // read after the server answered: an answer changed while we waited makes the assessment unfinished again
+  const finished = await store.isFinished(intakeId);
+  // a stricter server result takes over at once (server/serverStop.ts); it can never make the phone's result less careful.
+  // An empty queue is not enough: the server has judged the whole assessment only when it is also finished. A red flag never waits.
+  recordServerGate(intakeId, gate, result.remaining === 0 && finished);
+  return { sent: result.sent, remaining: result.remaining, finished, serverVerdict: gate.verdict };
 }
