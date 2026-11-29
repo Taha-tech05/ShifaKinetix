@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { act, create } from 'react-test-renderer';
 import Login from '../src/app/login';
+import { setLanguage, t } from '../src/i18n';
 import { useServer } from '../src/server/connection';
 import { useSettings } from '../src/store/settings';
 import { enter, fakeServer, input, press, text } from './support/authScreens';
@@ -71,4 +72,17 @@ test('continue offline sets signedIn without any identity or server call', async
   expect(useServer.getState().identity).toBeNull();
   expect(request).not.toHaveBeenCalled();
   expect(replace).toHaveBeenCalledWith('/');
+});
+test.each(['ur', 'roman'] as const)('%s: a login error is shown in that language, not in English', async (lang) => {
+  setLanguage(lang);
+  try {
+    await act(async () => { tree.unmount(); });
+    await act(async () => { tree = create(<Login />); });
+    fakeServer(request, 'patient', { loginStatus: 401, code: 'BAD_CREDENTIALS' });
+    await enter(tree, t('login.email'), 'a@b.co');
+    await enter(tree, t('login.password'), 'password-123');
+    await press(tree, t('login.signIn'));
+    expect(text(tree)).toContain(t('authErrors.badCredentials'));
+    expect(text(tree)).not.toContain('The email or the password is wrong.');
+  } finally { setLanguage('en'); }
 });

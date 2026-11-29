@@ -183,6 +183,7 @@
      "dorsal_interossei_muscles_of_foot_right",
      "dorsal_metatarsal_ligaments_right",
      "dorsal_tarsometatarsal_ligaments_right",
+     "extensor_digitorum_brevis_right",
      "extensor_digitorum_longus_right",
      "extensor_hallucis_longus_right",
      "intercuneiform_interosseus_ligaments_right",
@@ -246,7 +247,6 @@
      "transverse_tibiofibular_ligament_right"
     ],
     "sole_of_foot": [
-     "abductor_digiti_minimi_right",
      "abductor_digiti_minimi_of_foot_right",
      "abductor_hallucis_right",
      "articular_capsules_of_distal_interphalangeal_joints_of_foot",
@@ -265,6 +265,7 @@
      "dorsal_interossei_muscles_of_foot_right",
      "extensor_hallucis_brevis_right",
      "flexor_digiti_minimi_of_foot_right",
+     "flexor_digitorum_brevis_right",
      "flexor_digitorum_longus_right",
      "lateral_head_of_flexor_hallucis_brevis_right",
      "long_plantar_ligament_right",
@@ -302,7 +303,6 @@
     ],
     "outer_foot": [
      "5th_metatarsal_bone_right",
-     "abductor_digiti_minimi_right",
      "abductor_digiti_minimi_of_foot_right",
      "calcaneocuboid_ligament_right",
      "cuboid_bone_right",
@@ -394,6 +394,7 @@
      "dorsal_interossei_muscles_of_foot_left",
      "dorsal_metatarsal_ligaments_left",
      "dorsal_tarsometatarsal_ligaments_left",
+     "extensor_digitorum_brevis_left",
      "extensor_digitorum_longus_left",
      "extensor_hallucis_longus_left",
      "intercuneiform_interosseus_ligaments_left",
@@ -457,7 +458,6 @@
      "transverse_tibiofibular_ligament_left"
     ],
     "sole_of_foot": [
-     "abductor_digiti_minimi_left",
      "abductor_digiti_minimi_of_foot_left",
      "abductor_hallucis_left",
      "articular_capsules_of_distal_interphalangeal_joints_of_foot",
@@ -474,6 +474,7 @@
      "dorsal_interossei_muscles_of_foot_left",
      "extensor_hallucis_brevis_left",
      "flexor_digiti_minimi_of_foot_left",
+     "flexor_digitorum_brevis_left",
      "flexor_digitorum_longus_left",
      "lateral_head_of_flexor_hallucis_brevis_left",
      "long_plantar_ligament_left",
@@ -510,7 +511,6 @@
     ],
     "outer_foot": [
      "5th_metatarsal_bone_left",
-     "abductor_digiti_minimi_left",
      "abductor_digiti_minimi_of_foot_left",
      "calcaneocuboid_ligament_left",
      "cuboid_bone_left",
@@ -741,44 +741,6 @@
     "5th_metatarsal_boner_Generated_Mesh_From_X3D920_2"
    ],
    "source": "name rule fifth-metatarsal: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "abductor_digiti_minimi_left": {
-   "label": "Abductor Digiti Minimi (Left)",
-   "name": "Abductor Digiti Minimi",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "outer_foot",
-    "sole_of_foot"
-   ],
-   "rules": [
-    "digiti-minimi"
-   ],
-   "meshNames": [
-    "Abductor_digiti_minimil_Generated_Mesh_From_X3D1018_1",
-    "Abductor_digiti_minimil_Generated_Mesh_From_X3D1018_2"
-   ],
-   "source": "name rule digiti-minimi: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "abductor_digiti_minimi_right": {
-   "label": "Abductor Digiti Minimi (Right)",
-   "name": "Abductor Digiti Minimi",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "outer_foot",
-    "sole_of_foot"
-   ],
-   "rules": [
-    "digiti-minimi"
-   ],
-   "meshNames": [
-    "Abductor_digiti_minimir_Generated_Mesh_From_X3D1018_1",
-    "Abductor_digiti_minimir_Generated_Mesh_From_X3D1018_2"
-   ],
-   "source": "name rule digiti-minimi: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "abductor_digiti_minimi_of_foot_left": {
@@ -1872,6 +1834,42 @@
    "source": "name rule dorsal: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "extensor_digitorum_brevis_left": {
+   "label": "Extensor Digitorum Brevis (Left)",
+   "name": "Extensor Digitorum Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "short-toe-extensor"
+   ],
+   "meshNames": [
+    "Extensor_digitorum_brevisl_Generated_Mesh_From_X3D973_1",
+    "Extensor_digitorum_brevisl_Generated_Mesh_From_X3D973_2"
+   ],
+   "source": "name rule short-toe-extensor: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_brevis_right": {
+   "label": "Extensor Digitorum Brevis (Right)",
+   "name": "Extensor Digitorum Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "top_of_foot"
+   ],
+   "rules": [
+    "short-toe-extensor"
+   ],
+   "meshNames": [
+    "Extensor_digitorum_brevisr_Generated_Mesh_From_X3D973_1",
+    "Extensor_digitorum_brevisr_Generated_Mesh_From_X3D973_2"
+   ],
+   "source": "name rule short-toe-extensor: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "extensor_digitorum_longus_left": {
    "label": "Extensor Digitorum Longus (Left)",
    "name": "Extensor Digitorum Longus",
@@ -2172,6 +2170,42 @@
     "Flexor_digiti_minimi_of_footr_Generated_Mesh_From_X3D668"
    ],
    "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_brevis_left": {
+   "label": "Flexor Digitorum Brevis (Left)",
+   "name": "Flexor Digitorum Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "short-toe-flexor"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_brevisl_Generated_Mesh_From_X3D504_2",
+    "Flexor_digitorum_brevisl_Generated_Mesh_From_X3D504_1"
+   ],
+   "source": "name rule short-toe-flexor: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_digitorum_brevis_right": {
+   "label": "Flexor Digitorum Brevis (Right)",
+   "name": "Flexor Digitorum Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "sole_of_foot"
+   ],
+   "rules": [
+    "short-toe-flexor"
+   ],
+   "meshNames": [
+    "Flexor_digitorum_brevisr_Generated_Mesh_From_X3D504_2",
+    "Flexor_digitorum_brevisr_Generated_Mesh_From_X3D504_1"
+   ],
+   "source": "name rule short-toe-flexor: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "flexor_digitorum_longus_left": {

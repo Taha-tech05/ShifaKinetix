@@ -103,6 +103,33 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'care.matchChanged',
   'care.matchNotForThis',
   'care.matchWorking',
+  // TA-5 feedback when typed words cannot be checked (ur and roman machine-written, awaiting native review; this includes the
+  // rewritten matchOffline, matchFailed and matchNotForThis listed above)
+  'care.matchNoRecord',
+  'care.matchUnreachable',
+  'care.matchNotConfirmed',
+  'care.matchNext',
+  'care.typedOffNotForThis',
+  'care.typedOffNotConnected',
+  'care.typedOffNoRecord',
+  'care.typedOffUnreachable',
+  // TA-11 privacy wording (ur and roman machine-written, awaiting native review). login.offlineNote is listed above.
+  'consent.p2',
+  'consent.p3',
+  'about.privacy',
+  // TA-7 login and register errors (ur and roman machine-written, awaiting native review)
+  'authErrors.badCredentials',
+  'authErrors.accountLocked',
+  'authErrors.emailTaken',
+  'authErrors.emailInvalid',
+  'authErrors.passwordInvalid',
+  'authErrors.inviteInvalid',
+  'authErrors.failed',
+  'authErrors.badResponse',
+  'authErrors.noServer',
+  'authErrors.badAddress',
+  'authErrors.unreachable',
+  'authErrors.generic',
   // T8 doctor thread list and detail (machine-written ur and roman, awaiting native review)
   'doctorThreads.title',
   'doctorThreads.filterOpen',

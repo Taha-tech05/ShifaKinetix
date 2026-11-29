@@ -18,7 +18,7 @@ export default function Register() {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
-  const { status, error, baseUrl, register } = useServer();
+  const { status, error, errorKey, baseUrl, register } = useServer();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -76,7 +76,7 @@ export default function Register() {
           </>
         ) : null}
         {error ? (
-          <AppText variant="body" color={colors.text} accessibilityRole="alert" accessibilityLiveRegion="polite">{error}</AppText>
+          <AppText variant="body" color={colors.text} accessibilityRole="alert" accessibilityLiveRegion="polite">{errorKey ? t(errorKey.key, { status: errorKey.status ?? '' }) : error}</AppText>
         ) : null}
       </Card>
       <View style={styles.row}>

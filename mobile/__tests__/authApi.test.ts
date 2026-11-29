@@ -1,4 +1,4 @@
-import { AuthError, loginAccount, registerAccount } from '../src/storage/authApi';
+import { AuthError, authErrorKey, loginAccount, registerAccount } from '../src/storage/authApi';
 import { ApiClient } from '../src/storage/apiClient';
 
 // Real account routes, mocked HTTP. Draft, awaiting clinician review. Demo only.
@@ -102,4 +102,21 @@ test('logout posts with the bearer token and needs the server to confirm', async
 test('identity accepts the physiotherapist role and refuses an unknown one', async () => {
   expect(await new ApiClient(URL, 't', reply({ id: 'u', role: 'physiotherapist' })).identity()).toEqual({ id: 'u', role: 'physiotherapist' });
   await expect(new ApiClient(URL, 't', reply({ id: 'u', role: 'admin' })).identity()).rejects.toThrow('could not be verified');
+});
+
+describe('translated sign-in errors', () => {
+  it.each([
+    ['BAD_CREDENTIALS', 401, 'authErrors.badCredentials'], ['ACCOUNT_LOCKED', 429, 'authErrors.accountLocked'],
+    ['EMAIL_TAKEN', 409, 'authErrors.emailTaken'], ['EMAIL_INVALID', 422, 'authErrors.emailInvalid'],
+    ['PASSWORD_INVALID', 422, 'authErrors.passwordInvalid'], ['INVITE_CODE_INVALID', 403, 'authErrors.inviteInvalid'],
+    ['RESPONSE_INVALID', 200, 'authErrors.badResponse'], ['NO_SERVER', 0, 'authErrors.noServer'], ['ADDRESS_INVALID', 0, 'authErrors.badAddress'],
+  ])('%s has its own sentence', (code, status, key) => {
+    expect(authErrorKey(new AuthError('x', status, code))).toEqual({ key });
+  });
+
+  it('anything else is generic, and the server text is never used', () => {
+    expect(authErrorKey(new AuthError('server internals', 500, 'SOMETHING_NEW'))).toEqual({ key: 'authErrors.failed', status: 500 });
+    expect(authErrorKey(new TypeError('Network request failed'))).toEqual({ key: 'authErrors.unreachable' });
+    expect(authErrorKey(new Error('server internals'))).toEqual({ key: 'authErrors.generic' });
+  });
 });

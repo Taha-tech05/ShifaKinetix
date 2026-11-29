@@ -7,6 +7,7 @@ denominator, so "not sure" lowers confidence and never counts as "no pain".
 """
 
 import json
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -62,6 +63,29 @@ for _path in sorted(SHARED_DIR.glob("narrowing_*.json")):
         _data = json.load(_f)
     if _data.get("region") and all(k in _data for k in ("movements", "muscles", "clusters", "scoring")):
         SPECS[_data["region"]] = _region_spec(_data["region"], _data)
+
+
+#: Regions whose patients may be asked to do a guided movement. The same rule as the phone (mobile/src/movement/regionMovements.ts):
+#: no self-performed movement for any other region (docs/pending.md DEC-1; neck, chest, abdomen and head never). Adding a region here
+#: is a safety change, not a data edit.
+PATIENT_MOVEMENT_REGIONS = frozenset({SHOULDER, "knee", "ankle", "lumbar"})
+_NEVER_ASKED = re.compile(r"straight.?leg", re.IGNORECASE)  # an examiner's test, never self-performed
+
+
+def patient_movements(region: str) -> tuple[str, ...]:
+    """Ids of the movements a patient of this region may be ASKED to do, in order. Fail closed: any other region has none.
+
+    This is only about asking. Scoring and report code still reads every movement of the narrowing file.
+    """
+    spec = SPECS.get(region) if region in PATIENT_MOVEMENT_REGIONS else None
+    if spec is None:
+        return ()
+    if region == SHOULDER:  # the six animated shoulder movements, in the order of the file
+        return tuple(i for i in spec.movements if not _NEVER_ASKED.search(i))
+    offered = [m for m in spec.movements.values()
+               if m.get("inPatientFlow") is True and isinstance(m.get("order"), int)
+               and (m.get("selfPerform") or {}).get("proposal") != "doctor_to_confirm" and not _NEVER_ASKED.search(m["id"])]
+    return tuple(m["id"] for m in sorted(offered, key=lambda m: m["order"]))
 
 
 def spec_for(region: str) -> RegionSpec:

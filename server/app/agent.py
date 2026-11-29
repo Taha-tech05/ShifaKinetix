@@ -25,7 +25,7 @@ from app import llm as groq_llm
 from app.audit import AuditLog
 from app.conditions import conditions_for
 from app.gate import bank_for
-from app.narrowing import SPECS, narrow, observed_movements
+from app.narrowing import SPECS, narrow, observed_movements, patient_movements
 from app.ranking import rank
 from app.report import (
     build_doctor_report,
@@ -86,9 +86,8 @@ def _movements_blocked(state: AgentState) -> bool:
 def _movements_left(state: AgentState) -> list[str]:
     if _movements_blocked(state):
         return []
-    spec = SPECS.get(_region(state))  # a region with no narrowing content has no movements to ask
     done = {m["movementId"] for m in state["movements"]}
-    return [m for m in (spec.movements if spec else ()) if m not in done]
+    return [m for m in patient_movements(_region(state)) if m not in done]  # only what the patient flow allows
 
 
 def allowed_tools(state: AgentState) -> tuple[str, ...]:

@@ -3,7 +3,7 @@ import { Linking, StyleSheet, View } from 'react-native';
 import { useT } from '../../store/settings';
 import { BotBubble, UserBubble } from '../../ui/chat';
 import { ConfirmMatchBubble } from '../ConfirmMatchBubble';
-import { changeEntry, confirmEntry, noneEntry } from './writeInFlow';
+import { NOT_USED_NOTICES, changeEntry, confirmEntry, noneEntry } from './writeInFlow';
 import type { WriteInEntry } from './writeInFlow';
 
 /**
@@ -28,7 +28,9 @@ export function WriteInRow({ entry }: { entry: WriteInEntry }) {
           onTalkDoctor={() => router.push('/report/doctor')}
         />
       ) : null}
-      {entry.status === 'done' && entry.notice ? <BotBubble tone="caution">{t(entry.notice)}</BotBubble> : null}
+      {entry.status === 'done' && entry.notice ? (
+        <BotBubble tone="caution">{NOT_USED_NOTICES.has(entry.notice) ? `${t(entry.notice)} ${t('care.matchNext')}` : t(entry.notice)}</BotBubble>
+      ) : null}
     </View>
   );
 }

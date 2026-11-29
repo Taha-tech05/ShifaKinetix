@@ -127,7 +127,6 @@
      "adductor_longus_right",
      "adductor_magnus_right",
      "adductor_minimus_right",
-     "adductor_pollicis_longus_right",
      "articular_capsule_of_hip_joint",
      "descending_part_of_iliofemoral_ligament_right",
      "gracilis_muscle_right",
@@ -211,7 +210,6 @@
      "adductor_longus_left",
      "adductor_magnus_left",
      "adductor_minimus_left",
-     "adductor_pollicis_longus_left",
      "articular_capsule_of_hip_joint",
      "descending_part_of_iliofemoral_ligament_left",
      "gracilis_muscle_left",
@@ -417,42 +415,6 @@
    ],
    "meshNames": [
     "Adductor_minimusr_Generated_Mesh_From_X3D1010"
-   ],
-   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "adductor_pollicis_longus_left": {
-   "label": "Adductor Pollicis Longus (Left)",
-   "name": "Adductor Pollicis Longus",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "inner"
-   ],
-   "rules": [
-    "adductors"
-   ],
-   "meshNames": [
-    "Adductor_pollicis_longusl_Generated_Mesh_From_X3D1009_1",
-    "Adductor_pollicis_longusl_Generated_Mesh_From_X3D1009_2"
-   ],
-   "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "adductor_pollicis_longus_right": {
-   "label": "Adductor Pollicis Longus (Right)",
-   "name": "Adductor Pollicis Longus",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "inner"
-   ],
-   "rules": [
-    "adductors"
-   ],
-   "meshNames": [
-    "Adductor_pollicis_longusr_Generated_Mesh_From_X3D1009_1",
-    "Adductor_pollicis_longusr_Generated_Mesh_From_X3D1009_2"
    ],
    "source": "name rule adductors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
