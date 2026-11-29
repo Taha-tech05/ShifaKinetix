@@ -119,6 +119,15 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - The **hip** map holds `adductor_pollicis_longus`, which sits out **along the arm**.
 - Steps: exclude them in `mobile/scripts/region-defs.mjs` (never edit generated JSON); check whether they belong in another map; check every map for meshes far from its centre; check region centres and tapping before and after.
 - Done when: a test fails if a mesh far outside its region is mapped; `build-region-maps.mjs --check`, `npm test`, typecheck and lint pass; Zaid reviews.
+- **Status: ON BRANCH, not reviewed, not on a phone.** Removed: toe flexors and extensors from the forearm (the two short ones
+  added to the ankle), `adductor_pollicis_longus` from the hip. The check of every map also found: a hand muscle in the ankle
+  (moved to the wrist), `trapezoid_ligament` in the wrist (removed; it sits at the collar bone), two wrist ligaments in the elbow
+  (removed). New tests fail on the old maps. `geometry.json` content is unchanged; the listed structures changed in five maps.
+  Distance limits and their named exceptions are software policy / to confirm. Details: `docs/region-maps-report.md`.
+- **Left:** Zaid confirms the placements of the two short toe muscles; decides whether `adductor_pollicis_longus` (possibly a
+  mislabelled abductor pollicis longus) belongs in the forearm and the trapezoid ligament in the shoulder map; checks the
+  distance exceptions (calf, knee, lower back) and the forearm's flexor pollicis brevis meshes, which sit at hand height.
+  **Not fixed:** the ankle rule `/plantar/` also matches "plantaris", so that calf muscle is listed under `sole_of_foot`.
 
 **TA-3. Phone checks** (`docs/device-test-record.md`; an emulator does not count).
 - Setup: release APK from the current `develop` (`docs/demo-apk.md`; re-add the cleartext line if the `android` folder was regenerated); server from the same commit with `SHIFA_LLM=mock` and `SHIFA_DEV_LOGIN=1`, demo cases seeded. Update the record's old "after PR #77" setup note.
@@ -142,6 +151,13 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - Confirm in the app that the patient can still answer that question with a button after the message. If the screen moves on, fix that or change the message.
 - If the app already knows the server is unavailable, say so before the patient types and turn typing off. Questions, buttons and the phone's gate keep working offline.
 - Done when: tested offline from the start, losing connection mid-question and reconnecting, in en, ur and roman. Zaid approves the wording; Urdu strings are listed in `nativeReview.ts`.
+- **Status: ON BRANCH, not reviewed, not on a phone.** The messages now give the reason, say the words were not checked for
+  warning signs (a failed confirm does not say that) and point to the buttons and urgent help. Typing is off, with the reason
+  shown first, when the app already knows it cannot check; after "unreachable" it asks `/health` every 10 seconds. What is saved,
+  the gate and the flags are unchanged. Tests: offline from the start, loss mid-question and reconnect (English); offline wording
+  in `ur` and `roman`, so loss and reconnect are **not** tested in those two. In dev builds typing is now usually off during the
+  safety questions, because the server does not have the assessment yet (TA-6).
+- **Left:** Zaid's wording approval; moving-on questions (DEC-7).
 
 **TA-6. Early upload, phone side** (section 7b). In this order, each its own PR:
 - (a) Store "assessment finished" separately from "upload queue empty". Today an empty queue counts as finished (`uploadAssessment.ts`), so a server CLARIFY on a half-finished assessment could take over the screens (`serverStop.ts`). A server red flag still applies at once. This may be built before SA-7 (tell Saud, and update 7b's order if so).
