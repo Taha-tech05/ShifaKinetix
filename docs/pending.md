@@ -663,7 +663,7 @@ lint and automated tests, including all 13 low-risk flows on the phone code with
 
 | # | Task | Why / what is blocked | Files to start from |
 |---|---|---|---|
-| Z-A | **Review Taha's PR.** Gate-folder edits need Zaid AND Saud: `gate/SafetyStopNotice.tsx`, `gate/SafetyQuestionnaire.tsx` (wording from the region's own bank; no evaluator or rule change). Also: all regions enabled, `ASSISTANT_ENABLED` true, one new shoulder zone, the demo rule added to `CLAUDE.md` | merge of the PR | the PR description |
+| Z-A | **ZAID'S REVIEW RECORDED** on #92 (2026-11-29, after merge; the safety-check changes and three related files only, not the whole PR, not on a phone). **Saud's review is still needed.** **Review Taha's PR.** Gate-folder edits need Zaid AND Saud: `gate/SafetyStopNotice.tsx`, `gate/SafetyQuestionnaire.tsx` (wording from the region's own bank; no evaluator or rule change). Also: all regions enabled, `ASSISTANT_ENABLED` true, one new shoulder zone, the demo rule added to `CLAUDE.md` | merge of the PR | the PR description |
 | Z-B | **DONE, PR #95 open.** Everyday wordings added to the live shoulder list (English forms such as "my arm will not move" and "i cannot feel my arm", plus some Roman Urdu and Urdu, machine-written and not native-reviewed). Before this change "my arm has gone numb" was already caught; "my arm will not move" was not. 24 made-up probe sentences: 0 caught before, 24 after, and none of 14 ordinary sentences opened a question. The phrases were added knowing the probes, so this is NOT a real-world catch rate. **Still open (with Saud):** matching is word for word, so other wordings are still missed; decide whether the method changes | typed-danger detection | `shared/red_flag_phrases.json`, `scripts/extend_phrase_lists.py`, `server/tests/test_shoulder_phrases.py` |
 | Z-C | **Phrase lists, knee, ankle and lumbar:** correct Saud's drafts in #91, add real patient-style wordings, get Urdu and Roman Urdu checked by a native speaker | AI chat, check-in, typed-answer matcher and "Send my answers to the doctor" for these regions | #91 |
 | Z-D | **Phrase lists for the other nine regions**, including the chest-pain questions of the chest and abdomen banks | the same, for nine regions | `shared/questions_<region>.json` |
@@ -755,7 +755,7 @@ Read in the code on `develop` at `902289f`. No server or phone test suite was ru
 **Zaid**
 1. Get **#95** (shoulder phrases, Z-B; open) reviewed by Saud. It also corrects the Z-B row in 7a: "my arm has gone numb" **is** caught on `develop` (tried 2026-11-29); "my arm will not move" is not.
 2. Get **#93** (S6, frozen core; open) reviewed by Saud.
-3. Record your review of **#92** (Z-A): its gate-folder edits need Zaid AND Saud, and GitHub shows no review.
+3. Record your review of **#92** (Z-A): **DONE 2026-11-29** (a review comment on #92, after merge). Its gate-folder edits also need Saud's review.
 4. With Saud and Taha, agree the design above (step 1). D11 is on the doctor session list (`docs/doctor-session.md`, row 23): **DONE, in PR #95 (open)**; the design is not agreed yet.
 5. Continue the phrase lists (Z-C, Z-D). Also try "my arm has gone cold" (not caught on `develop`; not tried on #95).
 
