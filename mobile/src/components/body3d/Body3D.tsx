@@ -8,9 +8,12 @@ import { PanResponder, StyleSheet, View } from 'react-native';
 import type { GestureResponderEvent } from 'react-native';
 import * as THREE from 'three';
 import { applyLayer, resolveRay } from '../../regions/select';
+import { pickPack } from '../../screens/model3d/pick';
 import type { BodyLayer, BodySelection, BodySex, Point3D } from '../../regions/types';
 import { disposeOutline, highlightMesh, makeOutline, restoreMesh } from '../../screens/model3d/loadPack';
 import type { LoadedPack } from '../../screens/model3d/loadPack';
+import { addSample, endStroke, newDrawQueue, takeForFrame } from './drawQueue';
+import type { DrawQueue } from './drawQueue';
 import { applyFraming, newFraming } from './framing';
 import { StudioLights } from './StudioLights';
 import { VIEWER_FOV as FOV } from './viewerSetup';
@@ -39,6 +42,13 @@ export interface ProjectedPoint {
   x: number;
   y: number;
   facing: number;
+}
+
+/** What drawing reports: each surface the finger passed over (null: off the body), then the end or cancel of the stroke. */
+export interface DrawHandlers {
+  onSample: (hit: { point: Point3D; meshName: string } | null) => void;
+  onStrokeEnd: () => void;
+  onStrokeCancel: () => void;
 }
 
 /** Where the camera looks: the point glides to the middle of the free area and the view zooms in. Null/undefined = the whole body. */
@@ -76,12 +86,16 @@ export interface Body3DProps {
   initialYaw?: number;
   /** Omit for a read-only view (result screen): taps then do nothing. */
   onPick?: (result: PickResult) => void;
+  /** Present: one finger draws on the body and the body does not turn; two fingers zoom. Taps do nothing then. */
+  draw?: DrawHandlers | null;
+  /** Turn the body to this angle (radians). A new `n` turns it again. */
+  turn?: { yaw: number; n: number } | null;
   onFirstFrame: () => void;
 }
 
 type Highlighted = { part: LoadedPack['parts'][number]; index: number; outline: THREE.Mesh | null };
 
-function Scene({ pack, layer, sex, highlightNames, tintNames, tintColor, onPick, onFirstFrame, control, anchor, onProject, frameInset = 0, focus, markers, markerColor }: Body3DProps & { control: React.MutableRefObject<Control> }) {
+function Scene({ pack, layer, sex, highlightNames, tintNames, tintColor, onPick, onFirstFrame, control, anchor, onProject, frameInset = 0, focus, markers, markerColor, draw, queue }: Body3DProps & { control: React.MutableRefObject<Control>; queue: React.MutableRefObject<DrawQueue> }) {
   const framing = useMemo(() => newFraming(), []);
   const projectTmp = useMemo(() => ({ p: new THREE.Vector3(), cam: new THREE.Vector3() }), []);
   const pivot = useRef<THREE.Group>(null);
@@ -224,6 +238,28 @@ function Scene({ pack, layer, sex, highlightNames, tintNames, tintColor, onPick,
       onProject({ x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, facing });
     }
 
+    // drawing: a few queued samples per frame, in order
+    if (draw && queue.current.items.length > 0 && pivot.current) {
+      pivot.current.updateMatrixWorld(true);
+      camera.updateMatrixWorld(true);
+      for (const item of takeForFrame(queue.current)) {
+        if (item.kind === 'end') draw.onStrokeEnd();
+        else if (item.kind === 'cancel') draw.onStrokeCancel();
+        else {
+          raycaster.setFromCamera(new THREE.Vector2((item.x / size.width) * 2 - 1, -(item.y / size.height) * 2 + 1), camera);
+          const origin = raycaster.ray.origin;
+          const direction = raycaster.ray.direction;
+          const hit = pickPack(pack.parts, origin.toArray(), direction.toArray())[0];
+          if (!hit) draw.onSample(null);
+          else {
+            const world = origin.clone().addScaledVector(direction, hit.distance);
+            const m = pivot.current.worldToLocal(world).divideScalar(fitted.scale).add(fitted.center);
+            draw.onSample({ point: { x: m.x, y: m.y, z: m.z }, meshName: hit.name });
+          }
+        }
+      }
+    }
+
     if (c.tap) {
       const { x, y } = c.tap;
       // eslint-disable-next-line react-hooks/immutability -- imperative three.js highlight bookkeeping kept in a ref
@@ -266,10 +302,24 @@ function Scene({ pack, layer, sex, highlightNames, tintNames, tintColor, onPick,
   );
 }
 
-/** One finger turns, two fingers zoom, a short still touch is a tap. */
+/** One finger turns (or draws, with `draw`), two fingers zoom, a short still touch is a tap. */
 export function Body3D(props: Body3DProps) {
   const control = useRef<Control>({ yaw: props.initialYaw ?? 0, pitch: 0, distance: 5, baseDistance: 5, tap: null, focusAmt: 0, lastFocus: null });
   const touch = useRef({ x0: 0, y0: 0, t0: 0, moved: 0, lastX: 0, lastY: 0, pinch: 0, multi: false });
+  const queue = useRef<DrawQueue>(newDrawQueue());
+  // the gesture handler is made once: it reads whether drawing is on from here
+  const drawing = useRef(false);
+  const isDrawing = !!props.draw;
+  useEffect(() => {
+    drawing.current = isDrawing;
+    queue.current = newDrawQueue(); // a change of mode, or a cleared trace, drops whatever was waiting
+  }, [isDrawing]);
+  const turnKey = props.turn?.n;
+  useEffect(() => {
+    if (!props.turn) return;
+    control.current.yaw = props.turn.yaw;
+    control.current.pitch = 0;
+  }, [turnKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const responder = useMemo(
     () =>
@@ -282,12 +332,14 @@ export function Body3D(props: Body3DProps) {
           const n = e.nativeEvent;
           // eslint-disable-next-line react-hooks/purity -- Date.now() is read inside a touch event, not during render
           touch.current = { x0: n.locationX, y0: n.locationY, t0: Date.now(), moved: 0, lastX: n.pageX, lastY: n.pageY, pinch: 0, multi: false };
+          if (drawing.current) addSample(queue.current, n.locationX, n.locationY);
         },
         onPanResponderMove: (e: GestureResponderEvent) => {
           const t = touch.current;
           const ts = e.nativeEvent.touches;
           const c = control.current;
           if (ts.length >= 2) {
+            if (drawing.current && !t.multi) endStroke(queue.current, 'cancel'); // a second finger cancels the stroke
             t.multi = true;
             const d = Math.hypot(ts[0].pageX - ts[1].pageX, ts[0].pageY - ts[1].pageY);
             if (t.pinch > 0) {
@@ -304,11 +356,17 @@ export function Body3D(props: Body3DProps) {
           t.lastX = e.nativeEvent.pageX;
           t.lastY = e.nativeEvent.pageY;
           t.moved += Math.abs(dx) + Math.abs(dy);
+          if (drawing.current) { // the body does not turn while drawing; after a pinch the finger left over does nothing
+            if (!t.multi) addSample(queue.current, e.nativeEvent.locationX, e.nativeEvent.locationY);
+            return;
+          }
           c.yaw += dx * 0.01;
           c.pitch = Math.max(-1.2, Math.min(1.2, c.pitch + dy * 0.01));
         },
         onPanResponderRelease: () => {
           const t = touch.current;
+          // eslint-disable-next-line react-hooks/purity -- Date.now() is read inside a touch event, not during render
+          if (drawing.current) { if (!t.multi) endStroke(queue.current, 'end'); return; }
           // eslint-disable-next-line react-hooks/purity -- Date.now() is read inside a touch event, not during render
           if (!t.multi && t.moved < 12 && Date.now() - t.t0 < 500) control.current.tap = { x: t.x0, y: t.y0 };
         },
@@ -320,7 +378,7 @@ export function Body3D(props: Body3DProps) {
     <View style={styles.fill} accessible={props.accessibilityLabel !== undefined} accessibilityLabel={props.accessibilityLabel} {...responder.panHandlers}>
       <Canvas camera={{ position: [0, 0, 5], fov: FOV, near: 0.05, far: 100 }}>
         <StudioLights />
-        <Scene {...props} control={control} />
+        <Scene {...props} control={control} queue={queue} />
       </Canvas>
     </View>
   );

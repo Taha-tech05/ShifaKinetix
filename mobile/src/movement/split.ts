@@ -14,8 +14,8 @@ export interface SplitInput {
   indices: Uint32Array;
 }
 
-export interface SplitPiece {
-  group: Group;
+export interface SplitPiece<G extends string = Group> {
+  group: G;
   /** Triangles of structures that are highlighted (they get their own mesh and material). */
   highlight: boolean;
   /** Tag of the triangles' structures (a structure id), or null for the untagged rest. Each tag gets its own material. */
@@ -39,8 +39,8 @@ export function groupLookup(rig: Pick<ArmRig, 'segments'>): (meshName: string) =
  * `tagOf` maps a mesh name to a tag (or null); each tag can then get its own material (tint, ghost) without changing
  * the base material of the rest of the model.
  */
-export function splitIndicesTagged(input: SplitInput, groupOf: (meshName: string) => Group, tagOf: (meshName: string) => string | null): SplitPiece[] {
-  const buckets = new Map<string, { group: Group; tag: string | null; ranges: [number, number][] }>();
+export function splitIndicesTagged<G extends string>(input: SplitInput, groupOf: (meshName: string) => G, tagOf: (meshName: string) => string | null): SplitPiece<G>[] {
+  const buckets = new Map<string, { group: G; tag: string | null; ranges: [number, number][] }>();
   for (let m = 0; m < input.names.length; m++) {
     const group = groupOf(input.names[m]);
     const tag = tagOf(input.names[m]);
@@ -48,7 +48,7 @@ export function splitIndicesTagged(input: SplitInput, groupOf: (meshName: string
     if (!buckets.has(key)) buckets.set(key, { group, tag, ranges: [] });
     buckets.get(key)!.ranges.push([input.triStart[m], input.triCount[m]]);
   }
-  const pieces: SplitPiece[] = [];
+  const pieces: SplitPiece<G>[] = [];
   for (const b of buckets.values()) {
     let triangles = 0;
     for (const [, c] of b.ranges) triangles += c;

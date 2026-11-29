@@ -8,7 +8,7 @@ import { SceneHostContext } from '../../ui/scene';
 import { ThemeScope, useTheme } from '../../ui/ThemeProvider';
 
 /** Routes of the symptom flow that live on the dark 3D screen: one persistent body and one glass sheet. */
-const SCENE_ROUTES = new Set(['intro', 'sex', 'fork', 'body', 'confirm', 'basics', 'danger', 'reask', 'safe', 'movement', 'result', 'urgent', 'unclear', 'region-unavailable']);
+const SCENE_ROUTES = new Set(['intro', 'sex', 'fork', 'body', 'confirm', 'basics', 'danger', 'reask', 'safe', 'trace', 'movement', 'result', 'urgent', 'unclear', 'region-unavailable']);
 
 /**
  * Screens a patient with a chosen spot in a region that is NOT enabled may still open: picking another spot, and the stop screens.

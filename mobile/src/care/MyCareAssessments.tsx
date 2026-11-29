@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
@@ -54,6 +55,7 @@ export function MyCareAssessments({ api, recentId, shared, focused }: Props) {
   if (listed && !selected && error) return <Card tone="gray"><AppText variant="body" accessibilityRole="alert">{t(careErrorKey(error))}</AppText></Card>;
   if (listed && !selected && list === null) return <Card tone="gray"><AppText variant="body">{t('care.listLoading')}</AppText></Card>;
 
+  const regionOfSelected = all.find((i) => i.intakeId === selected)?.region;
   const areaName = (region: string) => (region in REGIONS ? t(`care.area.${region as RegionKey}`) : region);
   return (
     <View style={styles.stack}>
@@ -70,6 +72,10 @@ export function MyCareAssessments({ api, recentId, shared, focused }: Props) {
             );
           })}
         </View>
+      ) : null}
+      {api && selected ? (
+        <Button variant="outline" label={t('checkIn.open')} onPress={() => router.push({ pathname: '/check-in',
+          params: { intake: selected, ...(regionOfSelected ? { region: regionOfSelected } : {}) } } as never)} />
       ) : null}
       {/* keyed: another assessment starts with an empty conversation, never with the last one's messages */}
       <MyCareThread key={selected ?? 'none'} api={api} intakeId={selected} focused={focused} />

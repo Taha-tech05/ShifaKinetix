@@ -23,6 +23,7 @@ jest.mock('react-native-gesture-handler', () => {
 });
 jest.mock('../src/components/BodyViewer', () => ({ BodyViewer: () => null }));
 jest.mock('../src/components/movement/MovementStage', () => ({ MovementStage: () => null }));
+jest.mock('../src/components/movement/LegStage', () => ({ LegStage: () => null }));
 jest.mock('../src/components/SosButton', () => ({ SosButton: () => require('react').createElement('SosButton') }));
 jest.mock('../src/ui/LanguageMenu', () => ({ LanguageMenu: () => null }));
 jest.mock('../src/ui/Legend', () => ({ Legend: () => null }));

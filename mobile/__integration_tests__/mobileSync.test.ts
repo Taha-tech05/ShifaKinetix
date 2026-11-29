@@ -9,6 +9,7 @@ import { ApiClient } from '../src/storage/apiClient';
 import * as SafetyCoordinator from '../src/gate/safetySession';
 import { submitMovementDurable, goBackDurable } from '../src/flow/live';
 import { loadCases } from '../src/server/cases';
+import { checkInQuestions, sendCheckIn } from '../src/care/checkInApi';
 import kneeCases from '../../shared/gate_test_cases_knee.json';
 import { LOW_RISK } from '../__tests__/support/safetyAnswers';
 
@@ -184,6 +185,30 @@ test('a changed safety answer: the server history keeps the first and the change
   const history = (await doctor.audit(id)).answerHistory.filter((a) => a.questionId === 'numb');
   expect(history.map((a) => a.answer.value)).toEqual([false, true]);
   expect(await patient.gate(id)).toEqual(await opened.store.savedGate(id));
+}, 30000);
+
+// Follow-up check-in: the phone's client against the real server.
+test('a check-in: calm, then a danger answer escalates; another region is refused until it is switched on', async () => {
+  const id = `http-checkin-${++sequence}`;
+  await opened.store.createIntake(id, 'shoulder');
+  await opened.store.saveAnswer(id, negative('numb'));
+  await opened.store.syncOrdered(id, 'fictional-patient', (e) => patient.send(e));
+  const asked = checkInQuestions('shoulder');
+  const calm = asked.map((q) => negative(q.questionId));
+  const first = await sendCheckIn(patient, id, 'one', 'same', calm);
+  expect(first.status).toBe('stored');
+  expect(first.askAgain).toEqual([]);
+  expect(first.gate.verdict).not.toBe('RED_FLAG');
+  expect((await sendCheckIn(patient, id, 'one', 'same', calm)).status).toBe('duplicate');
+  const danger = await sendCheckIn(patient, id, 'two', 'worse', [{ ...calm[0], value: true }]);
+  expect(danger.gate.verdict).toBe('RED_FLAG');
+  expect(danger.escalated).toBe(true);
+  const kneeId = `http-checkin-knee-${++sequence}`;
+  await opened.store.createIntake(kneeId, 'knee');
+  const knee = (kneeCases.cases as { answers: SafetyAnswer[]; expectedOutput: { verdict: string } }[]).find((c) => c.expectedOutput.verdict === 'SAFE')!;
+  for (const a of knee.answers) await opened.store.saveAnswer(kneeId, a);
+  await opened.store.syncOrdered(kneeId, 'fictional-patient', (e) => patient.send(e));
+  await expect(sendCheckIn(patient, kneeId, 'k', 'same', [])).rejects.toMatchObject({ kind: 'region' });
 }, 30000);
 
 // T6: a knee intake is uploaded with its region and judged by the SERVER under the knee bank; the answers are the same ones the phone judged.

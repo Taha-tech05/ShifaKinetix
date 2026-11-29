@@ -11,10 +11,11 @@ import { CategoryRows, muscleName, NarrowingChips, useCategoryName } from '../..
 import { SafeGuard } from '../../flow/SafeGuard';
 import { AutoUploadNotice } from '../../server/autoUpload';
 import { MOVEMENTS, localized } from '../../movement/movements';
-import { findGuidedMovement } from '../../movement/regionMovements';
+import { findGuidedMovement, movementsFor } from '../../movement/regionMovements';
 import { areaStage } from '../../movement/stillStage';
 import { expandStructureIds } from '../../narrowing/muscles';
 import { LEGACY_FLOW_REGION } from '../../regions/registry';
+import type { RegionKey } from '../../regions/registry';
 import { narrowingRegion } from '../../narrowing/regionData';
 import { approxAreaIds } from '../../narrowing/approxArea';
 import { questionText } from '../../narrowing/bank';
@@ -113,6 +114,14 @@ function CandidateRow({ c }: { c: LiveCandidate }) {
   );
 }
 
+/**
+ * Mode A: a region with no guided movements is narrowed by questions only. There, whatever the questions cannot separate goes to a
+ * doctor, so reaching one is the screen's main action (team decision 2026-11-29). The four regions with movements keep the note.
+ */
+export function questionsOnly(region: RegionKey): boolean {
+  return movementsFor(region).length === 0;
+}
+
 /** A doctor is suggested when the candidates are one cluster, when none stands out, or when the best match is only Low. */
 export function suggestDoctorLive(s: LiveState | null): boolean {
   if (s?.outcome === 'category') return true; // not a muscle problem, or unclear: a doctor or physio
@@ -163,6 +172,7 @@ function ResultBody() {
   const side = sideOfRegion(sel?.regionId) ?? 'right';
   const behind = sel?.subRegionId === 'back' || sel?.subRegionId === 'scapular';
   const doctor = suggestDoctorLive(state);
+  const toDoctor = doctor && questionsOnly(region);
   // the same full-screen body as every other step of the flow (report/_layout draws it); this screen only says what to show on it
   const sex = useSession((s) => s.sex) ?? 'male';
   useSceneStep({
@@ -188,7 +198,17 @@ function ResultBody() {
             {t('live.enough')}
           </AppText>
         ) : null}
-        {doctor && !categoryResult ? (
+        {toDoctor ? (
+          <>
+            <Card tone="mint" row>
+              <Ionicons name="medkit-outline" size={24} color={colors.accentText} />
+              <AppText variant="bodyStrong" color={colors.text} style={styles.col} accessibilityRole="alert">
+                {t('result.questionsCannotSeparate')}
+              </AppText>
+            </Card>
+            <Button label={t('scene.connectDoctor')} onPress={() => router.push('/report/doctor')} />
+          </>
+        ) : doctor && !categoryResult ? (
           <Card tone="mint" row>
             <Ionicons name="medkit-outline" size={24} color={colors.accentText} />
             <AppText variant="body" color={colors.text} style={styles.col}>
@@ -261,8 +281,10 @@ function ResultBody() {
           </>
         )}
         <ReviewAnswers entries={history.filter((h) => !h.supersededAt)} />
-        <Button label={t('result.seeAdvice')} onPress={() => router.push('/report/choice')} />
-        <Button variant="text" label={categoryResult ? t('live.talkPhysio') : t('result.talkDoctor')} onPress={() => router.push('/report/doctor')} />
+        <Button label={t('result.seeAdvice')} variant={toDoctor ? 'outline' : undefined} onPress={() => router.push('/report/choice')} />
+        {toDoctor ? null : (
+          <Button variant="text" label={categoryResult ? t('live.talkPhysio') : t('result.talkDoctor')} onPress={() => router.push('/report/doctor')} />
+        )}
       </SceneSheetContent>
     </>
   );

@@ -9,7 +9,7 @@ import { useT } from '../store/settings';
 import { gradients, MIN_TAP, shadows, spacing } from '../theme';
 import { AppText } from './AppText';
 import { Body3D } from './body3d/Body3D';
-import type { BodyFocus, PickResult, ProjectedPoint } from './body3d/Body3D';
+import type { Body3DProps, BodyFocus, PickResult, ProjectedPoint } from './body3d/Body3D';
 import { usePack } from './body3d/usePack';
 import { useScreenFocused } from './body3d/useScreenFocused';
 import { BodyPicker } from './BodyPicker';
@@ -43,6 +43,9 @@ export interface BodyViewerProps {
   onProject?: (p: ProjectedPoint | null) => void;
   /** Receives every tap as the picker resolved it (a shoulder selection, another body area, or nothing), instead of onSelect and the hint. */
   onRawPick?: (r: PickResult) => void;
+  /** Drawing on the body, and turning it from buttons (see Body3D). */
+  draw?: Body3DProps['draw'];
+  turn?: Body3DProps['turn'];
   /** Camera focus and marker points (see Body3D). */
   focus?: BodyFocus | null;
   markers?: BodySelection['point'][];
@@ -110,7 +113,7 @@ function LayerMenu({ layer, onChange }: { layer: BodyLayer; onChange: (l: BodyLa
  * A tap on another body area (neck, chest, upper arm, ...) shows a "Full project" message and selects nothing.
  * Nothing else in the app depends on this component working.
  */
-export function BodyViewer({ highlightedIds = [], highlightNames = [], tintNames, layer: initialLayer = 'muscle', onLayerChange, onSelect, bare = false, readOnly = false, anchor, onProject, onMessage, onStatus, frameInset, onRawPick, focus, markers }: BodyViewerProps) {
+export function BodyViewer({ highlightedIds = [], highlightNames = [], tintNames, layer: initialLayer = 'muscle', onLayerChange, onSelect, bare = false, readOnly = false, anchor, onProject, onMessage, onStatus, frameInset, onRawPick, focus, markers, draw, turn }: BodyViewerProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
@@ -186,6 +189,8 @@ export function BodyViewer({ highlightedIds = [], highlightNames = [], tintNames
             onProject={onProject}
             frameInset={frameInset}
             focus={focus}
+            draw={draw}
+            turn={turn}
             markers={markers}
             markerColor={colors.accent}
             accessibilityLabel={t('body.tapHint')}

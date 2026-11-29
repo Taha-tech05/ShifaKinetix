@@ -33,6 +33,10 @@ import { useChrome } from '../store/chrome';
 import { useSession } from '../store/session';
 import { useT } from '../store/settings';
 import { Callout } from './Callout';
+import { LegStage } from '../components/movement/LegStage';
+import { LEG_MOVEMENTS } from '../movement/legPose';
+import type { StageProps } from './scene';
+import { TraceBody } from '../trace/TraceBody';
 import { PairView, useChatPairs } from './ChatHistory';
 import type { Pair } from './ChatHistory';
 import { BotBubble, TypingDots, UserBubble, useTypingDelay } from './chat';
@@ -51,7 +55,7 @@ import { MIN_TOUCH, font, studio } from './theme';
 /** Routes that accept taps on the body. */
 const TAPPABLE = new Set(['body', 'confirm']);
 /** Routes that show the 3D body: the area tap, the narrowing and movement steps, the result. Not the intro or the male/female choice: the body is drawn once the model is chosen. */
-const BODY_ROUTES = new Set(['fork', 'body', 'confirm', 'movement', 'result']);
+const BODY_ROUTES = new Set(['fork', 'body', 'confirm', 'trace', 'movement', 'result']);
 /** The routes that ask the fixed safety questions. */
 const SAFETY_ROUTES = new Set(['danger', 'reask']);
 /** Routes that use the movement stage (the rigged body with highlights); the others use the picking body. */
@@ -280,6 +284,28 @@ function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollU
   );
 }
 
+function StaticMovementStage({ still, side, layer, frameInset, reduceMotion, onStatus }: {
+  still: NonNullable<StageProps['still']>; side: 'right' | 'left'; layer: BodyLayer; frameInset: number; reduceMotion: boolean;
+  onStatus: (s: 'loading' | 'ready' | 'plain') => void;
+}) {
+  const picture = (
+    <BodyViewer
+      bare
+      readOnly
+      layer={layer}
+      frameInset={frameInset}
+      highlightedIds={[]}
+      onSelect={() => undefined}
+      focus={still.focus}
+      tintNames={still.tintNames}
+      onStatus={onStatus}
+    />
+  );
+  if (!LEG_MOVEMENTS[still.id]) return picture;
+  return <LegStage key={still.id} movementId={still.id} side={side} layer={layer} tintNames={still.tintNames} frameInset={frameInset}
+    reduceMotion={reduceMotion} fallback={picture} />;
+}
+
 /** The progress line grows to its new length instead of jumping. */
 function ProgressFill({ value, color }: { value: number; color: string }) {
   const w = useSharedValue(value);
@@ -493,18 +519,9 @@ export function SceneHost({ leaf }: { leaf: string }) {
                 onStatus={setStatus}
               />
             ) : movementStage && stage?.still ? (
-              // a static movement (knee, ankle, lower back): the body is still, framed on the region, with the structures that may hurt tinted
-              <BodyViewer
-                bare
-                readOnly
-                layer={layer}
-                frameInset={stageBottom}
-                highlightedIds={[]}
-                onSelect={() => undefined}
-                focus={stage.still.focus}
-                tintNames={stage.still.tintNames}
-                onStatus={setStatus}
-              />
+              // knee, ankle and lower back: the movement moves on the body where there is a picture for it (movement/legPose.ts); the
+              // still body, framed on the region with the structures that may hurt tinted, is shown otherwise and while it loads
+              <StaticMovementStage still={stage.still} side={stage.side} layer={layer} frameInset={stageBottom} reduceMotion={reduceMotion} onStatus={setStatus} />
             ) : movementStage && stage?.movement ? (
               <MovementStage
                 ref={stageRef}
@@ -524,6 +541,8 @@ export function SceneHost({ leaf }: { leaf: string }) {
                 onLayerChange={setLayer}
                 style={styles.fill}
               />
+            ) : leaf === 'trace' ? (
+              <TraceBody layer={layer} frameInset={stageBottom} onStatus={setStatus} />
             ) : (
               <BodyViewer
                 bare
