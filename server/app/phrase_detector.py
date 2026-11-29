@@ -1,8 +1,8 @@
 """Deterministic red-flag phrase detector for patient chat text. Draft, awaiting clinician review.
 
-Runs BEFORE any language model and on every patient message. It reads
-shared/red_flag_phrases.json (English, Roman Urdu, Urdu script), which Zaid owns; the TypeScript
-detector reads the same file and the parity script must show both agree.
+Runs BEFORE any language model and on every patient message the server receives. It reads
+shared/red_flag_phrases.json (English, Roman Urdu, Urdu script), which Zaid owns. There is no copy of this detector
+on the phone: words that never reach the server are not checked.
 
 Each entry belongs to one region (`region`, the registry key; absent means the shoulder) and is checked against THAT region's
 question bank. A region with no entry has no phrase list: `supports(region)` is False, `detect` finds nothing for it, and the
