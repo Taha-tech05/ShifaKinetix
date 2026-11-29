@@ -7,7 +7,7 @@ import { Button } from '../components/Button';
 import { radius, spacing } from '../theme';
 import { useServer } from './connection';
 import { autoUploadEnabled } from './defaults';
-import { savedAssessment, uploadSavedAssessment } from './uploadAssessment';
+import { markAssessmentFinished, savedAssessment, uploadSavedAssessment } from './uploadAssessment';
 import type { UploadDeps } from './uploadAssessment';
 import { useMemo } from 'react';
 import { useTheme } from '../ui/ThemeProvider';
@@ -42,6 +42,9 @@ export async function autoUploadAssessment(isCurrent: () => boolean = () => true
  * retried: uploading a half-answered one would make the server call it unclear. In memory only.
  */
 export const usePendingUpload = create<{ intakeId: string | null }>(() => ({ intakeId: null }));
+
+/** Never throws: a failure here must not stop the upload, which may be carrying a red flag. */
+const markFinished = () => markAssessmentFinished().catch(() => undefined);
 
 /** How often a failed upload is tried again while the app is open. */
 export const RETRY_MS = 30_000;
@@ -127,6 +130,7 @@ export function AutoUploadNotice({ quiet = false }: { quiet?: boolean }) {
 
   const run = useCallback(async () => {
     setState({ phase: 'working' });
+    await markFinished();
     const result = await upload();
     if (!alive.current) return;
     setState(result.ok ? { phase: 'sent' } : { phase: 'failed', message: result.message, intakeId: usePendingUpload.getState().intakeId });
@@ -142,6 +146,11 @@ export function AutoUploadNotice({ quiet = false }: { quiet?: boolean }) {
     }
     return () => { alive.current = false; };
   }, [run]);
+
+  // these screens end the flow: "finished" is saved even when automatic upload is switched off (run() saves it when it is on)
+  useEffect(() => {
+    if (!autoUploadEnabled()) void markFinished();
+  }, []);
 
   if (state.phase === 'off') return null;
   if (sent) return quiet ? null : <AppText variant="secondary" color={colors.muted}>Sent to the server.</AppText>;
