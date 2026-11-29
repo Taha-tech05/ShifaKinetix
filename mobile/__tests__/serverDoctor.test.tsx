@@ -1,7 +1,7 @@
 import { act, create } from 'react-test-renderer';
 import DoctorLookup from '../src/app/server/doctor';
 import * as expoRouter from 'expo-router';
-import { candidateIds, loadCases } from '../src/server/cases';
+import { loadCases } from '../src/server/cases';
 import DoctorReportRoute from '../src/app/server/doctor/report';
 import DoctorAudit from '../src/app/server/doctor/audit';
 import { useServer } from '../src/server/connection';
@@ -92,33 +92,38 @@ describe('every doctor screen carries the demo notice and the Doctor chip', () =
 });
 
 const GATE = (verdict: string) => ({ verdict, firedRules: verdict === 'SAFE' ? [] : [{ ruleId: 'R', reason: 'r', source: 's', matchedAnswers: [] }] });
-/** The server's gate answers for the three demo cases; a case missing here is "not found" (404). */
-function gates(table: Record<string, string | number>, role: 'patient' | 'doctor' = 'doctor') {
+type Row = [id: string, verdict: string | null, thread?: string | null];
+const item = ([intakeId, lastGateVerdict, threadStatus = null]: Row) => ({ intakeId, region: 'knee', createdAt: '2026-11-29T10:00:00+00:00',
+  lastGateVerdict, threadStatus, patientId: 'p-1', patientName: null });
+/** The server's list, newest first, and its gate answers for single assessments (a missing one is "not found"). */
+function server(rows: Row[], gate: Record<string, string | number> = {}, role: 'patient' | 'doctor' = 'doctor', total = rows.length) {
   request.mockImplementation(async (url: string) => {
     if (url.endsWith('/auth/me')) return json({ id: 'demo', role });
+    const page = /\/intakes\?limit=(\d+)&offset=(\d+)$/.exec(url);
+    if (page) return json({ intakes: rows.slice(Number(page[2]), Number(page[2]) + Number(page[1])).map(item), total });
     const m = /\/intakes\/([^/]+)\/gate$/.exec(url);
     if (m) {
-      const v = table[decodeURIComponent(m[1])];
+      const v = gate[decodeURIComponent(m[1])];
       return typeof v === 'string' ? json(GATE(v)) : json({}, typeof v === 'number' ? v : 404);
     }
     return json({}, 404);
   });
 }
 const order = () => (JSON.stringify(tree.toJSON()).match(/"(?:Urgent|Not sure|Safe|Could not load)"/g) ?? []).map((x) => x.replace(/"/g, ''));
+const direct = () => new ApiClient('https://demo.example', 'tok', fetch, false, 200);
 
 describe('latest cases', () => {
-  const ALL = { 'demo-case-safe': 'SAFE', 'demo-case-danger': 'RED_FLAG', 'demo-case-unsure': 'CLARIFY' };
-  test('lists the cases urgent first, judged by the server gate, with no ID typing', async () => {
-    connect('doctor', ''); gates(ALL);
+  const ALL: Row[] = [['demo-case-safe', 'SAFE'], ['demo-case-danger', 'RED_FLAG'], ['demo-case-unsure', 'CLARIFY']];
+  test('lists every assessment urgent first, from the server list, with no ID typing and no gate run', async () => {
+    connect('doctor', ''); server(ALL);
     await render(<DoctorLookup />);
     expect(order().slice(0, 3)).toEqual(['Urgent', 'Not sure', 'Safe']);
     expect(text()).toContain('Latest cases');
     expect(tree.root.findAll((n) => (n.type as unknown) === 'TextInput')).toHaveLength(0);
-    expect(urls().filter((u) => u.endsWith('/gate')).sort()).toEqual(
-      ['demo-case-danger', 'demo-case-safe', 'demo-case-unsure'].map((id) => `https://demo.example/intakes/${id}/gate`));
+    expect(urls().filter((u) => !u.endsWith('/auth/me'))).toEqual(['https://demo.example/intakes?limit=200&offset=0']);
   });
   test('tapping a case opens its doctor report', async () => {
-    connect('doctor', ''); gates(ALL);
+    connect('doctor', ''); server(ALL);
     const push = jest.spyOn(expoRouter.router, 'push');
     await render(<DoctorLookup />);
     const danger = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && String(n.props.accessibilityLabel).startsWith('Urgent:'))[0];
@@ -127,44 +132,65 @@ describe('latest cases', () => {
     expect(push).toHaveBeenCalledWith('/server/doctor/report');
     push.mockRestore();
   });
-  test('cases uploaded from this phone are listed too, and ranked by their own verdict', async () => {
-    connect('doctor', ''); useServer.setState({ recentIntakeIds: ['intake-77'] });
-    gates({ ...ALL, 'demo-case-danger': 'SAFE', 'intake-77': 'RED_FLAG' });
+  test('an assessment this phone never uploaded is listed too, and ranked by its own verdict', async () => {
+    connect('doctor', ''); server([['demo-case-safe', 'SAFE'], ['intake-77', 'RED_FLAG']]);
     await render(<DoctorLookup />);
-    expect(text()).toContain('Uploaded from this phone');
+    expect(text()).toContain('Patient · knee');
     expect(order()[0]).toBe('Urgent');
-    expect(text().indexOf('intake-77')).toBeLessThan(text().indexOf('demo-case-unsure'));
+    expect(text().indexOf('intake-77')).toBeLessThan(text().indexOf('demo-case-safe'));
   });
-  test('a case the server could not judge is never shown as safe and is not placed after the safe ones', async () => {
-    connect('doctor', ''); gates({ 'demo-case-safe': 'SAFE', 'demo-case-danger': 500, 'demo-case-unsure': 'CLARIFY' });
+  test('with no recorded gate run the server is asked, and an answer it cannot give is never safe nor placed after the safe ones', async () => {
+    connect('doctor', ''); server([['safe', 'SAFE'], ['broken', null], ['fresh', null], ['unsure', 'CLARIFY']], { broken: 500, fresh: 'RED_FLAG' });
     await render(<DoctorLookup />);
-    expect(order().slice(0, 3)).toEqual(['Not sure', 'Could not load', 'Safe']);
+    expect(order().slice(0, 4)).toEqual(['Urgent', 'Not sure', 'Could not load', 'Safe']);
+    expect(urls().filter((u) => u.endsWith('/gate')).sort()).toEqual(['https://demo.example/intakes/broken/gate', 'https://demo.example/intakes/fresh/gate']);
   });
-  test('if no case can be loaded it says so and shows no verdict', async () => {
-    connect('doctor', ''); request.mockImplementation(async (url: string) => url.endsWith('/auth/me') ? json({ id: 'demo', role: 'doctor' }) : json({}, 503));
+  test('if no case can be judged it says so and shows no verdict', async () => {
+    connect('doctor', ''); server([['a', null], ['b', null]], { a: 503, b: 503 });
     await render(<DoctorLookup />);
     expect(text()).toContain('None of the cases could be loaded');
     expect(text()).toContain('This is not a result');
     expect(order().every((x) => x === 'Could not load')).toBe(true);
     expect(text()).not.toContain('"Safe"');
   });
-  test('a network failure is not a verdict either', async () => {
-    connect('doctor', ''); request.mockRejectedValue(new Error('Network request failed'));
+  test.each([['a server error', async () => json({}, 503)], ['a network failure', async () => { throw new Error('Network request failed'); }],
+    ['a list in the wrong form', async () => json({ intakes: [{ ...item(['a', 'SAFE']), score: 1 }], total: 1 })]] as const)(
+    '%s on the list shows an error and no verdict', async (_n, reply) => {
+      connect('doctor', ''); request.mockImplementation(async (url: string) => url.endsWith('/auth/me') ? json({ id: 'demo', role: 'doctor' }) : reply());
+      await render(<DoctorLookup />);
+      expect(text()).toContain('Cases unavailable.');
+      expect(order()).toEqual([]);
+    });
+  test('an empty server says so', async () => {
+    connect('doctor', ''); server([]);
     await render(<DoctorLookup />);
-    expect(text()).toContain('None of the cases could be loaded');
+    expect(text()).toContain('The server has no assessments yet.');
   });
   test('cases are not asked for as a patient', async () => {
-    connect('patient', ''); gates(ALL, 'patient');
+    connect('patient', ''); server(ALL, {}, 'patient');
     await render(<DoctorLookup />);
     expect(text()).toContain('Doctor access required.');
-    expect(urls().some((u) => u.endsWith('/gate'))).toBe(false);
+    expect(urls().some((u) => u.includes('/intakes'))).toBe(false);
   });
-  test('the list logic: urgent, not sure, unjudged, then safe; ids are not repeated', async () => {
-    expect(candidateIds(['demo-case-safe', 'x']).map((c) => c.id)).toEqual(['demo-case-safe', 'x', 'demo-case-danger', 'demo-case-unsure']);
-    const api = new ApiClient('https://demo.example', 'tok', fetch, false, 200);
-    gates({ a: 'SAFE', b: 'CLARIFY', c: 404, d: 'RED_FLAG', 'demo-case-safe': 'SAFE', 'demo-case-danger': 'SAFE', 'demo-case-unsure': 'SAFE' });
-    const rows = await loadCases(api, ['a', 'b', 'c', 'd']);
-    expect(rows.slice(0, 4).map((r) => r.verdict)).toEqual(['RED_FLAG', 'CLARIFY', null, 'SAFE']);
+  test('the list logic: urgent, not sure, unjudged, safe but still waiting for a doctor, then safe', async () => {
+    server([['s', 'SAFE'], ['w', 'SAFE', 'escalated'], ['n', null], ['c', 'CLARIFY'], ['r', 'RED_FLAG'], ['r2', 'RED_FLAG']]);
+    const { rows, total } = await loadCases(direct());
+    expect(rows.map((r) => r.id)).toEqual(['r', 'r2', 'c', 'n', 'w', 's']); // the server's newest-first order is kept inside a group
+    expect(rows.find((r) => r.id === 'w')?.waiting).toBe(true);
+    expect(total).toBe(6);
+  });
+  test('all pages are read before sorting, so an older urgent case is not left out', async () => {
+    const many: Row[] = Array.from({ length: 450 }, (_, n) => [`i-${n}`, n === 449 ? 'RED_FLAG' : 'SAFE']);
+    server(many);
+    const { rows } = await loadCases(direct());
+    expect(rows).toHaveLength(450);
+    expect(rows[0].id).toBe('i-449');
+    expect(urls()).toEqual([0, 200, 400].map((o) => `https://demo.example/intakes?limit=200&offset=${o}`));
+  });
+  test('more assessments than are read: the screen says older ones, urgent included, are missing', async () => {
+    connect('doctor', ''); server(ALL, {}, 'doctor', 5000);
+    await render(<DoctorLookup />);
+    expect(text()).toContain('Older ones, urgent ones included, are not in this list.');
   });
 });
 

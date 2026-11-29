@@ -6,7 +6,7 @@ import { AppText } from '../../../components/AppText';
 import { Button } from '../../../components/Button';
 import { Card } from '../../../components/Card';
 import { loadCases } from '../../../server/cases';
-import type { CaseRow } from '../../../server/cases';
+import type { Cases } from '../../../server/cases';
 import { DoctorRequired, useDoctorApi } from '../../../server/doctorAccess';
 import { useServer } from '../../../server/connection';
 import { Problem, ServerScreen } from '../../../server/ServerScreen';
@@ -30,23 +30,22 @@ export default function DoctorCases() {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const doctor = useDoctorApi();
-  const recent = useServer((s) => s.recentIntakeIds);
   const setLookupId = useServer((s) => s.setLookupId);
-  const [state, setState] = useState<{ rows?: CaseRow[]; error?: string }>({});
+  const [state, setState] = useState<{ cases?: Cases; error?: string }>({});
   const [attempt, setAttempt] = useState(0);
   const api = doctor?.api;
 
   useEffect(() => {
     if (!api) return;
     let active = true;
-    loadCases(api, recent)
-      .then((rows) => { if (active) setState({ rows }); })
+    loadCases(api)
+      .then((cases) => { if (active) setState({ cases }); })
       .catch((e: unknown) => { if (active) setState({ error: e instanceof Error ? e.message : 'The cases could not be loaded.' }); });
     return () => { active = false; };
-  }, [api, recent, attempt]);
+  }, [api, attempt]);
 
   if (!doctor) return <DoctorRequired title="Latest cases" />;
-  const rows = state.rows;
+  const rows = state.cases?.rows;
   const everyCaseFailed = rows !== undefined && rows.length > 0 && rows.every((r) => r.verdict === null);
   return (
     <ServerScreen title="Latest cases">
@@ -56,7 +55,11 @@ export default function DoctorCases() {
       {!rows && !state.error ? <AppText accessibilityRole="alert">Loading the cases…</AppText> : null}
       <Problem text={state.error ? `Cases unavailable. ${state.error}` : ''} />
       {everyCaseFailed ? (
-        <Problem text="None of the cases could be loaded from the server. This is not a result: check the connection, or run the seed script (python -m app.seed_cases)." />
+        <Problem text="None of the cases could be loaded from the server. This is not a result: check the connection." />
+      ) : null}
+      {rows?.length === 0 ? <AppText>The server has no assessments yet. For the demo cases, run python -m app.seed_cases.</AppText> : null}
+      {state.cases && state.cases.total > state.cases.rows.length ? (
+        <Problem text={`Showing the newest ${state.cases.rows.length} of ${state.cases.total} assessments. Older ones, urgent ones included, are not in this list.`} />
       ) : null}
       {rows?.map((c) => {
         const chip = chips(colors)[c.verdict ?? 'NONE'];
@@ -68,6 +71,8 @@ export default function DoctorCases() {
             <View style={styles.col}>
               <AppText variant="bodyStrong" color={colors.text}>{c.label}</AppText>
               <AppText variant="secondary" color={colors.muted}>{c.id}</AppText>
+              <AppText variant="secondary" color={colors.muted}>{`${c.createdAt.slice(0, 16).replace('T', ' ')} UTC`}</AppText>
+              {c.waiting ? <AppText variant="secondary" color={colors.text}>Waiting for a doctor to reply</AppText> : null}
               <View style={styles.row}>
                 <AppText variant="bodyStrong" color={chip.color}>{chip.text}</AppText>
                 <AppText variant="secondary" color={colors.muted}>Open report</AppText>
@@ -81,7 +86,7 @@ export default function DoctorCases() {
       })}
       <Button label="Refresh" variant="outline" onPress={() => { setState({}); setAttempt((n) => n + 1); }} />
       <AppText variant="secondary" color={colors.muted}>
-        The server cannot list all assessments yet, so this shows the demo cases and anything uploaded from this phone. Each refresh is recorded in the server audit trail.
+        Every assessment on the server, with the result of its last safety check there. Open a case for its report.
       </AppText>
     </ServerScreen>
   );

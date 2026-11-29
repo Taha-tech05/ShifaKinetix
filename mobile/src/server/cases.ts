@@ -1,42 +1,45 @@
 import type { Verdict } from '../gate/evaluate';
 import type { ApiClient } from '../storage/apiClient';
+import { listIntakes } from './intakeList';
+import type { IntakeSummary } from './intakeList';
 
-/**
- * The server has no endpoint that lists assessments (docs/server-api.md has none), so the doctor's "Latest cases" are the ones
- * this app can name: the three demo cases made by `python -m app.seed_cases`, and any assessment uploaded from this phone in
- * this run. Each one is judged by the server's own gate (GET /intakes/{id}/gate). Replace `candidateIds` with the server list
- * when GET /intakes exists.
- */
-export const DEMO_CASES: { id: string; label: string }[] = [
-  { id: 'demo-case-danger', label: 'Demo case: danger answer (fake)' },
-  { id: 'demo-case-safe', label: 'Demo case: all clear (fake)' },
-  { id: 'demo-case-unsure', label: 'Demo case: not sure (fake)' },
-];
+/** Names for the three fake cases made by `python -m app.seed_cases`. */
+const DEMO_LABELS = new Map([
+  ['demo-case-danger', 'Demo case: danger answer (fake)'],
+  ['demo-case-safe', 'Demo case: all clear (fake)'],
+  ['demo-case-unsure', 'Demo case: not sure (fake)'],
+]);
 
 export interface CaseRow {
   id: string;
   label: string;
+  region: string;
+  createdAt: string;
   /** The server's verdict, or null when the server could not give one (error, timeout, not found). Never treated as safe. */
   verdict: Verdict | null;
+  /** The conversation is waiting for a doctor. It stays so even if a later check says SAFE. */
+  waiting: boolean;
 }
+export interface Cases { rows: CaseRow[]; total: number }
 
-/** Urgent first, then not sure, then cases the server could not judge, and the cleared ones last. */
-const ORDER = (v: Verdict | null) => (v === 'RED_FLAG' ? 0 : v === 'CLARIFY' ? 1 : v === null ? 2 : 3);
+/** Urgent first, then not sure, then cases the server could not judge, then cleared ones still waiting for a doctor, then the rest. */
+const rank = (r: CaseRow) => (r.verdict === 'RED_FLAG' ? 0 : r.verdict === 'CLARIFY' ? 1 : r.verdict === null ? 2 : r.waiting ? 3 : 4);
 
-export const candidateIds = (recent: string[]): { id: string; label: string }[] => {
-  const known = new Map(DEMO_CASES.map((c) => [c.id, c.label]));
-  const ids = [...recent, ...DEMO_CASES.map((c) => c.id)];
-  return [...new Set(ids)].map((id) => ({ id, label: known.get(id) ?? 'Uploaded from this phone' }));
-};
+const label = (i: IntakeSummary) => DEMO_LABELS.get(i.intakeId) ?? `${i.patientName || 'Patient'} · ${i.region.replace(/_/g, ' ')}`;
 
-export async function loadCases(api: ApiClient, recent: string[]): Promise<CaseRow[]> {
-  const rows = await Promise.all(candidateIds(recent).map(async ({ id, label }): Promise<CaseRow> => {
-    try {
-      return { id, label, verdict: (await api.gate(id)).verdict };
-    } catch {
-      return { id, label, verdict: null };
+/**
+ * The doctor's cases, from the server's own list (GET /intakes). The verdict is the last gate run the server recorded; the list runs
+ * no gate. Where there is none, the server is asked for a fresh one, and a failure stays "unknown".
+ */
+export async function loadCases(api: ApiClient): Promise<Cases> {
+  const { intakes, total } = await listIntakes(api, 'doctor');
+  const rows = await Promise.all(intakes.map(async (i): Promise<CaseRow> => {
+    let verdict = i.lastGateVerdict;
+    if (verdict === null) {
+      try { verdict = (await api.gate(i.intakeId)).verdict; } catch { verdict = null; }
     }
+    return { id: i.intakeId, label: label(i), region: i.region, createdAt: i.createdAt, verdict, waiting: i.threadStatus === 'escalated' };
   }));
-  // sort is stable, so cases with the same urgency keep their order (this phone's newest uploads first)
-  return rows.sort((a, b) => ORDER(a.verdict) - ORDER(b.verdict));
+  // sort is stable, so cases with the same urgency keep the server's order (newest first)
+  return { rows: rows.sort((a, b) => rank(a) - rank(b)), total };
 }

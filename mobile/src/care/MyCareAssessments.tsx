@@ -1,0 +1,80 @@
+import { useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { AppText } from '../components/AppText';
+import { Button } from '../components/Button';
+import { Card } from '../components/Card';
+import { REGIONS } from '../regions/registry';
+import type { RegionKey } from '../regions/registry';
+import { listIntakes } from '../server/intakeList';
+import type { IntakeSummary } from '../server/intakeList';
+import { useT } from '../store/settings';
+import type { ApiClient } from '../storage/apiClient';
+import { careError, CareError } from './careError';
+import { careErrorKey } from './careText';
+import { MyCareThread } from './MyCareThread';
+
+/** The most assessments offered to choose from. */
+const MAX_CHOICES = 10;
+
+interface Props {
+  /** The patient's server connection, or null when not signed in as a patient. */
+  api: ApiClient | null;
+  /** The latest assessment sent from this phone in this run, or null. */
+  recentId: string | null;
+  /** True for the shared demo account: its list holds other phones' assessments, so it is never asked for. */
+  shared: boolean;
+  focused: boolean;
+}
+
+/**
+ * My Care: the patient's own conversations, found again after the app restarts. It opens the assessment just sent; otherwise the newest
+ * one with a conversation. Nothing here shows a verdict or anything about what may be wrong.
+ */
+export function MyCareAssessments({ api, recentId, shared, focused }: Props) {
+  const t = useT();
+  const [list, setList] = useState<IntakeSummary[] | null>(null);
+  const [error, setError] = useState<CareError | null>(null);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const listed = !!api && !shared;
+
+  useEffect(() => {
+    if (!listed || !api || !focused) return;
+    let live = true;
+    listIntakes(api, 'patient')
+      .then((v) => { if (live) { setList(v.intakes); setError(null); } })
+      .catch((e: unknown) => { if (live) setError(careError(e)); });
+    return () => { live = false; };
+  }, [listed, api, focused, recentId]);
+
+  const all = listed ? (list ?? []) : [];
+  const selected = chosen ?? recentId ?? all.find((i) => i.threadStatus !== null)?.intakeId ?? all[0]?.intakeId ?? null;
+  const choices = all.filter((i) => i.threadStatus !== null || i.intakeId === selected || i.intakeId === recentId).slice(0, MAX_CHOICES);
+
+  // "there is no assessment" is only said once the server has said so
+  if (listed && !selected && error) return <Card tone="gray"><AppText variant="body" accessibilityRole="alert">{t(careErrorKey(error))}</AppText></Card>;
+  if (listed && !selected && list === null) return <Card tone="gray"><AppText variant="body">{t('care.listLoading')}</AppText></Card>;
+
+  const areaName = (region: string) => (region in REGIONS ? t(`care.area.${region as RegionKey}`) : region);
+  return (
+    <View style={styles.stack}>
+      {listed && error ? <AppText variant="secondary" accessibilityRole="alert">{t('care.listFailed')}</AppText> : null}
+      {choices.length > 1 ? (
+        <View style={styles.stack}>
+          <AppText variant="secondary">{t('care.listChoose')}</AppText>
+          {choices.map((i) => {
+            const words = [areaName(i.region), i.createdAt.slice(0, 10), i.threadStatus === 'doctor_replied' ? t('care.listReplied') : null]
+              .filter(Boolean).join(' · ');
+            return (
+              <Button key={i.intakeId} label={words} variant={i.intakeId === selected ? undefined : 'outline'}
+                onPress={() => setChosen(i.intakeId)} />
+            );
+          })}
+        </View>
+      ) : null}
+      {/* keyed: another assessment starts with an empty conversation, never with the last one's messages */}
+      <MyCareThread key={selected ?? 'none'} api={api} intakeId={selected} focused={focused} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({ stack: { gap: 12 } });

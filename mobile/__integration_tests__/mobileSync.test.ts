@@ -159,8 +159,10 @@ test('the server screens\' API calls work against the real server: sign-in, pati
 }, 30000);
 
 test('the doctors latest cases come from the seeded demo cases, judged by the real server gate, urgent first', async () => {
-  const rows = await loadCases(doctor, []);
-  expect(rows.map((r) => [r.id, r.verdict])).toEqual([
+  const { rows, total } = await loadCases(doctor);
+  expect(total).toBe(rows.length);
+  // the list also holds what the other tests uploaded; the order by urgency holds for all of it
+  expect(rows.filter((r) => r.id.startsWith('demo-case-')).map((r) => [r.id, r.verdict])).toEqual([
     ['demo-case-danger', 'RED_FLAG'], ['demo-case-unsure', 'CLARIFY'], ['demo-case-safe', 'SAFE'],
   ]);
   const report = await doctor.doctorReport('demo-case-danger');
