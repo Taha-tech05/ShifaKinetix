@@ -27,7 +27,16 @@ Draft, awaiting clinician review. Demo only, not for real patients.
 Those sections stay below for detail and history. Where they disagree with this section, this section is right.
 A new piece of work is added **here**, or it is not tracked.
 
-**Checked against:** `develop` at `cdafa72` (after #93, #95 and #96) and GitHub on 2026-11-29. #97 was open.
+**Checked against:** `develop` at `cdafa72` (after #93, #95 and #96) and GitHub on 2026-11-29. #97 and #98 were open.
+
+**2026-11-29, branch `feature/taha-ta-batch` (local, not pushed, no PR yet).** TA-2, TA-4, TA-5, TA-11 and the sign-in errors part
+of TA-7 are **implemented on this branch. None is Done:** not merged, not reviewed, not tried on a phone. The branch is from
+`develop` with `docs/taha-master-pending` (#98) and `feature/taha-missing-structures` (#97) merged into it, so it is **stacked:
+merge #97 and #98 first**, and say so in the PR. TA-4 edits the gate folder, so the PR needs **Zaid AND Saud**.
+Local checks on the code commits (ending `0b17254`), **not a CI pass:** `npm test` 89 suites, 2316 tests passed; `test:storage`
+92 passed; typecheck passed; lint 0 errors, 62 warnings; `build-region-maps.mjs --check` up to date; gate and app-signal parity
+passed; `check_mobile_sync.py` 7 tests passed; `review_pr8_boundaries.py` 4 passed. Server tests, `ruff` and the PostgreSQL
+tests were **not** run (no server file changed on the branch's own commits).
 
 **What "everything" means.** It was collected from this file, `docs/trace-and-description-plan.md`, `docs/device-test-record.md`,
 `docs/doctor-session.md`, `docs/source-verification.md`, `docs/provisional-until-doctor.md`, `docs/person-a-fyp1-final-tasks.md`,
@@ -44,7 +53,7 @@ different member who read the content, with the named checks run and their resul
 | Area | State |
 |---|---|
 | 13 regions: pick, red-flag questions, gate, questions, result, upload, doctor report | Wired on `develop`. Automated tests only. **Never checked on a phone** |
-| Muscles on the 3D body | 45 missing ids and the abdomen map are fixed in **#97 (open)**. Two more map errors are open (TA-2) |
+| Muscles on the 3D body | 45 missing ids and the abdomen map are fixed in **#97 (open)**. The TA-2 map errors are fixed on `feature/taha-ta-batch`, not merged |
 | Guided movements and pain location | Shoulder, knee, ankle, lower back only (safety rule, DEC-1) |
 | Doctor report muscle ranking | Missing for the other nine regions (SA-4) |
 | Chat, check-in, typed-answer matcher, "Send my answers to the doctor" | **Shoulder only** (SA-5, ZD-3, SA-6) |
@@ -70,7 +79,7 @@ Write the answer, the date and who agreed in the last column. **A recommendation
 | DEC-4 | Pain trace and typed description: are they in the demo build? As planned they need `__DEV__`, so **a release APK shows neither** | Trace first. Description only if P0 is finished. Anything shown in the demo needs a release switch and its own testing | all three | TA-9, TA-10 | |
 | DEC-5 | A typed danger with no fixed question to open | Keep `shared/formats.md` rule 4: the full escalation, not a softer screen. The contract says this path also needs the doctor's approval | all three (doctor later) | TA-10, SA-8 | |
 | DEC-6 | Phrase matching is word for word and misses other wordings. Change the method? | Decide after ZD-3 measures real wordings | Zaid, Saud | none | |
-| DEC-7 | Offline typed answer: the code saves "Not sure" at once | Keep the rule (`CLAUDE.md`: unmatched is unknown), but make sure the patient can still tap the right answer (TA-5) | all three | TA-5 | |
+| DEC-7 | Offline typed answer: the code saves "Not sure" at once | Keep the rule (`CLAUDE.md`: unmatched is unknown), but make sure the patient can still tap the right answer (TA-5). **Found in TA-5:** a hard-stop safety question stays open after the first "Not sure" and Basics has Change, but other safety questions move on and no mid-flow Change button was found (the stop screen offers Review only for answers that fired a rule). The message now says so. Holding the question open changes what is saved and needs a gate-folder edit | all three | the rest of TA-5 | |
 | DEC-8 | `DEMO_FREEZE` and `CONTENT_DUE` | Content due before the freeze; leave time after the freeze for phone fixes and a rehearsal. No date is chosen | Taha with the team | planning | |
 
 ### 0.3 Order of work
@@ -88,16 +97,16 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 | ID | P | Task | Waits on |
 |---|---|---|---|
 | TA-1 | P0 | Get #97 reviewed and merged | Zaid |
-| TA-2 | P0 | Fix the hip and forearm map errors | TA-1 |
+| TA-2 | P0 | Fix the hip and forearm map errors. **On branch** | TA-1 merge, Zaid's review |
 | TA-3 | P0 | Phone checks, D1 to D46 | a phone |
-| TA-4 | P1 | Non-shoulder stop notice test and the shoulder list leftovers | none |
-| TA-5 | P1 | Clear feedback when a typed answer cannot be checked | DEC-7 for behaviour |
+| TA-4 | P1 | Non-shoulder stop notice test and the shoulder list leftovers. **On branch** | Zaid and Saud review |
+| TA-5 | P1 | Clear feedback when a typed answer cannot be checked. **On branch** | Zaid's wording approval; DEC-7 for behaviour |
 | TA-6 | P1 | Phone side of early upload | DEC-3, SA-7 |
-| TA-7 | P1 | Phone side of the server tasks | SA-3, SA-4, SA-6, SA-9 |
+| TA-7 | P1 | Phone side of the server tasks. Sign-in errors **on branch**; the rest open | SA-3, SA-4, SA-6, SA-9 |
 | TA-8 | P0 | Demo build and dates | DEC-8 |
 | TA-9 | P2 | Pain trace | DEC-4, TA-2 |
 | TA-10 | P2 | Typed description, phone side | DEC-4, DEC-5, TEAM-6 |
-| TA-11 | P1 | Correct the privacy wording | none |
+| TA-11 | P1 | Correct the privacy wording. **On branch** | Zaid's review |
 | TA-12 | P2 | Animated leg movements (phase 2) | a phone frame-rate test |
 
 **TA-1. #97: missing muscles and abdomen map.** Branch `feature/taha-missing-structures`.
@@ -122,6 +131,9 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - Add a test of the stop notice (`gate/SafetyStopNotice.tsx`) for a non-shoulder region; the two tests that render it use the shoulder.
 - `gate/SafetyQuestionnaire.tsx` still uses the shoulder list for a loop limit (line 28) and a backup progress count. No bank has more than 2 pre-filled questions against a limit of 21, so no fault is expected; use the region's own bank anyway.
 - Gate folder: **Zaid AND Saud** review.
+- **Status: ON BRANCH, not reviewed.** Both now use the chosen region's bank; no evaluator or rule changed. New knee tests
+  (`__tests__/safetyStopNoticeRegion.test.tsx`): the progress test fails on the old code ("1 of 8"); the stop notice was already
+  right and now has coverage.
 
 **TA-5. Feedback when a typed answer cannot be checked** (offline, server unreachable, no server record, error).
 - Today: one generic message, and "Not sure" is saved. `mobile/src` has **no phrase check**, so unsent words are not checked for danger at all.
@@ -141,6 +153,10 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - Done when: partial upload, offline, app closed, retry, changed answer and mid-way red flag are tested (mobile, storage, real-server integration). Zaid and Saud review.
 
 **TA-7. Phone side of server work.** SA-3: "Connect to a doctor" works in every region. SA-9: case list and My Care read `GET /intakes` (`server/cases.ts`, `(tabs)/my-care.tsx`). SA-4: the doctor report shows the new muscle list in the server's order (accept any new key **before** the server sends it; the phone rejects unknown keys). SA-6: remove "not available for this area yet" as each region goes live. Login and register errors are English in every language (`authApi.ts`): translate them.
+- **Status: PARTLY, ON BRANCH.** The login and register screens now translate their errors (the developer server screen stays
+  English; the new Urdu and Roman Urdu tests cover login, not register). **Open, checked on this branch:** SA-3 (no sync path
+  raises a doctor thread), SA-9 (no `GET /intakes`), SA-4 (muscles still come from movement results; no key added), SA-6 (only
+  the shoulder is in `READY_REGIONS`).
 
 **TA-8. Demo build and dates.** Fill `DEMO_FREEZE` and `CONTENT_DUE`. Build the release APK; write the demo script (accounts, laptop address, seeded cases, offline fallback); rehearse on the real phone; keep a tested APK copy. After the freeze, fixes only.
 
@@ -150,6 +166,11 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 **TA-10. Typed description, phone side** (plan sections 7 to 12, with 0.6): local phrase screening with Python parity, consent, local save, the hold, upload that never blocks safety events, doctor view. Zaid and Saud review.
 
 **TA-11. Privacy wording** (plan section 11, from the plan; check each string first). `about.privacy` says answers are not sent, but upload is automatic; `consent.p2` and `consent.p3` promise privacy and withdrawal that were not found; the offline-demo note says nothing is sent. Fix in en, ur and roman; Zaid reviews; native review is recorded only when done.
+- **Status: ON BRANCH, not reviewed.** `about.privacy`, `consent.p2`, `consent.p3` and `login.offlineNote` rewritten in en, ur
+  and roman against the code, and the lock icon replaced. Found in code: after "Continue offline" the automatic upload can still
+  sign in as the shared `demo-patient` account (unless `EXPO_PUBLIC_AUTO_UPLOAD=off`), and nothing in sign-out was seen to delete
+  saved or sent data. The wording says so; **whether that behaviour should change is open** (see SA-10 and 0.7, retention).
+  Not tested against a running server. New Urdu and Roman Urdu is machine-written and listed in `nativeReview.ts`.
 
 **TA-12. Animated leg movements.** P2, cut first.
 
