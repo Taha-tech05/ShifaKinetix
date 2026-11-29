@@ -141,6 +141,7 @@
      "transverse_part_of_iliofemoral_ligament_right"
     ],
     "outer": [
+     "fascia_lata_right",
      "femur_right",
      "gluteus_maximus_muscle_right",
      "gluteus_medius_muscle_right",
@@ -224,6 +225,7 @@
      "transverse_part_of_iliofemoral_ligament_left"
     ],
     "outer": [
+     "fascia_lata_left",
      "femur_left",
      "gluteus_maximus_muscle_left",
      "gluteus_medius_muscle_left",
@@ -475,6 +477,40 @@
     "Descending_part_of_iliofemoral_ligamentr_Generated_Mesh_From_X3D984"
    ],
    "source": "name rule hip-capsule: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fascia_lata_left": {
+   "label": "Fascia Lata (Left)",
+   "name": "Fascia Lata",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "fascia-lata"
+   ],
+   "meshNames": [
+    "Fascia_latal_Generated_Mesh_From_X3D871"
+   ],
+   "source": "name rule fascia-lata: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "fascia_lata_right": {
+   "label": "Fascia Lata (Right)",
+   "name": "Fascia Lata",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "fascia-lata"
+   ],
+   "meshNames": [
+    "Fascia_latar_Generated_Mesh_From_X3D871"
+   ],
+   "source": "name rule fascia-lata: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "femur_left": {

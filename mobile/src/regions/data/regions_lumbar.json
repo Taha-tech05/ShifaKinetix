@@ -138,6 +138,8 @@
      "interosseus_sacro_iliac_ligament_right",
      "interspinales_lumborum_muscles_left",
      "interspinales_lumborum_muscles_right",
+     "latissimus_dorsi_muscle_left",
+     "latissimus_dorsi_muscle_right",
      "longissimus_thoracis_right",
      "longissimus_thoracis_muscle_left",
      "longissimus_thoracis_muscle_right",
@@ -889,6 +891,50 @@
     "L5_Generated_Mesh_From_X3D020_2"
    ],
    "source": "name rule vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "latissimus_dorsi_muscle_left": {
+   "label": "Latissimus Dorsi Muscle (Left)",
+   "name": "Latissimus Dorsi Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_side"
+   ],
+   "rules": [
+    "latissimus"
+   ],
+   "meshNames": [
+    "Latissimus_dorsi_musclel001_Generated_Mesh_From_X3D398_1",
+    "Latissimus_dorsi_musclel001_Generated_Mesh_From_X3D398_2",
+    "Latissimus_dorsi_musclel_Generated_Mesh_From_X3D398_1",
+    "Latissimus_dorsi_musclel_Generated_Mesh_From_X3D398_2",
+    "Latissimus_dorsi_muscle_l_Generated_Mesh_From_X3D400_1",
+    "Latissimus_dorsi_muscle_l_Generated_Mesh_From_X3D400_2"
+   ],
+   "source": "name rule latissimus: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "latissimus_dorsi_muscle_right": {
+   "label": "Latissimus Dorsi Muscle (Right)",
+   "name": "Latissimus Dorsi Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "low_back_side"
+   ],
+   "rules": [
+    "latissimus"
+   ],
+   "meshNames": [
+    "Latissimus_dorsi_muscle_r_Generated_Mesh_From_X3D400_1",
+    "Latissimus_dorsi_muscle_r_Generated_Mesh_From_X3D400_2",
+    "Latissimus_dorsi_muscler004_Generated_Mesh_From_X3D396_1",
+    "Latissimus_dorsi_muscler004_Generated_Mesh_From_X3D396_2",
+    "Latissimus_dorsi_muscler_Generated_Mesh_From_X3D396_1",
+    "Latissimus_dorsi_muscler_Generated_Mesh_From_X3D396_2"
+   ],
+   "source": "name rule latissimus: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "longissimus_thoracis_right": {

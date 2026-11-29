@@ -83,12 +83,18 @@
     "front": [
      "articular_capsule_of_elbow_right",
      "brachialis_muscle_right",
-     "humerus_right"
+     "humerus_right",
+     "long_head_of_biceps_brachii_right",
+     "long_head_of_biceps_brachii_muscle_right",
+     "medial_head_of_biceps_brachii_muscle_right",
+     "short_head_of_biceps_brachii_right",
+     "superficial_head_of_pronator_teres_muscle_right"
     ],
     "back": [
      "anconeus_muscle_right",
      "articular_capsule_of_elbow_right",
      "humerus_right",
+     "lateral_head_of_triceps_brachii_muscle_right",
      "ulna_right"
     ],
     "inner": [
@@ -97,6 +103,7 @@
      "humeral_head_of_flexor_carpi_ulnaris_right",
      "humerus_right",
      "palmaris_longus_muscle_right",
+     "superficial_head_of_pronator_teres_muscle_right",
      "ulna_right",
      "ulnar_collateral_ligament_right",
      "ulnar_head_of_flexor_carpi_ulnaris_right"
@@ -107,6 +114,7 @@
      "brachioradialis_muscle_right",
      "extensor_carpi_radialis_brevis_right",
      "extensor_carpi_radialis_longus_right",
+     "extensor_digitorum_right",
      "humeral_head_of_extensor_carpi_ulnaris_right",
      "humerus_right",
      "radial_collateral_ligament_right",
@@ -137,12 +145,18 @@
     "front": [
      "articular_capsule_of_elbow_left",
      "brachialis_muscle_left",
-     "humerus_left"
+     "humerus_left",
+     "long_head_of_biceps_brachii_left",
+     "long_head_of_biceps_brachii_muscle_left",
+     "medial_head_of_biceps_brachii_muscle_left",
+     "short_head_of_biceps_brachii_left",
+     "superficial_head_of_pronator_teres_muscle_left"
     ],
     "back": [
      "anconeus_muscle_left",
      "articular_capsule_of_elbow_left",
      "humerus_left",
+     "lateral_head_of_triceps_brachii_muscle_left",
      "ulna_left"
     ],
     "inner": [
@@ -151,6 +165,7 @@
      "humeral_head_of_flexor_carpi_ulnaris_left",
      "humerus_left",
      "palmaris_longus_muscle_left",
+     "superficial_head_of_pronator_teres_muscle_left",
      "ulna_left",
      "ulnar_collateral_ligament_left",
      "ulnar_head_of_flexor_carpi_ulnaris_left"
@@ -161,6 +176,7 @@
      "brachioradialis_muscle_left",
      "extensor_carpi_radialis_brevis_left",
      "extensor_carpi_radialis_longus_left",
+     "extensor_digitorum_left",
      "humeral_head_of_extensor_carpi_ulnaris_left",
      "humerus_left",
      "radial_collateral_ligament_left",
@@ -435,6 +451,42 @@
    "source": "name rule outer-forearm: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "extensor_digitorum_left": {
+   "label": "Extensor Digitorum (Left)",
+   "name": "Extensor Digitorum",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "extensor-digitorum"
+   ],
+   "meshNames": [
+    "Extensor_digitoruml_Generated_Mesh_From_X3D971_1",
+    "Extensor_digitoruml_Generated_Mesh_From_X3D971_2"
+   ],
+   "source": "name rule extensor-digitorum: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digitorum_right": {
+   "label": "Extensor Digitorum (Right)",
+   "name": "Extensor Digitorum",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "outer"
+   ],
+   "rules": [
+    "extensor-digitorum"
+   ],
+   "meshNames": [
+    "Extensor_digitorumr_Generated_Mesh_From_X3D971_1",
+    "Extensor_digitorumr_Generated_Mesh_From_X3D971_2"
+   ],
+   "source": "name rule extensor-digitorum: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "flexor_carpi_radialis_left": {
    "label": "Flexor Carpi Radialis (Left)",
    "name": "Flexor Carpi Radialis",
@@ -587,6 +639,150 @@
    "source": "name rule humerus: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "lateral_head_of_triceps_brachii_muscle_left": {
+   "label": "Lateral Head Of Triceps Brachii Muscle (Left)",
+   "name": "Lateral Head Of Triceps Brachii Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "triceps"
+   ],
+   "meshNames": [
+    "Lateral_head_of_triceps_brachii_musclel_Generated_Mesh_From_X3D404_1",
+    "Lateral_head_of_triceps_brachii_musclel_Generated_Mesh_From_X3D404_2"
+   ],
+   "source": "name rule triceps: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "lateral_head_of_triceps_brachii_muscle_right": {
+   "label": "Lateral Head Of Triceps Brachii Muscle (Right)",
+   "name": "Lateral Head Of Triceps Brachii Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "triceps"
+   ],
+   "meshNames": [
+    "Lateral_head_of_triceps_brachii_muscler_Generated_Mesh_From_X3D404_1",
+    "Lateral_head_of_triceps_brachii_muscler_Generated_Mesh_From_X3D404_2"
+   ],
+   "source": "name rule triceps: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "long_head_of_biceps_brachii_left": {
+   "label": "Long Head Of Biceps Brachii (Left)",
+   "name": "Long Head Of Biceps Brachii",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Long_head_of_biceps_brachiil_Generated_Mesh_From_X3D381_1",
+    "Long_head_of_biceps_brachiil_Generated_Mesh_From_X3D381_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "long_head_of_biceps_brachii_right": {
+   "label": "Long Head Of Biceps Brachii (Right)",
+   "name": "Long Head Of Biceps Brachii",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Long_head_of_biceps_brachiir_Generated_Mesh_From_X3D381_1",
+    "Long_head_of_biceps_brachiir_Generated_Mesh_From_X3D381_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "long_head_of_biceps_brachii_muscle_left": {
+   "label": "Long Head Of Biceps Brachii Muscle (Left)",
+   "name": "Long Head Of Biceps Brachii Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Long_head_of_biceps_brachii_musclel_Generated_Mesh_From_X3D382_1",
+    "Long_head_of_biceps_brachii_musclel_Generated_Mesh_From_X3D382_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "long_head_of_biceps_brachii_muscle_right": {
+   "label": "Long Head Of Biceps Brachii Muscle (Right)",
+   "name": "Long Head Of Biceps Brachii Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Long_head_of_biceps_brachii_muscler_Generated_Mesh_From_X3D382_1",
+    "Long_head_of_biceps_brachii_muscler_Generated_Mesh_From_X3D382_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_head_of_biceps_brachii_muscle_left": {
+   "label": "Medial Head Of Biceps Brachii Muscle (Left)",
+   "name": "Medial Head Of Biceps Brachii Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Medial_head_of_biceps_brachii_musclel_Generated_Mesh_From_X3D359_1",
+    "Medial_head_of_biceps_brachii_musclel_Generated_Mesh_From_X3D359_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "medial_head_of_biceps_brachii_muscle_right": {
+   "label": "Medial Head Of Biceps Brachii Muscle (Right)",
+   "name": "Medial Head Of Biceps Brachii Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Medial_head_of_biceps_brachii_muscler_Generated_Mesh_From_X3D359_1",
+    "Medial_head_of_biceps_brachii_muscler_Generated_Mesh_From_X3D359_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "palmaris_longus_muscle_left": {
    "label": "Palmaris Longus Muscle (Left)",
    "name": "Palmaris Longus Muscle",
@@ -693,6 +889,82 @@
     "Radiusr_Cone014_2"
    ],
    "source": "name rule radius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "short_head_of_biceps_brachii_left": {
+   "label": "Short Head Of Biceps Brachii (Left)",
+   "name": "Short Head Of Biceps Brachii",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Short_head_of_biceps_brachiil_Generated_Mesh_From_X3D216_1",
+    "Short_head_of_biceps_brachiil_Generated_Mesh_From_X3D216_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "short_head_of_biceps_brachii_right": {
+   "label": "Short Head Of Biceps Brachii (Right)",
+   "name": "Short Head Of Biceps Brachii",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "front-flexors"
+   ],
+   "meshNames": [
+    "Short_head_of_biceps_brachiir_Generated_Mesh_From_X3D216_1",
+    "Short_head_of_biceps_brachiir_Generated_Mesh_From_X3D216_2"
+   ],
+   "source": "name rule front-flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_head_of_pronator_teres_muscle_left": {
+   "label": "Superficial Head Of Pronator Teres Muscle (Left)",
+   "name": "Superficial Head Of Pronator Teres Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "front-flexors",
+    "inner-forearm"
+   ],
+   "meshNames": [
+    "Superficial_head_of_pronator_teres_musclel_Generated_Mesh_From_X3D182_1",
+    "Superficial_head_of_pronator_teres_musclel_Generated_Mesh_From_X3D182_2"
+   ],
+   "source": "name rule front-flexors, inner-forearm: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "superficial_head_of_pronator_teres_muscle_right": {
+   "label": "Superficial Head Of Pronator Teres Muscle (Right)",
+   "name": "Superficial Head Of Pronator Teres Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "inner"
+   ],
+   "rules": [
+    "front-flexors",
+    "inner-forearm"
+   ],
+   "meshNames": [
+    "Superficial_head_of_pronator_teres_muscler_Generated_Mesh_From_X3D182_1",
+    "Superficial_head_of_pronator_teres_muscler_Generated_Mesh_From_X3D182_2"
+   ],
+   "source": "name rule front-flexors, inner-forearm: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "supinator_left": {

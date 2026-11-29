@@ -40,10 +40,18 @@ describe.each(Object.keys(LISTS) as (keyof typeof LISTS)[])('%s pain zones', (re
 });
 
 describe('highlights of muscles listed in another region map', () => {
-  it('the long head of the biceps is highlighted for the elbow', () => {
-    const id = 'long_head_of_biceps_brachii_muscle_right';
-    expect(mapOf('elbow').structures[id]).toBeUndefined();
-    expect(meshNamesOfStructuresIn('elbow', [id]).length).toBeGreaterThan(0);
+  it('a forearm muscle on the wrist list is highlighted for the wrist, from the map that has it', () => {
+    const id = 'flexor_carpi_radialis_right';
+    expect(mapOf('wrist').structures[id]).toBeUndefined();
+    expect(meshNamesOfStructuresIn('wrist', [id]).length).toBeGreaterThan(0);
+  });
+
+  it('the elbow map has the biceps, triceps and pronator teres it names (they were missed: their names start with the head)', () => {
+    for (const id of ['long_head_of_biceps_brachii_muscle_right', 'short_head_of_biceps_brachii_right',
+      'lateral_head_of_triceps_brachii_muscle_right', 'superficial_head_of_pronator_teres_muscle_right', 'extensor_digitorum_right']) {
+      expect([id, !!mapOf('elbow').structures[id]]).toEqual([id, true]);
+    }
+    expect(mapOf('neck').structures.descending_part_of_trapezius_muscle_right).toBeDefined();
   });
 
   it('an id in no map highlights nothing', () => {
