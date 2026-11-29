@@ -26,6 +26,7 @@ const CHECK = process.argv.includes('--check');
 function strip(name) {
   let n = name;
   n = n.replace(/_?Generated_Mesh_From_X3D\d+/gi, '');
+  n = n.replace(/_grp\d+(?=(_[12])?$)/i, ''); // a group suffix would otherwise hide the _l / _r side
   n = n.replace(/_(Cube|Cone|Plane|Cylinder|BezierCurve|Sphere|Circle)\d+/gi, '');
   n = n.replace(/_[12]$/, '');
   n = n.replace(/_?0*\d{2,3}$/, '');
@@ -171,7 +172,8 @@ for (const key of REGION_ORDER) {
       const sel = a.sel ? a.sel.test(s.lower) : true;
       const packOk = a.pack ? s.packs.has(a.pack) : true;
       const layerOk = a.layer ? s.kind === a.layer : true;
-      return sel && packOk && layerOk;
+      const kept = !(def.exclude && def.exclude.test(s.lower)); // a structure kept out of the region must not move its anchor either
+      return sel && packOk && layerOk && kept;
     });
     if (!picked.length) throw new Error(`${key}: anchor matched no structure`);
     const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];

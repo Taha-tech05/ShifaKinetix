@@ -113,10 +113,14 @@
      "anterior_belly_of_digastric_muscle_right",
      "bucinator_left",
      "bucinator_right",
+     "corrugator_supercilii_left",
+     "corrugator_supercilii_right",
      "ethmoid_bone",
      "fibrous_loop_for_intermediate_digastric_tendon_left",
      "fibrous_loop_for_intermediate_digastric_tendon_right",
      "frontal_bone",
+     "frontalis_left",
+     "frontalis_right",
      "inferior_nasal_concha_bone_left",
      "inferior_nasal_concha_bone_right",
      "lacrimal_bone_left",
@@ -126,8 +130,12 @@
      "nasal_bone_left",
      "nasal_bone_right",
      "nasal_septal_cartilage",
+     "orbital_part_of_orbicularis_oculi_left",
+     "orbital_part_of_orbicularis_oculi_right",
      "palatine_bone_left",
      "palatine_bone_right",
+     "palpebral_part_of_orbicularis_oculi_left",
+     "palpebral_part_of_orbicularis_oculi_right",
      "posterior_belly_of_digastric_muscle_left",
      "posterior_belly_of_digastric_muscle_right",
      "sphenoid_bone_left",
@@ -185,12 +193,20 @@
      "temporoparietalis_muscle_right"
     ],
     "top": [
+     "corrugator_supercilii_left",
+     "corrugator_supercilii_right",
      "frontal_bone",
+     "frontalis_left",
+     "frontalis_right",
      "left_parietal_bone",
      "occipital_bone",
      "occipital_bone_3",
      "occipitalis_left",
      "occipitalis_right",
+     "orbital_part_of_orbicularis_oculi_left",
+     "orbital_part_of_orbicularis_oculi_right",
+     "palpebral_part_of_orbicularis_oculi_left",
+     "palpebral_part_of_orbicularis_oculi_right",
      "parietal_bone_right",
      "temporal_bone_left",
      "temporal_bone_right",
@@ -832,6 +848,42 @@
    "source": "name rule jaw-muscles-extra: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "corrugator_supercilii_left": {
+   "label": "Corrugator Supercilii (Left)",
+   "name": "Corrugator Supercilii",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "top"
+   ],
+   "rules": [
+    "frontal"
+   ],
+   "meshNames": [
+    "Corrugator_superciliil_Generated_Mesh_From_X3D992"
+   ],
+   "source": "name rule frontal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "corrugator_supercilii_right": {
+   "label": "Corrugator Supercilii (Right)",
+   "name": "Corrugator Supercilii",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "top"
+   ],
+   "rules": [
+    "frontal"
+   ],
+   "meshNames": [
+    "Corrugator_superciliir_Generated_Mesh_From_X3D992"
+   ],
+   "source": "name rule frontal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "deep_part_of_masseter_left": {
    "label": "Deep Part Of Masseter (Left)",
    "name": "Deep Part Of Masseter",
@@ -938,6 +990,44 @@
    "meshNames": [
     "Frontal_bone_Generated_Mesh_From_X3D633_1",
     "Frontal_bone_Generated_Mesh_From_X3D633_2"
+   ],
+   "source": "name rule frontal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "frontalis_left": {
+   "label": "Frontalis (Left)",
+   "name": "Frontalis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "top"
+   ],
+   "rules": [
+    "frontal"
+   ],
+   "meshNames": [
+    "Frontalisl_Generated_Mesh_From_X3D491_1",
+    "Frontalisl_Generated_Mesh_From_X3D491_2"
+   ],
+   "source": "name rule frontal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "frontalis_right": {
+   "label": "Frontalis (Right)",
+   "name": "Frontalis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "top"
+   ],
+   "rules": [
+    "frontal"
+   ],
+   "meshNames": [
+    "Frontalisr_Generated_Mesh_From_X3D491_1",
+    "Frontalisr_Generated_Mesh_From_X3D491_2"
    ],
    "source": "name rule frontal: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
@@ -1292,6 +1382,42 @@
    "source": "name rule cranium: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "orbital_part_of_orbicularis_oculi_left": {
+   "label": "Orbital Part Of Orbicularis Oculi (Left)",
+   "name": "Orbital Part Of Orbicularis Oculi",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "top"
+   ],
+   "rules": [
+    "frontal"
+   ],
+   "meshNames": [
+    "Orbital_part_of_orbicularis_oculil_Generated_Mesh_From_X3D310"
+   ],
+   "source": "name rule frontal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "orbital_part_of_orbicularis_oculi_right": {
+   "label": "Orbital Part Of Orbicularis Oculi (Right)",
+   "name": "Orbital Part Of Orbicularis Oculi",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "top"
+   ],
+   "rules": [
+    "frontal"
+   ],
+   "meshNames": [
+    "Orbital_part_of_orbicularis_oculir_Generated_Mesh_From_X3D310"
+   ],
+   "source": "name rule frontal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "palatine_bone_left": {
    "label": "Palatine Bone (Left)",
    "name": "Palatine Bone",
@@ -1324,6 +1450,42 @@
     "Palatine_boner_Generated_Mesh_From_X3D652"
    ],
    "source": "name rule face-bones: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palpebral_part_of_orbicularis_oculi_left": {
+   "label": "Palpebral Part Of Orbicularis Oculi (Left)",
+   "name": "Palpebral Part Of Orbicularis Oculi",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "top"
+   ],
+   "rules": [
+    "frontal"
+   ],
+   "meshNames": [
+    "Palpebral_part_of_orbicularis_oculil_Generated_Mesh_From_X3D304"
+   ],
+   "source": "name rule frontal: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palpebral_part_of_orbicularis_oculi_right": {
+   "label": "Palpebral Part Of Orbicularis Oculi (Right)",
+   "name": "Palpebral Part Of Orbicularis Oculi",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "top"
+   ],
+   "rules": [
+    "frontal"
+   ],
+   "meshNames": [
+    "Palpebral_part_of_orbicularis_oculir_Generated_Mesh_From_X3D304"
+   ],
+   "source": "name rule frontal: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "parietal_bone_right": {

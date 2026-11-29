@@ -114,6 +114,8 @@
      "cervical_vertebra_labels",
      "levator_scapulae_left",
      "levator_scapulae_right",
+     "longissimus_capitis_left",
+     "longissimus_capitis_right",
      "splenius_capitis_muscle_left",
      "splenius_capitis_muscle_right",
      "splenius_colli_muscle_left",
@@ -121,14 +123,20 @@
     ],
     "left": [
      "levator_scapulae_left",
+     "longissimus_capitis_left",
      "scalene_anterior_muscle_left",
+     "scalenus_medius_and_posterior_left",
+     "scalenus_posterior_left",
      "splenius_capitis_muscle_left",
      "splenius_colli_muscle_left",
      "sternocleidomastoid_muscle_left"
     ],
     "right": [
      "levator_scapulae_right",
+     "longissimus_capitis_right",
      "scalene_anterior_muscle_right",
+     "scalenus_medius_and_posterior_right",
+     "scalenus_posterior_right",
      "splenius_capitis_muscle_right",
      "splenius_colli_muscle_right",
      "sternocleidomastoid_muscle_right"
@@ -355,6 +363,42 @@
    "source": "name rule posterior-neck: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "longissimus_capitis_left": {
+   "label": "Longissimus Capitis (Left)",
+   "name": "Longissimus Capitis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "left"
+   ],
+   "rules": [
+    "longissimus-capitis"
+   ],
+   "meshNames": [
+    "Longissimus_capitisl_Generated_Mesh_From_X3D375"
+   ],
+   "source": "name rule longissimus-capitis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "longissimus_capitis_right": {
+   "label": "Longissimus Capitis (Right)",
+   "name": "Longissimus Capitis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "right"
+   ],
+   "rules": [
+    "longissimus-capitis"
+   ],
+   "meshNames": [
+    "Longissimus_capitisr_Generated_Mesh_From_X3D375"
+   ],
+   "source": "name rule longissimus-capitis: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "longus_capitis_muscle_left": {
    "label": "Longus Capitis Muscle (Left)",
    "name": "Longus Capitis Muscle",
@@ -521,6 +565,74 @@
    ],
    "meshNames": [
     "Scalene_anterior_muscler_Generated_Mesh_From_X3D237"
+   ],
+   "source": "name rule scalenes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "scalenus_medius_and_posterior_left": {
+   "label": "Scalenus Medius And Posterior (Left)",
+   "name": "Scalenus Medius And Posterior",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "left"
+   ],
+   "rules": [
+    "scalenes"
+   ],
+   "meshNames": [
+    "Scalenus_medius_and_posteriorl_Generated_Mesh_From_X3D235"
+   ],
+   "source": "name rule scalenes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "scalenus_medius_and_posterior_right": {
+   "label": "Scalenus Medius And Posterior (Right)",
+   "name": "Scalenus Medius And Posterior",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "right"
+   ],
+   "rules": [
+    "scalenes"
+   ],
+   "meshNames": [
+    "Scalenus_medius_and_posteriorr_Generated_Mesh_From_X3D235"
+   ],
+   "source": "name rule scalenes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "scalenus_posterior_left": {
+   "label": "Scalenus Posterior (Left)",
+   "name": "Scalenus Posterior",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "left"
+   ],
+   "rules": [
+    "scalenes"
+   ],
+   "meshNames": [
+    "Scalenus_posteriorl_Generated_Mesh_From_X3D233"
+   ],
+   "source": "name rule scalenes: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "scalenus_posterior_right": {
+   "label": "Scalenus Posterior (Right)",
+   "name": "Scalenus Posterior",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "right"
+   ],
+   "rules": [
+    "scalenes"
+   ],
+   "meshNames": [
+    "Scalenus_posteriorr_Generated_Mesh_From_X3D233"
    ],
    "source": "name rule scalenes: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"

@@ -82,31 +82,45 @@
    "subRegions": {
     "front": [
      "deep_head_of_flexor_pollicis_brevis_right",
+     "flexor_carpi_radialis_right",
      "flexor_digitorum_brevis_right",
      "flexor_digitorum_longus_right",
      "flexor_digitorum_profundus_right",
      "flexor_digitorum_superficialis_right",
      "flexor_pollicis_longus_right",
+     "humeral_head_of_flexor_carpi_ulnaris_right",
      "interosseus_membrane_of_forearm_right",
+     "palmaris_longus_muscle_right",
      "pronator_quadratus_right",
      "radial_head_of_flexor_digitorum_superficialis_right",
      "radius_right",
      "superficial_head_of_flexor_pollicis_brevis_right",
-     "superficial_head_of_pronator_teres_muscle_right"
+     "superficial_head_of_pronator_teres_muscle_right",
+     "ulnar_head_of_flexor_carpi_ulnaris_right"
     ],
     "back": [
+     "extensor_carpi_radialis_brevis_right",
+     "extensor_carpi_radialis_longus_right",
+     "extensor_digiti_minimi_right",
      "extensor_digitorum_right",
      "extensor_digitorum_brevis_right",
      "extensor_digitorum_longus_right",
+     "extensor_indicis_right",
      "extensor_pollicis_brevis_right",
      "extensor_pollicis_longus_right",
+     "humeral_head_of_extensor_carpi_ulnaris_right",
      "interosseus_membrane_of_forearm_right",
      "radius_right",
      "supinator_right",
-     "ulna_right"
+     "ulna_right",
+     "ulnar_head_of_extensor_carpi_ulnaris_right"
     ],
     "inner": [
-     "ulna_right"
+     "humeral_head_of_extensor_carpi_ulnaris_right",
+     "humeral_head_of_flexor_carpi_ulnaris_right",
+     "ulna_right",
+     "ulnar_head_of_extensor_carpi_ulnaris_right",
+     "ulnar_head_of_flexor_carpi_ulnaris_right"
     ],
     "outer": [
      "brachioradialis_muscle_right",
@@ -131,31 +145,45 @@
    "subRegions": {
     "front": [
      "deep_head_of_flexor_pollicis_brevis_left",
+     "flexor_carpi_radialis_left",
      "flexor_digitorum_brevis_left",
      "flexor_digitorum_longus_left",
      "flexor_digitorum_profundus_left",
      "flexor_digitorum_superficialis_left",
      "flexor_pollicis_longus_left",
+     "humeral_head_of_flexor_carpi_ulnaris_left",
      "interosseus_membrane_of_forearm_left",
+     "palmaris_longus_muscle_left",
      "pronator_quadratus_left",
      "radial_head_of_flexor_digitorum_superficialis_left",
      "radius_left",
      "superficial_head_of_flexor_pollicis_brevis_left",
-     "superficial_head_of_pronator_teres_muscle_left"
+     "superficial_head_of_pronator_teres_muscle_left",
+     "ulnar_head_of_flexor_carpi_ulnaris_left"
     ],
     "back": [
+     "extensor_carpi_radialis_brevis_left",
+     "extensor_carpi_radialis_longus_left",
+     "extensor_digiti_minimi_left",
      "extensor_digitorum_left",
      "extensor_digitorum_brevis_left",
      "extensor_digitorum_longus_left",
+     "extensor_indicis_left",
      "extensor_pollicis_brevis_left",
      "extensor_pollicis_longus_left",
+     "humeral_head_of_extensor_carpi_ulnaris_left",
      "interosseus_membrane_of_forearm_left",
      "radius_left",
      "supinator_left",
-     "ulna_left"
+     "ulna_left",
+     "ulnar_head_of_extensor_carpi_ulnaris_left"
     ],
     "inner": [
-     "ulna_left"
+     "humeral_head_of_extensor_carpi_ulnaris_left",
+     "humeral_head_of_flexor_carpi_ulnaris_left",
+     "ulna_left",
+     "ulnar_head_of_extensor_carpi_ulnaris_left",
+     "ulnar_head_of_flexor_carpi_ulnaris_left"
     ],
     "outer": [
      "brachioradialis_muscle_left",
@@ -277,6 +305,114 @@
    "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "extensor_carpi_radialis_brevis_left": {
+   "label": "Extensor Carpi Radialis Brevis (Left)",
+   "name": "Extensor Carpi Radialis Brevis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_carpi_radialis_brevisl_Generated_Mesh_From_X3D976_1",
+    "Extensor_carpi_radialis_brevisl_Generated_Mesh_From_X3D976_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_carpi_radialis_brevis_right": {
+   "label": "Extensor Carpi Radialis Brevis (Right)",
+   "name": "Extensor Carpi Radialis Brevis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_carpi_radialis_brevisr_Generated_Mesh_From_X3D976_1",
+    "Extensor_carpi_radialis_brevisr_Generated_Mesh_From_X3D976_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_carpi_radialis_longus_left": {
+   "label": "Extensor Carpi Radialis Longus (Left)",
+   "name": "Extensor Carpi Radialis Longus",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_carpi_radialis_longusl_Generated_Mesh_From_X3D975_1",
+    "Extensor_carpi_radialis_longusl_Generated_Mesh_From_X3D975_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_carpi_radialis_longus_right": {
+   "label": "Extensor Carpi Radialis Longus (Right)",
+   "name": "Extensor Carpi Radialis Longus",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_carpi_radialis_longusr_Generated_Mesh_From_X3D975_1",
+    "Extensor_carpi_radialis_longusr_Generated_Mesh_From_X3D975_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digiti_minimi_left": {
+   "label": "Extensor Digiti Minimi (Left)",
+   "name": "Extensor Digiti Minimi",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_digiti_minimil_Generated_Mesh_From_X3D974_1",
+    "Extensor_digiti_minimil_Generated_Mesh_From_X3D974_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_digiti_minimi_right": {
+   "label": "Extensor Digiti Minimi (Right)",
+   "name": "Extensor Digiti Minimi",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_digiti_minimir_Generated_Mesh_From_X3D974_1",
+    "Extensor_digiti_minimir_Generated_Mesh_From_X3D974_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "extensor_digitorum_left": {
    "label": "Extensor Digitorum (Left)",
    "name": "Extensor Digitorum",
@@ -385,6 +521,42 @@
    "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "extensor_indicis_left": {
+   "label": "Extensor Indicis (Left)",
+   "name": "Extensor Indicis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_indicisl_Generated_Mesh_From_X3D968_1",
+    "Extensor_indicisl_Generated_Mesh_From_X3D968_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "extensor_indicis_right": {
+   "label": "Extensor Indicis (Right)",
+   "name": "Extensor Indicis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "extensors"
+   ],
+   "meshNames": [
+    "Extensor_indicisr_Generated_Mesh_From_X3D968_1",
+    "Extensor_indicisr_Generated_Mesh_From_X3D968_2"
+   ],
+   "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "extensor_pollicis_brevis_left": {
    "label": "Extensor Pollicis Brevis (Left)",
    "name": "Extensor Pollicis Brevis",
@@ -455,6 +627,42 @@
     "Extensor_pollicis_longusr_Generated_Mesh_From_X3D963_2"
    ],
    "source": "name rule extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_carpi_radialis_left": {
+   "label": "Flexor Carpi Radialis (Left)",
+   "name": "Flexor Carpi Radialis",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_carpi_radialisl_Generated_Mesh_From_X3D737_1",
+    "Flexor_carpi_radialisl_Generated_Mesh_From_X3D737_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "flexor_carpi_radialis_right": {
+   "label": "Flexor Carpi Radialis (Right)",
+   "name": "Flexor Carpi Radialis",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Flexor_carpi_radialisr_Generated_Mesh_From_X3D737_1",
+    "Flexor_carpi_radialisr_Generated_Mesh_From_X3D737_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "flexor_digitorum_brevis_left": {
@@ -637,6 +845,86 @@
    "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "humeral_head_of_extensor_carpi_ulnaris_left": {
+   "label": "Humeral Head Of Extensor Carpi Ulnaris (Left)",
+   "name": "Humeral Head Of Extensor Carpi Ulnaris",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner",
+    "back"
+   ],
+   "rules": [
+    "ulnar-side-muscles",
+    "extensors"
+   ],
+   "meshNames": [
+    "Humeral_head_of_extensor_carpi_ulnarisl_grp1016_1",
+    "Humeral_head_of_extensor_carpi_ulnarisl_grp1016_2"
+   ],
+   "source": "name rule ulnar-side-muscles, extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "humeral_head_of_extensor_carpi_ulnaris_right": {
+   "label": "Humeral Head Of Extensor Carpi Ulnaris (Right)",
+   "name": "Humeral Head Of Extensor Carpi Ulnaris",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner",
+    "back"
+   ],
+   "rules": [
+    "ulnar-side-muscles",
+    "extensors"
+   ],
+   "meshNames": [
+    "Humeral_head_of_extensor_carpi_ulnarisr_grp1016_1",
+    "Humeral_head_of_extensor_carpi_ulnarisr_grp1016_2"
+   ],
+   "source": "name rule ulnar-side-muscles, extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "humeral_head_of_flexor_carpi_ulnaris_left": {
+   "label": "Humeral Head Of Flexor Carpi Ulnaris (Left)",
+   "name": "Humeral Head Of Flexor Carpi Ulnaris",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner",
+    "front"
+   ],
+   "rules": [
+    "ulnar-side-muscles",
+    "flexors"
+   ],
+   "meshNames": [
+    "Humeral_head_of_flexor_carpi_ulnarisl_Generated_Mesh_From_X3D480_1",
+    "Humeral_head_of_flexor_carpi_ulnarisl_Generated_Mesh_From_X3D480_2"
+   ],
+   "source": "name rule ulnar-side-muscles, flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "humeral_head_of_flexor_carpi_ulnaris_right": {
+   "label": "Humeral Head Of Flexor Carpi Ulnaris (Right)",
+   "name": "Humeral Head Of Flexor Carpi Ulnaris",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner",
+    "front"
+   ],
+   "rules": [
+    "ulnar-side-muscles",
+    "flexors"
+   ],
+   "meshNames": [
+    "Humeral_head_of_flexor_carpi_ulnarisr_Generated_Mesh_From_X3D480_1",
+    "Humeral_head_of_flexor_carpi_ulnarisr_Generated_Mesh_From_X3D480_2"
+   ],
+   "source": "name rule ulnar-side-muscles, flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "interosseus_membrane_of_forearm_left": {
    "label": "Interosseus Membrane Of Forearm (Left)",
    "name": "Interosseus Membrane Of Forearm",
@@ -671,6 +959,42 @@
     "Interosseus_membrane_of_forearmr_Generated_Mesh_From_X3D452"
    ],
    "source": "name rule interosseus-membrane: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palmaris_longus_muscle_left": {
+   "label": "Palmaris Longus Muscle (Left)",
+   "name": "Palmaris Longus Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Palmaris_longus_musclel_Generated_Mesh_From_X3D306_1",
+    "Palmaris_longus_musclel_Generated_Mesh_From_X3D306_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "palmaris_longus_muscle_right": {
+   "label": "Palmaris Longus Muscle (Right)",
+   "name": "Palmaris Longus Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front"
+   ],
+   "rules": [
+    "flexors"
+   ],
+   "meshNames": [
+    "Palmaris_longus_muscler_Generated_Mesh_From_X3D306_1",
+    "Palmaris_longus_muscler_Generated_Mesh_From_X3D306_2"
+   ],
+   "source": "name rule flexors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "pronator_quadratus_left": {
@@ -927,6 +1251,86 @@
     "Ulnar_Cone007_2"
    ],
    "source": "name rule ulna: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulnar_head_of_extensor_carpi_ulnaris_left": {
+   "label": "Ulnar Head Of Extensor Carpi Ulnaris (Left)",
+   "name": "Ulnar Head Of Extensor Carpi Ulnaris",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner",
+    "back"
+   ],
+   "rules": [
+    "ulnar-side-muscles",
+    "extensors"
+   ],
+   "meshNames": [
+    "Ulnar_head_of_extensor_carpi_ulnarisl_grp1003_1",
+    "Ulnar_head_of_extensor_carpi_ulnarisl_grp1003_2"
+   ],
+   "source": "name rule ulnar-side-muscles, extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulnar_head_of_extensor_carpi_ulnaris_right": {
+   "label": "Ulnar Head Of Extensor Carpi Ulnaris (Right)",
+   "name": "Ulnar Head Of Extensor Carpi Ulnaris",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner",
+    "back"
+   ],
+   "rules": [
+    "ulnar-side-muscles",
+    "extensors"
+   ],
+   "meshNames": [
+    "Ulnar_head_of_extensor_carpi_ulnarisr_grp1003_1",
+    "Ulnar_head_of_extensor_carpi_ulnarisr_grp1003_2"
+   ],
+   "source": "name rule ulnar-side-muscles, extensors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulnar_head_of_flexor_carpi_ulnaris_left": {
+   "label": "Ulnar Head Of Flexor Carpi Ulnaris (Left)",
+   "name": "Ulnar Head Of Flexor Carpi Ulnaris",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "inner",
+    "front"
+   ],
+   "rules": [
+    "ulnar-side-muscles",
+    "flexors"
+   ],
+   "meshNames": [
+    "Ulnar_head_of_flexor_carpi_ulnarisl_Generated_Mesh_From_X3D132_1",
+    "Ulnar_head_of_flexor_carpi_ulnarisl_Generated_Mesh_From_X3D132_2"
+   ],
+   "source": "name rule ulnar-side-muscles, flexors: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "ulnar_head_of_flexor_carpi_ulnaris_right": {
+   "label": "Ulnar Head Of Flexor Carpi Ulnaris (Right)",
+   "name": "Ulnar Head Of Flexor Carpi Ulnaris",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "inner",
+    "front"
+   ],
+   "rules": [
+    "ulnar-side-muscles",
+    "flexors"
+   ],
+   "meshNames": [
+    "Ulnar_head_of_flexor_carpi_ulnarisr_Generated_Mesh_From_X3D132_1",
+    "Ulnar_head_of_flexor_carpi_ulnarisr_Generated_Mesh_From_X3D132_2"
+   ],
+   "source": "name rule ulnar-side-muscles, flexors: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   }
  },
