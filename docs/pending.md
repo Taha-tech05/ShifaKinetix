@@ -230,6 +230,23 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 
 **SA-10. Smaller items.** `chat_messages` keeps the patient's words with no deletion path (decide with Zaid and the team). What a physiotherapist may see, and whether an invite code is limited to a number of accounts (doctor and Zaid; until then no access). Keep `docs/server-api.md` and `docs/gate-contract.md` current.
 
+**Status of Saud's tasks (2026-11-29). In open pull requests, not merged or reviewed, so none is "done".** Server contract: the last section of `docs/server-api.md`.
+
+| ID | State | Left |
+|---|---|---|
+| SA-1 | Not recorded. Notes for #92, #93 and #95 were prepared with Claude | Saud reads and posts them; T8b boxes with Zaid |
+| SA-2 | `check_mobile_sync.py` crash on Windows fixed (the venv launcher left the server running) | Results go in the PR; rerun on `develop` after merge |
+| SA-3 | Code and tests: an uploaded red flag escalates once, in all 13 regions; thread wording and draft now use the intake's own region | Unfinished records wait for D11 |
+| SA-4 | Code and tests: nine regions ranked from the fixed muscle questions, in the existing `narrowing` key (no new key for the phone) | The server leaves out the phone's tapped-spot starting value |
+| SA-5 | Reproduced by a test, then fixed; all 13 regions covered | none known |
+| SA-6 | First fix only: chat and the matcher accept an optional `region`; matcher uses the intake's content version and region wording; the comment is corrected | **TA-7: the phone must send `region`** (without it a new intake is still a shoulder one). Switching regions on waits for DEC-2, ZD-2, ZD-3, ZD-6 |
+| SA-7, SA-8 | Not started | DEC-3; DEC-4, DEC-5, TEAM-6 |
+| SA-9 | Code and tests: `GET /intakes` | TA-7: the phone's case list and My Care |
+| SA-10 | `docs/server-api.md` updated | The deletion and physiotherapist questions need the team and the doctor |
+
+- **For TA-7 (from reading the code, not run):** `parseChatReply` in `mobile/src/care/chatApi.ts` rejects `next: null`, which the server sends for every chat message after a thread is escalated (the `notice` reply).
+- **For ZD-3 (S10 drafts):** the drafts now also match with "left/right", "even" and "just" added, and hold more English wordings. **On 26 new made-up sentences they caught 2, before and after those wordings.** With every region on in a temporary copy, 14 knee, ankle, neck and hip questions stayed SAFE after the danger answer, and gave RED_FLAG when the start was recorded as an injury (existing gate rules, unchanged). Details: `docs/review/s10-region-phrases.md`. Nothing is switched on.
+
 ### 0.5c Whole team
 
 | ID | P | Task | Done when |
