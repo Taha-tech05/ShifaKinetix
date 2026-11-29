@@ -12,10 +12,10 @@ import { useTheme } from '../ui/ThemeProvider';
 import type { Palette } from '../ui/theme';
 
 
-const POINTS: { icon: 'document-text-outline' | 'lock-closed-outline' | 'refresh-outline'; tone: 'teal' | 'navy' | 'safe'; text: TKey }[] = [
+const POINTS: { icon: 'document-text-outline' | 'cloud-upload-outline' | 'log-out-outline'; tone: 'teal' | 'navy' | 'safe'; text: TKey }[] = [
   { icon: 'document-text-outline', tone: 'teal', text: 'consent.p1' },
-  { icon: 'lock-closed-outline', tone: 'navy', text: 'consent.p2' },
-  { icon: 'refresh-outline', tone: 'safe', text: 'consent.p3' },
+  { icon: 'cloud-upload-outline', tone: 'navy', text: 'consent.p2' },
+  { icon: 'log-out-outline', tone: 'safe', text: 'consent.p3' },
 ];
 
 /** Consent (design P2b): three short cards, I agree, Not now. */

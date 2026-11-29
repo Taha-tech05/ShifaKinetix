@@ -67,7 +67,7 @@ describe('a match is a proposal, never an answer', () => {
     reply = () => json({ detail: 'x' }, 500);
     await confirmEntry(entry().id, 'no');
     expect(log).toEqual(['unknown']);
-    expect(entry().notice).toBe('care.matchFailed');
+    expect(entry().notice).toBe('care.matchNotConfirmed');
   });
 
   it('"None of these" tells the server and records unknown', async () => {
@@ -111,7 +111,7 @@ describe('a match is a proposal, never an answer', () => {
     await send(host(basicsQ), deps({ intakeId: null }));
     expect(calls).toEqual([]);
     expect(log).toEqual(['unknown', 'unknown']);
-    expect(useWriteIn.getState().entries.map((e) => e.notice)).toEqual(['care.matchOffline', 'care.matchOffline']);
+    expect(useWriteIn.getState().entries.map((e) => e.notice)).toEqual(['care.matchOffline', 'care.matchNoRecord']);
   });
 
   it('an answer given by another means while the proposal waits is not overwritten by the confirm', async () => {
