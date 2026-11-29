@@ -19,7 +19,7 @@ export default function Login() {
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
   const signIn = useSettings((s) => s.signIn);
-  const { status, error, baseUrl, login, setBaseUrl } = useServer();
+  const { status, error, errorKey, baseUrl, login, setBaseUrl } = useServer();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showServer, setShowServer] = useState(false);
@@ -81,7 +81,7 @@ export default function Login() {
           </View>
         </View>
         {error ? (
-          <AppText variant="body" color={colors.text} accessibilityRole="alert" accessibilityLiveRegion="polite">{error}</AppText>
+          <AppText variant="body" color={colors.text} accessibilityRole="alert" accessibilityLiveRegion="polite">{errorKey ? t(errorKey.key, { status: errorKey.status ?? '' }) : error}</AppText>
         ) : null}
       </Card>
       {showServer ? (

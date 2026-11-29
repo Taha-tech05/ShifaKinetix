@@ -20,6 +20,7 @@ import { BOTTOM_ANCHOR, composerAllowed, composerBottomOffset, isCompact, isImme
 import { LiveComposer } from '../chat/live/LiveComposer';
 import { WriteInRow } from '../chat/live/WriteInRow';
 import { supersedeExcept, useWriteIn } from '../chat/live/writeInFlow';
+import { useTypedCheck } from '../chat/live/useTypedCheck';
 import type { WriteInEntry } from '../chat/live/writeInFlow';
 import { SeeBodyPill } from '../chat/live/SeeBodyPill';
 import { useKeyboardHeight } from '../chat/live/useKeyboardHeight';
@@ -443,7 +444,10 @@ export function SceneHost({ leaf }: { leaf: string }) {
   // a proposal waiting for a tap belongs to its own question: when another question is on screen it is dropped (nothing is recorded)
   const chatQuestionId = sheetChat?.question.id ?? null;
   useEffect(() => supersedeExcept(chatQuestionId), [chatQuestionId]);
-  const canType = !!sheetChat?.onFreeText && composerAllowed(sheetChat.question, selection?.regionId);
+  const typedAllowed = !!sheetChat?.onFreeText && composerAllowed(sheetChat.question, selection?.regionId);
+  // typing is also off, with the reason shown first, when the app already knows the words could not be checked
+  const typedOff = useTypedCheck(chatUi && typedAllowed, sheetChat?.question ?? null);
+  const canType = typedAllowed && !typedOff;
   const draft = useScene((s) => s.draft);
   const processing = useScene((s) => s.processing);
   const showSeeBody = chatUi && bodyVisible && !!sheetChat?.question.needs_body && snap !== 'min';
@@ -635,6 +639,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
               </View>
               {showComposer && sheetChat ? (
                 <View style={[styles.composer, { paddingBottom: lift > 0 ? 8 : Math.max(insets.bottom, 12) }]} onLayout={(e: LayoutChangeEvent) => setBoxH(Math.round(e.nativeEvent.layout.height))}>
+                  {typedOff ? <Text style={[font.caption, { color: colors.muted, paddingBottom: 6 }]} accessibilityLiveRegion="polite">{t(typedOff)}</Text> : null}
                   <LiveComposer
                     compact={compact}
                     leading={

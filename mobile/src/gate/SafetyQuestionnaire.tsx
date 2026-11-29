@@ -17,7 +17,7 @@ import { SceneSheetContent, useSceneStep } from '../ui/SceneSheetContent';
 import { useTheme } from '../ui/ThemeProvider';
 import { useSession } from '../store/session';
 import { structuredGateInputs } from '../flow/gateInputs';
-import { Answer, bankFor, isValidAnswer, Question, questions, SafetyAnswer } from './evaluate';
+import { Answer, bankFor, isValidAnswer, Question, SafetyAnswer } from './evaluate';
 import { gateRegion } from './region';
 import { followUpPrompt, helpFor } from './questionHelp';
 import { nextSafetyStep, safetyProgress } from './safetyFlow';
@@ -25,7 +25,6 @@ import { openSafetySession } from './safetySession';
 import { withMovementUncertainty } from './sessionEvaluator';
 
 type Reason = 'new' | 'clarify' | 'followup' | 'review';
-const MAX_PREFILLS = questions.length;
 
 /** The region the patient selected, for the gate: no selection is the legacy shoulder, an unregistered region fails closed. */
 function sessionRegion(): string {
@@ -67,7 +66,9 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
       setQuestion(requested); setReason('review'); setUnsure(false); setInput(''); return;
     }
     const filled: string[] = [];
-    for (let i = 0; i <= MAX_PREFILLS; i += 1) {
+    // at most one pre-fill per question of the chosen region's bank, then one more step to show or route
+    const maxPrefills = bankFor(sessionRegion())?.questions.length ?? 0;
+    for (let i = 0; i <= maxPrefills; i += 1) {
       const step = nextSafetyStep(sessionInput(), output, sessionRegion());
       if (step.kind === 'prefill') {
         // Already answered earlier in the app: save it from there instead of asking again.
@@ -114,7 +115,7 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
   }
   const numeric = input.trim() && /^\d+(\.\d+)?$/.test(input.trim()) ? Number(input) : NaN;
   const validNumber = question && isValidAnswer({ questionId: question.questionId, type: question.type, value: numeric, state: 'answered' });
-  const progress = question ? safetyProgress(sessionInput(), question, sessionRegion()) : { n: 1, total: questions.filter((q) => q.required).length };
+  const progress = question ? safetyProgress(sessionInput(), question, sessionRegion()) : { n: 1, total: bankFor(sessionRegion())?.questions.filter((q) => q.required).length ?? 1 };
   const key = `safety-${clarify ? 'clarify-' : ''}${question?.questionId ?? (entry ? 'entry' : 'wait')}`;
   useSceneStep({ stepKey: key, mode: 'questions',
     progress: { label: t('scene.phaseSafety', { n: progress.n, total: progress.total }), value: question ? progress.n / progress.total : 0.05 } });

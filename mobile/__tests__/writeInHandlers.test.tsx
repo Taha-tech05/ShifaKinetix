@@ -89,29 +89,32 @@ describe('basics', () => {
     expect(answerOf('Q_BASICS_WHEN')).toMatchObject({ state: 'unknown', value: null });
   });
 
-  it('a server error on match records unknown', async () => {
+  it('a server error on match records nothing: the question stays open', async () => {
     reply = () => json({ detail: 'x' }, 500);
     render(createElement(Basics));
     await type(SECRET);
-    expect(answerOf('Q_BASICS_WHEN')).toMatchObject({ state: 'unknown', value: null });
+    expect(answerOf('Q_BASICS_WHEN')).toBeUndefined();
+    expect(chat().question.id).toBe('Q_BASICS_WHEN');
     expect(entry().notice).toBe('care.matchFailed');
   });
 
-  it('offline or not signed in as a patient: no network call, unknown, a plain sentence', async () => {
+  it('offline or not signed in as a patient: no network call, nothing recorded, a plain sentence', async () => {
     connect(false);
     render(createElement(Basics));
     await type(SECRET);
     expect(calls).toEqual([]);
-    expect(answerOf('Q_BASICS_WHEN')).toMatchObject({ state: 'unknown', value: null });
+    expect(answerOf('Q_BASICS_WHEN')).toBeUndefined();
+    expect(chat().question.id).toBe('Q_BASICS_WHEN');
     expect(entry().notice).toBe('care.matchOffline');
   });
 
-  it('the intake is not on the server yet: no network call, unknown', async () => {
+  it('the intake is not on the server yet: no network call, nothing recorded', async () => {
     useServer.setState({ recentIntakeIds: [] });
     render(createElement(Basics));
     await type(SECRET);
     expect(calls).toEqual([]);
-    expect(answerOf('Q_BASICS_WHEN')).toMatchObject({ state: 'unknown', value: null });
+    expect(answerOf('Q_BASICS_WHEN')).toBeUndefined();
+    expect(chat().question.id).toBe('Q_BASICS_WHEN');
   });
 
   it('a chip tapped while the proposal waits wins: the late confirm does not overwrite it', async () => {
@@ -154,24 +157,29 @@ describe('movement', () => {
     expect(trail().at(-1)).toBe('unknown');
   });
 
-  it('a yes/no question: server error and offline record unknown', async () => {
+  it('a yes/no question: server error and offline record nothing and keep the question open', async () => {
     await toQuestion();
+    const before = trail().length; // the skips in the setup already left "unknown" entries: only the length shows a new one
+    const open = chat().question.id;
     reply = () => json({ detail: 'x' }, 500);
     await type(SECRET);
-    expect(trail().at(-1)).toBe('unknown');
+    expect(trail()).toHaveLength(before);
     connect(false);
     await type(SECRET);
-    expect(trail().at(-1)).toBe('unknown');
+    expect(trail()).toHaveLength(before);
+    expect(chat().question.id).toBe(open);
   });
 
-  it('what you felt in a movement takes several answers: the words are never sent and the step is unknown', async () => {
+  it('what you felt in a movement takes several answers: the words are never sent and the step stays open', async () => {
     const tree = render(createElement(LiveScreen));
     await press(tree, 'I tried it');
     await send();
     expect(chat().question.id.endsWith(':feel')).toBe(true);
+    const open = chat().question.id;
     await type(SECRET);
     expect(calls).toEqual([]);
-    expect(useSession.getState().movementResults[0]).toMatchObject({ state: 'unknown', painful: false });
+    expect(useSession.getState().movementResults).toEqual([]);
+    expect(chat().question.id).toBe(open);
     expect(entry().notice).toBe('care.matchNotForThis');
   });
 });

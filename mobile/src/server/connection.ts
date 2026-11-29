@@ -1,8 +1,8 @@
 import { create } from 'zustand';
-import { ApiClient } from '../storage/apiClient';
+import { ApiClient, checkBaseUrl } from '../storage/apiClient';
 import type { ApiIdentity } from '../storage/apiClient';
-import { loginAccount, registerAccount } from '../storage/authApi';
-import type { RegisterInput } from '../storage/authApi';
+import { AuthError, authErrorKey, loginAccount, registerAccount } from '../storage/authApi';
+import type { AuthErrorKey, RegisterInput } from '../storage/authApi';
 import { useSettings } from '../store/settings';
 import { DEFAULT_API_URL, DEMO_ACCOUNTS } from './defaults';
 
@@ -20,6 +20,8 @@ interface ConnectionState {
   /** Who the SERVER says this is (GET /auth/me). Never set from the app's own settings or from what the user picked. */
   identity: ApiIdentity | null;
   error: string;
+  /** The same failure as a key the sign-in screens can translate; null when there is none. */
+  errorKey: AuthErrorKey | null;
   /** The assessment a doctor is looking at (typed in, as the server has no list endpoint). */
   lookupId: string;
   setLookupId: (id: string) => void;
@@ -45,6 +47,15 @@ let generation = 0;
 
 const message = (e: unknown) => (e instanceof Error && e.message ? e.message : 'Could not reach the server. Saved data is retained.');
 
+/** Before an account request: is the address usable, and is a server there? Each failure keeps its message and gets its own code. */
+async function reachServer(baseUrl: string): Promise<void> {
+  try { checkBaseUrl(baseUrl, DEV); } catch (e) { throw new AuthError(message(e), 0, 'ADDRESS_INVALID'); }
+  try { await ApiClient.health(baseUrl, fetch, DEV); } catch (e) {
+    if (authErrorKey(e).key === 'authErrors.unreachable') throw e;
+    throw new AuthError(message(e), 0, 'NO_SERVER');
+  }
+}
+
 async function verify(baseUrl: string, token: string): Promise<{ api: ApiClient; identity: ApiIdentity }> {
   const api = new ApiClient(baseUrl, token, fetch, DEV);
   const identity = await api.identity();
@@ -55,18 +66,18 @@ async function verify(baseUrl: string, token: string): Promise<{ api: ApiClient;
 export const useServer = create<ConnectionState>((set, get) => {
   const attempt = async (baseUrl: string, work: (current: number) => Promise<{ api: ApiClient; identity: ApiIdentity }>) => {
     const current = ++generation;
-    set({ status: 'connecting', error: '', api: null, identity: null, baseUrl });
+    set({ status: 'connecting', error: '', errorKey: null, api: null, identity: null, baseUrl });
     try {
       const { api, identity } = await work(current);
       if (current !== generation) return;
-      set({ status: 'connected', api, identity, baseUrl: api.baseUrl, error: '' });
+      set({ status: 'connected', api, identity, baseUrl: api.baseUrl, error: '', errorKey: null });
     } catch (e) {
       if (current !== generation) return;
-      set({ status: 'disconnected', api: null, identity: null, error: message(e) });
+      set({ status: 'disconnected', api: null, identity: null, error: message(e), errorKey: authErrorKey(e) });
     }
   };
   return {
-    status: 'disconnected', baseUrl: DEFAULT_API_URL, api: null, identity: null, error: '', lookupId: '',
+    status: 'disconnected', baseUrl: DEFAULT_API_URL, api: null, identity: null, error: '', errorKey: null, lookupId: '',
     setLookupId: (lookupId) => set({ lookupId }),
     recentIntakeIds: [],
     rememberIntake: (id) => set((st) => ({ recentIntakeIds: [id, ...st.recentIntakeIds.filter((x) => x !== id)].slice(0, 10) })),
@@ -77,14 +88,14 @@ export const useServer = create<ConnectionState>((set, get) => {
       return verify(baseUrl.trim(), login.token);
     }),
     register: (baseUrl, input) => attempt(baseUrl.trim(), async () => {
-      await ApiClient.health(baseUrl.trim(), fetch, DEV);
+      await reachServer(baseUrl.trim());
       const account = await registerAccount(baseUrl.trim(), input, fetch, DEV);
       const connected = await verify(baseUrl.trim(), account.token);
       useSettings.getState().signIn();
       return connected;
     }),
     login: (baseUrl, email, password) => attempt(baseUrl.trim(), async () => {
-      await ApiClient.health(baseUrl.trim(), fetch, DEV);
+      await reachServer(baseUrl.trim());
       const account = await loginAccount(baseUrl.trim(), email, password, fetch, DEV);
       const connected = await verify(baseUrl.trim(), account.token);
       useSettings.getState().signIn();
@@ -103,7 +114,7 @@ export const useServer = create<ConnectionState>((set, get) => {
     }),
     disconnect: () => {
       generation++;
-      set({ status: 'disconnected', api: null, identity: null, error: '', lookupId: '', recentIntakeIds: [] });
+      set({ status: 'disconnected', api: null, identity: null, error: '', errorKey: null, lookupId: '', recentIntakeIds: [] });
     },
   };
 });
