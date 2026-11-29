@@ -44,13 +44,13 @@ different member who read the content, with the named checks run and their resul
 | Area | State |
 |---|---|
 | 13 regions: pick, red-flag questions, gate, questions, result, upload, doctor report | Wired on `develop`. Automated tests only. **Never checked on a phone** |
-| Muscles on the 3D body | 45 missing ids and the abdomen map are fixed in **#97 (open)**. Two more map errors are open (TA-2) |
+| Muscles on the 3D body | 45 missing ids and the abdomen map are fixed (**#97 merged**). Two more map errors are open (TA-2) |
 | Guided movements and pain location | Shoulder, knee, ankle, lower back only (safety rule, DEC-1) |
 | Doctor report muscle ranking | Missing for the other nine regions (SA-4) |
 | Chat, check-in, typed-answer matcher, "Send my answers to the doctor" | **Shoulder only** (SA-5, ZD-3, SA-6) |
 | A red flag from the fixed questions reaching the doctor's messages | **Does not happen on upload** (SA-3) |
-| Shared universal block (#93) and shoulder phrases (#95) | Merged. **No bank uses the shared block** |
-| Chest and abdomen | Do **not** ask the general chest-pressure question (ZD-2) |
+| Shared universal block (#93) and shoulder phrases (#95) | Merged. Only the chest and abdomen banks use the shared block (ZD-2, PR open); the others do not yet |
+| Chest and abdomen | **ZD-2, PR open:** both ask the general chest-pressure question. Needs Saud's approval |
 | Early upload (section 7b) | Proposed, not agreed, not built |
 | Pain trace and typed description | Plan only, reviewed (0.6) |
 | CI | Jobs do not start (billing: seen on #97). Every check so far is a local run, **not a CI pass** |
@@ -87,7 +87,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 
 | ID | P | Task | Waits on |
 |---|---|---|---|
-| TA-1 | P0 | Get #97 reviewed and merged | Zaid |
+| TA-1 | P0 | **DONE: #97 merged** (2026-11-29, local checks; D23 and D39 still to run on a phone) | none |
 | TA-2 | P0 | Fix the hip and forearm map errors | TA-1 |
 | TA-3 | P0 | Phone checks, D1 to D46 | a phone |
 | TA-4 | P1 | Non-shoulder stop notice test and the shoulder list leftovers | none |
@@ -101,6 +101,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 | TA-12 | P2 | Animated leg movements (phase 2) | a phone frame-rate test |
 
 **TA-1. #97: missing muscles and abdomen map.** Branch `feature/taha-missing-structures`.
+- **Status: MERGED** (2026-11-29). Zaid's review is a comment on #97. Local checks only, not a CI pass; not checked on a phone.
 - Done on the branch: all 45 missing ids are in a map; the forearm gets its "carpi" muscles; eye muscles and the oblique cord are out of the abdomen; its centre sits on the abdominal muscles; search radius 0.3 -> 0.4 (software policy / to confirm).
 - Left: Zaid checks the muscle placements, the radius, and that phone ranking can change for a tapped area. Merge with a merge commit.
 - Done when: reviewed, merged, and D23 and D39 are run on it (TA-3).
@@ -109,6 +110,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - The **forearm** map holds finger-or-toe flexor and extensor meshes (`flexor_digitorum_longus/brevis`, `extensor_digitorum_longus/brevis`) that sit in the **lower leg and foot**.
 - The **hip** map holds `adductor_pollicis_longus`, which sits out **along the arm**.
 - Steps: exclude them in `mobile/scripts/region-defs.mjs` (never edit generated JSON); check whether they belong in another map; check every map for meshes far from its centre; check region centres and tapping before and after.
+- Also from Zaid's #97 review: `extensor_carpi_radialis_longus` and `brevis` are `outer_back` in the forearm narrowing file but only `back` in the map.
 - Done when: a test fails if a mesh far outside its region is mapped; `build-region-maps.mjs --check`, `npm test`, typecheck and lint pass; Zaid reviews.
 
 **TA-3. Phone checks** (`docs/device-test-record.md`; an emulator does not count).
@@ -157,8 +159,8 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 
 | ID | P | Task | Waits on |
 |---|---|---|---|
-| ZD-1 | P0 | Reviews waiting on you | none |
-| ZD-2 | P0 | Chest and abdomen: the general chest-pressure question | Saud approves |
+| ZD-1 | P0 | Reviews waiting on you (the #97 review is done) | none |
+| ZD-2 | P0 | Chest and abdomen: the general chest-pressure question. **Built, PR open** | Saud approves |
 | ZD-3 | P1 | Check the phrase lists for the 12 other regions | DEC-2 |
 | ZD-4 | P1 | Universal screening comparison and the rest of Z7 | ZD-2 |
 | ZD-5 | P1 | Pain-zone ids and body-area questions | Saud for ids |
@@ -170,6 +172,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 **ZD-1. Reviews.** #97 (muscle placements, abdomen radius). T8b boxes with Saud (section 4: #85 edits the gate folder). S7: Z1 and Z3 content by a non-author (where you wrote them, Saud or Taha reviews), and who reviewed the knee change from #21. #89 (merged without a recorded review). TA-2, TA-4 and every gate, storage, phrase or wording PR from this list.
 
 **ZD-2. Chest and abdomen chest-pressure gap** (safety change: **Zaid AND Saud**).
+- **Status: BUILT, PR open, NOT done until Saud approves and it merges** (2026-11-29). `chest-4` and `abdomen-4` take the full shared block; each keeps its own breathing wording and source. Every earlier test case gives the same verdict, level, score and rules (only the order of missing answers changed). Chest draft phrases remapped. Typed features stay off in both regions. Added to the doctor list (row 24). Not checked on a phone. The points below describe the gap as it was.
 - Neither bank asks `chest`. The chest draft sends "chest pain" to `sudden_pressure` (sudden pain that has not gone away), so a patient can truthfully answer No; in the abdomen it opens nothing.
 - Proposed: both banks use `"includes": ["universal"]` (the full block), their own `breathing` question and rule removed (a duplicate makes the bank fail to load), content versions bumped. A "Yes" is then an EMERGENCY in these regions too: keep it labelled draft and add it to the doctor list.
 - Then fix the draft phrase mapping so chest phrases open `chest`. This does not switch typed features on and does not catch missed wordings.
@@ -193,7 +196,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 
 **ZD-8. Native review.** Every Urdu and Roman Urdu string in `nativeReview.ts`, the question banks, region and zone labels, phrase lists and the new TA-5 and TA-11 strings. Record the reviewer and date only if it happened. RTL layout is checked on the phone (TA-3 pass F).
 
-**ZD-9. Doctor session** (`docs/doctor-session.md`, 23 rows). See 0.7. Each answer becomes its own small PR.
+**ZD-9. Doctor session** (`docs/doctor-session.md`, 24 rows). See 0.7. Each answer becomes its own small PR.
 
 ### 0.5b Saud (server, ranking, chat, API)
 
@@ -268,7 +271,7 @@ No team member may fill these in. Until it happens, content stays "draft, awaiti
 
 | What | Where the questions are |
 |---|---|
-| Orthopedic doctor: D1 to D11 (D11: tell a doctor about an unfinished red-flag record, and how long to keep it) | section 6; `docs/doctor-session.md` (23 rows) |
+| Orthopedic doctor: D1 to D11 (D11: tell a doctor about an unfinished red-flag record, and how long to keep it) | section 6; `docs/doctor-session.md` (24 rows) |
 | Doctor: provisional choices to confirm or change | `docs/provisional-until-doctor.md`; `docs/open-points-for-doctor.md` |
 | Doctor: shoulder-tip pain mimic question (not drafted), shoulder muscle-to-zone map | D1; `docs/shoulder-pain-zones-proposal.md` |
 | Doctor: trace and description questions | plan section 17 |
@@ -387,7 +390,7 @@ RULES (never break): No src/gate evaluator or answer-model change without Zaid A
 
 ### Z2. Doctor decisions package and review log
 
-- **Status: PACKAGE DONE, session still to hold** (Zaid, PR #88, merged): `docs/doctor-session.md` is a one-sitting checklist of 22 items (23 since D11 was added on 2026-11-29; D11 is not drafted), each with what is drafted now, the PR that follows if the doctor changes it, and a place for the answer. Each of the first 22 items is already drafted provisionally (`docs/provisional-until-doctor.md`), so nothing waits on the session for the deadline. The doctor's name and date go in a row only when the doctor answered it. S6 and Z7 no longer wait on this task.
+- **Status: PACKAGE DONE, session still to hold** (Zaid, PR #88, merged): `docs/doctor-session.md` is a one-sitting checklist of 22 items (24 since D11 and the ZD-2 row were added on 2026-11-29; D11 is not drafted), each with what is drafted now, the PR that follows if the doctor changes it, and a place for the answer. Each of the first 22 items is already drafted provisionally (`docs/provisional-until-doctor.md`), so nothing waits on the session for the deadline. The doctor's name and date go in a row only when the doctor answered it. S6 and Z7 no longer wait on this task.
 
 - **Priority:** DEMO-CRITICAL for the process (every other content task waits on a doctor answer). **Blocked by:** nothing. **Unblocks:** Z4, Z7, S6, release of any region.
 - **What and why.** The audit and #47 list decisions only the doctor can make (section 6 of this file). Zaid books the session, brings
