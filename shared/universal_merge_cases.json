@@ -1006,6 +1006,241 @@
       "expect": {
         "error": true
       }
+    },
+    {
+      "name": "a colon with no ids fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal:"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "a colon followed only by a comma fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal:,"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "a trailing comma fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal:u1,"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "a leading comma fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal:,u1"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
+    },
+    {
+      "name": "an empty id between two commas fails",
+      "questionsDoc": {
+        "contentVersion": "x-1",
+        "questions": [
+          {
+            "questionId": "own1",
+            "type": "yesno",
+            "tier": "hardStop",
+            "wording": "own",
+            "required": true,
+            "source": "s",
+            "label": "L",
+            "dangerAnswers": [
+              true
+            ]
+          }
+        ],
+        "includes": [
+          "universal:u1,,u2"
+        ]
+      },
+      "rulesDoc": {
+        "levels": {
+          "SOON": 2,
+          "URGENT": 4
+        },
+        "rules": [
+          {
+            "ruleId": "H_own1",
+            "description": "own rule",
+            "all": [
+              {
+                "questionId": "own1",
+                "equals": true
+              }
+            ],
+            "level": "URGENT",
+            "source": "s",
+            "label": "L"
+          }
+        ]
+      },
+      "expect": {
+        "error": true
+      }
     }
   ]
 }

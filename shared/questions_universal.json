@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "contentVersion": "universal-1",
   "label": "draft, awaiting clinician review",
-  "note": "The universal danger questions every region asks first, kept once here. A region bank lists \"includes\": [\"universal\"] (or \"universal:breathing\" for one id) and both evaluators merge this file in front of the region's own questions. A region may override only wording, clarification, source, sourceSection, adaptation and label, through \"universalText\"; type, tier, required, dangerAnswers and every other safety field cannot be overridden. Nothing includes this file until Z7 moves a region onto it. Draft, awaiting clinician review.",
+  "note": "The universal danger questions every region asks first, kept once here. A region bank lists \"includes\": [\"universal\"] (or \"universal:breathing\" for one id) and both evaluators merge this file in front of the region's own questions. A region may override only wording, clarification, source, sourceSection, adaptation and label, through \"universalText\"; type, tier, required, dangerAnswers and every other safety field cannot be overridden. The chest and abdomen banks include it (ZD-2); Z7 moves the other regions one at a time. Draft, awaiting clinician review.",
   "questions": [
     {
       "questionId": "chest",
