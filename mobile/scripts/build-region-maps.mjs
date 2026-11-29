@@ -172,7 +172,8 @@ for (const key of REGION_ORDER) {
       const sel = a.sel ? a.sel.test(s.lower) : true;
       const packOk = a.pack ? s.packs.has(a.pack) : true;
       const layerOk = a.layer ? s.kind === a.layer : true;
-      return sel && packOk && layerOk;
+      const kept = !(def.exclude && def.exclude.test(s.lower)); // a structure kept out of the region must not move its anchor either
+      return sel && packOk && layerOk && kept;
     });
     if (!picked.length) throw new Error(`${key}: anchor matched no structure`);
     const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];

@@ -280,6 +280,8 @@ export const REGION_DEFS = {
     sided: false,
     packRegions: ['core_abdomen'],
     extra: /^(rectus abdominis|external oblique|internal oblique|transversus abdominis|linea alba|inguinal)/,
+    // the pack tags some meshes "core_abdomen" that are not there: eye muscles (head height) and the forearm's oblique cord (on the arm)
+    exclude: /(superior|inferior) oblique|oblique cord/,
     rules: [
       ['rectus', /rectus abdominis|linea alba/, ['front']],
       ['obliques', /oblique|transversus abdominis/, ['front', '@side']],
@@ -287,7 +289,8 @@ export const REGION_DEFS = {
     ],
     subRegionIds: ['front', 'back', 'left', 'right', 'top', 'bottom'],
     anchor: A(null, 0.5, 0.5, 0.5, [0, 0, 0], { pack: 'core_abdomen' }),
-    radius: 0.3, boxes: generic(0.07, 0.07, true), camera: { offset: [0, 0.1, 1.5], zoom: 1, fov: 45 },
+    // 0.4, not 0.3: with the lower back's 0.45, a smaller radius gives most taps on the front of the belly to the lower back (software policy / to confirm)
+    radius: 0.4, boxes: generic(0.07, 0.07, true), camera: { offset: [0, 0.1, 1.5], zoom: 1, fov: 45 },
   },
   calf: {
     sided: true,

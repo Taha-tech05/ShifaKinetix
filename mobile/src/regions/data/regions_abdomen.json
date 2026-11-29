@@ -83,42 +83,26 @@
     "front": [
      "external_abdominal_oblique_left",
      "external_abdominal_oblique_right",
-     "inferior_oblique_muscle_left",
-     "inferior_oblique_muscle_right",
      "inguinal_ligament_left",
      "inguinal_ligament_right",
      "internal_abdominal_oblique_left",
      "internal_abdominal_oblique_right",
      "linea_alba",
-     "oblique_cord_left",
-     "oblique_cord_right",
      "rectus_abdominis_muscle_left",
      "rectus_abdominis_muscle_right",
-     "superior_oblique_muscle_left",
-     "superior_oblique_muscle_right",
      "transversus_abdominis_muscle_left",
-     "transversus_abdominis_muscle_right",
-     "trochlea_of_superior_oblique_muscle_left",
-     "trochlea_of_superior_oblique_muscle_right"
+     "transversus_abdominis_muscle_right"
     ],
     "back": [],
     "left": [
      "external_abdominal_oblique_left",
-     "inferior_oblique_muscle_left",
      "internal_abdominal_oblique_left",
-     "oblique_cord_left",
-     "superior_oblique_muscle_left",
-     "transversus_abdominis_muscle_left",
-     "trochlea_of_superior_oblique_muscle_left"
+     "transversus_abdominis_muscle_left"
     ],
     "right": [
      "external_abdominal_oblique_right",
-     "inferior_oblique_muscle_right",
      "internal_abdominal_oblique_right",
-     "oblique_cord_right",
-     "superior_oblique_muscle_right",
-     "transversus_abdominis_muscle_right",
-     "trochlea_of_superior_oblique_muscle_right"
+     "transversus_abdominis_muscle_right"
     ],
     "top": [],
     "bottom": [
@@ -163,42 +147,6 @@
    ],
    "meshNames": [
     "External_abdominal_obliquer_Generated_Mesh_From_X3D962"
-   ],
-   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "inferior_oblique_muscle_left": {
-   "label": "Inferior Oblique Muscle (Left)",
-   "name": "Inferior Oblique Muscle",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "front",
-    "left"
-   ],
-   "rules": [
-    "obliques"
-   ],
-   "meshNames": [
-    "Inferior_oblique_musclel_grp1015"
-   ],
-   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "inferior_oblique_muscle_right": {
-   "label": "Inferior Oblique Muscle (Right)",
-   "name": "Inferior Oblique Muscle",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "front",
-    "right"
-   ],
-   "rules": [
-    "obliques"
-   ],
-   "meshNames": [
-    "Inferior_oblique_muscler_grp1015"
    ],
    "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
@@ -292,42 +240,6 @@
    "source": "name rule rectus: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
-  "oblique_cord_left": {
-   "label": "Oblique Cord (Left)",
-   "name": "Oblique Cord",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "front",
-    "left"
-   ],
-   "rules": [
-    "obliques"
-   ],
-   "meshNames": [
-    "Oblique_cordl_Generated_Mesh_From_X3D335"
-   ],
-   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "oblique_cord_right": {
-   "label": "Oblique Cord (Right)",
-   "name": "Oblique Cord",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "front",
-    "right"
-   ],
-   "rules": [
-    "obliques"
-   ],
-   "meshNames": [
-    "Oblique_cordr_Generated_Mesh_From_X3D335"
-   ],
-   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
   "rectus_abdominis_muscle_left": {
    "label": "Rectus Abdominis Muscle (Left)",
    "name": "Rectus Abdominis Muscle",
@@ -364,42 +276,6 @@
    "source": "name rule rectus: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
-  "superior_oblique_muscle_left": {
-   "label": "Superior Oblique Muscle (Left)",
-   "name": "Superior Oblique Muscle",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "front",
-    "left"
-   ],
-   "rules": [
-    "obliques"
-   ],
-   "meshNames": [
-    "Superior_oblique_musclel_grp1006"
-   ],
-   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "superior_oblique_muscle_right": {
-   "label": "Superior Oblique Muscle (Right)",
-   "name": "Superior Oblique Muscle",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "front",
-    "right"
-   ],
-   "rules": [
-    "obliques"
-   ],
-   "meshNames": [
-    "Superior_oblique_muscler_grp1006"
-   ],
-   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
   "transversus_abdominis_muscle_left": {
    "label": "Transversus Abdominis Muscle (Left)",
    "name": "Transversus Abdominis Muscle",
@@ -432,42 +308,6 @@
    ],
    "meshNames": [
     "Transversus_abdominis_muscler_Generated_Mesh_From_X3D140"
-   ],
-   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "trochlea_of_superior_oblique_muscle_left": {
-   "label": "Trochlea Of Superior Oblique Muscle (Left)",
-   "name": "Trochlea Of Superior Oblique Muscle",
-   "side": "left",
-   "kind": "muscle",
-   "subRegions": [
-    "front",
-    "left"
-   ],
-   "rules": [
-    "obliques"
-   ],
-   "meshNames": [
-    "Trochlea_of_superior_oblique_musclel_grp1004"
-   ],
-   "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
-   "review": "draft, awaiting clinician review"
-  },
-  "trochlea_of_superior_oblique_muscle_right": {
-   "label": "Trochlea Of Superior Oblique Muscle (Right)",
-   "name": "Trochlea Of Superior Oblique Muscle",
-   "side": "right",
-   "kind": "muscle",
-   "subRegions": [
-    "front",
-    "right"
-   ],
-   "rules": [
-    "obliques"
-   ],
-   "meshNames": [
-    "Trochlea_of_superior_oblique_muscler_grp1004"
    ],
    "source": "name rule obliques: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
