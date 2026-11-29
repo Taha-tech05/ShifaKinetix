@@ -58,13 +58,14 @@ def collect():
     checks = []
     for region in REGIONS:
         qf, rf, nf = files(region)
-        for q in load(qf)["questions"]:
+        questions, rules = merged(region)  # includes the shared universal questions a bank takes
+        for q in questions["questions"]:
             us = urls_in(q.get("source"))
             if q.get("sourceSection"):
                 checks.append((region, "gate question", q["questionId"], "sourceSection", q["sourceSection"], us))
             for f in quotes(q.get("adaptation", "")):
                 checks.append((region, "gate question", q["questionId"], "adaptation quote", f, us))
-        for r in load(rf)["rules"]:
+        for r in rules["rules"]:
             for f in quotes(r.get("description", "")):
                 checks.append((region, "gate rule", r["ruleId"], "description quote", f, urls_in(r.get("source"))))
         nar = load(nf)

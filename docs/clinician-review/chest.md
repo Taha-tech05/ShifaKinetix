@@ -1,20 +1,20 @@
 # Chest wall: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `chest-3`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `chest`).
+Content version: `chest-4`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `chest`).
 
 ## What this region contains
-- **Red-flag questions:** 21 (3 context, 11 hardStop, 7 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 18: 9 emergency (call emergency help), 2 urgent (see a doctor today), 7 points-based (2 points = soon, 4 points = urgent).
+- **Red-flag questions:** 22 (3 context, 12 hardStop, 7 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
+- **Gate rules:** 19: 10 emergency (call emergency help), 2 urgent (see a doctor today), 7 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 8 muscles, 6 movements, 1 cluster(s), 10 location and pattern questions.
 - **Routed to a doctor because they can mimic an organ problem:** diaphragm, external_intercostals, internal_intercostals, innermost_intercostals, pectoralis_major, pectoralis_minor.
 
 ## Sources
-- 64 cited (item counts).
+- 66 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author
-Chest wall safety questions (gate contract v2). Chest pain can come from the heart or lungs, so this bank is the strictest: the NHS chest-pain and costochondritis pages (999 lists; chest pain page last reviewed 8 August 2023, costochondritis 14 August 2026) make every 999 sign EMERGENCY. Even when no sign fires, the NHS says to get medical advice for unexplained chest pain, so every muscle in this region is flagged to route to a doctor (see narrowing_chest.json). The chest pain page is past its stated review date (8 August 2026).
+Chest wall safety questions (gate contract v2). Chest pain can come from the heart or lungs, so this bank is the strictest: the NHS chest-pain and costochondritis pages (999 lists; chest pain page last reviewed 8 August 2023, costochondritis 14 August 2026) make every 999 sign EMERGENCY. Even when no sign fires, the NHS says to get medical advice for unexplained chest pain, so every muscle in this region is flagged to route to a doctor (see narrowing_chest.json). The chest pain page is past its stated review date (8 August 2026). From version 4 the shared universal block (questions_universal.json) is merged in front: `chest` is asked here too, and `breathing` keeps this bank's wording and source. Draft, awaiting clinician review.
 
 ## Items that need your attention
 

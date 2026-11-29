@@ -14,8 +14,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from region_cases import Region  # noqa: E402
 
-# The low-risk complete path: the 12 always-asked abdomen questions.
-BASE = {"sudden_severe": False, "breathing": False, "sepsis_signs": False, "blood": False, "blocked": False,
+# The low-risk complete path: the always-asked abdomen questions (`chest` and `breathing` come from the shared universal block).
+BASE = {"chest": False, "sudden_severe": False, "breathing": False, "sepsis_signs": False, "blood": False, "blocked": False,
         "pregnant_or_bleeding": False, "worse_suddenly": False, "moves_lower_right": False,
         "diarrhoea_vomiting": False, "gradually_worse": False, "persists": False, "lump": False}
 BLOOD = {"blood": True, "vomit_blood": False, "bottom_blood": False, "blood_in_poo": False}
@@ -26,6 +26,12 @@ R = Region("abdomen", BASE)
 answers, case = R.answers, R.case
 
 # ---- Emergency first: every NHS 999 sign
+case("emergency_chest_pressure", "Chest pressure or tightness now, in a tummy-pain assessment (shared universal question): call emergency help",
+     answers(chest=True), "RED_FLAG", "EMERGENCY", 0, ["E_chest"])
+case("unknown_chest_first", "Not sure about chest pressure or tightness asks the fixed clarification",
+     answers(chest=None), "CLARIFY", None, 0, ["U_chest"])
+case("unknown_chest_persistent", "Still not sure about chest pressure goes to the unclear screen",
+     answers(chest="?!"), "CLARIFY", None, 0, ["U!_chest"])
 case("emergency_sudden_severe", "Sudden, severe tummy pain: call emergency help",
      answers(sudden_severe=True), "RED_FLAG", "EMERGENCY", 0, ["E_sudden_severe"])
 case("emergency_breathing", "Struggling to breathe with tummy pain: call emergency help",

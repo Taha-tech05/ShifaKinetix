@@ -749,15 +749,15 @@
     },
     {
       "id": "chest_sudden_pressure_en", "region": "chest", "questionId": "sudden_pressure", "value": true, "lang": "en", "review": "machine-written, awaiting clinician review",
-      "phrases": ["chest pain", "pain in my chest", "pain in the chest", "pain in this chest", "chest pressure", "chest tightness", "tight chest", "heart attack", "chest hurts", "crushing chest", "pressure on my chest", "pressure on the chest", "pressure on this chest", "heavy chest", "chest feels tight", "squeezing in my chest", "squeezing in the chest", "squeezing in this chest", "burning in my chest", "burning in the chest", "burning in this chest"]
+      "phrases": ["sudden chest pain", "sudden pain in my chest", "sudden pain in the chest", "sudden pain in this chest", "sudden chest pressure", "sudden chest tightness", "sudden crushing chest pain", "chest pain started suddenly", "chest pain came on suddenly", "chest pain will not go away", "chest pain wont go away", "chest pain does not go away", "chest pain is not going away"]
     },
     {
       "id": "chest_sudden_pressure_roman", "region": "chest", "questionId": "sudden_pressure", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["seene mein dard", "seene me dard", "seene mein jakran", "seene par bojh", "chhati mein dard", "dil mein dard", "seene mein dabao"]
+      "phrases": ["achanak seene mein dard", "seene mein achanak dard", "seene ka dard khatam nahi ho raha", "seene ka dard nahi ja raha"]
     },
     {
       "id": "chest_sudden_pressure_ur", "region": "chest", "questionId": "sudden_pressure", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["سینے میں درد", "سینے میں جکڑن", "سینے پر بوجھ", "دل میں درد", "سینے میں دباؤ", "چھاتی میں درد"]
+      "phrases": ["اچانک سینے میں درد", "سینے میں اچانک درد", "سینے کا درد ختم نہیں ہو رہا", "سینے کا درد نہیں جا رہا"]
     },
     {
       "id": "chest_spreads_en", "region": "chest", "questionId": "spreads", "value": true, "lang": "en", "review": "machine-written, awaiting clinician review",

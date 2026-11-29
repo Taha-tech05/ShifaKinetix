@@ -1,7 +1,7 @@
 """The shared universal block (S6): both evaluators merge it the same way. Draft, awaiting clinician review.
 
 shared/universal_merge_cases.json is read by this file and by mobile/__tests__/universalBlock.test.ts, so a merge that differs in one
-evaluator fails CI. No region bank includes the block yet (Z7 moves them one at a time), so no output of any region changes.
+evaluator fails CI. Only the chest and abdomen banks include the block (ZD-2); Z7 moves the other regions one at a time.
 """
 
 import json
@@ -66,7 +66,10 @@ def test_a_bank_that_includes_the_real_block_loads_with_the_universal_questions_
         assert {k: v for k, v in new.items() if k in ("type", "tier", "required", "dangerAnswers")} == {k: v for k, v in old.items() if k in ("type", "tier", "required", "dangerAnswers")}
 
 
-def test_no_region_bank_includes_the_block_yet():
+def test_only_chest_and_abdomen_include_the_block():
+    including = set()
     for region in BANKS:
-        for name in ("questions_shoulder.json" if region == "shoulder" else f"questions_{region}.json",):
-            assert "includes" not in json.loads((SHARED_DIR / name).read_text(encoding="utf-8")), region
+        name = "questions_shoulder.json" if region == "shoulder" else f"questions_{region}.json"
+        if "includes" in json.loads((SHARED_DIR / name).read_text(encoding="utf-8")):
+            including.add(region)
+    assert including == {"chest", "abdomen"}

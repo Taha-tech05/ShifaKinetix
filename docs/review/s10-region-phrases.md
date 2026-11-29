@@ -14,11 +14,8 @@ Roman Urdu has many spellings, and verb endings change with gender and number: c
 The English lists below are the base phrases. The script also adds predictable variations ("my / the / this", and
 "is / has gone / has become / has turned / went / feels / is really / is very" after a body part). The JSON holds them all.
 
-`chest` and `breathing` use the existing phrases in the regions whose banks ask them.
-
-## A gap that phrases cannot fix
-
-**The abdomen bank does not ask `chest`.** Typed chest pain in an abdomen chat opens nothing. A phrase can only open a question the bank already asks, so Zaid, Saud and the doctor need to decide what should happen before the abdomen is switched on.
+`chest` and `breathing` use the existing phrases in the regions whose banks ask them. The chest and abdomen banks ask both
+(from version 4), so those phrases open them there too once a region is switched on. Word-for-word matching still misses other wordings.
 
 ## Knee (11 questions)
 
@@ -795,11 +792,11 @@ A hit opens this question (danger answer: `true`).
 ### `chest.sudden_pressure`: Did the chest pain or discomfort start suddenly and not go away, feeling like squeezing, pressure, burning or indigestion?
 
 A hit opens this question (danger answer: `true`).
-**Note:** This bank has no `chest` question, so plain "chest pain" opens this one, which asks about sudden pain that has not gone away. A patient may then answer No. Is another route needed?
+**Note:** Plain chest-pain words open the shared `chest` question (live list). These wordings open this one too, because they say the pain came on suddenly or will not go away. Are any missing?
 
-- **en:** chest pain; pain in my chest; chest pressure; chest tightness; tight chest; heart attack; chest hurts; crushing chest; pressure on my chest; heavy chest; chest feels tight; squeezing in my chest; burning in my chest
-- **roman:** seene mein dard; seene me dard; seene mein jakran; seene par bojh; chhati mein dard; dil mein dard; seene mein dabao
-- **ur:** سینے میں درد; سینے میں جکڑن; سینے پر بوجھ; دل میں درد; سینے میں دباؤ; چھاتی میں درد
+- **en:** sudden chest pain; sudden pain in my chest; sudden chest pressure; sudden chest tightness; sudden crushing chest pain; chest pain started suddenly; chest pain came on suddenly; chest pain will not go away; chest pain wont go away; chest pain does not go away; chest pain is not going away
+- **roman:** achanak seene mein dard; seene mein achanak dard; seene ka dard khatam nahi ho raha; seene ka dard nahi ja raha
+- **ur:** اچانک سینے میں درد; سینے میں اچانک درد; سینے کا درد ختم نہیں ہو رہا; سینے کا درد نہیں جا رہا
 
 - [ ] Zaid checked
 - [ ] Saud checked

@@ -14,14 +14,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from region_cases import Region  # noqa: E402
 
-# The low-risk complete path: the 11 always-asked chest questions.
-BASE = {"sudden_pressure": False, "spreads": False, "sweaty_sick": False, "breathing": False, "pe_signs": False,
+# The low-risk complete path: the always-asked chest questions (`chest` and `breathing` come from the shared universal block).
+BASE = {"chest": False, "sudden_pressure": False, "spreads": False, "sweaty_sick": False, "breathing": False, "pe_signs": False,
         "tearing": False, "comes_goes": False, "worried": False, "persistent": False, "chest_infection": False,
         "rash": False}
 R = Region("chest", BASE)
 answers, case = R.answers, R.case
 
 # ---- Emergency first: every NHS 999 chest sign
+case("emergency_chest_pressure", "Chest pressure or tightness now (shared universal question): call emergency help",
+     answers(chest=True), "RED_FLAG", "EMERGENCY", 0, ["E_chest"])
+case("emergency_chest_pressure_without_sudden_start", "Chest tightness now is an emergency even when the pain did not start suddenly",
+     answers(chest=True, comes_goes=True), "RED_FLAG", "EMERGENCY", 1, ["E_chest", "P_comes_goes"])
 case("emergency_sudden_pressure", "Sudden chest pain like squeezing, pressure or burning that does not go away: call emergency help",
      answers(sudden_pressure=True), "RED_FLAG", "EMERGENCY", 0, ["E_sudden_pressure"])
 case("emergency_spreads_to_arm_or_jaw", "Chest pain that spreads to the arm, neck, jaw, stomach or back: call emergency help",
@@ -57,6 +61,10 @@ case("input_invalid_number", "A pain score saved as text fails closed",
 # ---- Clarification: Not sure never gives SAFE
 case("missing_everything", "No answers at all: every always-asked question is missing",
      [], "CLARIFY", None, 0, [f"M_{q}" for q in R.questions if q in BASE])
+case("unknown_chest_first", "Not sure about chest pressure or tightness asks the fixed clarification",
+     answers(chest=None), "CLARIFY", None, 0, ["U_chest"])
+case("unknown_chest_persistent", "Still not sure about chest pressure goes to the unclear screen",
+     answers(chest="?!"), "CLARIFY", None, 0, ["U!_chest"])
 case("unknown_sudden_pressure_first", "Not sure about sudden pressure or squeezing asks the fixed clarification",
      answers(sudden_pressure=None), "CLARIFY", None, 0, ["U_sudden_pressure"])
 case("unknown_sudden_pressure_persistent", "Still not sure about sudden pressure goes to the unclear screen",

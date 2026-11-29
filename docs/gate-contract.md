@@ -344,4 +344,8 @@ emergency rules (`E_chest`, `E_breathing`) once. A bank takes them with `"includ
 - An unknown include, an unknown id, a forbidden override, or a question or rule listed both in the block and in the bank makes the bank fail to load (fail closed).
 - `shared/universal_merge_cases.json` is tested by both `server/tests/test_universal_block.py` and `mobile/__tests__/universalBlock.test.ts`.
 
-No bank includes the block yet. Each region moves onto it in its own change (Z7), with its content version bumped.
+**Banks on the block:** `chest-4` and `abdomen-4` (ZD-2). Both take the full block. Each keeps its own `breathing` wording and source through
+`universalText` and `universalRuleText`, so that question reads and fires as before. New for both: the `chest` question, asked first, and
+`E_chest`: **Yes is an EMERGENCY** in these regions too, and "Not sure" asks the clarification and never gives SAFE. Draft, awaiting
+clinician review. An intake saved under `chest-3` or `abdomen-3` cannot be resumed and needs a new assessment (see "Content version").
+Its unsent upload records stay on the phone. The other regions move onto the block one at a time (Z7), each with its content version bumped.
