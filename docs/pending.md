@@ -17,6 +17,8 @@ CONTENT_DUE: ____-__-__ (Taha fills in)
 > work is the PR from `feature/taha-t3-region-wiring`;  Team decision: this is a demo with no real patients, so **doctor
 > review is not required to show a region or a feature**; content stays labelled draft. Older text below that says a region waits for
 > the doctor is history.
+> **Update 2026-11-29: then read section 7b.** It has the proposed design for uploading assessments earlier (not agreed yet) and
+> what each person does now.
 > Each task block has a **Status** line. DONE means merged to `develop` unless it says the PR is open. DONE does not mean reviewed, tested on a phone or checked by a doctor.
 
 ## 1. Context (read this first)
@@ -640,6 +642,11 @@ rapid progression (missing in knee, neck, elbow, wrist, forearm); trauma (missin
 - [ ] The calf source: add the Plymouth leaflet? (It holds one URL per source field today.)
 - [ ] Review the condition tables (Z4) and the structure-type banks (Z5) for knee, ankle, lumbar first.
 
+**D11. Unfinished assessment with a red flag (added 2026-11-29, section 7b).** A patient gives or types a warning sign, then closes
+the app before finishing.
+- [ ] Should a doctor be told about the unfinished record? If yes, how and how soon?
+- [ ] How long is an unfinished record kept before it expires? (No number is chosen.)
+
 ## 7a. Remaining work (2026-11-28): read this first
 
 Draft, awaiting clinician review. Demo only, not for real patients.
@@ -674,7 +681,7 @@ lint and automated tests, including all 13 low-risk flows on the phone code with
 | S-C | **`GET /intakes`** for the doctor (all) and for a patient (their own) | the doctor's case list and My Care forget assessments after a sign-out or restart | `server/app/api.py`; phone: `mobile/src/server/cases.ts`, `app/(tabs)/my-care.tsx` |
 | S-D | **S10:** after Zaid's phrase lists are checked, load them and add each region to `READY_REGIONS`; merge or close #91 | chat, check-in, matcher outside the shoulder | `server/app/phrase_detector.py` |
 | S-E | **Doctor-report muscles for the nine regions without movements:** the server ranks muscles from movements only, so those reports have a condition ranking and no muscle list (the phone ranks from the questions) | doctor report completeness | `server/app/narrowing.py` |
-| S-F | **Upload earlier** (decide with Taha): the typed-answer matcher needs the assessment on the server during the questions, so typed answers stay a developer feature. A half-finished upload must not read as a result | typed answers in normal builds | `mobile/src/server/autoUpload.tsx` |
+| S-F | **Upload earlier** (decide with Taha): the typed-answer matcher needs the assessment on the server during the questions, so typed answers stay a developer feature. A half-finished upload must not read as a result | typed answers in normal builds. Proposed design and what the code does today: section 7b | `mobile/src/server/autoUpload.tsx` |
 | S-G | S6 shared universal-questions block (frozen core, needs Zaid); S7 | can slip | block S6 |
 
 ### Taha
@@ -692,6 +699,80 @@ lint and automated tests, including all 13 low-risk flows on the phone code with
 - Reviews are not recorded for several merged PRs.
 - Fill in `DEMO_FREEZE` and `CONTENT_DUE` at the top of this file.
 - Doctor answers D1 to D10 (section 6) are open. They do not block showing features in the demo.
+
+## 7b. Upload earlier (S-F): proposed design, and what each person does now (2026-11-29)
+
+Draft, awaiting clinician review. Demo only, not for real patients.
+
+**Status: PROPOSED, NOT AGREED.** No code has changed. It changes the server contract, so Zaid, Saud and Taha agree it first.
+Typed answers stay a developer feature until it is built and tested. "Assessment" below means an intake.
+
+### Proposed design
+
+1. **Create the server record at the start**, when the patient has confirmed the region, so it exists when the first typed answer arrives.
+2. **Explicit status**, `IN_PROGRESS` then `COMPLETE`, stored and sent **beside** the gate output (the gate output format does not change).
+   No final verdict is shown or stored until `COMPLETE`, except a red flag. (The audit log still records every gate run, as today.)
+   A partial set never produces SAFE. A missing question is unknown, never false.
+3. **A partial record may only escalate, never clear.** A red flag is returned at once, as the existing verdict `RED_FLAG`. (The proposal
+   as first written said `ACUTE_RED_FLAG`; there is no such verdict, and a new one would be a format change.) SAFE needs the phone's
+   finalize call **and** the unchanged gate returning SAFE. An explicit "Not sure" does not by itself allow SAFE: on a hard-stop question
+   the gate still returns CLARIFY.
+4. **Incremental, idempotent uploads.** Each answer is sent as it is saved, with question id, order and idempotency key. The finalize
+   call carries an answer count or hash, so the server can check it has everything.
+5. **Every typed text is checked for danger phrases, whatever the upload timing**, for example by a route that needs no intake. If the
+   check fails, use a check on the phone or switch to buttons only. Text is never silently dropped.
+6. **Fail closed on connectivity.** If the record cannot be created or the matcher cannot be reached, typed matching is off with a clear
+   message and the buttons work. No server SAFE is shown. The phone's own gate keeps working offline, including the emergency guidance.
+7. **Abandoned records** expire with no verdict and are never read as safe by the doctor thread, the follow-up check-in or a dashboard.
+   Telling a doctor about an unfinished record with a red flag is a doctor decision (D11).
+
+### What the code does today
+
+Read in the code on `develop` at `902289f`. No server or phone test suite was run for this.
+
+| Point | Already there | Missing, or in the way |
+|---|---|---|
+| 1 | The first synced event creates the intake with its region (`server/app/api.py` `sync`) | The phone uploads only at the end (`mobile/src/server/autoUpload.tsx`). An empty context event might serve as the create call (**not tried**). **Trap:** `/answers/match` and the chat route create a missing intake as a **shoulder** one (`matcher_api.py:59-60`, `chat_api.py:59-60`), so another region's later sync would get `409 REGION_MISMATCH`. The match confirm also stamps the shoulder `CONTENT_VERSION` (`matcher_api.py:126`) |
+| 2 | Nothing found | No status column or field. Likely a new migration (0007). Decide how existing intakes are marked |
+| 3 | The gate gives CLARIFY for a missing required answer or an unknown hard stop, and RED_FLAG at once for a hard stop (`server/app/gate.py` `evaluate`) | No finalize call. The server can say SAFE once the required answers are there, even if the phone still holds a later change |
+| 4 | Idempotency key with a request hash; the phone sends one intake's events in order and stops at a failure (`intakeStore.ts` `syncOrdered`); a gate run and audit row on each synced event | The server orders by arrival and checks no sequence number of its own. No count or hash |
+| 5 | When the matcher is reached, it records phrase hits, and a hit opens the fixed question (it never answers it) | **There is no phrase check on the phone** (a search of `mobile/src` found none, although the comment in `phrase_detector.py` mentions a TypeScript one). With no server intake the typed text is not sent or checked: the answer is saved as "Not sure". Only the shoulder is switched on. "I cant feel my legs" matched nothing on the live shoulder list (tried on `develop`) |
+| 5 (rule) | `CLAUDE.md`: typed words go only to `/answers/match` or the chat route | A new route for typed words needs the team to change that rule. It must not log or store the words. Decide how a hit with no intake is audited. With early upload, the existing matcher route may be enough while online |
+| 6 | The phone's gate works offline; a server result never makes it less strict | **Must fix before any mid-flow upload:** `uploadAssessment.ts` treats an empty queue as "complete", so a server CLARIFY on a half-answered assessment would take over the patient's screens (`serverStop.ts`). "Queue empty" and "assessment finished" must be separate. A mid-flow upload must also not list the assessment as a finished case |
+| 7 | A record with required answers missing is judged CLARIFY or RED_FLAG | No expiry found for intakes. A red flag from sync creates no doctor thread (S-B) |
+
+**Also decide:** early upload sends the answers of assessments the patient never finishes. Say whether the patient is told.
+
+### Order of work
+
+1. **Agree** (all three): points 1 to 7, the finalize request, how old intakes are marked, and whether point 5 needs a new route, a phone check, or both.
+2. **Server** (Saud): status and finalize, no silent shoulder intake from chat or match, reads that never treat `IN_PROGRESS` as safe, tests, `docs/server-api.md`.
+3. **Phone** (Taha), after step 2: split "queue empty" from "finished", then upload from the start, then finalize.
+4. **Check** (all three): a partial upload never gives SAFE; offline, closed-app and retry cases; a red flag partway. Only then discuss typed answers in normal builds. Free text on red-flag questions stays off until the doctor decides (D10).
+
+### What each person does now (in this order)
+
+**Zaid**
+1. Get **#95** (shoulder phrases, Z-B; open) reviewed by Saud. It also corrects the Z-B row in 7a: "my arm has gone numb" **is** caught on `develop` (tried 2026-11-29); "my arm will not move" is not.
+2. Get **#93** (S6, frozen core; open) reviewed by Saud.
+3. Record your review of **#92** (Z-A): its gate-folder edits need Zaid AND Saud, and GitHub shows no review.
+4. With Saud and Taha, agree the design above (step 1). Add D11 to the doctor session list (`docs/doctor-session.md`).
+5. Continue the phrase lists (Z-C, Z-D). Also try "my arm has gone cold" (not caught on `develop`; not tried on #95).
+
+**Saud**
+1. Review **#95** and **#93**.
+2. Record your review of **#92** (S-A).
+3. **S-B:** a red-flag upload must be able to reach the doctor. How an unfinished record is handled waits for D11.
+4. With Zaid and Taha, agree the design above, then do step 2. S-C, S-D and S-E follow.
+
+**Taha**
+1. Agree the design above with Saud and Zaid. Do not turn on any mid-flow upload before step 2 is merged and "queue empty" is separate from "finished".
+2. Phone check: device record D1 to D46 (all Pending). This waits for nobody.
+3. Check the 45 structures that are in no region map.
+4. Fill in `DEMO_FREEZE` and `CONTENT_DUE`.
+5. After step 2, do step 3.
+
+**All three:** #93 and #95 also edit this file, so whichever merges later may need a conflict resolved. CI is still reported blocked by billing.
 
 ## 7. Weekly checklist and cut line
 
