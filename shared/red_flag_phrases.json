@@ -6,7 +6,7 @@
   "entries": [
     {
       "id": "chest_en", "questionId": "chest", "value": true, "lang": "en",
-      "phrases": ["chest pain", "pain in my chest", "chest pressure", "chest tightness", "tight chest", "pressure in my chest", "heart attack", "chest hurts", "my chest hurts", "pain in the chest", "pain in chest", "chest discomfort", "chest is tight", "heavy chest", "weight on my chest", "pressure on my chest", "crushing chest"]
+      "phrases": ["chest pain", "pain in my chest", "chest pressure", "chest tightness", "tight chest", "pressure in my chest", "heart attack", "chest hurts", "my chest hurts", "pain in the chest", "pain in chest", "chest discomfort", "chest is tight", "heavy chest", "weight on my chest", "pressure on my chest", "crushing chest", "chest feels tight", "chest feels heavy", "chest is hurting", "chest is paining", "squeezing in my chest", "tightness in my chest", "tightness in the chest", "pressure in the chest"]
     },
     {
       "id": "chest_roman", "questionId": "chest", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
@@ -18,7 +18,7 @@
     },
     {
       "id": "breathing_en", "questionId": "breathing", "value": true, "lang": "en",
-      "phrases": ["cant breathe", "cannot breathe", "can not breathe", "short of breath", "shortness of breath", "difficulty breathing", "trouble breathing", "hard to breathe", "struggling to breathe", "breathless", "out of breath", "breathing is hard", "gasping for air", "cant catch my breath", "difficulty in breathing", "cant breathe properly", "hard to catch my breath"]
+      "phrases": ["cant breathe", "cannot breathe", "can not breathe", "short of breath", "shortness of breath", "difficulty breathing", "trouble breathing", "hard to breathe", "struggling to breathe", "breathless", "out of breath", "breathing is hard", "gasping for air", "cant catch my breath", "difficulty in breathing", "cant breathe properly", "hard to catch my breath", "cant get my breath", "cannot get my breath", "cant get enough air", "cannot get enough air", "cant take a breath", "cannot take a breath", "struggling for breath", "cannot catch my breath", "cannot breathe properly"]
     },
     {
       "id": "breathing_roman", "questionId": "breathing", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
@@ -30,43 +30,43 @@
     },
     {
       "id": "unable_en", "questionId": "unable", "value": true, "lang": "en",
-      "phrases": ["cant move my arm", "cannot move my arm", "cant lift my arm", "cannot lift my arm", "arm is paralysed", "arm is paralyzed", "paralysed arm", "arm wont move", "cant raise my arm", "cannot raise my arm", "cant use my arm", "arm wont lift", "cant move my shoulder", "cannot move my shoulder", "unable to move my arm", "unable to lift my arm"]
+      "phrases": ["cant move my arm", "cannot move my arm", "cant lift my arm", "cannot lift my arm", "arm is paralysed", "arm is paralyzed", "paralysed arm", "arm wont move", "cant raise my arm", "cannot raise my arm", "cant use my arm", "arm wont lift", "cant move my shoulder", "cannot move my shoulder", "unable to move my arm", "unable to lift my arm", "arm will not move", "arm does not move", "arm doesnt move", "arm is not moving", "arm isnt moving", "arm not moving at all", "arm cannot move", "arm cant move", "arm will not lift", "arm is not lifting", "cant move arm", "cannot move arm", "can not move arm", "cant lift arm", "cannot lift arm", "can not lift arm", "not able to move my arm", "not able to lift my arm", "unable to move arm", "unable to lift arm", "shoulder will not move", "shoulder wont move", "shoulder does not move", "shoulder doesnt move", "shoulder is not moving", "shoulder isnt moving", "shoulder not moving at all", "shoulder cannot move", "shoulder cant move", "shoulder will not lift", "shoulder wont lift", "shoulder is not lifting", "cant move shoulder", "cannot move shoulder", "can not move shoulder", "cant lift shoulder", "cannot lift shoulder", "can not lift shoulder", "not able to move my shoulder", "not able to lift my shoulder", "unable to move shoulder", "unable to lift shoulder"]
     },
     {
       "id": "unable_roman", "questionId": "unable", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["bazu nahi hil raha", "bazu hil nahi sakta", "bazu nahi utha sakta", "haath nahi hil raha", "bazu nahi hilta", "bazu utha nahi sakta", "bazu hila nahi sakta", "haath utha nahi sakta", "bazu nahi uth raha", "kandha nahi hil raha"]
+      "phrases": ["bazu nahi hil raha", "bazu hil nahi sakta", "bazu nahi utha sakta", "haath nahi hil raha", "bazu nahi hilta", "bazu utha nahi sakta", "bazu hila nahi sakta", "haath utha nahi sakta", "bazu nahi uth raha", "kandha nahi hil raha", "bazu nahi hil sakta", "bazu uthta nahi", "bazu nahi uthta", "bazu nahi chal raha", "haath nahi hilta", "haath nahi uth raha", "kandha nahi uthta", "kandha nahi hilta", "bazu hilta nahi"]
     },
     {
       "id": "unable_ur", "questionId": "unable", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["بازو نہیں ہل رہا", "بازو نہیں اٹھا سکتا", "بازو ہلا نہیں سکتا", "بازو نہیں اٹھتا", "ہاتھ نہیں اٹھا سکتا", "کندھا نہیں ہل رہا", "بازو اٹھا نہیں سکتا"]
+      "phrases": ["بازو نہیں ہل رہا", "بازو نہیں اٹھا سکتا", "بازو ہلا نہیں سکتا", "بازو نہیں اٹھتا", "ہاتھ نہیں اٹھا سکتا", "کندھا نہیں ہل رہا", "بازو اٹھا نہیں سکتا", "بازو نہیں ہلتا", "بازو ہل نہیں رہا", "بازو نہیں اٹھ رہا", "ہاتھ نہیں ہلتا", "ہاتھ نہیں اٹھ رہا", "کندھا نہیں ہلتا", "کندھا نہیں اٹھتا"]
     },
     {
       "id": "numb_en", "questionId": "numb", "value": true, "lang": "en",
-      "phrases": ["numb", "numbness", "lost feeling", "no feeling in my arm", "no feeling in my hand", "arm feels numb", "hand is numb", "fingers are numb", "fingers feel numb", "cant feel my arm", "cant feel my hand", "cant feel my fingers", "lost sensation"]
+      "phrases": ["numb", "numbness", "lost feeling", "no feeling in my arm", "no feeling in my hand", "arm feels numb", "hand is numb", "fingers are numb", "fingers feel numb", "cant feel my arm", "cant feel my hand", "cant feel my fingers", "lost sensation", "cannot feel my arm", "can not feel my arm", "no sensation in my arm", "cant feel anything in my arm", "cannot feel anything in my arm", "arm has gone to sleep", "arm went to sleep", "arm has no feeling", "cannot feel my shoulder", "can not feel my shoulder", "no feeling in my shoulder", "no sensation in my shoulder", "cant feel anything in my shoulder", "cannot feel anything in my shoulder", "shoulder has gone to sleep", "shoulder went to sleep", "shoulder has no feeling", "cannot feel my hand", "cannot feel my fingers", "no sensation in my hand", "cant feel anything in my hand", "cannot feel anything in my hand", "hand has gone to sleep"]
     },
     {
       "id": "numb_roman", "questionId": "numb", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["sunn ho gaya", "sunn ho gayi", "sun ho gaya", "sun ho gayi", "sunn pan", "sun pan", "bazu sunn", "haath sunn", "sunn pad gaya", "sunn hai", "ungliyan sunn", "unglian sunn", "bazu mehsoos nahi", "mehsoos nahi ho raha"]
+      "phrases": ["sunn ho gaya", "sunn ho gayi", "sun ho gaya", "sun ho gayi", "sunn pan", "sun pan", "bazu sunn", "haath sunn", "sunn pad gaya", "sunn hai", "ungliyan sunn", "unglian sunn", "bazu mehsoos nahi", "mehsoos nahi ho raha", "bazu so gaya", "haath so gaya", "bazu mein kuch mehsoos nahi", "haath mein kuch mehsoos nahi"]
     },
     {
       "id": "numb_ur", "questionId": "numb", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["سن ہو گیا", "سن ہو گئی", "سن پن", "بازو سن", "ہاتھ سن", "انگلیاں سن", "بازو سن ہے", "ہاتھ سن ہے", "محسوس نہیں ہو رہا", "سن پڑ گیا"]
+      "phrases": ["سن ہو گیا", "سن ہو گئی", "سن پن", "بازو سن", "ہاتھ سن", "انگلیاں سن", "بازو سن ہے", "ہاتھ سن ہے", "محسوس نہیں ہو رہا", "سن پڑ گیا", "بازو سو گیا", "ہاتھ سو گیا", "کچھ محسوس نہیں ہوتا"]
     },
     {
       "id": "shape_en", "questionId": "shape", "value": true, "lang": "en",
-      "phrases": ["deformed shoulder", "shoulder looks deformed", "shoulder out of place", "dislocated shoulder", "shoulder is dislocated", "bone sticking out", "shoulder popped out", "shoulder looks out of place", "my shoulder is deformed", "bone looks out of place"]
+      "phrases": ["deformed shoulder", "shoulder looks deformed", "shoulder out of place", "dislocated shoulder", "shoulder is dislocated", "bone sticking out", "shoulder popped out", "shoulder looks out of place", "my shoulder is deformed", "bone looks out of place", "shoulder is out of place", "shoulder has come out", "shoulder came out", "shoulder is popped out", "shoulder has popped out", "dislocated my shoulder", "shoulder has dislocated", "shoulder is deformed", "shoulder has changed shape", "shoulder changed shape", "arm has changed shape", "arm looks deformed", "arm is bent the wrong way"]
     },
     {
       "id": "shape_roman", "questionId": "shape", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["kandha apni jagah se hil gaya", "kandha nikal gaya", "kandha utar gaya", "kandha bahar nikal gaya", "kandha jagah se hil gaya", "kandha tedha ho gaya", "haddi bahar nikli"]
+      "phrases": ["kandha apni jagah se hil gaya", "kandha nikal gaya", "kandha utar gaya", "kandha bahar nikal gaya", "kandha jagah se hil gaya", "kandha tedha ho gaya", "haddi bahar nikli", "kandha apni jagah se nikal gaya", "kandha apni jagah par nahi"]
     },
     {
       "id": "shape_ur", "questionId": "shape", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["کندھا اپنی جگہ سے ہٹ گیا", "کندھا اتر گیا", "کندھا نکل گیا", "کندھا اپنی جگہ سے ہل گیا", "کندھا ٹیڑھا", "کاندھا اتر گیا", "ہڈی باہر نکلی"]
+      "phrases": ["کندھا اپنی جگہ سے ہٹ گیا", "کندھا اتر گیا", "کندھا نکل گیا", "کندھا اپنی جگہ سے ہل گیا", "کندھا ٹیڑھا", "کاندھا اتر گیا", "ہڈی باہر نکلی", "کندھا اپنی جگہ سے نکل گیا", "کندھا اپنی جگہ پر نہیں"]
     },
     {
       "id": "tingling_en", "questionId": "tingling", "value": "persistent", "lang": "en",
-      "phrases": ["tingling that never goes away", "constant tingling", "tingling all the time", "tingling does not go away", "tingling wont go away", "pins and needles all the time", "permanent tingling", "tingling and it never goes away", "tingling never goes away", "tingling and it does not go away"]
+      "phrases": ["tingling that never goes away", "constant tingling", "tingling all the time", "tingling does not go away", "tingling wont go away", "pins and needles all the time", "permanent tingling", "tingling and it never goes away", "tingling never goes away", "tingling and it does not go away", "pins and needles will not go away", "pins and needles wont go away", "pins and needles do not go away", "pins and needles dont go away", "pins and needles never go away", "tingling will not go away", "tingling wont stop", "tingling will not stop", "always tingling", "tingling non stop"]
     },
     {
       "id": "tingling_roman", "questionId": "tingling", "value": "persistent", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
@@ -78,19 +78,19 @@
     },
     {
       "id": "temperature_en", "questionId": "temperature", "value": "cold", "lang": "en",
-      "phrases": ["arm is cold", "cold arm", "hand is cold", "cold hand", "cold to touch", "arm feels cold"]
+      "phrases": ["arm is cold", "cold arm", "hand is cold", "cold hand", "cold to touch", "arm feels cold", "arm has gone cold", "arm has become cold", "arm has turned cold", "arm went cold", "arm turned cold", "arm is very cold", "arm is really cold", "arm is getting cold", "shoulder has gone cold", "shoulder has become cold", "shoulder has turned cold", "shoulder went cold", "shoulder turned cold", "shoulder feels cold", "shoulder is very cold", "shoulder is really cold", "shoulder is getting cold", "hand has gone cold", "hand has become cold", "hand has turned cold", "hand went cold", "hand turned cold", "hand feels cold", "hand is very cold", "hand is really cold", "hand is getting cold", "arm is freezing", "hand is freezing"]
     },
     {
       "id": "temperature_roman", "questionId": "temperature", "value": "cold", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["bazu thanda", "haath thanda", "bazu thanda pad gaya", "haath thanda pad gaya"]
+      "phrases": ["bazu thanda", "haath thanda", "bazu thanda pad gaya", "haath thanda pad gaya", "bazu thanda ho gaya", "haath thanda ho gaya", "bazu thanda ho raha", "haath thanda ho raha"]
     },
     {
       "id": "temperature_ur", "questionId": "temperature", "value": "cold", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["بازو ٹھنڈا", "ہاتھ ٹھنڈا", "بازو ٹھنڈا پڑ گیا", "ہاتھ ٹھنڈا پڑ گیا"]
+      "phrases": ["بازو ٹھنڈا", "ہاتھ ٹھنڈا", "بازو ٹھنڈا پڑ گیا", "ہاتھ ٹھنڈا پڑ گیا", "بازو ٹھنڈا ہو گیا", "ہاتھ ٹھنڈا ہو گیا", "بازو ٹھنڈا ہو رہا", "ہاتھ ٹھنڈا ہو رہا"]
     },
     {
       "id": "swelling_en", "questionId": "swelling", "value": "severe", "lang": "en",
-      "phrases": ["badly swollen", "very swollen", "severely swollen", "huge swelling", "swollen a lot", "big swelling"]
+      "phrases": ["badly swollen", "very swollen", "severely swollen", "huge swelling", "swollen a lot", "big swelling", "shoulder is really swollen", "shoulder is very swollen", "shoulder is badly swollen", "shoulder is hugely swollen", "shoulder is extremely swollen", "arm is really swollen", "arm is very swollen", "arm is badly swollen", "arm is hugely swollen", "arm is extremely swollen", "swollen badly", "swelling is very bad", "swelling is really bad", "swelling is huge", "massive swelling"]
     },
     {
       "id": "swelling_roman", "questionId": "swelling", "value": "severe", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
