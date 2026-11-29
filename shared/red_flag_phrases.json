@@ -6,7 +6,7 @@
   "entries": [
     {
       "id": "chest_en", "questionId": "chest", "value": true, "lang": "en",
-      "phrases": ["chest pain", "pain in my chest", "chest pressure", "chest tightness", "tight chest", "pressure in my chest", "heart attack", "chest hurts", "my chest hurts", "pain in the chest", "pain in chest", "chest discomfort", "chest is tight", "heavy chest", "weight on my chest", "pressure on my chest", "crushing chest", "chest feels tight", "chest feels heavy", "chest is hurting", "chest is paining", "squeezing in my chest", "tightness in my chest", "tightness in the chest", "pressure in the chest"]
+      "phrases": ["chest pain", "pain in my chest", "chest pressure", "chest tightness", "tight chest", "pressure in my chest", "heart attack", "chest hurts", "my chest hurts", "pain in the chest", "pain in chest", "chest discomfort", "chest is tight", "heavy chest", "weight on my chest", "pressure on my chest", "crushing chest", "chest feels tight", "chest feels heavy", "chest is hurting", "chest is paining", "squeezing in my chest", "tightness in my chest", "tightness in the chest", "pressure in the chest", "burning in my chest", "burning in the chest", "pressure on the chest", "squeezing in the chest", "pain in this chest", "pressure on this chest", "squeezing in this chest", "burning in this chest"]
     },
     {
       "id": "chest_roman", "questionId": "chest", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",

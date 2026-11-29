@@ -1,20 +1,20 @@
 # Abdominal wall: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `abdomen-3`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `abdomen`).
+Content version: `abdomen-4`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `abdomen`).
 
 ## What this region contains
-- **Red-flag questions:** 29 (3 context, 4 gateway, 18 hardStop, 4 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
-- **Gate rules:** 23: 9 emergency (call emergency help), 9 urgent (see a doctor today), 5 points-based (2 points = soon, 4 points = urgent).
+- **Red-flag questions:** 30 (3 context, 4 gateway, 19 hardStop, 4 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
+- **Gate rules:** 24: 10 emergency (call emergency help), 9 urgent (see a doctor today), 5 points-based (2 points = soon, 4 points = urgent).
 - **Muscle narrowing:** 4 muscles, 5 movements, 1 cluster(s), 9 location and pattern questions.
 - **Routed to a doctor because they can mimic an organ problem:** rectus_abdominis, external_oblique, internal_oblique, transversus_abdominis.
 
 ## Sources
-- 71 cited (item counts).
+- 73 cited (item counts).
 - `cited` means a source is recorded, not that the source was checked by a clinician. `unsourced` and `to verify` items need a source or a decision.
 
 ## Region note from the author
-Abdominal wall safety questions (gate contract v2), from the NHS stomach-ache page (999, urgent and see-a-GP lists; last reviewed 20 October 2026), the NHS appendicitis page (999 and urgent lists; 9 August 2024) and the NHS hernia page (urgent list for a lump; 19 May 2026). Tummy pain has many non-muscle causes, so every muscle in this region is flagged to route to a doctor (see narrowing_abdomen.json). Where the stomach-ache and appendicitis pages differ (pain that does not go away: see a GP versus urgent), the stricter reading is a 2-point sign and the doctor decides.
+Abdominal wall safety questions (gate contract v2), from the NHS stomach-ache page (999, urgent and see-a-GP lists; last reviewed 20 October 2026), the NHS appendicitis page (999 and urgent lists; 9 August 2024) and the NHS hernia page (urgent list for a lump; 19 May 2026). Tummy pain has many non-muscle causes, so every muscle in this region is flagged to route to a doctor (see narrowing_abdomen.json). Where the stomach-ache and appendicitis pages differ (pain that does not go away: see a GP versus urgent), the stricter reading is a 2-point sign and the doctor decides. From version 4 the shared universal block (questions_universal.json) is merged in front: `chest` is asked here too, and `breathing` keeps this bank's wording and source. Draft, awaiting clinician review.
 
 ## Items that need your attention
 

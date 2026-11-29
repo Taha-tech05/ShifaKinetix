@@ -1,9 +1,20 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "abdomen-3",
+  "contentVersion": "abdomen-4",
   "region": "abdomen",
   "label": "draft, awaiting clinician review",
-  "note": "Abdominal wall safety questions (gate contract v2), from the NHS stomach-ache page (999, urgent and see-a-GP lists; last reviewed 20 October 2026), the NHS appendicitis page (999 and urgent lists; 9 August 2024) and the NHS hernia page (urgent list for a lump; 19 May 2026). Tummy pain has many non-muscle causes, so every muscle in this region is flagged to route to a doctor (see narrowing_abdomen.json). Where the stomach-ache and appendicitis pages differ (pain that does not go away: see a GP versus urgent), the stricter reading is a 2-point sign and the doctor decides.",
+  "note": "Abdominal wall safety questions (gate contract v2), from the NHS stomach-ache page (999, urgent and see-a-GP lists; last reviewed 20 October 2026), the NHS appendicitis page (999 and urgent lists; 9 August 2024) and the NHS hernia page (urgent list for a lump; 19 May 2026). Tummy pain has many non-muscle causes, so every muscle in this region is flagged to route to a doctor (see narrowing_abdomen.json). Where the stomach-ache and appendicitis pages differ (pain that does not go away: see a GP versus urgent), the stricter reading is a 2-point sign and the doctor decides. From version 4 the shared universal block (questions_universal.json) is merged in front: `chest` is asked here too, and `breathing` keeps this bank's wording and source. Draft, awaiting clinician review.",
+  "includes": [
+    "universal"
+  ],
+  "universalText": {
+    "breathing": {
+      "wording": "Are you struggling to breathe now?",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E now",
+      "adaptation": "NHS 999 sign: 'you're struggling to breathe'. Draft, requires clinician review."
+    }
+  },
   "questions": [
     {
       "questionId": "sudden_severe",
@@ -16,21 +27,6 @@
       "sourceSection": "Immediate action required: Call 999 or go to A&E now",
       "adaptation": "NHS 999 sign: 'it started suddenly and is severe'; the NHS appendicitis page (999) lists 'severe pain in your abdomen (tummy)'. Draft, requires clinician review.",
       "clarification": "Answer Yes only if it came on suddenly and is very bad. If you cannot tell, choose Not sure again.",
-      "dangerAnswers": [
-        true
-      ]
-    },
-    {
-      "questionId": "breathing",
-      "type": "yesno",
-      "tier": "hardStop",
-      "wording": "Are you struggling to breathe now?",
-      "required": true,
-      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
-      "label": "draft, awaiting clinician review",
-      "sourceSection": "Immediate action required: Call 999 or go to A&E now",
-      "adaptation": "NHS 999 sign: 'you're struggling to breathe'. Draft, requires clinician review.",
-      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
       "dangerAnswers": [
         true
       ]

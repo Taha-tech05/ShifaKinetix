@@ -14,7 +14,11 @@ import csv
 import io
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bank_files import merged  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SHARED = ROOT / "shared"
@@ -73,7 +77,7 @@ def condition_text(rule: dict) -> str:
 
 def rows_for(region: str) -> tuple[list[dict], dict]:
     qfile, rfile, nfile = files(region)
-    questions, rules, narrowing = load(qfile), load(rfile), load(nfile)
+    (questions, rules), narrowing = merged(region), load(nfile)
     rows: list[dict] = []
 
     def add(kind, item_id, level, item, source, status, flag):

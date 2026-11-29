@@ -11,6 +11,8 @@ Only the shoulder is switched on (phrase_detector.READY_REGIONS): the other regi
   * every fixed sentence a patient can read names no body part outside the shoulder.
 """
 
+import dataclasses
+
 import pytest
 from sqlalchemy import text as sql
 from test_api import api, doctor, patient  # noqa: F401 - fixtures are used by name
@@ -173,7 +175,12 @@ def test_no_phrase_of_a_universal_question_names_a_body_part():
 
 def test_a_universal_phrase_serves_a_region_only_if_its_bank_asks_that_question_as_a_yes_no_hard_stop(monkeypatch):
     entry = next(e for e in phrase_detector.ENTRIES if e["questionId"] == "chest")
-    assert phrase_detector._serves(entry, "knee") and not phrase_detector._serves(entry, "chest")  # the chest bank has no `chest` question
+    assert all(phrase_detector._serves(entry, region) for region in ("knee", "chest", "abdomen"))
+    # Every real bank asks `chest` now, so a made-up one without it checks the refusal.
+    real = phrase_detector.bank_for
+    without_chest = dataclasses.replace(real("knee"), by_id={k: v for k, v in real("knee").by_id.items() if k != "chest"})
+    monkeypatch.setattr(phrase_detector, "bank_for", lambda region: without_chest if region == "knee" else real(region))
+    assert not phrase_detector._serves(entry, "knee")
     assert not phrase_detector._serves(entry, "no-such-region") and not phrase_detector._serves(entry, "")
 
 

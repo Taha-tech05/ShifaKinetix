@@ -119,10 +119,11 @@ MORE = {
                              "ungli sooj|ungli laal|ungli seedhi nahi hoti", "انگلی سوج|انگلی لال|انگلی سیدھی نہیں ہوتی"),
     },
     "chest": {
-        # This bank has no `chest` question, so plain chest-pain words open the nearest one: sudden_pressure.
-        "sudden_pressure": ("chest pain|pain in my chest|chest pressure|chest tightness|tight chest|heart attack|chest hurts|crushing chest|pressure on my chest|heavy chest|chest feels tight|squeezing in my chest|burning in my chest",
-                            "seene mein dard|seene me dard|seene mein jakran|seene par bojh|chhati mein dard|dil mein dard|seene mein dabao",
-                            "سینے میں درد|سینے میں جکڑن|سینے پر بوجھ|دل میں درد|سینے میں دباؤ|چھاتی میں درد"),
+        # Plain chest-pain words open the shared `chest` question (live list). Only wordings that say it came on suddenly or will not go
+        # away open this one as well.
+        "sudden_pressure": ("sudden chest pain|sudden pain in my chest|sudden chest pressure|sudden chest tightness|sudden crushing chest pain|chest pain started suddenly|chest pain came on suddenly|chest pain will not go away|chest pain wont go away|chest pain does not go away|chest pain is not going away",
+                            "achanak seene mein dard|seene mein achanak dard|seene ka dard khatam nahi ho raha|seene ka dard nahi ja raha",
+                            "اچانک سینے میں درد|سینے میں اچانک درد|سینے کا درد ختم نہیں ہو رہا|سینے کا درد نہیں جا رہا"),
         "spreads": ("pain spreads to my arm|pain in my left arm|pain down my arm|pain down my left arm|pain in my jaw|spreads to my neck|spreads to my jaw|spreads to my back",
                     "dard bazu tak|bayen bazu mein dard|jabre mein dard|dard gardan tak|dard kamar tak",
                     "درد بازو تک|بائیں بازو میں درد|جبڑے میں درد|درد گردن تک|درد کمر تک"),
