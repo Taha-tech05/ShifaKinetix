@@ -394,8 +394,8 @@ A configured language model can only choose the next tool; it never writes a rep
 | `GET /doctor/threads?status=` | doctor | `open`, `escalated` or `doctor_replied`. |
 | `GET /doctor/threads/{id}` | doctor | History, escalation reason, latest draft, every draft version. |
 | `POST /doctor/threads/{id}/draft` | doctor | New AI draft as a new version. 409 unless escalated. |
-| `PUT /doctor/threads/{id}/draft` `{baseVersion, soap?, replyText?}` | doctor | Doctor edit as a new version. 409 if `baseVersion` is not the latest, so edits never overwrite each other. Returns `warnings` if the wording would be blocked by the patient text filter (drug, dose, diagnosis, injury wording): visible, the doctor's call. |
-| `POST /doctor/threads/{id}/approve` `{version}` | doctor | Approves the latest version; its reply text becomes a doctor message the patient can read. Only an approved draft ever reaches the patient. |
+| `PUT /doctor/threads/{id}/draft` `{baseVersion, soap?, replyText?}` | doctor | Doctor edit as a new version. 409 if `baseVersion` is not the latest, so edits never overwrite each other. Returns `warnings` if the wording would be blocked by the patient text filter (drug, dose, diagnosis, injury wording). A draft with warnings is saved, but cannot be approved. |
+| `POST /doctor/threads/{id}/approve` `{version}` | doctor | Approves the latest version; its reply text becomes a doctor message the patient can read. `422 REPLY_BLOCKED` if the patient text filter flags the stored reply text: nothing is sent and the thread stays escalated. Only an approved draft ever reaches the patient. |
 
 The SOAP draft (`subjective`, `objective`, `assessment`, `plan`) is built by code from the patient's words and
 the gate result. It carries no ranking or differential for a patient the gate has stopped. It is labelled
@@ -724,3 +724,8 @@ Draft, awaiting clinician review. Demo only, not for real patients. Where an old
 - A confirmed match is stored with the intake's own content version, and its referral message names no other body part.
 - Which regions are switched on has **not** changed: only the shoulder.
 
+### Server rules added for SD-1, SD-2, SD-9 and SD-12
+- **Approval is refused for a flagged reply (SD-1):** `422 REPLY_BLOCKED`. The message names the reasons (for example `drug, dose`), never the reply text. A stale version is still `409 STALE_DRAFT`. The filter is word based, so it can also refuse a harmless sentence: the doctor rewords it. It does not catch every unsafe wording.
+- **`could_not_run` (SD-2):** `POST /answers/match` accepts `report_unavailable` (true or false, default false). When true, the reply also has `could_not_run`: true if there was no model, the model failed or its output was unusable. By DEC-7 the phone must then save nothing and leave the question open. A phrase hit, text refused by the instruction screen, "unclear" and low confidence give false. **Without `report_unavailable` the reply is unchanged**, because the phone refuses a reply with a key it does not know. **The phone does not send it yet.**
+- **Audit (SD-9):** when only the hold for an opened question turns a chat result from SAFE into CLARIFY, one more row is written with cause `chat_message_held`. Earlier rows stay. Chat audit rows now record the rule version of the intake's own region (before, they recorded the shoulder's).
+- **Patient muscle list (SD-12):** `musclesThatMayBeInvolved`, and the chat reply that lists them, are in name order, not score order. Which muscles are chosen is unchanged. The doctor report is unchanged.
