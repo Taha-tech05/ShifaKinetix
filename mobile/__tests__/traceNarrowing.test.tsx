@@ -12,6 +12,7 @@ import { useSession } from '../src/store/session';
 import { currentTraceEvidence } from '../src/trace/evidence';
 import { TRACE_PRIOR } from '../src/trace/policy';
 import type { Candidate } from '../src/trace/snap';
+import { currentStops, EMPTY, stopKey } from '../src/trace/state';
 import { useTrace } from '../src/trace/store';
 import { TraceGuidance } from '../src/trace/TraceGuidance';
 
@@ -83,6 +84,9 @@ test('a traced muscle gets a small start, below a tapped one; "Not sure" adds no
   expect(strengths({ ...input, answers: currentTraceEvidence()!.questionIds.map(unsure) })).toEqual(before);
 });
 
+/** English approved by Zaid, docs/review/trace-wording-zd2t.md. */
+const APPROVED_OUTSIDE = 'Part of your pain path may be outside the area you chose. The safety questions were chosen for that area only, so they may miss warning signs for other places. Please see a doctor about those places too. If it feels urgent, see a doctor now or call Rescue 1122.';
+
 describe('the fixed guidance', () => {
   let tree: ReturnType<typeof create>;
   const render = async () => { await act(async () => { tree = create(<TraceGuidance />); }); return JSON.stringify(tree.toJSON()); };
@@ -95,11 +99,10 @@ describe('the fixed guidance', () => {
   });
 
   test.each([['another leg area', 'ankle'], ['the chest', 'chest'], ['the abdomen', 'abdomen'], ['the head and jaw', 'head']] as const)(
-    'a path reaching %s says which area the safety questions covered, and to ask a doctor', async (_n, other) => {
+    'a path reaching %s shows the approved warning, to see a doctor', async (_n, other) => {
       confirm([areas('knee')[0], areas(other)[0]]);
       const text = await render();
-      expect(text).toContain('The safety questions only covered');
-      expect(text).toContain('1122');
+      expect(text).toContain(APPROVED_OUTSIDE);
       expect(text.toLowerCase()).not.toMatch(/muscle may|diagnos|injur|torn/);
     });
 
@@ -108,6 +111,51 @@ describe('the fixed guidance', () => {
     confirm([areas('knee')[0], areas('chest')[0]]);
     await render();
     expect(useSession.getState().answers).toBe(before);
-    expect(t('trace.guidanceOther', { area: 'x' }).toLowerCase()).not.toMatch(/urgent|emergency|today|immediately/);
+    expect(t('trace.guidanceOther')).toBe(APPROVED_OUTSIDE);
+  });
+
+  // the doctor-only chest, abdomen and head flag must not by itself tell the patient the path goes outside
+  test.each(['chest', 'abdomen', 'head'] as const)('a path wholly inside a chosen %s shows no outside warning', async (key) => {
+    currentKey = key;
+    select(key);
+    confirm([areas(key)[0], areas(key)[1]]);
+    expect(currentTraceEvidence()!.flags).toContain('touches_chest_jaw_abdomen');
+    expect(currentTraceEvidence()!.mayBeOutside).toBe(false);
+    expect(await render()).not.toContain(APPROVED_OUTSIDE);
+  });
+
+  const own = () => areas('knee')[0];
+  const elsewhere = () => areas('ankle')[0];
+  const point = (seq: number, extra: object) => ({ seq, stroke: 0, x: 0, y: 0, z: 0, meshName: 'm', layer: 'muscle' as const,
+    regionId: null, subRegionId: null, zoneId: null, resolution: 'unmapped' as const, ...extra });
+  const known = (seq: number, a: Candidate) => point(seq, { ...a, resolution: 'sub_region' });
+  const either = (seq: number, ...candidates: Candidate[]) => point(seq, { resolution: 'ambiguous', candidates });
+  const drawn = (points: ReturnType<typeof point>[], choices: Record<string, Candidate | null> = {}) =>
+    useTrace.setState({ trace: { ...EMPTY, phase: 'confirmed', inputMethod: 'drag', points: points as never, choices } });
+
+  test('a point that could be the chosen area or another one shows the warning', async () => {
+    drawn([known(0, own()), either(1, own(), elsewhere())]);
+    expect(currentTraceEvidence()!.flags).not.toContain('crosses_regions');
+    expect(await render()).toContain(APPROVED_OUTSIDE);
+  });
+
+  test('a point with no known area shows the warning', async () => {
+    drawn([known(0, own()), point(1, {})]);
+    expect(await render()).toContain(APPROVED_OUTSIDE);
+  });
+
+  test('a point that could only be inside the chosen area shows nothing', async () => {
+    drawn([known(0, own()), either(1, areas('knee')[0], areas('knee')[1])]);
+    expect(await render()).not.toContain(APPROVED_OUTSIDE);
+  });
+
+  test("the patient's own choice at review settles a two-way point; Not sure keeps the warning", async () => {
+    const points = [known(0, own()), either(1, own(), elsewhere())];
+    drawn(points);
+    const key = stopKey(currentStops(useTrace.getState().trace)[1]);
+    drawn(points, { [key]: own() });
+    expect(currentTraceEvidence()!.mayBeOutside).toBe(false);
+    drawn(points, { [key]: null });
+    expect(await render()).toContain(APPROVED_OUTSIDE);
   });
 });
