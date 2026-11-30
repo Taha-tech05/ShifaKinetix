@@ -1,3 +1,4 @@
-// The switch for the pain trace screen. An environment value, so a release build for the demo can show it (decision DEC-4). Off unless
-// the build sets EXPO_PUBLIC_PAIN_TRACE=1. With it off there is no way to the screen, and a direct link goes to the normal next step.
-export const painTraceEnabled = (): boolean => process.env.EXPO_PUBLIC_PAIN_TRACE === '1';
+// The switch for the pain trace. A presentation switch only: the trace never changes the safety check. On in every build (demo
+// decision of 2026-11-30: no dev-only flags). EXPO_PUBLIC_PAIN_TRACE=0 turns it off: there is then no way to the screen, and a
+// direct link goes to the normal next step.
+export const painTraceEnabled = (): boolean => process.env.EXPO_PUBLIC_PAIN_TRACE !== '0';

@@ -610,6 +610,11 @@ export const roman: Translations = {
     saved: 'Is phone par darj kar liya gaya. Is se hifazati jaanch nahin badalti.',
     savedUnknown: 'Darj kar liya ke aap isay nahin khainch sake.',
     startAgain: 'Tabdeel karein',
+    howMany: 'Kya dard ek jagah par hai, ya ek se zyada pathon mein?',
+    onePoint: 'Ek jagah',
+    onePointSub: 'Dard ek hi jagah rehta hai',
+    several: 'Ek se zyada pathay',
+    severalSub: 'Dard phailta ya aage jata hai; hifazati sawalon ke baad aap is ka rasta bana sakte hain',
   },
   checkIn: {
     title: 'Haal batayein',

@@ -608,6 +608,11 @@ export const en = {
     saved: 'Noted on this phone. It does not change the safety check.',
     savedUnknown: 'Noted that you could not trace it.',
     startAgain: 'Change it',
+    howMany: 'Is the pain in one point, or in more than one muscle?',
+    onePoint: 'One point',
+    onePointSub: 'It stays in one spot',
+    several: 'Multiple muscles',
+    severalSub: 'It spreads or travels; you can trace it after the safety questions',
   },
   checkIn: {
     title: 'Check in',

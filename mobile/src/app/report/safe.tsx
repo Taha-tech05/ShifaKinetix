@@ -13,6 +13,7 @@ import { useT } from '../../store/settings';
 
 import { openSafetySession } from '../../gate/safetySession';
 import { levelReasons } from '../../gate/safetyFlow';
+import { useExtent } from '../../trace/extent';
 import { painTraceEnabled } from '../../trace/flag';
 import { BotBubble } from '../../ui/chat';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
@@ -36,9 +37,9 @@ export default function Safe() {
   async function onSafe() {
     try {
       const output = await (await openSafetySession()).checkpoint();
-      // with the trace switched on it comes first, then the usual next step (it moves on itself)
+      // for pain across several muscles the trace comes first, then the usual next step (it moves on itself)
       router.replace((output.verdict !== 'SAFE' ? routeAfterGate(output.verdict, useSession.getState().reaskDone)
-        : painTraceEnabled() ? '/report/trace' : routeAfterSafe(mode, useSession.getState().movementsBlocked)) as never);
+        : painTraceEnabled() && useExtent.getState().extent === 'several' ? '/report/trace' : routeAfterSafe(mode, useSession.getState().movementsBlocked)) as never);
     } catch { router.replace('/report/danger'); }
   }
   useSceneStep({ stepKey: 'safe', mode: 'questions', progress: { label: t('scene.phaseSafety', { n: 8, total: 8 }), value: 1 } });
