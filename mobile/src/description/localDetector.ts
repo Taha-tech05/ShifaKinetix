@@ -26,7 +26,12 @@ const ARABIC_TO_URDU: Record<number, number> = { 0x064a: 0x06cc, 0x0649: 0x06cc,
 const HIDDEN: [number, number][] = [[0x064b, 0x065f], [0x0670, 0x0670], [0x0640, 0x0640], [0x200b, 0x200f], [0x202a, 0x202e],
   [0x2066, 0x2069], [0xfeff, 0xfeff]];
 const APOSTROPHES = new Set([0x27, 0x2019, 0x2018, 0x60, 0xb4]);
-const NOT_WORD = /[^\p{L}\p{N}_]+/gu;
+/**
+ * Built when first used, never as a literal: an engine without Unicode properties would reject a literal when the app is loaded
+ * and stop it from starting. Built here, the failure only turns this checker off (patterns() catches it), and typing with it.
+ */
+let notWord: RegExp | null = null;
+const notWordPattern = () => (notWord ??= new RegExp('[^\\p{L}\\p{N}_]+', 'gu'));
 
 export function normalize(text: string): string {
   let out = '';
@@ -36,7 +41,7 @@ export function normalize(text: string): string {
     if (HIDDEN.some(([a, b]) => mapped >= a && mapped <= b) || APOSTROPHES.has(mapped)) continue;
     out += String.fromCodePoint(mapped);
   }
-  return out.replace(NOT_WORD, ' ').trim();
+  return out.replace(notWordPattern(), ' ').trim();
 }
 
 function serves(entry: Entry, region: string): boolean {
