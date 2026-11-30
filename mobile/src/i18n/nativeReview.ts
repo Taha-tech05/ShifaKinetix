@@ -26,6 +26,7 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'trace.guidanceOther',
   'trace.guidanceMany',
   'trace.cannotTellApart',
+  'care.typedOffArea',
   'connectDoctor.send',
   'connectDoctor.sent',
   'connectDoctor.notListed',

@@ -575,6 +575,7 @@ export const ur: Translations = {
     matchChanged: 'ٹھیک ہے۔ براہ کرم بٹنوں سے اپنا جواب منتخب کریں۔',
     matchNotForThis: 'اس سوال کے لیے لکھے ہوئے الفاظ استعمال نہیں ہو سکتے، اس لیے ان میں خطرے کی علامات کی جانچ نہیں ہوئی۔',
     matchWorking: 'آپ کے الفاظ کی جانچ ہو رہی ہے...',
+    typedOffArea: 'اس حصے کے لیے ابھی لکھنے کی سہولت نہیں، کیونکہ یہاں لکھے ہوئے الفاظ میں خطرے کی علامات نہیں جانچی جا سکتیں۔ جواب کے بٹن استعمال کریں یا ڈاکٹر چنیں۔ فوری لگے تو 1122 پر کال کریں۔',
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'کندھے' },

@@ -573,6 +573,7 @@ export const en = {
     matchChanged: 'Okay. Please choose your answer with the buttons.',
     matchNotForThis: 'This question cannot take typed words, so they were not checked for warning signs.',
     matchWorking: 'Checking your words...',
+    typedOffArea: 'Typing is not available for this area yet, because warning signs cannot be checked in typed words here. Nothing you might type would be sent. Use the answer buttons or choose a doctor. If it feels urgent, call 1122.',
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'the shoulder' },

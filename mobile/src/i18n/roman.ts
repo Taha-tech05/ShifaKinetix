@@ -575,6 +575,7 @@ export const roman: Translations = {
     matchChanged: 'Theek hai. Baraye meherbani buttons se apna jawab chunein.',
     matchNotForThis: 'Is sawal ke liye likhe hue alfaaz istemal nahin ho sakte, is liye un mein khatre ki alamaat ki jaanch nahin hui.',
     matchWorking: 'Aap ke alfaaz ki jaanch ho rahi hai...',
+    typedOffArea: 'Is hisse ke liye abhi likhne ki sahulat nahin, kyun ke yahan likhe hue alfaz mein khatre ki alamaat nahin jaanchi ja saktin. Jawab ke button istemal karein ya doctor chunein. Fori lage to 1122 par call karein.',
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'kandhe' },

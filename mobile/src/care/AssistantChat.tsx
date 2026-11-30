@@ -6,7 +6,8 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { ConversationView } from '../chat/thread/ConversationView';
 import { ThreadComposer } from '../chat/thread/ThreadComposer';
-import { isRegionEnabled } from '../regions/registry';
+import { canCheckTyped } from '../description/localDetector';
+import { isRegionEnabled, regionKeyOf } from '../regions/registry';
 import { useSettings, useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import { useTheme } from '../ui/ThemeProvider';
@@ -42,7 +43,9 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
   const [error, setError] = useState<CareError | null>(null);
   const counter = useRef(0);
   const regionOk = isRegionEnabled(regionId);
-  const ready = !!api && !!intakeId && regionOk;
+  // typing is offered only where typed words can be checked for danger signs, and that is said BEFORE anything is typed
+  const checkable = canCheckTyped(regionKeyOf(regionId));
+  const ready = !!api && !!intakeId && regionOk && checkable;
 
   const fail = useCallback((e: unknown) => setError(careError(e)), []);
 
@@ -60,6 +63,7 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
 
   if (!api) return <Note text={t('care.notConnected')} />;
   if (!regionOk) return <Note text={t('care.notAvailable')} />;
+  if (!checkable) return <Note text={t('care.typedOffArea')} />;
   if (!intakeId) return <Note text={t('care.threadNoIntake')} />;
 
   if (escalated) {

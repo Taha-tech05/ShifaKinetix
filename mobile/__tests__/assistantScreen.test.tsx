@@ -3,6 +3,10 @@ import { act, create } from 'react-test-renderer';
 import type { ReactTestInstance } from 'react-test-renderer';
 import { AssistantChat } from '../src/care/AssistantChat';
 import { REGIONS } from '../src/regions/registry';
+
+// which regions have a phrase list comes from the shared file; a test can stand in a list for another region
+const mockListed = new Set(['shoulder']);
+jest.mock('../src/description/localDetector', () => ({ canCheckTyped: (r: string | null) => !!r && mockListed.has(r), detect: () => [] }));
 import { ApiClient } from '../src/storage/apiClient';
 import { CHAT_ESCALATED, CHAT_PAGE, CHAT_REPLY, json } from './fixtures/careExamples';
 
@@ -48,6 +52,7 @@ test('a region that is not enabled shows not-available and makes no calls', asyn
 
 test('a normal reply for a non-shoulder region once enabled (region-agnostic) shows the AI label', async () => {
   REGIONS.knee.enabled = true;
+  mockListed.add('knee');
   try {
     const f = route({ ...CHAT_REPLY, reply: { text: 'Knee question from the server.', kind: 'message' } });
     await render(f, 'knee_left');
@@ -57,11 +62,24 @@ test('a normal reply for a non-shoulder region once enabled (region-agnostic) sh
     expect(posts).toHaveLength(1);
     expect(dump()).toContain('Knee question from the server.');
     expect(dump()).toContain('AI-generated, not a diagnosis');
+  } finally { REGIONS.knee.enabled = false; mockListed.delete('knee'); }
+});
+
+test('an area whose typed words cannot be checked says so before anything can be typed, and nothing is requested', async () => {
+  REGIONS.knee.enabled = true;
+  try {
+    const f = route(CHAT_REPLY);
+    await render(f, 'knee_left');
+    expect(dump()).toContain('Typing is not available for this area yet');
+    expect(dump()).toContain('1122');
+    expect(dump()).not.toContain('Your message');
+    expect(f).not.toHaveBeenCalled();
   } finally { REGIONS.knee.enabled = false; }
 });
 
 test('server 409 REGION_NOT_ENABLED shows a plain note, hides the composer and does not retry', async () => {
   REGIONS.knee.enabled = true;
+  mockListed.add('knee');
   try {
     const f = jest.fn(async () => json({ detail: { code: 'REGION_NOT_ENABLED' } }, 409));
     await render(f, 'knee_left');
@@ -69,7 +87,7 @@ test('server 409 REGION_NOT_ENABLED shows a plain note, hides the composer and d
     expect(dump()).not.toContain('Your message');
     await flush(); await flush();
     expect(f).toHaveBeenCalledTimes(1);
-  } finally { REGIONS.knee.enabled = false; }
+  } finally { REGIONS.knee.enabled = false; mockListed.delete('knee'); }
 });
 
 test('an escalated reply shows only the fixed urgent message and no AI text', async () => {
