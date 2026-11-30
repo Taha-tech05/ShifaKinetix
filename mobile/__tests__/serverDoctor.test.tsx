@@ -1,7 +1,7 @@
 import { act, create } from 'react-test-renderer';
 import DoctorLookup from '../src/app/server/doctor';
 import * as expoRouter from 'expo-router';
-import { loadCases } from '../src/server/cases';
+import { GATE_CHECKS_AT_ONCE, loadCases } from '../src/server/cases';
 import DoctorReportRoute from '../src/app/server/doctor/report';
 import DoctorAudit from '../src/app/server/doctor/audit';
 import { useServer } from '../src/server/connection';
@@ -185,6 +185,23 @@ describe('latest cases', () => {
     expect(rows.map((r) => [r.id, r.verdict])).toEqual([['held', 'CLARIFY'], ['gone', null], ['plain', 'SAFE']]);
     expect(urls().filter((u) => u.endsWith('/gate')).sort()).toEqual(['https://demo.example/intakes/gone/gate', 'https://demo.example/intakes/held/gate']);
   });
+  test('safety checks are asked a few at a time, every case is still judged and the order is unchanged', async () => {
+    const many: Row[] = Array.from({ length: 23 }, (_, n) => [`g-${n}`, null]);
+    let running = 0;
+    let most = 0;
+    request.mockImplementation(async (url: string) => {
+      if (url.endsWith('/auth/me')) return json({ id: 'demo', role: 'doctor' });
+      if (url.includes('/intakes?')) return json({ intakes: many.map(item), total: many.length });
+      running += 1; most = Math.max(most, running);
+      await new Promise((r) => setTimeout(r, 2));
+      running -= 1;
+      return json(GATE('CLARIFY'));
+    });
+    const { rows } = await loadCases(direct());
+    expect(most).toBe(GATE_CHECKS_AT_ONCE);
+    expect(rows.map((r) => r.id)).toEqual(many.map((r) => r[0]));
+    expect(rows.every((r) => r.verdict === 'CLARIFY')).toBe(true);
+  });
   test('all pages are read before sorting, so an older urgent case is not left out', async () => {
     const many: Row[] = Array.from({ length: 450 }, (_, n) => [`i-${n}`, n === 449 ? 'RED_FLAG' : 'SAFE']);
     server(many);
@@ -193,10 +210,11 @@ describe('latest cases', () => {
     expect(rows[0].id).toBe('i-449');
     expect(urls()).toEqual([0, 200, 400].map((o) => `https://demo.example/intakes?limit=200&offset=${o}`));
   });
-  test('more assessments than are read: the screen says older ones, urgent included, are missing', async () => {
+  test('more assessments than are read: the screen says some, urgent ones perhaps, are missing, without saying which', async () => {
     connect('doctor', ''); server(ALL, {}, 'doctor', 5000);
     await render(<DoctorLookup />);
-    expect(text()).toContain('Older ones, urgent ones included, are not in this list.');
+    expect(text()).toContain('Some are not in this list, and urgent ones may be among them.');
+    expect(text()).not.toMatch(/older|newest/i);
   });
 });
 

@@ -43,6 +43,7 @@ export function MyCareAssessments({ api, recentId, shared, focused }: Props) {
     setChosen(null);
   }
   const listed = !!api && !shared;
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!listed || !api || !focused) return;
@@ -51,7 +52,9 @@ export function MyCareAssessments({ api, recentId, shared, focused }: Props) {
       .then((v) => { if (live) { setList(v.intakes); setError(null); } })
       .catch((e: unknown) => { if (live) setError(careError(e)); });
     return () => { live = false; };
-  }, [listed, api, focused, recentId]);
+  }, [listed, api, focused, recentId, attempt]);
+  const retry = () => { setError(null); setAttempt((n) => n + 1); };
+  const retryButton = <Button variant="outline" label={t('care.listRetry')} onPress={retry} />;
 
   const all = listed ? (list ?? []) : [];
   const selected = chosen ?? recentId ?? all.find((i) => i.threadStatus !== null)?.intakeId ?? all[0]?.intakeId ?? null;
@@ -60,19 +63,31 @@ export function MyCareAssessments({ api, recentId, shared, focused }: Props) {
     .slice(0, MAX_CHOICES);
 
   // "there is no assessment" is only said once the server has said so
-  if (listed && !selected && error) return <Card tone="gray"><AppText variant="body" accessibilityRole="alert">{t(careErrorKey(error))}</AppText></Card>;
+  if (listed && !selected && error) {
+    return <View style={styles.stack}><Card tone="gray"><AppText variant="body" accessibilityRole="alert">{t(careErrorKey(error))}</AppText></Card>{retryButton}</View>;
+  }
   if (listed && !selected && list === null) return <Card tone="gray"><AppText variant="body">{t('care.listLoading')}</AppText></Card>;
 
   const regionOfSelected = all.find((i) => i.intakeId === selected)?.region;
   const areaName = (region: string) => (region in REGIONS ? t(`care.area.${region as RegionKey}`) : region);
+  const sameDay = (a: IntakeSummary, b: IntakeSummary) => a.region === b.region && a.createdAt.slice(0, 10) === b.createdAt.slice(0, 10);
+  /** The day; the time too when another choice has the same area and day; and the end of the id if even the minute is shared. */
+  const when = (i: IntakeSummary) => {
+    const twins = choices.filter((o) => o !== i && sameDay(o, i));
+    if (twins.length === 0) return [i.createdAt.slice(0, 10)];
+    const time = `${i.createdAt.slice(11, 16)} UTC`;
+    const sameMinute = twins.some((o) => o.createdAt.slice(11, 16) === i.createdAt.slice(11, 16));
+    return [i.createdAt.slice(0, 10), time, ...(sameMinute ? [`…${i.intakeId.slice(-4)}`] : [])];
+  };
   return (
     <View style={styles.stack}>
       {listed && error ? <AppText variant="secondary" accessibilityRole="alert">{t('care.listFailed')}</AppText> : null}
+      {listed && error ? retryButton : null}
       {choices.length > 1 ? (
         <View style={styles.stack}>
           <AppText variant="secondary">{t('care.listChoose')}</AppText>
           {choices.map((i) => {
-            const words = [areaName(i.region), i.createdAt.slice(0, 10), i.threadStatus === 'doctor_replied' ? t('care.listReplied') : null]
+            const words = [areaName(i.region), ...when(i), i.threadStatus === 'doctor_replied' ? t('care.listReplied') : null]
               .filter(Boolean).join(' · ');
             return (
               <Button key={i.intakeId} label={words} variant={i.intakeId === selected ? undefined : 'outline'}

@@ -13,6 +13,7 @@ import type { Side } from '../../movement/rig';
 import type { BodyLayer, BodySex } from '../../regions/types';
 import type { LoadedPack } from '../../screens/model3d/loadPack';
 import { useSession } from '../../store/session';
+import { useT } from '../../store/settings';
 import { useTheme } from '../../ui/ThemeProvider';
 import { applyFraming, newFraming } from '../body3d/framing';
 import { buildLegSegments } from '../body3d/legBuild';
@@ -111,6 +112,7 @@ export function LegStage({ movementId, side, layer, tintNames, frameInset = 0, r
   const state = usePack(!!movement && focused && process.env.EXPO_PUBLIC_DISABLE_3D !== '1');
   const [failed, setFailed] = useState(false);
   const { colors } = useTheme();
+  const t = useT();
   const view = useRef<View3>({ yaw: movement ? startYaw(movement, side) : 0, zoom: 1 });
   const touch = useRef({ x: 0, pinch: 0 });
   useEffect(() => {
@@ -124,9 +126,9 @@ export function LegStage({ movementId, side, layer, tintNames, frameInset = 0, r
         onPanResponderTerminationRequest: () => false,
         onPanResponderGrant: (e: GestureResponderEvent) => { touch.current = { x: e.nativeEvent.pageX, pinch: 0 }; },
         onPanResponderMove: (e: GestureResponderEvent) => {
-          const t = e.nativeEvent.touches;
-          if (t.length >= 2) {
-            const d = Math.hypot(t[0].pageX - t[1].pageX, t[0].pageY - t[1].pageY);
+          const fingers = e.nativeEvent.touches;
+          if (fingers.length >= 2) {
+            const d = Math.hypot(fingers[0].pageX - fingers[1].pageX, fingers[0].pageY - fingers[1].pageY);
             if (touch.current.pinch > 0) view.current.zoom = Math.min(3, Math.max(0.5, view.current.zoom * (d / touch.current.pinch)));
             touch.current.pinch = d;
             return;
@@ -141,7 +143,9 @@ export function LegStage({ movementId, side, layer, tintNames, frameInset = 0, r
 
   if (!movement || failed || state.status !== 'ready' || !state.pack || !focused) return <>{fallback}</>;
   return (
-    <View style={styles.fill} {...responder.panHandlers}>
+    // one named picture for a screen reader: the 3D canvas has nothing of its own to read
+    <View style={styles.fill} accessible accessibilityRole="image" accessibilityLabel={t(reduceMotion ? 'movement.pictureStill' : 'movement.pictureMoving')}
+      {...responder.panHandlers}>
       <Boundary onError={() => setFailed(true)}>
         <Canvas camera={{ fov: VIEWER_FOV, near: 0.05, far: 50, position: [0, 1, 4] }}>
           <Scene pack={state.pack} movement={movement} side={side} sex={sex} layer={layer} tintNames={tintNames} still={reduceMotion}

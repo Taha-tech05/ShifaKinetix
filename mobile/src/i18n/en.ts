@@ -301,6 +301,8 @@ export const en = {
     resetView: 'Reset view',
     viewHint: 'Drag to turn, pinch to zoom',
     layerLabel: 'Layer',
+    pictureMoving: 'A moving picture of this movement. The written instructions say what to do.',
+    pictureStill: 'A still picture of the end of this movement. The written instructions say what to do.',
   },
   result: {
     title: 'Structures that may be involved',
@@ -557,6 +559,7 @@ export const en = {
     threadDoctorReplied: 'Your doctor has replied.',
     listLoading: 'Loading your assessments...',
     listFailed: 'Your earlier assessments could not be loaded. Only the one shown here is available.',
+    listRetry: 'Try again',
     listChoose: 'Choose an assessment',
     listReplied: 'Doctor replied',
     area: {
