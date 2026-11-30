@@ -4,7 +4,8 @@ import type { ReactTestInstance } from 'react-test-renderer';
 import DoctorThreadRoute from '../src/app/doctor/threads/[id]';
 import { useServer } from '../src/server/connection';
 import { ApiClient } from '../src/storage/apiClient';
-import { detail, draft } from './support/doctorThreadsFixtures';
+import { detail, draft, SOAP } from './support/doctorThreadsFixtures';
+import { resetDraftChecks } from '../src/doctor/draftChecks';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { status });
@@ -35,7 +36,10 @@ function serve(details: unknown[], others: Record<string, [unknown, number?]> = 
   });
 }
 
+/** The server's own untouched draft: the one version that may be approved without being saved on this phone. */
+const fixed = () => detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) });
 beforeEach(() => {
+  resetDraftChecks();
   request = jest.spyOn(globalThis, 'fetch');
   jest.spyOn(expoRouter, 'useLocalSearchParams').mockReturnValue({ id: 'intake-1' });
 });
@@ -66,7 +70,8 @@ describe('the doctor detail', () => {
     expect(text()).toContain('Do you have chest pressure now?');
     expect(text()).toContain('RED_FLAG');
     expect(text()).toContain('E_chest, M_breathing');
-    expect(text()).toContain('AI-generated, not a diagnosis');
+    expect(text()).toContain('Edited by a doctor'); // version 2 is a doctor's edit of the app's fixed text
+    expect(text()).not.toContain('AI-generated, not a diagnosis');
     expect(text()).toContain('Draft, awaiting clinician review');
     expect(text()).toContain('Reply v2');
     expect(text()).not.toContain('Doctor only. Never shown to the patient.');
@@ -80,10 +85,10 @@ describe('the doctor detail', () => {
     expect(text()).toContain('Subacromial impingement');
   });
 
-  test('Generate AI draft posts and reloads the thread', async () => {
+  test('Make a new draft posts and reloads the thread', async () => {
     serve([detail({}, 1), detail({}, 2)], { 'POST https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(2) }] });
     await render();
-    await press('Generate AI draft');
+    await press('Make a new draft');
     expect(calls().map((c) => `${c.init.method} ${c.url.replace('https://demo.example', '')}`)).toEqual([
       'GET /doctor/threads/intake-1', 'POST /doctor/threads/intake-1/draft', 'GET /doctor/threads/intake-1']);
     expect(text()).toContain('Reply v2');
@@ -121,7 +126,7 @@ describe('the doctor detail', () => {
   });
 
   test('Approve asks first, shows exactly what the patient will read, then sends that exact version', async () => {
-    serve([detail(), detail({ latestDraft: draft(4, { status: 'approved' }), thread: { ...detail().thread, status: 'doctor_replied' } })],
+    serve([fixed(), detail({ latestDraft: draft(4, { status: 'approved' }), thread: { ...detail().thread, status: 'doctor_replied' } })],
       { 'POST https://demo.example/doctor/threads/intake-1/approve': [{ draft: draft(4, { status: 'approved' }), threadStatus: 'doctor_replied' }] });
     await render();
     await press('Approve');
@@ -136,11 +141,55 @@ describe('the doctor detail', () => {
   });
 
   test('Cancel in the confirm step sends nothing', async () => {
-    serve([detail()]);
+    serve([fixed()]);
     await render();
     await press('Approve');
     await press('Cancel');
     expect(calls().some((c) => c.init.method === 'POST')).toBe(false);
+  });
+
+  const approveButton = () => find('Approve');
+  const blocked = () => approveButton().props.disabled === true || approveButton().props.accessibilityState?.disabled === true;
+
+  test('the label says what the draft is: fixed app text, and AI only when it is not built by code', async () => {
+    serve([fixed()]);
+    await render();
+    expect(text()).toContain('Fixed text built by the app, not written by AI');
+    act(() => tree.unmount());
+    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft', soap: { ...SOAP, generatedBy: 'model' } }) })]);
+    await render();
+    expect(text()).toContain('AI-generated, not a diagnosis');
+    expect(blocked()).toBe(true); // not the fixed text: it must be saved and checked first
+  });
+
+  test('an edit this phone did not save cannot be approved until it is checked', async () => {
+    serve([detail()]);
+    await render();
+    expect(blocked()).toBe(true);
+    expect(text()).toContain('this phone has not checked this wording');
+  });
+
+  test.each([[['Names a drug: ibuprofen'], true], [[], false]])('after saving with warnings %j, approval blocked: %s', async (warnings, isBlocked) => {
+    serve([detail(), detail({}, 3)], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings }] });
+    await render();
+    await press('Edit draft');
+    await type('Reply to the patient', 'Take rest.');
+    await press('Save edit');
+    expect(blocked()).toBe(isBlocked);
+    if (isBlocked) expect(text()).toContain('the wording check flagged this reply');
+    act(() => tree.unmount());
+    serve([detail({}, 3)]); // the screen is opened again in the same run: the result of the check is kept
+    await render();
+    expect(blocked()).toBe(isBlocked);
+    expect(calls().some((c) => c.url.endsWith('/approve'))).toBe(false);
+  });
+
+  test('the assessment report is requested only when the doctor opens it', async () => {
+    serve([detail()], { 'GET https://demo.example/auth/me': [{ id: 'demo', role: 'doctor' }] });
+    await render();
+    expect(calls().some((c) => c.url.endsWith('/doctor-report'))).toBe(false);
+    await press('Show the assessment report');
+    expect(calls().map((c) => c.url)).toContain('https://demo.example/intakes/intake-1/doctor-report');
   });
 
   test('a malformed thread is not shown', async () => {
