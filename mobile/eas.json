@@ -4,6 +4,16 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" }
+    },
+    "demo": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "EXPO_PUBLIC_ALLOW_LOCAL_HTTP": "1",
+        "EXPO_PUBLIC_CHAT_UI": "1",
+        "EXPO_PUBLIC_DESCRIPTION": "1",
+        "EXPO_PUBLIC_PAIN_TRACE": "0"
+      }
     }
   }
 }
