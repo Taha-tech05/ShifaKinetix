@@ -83,11 +83,12 @@ Version one: **no matching by condition or symptoms (future scope).** Same demo 
 
 | Endpoint (proposed) | Rules |
 |---|---|
-| `GET /doctors` | Patient or doctor. Demo accounts only: `{id, displayName, demo: true}`. No ranking, score or condition field |
+| `GET /doctors` | Patient or doctor. Demo accounts only: `{id, letter, demo: true}` (the phone builds the name "Demo Doctor A" from the letter; there is no free-text name). No ranking, score or condition field |
 | `POST /intakes/{id}/assignment` `{doctorId: string \| null}` | The patient's own intake. `null` means any available doctor. The phone says "sent" only after this is acknowledged |
 
 **Access (SD-4):** today any doctor account can open any assessment and thread. Requested: a doctor's list and every read of an
-assigned case are limited to that doctor, checked on the server.
+assigned case are limited to that doctor, checked on the server. This must cover `GET /intakes`, the doctor report and the audit
+route too: assessments upload automatically, so today every doctor sees each one whatever the patient picks.
 **Red flags:** an uploaded red flag already reaches the doctors' list before any choice. **It stays visible to every doctor until
 it is assigned.** "Any available doctor" leaves it unassigned. Emergency guidance on the phone never waits for any of this.
 Safe and unclear cases also need a way to be sent and answered (SD-3). List fields and patient wording: Zaid (ZD-R8).
