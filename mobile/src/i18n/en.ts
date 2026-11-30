@@ -573,6 +573,7 @@ export const en = {
     matchChanged: 'Okay. Please choose your answer with the buttons.',
     matchNotForThis: 'This question cannot take typed words, so they were not checked for warning signs.',
     matchWorking: 'Checking your words...',
+    typedOffArea: 'Typing is not available for this area yet, because warning signs cannot be checked in typed words here. Nothing you might type would be sent. Use the answer buttons or choose a doctor. If it feels urgent, call 1122.',
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'the shoulder' },
@@ -613,6 +614,9 @@ export const en = {
     onePointSub: 'It stays in one spot',
     several: 'Multiple muscles',
     severalSub: 'It spreads or travels; you can trace it after the safety questions',
+    guidanceOther: 'Part of your pain path may be outside the area you chose. The safety questions were chosen for that area only, so they may miss warning signs for other places. Please see a doctor about those places too. If it feels urgent, see a doctor now or call Rescue 1122.',
+    guidanceMany: 'Your pain path covers many muscles, so these questions may not narrow them down. Please see a doctor so they can check.',
+    cannotTellApart: 'These questions cannot tell these muscles apart: {{names}}',
   },
   checkIn: {
     title: 'Check in',

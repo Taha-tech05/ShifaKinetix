@@ -117,18 +117,18 @@ under `docs/review/` and use an adapter. An adapter that has no server behind it
 
 #### Requirements
 
-State **with T1 to T9** (pull requests #111 to #120, **open, not merged, not reviewed, not on a phone**). "Built" means code and
-local tests only.
+State **with T1 to T16 and T20** (T1 to T9 merged by #111 to #120; T10 to T16 and T20 on local branches, **not pushed**). "Built"
+means code and local tests only: **nothing is reviewed or tried on a phone.**
 
-| ID | Requirement | Built (T1 to T9) | What is left |
+| ID | Requirement | Built | What is left |
 |---|---|---|---|
-| R1 | Pinpoint, questions, then AI chat or doctor thread; the doctor sees threads | Partial: the choice is asked under the report | Safe and unclear cases cannot be sent (SD-3); AI chat only on the shoulder (SD-7, T14) |
-| R2 | "One point" or "multiple muscles"; multiple shows the trace | Missing. The trace exists behind `EXPO_PUBLIC_PAIN_TRACE=1` | T10 to T13, T19 |
-| R3 | Own words on every red-flag and narrowing question, confirmed by tap | Partial: developer builds, safety questions only. Narrowing is refused by the server | T14 to T18; SD-2, SD-6, SD-7 |
-| R4 | Questions, report and the "AI chat or doctor?" question in one chat thread | Mostly: report and question are in the thread (T8) | Check-in and `/report/doctor` are separate screens; the picks are not kept (T20) |
+| R1 | Pinpoint, questions, then AI chat or doctor thread; the doctor sees threads | Partial: the choice is asked under the report; AI chat says where it is off | Safe and unclear cases cannot be sent (SD-3); AI chat only on the shoulder (SD-7, ZD-3) |
+| R2 | "One point" or "multiple muscles"; multiple shows the trace | Built on the phone (T10 to T13) | Doctor sees nothing of it (SD-8); guidance wording (ZD-2T); no depth question (no approved wording) |
+| R3 | Own words on every red-flag and narrowing question, confirmed by tap | Partial: phone phrase check, hold, notices (T14 to T16). **Typing on questions is still developer builds only** | T17, T18; SD-2, SD-6, SD-7. Narrowing words are refused by the server |
+| R4 | Questions, report and the "AI chat or doctor?" question in one chat thread | Built: report and question in the thread, choices kept; check-in and connect-to-a-doctor use the chat look (T8, T20) | They are still separate routes |
 | R5 | One chat interface for patient and doctor; doctor composer has image and voice placeholders | Mostly: one interface, placeholders (T7) | The patient cannot type to the doctor (T21; SD-3, SD-11) |
-| R6 | Red flag: notes, pinpoint, answers, draft suggestion. Safe: report and differential. Never to the patient | Partial: report in the thread, truthful label, phone approval block, unordered patient list (T5, T6) | Notes (T18), trace (T13); SD-1, SD-8, SD-10, SD-12 |
-| R7 | All screens wired, with adapters; demo flags on; banner, draft labels and gate unchanged | Partial: handoff and doctor list use adapters | T17, T18, T19, T22 |
+| R6 | Red flag: notes, pinpoint, answers, draft suggestion. Safe: report and differential. Never to the patient | Partial (T5, T6) | Notes (T18), trace (SD-8); SD-1, SD-10, SD-12 |
+| R7 | All screens wired, with adapters; demo flags on; banner, draft labels and gate unchanged | Partial | T17, T18, T19, T22 |
 | R8 | Doctor list inside the chat thread, then a thread with that doctor | Phone side built with a fixture that sends nothing (T9) | SD-3, SD-4, SD-5, ZD-R8, then T22 |
 
 **R8.** After the patient chooses "talk to a doctor", the same chat thread shows a list of demo doctors that are clearly fake,
@@ -238,6 +238,30 @@ on a failed job of #111 says the account's payments failed or the spending limit
   doctor account can already open all of them (Latest cases), whatever the patient picks. "Only that doctor" is not true until SD-4,
   which must cover the assessment list and reports as well as threads.
 - The keyboard over the AI chat inside the sheet is unverified (device check).
+
+**Status 2026-11-30, later: #111 to #120 are merged into `develop` on Taha's instruction** (merge commit `dc62fc0`, the same files as
+the tested top of the stack). No review is recorded and CI did not run: they go in the TEAM-3 backlog.
+
+**T10 to T16 and T20 are built** on local branches stacked on `develop`, in this order: `pinpoint-extent` (T10), `trace-input`
+(T11), `trace-split` (T12), `trace-narrowing` (T13), `local-detector` (T15, built before T14 because T14 uses it),
+`typed-availability` (T14), `typed-hold` (T16), `thread-gaps` (T20). **None is Done:** not pushed, not reviewed, not tried on a
+phone. Local checks on the top of the stack, **not a CI pass:** `npm test` 112 suites, 2813 tests passed; `test:storage` 107 passed; lint 0 errors, 67 warnings; typecheck; gate and app-signal parity; real-server sync 9 passed; the new server parity test with the docs and shoulder phrase tests 124 passed; ruff. After that run one fix was added to T15 (an engine without Unicode pattern properties turns the typed check off instead of stopping the app) and the later branches were rebased onto it: 86 typing tests, typecheck and lint passed. The full server suite was not run. No file under `mobile/src/gate/`, `shared/`, `server/app/` or `scripts/` changed.
+
+- T10: the second question follows "I can point to it". **The pain trace is now on in every build** (`EXPO_PUBLIC_PAIN_TRACE=0`
+  turns it off). The choice and the trace are kept in memory: after a restart no trace is offered.
+- T11: 12 taps have their own limit beside 8 drawn lines; also fixes the #109 finding about cancel and undo.
+- T13: the chosen questions replace the muscle list only when the trace picked some. **The guidance wording is a draft (ZD-2T).**
+  The depth question was not added: there is no approved, sourced wording. Flags are not sent: **no doctor sees a trace** (SD-8).
+- T14: the AI chat now says before typing where typed words cannot be checked, and requests nothing (the phone side of PT-5).
+- T15: the phone checks the same shared list as the server; only the shoulder has one. Word for word, so it misses wordings.
+  `server/tests/test_phone_detector_parity.py` (Saud's area) holds both to the same cases; rebuild them after any phrase change.
+  **Unverified on a phone:** the phone's JavaScript engine's Unicode pattern and lower-casing. If the pattern is not supported,
+  the checker is off and typing is off with it.
+- T16: the hold blocks every screen that needs SAFE until a new saved answer to that question. **It is not literally "Not sure for
+  the gate":** that would need a gate change (see the change request, section 1). A hit on a question the app can fill in by itself
+  is treated as unmapped ("see a doctor now"). Words typed before an assessment exists open the question but are not saved as a
+  hold. Typing on safety questions stays off until T17.
+- T20: check-in and connect-to-a-doctor are still their own routes, drawn as chat. The thread's choices are kept in memory.
 
 Phone side of early upload (TA-6 b to d) goes with SD-6. Device checks (below) and TA-3 stay Taha's.
 

@@ -7,6 +7,7 @@ import { REGION_UNAVAILABLE_ROUTE } from '../regions/registry';
 import { useSession } from '../store/session';
 import { useServerStops } from '../server/serverStop';
 import { strictest, useCheckInStops } from '../server/checkInStops';
+import { UNMAPPED, useHolds } from '../description/holds';
 import { isSafe, routeAfterGate } from './intake';
 
 /**
@@ -27,6 +28,7 @@ export function SafeGuard({ children }: { children: React.ReactNode }) {
   const [confirmed, setConfirmed] = useState<{ intakeId: string | null; fingerprint: string; answers: typeof answers; movements: typeof movements; selection: typeof selection } | null>(null);
   const serverStops = useServerStops((s) => s.stops);
   const checkInStops = useCheckInStops((s) => s.stops);
+  const holds = useHolds((s) => s.holds);
   const [error, setError] = useState('');
   const blocked = isSelectionBlocked(selection);
   // A live edit deliberately invalidates SAFE before its async checkpoint finishes.
@@ -46,6 +48,10 @@ export function SafeGuard({ children }: { children: React.ReactNode }) {
   if (error) return <Redirect href="/report/danger" />;
   const serverStop = confirmed?.intakeId ? strictest(serverStops[confirmed.intakeId], checkInStops[confirmed.intakeId]) : undefined;
   if (serverStop) return <Redirect href={serverStop.verdict === 'RED_FLAG' ? '/report/urgent' : '/report/unclear'} />;
+  // typed words opened a fixed question the patient has not tapped since: it is asked before anything that needs SAFE
+  const open = confirmed?.intakeId ? holds[confirmed.intakeId] ?? [] : [];
+  if (open.includes(UNMAPPED)) return <Redirect href="/report/urgent" />;
+  if (open.length > 0) return <Redirect href={`/report/danger?review=${open[0]}` as never} />;
   if (rechecking) return <AppText>Saving and verifying safety answers…</AppText>;
   if (isSafe(verdict)) return confirmed && confirmed.fingerprint === fingerprint && confirmed.answers === answers
     && confirmed.movements === movements && confirmed.selection === selection

@@ -182,7 +182,8 @@ describe('red-flag questions', () => {
   it('opened ids the phone has no question for are not asked and nothing is answered', async () => {
     const push = jest.spyOn(router, 'push');
     reply = () => json({ ...MATCH_RESPONSE, opened_question_ids: ['Q_NOT_A_QUESTION'] });
-    await send(host(basicsQ));
+    // words with no danger phrase: the usual sample holds one, which the phone's own check would rightly open
+    await submitWriteIn(host(basicsQ), 'it is a bit sore today', () => log.push('legacy'), deps());
     await noneEntry(entry().id);
     expect(push).not.toHaveBeenCalled();
     push.mockRestore();

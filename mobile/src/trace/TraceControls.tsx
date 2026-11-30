@@ -15,6 +15,7 @@ import type { Candidate } from './snap';
 import { canConfirm, canReview, currentStops, stopKey } from './state';
 import type { Stop } from './state';
 import { useTrace } from './store';
+import { TraceGuidance } from './TraceGuidance';
 
 /** Angles that turn the body. It faces the viewer at 0, and the patient's right side is on the left of the screen. */
 const VIEWS: { key: TKey; yaw: number }[] = [
@@ -101,6 +102,7 @@ export function TraceControls({ onDone, onSkip }: { onDone: () => void; onSkip: 
       <View style={styles.wrap}>
         <AppText variant="body" accessibilityRole="alert">{t(trace.phase === 'unknown' ? 'trace.savedUnknown' : 'trace.saved')}</AppText>
         {trace.phase === 'confirmed' ? <Numbered stops={stops} /> : null}
+        <TraceGuidance />
         <Button label={t('common.continue')} onPress={onDone} />
         <Button variant="text" label={t('trace.startAgain')} onPress={() => dispatch({ type: trace.phase === 'unknown' ? 'clear' : 'adjust' })} />
       </View>

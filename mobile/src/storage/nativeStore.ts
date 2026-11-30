@@ -1,4 +1,5 @@
 import { openDatabaseAsync } from 'expo-sqlite';
+import { addHolds } from '../description/holds';
 import { recordCheckInStop } from '../server/checkInStops';
 import { IntakeStore } from './intakeStore';
 
@@ -16,6 +17,11 @@ export async function restoreCheckInStops(store: Pick<IntakeStore, 'checkInLog'>
   }
 }
 
+/** Puts the open typed-text holds back in force. */
+export async function restoreTypedHolds(store: Pick<IntakeStore, 'openTypedHolds'>): Promise<void> {
+  for (const hold of await store.openTypedHolds()) addHolds(hold.intakeId, [hold.questionId]);
+}
+
 let current: Promise<IntakeStore> | undefined;
 export function openIntakeStore(): Promise<IntakeStore> {
   if (!current) {
@@ -25,6 +31,7 @@ export function openIntakeStore(): Promise<IntakeStore> {
       await store.initialize();
       // before anyone gets the store: the safety session waits for it, so no protected screen opens ahead of a stop
       await restoreCheckInStops(store);
+      await restoreTypedHolds(store);
       return store;
     })().catch((error) => { current = undefined; throw error; });
   }
