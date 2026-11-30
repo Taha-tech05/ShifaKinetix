@@ -204,6 +204,20 @@ model.
 | T18 | `description-ui` | Consent, description screen, fixture adapter, doctor view accepts the new keys | R3, R6 | T16; live use SD-8 | no (formats v4 is a proposal) |
 | T19 | `demo-build` | Demo build profile and flags; full-flow record; release APK (not built; try a short path such as `D:\sk`) | R7 | the rest | no |
 
+**Status 2026-11-30: T1 to T7 are built** on stacked local branches (`taha-plan-update`, then `assistant-intake`, `home-cleanup`,
+`change-request`, `flow-invariants`, `doctor-case-view`, `patient-result-safe`, `chat-view`). **None is Done:** not pushed, not
+merged, not reviewed, not tried on a phone. Local checks on the top of the stack, **not a CI pass:** `npm test` 104 suites, 2690
+tests passed; `test:storage` 103 passed; lint 0 errors, 67 warnings; gate and app-signal parity passed; real-server sync 9 passed.
+No file under `mobile/src/gate/`, `shared/`, `server/` or `scripts/` changed, and the server tests were not run again.
+
+- T2 also removed the "Today's care" card, which said a doctor was reviewing the patient's report.
+- T5: Approve is on only for the server's untouched fixed draft, or a version this phone saved with no warning. The memory of that
+  check is lost when the app closes (then save again). **The server still approves a flagged reply: SD-1.**
+- T6: the screens are fixed. **The same three muscles are still chosen by score**, and the unused `CandidateStrip` component still
+  draws bands (no screen shows it). The server's own patient lists are still in score order: SD-12.
+- T7: the patient's thread with a doctor is still read-only apart from the fixed message (R5; SD-3, SD-11). The AI chat and the
+  doctor screens are still separate screens until T8.
+
 Phone side of early upload (TA-6 b to d) goes with SD-6. Device checks (below) and TA-3 stay Taha's.
 
 #### Zaid: remaining work
@@ -233,6 +247,7 @@ Phone side of early upload (TA-6 b to d) goes with SD-6. Device checks (below) a
 | SD-9 | `chat.py`: record the result held at CLARIFY in the audit log. The doctor list now re-checks on the phone, but the log's last row can still say SAFE | R6 | none | no (`audit.py` unchanged) |
 | SD-10 | A draft suggestion for red-flag cases that never ranks or diagnoses, if an AI one is wanted. Today's draft is fixed text | R6 | team choice | no |
 | SD-11 | Free doctor messages after the first reply, and image or voice (needs a privacy decision) | R5 | SD-3 | no |
+| SD-12 | S3 on the server: the patient report (`musclesThatMayBeInvolved`) and the chat reply that lists muscles keep the score order. Return them by name (from reading the code, not run) | R6 | none | no |
 
 #### Unverified device checks (also for PR descriptions)
 
