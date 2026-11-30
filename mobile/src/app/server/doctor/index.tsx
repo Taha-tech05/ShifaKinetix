@@ -9,6 +9,8 @@ import { loadCases } from '../../../server/cases';
 import type { Cases } from '../../../server/cases';
 import { DoctorRequired, useDoctorApi } from '../../../server/doctorAccess';
 import { useServer } from '../../../server/connection';
+// outside the hook, so a language change does not load the screen's data again
+import { t as translate } from '../../../i18n';
 import { useT } from '../../../store/settings';
 import type { TKey } from '../../../i18n';
 import { Problem, ServerScreen } from '../../../server/ServerScreen';
@@ -43,7 +45,7 @@ export default function DoctorCases() {
     let active = true;
     loadCases(api)
       .then((cases) => { if (active) setState({ cases }); })
-      .catch((e: unknown) => { if (active) setState({ error: e instanceof Error ? e.message : t('serverUi.casesError') }); });
+      .catch((e: unknown) => { if (active) setState({ error: e instanceof Error ? e.message : translate('serverUi.casesError') }); });
     return () => { active = false; };
   }, [api, attempt]);
 

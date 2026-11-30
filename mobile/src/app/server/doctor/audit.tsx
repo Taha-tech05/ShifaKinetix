@@ -4,6 +4,8 @@ import { Card } from '../../../components/Card';
 import type { AuditTrail } from '../../../reports/validation';
 import { DoctorRequired, useDoctorApi } from '../../../server/doctorAccess';
 import { useServer } from '../../../server/connection';
+// outside the hook, so a language change does not load the screen's data again
+import { t as translate } from '../../../i18n';
 import { useT } from '../../../store/settings';
 import { Problem, ServerScreen } from '../../../server/ServerScreen';
 import { useTheme } from '../../../ui/ThemeProvider';
@@ -29,7 +31,7 @@ export default function DoctorAudit() {
     let active = true;
     api.audit(id)
       .then((audit) => { if (active) setState({ audit }); })
-      .catch((e: unknown) => { if (active) setState({ error: e instanceof Error ? e.message : t('serverUi.auditError') }); });
+      .catch((e: unknown) => { if (active) setState({ error: e instanceof Error ? e.message : translate('serverUi.auditError') }); });
     return () => { active = false; };
   }, [api, id]);
 
