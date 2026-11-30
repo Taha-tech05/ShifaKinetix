@@ -11,6 +11,8 @@ import { useSettings } from '../../store/settings';
 import type { ApiClient } from '../../storage/apiClient';
 import type { ChatQuestion, MatchResult } from '../types';
 import { composerAllowed } from './helpers';
+import { screenTyped } from '../../description/screenTyped';
+import { openAssessmentId } from '../../care/phoneAssessment';
 import { confirmWriteIn, proposeWriteIn, rejectWriteIn } from './writeInMatch';
 
 /**
@@ -108,7 +110,7 @@ export const useWriteIn = create<WriteInState>((set, get) => ({
   reset: () => { set({ entries: [], unreachable: null, opened: [] }); live.clear(); },
 }));
 
-interface Live { host: WriteInHost; api: ApiClient; matchId: number; opened: string[] }
+interface Live { host: WriteInHost; api: ApiClient; matchId: number; opened: string[]; held: boolean }
 const live = new Map<number, Live>();
 
 /** Only a yes/no or choice question can be matched. Several-at-once, numeric and movement questions are never sent. */
@@ -141,12 +143,15 @@ function askOpened(id: number): void {
   if (!c || c.opened.length === 0) return;
   const ids = c.opened;
   c.opened = [];
-  const bank = bankFor(gateRegion(c.host.regionId));
-  const next = ids.find((q) => q !== c.host.question.id && bank?.questions.some((b) => b.questionId === q));
+  askQuestions(c.host, ids);
+}
+
+function askQuestions(host: WriteInHost, ids: string[]): void {
+  const bank = bankFor(gateRegion(host.regionId));
   // an id the phone has no question for is not asked here: the safety flow asks every required question anyway
-  const waiting = ids.filter((q) => q !== c.host.question.id && bank?.questions.some((b) => b.questionId === q));
+  const waiting = ids.filter((q) => q !== host.question.id && bank?.questions.some((b) => b.questionId === q));
   useWriteIn.getState().open(waiting); // every one of them, also one the normal path would skip
-  if (next) router.push({ pathname: '/report/danger', params: { review: next } } as never);
+  if (waiting[0]) router.push({ pathname: '/report/danger', params: { review: waiting[0] } } as never);
 }
 
 function done(id: number, notice: TKey | null): void {
@@ -157,7 +162,8 @@ function done(id: number, notice: TKey | null): void {
 
 /** The matcher ran, but no option was confirmed: "unknown". */
 function unmatched(id: number, host: WriteInHost, notice: TKey): void {
-  if (host.stillOpen?.() ?? true) host.recordUnknown();
+  // a question the typed words hold is left open: saving "unknown" by itself would release the hold without a tap
+  if (!live.get(id)?.held && (host.stillOpen?.() ?? true)) host.recordUnknown();
   done(id, notice);
 }
 
@@ -177,26 +183,32 @@ export function submitWriteIn(host: WriteInHost, text: string, legacy: () => voi
 
 export async function startWriteIn(host: WriteInHost, text: string, deps?: WriteInDeps): Promise<void> {
   const id = useWriteIn.getState().add({ questionId: host.question.id, text, question: host.question, status: 'working', match: null, notice: null });
-  if (!matchable(host.question)) return notRun(id, 'care.matchNotForThis');
+  // the phone's own check comes first, before anything is sent, and works with no server
+  const local = screenTyped(await openAssessmentId(), host.regionId, text);
+  /** The matcher could not run: nothing is recorded, and what the phone's check opened is still asked. */
+  const stopped = (notice: TKey) => { notRun(id, notice); askQuestions(host, local.opened); };
+  if (!matchable(host.question)) return stopped('care.matchNotForThis');
   const d = deps ?? await defaultWriteInDeps();
-  if (!d.api) return notRun(id, 'care.matchOffline');
-  if (!d.intakeId) return notRun(id, 'care.matchNoRecord');
+  if (!d.api) return stopped('care.matchOffline');
+  if (!d.intakeId) return stopped('care.matchNoRecord');
   let p;
   try { p = await proposeWriteIn(d.api, d.intakeId, host.regionId, host.question, text, d.lang, d.flags); } catch (e) {
     // only the kind of failure is read: the error is never shown or logged
-    if (!isUnreachable(e)) return notRun(id, 'care.matchFailed');
+    if (!isUnreachable(e)) return stopped('care.matchFailed');
     useWriteIn.getState().setUnreachable(d.api);
-    return notRun(id, 'care.matchUnreachable');
+    return stopped('care.matchUnreachable');
   }
-  if (!p) return notRun(id, 'care.matchFailed');
+  if (!p) return stopped('care.matchFailed');
   useWriteIn.getState().setUnreachable(null);
-  live.set(id, { host, api: d.api, matchId: p.matchId, opened: p.openedQuestionIds });
+  const opened = [...new Set([...p.openedQuestionIds, ...local.opened])];
+  live.set(id, { host, api: d.api, matchId: p.matchId, opened, held: local.opened.includes(host.question.id) });
   if (p.result.redFlagHit) {
     // a danger hit: only the fixed escalation prompt; nothing is answered. A fixed question the server opened is asked next.
     useWriteIn.getState().patch(id, { status: 'escalation', match: p.result });
     askOpened(id);
     return;
   }
+  if (local.opened.some((q) => q !== host.question.id)) askOpened(id); // the phone found what the server did not
   const option = p.result.optionId ? host.question.options.find((o) => o.id === p.result.optionId) : undefined;
   if (!option) return unmatched(id, host, 'care.matchNone');
   useWriteIn.getState().patch(id, { status: 'pending', match: p.result });
