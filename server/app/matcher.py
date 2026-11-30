@@ -135,6 +135,15 @@ def default_llm() -> LLM | None:
 # ---------------------------------------------------------------- the pipeline
 
 
+def could_not_run(result: MatchResult) -> bool:
+    """True when the words were never read for an answer: no model, the model failed, or its reply was unusable (DEC-7).
+
+    False when the phrase detector matched, the instruction screen refused the text, or the model answered "unclear" or with
+    too little confidence. It says nothing about safety: the phrase detector has already run in every case.
+    """
+    return result.reason in ("llm_unavailable", "invalid_output") or result.reason.startswith("llm_error:")
+
+
 def _unknown(reason: str, red_flag: bool = False, hits: list[phrase_detector.Hit] | None = None) -> MatchResult:
     return MatchResult(None, 0.0, False, red_flag, "unknown", reason, hits or [])
 

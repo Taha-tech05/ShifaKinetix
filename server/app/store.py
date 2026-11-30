@@ -309,7 +309,9 @@ class DbAuditLog:
         self._c, self._cause = c, cause
 
     def record(self, thread_id: str, gate: dict[str, Any], answers: list[dict[str, Any]]) -> dict[str, Any]:
-        row = build_row(thread_id, gate, answers)
+        region = intake_region(self._c, thread_id)  # the rule version of the intake's own bank, as run_gate records it
+        bank = bank_for(region)
+        row = build_row(thread_id, gate, answers, bank.content_version if bank else region)
         self._c.execute(insert(db.audit_log).values(
             intake_id=thread_id, cause=self._cause, verdict=row["verdict"],
             fired_rules_json=json.dumps(row["fired_rules"]),

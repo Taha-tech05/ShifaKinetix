@@ -122,6 +122,9 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
         state = {"gate": gate, "pending": {"action": "escalate"}}
 
     gate = store.hold_for_open_hits(state["gate"], store.open_detector_questions(c, intake_id))
+    if answers is not None and gate["verdict"] != state["gate"]["verdict"]:
+        # the agent has already logged its own (SAFE) result; the log must end with the result the server answers with
+        store.DbAuditLog(c, "chat_message_held").record(intake_id, gate, answers)
     if (state.get("pending") or {}).get("action") != "escalate" and gate["verdict"] != "RED_FLAG":
         _open_question(c, intake_id, state, written)
     if (state.get("pending") or {}).get("action") == "escalate":
