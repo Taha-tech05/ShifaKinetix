@@ -79,7 +79,7 @@ export function TraceControls({ onDone, onSkip }: { onDone: () => void; onSkip: 
   const t = useT();
   const { colors } = useTheme();
   const name = useAreaName();
-  const { trace, drawing, dispatch, setDrawing, turnTo } = useTrace();
+  const { trace, drawing, dispatch, setDrawing, turnTo, bodyFailed } = useTrace();
   const [list, setList] = useState(false);
 
   // with a screen reader on, drawing is not usable: start with the list
@@ -88,6 +88,11 @@ export function TraceControls({ onDone, onSkip }: { onDone: () => void; onSkip: 
     void AccessibilityInfo.isScreenReaderEnabled?.().then((on) => { if (live && on) setList(true); }).catch(() => undefined);
     return () => { live = false; };
   }, []);
+
+  // without the 3D body there is nothing to draw on: a half-drawn path cannot go on, so it is cleared for the list
+  useEffect(() => {
+    if (bodyFailed && trace.inputMethod === 'drag' && trace.phase === 'drawing') dispatch({ type: 'clear' });
+  }, [bodyFailed, trace.inputMethod, trace.phase, dispatch]);
 
   const stops = currentStops(trace);
 
@@ -125,7 +130,7 @@ export function TraceControls({ onDone, onSkip }: { onDone: () => void; onSkip: 
     );
   }
 
-  const useList = list || trace.inputMethod === 'list';
+  const useList = list || bodyFailed || trace.inputMethod === 'list';
   return (
     <View style={styles.wrap}>
       <AppText variant="h3" accessibilityRole="header">{t('trace.title')}</AppText>
@@ -149,7 +154,7 @@ export function TraceControls({ onDone, onSkip }: { onDone: () => void; onSkip: 
         </View>
       ) : null}
       <Button label={t('trace.review')} disabled={!canReview(trace)} onPress={() => dispatch({ type: 'review' })} />
-      {trace.inputMethod === null ? <Button variant="outline" label={t(useList ? 'trace.drawInstead' : 'trace.listInstead')} onPress={() => setList(!useList)} /> : null}
+      {trace.inputMethod === null && !bodyFailed ? <Button variant="outline" label={t(useList ? 'trace.drawInstead' : 'trace.listInstead')} onPress={() => setList(!useList)} /> : null}
       <Button variant="outline" label={t('trace.cannot')} onPress={() => dispatch({ type: 'cannot' })} />
       <Button variant="text" label={t('trace.skip')} onPress={onSkip} />
     </View>

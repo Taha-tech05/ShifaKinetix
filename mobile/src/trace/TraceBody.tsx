@@ -16,6 +16,7 @@ export function TraceBody({ layer, frameInset, onStatus }: { layer: BodyLayer; f
   const drawing = useTrace((s) => s.drawing);
   const turn = useTrace((s) => s.turn);
   const dispatch = useTrace((s) => s.dispatch);
+  const setBodyFailed = useTrace((s) => s.setBodyFailed);
   const editing = trace.phase === 'idle' || trace.phase === 'drawing';
   const canDraw = editing && drawing && trace.inputMethod !== 'list';
   const markers = useMemo(() => trace.points.map((p) => ({ x: p.x, y: p.y, z: p.z })), [trace.points]);
@@ -34,7 +35,10 @@ export function TraceBody({ layer, frameInset, onStatus }: { layer: BodyLayer; f
       turn={turn}
       onSelect={ignore}
       onRawPick={ignore}
-      onStatus={onStatus}
+      onStatus={(status) => {
+        setBodyFailed(status === 'plain'); // the plain picker: there is no surface to draw on
+        onStatus(status);
+      }}
       draw={canDraw ? {
         onSample: (hit) => dispatch({ type: 'sample', hit: hit ? { ...hit, layer } : null, sex }),
         onStrokeEnd: () => dispatch({ type: 'strokeEnd' }),

@@ -6,7 +6,8 @@ import { snapPoint } from './snap';
 import type { Candidate, Resolution, Snapped } from './snap';
 
 /** Software limits, to tune. At a limit nothing more is accepted and the patient is told: the end of a path is never silently dropped. */
-export const LIMITS = { points: 64, strokes: 8, stops: 12 } as const;
+// `strokes` counts drawn lines (two or more samples); a tap (one sample) has its own limit, so tapping in order is not cut short.
+export const LIMITS = { points: 64, strokes: 8, taps: 12, stops: 12 } as const;
 /** A new sample at least this far (in screen units) from the last one. */
 export const SAMPLE_GAP = 12;
 
@@ -54,13 +55,18 @@ export interface TraceState {
   stroke: number;
   /** True while a finger is down: the next sample continues this stroke. */
   open: boolean;
+  /** The first stroke of each finger-down gesture. A gesture that leaves the body and comes back has several strokes. */
+  gestures: number[];
+  /** True from a gesture's first sample until it ends, also while the finger is off the body. */
+  active: boolean;
   /** A limit was reached: nothing more is accepted until something is undone. */
   full: boolean;
   /** The patient's answers at review, by the stop's key: an area, or null for "Not sure". */
   choices: Record<string, Candidate | null>;
 }
 
-export const EMPTY: TraceState = { phase: 'idle', inputMethod: null, points: [], picks: [], stroke: 0, open: false, full: false, choices: {} };
+export const EMPTY: TraceState = { phase: 'idle', inputMethod: null, points: [], picks: [], stroke: 0, open: false, gestures: [], active: false,
+  full: false, choices: {} };
 
 export type TraceAction =
   /** One surface hit while drawing. `hit` null: the finger left the body, which breaks the stroke. */
@@ -97,6 +103,23 @@ export function stopsOf(points: readonly TracePoint[]): Stop[] {
       resolution: p.resolution, ...(p.candidates ? { candidates: p.candidates } : {}) });
   }
   return stops;
+}
+
+/** How many strokes are taps and how many are drawn lines. */
+export function strokeKinds(points: readonly TracePoint[]): { taps: number; drawn: number } {
+  const sizes = new Map<number, number>();
+  for (const p of points) sizes.set(p.stroke, (sizes.get(p.stroke) ?? 0) + 1);
+  const taps = [...sizes.values()].filter((n) => n === 1).length;
+  return { taps, drawn: sizes.size - taps };
+}
+
+/** Takes away the newest gesture, every piece of it. */
+function withoutLastGesture(s: TraceState): TraceState {
+  const first = s.gestures[s.gestures.length - 1];
+  if (first === undefined) return s;
+  const points = s.points.filter((p) => p.stroke < first);
+  if (points.length === 0) return EMPTY;
+  return { ...s, points, stroke: points[points.length - 1].stroke, gestures: s.gestures.slice(0, -1), open: false, active: false, full: false };
 }
 
 const pickStops = (picks: readonly Candidate[]): Stop[] => picks.map((a, seq) => (
@@ -139,16 +162,22 @@ export function traceReducer(s: TraceState, a: TraceAction): TraceState {
       const point: TracePoint = { ...snapPoint(a.hit.point, a.hit.meshName, a.sex), seq: s.points.length, stroke,
         x: a.hit.point.x, y: a.hit.point.y, z: a.hit.point.z, meshName: a.hit.meshName, layer: a.hit.layer };
       const points = [...s.points, point];
-      if (points.length > LIMITS.points || stroke > LIMITS.strokes || stopsOf(points).length > LIMITS.stops) return { ...s, full: true, open: false };
-      return { ...s, phase: 'drawing', inputMethod: 'drag', points, stroke, open: true };
+      const kinds = strokeKinds(points);
+      if (points.length > LIMITS.points || kinds.drawn > LIMITS.strokes || kinds.taps > LIMITS.taps || stopsOf(points).length > LIMITS.stops) {
+        // a line that is one too many leaves nothing behind: its first sample would otherwise stay as a tap nobody made
+        if (s.open && kinds.drawn > LIMITS.strokes && s.points.filter((p) => p.stroke === stroke).length === 1) {
+          const kept = s.points.filter((p) => p.stroke !== stroke);
+          return { ...s, points: kept, stroke: stroke - 1, gestures: s.gestures.filter((g) => g !== stroke), full: true, open: false, active: false };
+        }
+        return { ...s, full: true, open: false };
+      }
+      return { ...s, phase: 'drawing', inputMethod: 'drag', points, stroke, open: true,
+        gestures: s.active ? s.gestures : [...s.gestures, stroke], active: true };
     }
     case 'strokeEnd':
-      return s.open ? { ...s, open: false } : s;
-    case 'strokeCancel': { // a second finger: the stroke being drawn is dropped
-      if (!s.open) return s;
-      const points = s.points.filter((p) => p.stroke !== s.stroke);
-      return { ...s, points, stroke: s.stroke - 1, open: false, full: false, phase: points.length ? 'drawing' : 'idle', inputMethod: points.length ? 'drag' : null };
-    }
+      return s.open || s.active ? { ...s, open: false, active: false } : s;
+    case 'strokeCancel': // a second finger: everything this gesture drew is dropped, also the parts before it left the body
+      return s.active ? withoutLastGesture(s) : s;
     case 'pick': {
       if (!editing || s.inputMethod === 'drag') return s;
       if (s.picks.length >= LIMITS.stops) return { ...s, full: true };
@@ -160,8 +189,7 @@ export function traceReducer(s: TraceState, a: TraceAction): TraceState {
         const picks = s.picks.slice(0, -1);
         return picks.length ? { ...s, picks, full: false } : EMPTY;
       }
-      const points = s.points.filter((p) => p.stroke !== s.stroke);
-      return points.length ? { ...s, points, stroke: s.stroke - 1, open: false, full: false } : EMPTY;
+      return withoutLastGesture(s);
     }
     case 'clear':
       return EMPTY;
