@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useT } from '../store/settings';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
@@ -17,14 +18,15 @@ export function useDoctorApi() {
 export function DoctorRequired({ title }: { title: string }) {
   const { colors } = useTheme();
   const status = useServer((s) => s.status);
+  const t = useT();
   return (
     <ServerScreen title={title}>
       <Card>
         <AppText variant="bodyStrong" color={colors.text}>
-          {status === 'connected' ? 'Doctor access required.' : 'Not connected to the server.'}
+          {t(status === 'connected' ? 'serverUi.doctorRequired' : 'serverUi.notConnectedLong')}
         </AppText>
-        <AppText variant="secondary" color={colors.muted}>The server decides who is a doctor. Sign in with a doctor account.</AppText>
-        <Button label="Server connection" onPress={() => router.replace('/server' as never)} />
+        <AppText variant="secondary" color={colors.muted}>{t('serverUi.serverDecides')}</AppText>
+        <Button label={t('serverUi.connectionTitle')} onPress={() => router.replace('/server' as never)} />
       </Card>
     </ServerScreen>
   );
