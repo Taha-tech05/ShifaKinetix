@@ -88,7 +88,7 @@ MUSCLE_ZONES = {
         "tibialis_anterior": ["shin_front", "ankle_front", "inner_ankle"], "extensor_digitorum_longus": ["shin_front", "top_of_foot"],
         "extensor_hallucis_longus": ["shin_front", "top_of_foot"], "tibialis_posterior": ["inner_ankle", "inner_lower_leg"],
         "flexor_digitorum_longus": ["inner_ankle", "inner_lower_leg", "sole_of_foot", "toes_underside"],
-        "flexor_hallucis_longus": ["toes_underside", "inner_lower_leg", "arch_of_foot"],
+        "flexor_hallucis_longus": ["toes_underside", "inner_lower_leg", "arch_of_foot", "sole_of_foot", "inner_ankle"],
         "fibularis_longus": ["outer_ankle", "outer_lower_leg", "outer_foot"], "fibularis_brevis": ["outer_ankle", "outer_lower_leg", "outer_foot"],
         "gastrocnemius": ["calf_back", "achilles"], "soleus": ["calf_back", "achilles"],
     },

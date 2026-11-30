@@ -595,6 +595,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - **(b) not started.** A region moved to the shared block must keep its own wording and source through `universalText` and `universalRuleText`; without that, most regions would lose words from what the patient reads. Needs Zaid AND Saud.
 
 **ZD-5. Pain zones and body areas** (was Z-E and the seven questions in `docs/review/region-subregion-ids-for-zaid.md`). Ankle has no `ankle.spreads`; the shoulder has no "spreads" or "elsewhere" id, so those picks are saved as unknown (a server test requires shoulder ids without a dot). Answer: `knee.ankle_heel` holds no structure; one body area has two ids; the lower back has no left or right; thin zones; zone placement and box sizes; misspelled model names. The shoulder muscle-to-zone section is empty until the doctor fills it. Z6 (zones for the other nine regions) stays **not planned** while DEC-1 is "no".
+- **Status: PARTLY DONE (2026-11-30, branch `feature/A-zd5-zone-maps`, no PR yet). Not Done.** Zaid's choices and five question 5 answers are in `docs/review/zd5-pain-zones.md`; the four map changes are made. Left: `ankle.spreads` (Saud for the id; today "It spreads or travels" is dropped for the ankle and shoulder), hiding the chip for the shoulder (Taha), the rest of question 5, a phone check, Taha's review of the maps.
 
 **ZD-6. Banks.**
 - **Status: PROVISIONAL decisions written (2026-11-30, PR #129 open). Not Done:** Saud has not agreed, and the doctor has not seen it.
