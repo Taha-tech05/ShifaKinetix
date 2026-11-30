@@ -117,16 +117,19 @@ under `docs/review/` and use an adapter. An adapter that has no server behind it
 
 #### Requirements
 
-| ID | Requirement | State on 2026-11-30 (from reading the code) |
-|---|---|---|
-| R1 | Pinpoint, questions, then AI chat or doctor thread; the doctor sees threads | Partial: safe and unclear cases cannot be sent (PT-1) |
-| R2 | "One point" or "multiple muscles"; multiple shows the trace | Missing. The trace exists behind `EXPO_PUBLIC_PAIN_TRACE=1` |
-| R3 | Own words on every red-flag and narrowing question, confirmed by tap | Partial: developer builds, safety questions only. Narrowing is refused by the server |
-| R4 | Questions, report and the "AI chat or doctor?" question in one chat thread | Partial: report, choice, assistant and doctor are separate screens |
-| R5 | One chat interface for patient and doctor; doctor composer has image and voice placeholders | Missing |
-| R6 | Red flag: notes, pinpoint, answers, draft suggestion. Safe: report and differential. Never to the patient | Partial: the draft is fixed text built by code but labelled as AI; safe cases have no thread |
-| R7 | All screens wired, with adapters; demo flags on; banner, draft labels and gate unchanged | Partial |
-| R8 | Doctor list inside the chat thread, then a thread with that doctor | Missing (new) |
+State **with T1 to T9** (pull requests #111 to #120, **open, not merged, not reviewed, not on a phone**). "Built" means code and
+local tests only.
+
+| ID | Requirement | Built (T1 to T9) | What is left |
+|---|---|---|---|
+| R1 | Pinpoint, questions, then AI chat or doctor thread; the doctor sees threads | Partial: the choice is asked under the report | Safe and unclear cases cannot be sent (SD-3); AI chat only on the shoulder (SD-7, T14) |
+| R2 | "One point" or "multiple muscles"; multiple shows the trace | Missing. The trace exists behind `EXPO_PUBLIC_PAIN_TRACE=1` | T10 to T13, T19 |
+| R3 | Own words on every red-flag and narrowing question, confirmed by tap | Partial: developer builds, safety questions only. Narrowing is refused by the server | T14 to T18; SD-2, SD-6, SD-7 |
+| R4 | Questions, report and the "AI chat or doctor?" question in one chat thread | Mostly: report and question are in the thread (T8) | Check-in and `/report/doctor` are separate screens; the picks are not kept (T20) |
+| R5 | One chat interface for patient and doctor; doctor composer has image and voice placeholders | Mostly: one interface, placeholders (T7) | The patient cannot type to the doctor (T21; SD-3, SD-11) |
+| R6 | Red flag: notes, pinpoint, answers, draft suggestion. Safe: report and differential. Never to the patient | Partial: report in the thread, truthful label, phone approval block, unordered patient list (T5, T6) | Notes (T18), trace (T13); SD-1, SD-8, SD-10, SD-12 |
+| R7 | All screens wired, with adapters; demo flags on; banner, draft labels and gate unchanged | Partial: handoff and doctor list use adapters | T17, T18, T19, T22 |
+| R8 | Doctor list inside the chat thread, then a thread with that doctor | Phone side built with a fixture that sends nothing (T9) | SD-3, SD-4, SD-5, ZD-R8, then T22 |
 
 **R8.** After the patient chooses "talk to a doctor", the same chat thread shows a list of demo doctors that are clearly fake,
 with "any available doctor" as the default. The patient picks one and confirms. Only after the server acknowledges does the case
@@ -203,12 +206,17 @@ model.
 | T17 | `red-flag-typing` | Turn typing on for safety questions (S1), no dev flag, with a test for every floor item | R3, R7 | T15, T16, SD-2, SD-6 (early upload), SD-7 per region | possibly, as T16 |
 | T18 | `description-ui` | Consent, description screen, fixture adapter, doctor view accepts the new keys | R3, R6 | T16; live use SD-8 | no (formats v4 is a proposal) |
 | T19 | `demo-build` | Demo build profile and flags; full-flow record; release APK (not built; try a short path such as `D:\sk`) | R7 | the rest | no |
+| T20 | `thread-gaps` | Check-in and connect-to-a-doctor inside the chat interface; keep the thread's choices after leaving. Emergency actions never wait | R4 | none | no |
+| T21 | `patient-composer` | The patient's message box in the doctor thread, same interface | R5 | SD-3, SD-11 | no |
+| T22 | `live-adapters` | Replace the fixtures with the real routes, one PR for each (the phone accepts new keys before the server sends them) | R7, R8 | SD-3 to SD-5, SD-8 | no |
 
-**Status 2026-11-30: T1 to T7 are built** on stacked local branches (`taha-plan-update`, then `assistant-intake`, `home-cleanup`,
-`change-request`, `flow-invariants`, `doctor-case-view`, `patient-result-safe`, `chat-view`). **None is Done:** not pushed, not
-merged, not reviewed, not tried on a phone. Local checks on the top of the stack, **not a CI pass:** `npm test` 104 suites, 2690
-tests passed; `test:storage` 103 passed; lint 0 errors, 67 warnings; gate and app-signal parity passed; real-server sync 9 passed.
-No file under `mobile/src/gate/`, `shared/`, `server/` or `scripts/` changed, and the server tests were not run again.
+**Status 2026-11-30: T1 to T9 are built and open as stacked pull requests into `develop`. Merge in number order.** #111 plan,
+#112 T1, #113 T2, #114 T3, #115 T4, #116 T5, #117 T6, #118 T7, #119 T8, #120 T9. **None is Done:** not merged, not reviewed, not
+tried on a phone. Local checks on the stack up to T9, **not a CI pass:** `npm test` 106 suites, 2706 tests passed; `test:storage`
+103 passed; gate and app-signal parity passed; real-server sync 9 passed. After that run four unused imports were removed; 201
+affected tests, typecheck and lint (0 errors, 67 warnings) passed. No file under `mobile/src/gate/`, `shared/`, `server/` or
+`scripts/` changed, and the server suite was not run again. T8's own branch did not get a full run. CI did not run: GitHub's note
+on a failed job of #111 says the account's payments failed or the spending limit must be raised.
 
 - T2 also removed the "Today's care" card, which said a doctor was reviewing the patient's report.
 - T5: Approve is on only for the server's untouched fixed draft, or a version this phone saved with no warning. The memory of that
@@ -218,9 +226,7 @@ No file under `mobile/src/gate/`, `shared/`, `server/` or `scripts/` changed, an
 - T7: the patient's thread with a doctor is still read-only apart from the fixed message (R5; SD-3, SD-11). The AI chat and the
   doctor screens are still separate screens until T8.
 
-**Status 2026-11-30, T8 and T9: built** on `taha-chat-handoff` and `taha-doctor-list`, stacked on `chat-view`. T1 to T9 are
-being pushed as stacked pull requests into `develop`, to be merged in order. **None is Done:** not merged, not reviewed, not tried
-on a phone.
+**T8 and T9 notes:**
 
 - T8: the report is the bot's messages, and "AI chat or doctor?" is asked under it; the chosen chat opens in the same thread.
   `/report/choice` and `/report/assistant` show that thread. **Still separate screens:** check-in, and `/report/doctor` (from the
