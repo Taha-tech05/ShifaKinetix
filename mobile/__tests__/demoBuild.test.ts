@@ -23,8 +23,8 @@ test('typing on safety questions stays developer only, whatever the demo setting
   expect(config).toContain('export const FREE_TEXT_ON_RED_FLAG = DEV_FLAG;');
 });
 
-test('the local build script takes its settings from the demo profile and clears the others first', () => {
-  const script = readFileSync(join(__dirname, '..', 'scripts', 'build-demo-apk.ps1'), 'utf8');
+test('the Expo Go start script takes its settings from the demo profile and clears the others first', () => {
+  const script = readFileSync(join(__dirname, '..', 'scripts', 'start-demo.ps1'), 'utf8');
   expect(script).toContain('.build.demo');
   expect(script.indexOf('Remove-Item "env:')).toBeLessThan(script.indexOf('$demo.env.PSObject.Properties'));
 });

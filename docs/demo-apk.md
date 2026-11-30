@@ -43,6 +43,8 @@ Two things make plain `http://` to the laptop work in this build, and both are f
 
 Set `EXPO_PUBLIC_AUTO_UPLOAD=off` at build time to switch off the automatic upload at the end of the safety flow.
 
-Set `EXPO_PUBLIC_PAIN_TRACE=1` at build time (or before `npx expo start`) to show the pain trace step after a safe result. It is
-off otherwise. After an Expo SDK upgrade, make the `android` folder again with `npx expo prebuild -p android --no-install`, then
+The pain trace after a safe result is on unless `EXPO_PUBLIC_PAIN_TRACE=0`. The demo settings (`demo` profile in
+`mobile/eas.json`) set it to `0` until every condition in `docs/review/zd-s7-trace-other-regions.md` is met. To run the demo in
+Expo Go with those settings: `.\scripts\start-demo.ps1 -ApiUrl http://<laptop-ip>:8000` from `mobile/`. A local Gradle build
+does not read `eas.json`: set the same variables yourself. After an Expo SDK upgrade, make the `android` folder again with `npx expo prebuild -p android --no-install`, then
 add the cleartext line back; the command also edits `app.json` and `package.json`, which should not be committed.

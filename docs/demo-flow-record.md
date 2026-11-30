@@ -9,16 +9,17 @@
 | Date | Pending |
 | Phone and Android version | Pending |
 | Commit | Pending |
-| APK built with | `mobile/scripts/build-demo-apk.ps1` (profile `demo` in `mobile/eas.json`) |
+| Started with | `mobile/scripts/start-demo.ps1` in Expo Go (profile `demo` in `mobile/eas.json`). No release APK was built (Taha, 2026-11-30) |
 | Server commit and address | Pending |
 
 ## One new assessment from start to end, against the laptop server
 
-Use invented answers only. Do rows F1 to F9 on the shoulder, then F1 to F6 on one other area.
+Use invented answers only. Start with `.\scripts\start-demo.ps1 -ApiUrl http://<laptop-ip>:8000`. Expo Go runs a developer build, so keep
+`EXPO_PUBLIC_DEV_ANIM` unset (the script removes it). Do rows F1 to F9 on the shoulder, then F1 to F6 on one other area.
 
 | # | Step | Expected | Result |
 |---|---|---|---|
-| F1 | Install, open, choose a language, consent, sign in as patient | "Demo only" banner is shown | Pending |
+| F1 | Open in Expo Go, choose a language, consent, sign in as patient | "Demo only" banner is shown | Pending |
 | F2 | Pick a spot, "multiple muscles", confirm | No pain trace is offered later (it is off in this build) | Pending |
 | F3 | Safety questions, all safe | No typing box on any safety question, no Skip, the 3D body is hidden | Pending |
 | F4 | Safe screen, Continue | The description step, with consent first. It says nothing is sent | Pending |
@@ -35,7 +36,7 @@ Use invented answers only. Do rows F1 to F9 on the shoulder, then F1 to F6 on on
 
 ## The pain trace (ZD-S7 condition 6)
 
-Build with `-PainTrace`. The trace stays **off** in the demo build until every row passes and the other five conditions of
+Start with `-PainTrace`. The trace stays **off** in the demo build until every row passes and the other five conditions of
 `docs/review/zd-s7-trace-other-regions.md` are met.
 
 | # | Step | Expected | Result |
