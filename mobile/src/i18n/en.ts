@@ -627,6 +627,13 @@ export const en = {
     unknownArea: 'This phone cannot tell which body area this assessment is about, so it cannot check in here. If you are worried, see a doctor or call 1122.',
     notSaved: 'This check-in result could not be saved on this phone. Do not rely on an older result. See a doctor. In an emergency call 1122.',
   },
+  handoff: {
+    question: 'Would you like to talk to the AI assistant or to a doctor?',
+    ai: 'AI assistant',
+    send: 'Send my assessment to a doctor',
+    sent: 'Sent. A doctor can now see your assessment. Do not wait for a reply if you need help now.',
+    notSent: 'Not sent. Asking a doctor to look at this assessment is not connected yet, so no doctor has been asked to look at it or reply. If you are worried, see a doctor. In an emergency call 1122.',
+  },
   connectDoctor: {
     checkInNotSent: 'Your check-in has not reached the server, so a doctor cannot see it. Go back and send it again. If it feels urgent, call 1122.',
     send: 'Send my answers to the doctor',

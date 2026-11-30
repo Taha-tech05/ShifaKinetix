@@ -174,7 +174,10 @@ describe('fix 2: the non-muscle conclusion only at the end', () => {
     expect(all).toContain('Not a diagnosis');
     expect(all).toContain('Estimate');
     expect(all).not.toMatch(/emergency|1122|urgent|danger|immediately|call /i);
-    expect(all).not.toMatch(/assistant|chat|AI /i);
+    // the conclusion itself says nothing about the assistant; the question that follows the report offers it
+    const question = all.indexOf('Would you like to talk to the AI assistant or to a doctor?');
+    expect(question).toBeGreaterThan(0);
+    expect(all.slice(0, question)).not.toMatch(/assistant|chat|AI /i);
     expect(all).not.toMatch(/%/);
   });
 
@@ -195,7 +198,10 @@ describe('fix 2: the non-muscle conclusion only at the end', () => {
   it('the assistant is on, and its only entry is on the screen after the result, behind the flag', () => {
     expect(appConfig.ASSISTANT_ENABLED).toBe(true);
     expect(ASSISTANT_ENABLED).toBe(true);
-    expect(src('app/report/choice.tsx')).toContain('{ASSISTANT_ENABLED ? <Card');
+    // the one entry is the question under the report, and the flag removes both the choice and a preselected AI chat
+    const handoff = src('handoff/Handoff.tsx');
+    expect(handoff).toContain("(c !== 'ai' || ASSISTANT_ENABLED)");
+    expect(handoff).toContain("(initial !== 'ai' || ASSISTANT_ENABLED)");
     for (const f of ['app/report/result.tsx', 'app/report/movement.tsx', 'components/narrowing/CandidateStrip.tsx']) expect(src(f)).not.toMatch(/<Assistant|assistantButton|ChatButton/i);
   });
 
