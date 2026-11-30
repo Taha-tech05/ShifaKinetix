@@ -633,8 +633,10 @@ export const en = {
     areaNotAvailable: 'Check-in cannot be sent for this body area yet.',
     retry: 'Send again',
     unknownArea: 'This phone cannot tell which body area this assessment is about, so it cannot check in here. If you are worried, see a doctor or call 1122.',
+    notSaved: 'This check-in result could not be saved on this phone. Do not rely on an older result. See a doctor. In an emergency call 1122.',
   },
   connectDoctor: {
+    checkInNotSent: 'Your check-in has not reached the server, so a doctor cannot see it. Go back and send it again. If it feels urgent, call 1122.',
     send: 'Send my answers to the doctor',
     sent: 'Sent. A doctor can now see your answers. Do not wait for a reply if you need help now.',
     notListed: "Your message was saved, but it was not added to the doctor's urgent list. Please see a doctor.",

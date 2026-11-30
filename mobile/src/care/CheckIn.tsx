@@ -7,9 +7,11 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { bankFor, evaluate } from '../gate/evaluate';
 import type { SafetyAnswer } from '../gate/evaluate';
+import { recordCheckInStop } from '../server/checkInStops';
 import { recordServerGate } from '../server/serverStop';
 import { useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
+import type { CheckInRecord } from '../storage/intakeStore';
 import { useTheme } from '../ui/ThemeProvider';
 import { careError, CareError } from './careError';
 import { careErrorKey } from './careText';
@@ -63,19 +65,34 @@ function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; re
   const [sending, setSending] = useState<Sending>({ state: 'idle' });
   const id = useRef<string | null>(null);
   const busy = useRef(false);
+  const [notSaved, setNotSaved] = useState(false);
+
+  /** A retry keeps the id, so the server stores the check-in once. */
+  const checkInId = useCallback(() => (id.current = id.current ?? randomUUID()), []);
+
+  /** Stops this assessment's movement and advice screens at once, then logs it on the phone. Works without the server. */
+  const hold = useCallback((record: Omit<CheckInRecord, 'checkInId'>) => {
+    recordCheckInStop(intakeId, { verdict: record.verdict, level: record.level }); // first, and without waiting for anything
+    void import('../storage/nativeStore')
+      .then(async ({ openIntakeStore }) => (await openIntakeStore()).logCheckInStop(intakeId, { ...record, checkInId: checkInId() }))
+      .catch(() => setNotSaved(true));
+  }, [intakeId, checkInId]);
 
   const send = useCallback(async (status: HowNow, given: SafetyAnswer[]) => {
     if (busy.current) return;
     busy.current = true;
-    id.current = id.current ?? randomUUID(); // a retry keeps the id, so the server stores the check-in once
     setSending({ state: 'sending' });
     try {
-      const reply = await sendCheckIn(api, intakeId, id.current, status, given);
+      const reply = await sendCheckIn(api, intakeId, checkInId(), status, given);
       // a red flag also stops the movement and question screens of this assessment; a check-in never clears an earlier stop
       recordServerGate(intakeId, reply.gate, false);
+      if (reply.gate.verdict !== 'SAFE' || reply.askAgain.length > 0) {
+        hold({ from: 'server', verdict: reply.gate.verdict === 'RED_FLAG' ? 'RED_FLAG' : 'CLARIFY', level: reply.gate.level,
+          firedRules: [], answers: given });
+      }
       setSending({ state: 'sent', reply });
     } catch (e) { setSending({ state: 'failed', error: careError(e) }); } finally { busy.current = false; }
-  }, [api, intakeId]);
+  }, [api, intakeId, checkInId, hold]);
 
   const question = questions[answers.length];
   const done = phoneStop !== null || (how !== null && !question);
@@ -88,9 +105,15 @@ function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; re
     const next = [...answers, answer];
     setAnswers(next);
     setClarifying(false);
-    const urgent = evaluate(next, bankFor(region)).verdict === 'RED_FLAG';
+    const output = evaluate(next, bankFor(region));
+    const urgent = output.verdict === 'RED_FLAG';
     if (urgent) setPhoneStop('urgent');
     else if (value === null) setPhoneStop('unclear'); // unknown on a hard-stop question is never treated as safe
+    // logged and in force before anything is sent
+    if (urgent || value === null) {
+      hold({ from: 'phone', verdict: urgent ? 'RED_FLAG' : 'CLARIFY', level: urgent ? output.level : null,
+        firedRules: output.firedRules, answers: next });
+    }
     if (urgent || value === null || next.length === questions.length) void send(how, next);
   };
 
@@ -131,14 +154,21 @@ function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; re
   ) : sending.state === 'sending' ? <AppText variant="secondary">{t('care.sending')}</AppText>
     : reply?.escalated ? <AppText variant="bodyStrong" accessibilityRole="alert">{t('connectDoctor.sent')}</AppText> : null;
 
+  // the doctor screen is told WHICH assessment was checked, and whether the check-in arrived: it must never report another
+  // assessment, or an unsent check-in, as having reached a doctor
+  const connect = () => router.push({ pathname: '/report/doctor',
+    params: { intake: intakeId, urgent: urgent ? '1' : '0', checkIn: sending.state === 'sent' ? 'sent' : 'unsent' } } as never);
+  const saveProblem = notSaved ? <Card tone="gray"><AppText variant="body" accessibilityRole="alert">{t('checkIn.notSaved')}</AppText></Card> : null;
+
   if (urgent) {
     // the fixed red-flag view: see a doctor, 1122, the doctor. No advice and nothing else.
     return (
       <View style={styles.stack}>
         <AppText variant="h2" color={colors.danger} accessibilityRole="header">{t('urgent.title')}</AppText>
         <Button label={`${t('scene.callHelp')} · ${t('scene.callHelpSub')}`} icon="call-outline" onPress={() => { void Linking.openURL('tel:1122'); }} />
-        <Button variant="outline" label={t('scene.connectDoctor')} onPress={() => router.push('/report/doctor')} />
+        <Button variant="outline" label={t('scene.connectDoctor')} onPress={connect} />
         {delivery}
+        {saveProblem}
       </View>
     );
   }
@@ -148,10 +178,11 @@ function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; re
       {unclear ? <Card tone="gray"><AppText variant="bodyStrong" accessibilityRole="alert">{t('checkIn.unclear')}</AppText></Card> : null}
       {calm ? <Card tone="mint"><AppText variant="body">{t(how === 'worse' || reply!.escalated ? 'checkIn.worseResult' : 'checkIn.noWarning')}</AppText></Card> : null}
       {delivery}
+      {saveProblem}
       {unclear || sending.state === 'failed' ? (
         <Button label={`${t('scene.callHelp')} · ${t('scene.callHelpSub')}`} icon="call-outline" onPress={() => { void Linking.openURL('tel:1122'); }} />
       ) : null}
-      {sending.state === 'sending' ? null : <Button variant="outline" label={t('scene.connectDoctor')} onPress={() => router.push('/report/doctor')} />}
+      {sending.state === 'sending' ? null : <Button variant="outline" label={t('scene.connectDoctor')} onPress={connect} />}
     </View>
   );
 }

@@ -149,3 +149,25 @@ test('a reply that did not escalate is not reported as sent', async () => {
   expect(dump()).toContain('not added to the doctor');
   expect(dump()).not.toContain('A doctor can now see your answers');
 });
+
+test('an unsent check-in: nothing is offered, posted or reported as sent, also for a thread already with the doctor', async () => {
+  const f = jest.fn(async () => json(listedPage('escalated')));
+  await act(async () => { tree = create(<ConnectDoctor api={client(f)} intakeId="demo-1" urgent named unsentCheckIn />); });
+  await flush();
+  expect(buttons('Send my answers to the doctor')).toHaveLength(0);
+  expect(posts(f)).toHaveLength(0);
+  expect(dump()).toContain('check-in has not reached the server');
+  expect(dump()).not.toContain(SENT);
+  expect(dump()).toContain('1122');
+});
+
+test('a named assessment is sent although a different one is open', async () => {
+  mockOpenAssessment.mockResolvedValue('another-open-one');
+  const f = server(() => json(ESCALATED));
+  await act(async () => { tree = create(<ConnectDoctor api={client(f)} intakeId="demo-1" urgent named />); });
+  await flush();
+  await press();
+  expect(posts(f)).toHaveLength(1);
+  expect((posts(f)[0] as unknown as [string])[0]).toContain('/intakes/demo-1/chat');
+  expect(dump()).toContain(SENT);
+});

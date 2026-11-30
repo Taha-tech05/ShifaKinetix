@@ -4,12 +4,16 @@ import { CheckIn } from '../src/care/CheckIn';
 import { checkInQuestions, parseCheckIn } from '../src/care/checkInApi';
 import { bankFor } from '../src/gate/evaluate';
 import { setLanguage, t } from '../src/i18n';
+import * as expoRouter from 'expo-router';
+import { clearCheckInStops, useCheckInStops } from '../src/server/checkInStops';
 import { REGION_KEYS } from '../src/regions/registry';
 import { useServerStops } from '../src/server/serverStop';
 import { ApiClient } from '../src/storage/apiClient';
 import { json } from './fixtures/careExamples';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'check-1' }));
+const mockLog = jest.fn(async (_intakeId: string, _record: Record<string, unknown>) => undefined);
+jest.mock('../src/storage/nativeStore', () => ({ openIntakeStore: async () => ({ logCheckInStop: mockLog }) }));
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 const reply = (verdict: 'SAFE' | 'CLARIFY' | 'RED_FLAG', over: Record<string, unknown> = {}) => ({ status: 'stored', checkInId: 'check-1',
@@ -35,7 +39,7 @@ async function open(region = 'shoulder') {
 }
 const allNo = async () => { for (let i = 0; i < ASKED.length; i++) await press(t('answer.no')); };
 
-beforeEach(() => { setLanguage('en'); f.mockClear(); useServerStops.setState({ stops: {} }); server = () => json(reply('SAFE')); });
+beforeEach(() => { setLanguage('en'); f.mockClear(); mockLog.mockReset().mockResolvedValue(undefined); clearCheckInStops(); useServerStops.setState({ stops: {} }); server = () => json(reply('SAFE')); });
 afterEach(() => { if (tree) act(() => tree.unmount()); });
 
 test('every region asks only its own always-asked hard-stop questions, all of them yes/no or choice', () => {
@@ -138,3 +142,66 @@ test.each([
   [{ ...reply('SAFE'), score: 1 }], [{ ...reply('SAFE'), checkInId: 'other' }], [{ ...reply('SAFE'), gate: { verdict: 'OK', level: null } }],
   [{ ...reply('SAFE'), askAgain: 'chest' }], [null],
 ])('a malformed reply is refused %#', (bad) => expect(() => parseCheckIn(bad, 'check-1')).toThrow());
+
+const stop = () => useCheckInStops.getState().stops['a-1'];
+const logged = () => mockLog.mock.calls.map((c) => c[1]);
+const offline = () => { server = () => { throw new TypeError('Network request failed'); }; };
+
+test('offline, a danger answer stops this assessment at once and is logged on the phone with what fired', async () => {
+  offline();
+  await open();
+  await press(t('answer.yes'));
+  expect(stop()?.verdict).toBe('RED_FLAG');
+  expect(logged()).toHaveLength(1);
+  expect(mockLog.mock.calls[0][0]).toBe('a-1');
+  expect(logged()[0]).toMatchObject({ checkInId: 'check-1', from: 'phone', verdict: 'RED_FLAG',
+    answers: [{ questionId: ASKED[0].questionId, value: true, state: 'answered' }] });
+  expect((logged()[0].firedRules as unknown[]).length).toBeGreaterThan(0);
+});
+
+test('offline, a final Not sure stops this assessment too, and is logged as unknown', async () => {
+  offline();
+  await open();
+  await press(t('answer.notSure'));
+  expect(stop()).toBeUndefined(); // the one follow-up first
+  await press(t('answer.notSure'));
+  expect(stop()?.verdict).toBe('CLARIFY');
+  expect(logged()[0]).toMatchObject({ from: 'phone', verdict: 'CLARIFY', answers: [{ value: null, state: 'unknown' }] });
+});
+
+test.each([
+  ['CLARIFY', reply('CLARIFY'), 'CLARIFY'], ['a question still to be answered', reply('SAFE', { askAgain: ['chest'] }), 'CLARIFY'],
+  ['RED_FLAG', reply('RED_FLAG'), 'RED_FLAG'],
+])('a delivered check-in with server %s stops this assessment', async (_n, body, verdict) => {
+  server = () => json(body);
+  await open();
+  await allNo();
+  expect(stop()?.verdict).toBe(verdict);
+  expect(logged()[0]).toMatchObject({ from: 'server', verdict });
+});
+
+test('a calm check-in stops nothing and logs nothing', async () => {
+  await open();
+  await allNo();
+  expect(stop()).toBeUndefined();
+  expect(mockLog).not.toHaveBeenCalled();
+});
+
+test('if the result cannot be saved the stop still holds, and the patient is told', async () => {
+  mockLog.mockRejectedValue(new Error('disk'));
+  offline();
+  await open();
+  await press(t('answer.yes'));
+  expect(stop()?.verdict).toBe('RED_FLAG');
+  expect(dump()).toContain(t('checkIn.notSaved'));
+});
+
+test.each([['unsent', true], ['sent', false]] as const)('Connect to a doctor names the checked assessment (%s)', async (delivery, isOffline) => {
+  const push = jest.spyOn(expoRouter.router, 'push');
+  if (isOffline) offline(); else server = () => json(reply('RED_FLAG'));
+  await open();
+  await press(t('answer.yes'));
+  await press(t('scene.connectDoctor'));
+  expect(push).toHaveBeenCalledWith({ pathname: '/report/doctor', params: { intake: 'a-1', urgent: '1', checkIn: delivery } });
+  push.mockRestore();
+});

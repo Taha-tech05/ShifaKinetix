@@ -635,8 +635,10 @@ export const roman: Translations = {
     areaNotAvailable: 'Jism ke is hisse ke liye abhi haal nahin bheja ja sakta.',
     retry: 'Dobara bhejein',
     unknownArea: 'Ye phone nahin bata sakta ke ye jaaiza jism ke kis hisse ka hai, is liye yahan haal nahin liya ja sakta. Fikar ho to doctor se milein ya 1122 par call karein.',
+    notSaved: 'Haal ka ye nateeja is phone par mehfooz nahin ho saka. Purane nateeje par bharosa na karein. Doctor se milein. Emergency mein 1122 par call karein.',
   },
   connectDoctor: {
+    checkInNotSent: 'Aap ka bataya hua haal server tak nahin pohancha, is liye doctor isay nahin dekh sakta. Wapas ja kar dobara bhejein. Fori lage to 1122 par call karein.',
     send: 'Mere jawabat doctor ko bhejein',
     sent: 'Bhej diya gaya. Ab doctor aap ke jawabat dekh sakta hai. Agar aap ko abhi madad chahiye to jawab ka intezar na karein.',
     notListed: 'Aap ka paighaam mehfooz ho gaya, lekin doctor ki fori fehrist mein shamil nahi hua. Baraye meherbani doctor se milein.',

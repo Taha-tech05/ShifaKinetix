@@ -10,6 +10,8 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'connectDoctor.notListed',
   'connectDoctor.areaNotAvailable',
   'connectDoctor.notUploaded',
+  'connectDoctor.checkInNotSent',
+  'checkIn.notSaved',
   // pain trace (machine-written ur and roman, awaiting native review)
   'trace.title',
   'trace.draft',
