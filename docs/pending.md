@@ -118,7 +118,7 @@ under `docs/review/` and use an adapter. An adapter that has no server behind it
 #### Requirements
 
 State **with T1 to T16 and T18 to T20** (T1 to T9 merged by #111 to #120; T10 to T16 and T20 merged by #121 to #128; T18 and
-T19 open as #132 and the pull request after it, **not merged**). "Built"
+T19 open as #132 and #133, **not merged**). "Built"
 means code and local tests only: **nothing is reviewed or tried on a phone.**
 
 | ID | Requirement | Built | What is left |
@@ -129,7 +129,7 @@ means code and local tests only: **nothing is reviewed or tried on a phone.**
 | R4 | Questions, report and the "AI chat or doctor?" question in one chat thread | Built: report and question in the thread, choices kept; check-in and connect-to-a-doctor use the chat look (T8, T20) | They are still separate routes |
 | R5 | One chat interface for patient and doctor; doctor composer has image and voice placeholders | Mostly: one interface, placeholders (T7) | The patient cannot type to the doctor (T21; SD-3, SD-11) |
 | R6 | Red flag: notes, pinpoint, answers, draft suggestion. Safe: report and differential. Never to the patient | Partial (T5, T6; the doctor view accepts a description, T18) | The description and the trace are never sent (SD-8); SD-1, SD-10, SD-12 |
-| R7 | All screens wired, with adapters; demo flags on; banner, draft labels and gate unchanged | Partial: demo settings and the Expo Go start script (T19, open pull request) | T17, T22; the full-flow record is all Pending |
+| R7 | All screens wired, with adapters; demo flags on; banner, draft labels and gate unchanged | Partial: demo settings and the Expo Go start script (T19, #133, open) | T17, T22; the full-flow record is all Pending |
 | R8 | Doctor list inside the chat thread, then a thread with that doctor | Phone side built with a fixture that sends nothing (T9) | SD-3, SD-4, SD-5, ZD-R8, then T22 |
 
 **R8.** After the patient chooses "talk to a doctor", the same chat thread shows a list of demo doctors that are clearly fake,
@@ -295,7 +295,7 @@ is sent. The doctor view accepts the proposed `description` and `lateHits` keys 
 saving the text across a restart. Urdu and Roman Urdu are machine-written. One test file gained the new step before its old
 route checks.
 
-**T19 (`feature/taha-demo-build`, pull request stacked on #132, not reviewed):** a `demo` profile in `mobile/eas.json`
+**T19 (`feature/taha-demo-build`, open as #133, stacked on #132, not reviewed):** a `demo` profile in `mobile/eas.json`
 (`EXPO_PUBLIC_PAIN_TRACE=0`, description and chat UI on, local http allowed), `mobile/scripts/start-demo.ps1` to start Expo Go
 with those settings and no developer switch, and `docs/demo-flow-record.md` (**every row Pending**). **No release APK, on Taha's
 instruction (2026-11-30): Taha tests in Expo Go.** An 85 MB copy at `D:\sk`, made for the dropped APK build, is still there and
