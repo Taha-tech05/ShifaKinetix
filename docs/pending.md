@@ -363,15 +363,15 @@ reads it.
 - **SD-8:** the phone accepts only `description` and `lateHits` (#132). Trace keys would make it **refuse the whole doctor
   report**, so the server must not send them before the phone accepts them.
 
-**Taha's tasks built on 2026-12-01, on local branches stacked on #133 in this order, not pushed, not reviewed, not tried on
+**Taha's tasks built on 2026-12-01, open as #135 to #138, stacked on #133 in this order, not merged, not reviewed, not tried on
 a phone:**
 
 | Branch | Task | What |
 |---|---|---|
-| `feature/taha-doctor-list-wording` | TH-4 | The list says choosing does not limit who sees the answers; new sent and failed words. Zaid's approved English from #129 (unmerged) |
-| `feature/taha-shoulder-zone-ids` | TH-3 | The shoulder sends `spreads` and `elsewhere` without a prefix. Both stay dropped until the shared list has the ids (#131). The ankle needs no phone change once `ankle.spreads` is listed |
-| `feature/taha-review-fixes` | review findings | My Care retry; same-day entries show the time; the doctor list asks 4 safety checks at a time (software policy) and no longer says the missing cases are older; the moving leg picture has a screen-reader name. The trace line finding was already fixed by T11, with tests |
-| `feature/taha-demo-polish` | demo | Home search bar removed (it did nothing); booking says it is not in the demo; the server connection, access, case list, report header and audit screens are translated (machine-written, not native-reviewed). Developer-only patient server screens, case names and server error texts stay English. The Exercises tab is unchanged |
+| #135 `feature/taha-doctor-list-wording` | TH-4 | The list says choosing does not limit who sees the answers; new sent and failed words. Zaid's approved English from #129 (unmerged) |
+| #136 `feature/taha-shoulder-zone-ids` | TH-3 | The shoulder sends `spreads` and `elsewhere` without a prefix. Both stay dropped until the shared list has the ids (#131). The ankle needs no phone change once `ankle.spreads` is listed |
+| #137 `feature/taha-review-fixes` | review findings | My Care retry; same-day entries show the time; the doctor list asks 4 safety checks at a time (software policy) and no longer says the missing cases are older; the moving leg picture has a screen-reader name. The trace line finding was already fixed by T11, with tests |
+| #138 `feature/taha-demo-polish` | demo | Home search bar removed (it did nothing); booking says it is not in the demo; the server connection, access, case list, report header and audit screens are translated (machine-written, not native-reviewed). Developer-only patient server screens, case names and server error texts stay English. The Exercises tab is unchanged |
 
 Local checks on `feature/taha-demo-polish`, **not a CI pass:** `npm test` 118 suites, 2867 passed; storage 107; typecheck;
 gate and app-signal parity; real-server sync 9; lint 0 errors (69 warnings, then 67 after the last fix, with typecheck and the
