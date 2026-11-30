@@ -24,6 +24,16 @@ const list = (items: string[]) => items.join(', ');
 export function DoctorReportScreen({ access }: { access: DoctorReportAccess }) {
   const styles = useSafetyStyles();
   const t = useT();
+  return <Page>
+    <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.title')}</Text>
+    <DoctorReportContent access={access} />
+  </Page>;
+}
+
+/** The report without its page and title, so the doctor's conversation can show it in place. */
+export function DoctorReportContent({ access }: { access: DoctorReportAccess }) {
+  const styles = useSafetyStyles();
+  const t = useT();
   const { colors } = useTheme();
   const extra = useMemo(() => makeStyles(colors), [colors]);
   const [loaded, setLoaded] = useState<{ access: DoctorReportAccess; report: DoctorReport } | null>(null);
@@ -39,12 +49,11 @@ export function DoctorReportScreen({ access }: { access: DoctorReportAccess }) {
   const report = access.role === 'doctor' && loaded?.access === access ? loaded.report : null;
   const error = access.role !== 'doctor' || failed === access;
 
-  return <Page>
-    <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.title')}</Text>
+  return <>
     {error ? <Text accessibilityRole="alert" style={styles.error}>{t('doctorReport.error')}</Text> : null}
     {!report && !error ? <Text accessibilityLabel={t('doctorReport.loading')} style={styles.body}>{t('doctorReport.loading')}</Text> : null}
     {report ? <ReportBody report={report} t={t} styles={styles} extra={extra} /> : null}
-  </Page>;
+  </>;
 }
 
 function ReportBody({ report, t, styles, extra }: {

@@ -1,14 +1,17 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { t } from '../i18n';
 import type { TKey } from '../i18n';
+import { DoctorReportContent } from '../reports/DoctorReportScreen';
+import type { DoctorReportAccess } from '../reports/doctorReport';
 import { Problem } from '../server/ServerScreen';
 import type { ApiClient } from '../storage/apiClient';
 import { MIN_TAP, spacing } from '../theme';
 import { useTheme } from '../ui/ThemeProvider';
+import { approvalState, isFixedDraft, recordDraftCheck } from './draftChecks';
 import { threadsApi } from './threadsApi';
 import type { Draft, ThreadDetailData, ThreadMessage, ThreadStatus } from './threadsApi';
 
@@ -43,6 +46,24 @@ function DraftView({ draft }: { draft: Draft }) {
       <AppText color={colors.text}>{draft.replyText}</AppText>
     </View>
   );
+}
+
+/** The assessment's own doctor report, requested only when the doctor opens it (each view is recorded by the server). */
+function CaseReport({ api, id }: { api: ApiClient; id: string }) {
+  const [open, setOpen] = useState(false);
+  const access = useMemo<DoctorReportAccess>(() => ({ role: 'doctor', load: () => api.doctorReport(id) }), [api, id]);
+  return (
+    <View style={{ gap: spacing.sm }}>
+      <Button variant="outline" icon="document-text-outline" label={t(open ? 'doctorThreads.hideReport' : 'doctorThreads.showReport')} onPress={() => setOpen((o) => !o)} />
+      {open ? <DoctorReportContent access={access} /> : null}
+    </View>
+  );
+}
+
+/** What the draft is, said truthfully: the server builds it by code from fixed text; anything else is labelled as AI. */
+function draftSourceKey(draft: Draft | null): TKey {
+  if (draft && draft.soap.generatedBy === 'code') return isFixedDraft(draft) ? 'doctorThreads.fixedLabel' : 'doctorThreads.editedLabel';
+  return 'doctorThreads.aiLabel';
 }
 
 /** One conversation for the doctor: history, why it escalated, drafts, generate / edit / approve. Receives a connection the SERVER confirmed as a doctor. */
@@ -91,9 +112,10 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
   const save = () => draft && act(async () => {
     const soap = { ...draft.soap, objective: lines(objective), plan: lines(plan), assessment: { ...draft.soap.assessment, ...(note.trim() || draft.soap.assessment.note !== undefined ? { note: note.trim() } : {}) } };
     const res = await threadsApi.saveEdit(api, id, { baseVersion: draft.version, soap, replyText: reply });
+    recordDraftCheck(id, res.draft.version, res.warnings);
     setWarnings(res.warnings); setEditing(false); setNotice(t('doctorThreads.saved'));
   });
-  const approve = () => draft && act(async () => {
+  const approve = () => draft && canApprove && act(async () => {
     await threadsApi.approve(api, id, draft.version);
     setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
   });
@@ -109,7 +131,9 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
   const { thread } = data;
   const name = thread.patientName?.trim() || t('doctorThreads.patientFallback', { id: thread.patientId });
   const escalated = thread.status === 'escalated';
-  const canApprove = !!draft && draft.status !== 'approved' && !editing && escalated;
+  const approvable = !!draft && draft.status !== 'approved' && !editing && escalated;
+  const check = draft ? approvalState(id, draft) : 'unchecked';
+  const canApprove = approvable && check === 'ok';
 
   return (
     <View style={styles.col}>
@@ -138,6 +162,8 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
         ) : <AppText color={colors.muted}>{t('doctorThreads.notEscalated')}</AppText>}
       </Card>
 
+      <CaseReport api={api} id={id} />
+
       <Card>
         <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.history')}</AppText>
         {data.messages.map((m) => (
@@ -157,7 +183,7 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
 
       <Card>
         <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.draftTitle')}</AppText>
-        <AppText variant="secondary" color={colors.ai}>{t('doctorThreads.aiLabel')}</AppText>
+        <AppText variant="secondary" color={colors.ai}>{t(draftSourceKey(draft))}</AppText>
         <AppText variant="secondary" color={colors.muted}>{t('doctorThreads.reviewLabel')}</AppText>
         {draft && !editing ? <DraftView draft={draft} /> : null}
         {!draft ? <AppText color={colors.muted}>{t('doctorThreads.noDraft')}</AppText> : null}
@@ -171,7 +197,7 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
             <Button variant="outline" label={t('doctorThreads.cancel')} onPress={() => setEditing(false)} />
           </View>
         ) : null}
-        {confirming && draft ? (
+        {confirming && draft && canApprove ? (
           <View accessibilityRole="alert" style={[styles.warn, { borderColor: colors.accent, backgroundColor: colors.accentTint }]}>
             <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.confirmTitle')}</AppText>
             <AppText color={colors.muted}>{t('doctorThreads.confirmBody')}</AppText>
@@ -184,7 +210,10 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
           <View style={{ gap: spacing.sm }}>
             {escalated ? <Button label={t('doctorThreads.generate')} disabled={busy} onPress={() => void generate()} /> : null}
             {draft && thread.status !== 'doctor_replied' ? <Button variant="outline" label={t('doctorThreads.edit')} disabled={busy} onPress={startEdit} /> : null}
-            {canApprove ? <Button variant="outline" label={t('doctorThreads.approve')} disabled={busy} onPress={() => setConfirming(true)} /> : null}
+            {approvable ? <Button variant="outline" label={t('doctorThreads.approve')} disabled={busy || !canApprove} onPress={() => setConfirming(true)} /> : null}
+            {approvable && !canApprove ? (
+              <AppText accessibilityRole="alert" color={colors.caution}>{t(check === 'flagged' ? 'doctorThreads.approveFlagged' : 'doctorThreads.approveUnchecked')}</AppText>
+            ) : null}
           </View>
         ) : null}
       </Card>
