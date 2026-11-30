@@ -92,6 +92,8 @@
      "mylohyoid_muscle_right",
      "omohyoid_muscle_left",
      "omohyoid_muscle_right",
+     "platysma_left",
+     "platysma_right",
      "sternocleidomastoid_muscle_left",
      "sternocleidomastoid_muscle_right",
      "sternohyoid_muscle_left",
@@ -112,10 +114,13 @@
      "c6",
      "c7",
      "cervical_vertebra_labels",
+     "descending_part_of_trapezius_muscle_left",
+     "descending_part_of_trapezius_muscle_right",
      "levator_scapulae_left",
      "levator_scapulae_right",
      "longissimus_capitis_left",
      "longissimus_capitis_right",
+     "nuchal_ligament",
      "splenius_capitis_muscle_left",
      "splenius_capitis_muscle_right",
      "splenius_colli_muscle_left",
@@ -124,6 +129,7 @@
     "left": [
      "levator_scapulae_left",
      "longissimus_capitis_left",
+     "platysma_left",
      "scalene_anterior_muscle_left",
      "scalenus_medius_and_posterior_left",
      "scalenus_posterior_left",
@@ -134,6 +140,7 @@
     "right": [
      "levator_scapulae_right",
      "longissimus_capitis_right",
+     "platysma_right",
      "scalene_anterior_muscle_right",
      "scalenus_medius_and_posterior_right",
      "scalenus_posterior_right",
@@ -141,7 +148,10 @@
      "splenius_colli_muscle_right",
      "sternocleidomastoid_muscle_right"
     ],
-    "top": [],
+    "top": [
+     "descending_part_of_trapezius_muscle_left",
+     "descending_part_of_trapezius_muscle_right"
+    ],
     "bottom": []
    },
    "review": "draft, awaiting clinician review",
@@ -272,6 +282,44 @@
     "Cervical_vertebra_Labels_Cone046_2"
    ],
    "source": "name rule cervical-vertebrae: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "descending_part_of_trapezius_muscle_left": {
+   "label": "Descending Part Of Trapezius Muscle (Left)",
+   "name": "Descending Part Of Trapezius Muscle",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "top"
+   ],
+   "rules": [
+    "upper-trapezius"
+   ],
+   "meshNames": [
+    "Descending_part_of_trapezius_musclel_Generated_Mesh_From_X3D982_1",
+    "Descending_part_of_trapezius_musclel_Generated_Mesh_From_X3D982_2"
+   ],
+   "source": "name rule upper-trapezius: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "descending_part_of_trapezius_muscle_right": {
+   "label": "Descending Part Of Trapezius Muscle (Right)",
+   "name": "Descending Part Of Trapezius Muscle",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "back",
+    "top"
+   ],
+   "rules": [
+    "upper-trapezius"
+   ],
+   "meshNames": [
+    "Descending_part_of_trapezius_muscler_Generated_Mesh_From_X3D982_1",
+    "Descending_part_of_trapezius_muscler_Generated_Mesh_From_X3D982_2"
+   ],
+   "source": "name rule upper-trapezius: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "geniohyoid_muscle_left": {
@@ -501,6 +549,23 @@
    "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
+  "nuchal_ligament": {
+   "label": "Nuchal Ligament",
+   "name": "Nuchal Ligament",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "back"
+   ],
+   "rules": [
+    "nuchal-ligament"
+   ],
+   "meshNames": [
+    "Nuchal_ligament_Plane302"
+   ],
+   "source": "name rule nuchal-ligament: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
   "omohyoid_muscle_left": {
    "label": "Omohyoid Muscle (Left)",
    "name": "Omohyoid Muscle",
@@ -533,6 +598,44 @@
     "Omohyoid_muscler_Generated_Mesh_From_X3D319"
    ],
    "source": "name rule prevertebral: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "platysma_left": {
+   "label": "Platysma (Left)",
+   "name": "Platysma",
+   "side": "left",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "left"
+   ],
+   "rules": [
+    "platysma"
+   ],
+   "meshNames": [
+    "Platysmal_Generated_Mesh_From_X3D292_1",
+    "Platysmal_Generated_Mesh_From_X3D292_2"
+   ],
+   "source": "name rule platysma: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "platysma_right": {
+   "label": "Platysma (Right)",
+   "name": "Platysma",
+   "side": "right",
+   "kind": "muscle",
+   "subRegions": [
+    "front",
+    "right"
+   ],
+   "rules": [
+    "platysma"
+   ],
+   "meshNames": [
+    "Platysmar_Generated_Mesh_From_X3D292_1",
+    "Platysmar_Generated_Mesh_From_X3D292_2"
+   ],
+   "source": "name rule platysma: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "scalene_anterior_muscle_left": {

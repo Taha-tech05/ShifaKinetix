@@ -6,6 +6,7 @@ import type { ChatLang } from '../../care/chatApi';
 import { bankFor } from '../../gate/evaluate';
 import { gateRegion } from '../../gate/region';
 import { useServer } from '../../server/connection';
+import { useSession } from '../../store/session';
 import { useSettings } from '../../store/settings';
 import type { ApiClient } from '../../storage/apiClient';
 import type { ChatQuestion, MatchResult } from '../types';
@@ -75,6 +76,15 @@ interface WriteInState {
   entries: WriteInEntry[];
   /** The connection whose server could not be reached: typed answers stay off for it until the server answers again. */
   unreachable: ApiClient | null;
+  /**
+   * Fixed questions a typed message opened that the patient has not answered since. The server holds its result until each is
+   * answered, so the safety screen asks every one of them before it moves on (gate/SafetyQuestionnaire.tsx). In memory only.
+   */
+  opened: string[];
+  open: (ids: string[]) => void;
+  /** The patient answered this question: it is no longer waiting. */
+  asked: (id: string) => void;
+  clearOpened: () => void;
   setUnreachable: (api: ApiClient | null) => void;
   add: (e: Omit<WriteInEntry, 'id'>) => number;
   patch: (id: number, p: Partial<WriteInEntry>) => void;
@@ -84,6 +94,10 @@ interface WriteInState {
 export const useWriteIn = create<WriteInState>((set, get) => ({
   entries: [],
   unreachable: null,
+  opened: [],
+  open: (ids) => set((s) => ({ opened: [...s.opened, ...ids.filter((id) => !s.opened.includes(id))] })),
+  asked: (id) => set((s) => (s.opened.includes(id) ? { opened: s.opened.filter((x) => x !== id) } : s)),
+  clearOpened: () => set({ opened: [] }),
   setUnreachable: (unreachable) => set({ unreachable }),
   add: (e) => {
     const id = get().entries.length + 1;
@@ -91,7 +105,7 @@ export const useWriteIn = create<WriteInState>((set, get) => ({
     return id;
   },
   patch: (id, p) => set((s) => ({ entries: s.entries.map((e) => (e.id === id ? { ...e, ...p } : e)) })),
-  reset: () => { set({ entries: [], unreachable: null }); live.clear(); },
+  reset: () => { set({ entries: [], unreachable: null, opened: [] }); live.clear(); },
 }));
 
 interface Live { host: WriteInHost; api: ApiClient; matchId: number; opened: string[] }
@@ -116,7 +130,12 @@ export async function defaultWriteInDeps(): Promise<WriteInDeps> {
   return { api, intakeId, lang: (useSettings.getState().language ?? 'en') as ChatLang };
 }
 
-/** Ask the fixed question(s) the server opened, as a normal question (the existing review route). Nothing is answered. */
+// another spot is another assessment: nothing opened for the old one waits for it
+useSession.subscribe((next, previous) => {
+  if (next.selection !== previous.selection) useWriteIn.getState().clearOpened();
+});
+
+/** Ask the fixed question(s) the server opened, as normal questions (the existing review route). Nothing is answered. */
 function askOpened(id: number): void {
   const c = live.get(id);
   if (!c || c.opened.length === 0) return;
@@ -125,6 +144,8 @@ function askOpened(id: number): void {
   const bank = bankFor(gateRegion(c.host.regionId));
   const next = ids.find((q) => q !== c.host.question.id && bank?.questions.some((b) => b.questionId === q));
   // an id the phone has no question for is not asked here: the safety flow asks every required question anyway
+  const waiting = ids.filter((q) => q !== c.host.question.id && bank?.questions.some((b) => b.questionId === q));
+  useWriteIn.getState().open(waiting); // every one of them, also one the normal path would skip
   if (next) router.push({ pathname: '/report/danger', params: { review: next } } as never);
 }
 

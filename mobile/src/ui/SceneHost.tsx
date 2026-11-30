@@ -33,6 +33,10 @@ import { useChrome } from '../store/chrome';
 import { useSession } from '../store/session';
 import { useT } from '../store/settings';
 import { Callout } from './Callout';
+import { LegStage } from '../components/movement/LegStage';
+import { LEG_MOVEMENTS } from '../movement/legPose';
+import type { StageProps } from './scene';
+import { TraceBody } from '../trace/TraceBody';
 import { PairView, useChatPairs } from './ChatHistory';
 import type { Pair } from './ChatHistory';
 import { BotBubble, TypingDots, UserBubble, useTypingDelay } from './chat';
@@ -51,7 +55,9 @@ import { MIN_TOUCH, font, studio } from './theme';
 /** Routes that accept taps on the body. */
 const TAPPABLE = new Set(['body', 'confirm']);
 /** Routes that show the 3D body: the area tap, the narrowing and movement steps, the result. Not the intro or the male/female choice: the body is drawn once the model is chosen. */
-const BODY_ROUTES = new Set(['fork', 'body', 'confirm', 'movement', 'result']);
+const BODY_ROUTES = new Set(['fork', 'body', 'confirm', 'trace', 'movement', 'result']);
+/** The routes that ask the fixed safety questions. */
+const SAFETY_ROUTES = new Set(['danger', 'reask']);
 /** Routes that use the movement stage (the rigged body with highlights); the others use the picking body. */
 const MOVEMENT_STAGE_ROUTES = new Set(['movement', 'result']);
 /** Height of the one row of floating controls at the top (back, Muscle/Bone, SOS). The expanded sheet stops just below it. */
@@ -77,7 +83,7 @@ type Row = { key: string; pair: Pair } | { key: string; free: { text: string } }
  * and a new question is APPENDED (after the typing dots): nothing above it is rebuilt. Near the bottom the list follows the new
  * question; if the patient has scrolled up it stays exactly where it is and a small "Current question" pill offers the way down.
  */
-function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurrentHeight, chatUi, compact }: { afterConfirm: boolean; reduceMotion: boolean; bottomPad: number; onScrollUser: () => void; onCurrentHeight: (h: number) => void; chatUi: boolean; compact: boolean }) {
+function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollUser, onCurrentHeight, chatUi, compact }: { afterConfirm: boolean; safetyStep: boolean; reduceMotion: boolean; bottomPad: number; onScrollUser: () => void; onCurrentHeight: (h: number) => void; chatUi: boolean; compact: boolean }) {
   const { colors } = useTheme();
   const t = useT();
   const sheet = useScene((s) => s.sheet);
@@ -111,6 +117,16 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
   // compact: only the current question and its options, with the earlier answers behind a handle
   const rows = useMemo(() => (chatUi ? selectRows(allRows, compact, earlierOpen) : allRows), [allRows, chatUi, compact, earlierOpen]);
 
+
+  // Change on an earlier safety answer (DEC-7 step 2): only while the safety questions are being asked, never on the urgent or
+  // unclear screens. It opens the safety screen's own review of that question: the same fixed question, no Skip, the same save, and
+  // the gate runs again.
+  const changeFor = (pair: Pair) => {
+    const id = pair.safetyId;
+    if (!safetyStep || mode !== 'questions' || !id) return undefined;
+    // replace, not push: a second safety screen on top would leave the old one underneath, showing an out-of-date question
+    return () => router.replace({ pathname: '/report/danger', params: { review: id } } as never);
+  };
 
   const list = useRef<FlatList<Row>>(null);
   const viewH = useRef(0);
@@ -191,7 +207,7 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
         keyExtractor={(r) => r.key}
         renderItem={({ item }) =>
           'pair' in item ? (
-            <PairView pair={item.pair} />
+            <PairView pair={item.pair} onChange={changeFor(item.pair)} />
           ) : 'wi' in item ? (
             <WriteInRow entry={item.wi} />
           ) : 'free' in item ? (
@@ -267,6 +283,28 @@ function ChatList({ afterConfirm, reduceMotion, bottomPad, onScrollUser, onCurre
       ) : null}
     </View>
   );
+}
+
+function StaticMovementStage({ still, side, layer, frameInset, reduceMotion, onStatus }: {
+  still: NonNullable<StageProps['still']>; side: 'right' | 'left'; layer: BodyLayer; frameInset: number; reduceMotion: boolean;
+  onStatus: (s: 'loading' | 'ready' | 'plain') => void;
+}) {
+  const picture = (
+    <BodyViewer
+      bare
+      readOnly
+      layer={layer}
+      frameInset={frameInset}
+      highlightedIds={[]}
+      onSelect={() => undefined}
+      focus={still.focus}
+      tintNames={still.tintNames}
+      onStatus={onStatus}
+    />
+  );
+  if (!LEG_MOVEMENTS[still.id]) return picture;
+  return <LegStage key={still.id} movementId={still.id} side={side} layer={layer} tintNames={still.tintNames} frameInset={frameInset}
+    reduceMotion={reduceMotion} fallback={picture} />;
 }
 
 /** The progress line grows to its new length instead of jumping. */
@@ -482,18 +520,9 @@ export function SceneHost({ leaf }: { leaf: string }) {
                 onStatus={setStatus}
               />
             ) : movementStage && stage?.still ? (
-              // a static movement (knee, ankle, lower back): the body is still, framed on the region, with the structures that may hurt tinted
-              <BodyViewer
-                bare
-                readOnly
-                layer={layer}
-                frameInset={stageBottom}
-                highlightedIds={[]}
-                onSelect={() => undefined}
-                focus={stage.still.focus}
-                tintNames={stage.still.tintNames}
-                onStatus={setStatus}
-              />
+              // knee, ankle and lower back: the movement moves on the body where there is a picture for it (movement/legPose.ts); the
+              // still body, framed on the region with the structures that may hurt tinted, is shown otherwise and while it loads
+              <StaticMovementStage still={stage.still} side={stage.side} layer={layer} frameInset={stageBottom} reduceMotion={reduceMotion} onStatus={setStatus} />
             ) : movementStage && stage?.movement ? (
               <MovementStage
                 ref={stageRef}
@@ -513,6 +542,8 @@ export function SceneHost({ leaf }: { leaf: string }) {
                 onLayerChange={setLayer}
                 style={styles.fill}
               />
+            ) : leaf === 'trace' ? (
+              <TraceBody layer={layer} frameInset={stageBottom} onStatus={setStatus} />
             ) : (
               <BodyViewer
                 bare
@@ -635,7 +666,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
           {chatUi ? (
             <View style={styles.fill}>
               <View style={styles.fill}>
-                <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} reduceMotion={reduceMotion} bottomPad={showComposer ? 8 : Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} chatUi compact={compact} />
+                <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} safetyStep={SAFETY_ROUTES.has(leaf)} reduceMotion={reduceMotion} bottomPad={showComposer ? 8 : Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} chatUi compact={compact} />
               </View>
               {showComposer && sheetChat ? (
                 <View style={[styles.composer, { paddingBottom: lift > 0 ? 8 : Math.max(insets.bottom, 12) }]} onLayout={(e: LayoutChangeEvent) => setBoxH(Math.round(e.nativeEvent.layout.height))}>
@@ -664,7 +695,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
               ) : null}
             </View>
           ) : (
-            <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} reduceMotion={reduceMotion} bottomPad={Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} chatUi={false} compact={false} />
+            <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} safetyStep={SAFETY_ROUTES.has(leaf)} reduceMotion={reduceMotion} bottomPad={Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} chatUi={false} compact={false} />
           )}
         </GlassSheet>
         </SheetLayer>

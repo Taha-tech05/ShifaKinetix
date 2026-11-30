@@ -2,6 +2,7 @@ import type { ApiClient } from '../../storage/apiClient';
 import { confirm, match } from '../../care/matcherApi';
 import type { ChatLang } from '../../care/chatApi';
 import { composerAllowed } from './helpers';
+import { regionName } from '../../gate/region';
 import type { ChatQuestion, MatchResult } from '../types';
 
 /** What the host gets back for a write-in: a proposal to show as "Did you mean...?" (never an answer), or nothing. */
@@ -19,7 +20,9 @@ export interface WriteInProposal {
 export async function proposeWriteIn(api: ApiClient | null, intakeId: string | null, regionId: string | null | undefined,
   question: ChatQuestion, text: string, lang: ChatLang, flags?: { composer: boolean; redFlag: boolean }): Promise<WriteInProposal | null> {
   if (!api || !intakeId || !composerAllowed(question, regionId, flags)) return null;
-  const p = await match(api, { intake_id: intakeId, question_id: question.id, text, lang });
+  // composerAllowed has already refused anything that is not an enabled region, so this is a registry key
+  const region = regionName(regionId) || undefined;
+  const p = await match(api, { intake_id: intakeId, question_id: question.id, text, lang, ...(region ? { region } : {}) });
   return { matchId: p.matchId, escalated: p.escalated, openedQuestionIds: p.openedQuestionIds,
     result: { optionId: p.result === 'matched' ? p.optionId : null, confidence: p.confidence, needsConfirm: true, redFlagHit: p.redFlagHit } };
 }

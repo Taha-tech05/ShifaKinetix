@@ -1,10 +1,21 @@
-// TA-5: why typed words could not be checked, and typing switched off when the app already knows. The real SceneHost with the real basics
-// route, dev flags ON. Draft, awaiting clinician review.
+// TA-5: why typed words could not be checked, and typing switched off when the app already knows. The real SceneHost with the real safety
+// questions (the only questions the server's matcher can take), dev flags ON. Draft, awaiting clinician review.
 jest.mock('../src/chat/config', () => ({ ...jest.requireActual('../src/chat/config'), FREE_TEXT_COMPOSER: true, FREE_TEXT_ON_RED_FLAG: true }));
+// the screen saves through session.save: recorded here, and put in the app store like the real session does
+const mockSaved: { questionId: string; value: unknown; state: string }[] = [];
 jest.mock('../src/gate/safetySession', () => ({
   ...jest.requireActual('../src/gate/safetySession'),
-  openSafetySession: async () => ({ activeId: 'intake-1', checkpoint: async () => ({ verdict: 'SAFE', firedRules: [] }) }),
+  openSafetySession: async () => ({
+    activeId: 'intake-1',
+    checkpoint: async () => ({ verdict: 'CLARIFY', firedRules: [] }),
+    save: async (answer: { questionId: string; value: unknown; state: string }) => {
+      mockSaved.push(answer);
+      require('../src/store/session').useSession.getState().recordAnswer(answer);
+      return { verdict: 'CLARIFY', firedRules: [] };
+    },
+  }),
 }));
+jest.mock('expo-crypto', () => ({ randomUUID: () => 'intake-1' }));
 jest.mock('react-native', () => ({
   ...jest.requireActual('./support/react-native'),
   Keyboard: { addListener: () => ({ remove: () => undefined }) },
@@ -18,6 +29,7 @@ jest.mock('react-native-gesture-handler', () => {
 });
 jest.mock('../src/components/BodyViewer', () => ({ BodyViewer: () => null }));
 jest.mock('../src/components/movement/MovementStage', () => ({ MovementStage: () => null }));
+jest.mock('../src/components/movement/LegStage', () => ({ LegStage: () => null }));
 jest.mock('../src/components/SosButton', () => ({ SosButton: () => require('react').createElement('SosButton') }));
 jest.mock('../src/ui/LanguageMenu', () => ({ LanguageMenu: () => null }));
 jest.mock('../src/ui/Legend', () => ({ Legend: () => null }));
@@ -25,7 +37,8 @@ jest.mock('../src/ui/Legend', () => ({ Legend: () => null }));
 import { act, create } from 'react-test-renderer';
 import type { ReactTestInstance } from 'react-test-renderer';
 import { careError } from '../src/care/careError';
-import Basics from '../src/app/report/basics';
+import { SafetyQuestionnaire } from '../src/gate/SafetyQuestionnaire';
+import { questions } from '../src/gate/evaluate';
 import { forceChatUiForTests } from '../src/chat/config';
 import { NOT_USED_NOTICES, isUnreachable, useWriteIn } from '../src/chat/live/writeInFlow';
 import { RECHECK_MS } from '../src/chat/live/useTypedCheck';
@@ -40,6 +53,7 @@ import { MATCH_RESPONSE, json } from './fixtures/careExamples';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
+const FIRST = questions[0].questionId;
 const SECRET = 'it hurts when i lift it quartz-zebra-55';
 const selection = { regionId: 'shoulder_right', subRegionId: 'top', point: { x: -0.17, y: 1.4, z: -0.03 }, hitStructure: null, layer: 'muscle' } as const;
 let calls: string[];
@@ -66,7 +80,7 @@ const BLOCKS: TKey[] = ['care.typedOffNotConnected', 'care.typedOffNoRecord', 'c
 
 async function mount() {
   await act(async () => {
-    tree = create(<SceneHostContext.Provider value><SceneHost leaf="basics" /><Basics /></SceneHostContext.Provider>);
+    tree = create(<SceneHostContext.Provider value><SceneHost leaf="danger" /><SafetyQuestionnaire /></SceneHostContext.Provider>);
   });
   const root = tree.root.findAll((n) => typeof n.props?.onLayout === 'function' && n.props?.pointerEvents === 'box-none')[0];
   await act(async () => { root.props.onLayout({ nativeEvent: { layout: { width: 400, height: 800, x: 0, y: 0 } } }); });
@@ -77,6 +91,7 @@ beforeEach(() => {
   jest.useFakeTimers();
   forceChatUiForTests(true);
   calls = [];
+  mockSaved.length = 0;
   reply = () => json(MATCH_RESPONSE);
   health = jest.spyOn(ApiClient, 'health').mockRejectedValue(new TypeError('Network request failed'));
   useWriteIn.getState().reset();
@@ -98,9 +113,10 @@ it('offline from the start: typing is off, the reason is shown first, and the bu
   await mount();
   expect(input().props.editable).toBe(false);
   expect(shown()).toContain(t('care.typedOffNotConnected'));
-  await press(t('basics.today'));
+  await press('No');
   await press(t('chat.send'));
-  expect(useSession.getState().answers).toEqual([expect.objectContaining({ questionId: 'Q_BASICS_WHEN', value: 'today', state: 'answered' })]);
+  await flush();
+  expect(mockSaved).toEqual([expect.objectContaining({ questionId: FIRST, value: false, state: 'answered' })]);
   expect(calls).toEqual([]);
 });
 
@@ -129,14 +145,16 @@ it('losing the connection mid-question says the words were not checked, turns ty
   expect(useWriteIn.getState().entries.at(-1)!.notice).toBe('care.matchUnreachable');
   expect(shown()).toContain(`${t('care.matchUnreachable')} ${t('care.matchNext')}`);
   // the matcher could not run: nothing is saved and the question stays open
+  expect(mockSaved).toEqual([]);
   expect(useSession.getState().answers).toEqual([]);
   expect(input().props.editable).toBe(false);
   expect(shown()).toContain(t('care.typedOffUnreachable'));
 
   // the same question is still open for a tap
-  await press(t('basics.longer'));
+  await press('No');
   await press(t('chat.send'));
-  expect(useSession.getState().answers.find((a) => a.questionId === 'Q_BASICS_WHEN')).toMatchObject({ value: 'longer', state: 'answered' });
+  await flush();
+  expect(useSession.getState().answers.find((a) => a.questionId === FIRST)).toMatchObject({ value: false, state: 'answered' });
 
   await act(async () => { await jest.advanceTimersByTimeAsync(RECHECK_MS); });
   expect(health).toHaveBeenCalled();

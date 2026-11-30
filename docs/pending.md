@@ -27,7 +27,48 @@ Draft, awaiting clinician review. Demo only, not for real patients.
 Those sections stay below for detail and history. Where they disagree with this section, this section is right.
 A new piece of work is added **here**, or it is not tracked.
 
+**2026-11-30: read 0.00 first, then 0.0.** Taha's first phone test found five gaps (PT-1 to PT-5). None is fixed.
+**Merged later on 2026-11-30: #104, #106, #108, #109 (with #107) and #110; #100 was merged before them.** Lines below that call
+any of these open are history.
+
 **Checked against:** `develop` at `cdafa72` (after #93, #95 and #96) and GitHub on 2026-11-29. #97 and #98 were open when this list was written.
+
+**2026-11-29, later: #99, #101, #102, #103 and #105 are merged into `develop`.** No GitHub review was seen on #101, #102, #103
+or #105 before they were merged on Taha's instruction, and none is recorded for #99. All five are in the TEAM-3 backlog, and
+none of their tasks is Done by this file's meaning. The merged code was checked on a laptop (**not a CI pass**; PostgreSQL tests
+and Docker build not run). Open: **#100** (Zaid, ZD-2; GitHub showed a conflict with `develop` after the merges) and **#104**
+(Saud, drafts; to be updated after #100). Where a line below says "in #99" or "in open pull requests", it means merged now.
+Taha's next work (TA-7, TA-9 first step, TA-13) is on branch `feature/taha-ta7-ta9-ta13`: **open as #107, no review recorded.**
+
+**2026-11-29, Taha's remaining work (branch `feature/taha-remaining-work`, open as #109, built on #107; no review recorded;
+first phone test on 2026-11-30, see 0.0).** Taha's instruction: the plan's open points are agreed, the demo needs no doctor check for its features, Taha checks the
+Urdu and Roman Urdu phrases as a native speaker, there is no time for a team meeting, Zaid's and Saud's tasks stay theirs, and
+the Exercises tab stays as it is. **Zaid's and Saud's own agreement is not recorded.** No native review has happened yet, so
+nothing is marked reviewed. Every new angle, placement and wording stays draft.
+- **Not changed:** free text on red-flag questions stays behind the developer flag (`CLAUDE.md` section 3). The instruction above
+  was not read as changing that safety rule; changing it needs an explicit decision.
+- **Built:** check-in screen (from My Care; the fixed always-asked hard-stop questions, no typed note, the phone's gate after each
+  answer); pain trace state, drawing, screen and list (`EXPO_PUBLIC_PAIN_TRACE=1`); pictures of the 15 knee, ankle and lower-back
+  movements (draft test angles, checked in offline renders and tests, never on a phone); map fixes (`docs/trace-measurement.md`);
+  typing offered only on safety questions (TA-5 tests moved to the safety screen); Mode A below.
+- **Mode A (the nine regions with no movements):** narrowed by questions only (already true; now tested in all nine). When the
+  questions cannot separate the muscles, "see a doctor" and "Connect to a doctor" are the main action. A non-urgent case is **not**
+  put on the doctor's urgent list by this (the server only raises red flags or chat escalations; the case is in Latest cases).
+- **Depth selector (superficial or deep): NOT implemented.** The body has Muscle and Bone only. A depth question exists in
+  `mobile/src/dev/followUpQuestions.ts` but nothing asks it, and the scoring ignores a depth answer. The pack's superficial and
+  deep layers are a geometry guess, used only to fade muscles lying over a deep one. The narrowing files hold a `depth` per muscle
+  that no screen uses.
+- **Saud's T8b finding (#106), the skipped second safety question: fixed.** When one typed message opens several questions, the
+  safety screen now asks every one before it moves on, also one the normal path skips; a red flag still goes to the urgent screen
+  at once. Reproduced by a test that fails without the fix. **It edits the gate folder (`SafetyQuestionnaire.tsx`): Zaid AND
+  Saud.** Limit: the waiting questions are kept in memory, so closing the app forgets them (the server still holds its result).
+  Saud's other three asks (send `region`, accept `next: null`, use `GET /intakes`) are in #107.
+- **TA-8, release APK: NOT BUILT.** Four tries on 2026-11-29: one failed on a download from `dl.google.com` (it worked later);
+  one reached the C++ build and failed on the Windows path-length limit (`react-native-reanimated`); two tries to move the C++
+  build folder from Gradle were refused by Gradle. Not tried: building a copy of the project from a short folder such as `D:\sk`.
+  The `android` folder was made again for SDK 58; the old one is in `D:\shifakinetix\android-sdk57-backup`.
+- **Not built, waiting on others:** TA-6 (b) to (d) (SA-7); TA-10 (needs `shared/formats.md` version 4 from all three, a mapping
+  file from Zaid, gate-folder and storage changes for both, and SA-8); "not available" disappearing per region (SA-6).
 
 **2026-11-29, PR #99 open** (`feature/taha-ta-batch` into `develop`). #97 and #98 have since been merged (#97 by Zaid with a
 review comment; #98 by Saud with no review recorded). TA-2, TA-4, TA-5 with DEC-7 step 1, TA-11 and the sign-in errors part of
@@ -48,6 +89,230 @@ unrecorded can still be missing. Some items need people outside the team (0.7): 
 cut first. **The priorities are a proposal until all three agree them.** "Done" means merged into `develop`, reviewed by a
 different member who read the content, with the named checks run and their result written in the PR.
 
+### 0.00 Decisions, merges and plan of 2026-11-30 (R1 to R8). Read this first
+
+Draft, awaiting clinician review. Demo only, not for real patients. Where this section differs from anything below, this section
+is right.
+
+#### Decisions by Taha (2026-11-30)
+
+**This is a demo build: no dev-only flags, and no Zaid, Saud or doctor sign-off is required.** No sign-off is claimed anywhere.
+`CLAUDE.md` sections 3 and 6 were amended for S1. Its sections 2 and 8 (reviewers for gate and frozen files) were **not** changed.
+New work does not touch `mobile/src/gate/*`, `shared/` or the answer model: where that blocks something, write a change request
+under `docs/review/` and use an adapter. An adapter that has no server behind it sends nothing and never says "sent", "checked",
+"matched" or "seen".
+
+| ID | Decision |
+|---|---|
+| S1 | Typing on red-flag questions is ON in the demo, with the safety floor in `CLAUDE.md` section 3. **Not built yet.** Until the whole floor is built and tested it stays off |
+| S2 | DEC-7 stays: if the matcher did not run, nothing is saved and the buttons stay |
+| S3 | The patient's muscle list is unordered, with no bands, bars or body labels, on the shoulder screen and in the chat report |
+| S4 | The phone blocks Approve while a draft reply is flagged. The server block is Saud's (SD-1) |
+| S5 | The urgent screen stays as it is. Logged: it shows more than `CLAUDE.md` section 3 allows (reasons, review buttons, explanation text, hospital search) |
+| S6 | Pain trace order: pick "one point" or "multiple muscles", tap the main spot, confirm, red-flag questions, gate, and only if SAFE the trace |
+| S7 | **Known safety gap, for the doctor list:** a trace into another region never asks that region's own red-flag questions. The demo shows a doctor-facing flag and fixed "talk to a doctor" guidance, with no care-level change |
+| S8 | Write the formats version 4 change request. Adapters send nothing until the server validates |
+| S9 | Screens are on everywhere. Typing only where danger phrases can be checked, with the reason shown |
+| Limits | Software policy, not medical thresholds: at most 6 trace follow-up questions (within the existing cap of 9); more than 8 candidates is "too many"; trace weight 0.03; 12 tap stops; depth weight at most 0.03 |
+
+#### Requirements
+
+| ID | Requirement | State on 2026-11-30 (from reading the code) |
+|---|---|---|
+| R1 | Pinpoint, questions, then AI chat or doctor thread; the doctor sees threads | Partial: safe and unclear cases cannot be sent (PT-1) |
+| R2 | "One point" or "multiple muscles"; multiple shows the trace | Missing. The trace exists behind `EXPO_PUBLIC_PAIN_TRACE=1` |
+| R3 | Own words on every red-flag and narrowing question, confirmed by tap | Partial: developer builds, safety questions only. Narrowing is refused by the server |
+| R4 | Questions, report and the "AI chat or doctor?" question in one chat thread | Partial: report, choice, assistant and doctor are separate screens |
+| R5 | One chat interface for patient and doctor; doctor composer has image and voice placeholders | Missing |
+| R6 | Red flag: notes, pinpoint, answers, draft suggestion. Safe: report and differential. Never to the patient | Partial: the draft is fixed text built by code but labelled as AI; safe cases have no thread |
+| R7 | All screens wired, with adapters; demo flags on; banner, draft labels and gate unchanged | Partial |
+| R8 | Doctor list inside the chat thread, then a thread with that doctor | Missing (new) |
+
+**R8.** After the patient chooses "talk to a doctor", the same chat thread shows a list of demo doctors that are clearly fake,
+with "any available doctor" as the default. The patient picks one and confirms. Only after the server acknowledges does the case
+go to **that** doctor only, and a patient and doctor thread opens with the same chat interface. A red-flag case carries notes,
+pinpoint, red-flag answers and the draft suggestion; a safe case carries the full report and differential, doctor only. The
+doctor's list shows only assigned threads. **The urgent screen, Rescue 1122 and SOS never wait on the list.** The fixture adapter
+sends nothing and never says "sent".
+
+#### Merged on 2026-11-30, on Taha's instruction
+
+**No review by Zaid or Saud is recorded for any of these. Claude read #107, #108 and #109 on Taha's instruction; that is not a
+member's review and does not meet "Done".** All go in the TEAM-3 backlog. **#108 changes frozen core and a gate evaluator, and
+#109 changes the gate folder; their own text asks for Zaid AND Saud, and neither review exists.** CI jobs did not run (on #109 all
+five failed within seconds; their logs were not read). Checks were local, **not a CI pass**. PostgreSQL tests and the Docker build
+were not run. Nothing was tried on a phone.
+
+| PR | What | Checked before merging |
+|---|---|---|
+| #108 | A typo in `includes` can no longer drop `chest` and `breathing` | With #106 and #110: `pytest -q` 5996 passed, 18 skipped; ruff; gate parity; phone gate tests 776 passed |
+| #106 | SA-2 results and Saud's status (docs) | as above |
+| #110 | Server readiness tests for typed features; nothing switched on | as above |
+| #104 | S10 phrase drafts, not loaded. Conflict with #100 resolved by Claude: the two generated files were rebuilt by the script, and the trial-run notes are marked as measured before #100 | Draft, phrase, all-region and readiness tests 721 passed; ruff |
+| #109, with #107 | Phone work of #107 and #109, plus fixes for seven review findings | Phone: 2608 tests, storage 103, typecheck, lint 0 errors (67 warnings), gate parity; real-server sync 9 passed on the fixed branch before the later merges. Server and `shared/` files are those of `develop` |
+
+**The seven fixes (in #109):** a check-in's danger or unclear result now stops the assessment, offline too, with an append-only
+log on the phone that is restored after a restart; "Connect to a doctor" after a check-in acts on the checked assessment and never
+reports an unsent check-in as sent; the doctor list re-checks a recorded SAFE that has a conversation; My Care opens a newly sent
+assessment and always offers the newest; "Change" replaces the safety screen; a category result in a questions-only region no
+longer says the questions could not tell muscles apart. Limits: a check-in stop is not released for that assessment; a check-in
+that failed to send is not queued once the screen is left. Two new strings have machine-written Urdu and Roman Urdu.
+
+**Review findings left open** (Taha unless named): My Care has no retry when the list fails; the doctor list can say "older" cases
+are missing when a newer one is; it can send many gate requests at once; two same-day assessments of one area look identical in My
+Care; a second finger or Undo can leave part of a trace line after the finger left the body; the moving leg picture has no
+screen-reader label; a typed message that opens a question still stacks a safety screen (`chat/live/writeInFlow.ts`, not
+reproduced); a misspelled `include` key still loads without the universal questions (older than #108; Zaid and Saud);
+`scripts/bank_files.py` still accepts `universal:` (Zaid); the ZD-4 paragraph still says no bank uses the shared block (Zaid).
+
+#### Taha: remaining work, in PR order
+
+One branch and PR each, `feature/taha-<name>`. "Protected" means it needs a change in `mobile/src/gate/*`, `shared/` or the answer
+model.
+
+| # | Branch | Work | R | Blocked by | Protected |
+|---|---|---|---|---|---|
+| T1 | `assistant-intake` | AI chat only on the open, uploaded assessment (`app/report/assistant.tsx` uses the latest upload; not reproduced) | R1 | none | no |
+| T2 | `home-cleanup` | Remove the made-up "Dr. Demo A" appointment on Home | R1, R7 | none | no |
+| T3 | `change-request` | `docs/review/` change request: formats v4, saved hold, trace, description, doctor fields, R8 | R3, R6, R8 | none | proposes `shared/` changes only |
+| T4 | `flow-invariants` | Tests first: gate output equal with any trace (13 banks), A_only never reaches movements, shoulder flow unchanged | R2, R7 | none | no |
+| T5 | `doctor-case-view` | Existing doctor report inside the thread; correct the draft's label; block Approve while flagged (S4) | R5, R6 | none; server block SD-1 | no |
+| T6 | `patient-result-safe` | S3 | R6 | none | no |
+| T7 | `chat-view` | One conversation interface; doctor composer with disabled image and voice | R5 | none | no |
+| T8 | `chat-handoff` | Report and "AI chat or doctor?" as bot messages; handoff adapter says "Not sent" | R1, R4 | T6, T7; live send SD-3 | no |
+| T9 | `doctor-list` | R8 screens and adapter, after chat handoff. Fake demo doctors; "any available doctor" default; urgent actions never wait | R8, R5 | T8; live use SD-3 to SD-5; wording ZD-R8 | no (change request for new fields) |
+| T10 | `pinpoint-extent` | "One point" or "multiple muscles"; fork answer values unchanged | R2 | none | no |
+| T11 | `trace-input` | Tap in order up to 12 (each tap now uses one of 8 strokes); list when 3D fails | R2 | T10 | no |
+| T12 | `trace-split` | Candidate set and fixed-question choice, pure logic | R2 | T4 | no |
+| T13 | `trace-narrowing` | Wiring, clusters, flags, fixed guidance (S7) | R2, R6 | T11, T12; guidance text ZD-2T; doctor sees it after SD-8 | no |
+| T14 | `typed-availability` | Say before typing where it is unavailable, chat and narrowing too (S9) | R3 | T8 | check: some of the safety screen is in the gate folder |
+| T15 | `local-detector` | Phone phrase detector outside `src/gate/`, reading the shared list, with Python parity cases | R3 | T3 | no (reads `shared/`) |
+| T16 | `typed-hold` | Hold saved with the intake, survives Back and restart; local save | R3 | T15 | **possibly:** "counts as Not sure for the gate" may need a gate input. Change request first |
+| T17 | `red-flag-typing` | Turn typing on for safety questions (S1), no dev flag, with a test for every floor item | R3, R7 | T15, T16, SD-2, SD-6 (early upload), SD-7 per region | possibly, as T16 |
+| T18 | `description-ui` | Consent, description screen, fixture adapter, doctor view accepts the new keys | R3, R6 | T16; live use SD-8 | no (formats v4 is a proposal) |
+| T19 | `demo-build` | Demo build profile and flags; full-flow record; release APK (not built; try a short path such as `D:\sk`) | R7 | the rest | no |
+
+Phone side of early upload (TA-6 b to d) goes with SD-6. Device checks (below) and TA-3 stay Taha's.
+
+#### Zaid: remaining work
+
+| ID | Work | R | Blocked by | Protected |
+|---|---|---|---|---|
+| ZD-S7 | Put the S7 gap on the doctor list and decide whether flag and guidance are enough | R2, R6 | a clinician | a fix would change gate flow: **yes** |
+| ZD-2T | Wording for trace guidance, the depth question (sourced) and offline text | R2, R3 | none | question files: **yes** if added to `shared/` |
+| ZD-R8 | R8 shortlist fields and patient wording (what a patient may see about a demo doctor) | R8 | none | formats: **yes** if a new format |
+| ZD-3 | Phrase lists for the 12 other regions | R3 | none | **yes** (`shared/red_flag_phrases.json`) |
+| ZD-MAP | Description phrase-to-question mapping | R3 | T3 | **yes** (new `shared/` file) |
+| ZD-8 | Native Urdu and Roman Urdu review of new strings | R7 | a native speaker | no |
+| other | ZD-4 to ZD-7 and ZD-9 in 0.5a | | | |
+
+#### Saud: remaining work
+
+| ID | Work | R | Blocked by | Protected |
+|---|---|---|---|---|
+| SD-1 | **Server blocks approval** of a reply the text filter flags (drug, dose, definite diagnosis). Today it only warns, so a patient can receive it (S4) | R6 | none | no |
+| SD-2 | The matcher says when it **could not run**. Today an unavailable or failing model returns plain "unknown", and the phone saves Not sure, against DEC-7 | R3 | none | no |
+| SD-3 | Send safe and unclear cases to a doctor, and let the doctor reply (PT-1) | R1, R5, R8 | none | no |
+| SD-4 | **R8: server-side assignment and access check.** Today any doctor account can open any assessment and thread. Case goes to the chosen doctor only; the thread list shows only assigned ones; "any available doctor" needs a rule | R8, R6 | SD-3 | no |
+| SD-5 | **R8: doctor directory endpoint** (demo doctors, clearly fake) | R8 | ZD-R8 | formats: **yes** if a new format |
+| SD-6 | Early upload, server side (SA-7), so a new assessment exists during the safety questions | R3 | DEC-3 open questions | no |
+| SD-7 | Typed features per region (SA-6); matcher accepts narrowing questions | R3 | ZD-3 | no |
+| SD-8 | Validate and store trace, trace flags, pinpoint detail, description; completion state; doctor report keys (phone accepts them first) | R2, R6 | T3 | **yes** for formats v4 |
+| SD-9 | `chat.py`: record the result held at CLARIFY in the audit log. The doctor list now re-checks on the phone, but the log's last row can still say SAFE | R6 | none | no (`audit.py` unchanged) |
+| SD-10 | A draft suggestion for red-flag cases that never ranks or diagnoses, if an AI one is wanted. Today's draft is fixed text | R6 | team choice | no |
+| SD-11 | Free doctor messages after the first reply, and image or voice (needs a privacy decision) | R5 | SD-3 | no |
+
+#### Unverified device checks (also for PR descriptions)
+
+None of these is recorded as tried on a phone: trace drawing, tap, turn, pinch, sheet and back gestures; 60 frames a second on both
+bodies; markers on the far side; TalkBack (also switched on mid-trace); 44pt targets; 200% text; reduced motion; the keyboard
+covering the composer; Urdu right to left for patient and doctor; Hermes against Python text normalising; chat history and scroll
+across screens; the body hiding and returning; frame rate beside 3D; "Change" and Back on the safety screen after the fix; check-in
+offline, app kill and restart with its stop; Connect to a doctor after a check-in; airplane mode, retry and upload order; region
+camera framing and taps on both bodies; the moving leg pictures; device rows D1 to D46; the release APK. Also unverified: storage
+encryption, server request logs, retention, deletion, consent withdrawal and the model provider's retention. The trace pass mark's
+hand-labelled set does not exist.
+
+### 0.0 Found in Taha's first phone test (2026-11-30). Not fixed
+
+Expo Go on a Pixel 7a over USB, branch `feature/taha-remaining-work` (#109), with `EXPO_PUBLIC_DEV_ANIM=1`,
+`EXPO_PUBLIC_PAIN_TRACE=1` and `EXPO_PUBLIC_CHAT_UI=1`, against a server on the laptop. Taha reported five problems. The causes
+below were checked in the code, the server log and the local test database. No code was changed. This was not a full device test:
+nothing else is recorded here as checked on a phone.
+
+**What they share:** several screens exist, but the step that links them is missing. The automated tests did not walk a new
+assessment from start to end against the server.
+
+| ID | P (proposed) | Problem | Owner (proposed) | Waits on |
+|---|---|---|---|---|
+| PT-1 | P0 | A safe or unclear assessment cannot be sent to a doctor, and the doctor cannot reply | Taha (phone), Saud (server) | agreement on the server route |
+| PT-2 | P1 | Typing is off | Taha, Saud | SA-7 for the shoulder; SA-6 and Zaid for other areas |
+| PT-3 | P1 | Pain tracing is not asked at the start and changes nothing | Taha; Zaid and Saud agree first | the two decisions under PT-3 |
+| PT-4 | P1 | The patient is never asked for a description | Taha, Saud, Zaid | TEAM-6, SA-8, Zaid's mapping file |
+| PT-5 | P1 | The AI chat does not work outside the shoulder, and is very limited on it | Saud, Zaid, Taha | SA-6 |
+
+**PT-1. Sending to a doctor.** The patient sees only "No reply from a doctor yet."
+- `care/ConnectDoctor.tsx` shows the send button only when the verdict is `RED_FLAG`. After a safe or an unclear result the
+  screen has Rescue 1122 and the reply area only.
+- A doctor can draft and approve a reply only on an escalated thread (`server/app/chat_api.py`). A safe upload makes no thread.
+  The assessment is in Latest cases, but it cannot be answered.
+- **Mode A is incomplete because of this:** when the questions cannot separate the muscles, "Connect to a doctor" opens a screen
+  that cannot send the assessment. The Mode A entry below says only that the case is not put on the urgent list.
+- The calf assessment from this test was uploaded and has no thread. The one thread in the test database is older (2026-11-27,
+  shared demo account) and its draft was never approved.
+- **Needs:** a way to send any finished assessment to the doctor's list and get an approved reply, on the server and the phone.
+  It must not use typed words or change the gate's verdict.
+- **Done when:** on a phone, a safe, an unclear and a red-flag assessment can each be sent, the doctor can reply, and the patient
+  reads the reply. Check it in a shoulder and a non-shoulder area.
+
+**PT-2. Typing is off.** The server received no `POST /answers/match` during the test.
+- Basic questions: the matcher accepts safety questions only.
+- Safety questions on a new assessment: the server must already have the assessment, but the phone uploads it only when the flow
+  reaches an end screen (result, unclear or urgent). That is after the safety questions, so typing is off while they are asked.
+- Areas other than the shoulder: the server refuses the matcher (`READY_REGIONS` in `server/app/phrase_detector.py`).
+- So the second-question fix (Saud's T8b finding) cannot be tried on a new assessment today. Only its automated test covers it.
+- **Needs:** SA-7 and TA-6 (b) to (d) for early upload; SA-6 and Zaid's phrase work for each further area. Typing on safety
+  questions stays behind the developer flag.
+- **Done when:** on a phone, a new shoulder assessment accepts a typed safety answer, and a message that opens two questions
+  gets both asked unless a red flag stops the check.
+
+**PT-3. Pain tracing at the start.** Taha's requirement (2026-11-30): while the patient pinpoints, ask whether the pain is at one
+point or at several. If several, the patient traces it. The trace shortlists the muscles and regions, and the further questions
+come from that shortlist.
+- Today: the trace screen comes after a safe result (the order in `docs/trace-and-description-plan.md` section 5), the app never
+  asks "one point or several", and only the trace screen reads the trace. It changes no muscle list and no question, and it is
+  not uploaded. It is also off unless the build sets `EXPO_PUBLIC_PAIN_TRACE=1`.
+- **Decide first (Zaid, Saud, Taha):** (a) when the points are in more than one body region, which regions' red-flag questions
+  are asked and how their results combine; (b) how a shortlist chooses the narrowing questions.
+- **Order stays** (`CLAUDE.md` section 3): region select, confirm, red-flag questions, gate, and only if safe the narrowing.
+  The shortlist is used only after a safe result. The trace never answers a safety question or lowers care.
+- **Needs:** the plan updated; the choice and the trace at the pinpoint step; narrowing that reads the shortlist; for a doctor to
+  see it, a server field with validation (Saud).
+- **Done when:** on a phone, choosing "several places" leads to tracing, and two different traces give a different shortlist and
+  different follow-up questions.
+
+**PT-4. Description.** The screen was never built (TA-10), although Taha had asked for every screen. Section 7 of
+`docs/trace-and-description-plan.md` describes the flow.
+- **Needs:** `shared/formats.md` version 4 (all three, frozen core), the server route and storage (SA-8), a mapping file from
+  Zaid, a local phrase check with Python parity, consent, and gate-folder and storage changes (Zaid and Saud review).
+- **Done when:** on a phone, after a safe result the patient is asked for a description, can decline, and the doctor sees what was
+  sent. A danger phrase in it opens the fixed question or escalates, and never lowers care.
+
+**PT-5. AI chat.**
+- The calf message in this test got `409` from the server. The server allows chat only where typed danger signs can be checked,
+  which is the shoulder today. The phone still shows the input, because it checks the region registry (all 13 enabled). The
+  message was refused before any model call, so this test did not exercise the Groq key.
+- On the shoulder: replies are fixed sentences and the model only picks the next step. A chat message is not saved as an answer,
+  so the same question can come back (the stored 2026-11-27 chat asked how many days the pain had lasted twice). That chat then
+  referred the patient to a doctor. An escalated thread gets no new AI reply.
+- **Needs:** the phone says before typing where chat is not available (Taha); SA-6 for each further area (Saud, Zaid); a team
+  decision on what the shoulder chat should do when the answer to its question is typed. No model may decide or skip a safety
+  step, and typed words are never saved as an answer without the patient's confirmation.
+- **Done when:** on a phone, an unavailable area says so before the patient types, and a shoulder chat does not repeat a question
+  the patient has already replied to.
+
+**Proposed order:** PT-1, then SA-7 for PT-2, then PT-3, PT-4, and the further areas for PT-2 and PT-5.
+
 ### 0.1 Where things stand
 
 | Area | State |
@@ -55,13 +320,13 @@ different member who read the content, with the named checks run and their resul
 | 13 regions: pick, red-flag questions, gate, questions, result, upload, doctor report | Wired on `develop`. Automated tests only. **Never checked on a phone** |
 | Muscles on the 3D body | 45 missing ids and the abdomen map are fixed (#97, merged). The TA-2 map errors are fixed in #99 (merged). #99 also fixes the #97 review follow-ups; two similar placements are open (TA-1) |
 | Guided movements and pain location | Shoulder, knee, ankle, lower back only (safety rule, DEC-1) |
-| Doctor report muscle ranking | Missing for the other nine regions (SA-4) |
-| Chat, check-in, typed-answer matcher, "Send my answers to the doctor" | **Shoulder only** (SA-5, ZD-3, SA-6) |
-| A red flag from the fixed questions reaching the doctor's messages | **Does not happen on upload** (SA-3) |
+| Doctor report muscle ranking | Code for the other nine regions merged (SA-4, #102). Not reviewed |
+| Chat, check-in, typed-answer matcher, "Send my answers to the doctor" | Chat, check-in and the matcher: the server allows the **shoulder only** (ZD-3, SA-6). "Connect to a doctor" works in every region after a red flag (#107). SA-5 merged |
+| A red flag from the fixed questions reaching the doctor's messages | Happens on upload (SA-3, #102). Not reviewed, not on a phone |
 | Shared universal block (#93) and shoulder phrases (#95) | Merged. Only the chest and abdomen banks use the shared block (ZD-2, #100 merged); the others do not yet |
 | Chest and abdomen | **ZD-2 merged (#100):** both ask the general chest-pressure question. Not checked on a phone; no clinician review |
 | Early upload (section 7b) | Proposed, not agreed, not built |
-| Pain trace and typed description | Plan only, reviewed (0.6) |
+| Pain trace and typed description | Trace: snapping, state, drawing, screen and list built, off unless switched on, not uploaded, not on a phone. Description: plan only |
 | CI | Jobs do not start (billing: seen on #97). Every check so far is a local run, **not a CI pass** |
 | Reviews | Many merged PRs have no recorded review (TEAM-3) |
 | Device record D1 to D46 | All Pending |
@@ -74,7 +339,7 @@ Write the answer, the date and who agreed in the last column. **A recommendation
 | ID | Question | Recommendation | Who decides | Blocks | Answer |
 |---|---|---|---|---|---|
 | DEC-1 | Does "nothing shoulder only" include guided movements in all regions? | **No.** Keep movements and pain-after-movement pointing to shoulder, knee, ankle, lower back. Every region still gets questions and muscle results. Changing this breaks a hard rule in `CLAUDE.md` and needs the team and a clinician | all three | SA-5 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): go with the recommendation. |
-| DEC-2 | When are typed features switched on outside the shoulder? | After Zaid checks each region's phrases, one region at a time. A native speaker should check Urdu and Roman Urdu. The other choice (unchecked drafts, demo only) still needs SA-5, ZD-2 and Zaid's agreement | all three | SA-6 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **switch it on.** Read as the table's other choice: switch on for the demo without waiting for the phrase checks. By the recommendation column that still needs SA-5, ZD-2 and **Zaid's agreement**. **Nothing is switched on yet** (server work, SA-6). The drafts are unchecked and missed many test sentences (S10), so they stay labelled draft. |
+| DEC-2 | When are typed features switched on outside the shoulder? | After Zaid checks each region's phrases, one region at a time. A native speaker should check Urdu and Roman Urdu. The other choice (unchecked drafts, demo only) still needs SA-5, ZD-2 and Zaid's agreement | all three | SA-6 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **switch it on.** Read as the table's other choice: switch on for the demo without waiting for the phrase checks. By the recommendation column that still needs SA-5, ZD-2 and **Zaid's agreement**. **Nothing is switched on yet** (server work, SA-6). The drafts are unchecked and missed many test sentences (S10), so they stay labelled draft. **2026-11-29, Taha, again:** keep typed features switched on, and make the checking strong; the app is not used by patients, it is a demo (Zaid's agreement still not recorded). |
 | DEC-3 | Early upload: agree section 7b, including the finalize call, how old intakes are marked, and whether the patient is told that unfinished answers are sent | Agree it, or drop early upload for the demo and keep typed answers developer-only | all three | SA-7, TA-6 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): agree section 7b. **Still not answered:** whether the patient is told that unfinished answers are sent, and how old intakes are marked. |
 | DEC-4 | Pain trace and typed description: are they in the demo build? As planned they need `__DEV__`, so **a release APK shows neither** | Trace first. Description only if P0 is finished. Anything shown in the demo needs a release switch and its own testing | all three | TA-9, TA-10 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **show everything in the demo**, so each shown feature needs a release switch and its own testing. **Not covered:** free text on red-flag questions stays behind the dev flag until the doctor decides (D10, `CLAUDE.md` section 3). |
 | DEC-5 | A typed danger with no fixed question to open | Keep `shared/formats.md` rule 4: the full escalation, not a softer screen. The contract says this path also needs the doctor's approval | all three (doctor later) | TA-10, SA-8 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): the recommendation (full escalation). The doctor's approval of this path is **not recorded**. |
@@ -100,15 +365,15 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 | TA-2 | P0 | Fix the hip and forearm map errors. **In #99** | Zaid's review (#99) |
 | TA-3 | P0 | Phone checks, D1 to D46 | a phone |
 | TA-4 | P1 | Non-shoulder stop notice test and the shoulder list leftovers. **In #99** | Zaid and Saud review |
-| TA-5 | P1 | Clear feedback when a typed answer cannot be checked, with DEC-7 step 1. **In #99** | Zaid and Saud review |
-| TA-6 | P1 | Phone side of early upload | (a) none; (b) to (d) SA-7 |
-| TA-7 | P1 | Phone side of the server tasks. Sign-in errors **in #99**; the rest open | SA-3, SA-4, SA-6, SA-9 |
+| TA-5 | P1 | Clear feedback when a typed answer cannot be checked, with DEC-7 step 1. Merged (#99); follow-up on Taha's branch | Zaid and Saud review |
+| TA-6 | P1 | Phone side of early upload. (a) merged (#105), not reviewed | (b) to (d) SA-7 |
+| TA-7 | P1 | Phone side of the server tasks. Built on Taha's branch, not reviewed | removing "not available yet": SA-6 |
 | TA-8 | P0 | Demo build and dates | DEC-8 |
-| TA-9 | P2 | Pain trace | TA-2 merged (#99) |
+| TA-9 | P2 | Pain trace. Built (state, drawing, screen, list), off unless switched on; not on a phone | Zaid and Saud review; a phone; the hand-labelled set |
 | TA-10 | P2 | Typed description, phone side | TEAM-6 |
 | TA-11 | P1 | Correct the privacy wording. **In #99** | Zaid's review |
-| TA-12 | P2 | Animated leg movements (phase 2) | a phone frame-rate test |
-| TA-13 | P2 | Change button on earlier answers (DEC-7 step 2) | if time allows |
+| TA-12 | P2 | Animated leg and lower-back movements. Built, 15 movements, draft angles; not on a phone | a phone frame-rate test; Zaid checks each against its written step |
+| TA-13 | P2 | Change button on earlier answers (DEC-7 step 2). Built on Taha's branch | Zaid's review |
 
 **TA-1. #97: missing muscles and abdomen map.** Branch `feature/taha-missing-structures`.
 - **Status: MERGED** (2026-11-29). Zaid's review is a comment on #97. Local checks only, not a CI pass; not checked on a phone.
@@ -198,10 +463,31 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
   raises a doctor thread), SA-9 (no `GET /intakes`), SA-4 (muscles still come from movement results; no key added), SA-6 (only
   the shoulder is in `READY_REGIONS`).
 
+- **Status: PARTLY, on `feature/taha-ta7-ta9-ta13`, not reviewed, not on a phone** (replaces the "Open" list above; SA-3, SA-4
+  and SA-9 are merged). (1) The phone accepts the chat reply with `next: null`; the old code rejected it (reproduced by a test).
+  (2) Chat sends the region stored on that assessment; the matcher sends the region of the spot; unknown is left out. (3) "Connect
+  to a doctor" reads the thread first: an uploaded red flag is already with the doctor in every region, while a chat message is
+  refused outside the shoulder (seen on a temporary server). If a different assessment is open and has not arrived, nothing is sent
+  or reported as sent. (4) The doctor's case list and My Care read `GET /intakes`. **The shared `demo-patient` account never lists
+  in My Care** (it holds other phones' assessments), so after "Continue offline" My Care still forgets on restart. (5) The nine
+  regions' muscle lists pass the phone's checks (real server reports as test data), but the screen said they came from movements:
+  fixed. **Open:** SA-6 wording as regions go live.
+- **Typed answers in a release build (2026-11-29).** `POST /answers/match` takes only the fixed safety questions: a basics and a
+  muscle question got 422 on a temporary server, a safety question was matched. Typed text on safety questions stays developer-only
+  (D10), so a release switch for typed answers would show nothing that works: **not built.** In release builds typed words go only
+  to the AI chat (shoulder). Showing typed answers in a release needs the team to change the D10 rule first. **Follow-up, not fixed:**
+  developer builds still offer typing under basics and muscle questions, where it can only fail (against DEC-7 step 1). A fix
+  was tried and reverted: the TA-5 tests (`typedCheck.test.tsx`) use a basics question, so they must move to a safety question
+  first, with Zaid's review.
+
 **TA-8. Demo build and dates.** Fill `DEMO_FREEZE` and `CONTENT_DUE`. Build the release APK; write the demo script (accounts, laptop address, seeded cases, offline fallback); rehearse on the real phone; keep a tested APK copy. After the freeze, fixes only.
 
 **TA-9. Pain trace** (`docs/trace-and-description-plan.md` section 6, with the changes in 0.6). PRs: snapping and measurement -> state -> drawing -> screen and accessible list. Local only until the server validates the field. Never changes the gate.
 - Done when: the pass mark agreed before the screen is built is met on both bodies; gate output is unchanged with any trace; 60 fps, TalkBack, 44pt, reduced motion and Urdu are checked on a phone; the release switch follows DEC-4.
+
+- **Status: first step only (snapping and measurement), on `feature/taha-ta7-ta9-ta13`, not reviewed.** `mobile/src/trace/snap.ts`
+  is called by nothing: no state, drawing or screen. Numbers and a proposed pass mark: `docs/trace-measurement.md`. **No pass mark
+  is agreed**, so the screen is not to be built yet.
 
 **TA-10. Typed description, phone side** (plan sections 7 to 12, with 0.6): local phrase screening with Python parity, consent, local save, the hold, upload that never blocks safety events, doctor view. Zaid and Saud review.
 
@@ -218,6 +504,9 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - Tapping an earlier answer reopens that question and the new answer replaces it, as Basics already allows.
 - The gate re-runs on every change; the server keeps both the first and the changed value (check this, do not assume it);
   red-flag questions keep no Skip. Zaid reviews (it touches answer history). If it needs `src/gate/`, Saud reviews too.
+- **Status: BUILT on `feature/taha-ta7-ta9-ta13`, not reviewed, not on a phone.** For the safety questions, while they are being
+  asked: Change opens the existing review of that question. Not offered later (movements, muscle questions) or on the urgent and
+  unclear screens. No `src/gate/` file changed. Checked on a temporary real server: the history keeps both values. **Zaid reviews.**
 
 ### 0.5a Zaid (safety content, questions, phrases, tests)
 
@@ -324,8 +613,8 @@ it, with caught, missed and false alarms recorded, and tests pass with the metho
 
 **SA-2 results, `develop` at `eba6593`, on a Windows laptop, not a CI pass:** `pytest -q` 5554 passed, 18 skipped; `ruff check .` passed; PostgreSQL (temporary container, `test_api`, `test_pgvector_store` and the chat, check-in, matcher, upload and muscle tests) 427 passed; gate and app-signal parity passed; `check_mobile_sync.py` exit 0, 7 passed; `review_pr8_boundaries.py` 4 passed; mobile `npm test` 89 suites, 2331 passed; `test:storage` 100 passed; `tsc --noEmit` passed; lint 0 errors, 62 warnings; the server Docker image built and started the app. Not checked on a phone.
 
-- **For Taha (found while checking T8b, tried with a temporary test that is not in the repo):** when a typed message makes the server open **two** questions (`unable` and `numb` in the test), the phone opens only the first (`askOpened` in `mobile/src/chat/live/writeInFlow.ts` takes one id and drops the rest). `numb` is asked later only if the `sensation` answer was Yes or unknown, so with a No it is not asked on the phone, while the server still holds the result at CLARIFY until it is answered. Typed answers are behind the dev flag. **Fix before any release switch (DEC-4).**
-- **For TA-7 (from reading the code, not run):** `parseChatReply` in `mobile/src/care/chatApi.ts` rejects `next: null`, which the server sends for every chat message after a thread is escalated (the `notice` reply).
+- **For Taha (found while checking T8b, tried with a temporary test that is not in the repo):** when a typed message makes the server open **two** questions (`unable` and `numb` in the test), the phone opens only the first (`askOpened` in `mobile/src/chat/live/writeInFlow.ts` takes one id and drops the rest). `numb` is asked later only if the `sensation` answer was Yes or unknown, so with a No it is not asked on the phone, while the server still holds the result at CLARIFY until it is answered. Typed answers are behind the dev flag. **Fix before any release switch (DEC-4).** Fixed in #109: every opened question is asked.
+- **For TA-7:** `parseChatReply` rejected `next: null`, which the server sends for later chat messages on an escalated thread. Fixed in #107.
 - **For ZD-3 (S10 drafts):** the drafts now also match with "left/right", "even" and "just" added, and hold more English wordings. **On 26 new made-up sentences they caught 2, before and after those wordings.** With every region on in a temporary copy, 14 knee, ankle, neck and hip questions stayed SAFE after the danger answer, and gave RED_FLAG when the start was recorded as an injury (existing gate rules, unchanged). Details: `docs/review/s10-region-phrases.md`. Nothing is switched on.
 
 ### 0.5c Whole team

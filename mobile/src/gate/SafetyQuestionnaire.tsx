@@ -8,7 +8,7 @@ import { useT } from '../store/settings';
 import { chatUiEnabled } from '../chat/config';
 import { dangerLive } from '../chat/liveAdapters';
 import { QuestionBlock } from '../chat/live/QuestionBlock';
-import { submitWriteIn } from '../chat/live/writeInFlow';
+import { submitWriteIn, useWriteIn } from '../chat/live/writeInFlow';
 import { dangerQuestions } from '../flow/dangerQuestions';
 import { useScene } from '../ui/scene';
 import { BotBubble, ChipRow } from '../ui/chat';
@@ -65,6 +65,14 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
     if (requested && reviewed.current !== review) {
       setQuestion(requested); setReason('review'); setUnsure(false); setInput(''); return;
     }
+    // A typed message can open several questions. Each is asked before the flow moves on, also one the normal path would skip
+    // (the server holds its result until it is answered). A red flag never waits: it goes to the urgent screen at once.
+    const bankNow = bankFor(sessionRegion());
+    const waiting = output.verdict === 'RED_FLAG' ? undefined
+      : useWriteIn.getState().opened.map((id) => bankNow?.questions.find((q) => q.questionId === id)).find(Boolean);
+    if (waiting) {
+      setQuestion(waiting); setReason('new'); setUnsure(false); setInput(''); return;
+    }
     const filled: string[] = [];
     // at most one pre-fill per question of the chosen region's bank, then one more step to show or route
     const maxPrefills = bankFor(sessionRegion())?.questions.length ?? 0;
@@ -104,6 +112,7 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
       const session = await openSafetySession();
       await session.save({ questionId: question.questionId, type: question.type as SafetyAnswer['type'],
         value, state: value === null ? 'unknown' : 'answered', clarificationAttempted: value === null && (unsure || reason === 'clarify' || clarify) });
+      useWriteIn.getState().asked(question.questionId);
       reviewed.current = review;
       await load();
     });
@@ -147,7 +156,7 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
         <AppText>Start a new assessment for new symptoms. Resume only to continue the same saved assessment.</AppText>
         <AppText>A few quick questions check for warning signs. We only ask more about a topic when your answer calls for it.</AppText></BotBubble>
       <Button label="Start new safety check" disabled={busy || !useSession.getState().selection}
-        onPress={() => { void perform(async () => { await (await openSafetySession()).start(randomUUID()); await load(); }); }} />
+        onPress={() => { void perform(async () => { useWriteIn.getState().clearOpened(); await (await openSafetySession()).start(randomUUID()); await load(); }); }} />
       <Button label="Resume saved assessment" variant="outline" disabled={busy}
         onPress={() => { void perform(async () => { await (await openSafetySession()).resumeLatest(); await load(); }); }} />
       {!useSession.getState().selection && <Button label="Choose a body location" onPress={() => router.replace('/report/intro')} />}

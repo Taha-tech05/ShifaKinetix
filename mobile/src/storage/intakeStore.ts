@@ -16,6 +16,15 @@ export interface SqlDatabase extends SqlConnection {
   withExclusiveTransactionAsync(task: (tx: SqlConnection) => Promise<void>): Promise<void>;
 }
 export interface QueueItem { id: number; intake_id: string; payload: string; attempts: number }
+export interface CheckInRecord {
+  checkInId: string;
+  /** Who raised it: the phone's own gate on the check-in answers, or the server's reply. */
+  from: 'phone' | 'server';
+  verdict: 'RED_FLAG' | 'CLARIFY';
+  level: GateOutput['level'];
+  firedRules: GateOutput['firedRules'];
+  answers: Answer[];
+}
 export interface SyncEvent {
   idempotencyKey: string;
   intakeId: string;
@@ -95,7 +104,13 @@ export class IntakeStore {
       CREATE TRIGGER IF NOT EXISTS intake_history_no_update BEFORE UPDATE ON intake_event_history
         BEGIN SELECT RAISE(ABORT, 'intake history is append-only'); END;
       CREATE TRIGGER IF NOT EXISTS intake_history_no_delete BEFORE DELETE ON intake_event_history
-        BEGIN SELECT RAISE(ABORT, 'intake history is append-only'); END;`);
+        BEGIN SELECT RAISE(ABORT, 'intake history is append-only'); END;
+      CREATE TABLE IF NOT EXISTS intake_checkin_log (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, intake_id TEXT NOT NULL, payload TEXT NOT NULL);
+      CREATE TRIGGER IF NOT EXISTS intake_checkin_no_update BEFORE UPDATE ON intake_checkin_log
+        BEGIN SELECT RAISE(ABORT, 'check-in log is append-only'); END;
+      CREATE TRIGGER IF NOT EXISTS intake_checkin_no_delete BEFORE DELETE ON intake_checkin_log
+        BEGIN SELECT RAISE(ABORT, 'check-in log is append-only'); END;`);
     // A database created before the region column existed: add it (old rows keep NULL and fall back as before).
     const columns = await this.db.getAllAsync<{ name: string }>('PRAGMA table_info(intake_sessions)');
     if (!columns.some((c) => c.name === 'region')) await this.db.execAsync('ALTER TABLE intake_sessions ADD COLUMN region TEXT');
@@ -202,6 +217,20 @@ export class IntakeStore {
 
   private async reopen(tx: SqlConnection, id: string) {
     await tx.runAsync('DELETE FROM intake_finished WHERE intake_id = ?', id);
+  }
+
+  /**
+   * A check-in stop and what fired it, in the append-only check-in log. It is not an answer of the assessment and is not queued for
+   * upload (the check-in has its own route). The assessment need not be saved on this phone: My Care can list one from the server.
+   */
+  async logCheckInStop(intakeId: string, record: CheckInRecord) {
+    if (!intakeId.trim()) throw new Error('Intake ID is required.');
+    await this.db.runAsync('INSERT INTO intake_checkin_log (intake_id, payload) VALUES (?, ?)', intakeId,
+      JSON.stringify({ ...record, recordedAt: new Date().toISOString() }));
+  }
+
+  async checkInLog() {
+    return this.db.getAllAsync<{ id: number; intake_id: string; payload: string }>('SELECT * FROM intake_checkin_log ORDER BY id');
   }
 
   async history(intakeId: string) {

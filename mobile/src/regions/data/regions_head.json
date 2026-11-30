@@ -144,6 +144,7 @@
      "zygomatic_bone_right"
     ],
     "back": [
+     "epicranial_aponeurosis",
      "left_parietal_bone",
      "occipital_bone",
      "occipital_bone_3",
@@ -195,6 +196,7 @@
     "top": [
      "corrugator_supercilii_left",
      "corrugator_supercilii_right",
+     "epicranial_aponeurosis",
      "frontal_bone",
      "frontalis_left",
      "frontalis_right",
@@ -920,6 +922,25 @@
     "Deep_part_of_masseterr_Generated_Mesh_From_X3D988_2"
    ],
    "source": "name rule jaw: anatomical location from the structure name (textbook), not from geometry",
+   "review": "draft, awaiting clinician review"
+  },
+  "epicranial_aponeurosis": {
+   "label": "Epicranial Aponeurosis",
+   "name": "Epicranial Aponeurosis",
+   "side": null,
+   "kind": "muscle",
+   "subRegions": [
+    "top",
+    "back"
+   ],
+   "rules": [
+    "scalp-sheet"
+   ],
+   "meshNames": [
+    "Epicranial_aponeurosis001_Generated_Mesh_From_X3D977",
+    "Epicranial_aponeurosis_Generated_Mesh_From_X3D977"
+   ],
+   "source": "name rule scalp-sheet: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "ethmoid_bone": {

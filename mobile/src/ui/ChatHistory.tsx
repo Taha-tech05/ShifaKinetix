@@ -16,6 +16,7 @@ import { regionLabel } from '../regions/labels';
 import { useSession } from '../store/session';
 import { useT } from '../store/settings';
 import { BotBubble, UserBubble } from './chat';
+import { Chip } from './Chip';
 
 type T = (key: TKey, params?: Record<string, string | number>) => string;
 
@@ -35,6 +36,8 @@ export interface Pair {
   key: string;
   question: string;
   answer: string;
+  /** Set for an answer to a fixed safety question: the id that the safety screen can reopen. */
+  safetyId?: string;
 }
 
 /**
@@ -66,7 +69,7 @@ export function useChatPairs(exclude: string[], afterConfirm: boolean): Pair[] {
         continue;
       }
       const gate = gateQuestions.find((q) => q.questionId === a.questionId);
-      if (gate) out.push({ key: a.questionId, question: gate.wording, answer: answerText(a, t, gateQuestions) });
+      if (gate) out.push({ key: a.questionId, question: gate.wording, answer: answerText(a, t, gateQuestions), safetyId: a.questionId });
     }
     for (const h of live) {
       if (exclude.includes(h.id)) continue;
@@ -83,14 +86,19 @@ export function useChatPairs(exclude: string[], afterConfirm: boolean): Pair[] {
   }, [selection, answers, history, excludeKey, afterConfirm, t]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
-/** One answered question: the bot bubble, then the patient's answer. */
-export function PairView({ pair }: { pair: Pair }) {
+/** One answered question: the bot bubble, then the patient's answer. With `onChange`, a way to answer it again. */
+export function PairView({ pair, onChange }: { pair: Pair; onChange?: () => void }) {
+  const t = useT();
   return (
     <View style={styles.pair}>
       <BotBubble>{pair.question}</BotBubble>
       <UserBubble text={pair.answer} avatar={chatUiEnabled()} />
+      {onChange ? (
+        <Chip compact emphasis="quiet" label={t('chat.change')} accessibilityLabel={`${t('chat.change')}: ${pair.question}`}
+          onPress={onChange} style={styles.change} />
+      ) : null}
     </View>
   );
 }
 
-const styles = StyleSheet.create({ pair: { gap: 8 } });
+const styles = StyleSheet.create({ pair: { gap: 8 }, change: { alignSelf: 'flex-end' } });

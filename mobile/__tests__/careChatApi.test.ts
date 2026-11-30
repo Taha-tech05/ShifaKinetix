@@ -1,6 +1,6 @@
 import { getChat, parseChatPage, parseChatReply, sendChat } from '../src/care/chatApi';
 import { ApiClient } from '../src/storage/apiClient';
-import { CHAT_ESCALATED, CHAT_PAGE, CHAT_PAGE_DOCTOR, CHAT_REPLY, CHAT_REQUEST, json } from './fixtures/careExamples';
+import { CHAT_ESCALATED, CHAT_NOTICE, CHAT_PAGE, CHAT_PAGE_DOCTOR, CHAT_REPLY, CHAT_REQUEST, json } from './fixtures/careExamples';
 
 function client(fn: jest.Mock) { return new ApiClient('https://demo.example', 'tok', fn as unknown as typeof fetch, false, 200); }
 
@@ -15,6 +15,23 @@ describe('sendChat', () => {
     expect(JSON.parse(init.body as string)).toEqual(CHAT_REQUEST);
   });
   test('accepts the escalation reply', () => { expect(parseChatReply(CHAT_ESCALATED).escalated).toBe(true); });
+  test('accepts the later notice on an escalated thread, which has no next step', () => {
+    expect(parseChatReply(CHAT_NOTICE)).toEqual(expect.objectContaining({ escalated: true, next: null }));
+  });
+  test('"no next step" is only null: a missing or malformed next is still refused', () => {
+    const without: Record<string, unknown> = { ...CHAT_NOTICE };
+    delete without.next;
+    expect(() => parseChatReply(without)).toThrow();
+    expect(() => parseChatReply({ ...CHAT_NOTICE, next: 'escalate' })).toThrow();
+    expect(() => parseChatReply({ ...CHAT_NOTICE, next: {} })).toThrow();
+  });
+  test('the region of the assessment goes with the message, and is left out when unknown', async () => {
+    const f = jest.fn(async () => json(CHAT_REPLY));
+    await sendChat(client(f), 'i', 'hello', 'en', 'knee');
+    await sendChat(client(f), 'i', 'hello', undefined, undefined);
+    const bodies = f.mock.calls.map((c) => JSON.parse((c as unknown as [string, RequestInit])[1].body as string));
+    expect(bodies).toEqual([{ text: 'hello', lang: 'en', region: 'knee' }, { text: 'hello' }]);
+  });
   test.each([
     ['differential', { differential: [] }], ['score', { score: 0.7 }], ['draft', { draft: 'x' }], ['condition', { condition: 'Rotator cuff' }],
     ['conditionId', { conditionId: 'a' }], ['unknown field', { extra: 1 }],

@@ -165,11 +165,12 @@ export const REGION_DEFS = {
   lumbar: {
     sided: false,
     packRegions: ['lower_back_spine'],
-    extra: /^(gluteus (maximus|medius|minimus)|piriformis|psoas|iliacus|hip bone|sacro ?iliac|iliolumbar|iliocostalis lumborum|longissimus thoracis|quadratus lumborum|multifidus)/,
+    extra: /^(gluteus (maximus|medius|minimus)|piriformis|psoas|iliacus|hip bone|sacro ?iliac|iliolumbar|iliocostalis lumborum|longissimus thoracis|quadratus lumborum|multifidus|latissimus dorsi)/,
     // the pack's spine region holds the WHOLE spine; the lower-back map keeps the lumbar and sacral levels and drops the neck and chest levels
     exclude: /^intervertebral disc (c|t)\d|colli|capitis|cervicis|interspinales thoracis|intertransversarii (colli|thoracis)|rotatores thoracis|semispinalis|spinalis thoracis|transversus thoracis|^t(\d+)?( generated.*)?$|^t\d+$|^c\d/,
     zoneFile: 'pain_zones_lumbar.json', zonePrefix: 'lumbar.', muscleKey: 'lumbar',
     rules: [
+      ['latissimus', /latissimus dorsi/, ['low_back_side']],
       ['vertebrae', /^(l[1-5]|vertebra|sacrum|coccyx)\b|lumbar vertebra/, ['low_back_centre']],
       ['spinal-ligaments', /supraspinous|interspinous|iliolumbar|ligamentum flavum|longitudinal ligament/, ['low_back_centre']],
       ['sacroiliac', /sacro ?iliac/, ['buttock', 'low_back_side']],
@@ -187,7 +188,7 @@ export const REGION_DEFS = {
   hip: {
     sided: true,
     packRegions: ['hip_glute'],
-    extra: /^(psoas|iliacus|pectineus|rectus femoris|sartorius|tensor fasciae latae|gracilis|adductor |femur$|obturator|gemell|quadratus femoris|piriformis)/,
+    extra: /^(psoas|iliacus|pectineus|rectus femoris|sartorius|tensor fasciae latae|fascia lata$|gracilis|adductor |femur$|obturator|gemell|quadratus femoris|piriformis)/,
     // the pack tags "adductor pollicis longus" as thigh; its meshes are out on the arm (the "adductor " rule above would take it)
     exclude: /^adductor pollicis/,
     rules: [
@@ -195,6 +196,7 @@ export const REGION_DEFS = {
       ['deep-rotators', /piriformis|obturator|gemell|quadratus femoris/, ['back']],
       ['front-flexors', /psoas|iliacus|pectineus|rectus femoris|sartorius/, ['front']],
       ['tfl', /tensor fasciae latae/, ['outer', 'front']],
+      ['fascia-lata', /^fascia lata$/, ['outer']],
       ['adductors', /adductor|gracilis/, ['inner']],
       ['hip-bone', /^hip bone/, ['front', 'back', 'outer', 'inner']],
       ['femur', /^femur$/, ['outer', 'front']],
@@ -208,11 +210,13 @@ export const REGION_DEFS = {
   elbow: {
     sided: true,
     packRegions: ['elbow'],
-    extra: /^(biceps brachii|brachialis|triceps brachii|brachioradialis|pronator teres|anconeus|humerus$|radius$|ulna$|supinator|flexor carpi|extensor carpi radialis|(humeral|ulnar) head of (flexor|extensor) carpi ulnaris|palmaris longus)/,
+    // many muscle names start with the head ("long head of biceps brachii"), so those are listed too
+    extra: /^(biceps brachii|brachialis|triceps brachii|(long|short|medial|lateral) head of (biceps|triceps) brachii|(superficial|deep|humeral|ulnar) head of pronator teres|extensor digitorum$|brachioradialis|pronator teres|anconeus|humerus$|radius$|ulna$|supinator|flexor carpi|extensor carpi radialis|(humeral|ulnar) head of (flexor|extensor) carpi ulnaris|palmaris longus)/,
     // the pack tags the wrist's collateral ligaments as elbow; they sit at the wrist and stay in the wrist map
     exclude: /of wrist joint/,
     rules: [
       ['extensor-carpi-ulnaris', /head of extensor carpi ulnaris/, ['outer']],
+      ['extensor-digitorum', /^extensor digitorum$/, ['outer']], // narrowing_elbow: outer
       ['palmaris-longus', /palmaris longus/, ['inner']],
       ['front-flexors', /biceps brachii|brachialis|pronator teres/, ['front']],
       ['triceps', /triceps brachii|anconeus/, ['back']],
@@ -230,13 +234,16 @@ export const REGION_DEFS = {
   neck: {
     sided: false,
     packRegions: ['neck_cervical'],
-    extra: /^(sternocleidomastoid|scalen|longissimus capitis|longus colli|longus capitis|splenius|semispinalis (capitis|cervicis)|levator scapulae|rectus capitis|obliquus capitis|digastric|sternohyoid|sternothyroid|thyrohyoid|omohyoid)/,
+    extra: /^(sternocleidomastoid|scalen|longissimus capitis|longus colli|longus capitis|splenius|semispinalis (capitis|cervicis)|levator scapulae|rectus capitis|obliquus capitis|digastric|sternohyoid|sternothyroid|thyrohyoid|omohyoid|descending part of trapezius|platysma|nuchal ligament)/,
     rules: [
       ['scm', /sternocleidomastoid/, ['front', '@side']],
       ['scalenes', /scalen/, ['@side']],
       ['longissimus-capitis', /longissimus capitis/, ['back', '@side']],
       ['prevertebral', /longus colli|longus capitis|hyoid|thyrohyoid|sternothyroid|digastric/, ['front']],
       ['posterior-neck', /splenius|semispinalis|rectus capitis|obliquus capitis|levator scapulae/, ['back', '@side']],
+      ['upper-trapezius', /descending part of trapezius/, ['back', 'top']], // narrowing_neck trapezius_upper: back_top
+      ['platysma', /platysma/, ['front', '@side']],
+      ['nuchal-ligament', /nuchal ligament/, ['back']],
       ['thyroid-cartilage', /thyroid cartilage/, ['front']],
       ['cervical-vertebrae', /^(c[1-7]|atlas|axis|vertebra prominens|cervical vertebra)/, ['back']],
     ],
@@ -348,9 +355,10 @@ export const REGION_DEFS = {
     sided: false,
     packRegions: ['head_face_jaw'],
     // face muscles the packs list as "unmapped"
-    extra: /^(frontalis|corrugator supercilii|(orbital|palpebral) part of orbicularis oculi)/,
+    extra: /^(frontalis|corrugator supercilii|(orbital|palpebral) part of orbicularis oculi|epicranial aponeurosis)/,
     rules: [
       ['jaw', /mandible|temporomandibular|masseter|temporalis|pterygoid/, ['@side', 'bottom']],
+      ['scalp-sheet', /epicranial aponeurosis/, ['top', 'back']],
       ['frontal', /frontal bone|frontalis|procerus|orbicularis oculi|corrugator/, ['front', 'top']],
       ['cranium', /parietal|occipital|temporal bone|cranium|skull|occipitalis/, ['back', 'top', '@side']],
       ['teeth', /incisor|canine|premolar|molar/, ['front', 'bottom']],
