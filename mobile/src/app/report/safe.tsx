@@ -4,7 +4,8 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
 import { StatusChip } from '../../components/StatusChip';
-import { routeAfterGate, routeAfterSafe } from '../../flow/intake';
+import { afterTrace } from '../../description/flow';
+import { routeAfterGate } from '../../flow/intake';
 import { SafeGuard } from '../../flow/SafeGuard';
 import { movementsFor } from '../../movement/regionMovements';
 import { LEGACY_FLOW_REGION, regionKeyOf } from '../../regions/registry';
@@ -39,7 +40,7 @@ export default function Safe() {
       const output = await (await openSafetySession()).checkpoint();
       // for pain across several muscles the trace comes first, then the usual next step (it moves on itself)
       router.replace((output.verdict !== 'SAFE' ? routeAfterGate(output.verdict, useSession.getState().reaskDone)
-        : painTraceEnabled() && useExtent.getState().extent === 'several' ? '/report/trace' : routeAfterSafe(mode, useSession.getState().movementsBlocked)) as never);
+        : painTraceEnabled() && useExtent.getState().extent === 'several' ? '/report/trace' : afterTrace(mode, useSession.getState().movementsBlocked)) as never);
     } catch { router.replace('/report/danger'); }
   }
   useSceneStep({ stepKey: 'safe', mode: 'questions', progress: { label: t('scene.phaseSafety', { n: 8, total: 8 }), value: 1 } });

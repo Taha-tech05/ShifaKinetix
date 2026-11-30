@@ -1,3 +1,4 @@
+import { FIELD_KEYS } from '../description/contract';
 import type { GateOutput } from '../gate/evaluate';
 import type { DoctorReport } from './doctorReport';
 
@@ -18,7 +19,7 @@ export function validGate(v: unknown): v is GateOutput {
 const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(text);
 const onlyKeys = (r: Record<string, unknown>, keys: string[]) => Object.keys(r).every((k) => keys.includes(k));
 const DOCTOR_KEYS = ['audience', 'label', 'intakeId', 'region', 'facts', 'gate', 'differential', 'banner', 'downstream', 'narrowing',
-  'muscleNote', 'movementsNotUsed', 'writeUpBy', 'evidence'];
+  'muscleNote', 'movementsNotUsed', 'writeUpBy', 'evidence', 'description', 'lateHits'];
 const ITEM_KEYS = ['condition', 'reason', 'source', 'conditionId', 'rank', 'flagged', 'score', 'matchedFacts', 'contradictedFacts',
   'unknownFacts', 'rankRationale', 'label'];
 const DOWNSTREAM = ['ranked', 'blocked_by_gate', 'no_condition_table'];
@@ -34,6 +35,30 @@ const validEvidence = (e: unknown) => record(e) && onlyKeys(e, ['label', 'attrib
   && Array.isArray(e.items) && e.items.every((i: unknown) => record(i) && onlyKeys(i, ['conditionId', 'passages']) && text(i.conditionId)
     && Array.isArray(i.passages) && i.passages.every((p: unknown) => record(p) && onlyKeys(p, ['chunkId', 'title', 'source', 'quote'])
       && text(p.chunkId) && text(p.title) && text(p.source) && text(p.quote)));
+const oneOf = (v: unknown, allowed: readonly string[]) => text(v) && allowed.includes(v);
+const textOrNull = (v: unknown) => v === null || text(v);
+const exactKeys = (r: Record<string, unknown>, keys: readonly string[]) =>
+  Object.keys(r).length === keys.length && keys.every((k) => k in r);
+/** A check that did not run must carry no hit lists at all: an empty list there would read as "nothing found". */
+const validCheck = (c: unknown) => record(c) && (c.status === 'run'
+  ? exactKeys(c, ['status', 'hitQuestionIds', 'unmappedTopicIds']) && strings(c.hitQuestionIds) && strings(c.unmappedTopicIds)
+  : oneOf(c.status, ['unavailable', 'not_needed']) && exactKeys(c, ['status']));
+/** Unknown carries no values, and confirmed carries at least one. */
+const validField = (f: unknown) => record(f) && exactKeys(f, ['state', 'values']) && strings(f.values)
+  && (f.state === 'unknown' ? f.values.length === 0 : f.state === 'confirmed' && f.values.length > 0);
+const DESCRIPTION_KEYS = ['source', 'rawText', 'language', 'translation', 'localCheck', 'serverOriginalCheck',
+  'serverTranslationCheck', 'hitQuestionIds', 'unmappedTopicIds', 'coverage', 'fields', 'consent'];
+const validDescription = (d: unknown) => record(d) && exactKeys(d, DESCRIPTION_KEYS) && d.source === 'typed-description'
+  && text(d.rawText) && oneOf(d.language, ['en', 'ur', 'roman', 'unknown']) && textOrNull(d.translation)
+  && validCheck(d.localCheck) && validCheck(d.serverOriginalCheck) && validCheck(d.serverTranslationCheck)
+  && strings(d.hitQuestionIds) && strings(d.unmappedTopicIds) && oneOf(d.coverage, ['universal_only', 'universal_and_region'])
+  && record(d.fields) && exactKeys(d.fields, FIELD_KEYS) && Object.values(d.fields).every(validField)
+  && record(d.consent) && exactKeys(d.consent, ['version', 'agreedAt']) && text(d.consent.version) && text(d.consent.agreedAt);
+const validLateHits = (v: unknown) => Array.isArray(v) && v.every((h: unknown) => record(h)
+  && exactKeys(h, ['topicId', 'questionId', 'phraseEntryId', 'language', 'foundBy', 'detectedAt', 'reportedByPhone', 'questionStatus'])
+  && text(h.topicId) && textOrNull(h.questionId) && text(h.phraseEntryId) && oneOf(h.language, ['en', 'ur', 'roman'])
+  && oneOf(h.foundBy, ['server_original', 'server_translation']) && text(h.detectedAt) && typeof h.reportedByPhone === 'boolean'
+  && oneOf(h.questionStatus, ['awaiting_tap', 'tapped_after_detection', 'unmapped']));
 /**
  * The doctor report, strict: an unknown key, a wrong audience or label, or a differential from a stopped gate or a region with no
  * condition table makes the whole response invalid. The newer fields (region, downstream, narrowing, write-up, evidence) are optional
@@ -49,7 +74,8 @@ export function validDoctorReport(v: unknown): v is DoctorReport {
     && (v.downstream !== 'no_condition_table' || v.differential.length === 0)
     && (v.downstream !== 'blocked_by_gate' || v.differential.length === 0)
     && opt(v.narrowing, (x) => x === null || validNarrowing(x)) && opt(v.muscleNote, (x) => x === null || text(x))
-    && opt(v.movementsNotUsed, strings) && opt(v.writeUpBy, text) && opt(v.evidence, (x) => x === null || validEvidence(x));
+    && opt(v.movementsNotUsed, strings) && opt(v.writeUpBy, text) && opt(v.evidence, (x) => x === null || validEvidence(x))
+    && opt(v.description, (x) => x === null || validDescription(x)) && opt(v.lateHits, validLateHits);
 }
 
 export interface PatientReport {

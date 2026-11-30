@@ -14,23 +14,37 @@ export interface Screened {
   unmapped: boolean;
 }
 
-export function screenTyped(intakeId: string | null, regionId: string | null | undefined, text: string): Screened {
+export interface Matched {
+  checked: boolean;
+  /** Fixed questions the patient can tap. */
+  tappable: string[];
+  /** Questions a phrase named that nobody can tap. */
+  untappable: string[];
+}
+
+/** The phrase check alone: no hold, no log. */
+export function matchTyped(regionId: string | null | undefined, text: string): Matched {
   const region = regionKeyOf(regionId);
   const hits = detect(text, region);
-  if (hits === null) return { checked: false, opened: [], unmapped: false };
+  if (hits === null) return { checked: false, tappable: [], untappable: [] };
   // A question the app can fill in by itself would be "answered" without a tap, so it cannot hold: it counts as unmapped.
-  const tappable = (id: string) => {
+  const canTap = (id: string) => {
     const q = bankFor(region)?.questions.find((x) => x.questionId === id) as (undefined | { prefillFrom?: unknown });
     return !!q && !q.prefillFrom;
   };
-  const opened = hits.map((h) => h.questionId).filter(tappable);
-  const unmapped = opened.length < hits.length;
+  const ids = hits.map((h) => h.questionId);
+  return { checked: true, tappable: ids.filter(canTap), untappable: ids.filter((id) => !canTap(id)) };
+}
+
+export function screenTyped(intakeId: string | null, regionId: string | null | undefined, text: string): Screened {
+  const { checked, tappable: opened, untappable } = matchTyped(regionId, text);
+  const unmapped = untappable.length > 0;
   const held = [...opened, ...(unmapped ? [UNMAPPED] : [])];
   if (intakeId && held.length > 0) {
     addHolds(intakeId, held); // at once, before anything is awaited
     void log(intakeId, held, text);
   }
-  return { checked: true, opened, unmapped };
+  return { checked, opened, unmapped };
 }
 
 async function log(intakeId: string, questionIds: string[], text: string): Promise<void> {

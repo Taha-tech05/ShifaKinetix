@@ -29,6 +29,7 @@ export const Linking = { openURL: async (_url: string) => undefined };
 export const BackHandler = { addEventListener: (_name: string, _cb: () => boolean) => ({ remove: () => undefined }) };
 export const Alert = { alert: (_title: string, _message?: string, _buttons?: { text: string; onPress?: () => void }[]) => undefined };
 export const AccessibilityInfo = { isReduceMotionEnabled: async () => false };
+export const AppState = { currentState: 'active', addEventListener: (_name: string, _cb: (state: string) => void) => ({ remove: () => undefined }) };
 export const LogBox = { ignoreLogs: (_l: string[]) => undefined };
 
 // used by the UI layer (ui/): platform check for the blur fallback and the system colour scheme

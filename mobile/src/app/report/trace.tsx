@@ -1,7 +1,8 @@
 import { Redirect, router } from 'expo-router';
 import { AppText } from '../../components/AppText';
+import { afterTrace } from '../../description/flow';
 import { SafeGuard } from '../../flow/SafeGuard';
-import { routeAfterGate, routeAfterSafe } from '../../flow/intake';
+import { routeAfterGate } from '../../flow/intake';
 import { openSafetySession } from '../../gate/safetySession';
 import { useSession } from '../../store/session';
 import { useT } from '../../store/settings';
@@ -21,7 +22,7 @@ export default function Trace() {
   const { colors } = useTheme();
   const mode = useSession((s) => s.mode) ?? 'region';
   const extent = useExtent((s) => s.extent);
-  const next = () => routeAfterSafe(mode, useSession.getState().movementsBlocked);
+  const next = () => afterTrace(mode, useSession.getState().movementsBlocked);
   useSceneStep({ stepKey: 'trace', mode: 'questions', progress: { label: t('trace.title'), value: 1 } });
 
   // the same check the safe screen makes before moving on: the gate is run again on the saved answers

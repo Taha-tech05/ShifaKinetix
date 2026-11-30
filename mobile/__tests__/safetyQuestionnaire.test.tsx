@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import * as Router from 'expo-router';
 import { SafetyQuestionnaire } from '../src/gate/SafetyQuestionnaire';
 import Safe from '../src/app/report/safe';
+import { routeAfterSafe } from '../src/flow/intake';
 import Urgent from '../src/app/report/urgent';
 import { openSafetySession, SafetySession } from '../src/gate/safetySession';
 import { questions, SafetyAnswer } from '../src/gate/evaluate';
@@ -81,7 +82,8 @@ test('the low-risk path asks seven short questions, never repeats how it started
   expect(saved.size).toBe(8);
   await act(async () => { tree.update(<Safe />); });
   await press('Continue');
-  expect(replace).toHaveBeenLastCalledWith('/report/movement?i=0');
+  expect(replace).toHaveBeenLastCalledWith('/report/describe'); // the optional description comes first
+  expect(routeAfterSafe('region', useSession.getState().movementsBlocked)).toBe('/report/movement?i=0'); // and then this
 });
 
 test('the basics pain score is reused too: six questions to answer', async () => {
@@ -140,7 +142,8 @@ test('an injury start (from the basics) asks about shape, then advises a doctor 
   expect(text()).toContain('The pain started after an injury or accident');
   expect(text()).toContain('We will skip the movement checks');
   await press('Continue');
-  expect(replace).toHaveBeenLastCalledWith('/report/followup');
+  expect(replace).toHaveBeenLastCalledWith('/report/describe'); // the optional description comes first
+  expect(routeAfterSafe('region', useSession.getState().movementsBlocked)).toBe('/report/followup'); // and then this
 });
 
 test('two signs together are urgent, with the reasons shown', async () => {
