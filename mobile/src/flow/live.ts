@@ -30,6 +30,7 @@ import type { IntakeMode } from '../regions/regionMap';
 import { REGION_UNAVAILABLE_ROUTE } from '../regions/registry';
 import { openSafetySession } from '../gate/safetySession';
 import { bankFor } from '../gate/evaluate';
+import { currentTraceEvidence } from '../trace/evidence';
 import { isSafe, RESULT_ROUTE, routeAfterGate } from './intake';
 
 /** Where the flow goes when the answer could not be saved: the safety check, which confirms the saved answers again. */
@@ -61,7 +62,17 @@ export function liveSteps(mode: IntakeMode): LiveStep[] {
   const structure: LiveStep[] = structureIds(region).filter((id) => !derived.includes(id)).map((id) => ({ kind: 'structure', id }));
   const withMovements = mode === 'region' && !useSession.getState().movementsBlocked;
   const moves: LiveStep[] = withMovements ? movementsFor(region).map((m) => ({ kind: 'movement', id: m.id })) : [];
-  return [...moves, ...structure, ...discriminatorIds(region).map((id): LiveStep => ({ kind: 'question', id }))];
+  // a trace that picked questions asks those, in its order; otherwise the region's whole list
+  const picked = currentTraceEvidence()?.questionIds ?? [];
+  const muscle = picked.length > 0 ? picked : discriminatorIds(region);
+  return [...moves, ...structure, ...muscle.map((id): LiveStep => ({ kind: 'question', id }))];
+}
+
+/** The narrowing input with what a confirmed trace adds. Every place that narrows goes through here. */
+export function liveInput(state: Parameters<typeof narrowingInputFrom>[0]): ReturnType<typeof narrowingInputFrom> {
+  const input = narrowingInputFrom(state);
+  const trace = currentTraceEvidence();
+  return input && trace ? { ...input, trace: { muscles: trace.muscles, questionIds: trace.questionIds } } : input;
 }
 
 /** The first step that has no answer yet (so coming back to the screen continues where the patient left off). */
@@ -123,7 +134,7 @@ function afterAnswer(afterId: string, answerLabel: string, seq?: number): LiveOu
     store.setEscalation({ verdict, afterId, at: new Date().toISOString() });
     return { verdict, route: routeAfterGate(verdict, store.reaskDone), state: null };
   }
-  const input = narrowingInputFrom(useSession.getState());
+  const input = liveInput(useSession.getState());
   if (!input) return { verdict, route: null, state: null };
   const state = evaluateLive(input, store.mode ?? 'region');
   useSession.getState().recordNarrowing(snapshotOf(afterId, answerLabel, state, verdict, new Date(), { seq }));
@@ -219,7 +230,7 @@ function finishBack(undone: HistoryEntry): BackResult {
     after.setEscalation({ verdict, afterId: undone.id, at: new Date().toISOString() });
     return { ok: true, undone, route: routeAfterGate(verdict, after.reaskDone), state: null };
   }
-  const input = narrowingInputFrom(useSession.getState());
+  const input = liveInput(useSession.getState());
   if (!input) return { ok: true, undone, route: null, state: null };
   const state = evaluateLive(input, after.mode ?? 'region');
   useSession.getState().recordNarrowing(snapshotOf(undone.id, 'back', state, verdict, new Date(), { recomputed: true }));
@@ -229,7 +240,7 @@ function finishBack(undone: HistoryEntry): BackResult {
 /** The live state before any answer: the possible muscles seeded from the tapped area. Nothing is stored. Null without a selection. */
 export function seedLiveState(): LiveState | null {
   const store = useSession.getState();
-  const input = narrowingInputFrom(store);
+  const input = liveInput(store);
   return input ? evaluateLive(input, store.mode ?? 'region') : null;
 }
 

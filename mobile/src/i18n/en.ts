@@ -613,6 +613,9 @@ export const en = {
     onePointSub: 'It stays in one spot',
     several: 'Multiple muscles',
     severalSub: 'It spreads or travels; you can trace it after the safety questions',
+    guidanceOther: 'Your trace reaches beyond the area you tapped. The safety questions only covered {{area}}. Please talk to a doctor about the other areas too. If you need help now, call 1122.',
+    guidanceMany: 'Your trace covers many muscles, so these questions may not narrow it down. A doctor can help.',
+    cannotTellApart: 'These questions cannot tell these apart: {{names}}',
   },
   checkIn: {
     title: 'Check in',

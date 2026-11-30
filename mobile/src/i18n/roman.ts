@@ -615,6 +615,9 @@ export const roman: Translations = {
     onePointSub: 'Dard ek hi jagah rehta hai',
     several: 'Ek se zyada pathay',
     severalSub: 'Dard phailta ya aage jata hai; hifazati sawalon ke baad aap is ka rasta bana sakte hain',
+    guidanceOther: 'Aap ka banaya hua rasta us jagah se aage jata hai jise aap ne chhua tha. Hifazati sawal sirf {{area}} ke bare mein the. Baqi jagahon ke bare mein bhi doctor se baat karein. Abhi madad chahiye to 1122 par call karein.',
+    guidanceMany: 'Aap ke raste mein bohat se pathay aate hain, is liye ye sawal shayad farq na kar sakein. Doctor madad kar sakta hai.',
+    cannotTellApart: 'Ye sawal in mein farq nahin kar sakte: {{names}}',
   },
   checkIn: {
     title: 'Haal batayein',
