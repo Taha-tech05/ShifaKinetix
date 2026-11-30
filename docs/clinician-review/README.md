@@ -26,8 +26,8 @@ This pack lets a doctor review every region without reading the raw JSON. It is 
 | Hip and groin | [hip.md](hip.md) | 84 |
 | Elbow | [elbow.md](elbow.md) | 67 |
 | Wrist and hand | [wrist.md](wrist.md) | 87 |
-| Chest wall | [chest.md](chest.md) | 64 |
-| Abdominal wall | [abdomen.md](abdomen.md) | 71 |
+| Chest wall | [chest.md](chest.md) | 66 |
+| Abdominal wall | [abdomen.md](abdomen.md) | 73 |
 | Calf | [calf.md](calf.md) | 54 |
 | Forearm | [forearm.md](forearm.md) | 72 |
 | Head and jaw | [head.md](head.md) | 95 |

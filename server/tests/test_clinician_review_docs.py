@@ -48,10 +48,11 @@ def test_decision_reviewer_date_and_comment_columns_are_blank():
 def test_every_gate_question_and_rule_in_the_data_is_in_the_log():
     in_log = {(r["region"], r["kind"], r["id"]) for r in _rows()}
     for region in build_review_log.REGIONS:
-        qfile, rfile, nfile = build_review_log.files(region)
-        for q in json.loads((SHARED_DIR / qfile).read_text(encoding="utf-8"))["questions"]:
+        nfile = build_review_log.files(region)[2]
+        questions, rules = build_review_log.merged(region)  # includes the shared questions a bank takes
+        for q in questions["questions"]:
             assert (region, "gate question", q["questionId"]) in in_log, (region, q["questionId"])
-        for rule in json.loads((SHARED_DIR / rfile).read_text(encoding="utf-8"))["rules"]:
+        for rule in rules["rules"]:
             assert (region, "gate rule", rule["ruleId"]) in in_log, (region, rule["ruleId"])
         for m in json.loads((SHARED_DIR / nfile).read_text(encoding="utf-8"))["muscles"]:
             assert (region, "muscle", m["id"]) in in_log, (region, m["id"])
@@ -74,9 +75,8 @@ def test_nothing_in_the_pack_claims_approval():
 
 def test_briefs_have_no_numbers_that_disagree_with_the_data():
     for region in build_review_log.REGIONS:
-        qfile, rfile, _ = build_review_log.files(region)
-        nq = len(json.loads((SHARED_DIR / qfile).read_text(encoding="utf-8"))["questions"])
-        nr = len(json.loads((SHARED_DIR / rfile).read_text(encoding="utf-8"))["rules"])
+        questions, rules = build_review_log.merged(region)
+        nq, nr = len(questions["questions"]), len(rules["rules"])
         text = (PACK / f"{region}.md").read_text(encoding="utf-8")
         assert re.search(rf"Red-flag questions:\*\* {nq} ", text), region
         assert re.search(rf"Gate rules:\*\* {nr}:", text), region

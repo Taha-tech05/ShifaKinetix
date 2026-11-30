@@ -106,6 +106,9 @@ more("breathing", True, "en", ["cant get my breath", "cannot get my breath", "ca
                                "cannot take a breath", "struggling for breath", "cannot catch my breath", "cannot breathe properly"])
 more("chest", True, "en", ["chest feels tight", "chest feels heavy", "chest is hurting", "chest is paining", "squeezing in my chest", "tightness in my chest",
                            "tightness in the chest", "pressure in the chest"])
+# ZD-2: forms that only the chest-region draft had, before the chest and abdomen banks asked `chest`.
+more("chest", True, "en", ["burning in my chest", "burning in the chest", "pressure on the chest", "squeezing in the chest",
+                           "pain in this chest", "pressure on this chest", "squeezing in this chest", "burning in this chest"])
 more("unable", True, "roman", ["bazu nahi hil sakta", "bazu uthta nahi", "bazu nahi uthta", "bazu nahi chal raha", "haath nahi hilta", "haath nahi uth raha",
                                "kandha nahi uthta", "kandha nahi hilta", "bazu hilta nahi"])
 more("unable", True, "ur", ["بازو نہیں ہلتا", "بازو ہل نہیں رہا", "بازو نہیں اٹھ رہا", "ہاتھ نہیں ہلتا", "ہاتھ نہیں اٹھ رہا", "کندھا نہیں ہلتا", "کندھا نہیں اٹھتا"])

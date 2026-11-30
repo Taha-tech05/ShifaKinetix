@@ -1,9 +1,15 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "chest-3",
+  "contentVersion": "chest-4",
   "region": "chest",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
+  "universalRuleText": {
+    "E_breathing": {
+      "description": "Chest pain with difficulty breathing: call emergency help now.",
+      "source": "https://www.nhs.uk/conditions/costochondritis/"
+    }
+  },
   "note": "Same policy as gate_rules.json. Every NHS 999 chest sign is an EMERGENCY hard stop; unexplained pain that has not gone away and a chest-infection sign are worth 2; the NHS see-a-GP signs and the shingles sign are worth 1. All points need clinician sign-off.",
   "levels": {
     "SOON": 2,
@@ -75,19 +81,6 @@
       ],
       "level": "EMERGENCY",
       "source": "https://www.nhs.uk/symptoms/chest-pain/",
-      "label": "draft, awaiting clinician review"
-    },
-    {
-      "ruleId": "E_breathing",
-      "description": "Chest pain with difficulty breathing: call emergency help now.",
-      "all": [
-        {
-          "questionId": "breathing",
-          "equals": true
-        }
-      ],
-      "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/costochondritis/",
       "label": "draft, awaiting clinician review"
     },
     {

@@ -1,4 +1,4 @@
-"""The universal danger questions and rules are copied into every region bank; their safety fields must never drift.
+"""Every region asks the universal danger questions, copied into its bank or taken from the shared block; their safety fields must never drift.
 
 Wording and clarification text may differ by region (a clinician's choice), but a copy whose type, tier, danger answers or
 options differ would change what counts as a danger in one region only. This fails CI if that happens. A shared block that
@@ -6,12 +6,17 @@ the banks include instead of copying would remove the problem at its source; tha
 docs/gate-contract.md). Draft, awaiting clinician review.
 """
 
+import importlib.util
 import json
 from pathlib import Path
 
 import pytest
 
 from app.gate import SHARED_DIR
+
+_SPEC = importlib.util.spec_from_file_location("bank_files", Path(SHARED_DIR).parent / "scripts" / "bank_files.py")
+bank_files = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(bank_files)
 
 SAFETY_FIELDS = ("type", "tier", "required", "dangerAnswers", "min", "max", "deniedValue", "askWhen", "prefillFrom")
 
@@ -20,10 +25,13 @@ def load_banks():
     banks, rules = {}, {}
     for path in sorted(Path(SHARED_DIR).glob("questions_*.json")):
         region = path.stem.removeprefix("questions_")
-        banks[region] = {q["questionId"]: q for q in json.loads(path.read_text(encoding="utf-8"))["questions"]}
+        # a region bank as the app sees it (shared questions merged in); the shared file itself is compared too
+        doc = json.loads(path.read_text(encoding="utf-8")) if region == "universal" else bank_files.merged(region)[0]
+        banks[region] = {q["questionId"]: q for q in doc["questions"]}
     for path in sorted(Path(SHARED_DIR).glob("gate_rules*.json")):
         region = "shoulder" if path.name == "gate_rules.json" else path.stem.removeprefix("gate_rules_")
-        rules[region] = {r["ruleId"]: r for r in json.loads(path.read_text(encoding="utf-8"))["rules"]}
+        doc = json.loads(path.read_text(encoding="utf-8")) if region == "universal" else bank_files.merged(region)[1]
+        rules[region] = {r["ruleId"]: r for r in doc["rules"]}
     return banks, rules
 
 
@@ -58,11 +66,11 @@ def test_a_universal_emergency_rule_is_identical_in_every_bank_that_has_it(rule_
     assert having["shoulder"]["level"] == "EMERGENCY"
 
 
-def test_the_two_universal_questions_are_asked_in_every_region_except_where_a_bank_replaces_them():
-    """A bank without `chest` must be one where chest pain is the region itself (chest wall) or abdomen."""
-    without = sorted(region for region, bank in BANKS.items() if "chest" not in bank)
-    assert without == ["abdomen", "chest"], f"{without} no longer ask the chest danger question; check with the clinician"
-    assert all("breathing" in bank for bank in BANKS.values())
+def test_the_two_universal_questions_are_asked_in_every_region():
+    """No exceptions since ZD-2: the chest and abdomen banks ask `chest` too."""
+    for question_id in ("chest", "breathing"):
+        without = sorted(region for region, bank in BANKS.items() if question_id not in bank)
+        assert without == [], f"{without} no longer ask the {question_id} danger question; check with the clinician"
 
 
 def test_a_guard_that_detects_a_changed_copy():
