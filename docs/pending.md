@@ -348,6 +348,49 @@ Likely older packages on his computer (**not verified**): run `npm ci` in `mobil
 | TH-6 | Run `docs/demo-flow-record.md` in Expo Go, including the trace rows (ZD-S7 condition 6) and how often the unknown-point warning appears | a phone |
 | TH-7 | Review #129 and #130; review #131 after Zaid's update | #131: Zaid's update |
 
+**Status 2026-12-01: #134 (Saud: SD-1, SD-2 server, SD-9, SD-12) is merged on Taha's instruction** (`develop` at `d788cbd`).
+Claude reviewed it for Taha (**not a member's review; no GitHub review is recorded**; TEAM-3 backlog). No blocker found. Run
+on the PR head, which equals `develop` after the merge: full `pytest -q` **6057 passed, 18 skipped**; ruff; gate and
+app-signal parity; boundary tests 4; real-server sync 9. PostgreSQL and the Docker build not run (Saud reports 711 PostgreSQL
+tests passed). Question left for Saud: text that looks like an instruction returns `could_not_run: false` although no model
+reads it.
+
+- **SD-3 agreed by Taha (2026-12-01, and sent to Saud):** a separate "sent" state; the phone accepts it first; AI chat stays
+  available; a later red flag still escalates; the patient message does not promise a doctor has seen it. Not built.
+- **Pain zone ids:** Taha agrees to `spreads` and `elsewhere` without a prefix for the shoulder; Saud suggests the same and
+  `ankle.spreads` for the ankle; Zaid proposed it (his and Saud's words as passed on by Taha). The ids and the `formats.md`
+  note are still to be added (#131).
+- **SD-8:** the phone accepts only `description` and `lateHits` (#132). Trace keys would make it **refuse the whole doctor
+  report**, so the server must not send them before the phone accepts them.
+
+**Taha's tasks built on 2026-12-01, on local branches stacked on #133 in this order, not pushed, not reviewed, not tried on
+a phone:**
+
+| Branch | Task | What |
+|---|---|---|
+| `feature/taha-doctor-list-wording` | TH-4 | The list says choosing does not limit who sees the answers; new sent and failed words. Zaid's approved English from #129 (unmerged) |
+| `feature/taha-shoulder-zone-ids` | TH-3 | The shoulder sends `spreads` and `elsewhere` without a prefix. Both stay dropped until the shared list has the ids (#131). The ankle needs no phone change once `ankle.spreads` is listed |
+| `feature/taha-review-fixes` | review findings | My Care retry; same-day entries show the time; the doctor list asks 4 safety checks at a time (software policy) and no longer says the missing cases are older; the moving leg picture has a screen-reader name. The trace line finding was already fixed by T11, with tests |
+| `feature/taha-demo-polish` | demo | Home search bar removed (it did nothing); booking says it is not in the demo; the server connection, access, case list, report header and audit screens are translated (machine-written, not native-reviewed). Developer-only patient server screens, case names and server error texts stay English. The Exercises tab is unchanged |
+
+Local checks on `feature/taha-demo-polish`, **not a CI pass:** `npm test` 118 suites, 2867 passed; storage 107; typecheck;
+gate and app-signal parity; real-server sync 9; lint 0 errors (69 warnings, then 67 after the last fix, with typecheck and the
+52 affected tests rerun). No file under `mobile/src/gate/`, `shared/`, `server/` or `scripts/` changed. These branches do not
+yet hold #134.
+
+**Claude's check of #129 and #130 for Taha (TH-7; Taha's own review is still needed; nothing was posted on GitHub):**
+- #130: no blocker. All 24 live phrase entries are mapped once; every target exists, takes a tap and is a danger answer; 12
+  regions are `universal_only`. **Note:** nothing reads the map. The phone turns typing off outside the shoulder; a later
+  loader that followed the map's `universal_only` would turn it on in 12 more regions.
+- #129: ruff (server) passed; 53 related tests with #130 passed; the generated screening table is up to date; the ZD-S7
+  hard-stop counts match the banks; merges cleanly with `develop`, #133 and #134. **Out of date since `c4359ff`:**
+  `zd-s7-trace-other-regions.md` (says no condition is met and reads #124 as open) and the "fix #124 needs" part of
+  `trace-wording-zd2t.md`. Not checked: the 35 downloaded sources, and the claim that three regions' structure questions can
+  never give a muscle result. **Saud says #129 needs two fixes; they are not on GitHub and not known here.**
+
+**Phone testing (Taha, 2026-12-01):** TH-6 waits until every screen works for all muscles. Typing and the AI chat outside the
+shoulder depend on Zaid (ZD-3) and Saud (SD-7); sending to a doctor on SD-3 to SD-5.
+
 #### Zaid: remaining work
 
 | ID | Work | R | Blocked by | Protected |
