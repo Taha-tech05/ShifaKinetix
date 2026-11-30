@@ -1,0 +1,452 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`the shoulder flow is unchanged the same narrowing result for the same answers 1`] = `
+[
+  {
+    "asked": 0,
+    "bandsVisible": false,
+    "candidates": [
+      {
+        "band": "low",
+        "matched": [],
+        "muscleId": "abdominal_part_of_pectoralis_major_muscle_right",
+        "reason": "Part of the area you marked. May be involved.",
+        "strength": 0.05,
+        "unmatched": [],
+      },
+      {
+        "band": "low",
+        "matched": [],
+        "muscleId": "clavicular_head_of_pectoralis_major_muscle_right",
+        "reason": "Part of the area you marked. May be involved.",
+        "strength": 0.05,
+        "unmatched": [],
+      },
+      {
+        "band": "low",
+        "matched": [],
+        "muscleId": "clavicular_part_of_deltoid_muscle_right",
+        "reason": "Part of the area you marked. May be involved.",
+        "strength": 0.05,
+        "unmatched": [],
+      },
+    ],
+    "categoryResult": null,
+    "cluster": true,
+    "muscleAllowed": false,
+    "nonUnknown": 0,
+    "outcome": "pending",
+    "provisional": true,
+    "status": "narrowing",
+    "stop": false,
+    "structure": {
+      "asked": 0,
+      "categories": [],
+      "leader": null,
+      "nonUnknown": 0,
+      "status": "narrowing",
+    },
+    "totalNonUnknown": 0,
+  },
+  {
+    "asked": 1,
+    "bandsVisible": false,
+    "candidates": [
+      {
+        "band": "moderate",
+        "matched": [
+          "Q_DQ_OVERHEAD",
+        ],
+        "muscleId": "acromial_part_of_deltoid_muscle_right",
+        "reason": "Matches what you reported. May be involved.",
+        "strength": 0.52,
+        "unmatched": [],
+      },
+      {
+        "band": "moderate",
+        "matched": [
+          "Q_DQ_OVERHEAD",
+        ],
+        "muscleId": "descending_part_of_trapezius_muscle_right",
+        "reason": "Matches what you reported. May be involved.",
+        "strength": 0.52,
+        "unmatched": [],
+      },
+      {
+        "band": "moderate",
+        "matched": [
+          "Q_DQ_OVERHEAD",
+        ],
+        "muscleId": "supraspinatus_muscle_right",
+        "reason": "Matches what you reported. May be involved.",
+        "strength": 0.52,
+        "unmatched": [],
+      },
+    ],
+    "categoryResult": null,
+    "cluster": true,
+    "muscleAllowed": false,
+    "nonUnknown": 1,
+    "outcome": "pending",
+    "provisional": true,
+    "status": "narrowing",
+    "stop": false,
+    "structure": {
+      "asked": 0,
+      "categories": [],
+      "leader": null,
+      "nonUnknown": 0,
+      "status": "narrowing",
+    },
+    "totalNonUnknown": 1,
+  },
+  {
+    "asked": 2,
+    "bandsVisible": true,
+    "candidates": [
+      {
+        "band": "moderate",
+        "matched": [
+          "Q_DQ_OVERHEAD",
+        ],
+        "muscleId": "acromial_part_of_deltoid_muscle_right",
+        "reason": "Matches what you reported. May be involved.",
+        "strength": 0.52,
+        "unmatched": [],
+      },
+      {
+        "band": "moderate",
+        "matched": [
+          "Q_DQ_OVERHEAD",
+        ],
+        "muscleId": "descending_part_of_trapezius_muscle_right",
+        "reason": "Matches what you reported. May be involved.",
+        "strength": 0.52,
+        "unmatched": [],
+      },
+      {
+        "band": "moderate",
+        "matched": [
+          "Q_DQ_ROTATE_OUT",
+        ],
+        "muscleId": "infraspinatus_muscle_right",
+        "reason": "Matches what you reported. May be involved.",
+        "strength": 0.52,
+        "unmatched": [],
+      },
+    ],
+    "categoryResult": null,
+    "cluster": true,
+    "muscleAllowed": false,
+    "nonUnknown": 2,
+    "outcome": "pending",
+    "provisional": true,
+    "status": "continue",
+    "stop": false,
+    "structure": {
+      "asked": 0,
+      "categories": [],
+      "leader": null,
+      "nonUnknown": 0,
+      "status": "narrowing",
+    },
+    "totalNonUnknown": 2,
+  },
+  {
+    "asked": 7,
+    "bandsVisible": true,
+    "candidates": [
+      {
+        "band": "higher",
+        "matched": [
+          "Q_DQ_OVERHEAD",
+          "Q_DQ_LYING_SIDE",
+          "Q_DQ_CARRY",
+        ],
+        "muscleId": "acromial_part_of_deltoid_muscle_right",
+        "reason": "Matches what you reported. May be involved.",
+        "strength": 1,
+        "unmatched": [],
+      },
+      {
+        "band": "higher",
+        "matched": [
+          "Q_DQ_REACH_FORWARD",
+          "Q_DQ_CARRY",
+        ],
+        "muscleId": "clavicular_part_of_deltoid_muscle_right",
+        "reason": "Matches what you reported. May be involved.",
+        "strength": 1,
+        "unmatched": [],
+      },
+      {
+        "band": "higher",
+        "matched": [
+          "Q_DQ_ROTATE_OUT",
+          "Q_DQ_NIGHT",
+          "Q_DQ_LYING_SIDE",
+        ],
+        "muscleId": "infraspinatus_muscle_right",
+        "reason": "Matches what you reported. May be involved.",
+        "strength": 1,
+        "unmatched": [],
+      },
+    ],
+    "categoryResult": null,
+    "cluster": true,
+    "muscleAllowed": false,
+    "nonUnknown": 7,
+    "outcome": "pending",
+    "provisional": true,
+    "status": "continue",
+    "stop": false,
+    "structure": {
+      "asked": 0,
+      "categories": [],
+      "leader": null,
+      "nonUnknown": 0,
+      "status": "narrowing",
+    },
+    "totalNonUnknown": 7,
+  },
+]
+`;
+
+exports[`the shoulder flow is unchanged the same questions and the muscles each speaks for 1`] = `
+{
+  "muscle": [
+    [
+      "Q_DQ_OVERHEAD",
+      [
+        "acromial_part_of_deltoid_muscle_right",
+        "supraspinatus_muscle_right",
+        "descending_part_of_trapezius_muscle_right",
+      ],
+    ],
+    [
+      "Q_DQ_ROTATE_OUT",
+      [
+        "infraspinatus_muscle_right",
+        "teres_minor_muscle_right",
+      ],
+    ],
+    [
+      "Q_DQ_ROTATE_IN",
+      [
+        "subscapular_muscle_right",
+        "teres_major_muscle_right",
+        "latissimus_dorsi_muscle_right",
+      ],
+    ],
+    [
+      "Q_DQ_REACH_FORWARD",
+      [
+        "clavicular_part_of_deltoid_muscle_right",
+        "long_head_of_biceps_brachii_muscle_right",
+        "coracobrachialis_muscle_right",
+      ],
+    ],
+    [
+      "Q_DQ_NIGHT",
+      [
+        "supraspinatus_muscle_right",
+        "infraspinatus_muscle_right",
+      ],
+    ],
+    [
+      "Q_DQ_LYING_SIDE",
+      [
+        "supraspinatus_muscle_right",
+        "infraspinatus_muscle_right",
+        "acromial_part_of_deltoid_muscle_right",
+      ],
+    ],
+    [
+      "Q_DQ_CARRY",
+      [
+        "long_head_of_biceps_brachii_muscle_right",
+        "acromial_part_of_deltoid_muscle_right",
+        "clavicular_part_of_deltoid_muscle_right",
+      ],
+    ],
+  ],
+  "structure": [
+    "Q_ST_BONE_POINT",
+    "Q_ST_PASSIVE_BETTER",
+    "Q_ST_TINGLE",
+    "Q_ST_NUMB",
+    "Q_ST_NECK",
+    "Q_ST_STUCK_ASSISTED",
+    "Q_ST_NIGHT",
+    "Q_ST_CROSS_BODY",
+    "Q_ST_CATCH",
+    "Q_ST_GIVEWAY",
+    "Q_ST_CLICK",
+  ],
+}
+`;
+
+exports[`the shoulder flow is unchanged the same steps, in the same order 1`] = `
+{
+  "exact": [
+    {
+      "id": "Q_ST_BONE_POINT",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_PASSIVE_BETTER",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_NECK",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_STUCK_ASSISTED",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_NIGHT",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_CROSS_BODY",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_CATCH",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_GIVEWAY",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_CLICK",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_DQ_OVERHEAD",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_ROTATE_OUT",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_ROTATE_IN",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_REACH_FORWARD",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_NIGHT",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_LYING_SIDE",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_CARRY",
+      "kind": "question",
+    },
+  ],
+  "region": [
+    {
+      "id": "sideways_raise",
+      "kind": "movement",
+    },
+    {
+      "id": "forward_raise",
+      "kind": "movement",
+    },
+    {
+      "id": "can_position_hold",
+      "kind": "movement",
+    },
+    {
+      "id": "outward_push_elbow_at_side",
+      "kind": "movement",
+    },
+    {
+      "id": "belly_press",
+      "kind": "movement",
+    },
+    {
+      "id": "hand_behind_back",
+      "kind": "movement",
+    },
+    {
+      "id": "Q_ST_BONE_POINT",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_PASSIVE_BETTER",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_NECK",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_STUCK_ASSISTED",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_NIGHT",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_CROSS_BODY",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_CATCH",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_GIVEWAY",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_ST_CLICK",
+      "kind": "structure",
+    },
+    {
+      "id": "Q_DQ_OVERHEAD",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_ROTATE_OUT",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_ROTATE_IN",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_REACH_FORWARD",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_NIGHT",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_LYING_SIDE",
+      "kind": "question",
+    },
+    {
+      "id": "Q_DQ_CARRY",
+      "kind": "question",
+    },
+  ],
+  "totals": [
+    17,
+    15,
+  ],
+}
+`;

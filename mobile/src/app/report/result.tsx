@@ -11,11 +11,12 @@ import { CategoryRows, muscleName, NarrowingChips, useCategoryName } from '../..
 import { SafeGuard } from '../../flow/SafeGuard';
 import { AutoUploadNotice } from '../../server/autoUpload';
 import { MOVEMENTS, localized } from '../../movement/movements';
-import { findGuidedMovement, movementsFor } from '../../movement/regionMovements';
+import { findGuidedMovement } from '../../movement/regionMovements';
 import { areaStage } from '../../movement/stillStage';
 import { expandStructureIds } from '../../narrowing/muscles';
 import { LEGACY_FLOW_REGION } from '../../regions/registry';
 import type { RegionKey } from '../../regions/registry';
+import { narrowingModeFor } from '../../narrowing/mode';
 import { narrowingRegion } from '../../narrowing/regionData';
 import { approxAreaIds } from '../../narrowing/approxArea';
 import { questionText } from '../../narrowing/bank';
@@ -119,7 +120,7 @@ function CandidateRow({ c }: { c: LiveCandidate }) {
  * doctor, so reaching one is the screen's main action (team decision 2026-11-29). The four regions with movements keep the note.
  */
 export function questionsOnly(region: RegionKey): boolean {
-  return movementsFor(region).length === 0;
+  return narrowingModeFor(region) === 'A_only';
 }
 
 /** A doctor is suggested when the candidates are one cluster, when none stands out, or when the best match is only Low. */
