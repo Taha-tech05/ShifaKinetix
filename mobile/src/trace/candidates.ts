@@ -8,6 +8,7 @@ import { regionKeyOf } from '../regions/registry';
 import type { RegionKey } from '../regions/registry';
 import type { SubRegionId } from '../regions/types';
 import { TOO_MANY_CANDIDATES } from './policy';
+import type { Resolution } from './snap';
 import type { Stop } from './state';
 
 /** Doctor-facing only. None of them changes a care level. */
@@ -29,6 +30,18 @@ export function traceCandidates(regionId: string, stops: readonly Stop[]): strin
   const traced = new Set(stops.flatMap((s) => (s.regionId === regionId && s.subRegionId
     ? structuresIn(regionId, s.subRegionId as SubRegionId, 'muscle').map((x) => x.id) : [])));
   return listedMuscles(key, regionId).filter((id) => expandStructureIds(key, [id], sideOfRegion(regionId)).some((s) => traced.has(s)));
+}
+
+/**
+ * Is any part of the path, or could it be, outside the chosen area? This decides the patient's warning (docs/review
+ * trace-wording-zd2t.md and zd-s7-trace-other-regions.md). It counts a stop in another area, a stop that could be the chosen
+ * area or another, and any point or stop whose area is unknown: only a part known to be inside counts as inside.
+ */
+export function mayBeOutside(regionId: string, stops: readonly Stop[], points: readonly { resolution: Resolution }[]): boolean {
+  const inside = (s: Stop) => (s.regionId ? s.regionId === regionId
+    : !!s.candidates?.length && s.candidates.every((c) => c.regionId === regionId));
+  // a point with no area makes no stop (state.ts), so the points are read too
+  return points.some((p) => p.resolution === 'unmapped') || !stops.every(inside);
 }
 
 export function traceFlags(regionId: string, stops: readonly Stop[], candidates: readonly string[]): TraceFlag[] {

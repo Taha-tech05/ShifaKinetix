@@ -7,6 +7,7 @@
 // replacement: nothing breaks without them, the screens then just show less "why" text.
 // Output shape is the agreed one: {candidates: [{muscleId, confidence, reason}], cluster} (shared/formats.md, format 4).
 import { NARROWING } from '../narrowing/config';
+import { TRACE_PRIOR } from '../trace/policy';
 import { evidenceFrom, scoreCandidates } from '../narrowing/scoring';
 import { categoryScores } from '../narrowing/structureType';
 import { REGION_MAP, structuresIn } from '../regions/regionMap';
@@ -37,6 +38,11 @@ export interface NarrowingInput {
    * ("Not sure", "Skip") must never be treated as "no". A replacement may ignore this field.
    */
   answers?: Answer[];
+  /**
+   * OPTIONAL. A confirmed pain trace: its muscles (a set; weaker evidence than a tap) and the muscle questions chosen for them.
+   * An empty `questionIds` means the region's whole list is asked. A replacement may ignore this field.
+   */
+  trace?: { muscles: string[]; questionIds: string[] };
 }
 
 export interface Candidate {
@@ -97,7 +103,9 @@ export function narrow(input: NarrowingInput): NarrowingOutput {
   const inArea = new Set(structuresIn(input.regionId, input.subRegionId).map((x) => x.id));
   const structures = (id: string) => structureIdsOf(region, id, side);
   const hit = (id: string) => input.hitMeshName !== null && structures(id).some((x) => map.structures[x]?.meshNames.includes(input.hitMeshName as string));
-  const priorOf = (id: string) => (hit(id) ? NARROWING.priors.tappedStructure : structures(id).some((x) => inArea.has(x)) ? NARROWING.priors.tappedSubRegion : NARROWING.priors.sameSide);
+  const traced = new Set(input.trace?.muscles ?? []);
+  const priorOf = (id: string) => (hit(id) ? NARROWING.priors.tappedStructure : structures(id).some((x) => inArea.has(x)) ? NARROWING.priors.tappedSubRegion
+    : traced.has(id) ? TRACE_PRIOR : NARROWING.priors.sameSide);
   const scored = scoreCandidates(pool, evidenceFrom(input.movementResults, input.answers ?? [], side ?? 'right', region), priorOf).slice(0, NARROWING.maxCandidatesShown);
   const candidates: Candidate[] = scored.map((s) => ({
     muscleId: s.muscleId,

@@ -26,6 +26,10 @@ the gate until the patient taps.
 - Only a new patient tap on that question releases it, also a tap on the same value.
 - `flow/SafeGuard.tsx` and every result, chat, resume and upload path respect it.
 
+**Built 2026-11-30 (T15, T16), with no gate change:** the phone detector with shared parity cases; a hold saved append-only with a
+hash and length; it blocks every screen that needs SAFE until a later saved answer to that question (the same value counts: each
+tap saves a new event, tested on a real SQLite engine). **Still true:** the gate itself does not see an open hold.
+
 **Open question that may need the gate folder:** a hold that blocks screens is not the same as "counts as Not sure for the gate".
 If the gate itself must see the open question, that is a new gate input: it changes `mobile/src/gate/safetySession.ts` or
 `sessionEvaluator.ts`, and the same in Python. Also unverified: whether a tap on the same value saves an observable new event.

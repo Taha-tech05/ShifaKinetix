@@ -6,7 +6,9 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { ConversationView } from '../chat/thread/ConversationView';
 import { ThreadComposer } from '../chat/thread/ThreadComposer';
-import { isRegionEnabled } from '../regions/registry';
+import { canCheckTyped } from '../description/localDetector';
+import { screenTyped } from '../description/screenTyped';
+import { isRegionEnabled, regionKeyOf } from '../regions/registry';
 import { useSettings, useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import { useTheme } from '../ui/ThemeProvider';
@@ -42,7 +44,9 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
   const [error, setError] = useState<CareError | null>(null);
   const counter = useRef(0);
   const regionOk = isRegionEnabled(regionId);
-  const ready = !!api && !!intakeId && regionOk;
+  // typing is offered only where typed words can be checked for danger signs, and that is said BEFORE anything is typed
+  const checkable = canCheckTyped(regionKeyOf(regionId));
+  const ready = !!api && !!intakeId && regionOk && checkable;
 
   const fail = useCallback((e: unknown) => setError(careError(e)), []);
 
@@ -60,6 +64,7 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
 
   if (!api) return <Note text={t('care.notConnected')} />;
   if (!regionOk) return <Note text={t('care.notAvailable')} />;
+  if (!checkable) return <Note text={t('care.typedOffArea')} />;
   if (!intakeId) return <Note text={t('care.threadNoIntake')} />;
 
   if (escalated) {
@@ -78,6 +83,8 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
     setBusy(true); setError(null); setText('');
     const mine: Row = { key: `p${++counter.current}`, role: 'patient', text: value };
     setRows((r) => [...r, mine]);
+    // checked on the phone first: a danger phrase holds the fixed question at once, also when the server cannot be reached
+    screenTyped(intakeId, regionId, value);
     try {
       // the region of THIS assessment, not of whatever is picked on the body now: they can differ
       const reply = await sendChat(api, intakeId, value, language ?? undefined, await savedIntakeRegion(intakeId));

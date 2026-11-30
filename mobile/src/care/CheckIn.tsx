@@ -12,6 +12,7 @@ import { recordServerGate } from '../server/serverStop';
 import { useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import type { CheckInRecord } from '../storage/intakeStore';
+import { BotBubble, UserBubble } from '../ui/chat';
 import { useTheme } from '../ui/ThemeProvider';
 import { careError, CareError } from './careError';
 import { careErrorKey } from './careText';
@@ -94,6 +95,24 @@ function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; re
     } catch (e) { setSending({ state: 'failed', error: careError(e) }); } finally { busy.current = false; }
   }, [api, intakeId, checkInId, hold]);
 
+  /** The conversation so far: how they are, then each question with the patient's own answer. Added to only. */
+  const said = (a: SafetyAnswer) => {
+    if (a.value === null) return t('answer.notSure');
+    if (typeof a.value === 'boolean') return t(a.value ? 'answer.yes' : 'answer.no');
+    return questions.find((x) => x.questionId === a.questionId)?.options?.find((o) => o.value === a.value)?.label ?? String(a.value);
+  };
+  const history = how ? (
+    <>
+      <BotBubble>{t('checkIn.how')}</BotBubble>
+      <UserBubble text={t(`checkIn.${how}` as const)} />
+      {answers.map((a) => (
+        <View key={a.questionId} style={styles.stack}>
+          <BotBubble>{questions.find((x) => x.questionId === a.questionId)?.wording}</BotBubble>
+          <UserBubble text={said(a)} />
+        </View>
+      ))}
+    </>
+  ) : null;
   const question = questions[answers.length];
   const done = phoneStop !== null || (how !== null && !question);
 
@@ -121,7 +140,7 @@ function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; re
     return (
       <View style={styles.stack}>
         <AppText variant="secondary" color={colors.caution}>{t('checkIn.draft')}</AppText>
-        <AppText variant="h2" accessibilityRole="header">{t('checkIn.how')}</AppText>
+        <BotBubble>{t('checkIn.how')}</BotBubble>
         {HOW_NOW.map((h) => <Button key={h} variant="outline" label={t(`checkIn.${h}` as const)} onPress={() => setHow(h)} />)}
       </View>
     );
@@ -133,9 +152,12 @@ function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; re
       : (question.options ?? []).map((o) => ({ label: o.label, value: o.value }));
     return (
       <View style={styles.stack}>
+        {history}
         <AppText variant="secondary" color={colors.muted}>{t('checkIn.step', { n: answers.length + 1, total: questions.length })}</AppText>
-        <AppText variant="h2" accessibilityRole="header">{question.wording}</AppText>
-        {clarifying ? <AppText variant="body">{question.clarification}</AppText> : null}
+        <BotBubble>
+          <AppText variant="bodyStrong" accessibilityRole="header">{question.wording}</AppText>
+          {clarifying ? <AppText variant="body">{question.clarification}</AppText> : null}
+        </BotBubble>
         {choices.map((c) => <Button key={String(c.value)} variant="outline" label={c.label} onPress={() => give(c.value)} />)}
         <Button variant="outline" label={t('answer.notSure')} onPress={() => give(null)} />
       </View>
@@ -175,8 +197,9 @@ function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; re
   const calm = !unclear && reply?.gate.verdict === 'SAFE';
   return (
     <View style={styles.stack}>
-      {unclear ? <Card tone="gray"><AppText variant="bodyStrong" accessibilityRole="alert">{t('checkIn.unclear')}</AppText></Card> : null}
-      {calm ? <Card tone="mint"><AppText variant="body">{t(how === 'worse' || reply!.escalated ? 'checkIn.worseResult' : 'checkIn.noWarning')}</AppText></Card> : null}
+      {history}
+      {unclear ? <BotBubble tone="caution"><AppText variant="bodyStrong" accessibilityRole="alert">{t('checkIn.unclear')}</AppText></BotBubble> : null}
+      {calm ? <BotBubble>{t(how === 'worse' || reply!.escalated ? 'checkIn.worseResult' : 'checkIn.noWarning')}</BotBubble> : null}
       {delivery}
       {saveProblem}
       {unclear || sending.state === 'failed' ? (

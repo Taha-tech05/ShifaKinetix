@@ -102,8 +102,9 @@ const toCandidate = (c: { muscleId: string; confidence: number; reason: string; 
 const movementCount = (mode: IntakeMode, region: RegionKey | null) => (mode === 'region' ? movementsFor(region).length : 0);
 
 /** How many questions and movements the muscle path asks at most (movements plus muscle questions, within the cap). */
-export function muscleStepCount(mode: IntakeMode, region: RegionKey | null = LEGACY_FLOW_REGION): number {
-  return Math.min(NARROWING.maxQuestions, movementCount(mode, region) + discriminatorIds(region).length);
+export function muscleStepCount(mode: IntakeMode, region: RegionKey | null = LEGACY_FLOW_REGION, chosen?: number): number {
+  // `chosen`: how many muscle questions a trace picked; without it, or with none picked, the whole list counts
+  return Math.min(NARROWING.maxQuestions, movementCount(mode, region) + (chosen || discriminatorIds(region).length));
 }
 
 /** How many structure-type questions the step asks at most. */
@@ -146,7 +147,7 @@ export function evaluateLive(input: NarrowingInput, mode: IntakeMode = 'region')
   const shown = !top ? [] : separated ? [top] : all.filter((c) => top.strength - c.strength < NARROWING.leadMargin).slice(0, NARROWING.maxCandidatesShown);
 
   // is the question set finished?
-  const muscleCapped = asked >= muscleStepCount(mode, region);
+  const muscleCapped = asked >= muscleStepCount(mode, region, input.trace?.questionIds.length);
   const structureComplete = sc.asked >= structureStepCount(region);
   const muscleEarlyStop = muscleLeads && separated && bandsVisible && st.status === 'separated';
   const finished = muscleLeads ? muscleCapped || muscleEarlyStop || (!available && separated) : structureComplete;
