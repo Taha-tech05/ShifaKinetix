@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
+import { ConversationView } from '../chat/thread/ConversationView';
 import { useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import { useTheme } from '../ui/ThemeProvider';
@@ -65,12 +66,8 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS }: Props
       <AppText variant="secondary">{t('care.threadIntro')}</AppText>
       {replied ? <AppText variant="h2" color={colors.accentText} accessibilityRole="header">{t('care.threadDoctorReplied')}</AppText> : null}
       {rows.length === 0 && !error ? <AppText variant="body">{t('care.threadEmpty')}</AppText> : null}
-      {rows.map((m) => (
-        <Card key={m.id} tone={m.role === 'doctor' ? undefined : 'gray'}>
-          <AppText variant="secondary" color={colors.muted}>{m.role === 'doctor' ? t('care.doctorName') : t('care.you')}</AppText>
-          <AppText variant="body">{m.text}</AppText>
-        </Card>
-      ))}
+      <ConversationView items={rows.map((m) => ({ id: String(m.id), mine: m.role !== 'doctor',
+        author: m.role === 'doctor' ? t('care.doctorName') : t('care.you'), text: m.text }))} />
       {error ? <AppText variant="secondary" accessibilityRole="alert">{t(careErrorKey(error))}</AppText> : null}
       <Button label={t('care.refresh')} variant="outline" onPress={() => { void load(); }} />
     </View>

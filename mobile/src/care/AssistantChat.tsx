@@ -1,10 +1,11 @@
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Linking, StyleSheet, TextInput, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
-import { MIN_TAP } from '../theme';
+import { ConversationView } from '../chat/thread/ConversationView';
+import { ThreadComposer } from '../chat/thread/ThreadComposer';
 import { isRegionEnabled } from '../regions/registry';
 import { useSettings, useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
@@ -88,23 +89,12 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
   return (
     <View style={styles.stack}>
       <AppText variant="secondary">{t('care.assistantIntro')}</AppText>
-      {rows.map((r) => (
-        <Card key={r.key} tone={r.role === 'assistant' ? 'gray' : undefined}>
-          <AppText variant="secondary" color={colors.muted}>{r.role === 'patient' ? t('care.you') : t('care.assistantName')}</AppText>
-          <AppText variant="body">{r.text}</AppText>
-          {r.aiLabel ? <AppText variant="secondary" color={colors.muted}>{r.aiLabel}</AppText> : null}
-        </Card>
-      ))}
+      <ConversationView items={rows.map((r) => ({ id: r.key, mine: r.role === 'patient',
+        author: r.role === 'patient' ? t('care.you') : t('care.assistantName'), text: r.text, note: r.aiLabel }))} />
       {error ? <AppText variant="secondary" color={colors.text} accessibilityRole="alert">{t(careErrorKey(error))}</AppText> : null}
       {error?.kind === 'region' ? null : (
-        <View style={styles.stack}>
-          <TextInput
-            value={text} onChangeText={setText} multiline maxLength={2000} editable={!busy}
-            accessibilityLabel={t('care.inputLabel')} placeholder={t('care.inputHint')} placeholderTextColor={colors.muted}
-            style={[styles.input, { color: colors.text, borderColor: colors.lineStrong }]}
-          />
-          <Button label={busy ? t('care.sending') : t('care.send')} disabled={busy || !text.trim()} onPress={() => { void send(); }} />
-        </View>
+        <ThreadComposer value={text} onChange={setText} onSend={() => { void send(); }} busy={busy}
+          sendLabel={busy ? t('care.sending') : t('care.send')} inputLabel={t('care.inputLabel')} placeholder={t('care.inputHint')} />
       )}
     </View>
   );
@@ -114,7 +104,4 @@ function Note({ text }: { text: string }) {
   return <Card tone="gray"><AppText variant="body" accessibilityRole="alert">{text}</AppText></Card>;
 }
 
-const styles = StyleSheet.create({
-  stack: { gap: 12 },
-  input: { minHeight: MIN_TAP, borderWidth: 1, borderRadius: 12, padding: 12, fontSize: 16 },
-});
+const styles = StyleSheet.create({ stack: { gap: 12 } });
