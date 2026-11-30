@@ -2,7 +2,7 @@
 
 Draft, awaiting clinician review. Demo only, not for real patients.
 
-**State: the choices are approved by Zaid (2026-11-30): add `ankle.spreads` (A, needs Saud for the id); hide the chip for the shoulder until Saud agrees an id (B). Question 5 is not reviewed and no phone check was done. The question 5 map changes below are made (branch `feature/A-zd5-zone-maps`). `ankle.spreads` and the shoulder chip are NOT done.** Checked by reading the
+**State: the choices are approved by Zaid (2026-11-30): add `ankle.spreads` (A, needs Saud for the id); hide the chip for the shoulder until Saud agrees an id (B). Question 5 is not reviewed and no phone check was done. The question 5 map changes below are made (branch `feature/A-zd5-zone-maps`). `ankle.spreads` and the shoulder ids are added (see "IDs added"); the shoulder phone change is NOT done.** Checked by reading the
 code and files on `develop` (`93cd609`) with the ZD-MAP branch on top; not run on a phone.
 
 ## 1. "It spreads or travels" is dropped for the ankle and the shoulder
@@ -44,7 +44,8 @@ while DEC-1 is "no".
 ## Approval
 
 - [x] Zaid approves the proposed answers to questions 1 to 4, 6 and 7 and the choices in section 1 (2026-11-30). For question 6 this accepts that it is unchecked, not that the boxes are right
-- [ ] Saud agrees the ids
+- [x] Saud agrees the ids: `ankle.spreads`, and `spreads` and `elsewhere` for the shoulder (Saud's message to Zaid, 2026-11-30; not recorded on GitHub)
+- [ ] Taha agrees the `formats.md` note (frozen file)
 - [ ] Question 5 reviewed
 
 ## Question 5: short list (Zaid's answers, 2026-11-30; the rest of question 5 is NOT reviewed)
@@ -64,3 +65,14 @@ ligaments and other structures are placed by name rules (`mobile/scripts/region-
 Not covered: every other ligament, capsule and small bone entry was not judged one by one; nothing was looked at on the 3D body.
 
 These are demo choices by Person A, not an anatomy or clinical review. **Changes 2 to 5 are made** in `mobile/scripts/region-defs.mjs` and `scripts/add_movement_zones.py` and rebuilt: only the femur, tibia, nucleus pulposus and flexor hallucis longus entries change zones (the sacrospinous ligament keeps its zones; only its rule name changed). Because flexor hallucis longus is in the muscle file, a pain location under the sole or at the inner ankle can now count for it in the ankle ranking. Not checked on a phone or on the 3D body.
+
+## IDs added (2026-11-30)
+
+- **Saud ran the phone and server code and confirmed section 1** (message to Zaid), and found that the shoulder drops "somewhere else" too.
+- `ankle.spreads` is on the ankle's closed list, added through `scripts/add_movement_zones.py`. The phone builds that id already, so no
+  phone change is needed for it. The ankle movements' own lists are unchanged.
+- The shoulder list has `spreads` and `elsewhere` (hand-edited; it has no generator). **The shoulder still drops both** until the phone
+  sends them without the `shoulder.` prefix (Taha). Hiding "spreads" until then is fine but does not help "somewhere else".
+- No muscle lists any of them as a typical zone. `shared/formats.md` has a note for the shoulder exception: **frozen file, needs all three.**
+- **Left for later:** the ankle's list of choices shown without pointing still has no "spreads". Both calf raises already have 6.
+- Not run on a phone.

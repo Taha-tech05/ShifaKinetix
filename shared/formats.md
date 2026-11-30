@@ -114,7 +114,8 @@ Unchanged in version 3. The rule `REGION_UNSUPPORTED` (a region with no register
 - Zone ids come from the closed list of the region (`shared/pain_zones_<region>.json`; the shoulder's is
   `shared/pain_zones_shoulder.json`). Ids of the new regions start with the region name (`knee.front_thigh`). The server drops
   any id not in the list.
-- `<region>.spreads` and `<region>.elsewhere` are valid ids. `spreads` is never a muscle's typical zone.
+- `<region>.spreads` and `<region>.elsewhere` are valid ids where the region's list holds them. **The shoulder is the exception:** its ids
+  have no prefix, so it uses `spreads` and `elsewhere` (ZD-5). `spreads` and `elsewhere` are never a muscle's typical zone.
 - The zone answer never changes the gate verdict. It only refines the order of muscles that narrowing already chose, which is
   seen by the doctor only. Where a muscle typically hurts is `shared/muscle_pain_zones.json`.
 - Numbness or tingling during a movement is **not** part of this version. It needs a new gate input and rule, in its own round
