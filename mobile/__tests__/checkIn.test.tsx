@@ -130,6 +130,17 @@ test('a region the server has not switched on says so, with 1122 and no retry', 
   expect(dump()).toContain('1122');
 });
 
+test('check-in is a conversation: each question and the patient\'s own answer stay above, and a red flag shows only the urgent view', async () => {
+  await open();
+  await press(t('answer.no'));
+  expect(dump()).toContain(ASKED[0].wording);
+  expect(dump()).toContain(ASKED[1].wording);
+  expect(dump()).toContain(t('checkIn.same'));
+  await press(t('answer.yes'));
+  expect(dump()).toContain(t('urgent.title'));
+  for (const earlier of [ASKED[0].wording, ASKED[1].wording, t('checkIn.same')]) expect(dump()).not.toContain(earlier);
+});
+
 test('"worse" with calm answers still sends the patient to a doctor', async () => {
   await act(async () => { tree = create(<CheckIn api={api()} intakeId="a-1" region="shoulder" />); });
   await press(t('checkIn.worse'));
