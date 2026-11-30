@@ -11,6 +11,9 @@ interface TraceStore {
   drawing: boolean;
   /** Increases with every turn button, so the same side can be asked for twice. */
   turn: { yaw: number; n: number } | null;
+  /** True when the 3D body could not be shown: the list is then used. */
+  bodyFailed: boolean;
+  setBodyFailed: (failed: boolean) => void;
   dispatch: (a: TraceAction) => void;
   setDrawing: (drawing: boolean) => void;
   turnTo: (yaw: number) => void;
@@ -21,10 +24,12 @@ export const useTrace = create<TraceStore>((set) => ({
   trace: EMPTY,
   drawing: true,
   turn: null,
+  bodyFailed: false,
+  setBodyFailed: (bodyFailed) => set({ bodyFailed }),
   dispatch: (a) => set((s) => ({ trace: traceReducer(s.trace, a) })),
   setDrawing: (drawing) => set({ drawing }),
   turnTo: (yaw) => set((s) => ({ turn: { yaw, n: (s.turn?.n ?? 0) + 1 }, drawing: false })),
-  reset: () => set({ trace: EMPTY, drawing: true, turn: null }),
+  reset: () => set({ trace: EMPTY, drawing: true, turn: null, bodyFailed: false }),
 }));
 
 useSession.subscribe((next, previous) => {

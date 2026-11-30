@@ -45,7 +45,8 @@ test('a sample with no area is kept as a point but makes no stop, so noise canno
 test.each([
   ['points', Array.from({ length: LIMITS.points + 5 }, () => a)],
   ['stops', Array.from({ length: LIMITS.stops + 3 }, (_, i) => (i % 2 ? a : b))],
-  ['strokes', Array.from({ length: LIMITS.strokes + 3 }, () => [a, end]).flat()],
+  // drawn lines (two samples each): taps have their own, larger limit (traceInput.test.tsx)
+  ['strokes', Array.from({ length: LIMITS.strokes + 3 }, () => [a, a, end]).flat()],
 ])('at the %s limit nothing more is accepted and the patient is told; undo makes room', (_n, actions) => {
   const s = run(...actions);
   expect(s.full).toBe(true);
