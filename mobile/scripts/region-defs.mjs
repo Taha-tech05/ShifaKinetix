@@ -122,7 +122,9 @@ export const REGION_DEFS = {
   ankle: {
     sided: true,
     packRegions: ['ankle_foot'],
-    extra: /^(tibialis anterior|tibialis posterior|extensor digitorum longus|extensor hallucis longus|flexor digitorum longus|flexor hallucis longus|fibularis |lateral head of gastrocnemius|medial head of gastrocnemius|soleus|tibia$|fibula$|anterior tibiofibular|transverse tibiofibular|calcaneofibular)/,
+    extra: /^(tibialis anterior|tibialis posterior|extensor digitorum longus|extensor hallucis longus|flexor digitorum longus|flexor hallucis longus|flexor digitorum brevis$|extensor digitorum brevis$|fibularis |lateral head of gastrocnemius|medial head of gastrocnemius|soleus|tibia$|fibula$|anterior tibiofibular|transverse tibiofibular|calcaneofibular)/,
+    // the pack tags the HAND's "abductor digiti minimi" as ankle_foot; the foot's own muscle is "abductor digiti minimi of foot" and stays
+    exclude: /^abductor digiti minimi$/,
     zoneFile: 'pain_zones_ankle.json', zonePrefix: 'ankle.', muscleKey: 'ankle',
     rules: [
       ['tibia', /^tibia$/, ['shin_front', 'inner_lower_leg', 'inner_ankle']],
@@ -150,6 +152,9 @@ export const REGION_DEFS = {
       ['sinus-tarsi', /anterior talocalcaneal/, ['outer_ankle']],
       ['great-toe-capsule', /interphalangeal joint of great toe/, ['toes_underside']],
       ['digiti-minimi', /abductor digiti minimi/, ['outer_foot', 'sole_of_foot']],
+      // foot muscles the pack tags forearm_wrist
+      ['short-toe-flexor', /^flexor digitorum brevis$/, ['sole_of_foot']],
+      ['short-toe-extensor', /^extensor digitorum brevis$/, ['top_of_foot']],
       ['fibularis-tertius', /fibularis tertius/, ['ankle_front', 'outer_lower_leg']],
       ['foot-muscles', /of foot$|abductor hallucis|flexor hallucis brevis|extensor hallucis brevis|lumbrical|interossei muscles/, ['sole_of_foot']],
     ],
@@ -183,6 +188,8 @@ export const REGION_DEFS = {
     sided: true,
     packRegions: ['hip_glute'],
     extra: /^(psoas|iliacus|pectineus|rectus femoris|sartorius|tensor fasciae latae|gracilis|adductor |femur$|obturator|gemell|quadratus femoris|piriformis)/,
+    // the pack tags "adductor pollicis longus" as thigh; its meshes are out on the arm (the "adductor " rule above would take it)
+    exclude: /^adductor pollicis/,
     rules: [
       ['glutes', /^gluteus (maximus|medius|minimus)/, ['back', 'outer']],
       ['deep-rotators', /piriformis|obturator|gemell|quadratus femoris/, ['back']],
@@ -202,6 +209,8 @@ export const REGION_DEFS = {
     sided: true,
     packRegions: ['elbow'],
     extra: /^(biceps brachii|brachialis|triceps brachii|brachioradialis|pronator teres|anconeus|humerus$|radius$|ulna$|supinator|flexor carpi|extensor carpi radialis|(humeral|ulnar) head of (flexor|extensor) carpi ulnaris|palmaris longus)/,
+    // the pack tags the wrist's collateral ligaments as elbow; they sit at the wrist and stay in the wrist map
+    exclude: /of wrist joint/,
     rules: [
       ['extensor-carpi-ulnaris', /head of extensor carpi ulnaris/, ['outer']],
       ['palmaris-longus', /palmaris longus/, ['inner']],
@@ -238,7 +247,9 @@ export const REGION_DEFS = {
   wrist: {
     sided: true,
     packRegions: [],
-    extra: /^(abductor pollicis brevis|opponens pollicis|(flexor|opponens) digiti minimi of hand|(dorsal|palmar) interossei muscles of hand|lumbricals muscles of hand|palmaris longus|(humeral|ulnar) head of (flexor|extensor) carpi ulnaris|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|flexor retinaculum|extensor retinaculum|palmar radiocarpal|dorsal radiocarpal|radiocarpal|ulnocarpal|radial collateral ligament of wrist|ulnar collateral ligament of wrist|carpal|intercarpal|pisohamate|pisometacarpal|palmar carpometacarpal|dorsal carpometacarpal)/,
+    extra: /^(abductor digiti minimi$|abductor pollicis brevis|opponens pollicis|(flexor|opponens) digiti minimi of hand|(dorsal|palmar) interossei muscles of hand|lumbricals muscles of hand|palmaris longus|(humeral|ulnar) head of (flexor|extensor) carpi ulnaris|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|flexor retinaculum|extensor retinaculum|palmar radiocarpal|dorsal radiocarpal|radiocarpal|ulnocarpal|radial collateral ligament of wrist|ulnar collateral ligament of wrist|carpal|intercarpal|pisohamate|pisometacarpal|palmar carpometacarpal|dorsal carpometacarpal)/,
+    // "trapezoid ligament" is at the collar bone, not the wrist (the "trapezoid" carpal rule would take it)
+    exclude: /^trapezoid ligament$/,
     rules: [
       ['carpal-bones', /scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate/, ['front', 'back']],
       ['palmar', /palmar|flexor retinaculum|pisohamate|pisometacarpal/, ['front']],
@@ -247,7 +258,7 @@ export const REGION_DEFS = {
       ['ulnar-side', /ulnar collateral|ulnocarpal/, ['inner']],
       // muscle placements follow the subRegion of each muscle in shared/narrowing_wrist.json
       ['thumb-side-muscles', /abductor pollicis brevis|opponens pollicis/, ['outer']],
-      ['little-finger-muscles', /(flexor|opponens) digiti minimi of hand/, ['inner']],
+      ['little-finger-muscles', /(flexor|opponens) digiti minimi of hand|^abductor digiti minimi$/, ['inner']],
       ['interossei', /interossei muscles of hand/, ['front', 'back']],
       ['palm-muscles', /lumbricals muscles of hand|palmaris longus/, ['front']],
       ['flexor-carpi-ulnaris', /head of flexor carpi ulnaris/, ['inner']],
@@ -315,13 +326,15 @@ export const REGION_DEFS = {
     sided: true,
     packRegions: ['forearm_wrist'],
     extra: /^(extensor digiti minimi$|extensor indicis|palmaris longus)/,
+    // the pack tags the toe flexors and extensors (lower leg and foot) forearm_wrist; they are in the calf and ankle maps
     // "carp" drops the carpal bones and their joints; "carpi" (the wrist flexor and extensor muscles of the forearm) stays
-    exclude: /abductor pollicis brevis|ligament|capsule|retinaculum|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|carp(?!i (ulnaris|radialis))/,
+    exclude: /(flexor|extensor) digitorum (longus|brevis)|abductor pollicis brevis|ligament|capsule|retinaculum|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|carp(?!i (ulnaris|radialis))/,
     rules: [
       ['ulnar-side-muscles', /head of (flexor|extensor) carpi ulnaris/, ['inner']],
       ['flexors', /flexor|pronator|palmaris/, ['front']],
       ['extensors', /extensor|supinator|anconeus|abductor pollicis longus/, ['back']],
       ['brachioradialis', /brachioradialis/, ['outer']],
+      ['radial-wrist-extensors', /extensor carpi radialis/, ['outer']], // also 'back' (extensors above): narrowing_forearm says outer_back
       ['interosseus-membrane', /interosseus membrane of forearm/, ['front', 'back']],
       ['distal-radioulnar-disc', /distal radio ulnar/, ['bottom']],
       ['radius', /^radius$/, ['outer', 'front', 'back']],

@@ -141,7 +141,8 @@ export function mergeUniversal(region: string, qDoc: QuestionsDoc, rDoc: RulesDo
     const name = at < 0 ? item : item.slice(0, at);
     const ids = at < 0 ? '' : item.slice(at + 1);
     if (name !== 'universal') throw new UniversalBlockError(`${region}: unknown include ${item}`);
-    const chosen = ids ? ids.split(',').filter((i) => i) : shared;
+    // After a colon every id must be real: an empty one ("universal:" or a stray comma) fails here instead of loading no question.
+    const chosen = at < 0 ? shared : ids.split(',');
     for (const id of chosen) {
       if (!shared.includes(id)) throw new UniversalBlockError(`${region}: ${item} names a question the universal block does not have`);
       wanted.add(id);

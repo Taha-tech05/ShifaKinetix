@@ -13,7 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "server"))
+sys.path.insert(0, str(ROOT / "scripts"))
 from app.conditions import validate  # noqa: E402
+from bank_files import merged  # noqa: E402
 
 LABEL = "draft, awaiting clinician review"
 PROV = "provisional, doctor to confirm"
@@ -249,7 +251,7 @@ def main() -> None:
     listed = {s if isinstance(s, str) else s["url"] for s in
               json.loads((ROOT / "shared/clinical_sources.json").read_text(encoding="utf-8"))["sources"]}
     for region, rows in DEF.items():
-        bank = {x["questionId"]: x for x in json.loads((ROOT / f"shared/questions_{region}.json").read_text(encoding="utf-8"))["questions"]}
+        bank = {x["questionId"]: x for x in merged(region)[0]["questions"]}
         subs = [s["id"] for s in json.loads((ROOT / f"mobile/src/regions/data/regions_{region}.json").read_text(encoding="utf-8"))["subRegions"]]
         conds = []
         for cid, name, danger, src, feats in rows:

@@ -1,4 +1,4 @@
-const mockStore = { latestIntake: jest.fn(), pending: jest.fn(), syncOrdered: jest.fn() };
+const mockStore = { latestIntake: jest.fn(), pending: jest.fn(), syncOrdered: jest.fn(), markFinished: jest.fn(), isFinished: jest.fn() };
 const mockSession = { activeId: 'intake-1' as string | null, checkpoint: jest.fn() };
 jest.mock('../src/gate/safetySession', () => ({ openSafetySession: async () => mockSession }));
 jest.mock('../src/storage/nativeStore', () => ({ openIntakeStore: async () => mockStore }));
@@ -61,6 +61,7 @@ beforeEach(() => {
   mockSession.activeId = 'intake-1'; mockSession.checkpoint.mockReset().mockResolvedValue(undefined);
   mockStore.latestIntake.mockReset().mockResolvedValue('intake-1'); mockStore.pending.mockReset().mockResolvedValue([]);
   mockStore.syncOrdered.mockReset();
+  mockStore.markFinished.mockReset().mockResolvedValue(undefined); mockStore.isFinished.mockReset().mockResolvedValue(true);
   useServer.getState().disconnect();
   useServer.setState({ baseUrl: 'https://demo.example' });
   resetPendingUpload();
@@ -205,6 +206,85 @@ describe('a stricter server result', () => {
     server({ gate: 'SAFE' });
     await autoUploadAssessment();
     expect(stop()?.verdict).toBe('RED_FLAG');
+  });
+});
+
+// TA-6a: an empty upload queue is not "finished". Only a finished assessment lets a server "unclear" or "safe" count.
+describe('a half-finished assessment whose queue is empty', () => {
+  const stop = () => useServerStops.getState().stops['intake-1'];
+  beforeEach(() => { mockStore.isFinished.mockResolvedValue(false); });
+
+  test('a server CLARIFY does not take over', async () => {
+    storeSending(1); server({ gate: 'CLARIFY' });
+    expect((await autoUploadAssessment()).ok).toBe(true);
+    expect(stop()).toBeUndefined();
+  });
+  test('a server red flag applies at once', async () => {
+    storeSending(1); server({ gate: 'RED_FLAG' });
+    await autoUploadAssessment();
+    expect(stop()?.verdict).toBe('RED_FLAG');
+  });
+  test('a server SAFE clears no earlier stop', async () => {
+    mockStore.isFinished.mockResolvedValue(true);
+    storeSending(1); server({ gate: 'CLARIFY' });
+    await autoUploadAssessment();
+    mockStore.isFinished.mockResolvedValue(false);
+    server({ gate: 'SAFE' });
+    await autoUploadAssessment();
+    expect(stop()?.verdict).toBe('CLARIFY');
+  });
+  test('"finished" is read after the server answered, so a change made while waiting counts', async () => {
+    const order: string[] = [];
+    storeSending(1); server({ gate: 'CLARIFY' });
+    const real = request.getMockImplementation()!;
+    request.mockImplementation(async (url: string, init: { body?: string }) => { if (url.endsWith('/gate')) order.push('gate'); return real(url, init); });
+    mockStore.isFinished.mockImplementation(async () => { order.push('finished?'); return false; });
+    await autoUploadAssessment();
+    expect(order).toEqual(['gate', 'finished?']);
+  });
+});
+
+describe('an end screen marks the open assessment as finished', () => {
+  test.each([['urgent', <Urgent key="u" />], ['unclear', <Unclear key="n" />], ['result', <Result key="r" />]] as const)(
+    'the %s screen: the context is saved, then finished, then the upload', async (_n, el) => {
+      const order: string[] = [];
+      storeSending(1); server();
+      mockSession.checkpoint.mockImplementation(async () => { order.push('context'); });
+      mockStore.markFinished.mockImplementation(async (id: string) => { order.push(`finished:${id}`); });
+      mockStore.syncOrdered.mockImplementation(async () => { order.push('upload'); return { sent: 0, remaining: 0 }; });
+      await mount(el);
+      expect(order.slice(0, 2)).toEqual(['context', 'finished:intake-1']);
+      expect(order.indexOf('upload')).toBeGreaterThan(1);
+    });
+  test('also with automatic upload switched off, and nothing is sent', async () => {
+    process.env.EXPO_PUBLIC_AUTO_UPLOAD = 'off';
+    server();
+    await mount(<AutoUploadNotice />);
+    expect(mockStore.markFinished).toHaveBeenCalledWith('intake-1');
+    expect(request).not.toHaveBeenCalled();
+  });
+  test('with no open assessment nothing is marked: the newest saved one may be half-done', async () => {
+    mockSession.activeId = null; storeSending(0); server();
+    await mount(<Urgent />);
+    expect(mockStore.markFinished).not.toHaveBeenCalled();
+  });
+  test('a failed re-check still marks it, so a stricter server result is not ignored', async () => {
+    mockSession.checkpoint.mockRejectedValue(new Error('x')); server();
+    await mount(<AutoUploadNotice />);
+    expect(mockStore.markFinished).toHaveBeenCalledWith('intake-1');
+  });
+  test('a failure to save "finished" never stops the upload', async () => {
+    mockStore.markFinished.mockRejectedValue(new Error('disk')); storeSending(1); server({ gate: 'RED_FLAG' });
+    await mount(<Urgent />);
+    expect(urls().filter((u) => u.endsWith('/sync/answers'))).toHaveLength(1);
+    expect(useServerStops.getState().stops['intake-1']?.verdict).toBe('RED_FLAG');
+  });
+  test('a retry never marks: it only sends an assessment that already reached the end', async () => {
+    server();
+    usePendingUpload.setState({ intakeId: 'intake-1' });
+    storeSending(1);
+    await act(async () => { await retryPendingUpload(); });
+    expect(mockStore.markFinished).not.toHaveBeenCalled();
   });
 });
 

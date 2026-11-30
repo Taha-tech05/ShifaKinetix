@@ -62,8 +62,8 @@ export default function ServerSync() {
     }
   };
 
-  // The server verdict counts only after a complete upload; a partial or failed upload leaves it unconfirmed.
-  const serverVerdict = result && result.remaining === 0 ? result.serverVerdict : null;
+  // The server verdict counts only after a complete upload of a finished assessment; otherwise it stays unconfirmed. A red flag always counts.
+  const serverVerdict = result && (result.serverVerdict === 'RED_FLAG' || (result.remaining === 0 && result.finished)) ? result.serverVerdict : null;
   const shown = shownVerdict(phone, serverVerdict);
   return (
     <ServerScreen title="Sync status">
@@ -80,6 +80,9 @@ export default function ServerSync() {
         <AppText variant="secondary" color={colors.muted}>{`Phone: ${phone ?? 'not checked'}. Server: ${serverVerdict ?? 'not confirmed'}.`}</AppText>
         {result && result.remaining > 0 ? (
           <AppText variant="secondary" color={colors.caution}>{`${result.sent} uploaded, ${result.remaining} still waiting. Upload again.`}</AppText>
+        ) : null}
+        {result && !result.finished ? (
+          <AppText variant="secondary" color={colors.caution}>This assessment is not finished yet, so the server result is not final.</AppText>
         ) : null}
         {result && result.remaining === 0 ? <AppText variant="secondary" color={colors.muted}>{`Upload confirmed by the server (${result.sent} new event(s)).`}</AppText> : null}
         <Button label="Server report" variant="outline" onPress={() => router.push('/server/report' as never)} />

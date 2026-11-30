@@ -6,7 +6,11 @@ copied from the region's rule file. Synthetic cases only.
 """
 
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bank_files import merged  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = "docs/gate-contract.md"
@@ -23,18 +27,15 @@ REASONS = {
 class Region:
     def __init__(self, region, base):
         self.region = region
-        self.rules = {r["ruleId"]: r for r in self._load(f"gate_rules_{region}.json")["rules"]}
-        self.questions = {q["questionId"]: q for q in self._load(f"questions_{region}.json")["questions"]}
+        questions, rules = merged(region)
+        self.rules = {r["ruleId"]: r for r in rules["rules"]}
+        self.questions = {q["questionId"]: q for q in questions["questions"]}
         self.base = base  # the low-risk complete path
         # An always-asked yes/no question that a builder does not list yet (a newly added red flag) is answered No on the low-risk path.
         for qid, q in self.questions.items():
             if q["required"] and q["type"] == "yesno" and qid not in base:
                 base[qid] = False
         self.cases: list[dict] = []
-
-    @staticmethod
-    def _load(name):
-        return json.loads((ROOT / "shared" / name).read_text(encoding="utf-8"))
 
     def ans(self, question_id, value):
         """One saved answer. None means 'Not sure'; '?!' means 'Not sure' again after the clarification."""

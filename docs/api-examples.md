@@ -1030,7 +1030,7 @@ Response (200):
       "patientName": "Ana",
       "status": "escalated",
       "escalatedAt": "<time>",
-      "messageCount": 4
+      "messageCount": 5
     }
   ],
   "total": 2
@@ -1059,7 +1059,7 @@ Response (200):
         "<... 6 more items, shortened in this document>"
       ],
       "trigger": {
-        "messageId": 5,
+        "source": "sync",
         "detected": []
       }
     },
@@ -1085,7 +1085,7 @@ Response (200):
       },
       "at": "<time>"
     },
-    "<... 2 more items, shortened in this document>"
+    "<... 3 more items, shortened in this document>"
   ],
   "latestDraft": {
     "id": 1,
@@ -1096,8 +1096,7 @@ Response (200):
       "label": "draft, awaiting clinician review",
       "subjective": {
         "patientWords": [
-          "I have chest pain",
-          "it is getting worse"
+          "I have chest pain"
         ],
         "note": "The patient's own words, newest last."
       },
@@ -1121,7 +1120,7 @@ Response (200):
           "<... 6 more items, shortened in this document>"
         ],
         "escalatedBecause": {
-          "messageId": 5,
+          "source": "sync",
           "detected": []
         },
         "note": "No ranking or differential: the safety gate stopped this patient."
@@ -1146,8 +1145,7 @@ Response (200):
         "label": "draft, awaiting clinician review",
         "subjective": {
           "patientWords": [
-            "I have chest pain",
-            "it is getting worse"
+            "I have chest pain"
           ],
           "note": "The patient's own words, newest last."
         },
@@ -1171,7 +1169,7 @@ Response (200):
             "<... 6 more items, shortened in this document>"
           ],
           "escalatedBecause": {
-            "messageId": 5,
+            "source": "sync",
             "detected": []
           },
           "note": "No ranking or differential: the safety gate stopped this patient."
@@ -1234,7 +1232,7 @@ Response (200):
           "<... 6 more items, shortened in this document>"
         ],
         "escalatedBecause": {
-          "messageId": 5,
+          "source": "sync",
           "detected": []
         },
         "note": "No ranking or differential: the safety gate stopped this patient."
@@ -1305,7 +1303,7 @@ Response (200):
           "<... 6 more items, shortened in this document>"
         ],
         "escalatedBecause": {
-          "messageId": 5,
+          "source": "sync",
           "detected": []
         },
         "note": "No ranking or differential: the safety gate stopped this patient."
@@ -1376,7 +1374,7 @@ Response (200):
           "<... 6 more items, shortened in this document>"
         ],
         "escalatedBecause": {
-          "messageId": 5,
+          "source": "sync",
           "detected": []
         },
         "note": "No ranking or differential: the safety gate stopped this patient."
@@ -1424,12 +1422,12 @@ Response (200):
       },
       "at": "<time>"
     },
-    "<... 3 more items, shortened in this document>"
+    "<... 4 more items, shortened in this document>"
   ],
-  "lastId": 7,
+  "lastId": 8,
   "moreAvailable": false,
   "doctorReplied": true,
-  "lastDoctorMessageId": 7,
+  "lastDoctorMessageId": 8,
   "lastDoctorMessageAt": "<time>"
 }
 ```

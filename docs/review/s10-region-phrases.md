@@ -15,13 +15,10 @@ The English lists below are the base phrases. The script also adds predictable v
 "is / has gone / has become / has turned / went / feels / is really / is very" after a body part, "left / right" before
 many body parts, "even" after cant or cannot, and "just" before wont or will not). The JSON holds them all.
 
-`chest` and `breathing` use the existing phrases in the regions whose banks ask them.
+`chest` and `breathing` use the existing phrases in the regions whose banks ask them. The chest and abdomen banks ask both
+(from version 4), so those phrases open them there too once a region is switched on. Word-for-word matching still misses other wordings.
 
-## A gap that phrases cannot fix
-
-**The abdomen bank does not ask `chest`.** Typed chest pain in an abdomen chat opens nothing. A phrase can only open a question the bank already asks, so Zaid, Saud and the doctor need to decide what should happen before the abdomen is switched on.
-
-## Trial run with everything switched on (2026-11-29, temporary copy)
+## Trial run with everything switched on (2026-11-29, temporary copy, before PR #100)
 
 Each of the 363 draft entries had its first phrase typed into chat, in an otherwise SAFE intake. All opened their question, and the low-risk answers to whatever opened returned the result to SAFE. With the danger answer, 321 gave RED_FLAG and 42 stayed SAFE: 14 questions in three languages, marked **Check** below. In these intakes the recorded start was not an injury.
 
@@ -818,11 +815,11 @@ A hit opens this question (danger answer: `true`).
 ### `chest.sudden_pressure`: Did the chest pain or discomfort start suddenly and not go away, feeling like squeezing, pressure, burning or indigestion?
 
 A hit opens this question (danger answer: `true`).
-**Note:** This bank has no `chest` question, so plain "chest pain" opens this one, which asks about sudden pain that has not gone away. A patient may then answer No. Is another route needed?
+**Note:** Plain chest-pain words open the shared `chest` question (live list). These wordings open this one too, because they say the pain came on suddenly or will not go away. Are any missing?
 
-- **en:** chest pain; pain in my chest; chest pressure; chest tightness; tight chest; heart attack; chest hurts; crushing chest; pressure on my chest; heavy chest; chest feels tight; squeezing in my chest; burning in my chest; chest feels like it is being squeezed; chest is being squeezed
-- **roman:** seene mein dard; seene me dard; seene mein jakran; seene par bojh; chhati mein dard; dil mein dard; seene mein dabao
-- **ur:** سینے میں درد; سینے میں جکڑن; سینے پر بوجھ; دل میں درد; سینے میں دباؤ; چھاتی میں درد
+- **en:** sudden chest pain; sudden pain in my chest; sudden chest pressure; sudden chest tightness; sudden crushing chest pain; chest pain started suddenly; chest pain came on suddenly; chest pain will not go away; chest pain wont go away; chest pain does not go away; chest pain is not going away; chest feels like it is being squeezed; chest is being squeezed
+- **roman:** achanak seene mein dard; seene mein achanak dard; seene ka dard khatam nahi ho raha; seene ka dard nahi ja raha
+- **ur:** اچانک سینے میں درد; سینے میں اچانک درد; سینے کا درد ختم نہیں ہو رہا; سینے کا درد نہیں جا رہا
 
 - [ ] Zaid checked
 - [ ] Saud checked

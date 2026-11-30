@@ -689,3 +689,38 @@ fixed question of that region's bank (formats v3). `tests/test_all_regions.py` s
 default only the shoulder is on.
 
 Also: `evidence.GENERIC` now lists every region name, so a region word alone never makes a reference sentence "about this condition".
+
+## Added 2026-11-29: red flag to the doctor, assessment list, muscles and chat rules
+
+Draft, awaiting clinician review. Demo only, not for real patients. Where an older section above disagrees, this one is right.
+
+### A red flag in an upload reaches the doctor (SA-3)
+- When `POST /sync/answers` or `POST /sync/context` ends in `RED_FLAG`, the intake's thread is **escalated**, in every region. The upload reply itself is unchanged.
+- Once per intake. A retry (`duplicate`) never adds a second thread, message or draft; it does raise the thread if the first upload did not. A later `SAFE` result never closes it.
+- `escalation.trigger` is `{"source": "sync", "detected": []}`. The patient's thread gets one fixed referral sentence for the intake's region. No AI text and no typed words. The doctor gets the usual code-built draft, now with **the intake's own question wording** in every region.
+- The draft is made **at upload time**, so it does not hold chat messages written afterwards; `POST /doctor/threads/{id}/draft` makes a fresh one that does.
+- The **first** chat message after such an escalation gets the referral reply (`kind: "escalation"`, `next.action: "escalate"`), as before. Later ones get the `notice`.
+- The server has **no "unfinished assessment" state**, so every uploaded red flag is raised. How to treat an unfinished record, once early upload exists, is doctor question D11.
+
+### `GET /intakes` (SA-9)
+- A doctor gets every assessment, a patient only their own; every other role gets `403 ROLE_NOT_ALLOWED`.
+- `?limit=` 1 to 200 (default 50) and `?offset=`; bad values are `422 PAGING_MALFORMED`. Newest first.
+- Reply: `{intakes: [{intakeId, region, createdAt, lastGateVerdict, threadStatus}], total}`. A doctor also gets `patientId` and `patientName` (never an email).
+- `lastGateVerdict` is the last gate run in the audit log, or `null`. Listing runs no gate. **`null` is never "safe"**: call `GET /intakes/{id}/gate` for a fresh result.
+
+### Doctor-report muscles for regions with no movements (SA-4)
+- For abdomen, calf, chest, elbow, forearm, head, hip, neck and wrist, `narrowing` in the doctor report is ranked from the yes and no answers to the fixed muscle questions in the context's `appAnswers` (`shared/narrowing_bank_<region>.json`, constants from `shared/narrowing_config.json`). **No new key**: the shape is the agreed `{candidates, cluster}`.
+- Only a clear yes or no counts. The patient report is unchanged. A stopped patient gets no ranking.
+- The phone also adds a small starting value for the tapped spot; the server does not, so the order of near-equal muscles can differ from the phone's.
+- `muscleNote` for these regions is always built by code and says the muscles come from the questions, not from movements.
+
+### Chat only asks for movements the patient flow allows (SA-5)
+- Chat may ask for a movement only for the shoulder, knee, ankle and lower back, and for the last three only movements marked `inPatientFlow` (never one waiting for the doctor, never a straight leg raise). Every other region is never asked to move. The `SOON` rule is unchanged.
+
+### Typed words and the region (first part of SA-6)
+- `POST /intakes/{id}/chat` and `POST /answers/match` accept an optional **`region`**. It sets the region of an intake they create, with that region's content version.
+- `422 REGION_UNSUPPORTED` for an unknown region, `409 REGION_MISMATCH` if it differs from the intake's, `409 REGION_NOT_ENABLED` if typed text is off for it. A refused request creates nothing.
+- **Without `region` the old behaviour stays** (a new intake is a shoulder one). The phone does not send it yet, so it must before typed features are used on another region.
+- A confirmed match is stored with the intake's own content version, and its referral message names no other body part.
+- Which regions are switched on has **not** changed: only the shoulder.
+

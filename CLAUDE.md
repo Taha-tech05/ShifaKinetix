@@ -47,7 +47,7 @@
 - Movement steps always show "Move only as far as comfortable. Stop if pain is sharp or severe." Camera angle unclear -> "unknown" + "step back".
 - AI content is always labelled "AI-generated, not a diagnosis".
 - Roles: the SERVER decides who is a patient, doctor or physiotherapist. Registration never reads a role; a doctor or physiotherapist needs a server-side invite code. Every doctor or physiotherapist screen renders nothing and requests nothing until the server confirms the role (`RoleGate`, `useRoleApi`).
-- A typed write-in is only a proposal: it becomes an answer only after the patient confirms; otherwise it is `unknown` (value null), never false. Free text on red-flag questions stays behind the dev flag until the doctor decides.
+- A typed write-in is only a proposal: it becomes an answer only after the patient confirms. If the matcher ran and nothing is confirmed it is `unknown` (value null), never false. If the matcher could not run, or the confirm failed, nothing is saved: the question stays open, typed words are reported as not checked, and the patient taps an answer (DEC-7). Free text on red-flag questions stays behind the dev flag until the doctor decides.
 - A patient's typed words go only to `POST /answers/match` or the chat route; never logged, never in an error message.
 
 ## 4. Content rules

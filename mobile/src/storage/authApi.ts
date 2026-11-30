@@ -1,3 +1,4 @@
+import type { TKey } from '../i18n';
 import { checkBaseUrl } from './apiClient';
 import { ROLES } from './roles';
 import type { Role } from './roles';
@@ -25,6 +26,31 @@ const MESSAGES: Record<string, string> = {
   INVITE_CODE_INVALID: 'That invite code is not valid.',
 };
 
+/** A sentence key the login and register screens translate (the English `message` stays for developer screens and tests). */
+export interface AuthErrorKey { key: TKey; status?: number }
+
+const KEYS: Record<string, TKey> = {
+  BAD_CREDENTIALS: 'authErrors.badCredentials',
+  ACCOUNT_LOCKED: 'authErrors.accountLocked',
+  EMAIL_TAKEN: 'authErrors.emailTaken',
+  EMAIL_INVALID: 'authErrors.emailInvalid',
+  PASSWORD_INVALID: 'authErrors.passwordInvalid',
+  INVITE_CODE_INVALID: 'authErrors.inviteInvalid',
+  RESPONSE_INVALID: 'authErrors.badResponse',
+  NO_SERVER: 'authErrors.noServer',
+  ADDRESS_INVALID: 'authErrors.badAddress',
+};
+
+/** Which translated sentence fits this failure. Only the code, status and kind of error are read, never the server's text. */
+export function authErrorKey(e: unknown): AuthErrorKey {
+  if (e instanceof AuthError) {
+    if (e.code && KEYS[e.code]) return { key: KEYS[e.code] };
+    return e.status ? { key: 'authErrors.failed', status: e.status } : { key: 'authErrors.generic' };
+  }
+  if (e instanceof TypeError || (e as { name?: unknown } | null)?.name === 'AbortError') return { key: 'authErrors.unreachable' };
+  return { key: 'authErrors.generic' };
+}
+
 async function codeOf(response: Response): Promise<string | null> {
   try {
     const detail = ((await response.json()) as { detail?: { code?: unknown } } | null)?.detail;
@@ -48,7 +74,7 @@ async function post(baseUrl: string, path: string, body: Record<string, string>,
     }
     const v = await response.json() as { token?: unknown; user?: { id?: unknown; role?: unknown } } | null;
     if (!v || typeof v.token !== 'string' || !v.token.trim() || /[\r\n]/.test(v.token) || !v.user || typeof v.user.id !== 'string'
-      || !v.user.id || !ROLES.includes(v.user.role as Role)) throw new AuthError('The server sign-in response was not valid.', response.status, null);
+      || !v.user.id || !ROLES.includes(v.user.role as Role)) throw new AuthError('The server sign-in response was not valid.', response.status, 'RESPONSE_INVALID');
     return { token: v.token, identity: { id: v.user.id, role: v.user.role as Role } };
   } finally { clearTimeout(timer); }
 }

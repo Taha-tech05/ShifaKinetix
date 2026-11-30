@@ -7,7 +7,7 @@ import { CONTENT_VERSION } from '../src/gate/evaluate';
 import type { Verdict } from '../src/gate/evaluate';
 import { useSession } from '../src/store/session';
 
-const mockStore = { latestIntake: jest.fn(), pending: jest.fn(), syncOrdered: jest.fn() };
+const mockStore = { latestIntake: jest.fn(), pending: jest.fn(), syncOrdered: jest.fn(), markFinished: jest.fn(), isFinished: jest.fn() };
 const mockSession = { activeId: 'intake-1' as string | null, checkpoint: jest.fn() };
 jest.mock('../src/gate/safetySession', () => ({ openSafetySession: async () => mockSession }));
 jest.mock('../src/storage/nativeStore', () => ({ openIntakeStore: async () => mockStore }));
@@ -75,6 +75,7 @@ beforeEach(() => {
   mockSession.activeId = 'intake-1'; mockSession.checkpoint.mockReset().mockResolvedValue(undefined);
   mockStore.latestIntake.mockReset().mockResolvedValue('intake-1'); mockStore.pending.mockReset().mockResolvedValue([{}, {}]);
   mockStore.syncOrdered.mockReset();
+  mockStore.markFinished.mockReset().mockResolvedValue(undefined); mockStore.isFinished.mockReset().mockResolvedValue(true);
   useSession.setState({ gateVerdict: 'SAFE' });
 });
 afterEach(() => { if (tree) act(() => tree.unmount()); request.mockRestore(); useServer.getState().disconnect(); useSession.setState({ gateVerdict: null }); });
@@ -119,6 +120,20 @@ test('the phone is more cautious than the server: the phone verdict wins', async
   await press('Upload saved assessment');
   expect(text()).toContain('Not cleared');
   expect(text()).not.toContain('No safety stop found');
+});
+test('a half-finished assessment is not shown as cleared, even with an empty queue and a server SAFE', async () => {
+  mockStore.isFinished.mockResolvedValue(false);
+  connect(); storeSending(2); serverAnswers('SAFE'); await render();
+  await press('Upload saved assessment');
+  expect(text()).toContain('This assessment is not finished yet, so the server result is not final.');
+  expect(text()).toContain('Server: not confirmed');
+  expect(text()).not.toContain('No safety stop found');
+});
+test('a server red flag is shown for a half-finished or partly uploaded assessment', async () => {
+  mockStore.isFinished.mockResolvedValue(false);
+  connect(); storeSending(1, 2); serverAnswers('RED_FLAG'); await render();
+  await press('Upload saved assessment');
+  expect(text()).toContain('Urgent: please see a doctor now.');
 });
 test('a failed server request during upload is an error and is not cleared', async () => {
   connect(); storeSending(1);

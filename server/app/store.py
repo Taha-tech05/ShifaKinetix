@@ -204,6 +204,29 @@ def _with_open_hits(answers: list[dict[str, Any]], open_questions: set[str], ban
     return out
 
 
+def list_intakes(c: Connection, patient_id: str | None, limit: int, offset: int) -> list[dict[str, Any]]:
+    """Intakes newest first (ties break on the id, so pages are stable). `patient_id` None means every patient: the caller must
+    have checked that the reader is a doctor."""
+    latest = select(db.audit_log.c.verdict).where(db.audit_log.c.intake_id == db.intakes.c.id)         .order_by(db.audit_log.c.id.desc()).limit(1).scalar_subquery()
+    thread = select(db.threads.c.status).where(db.threads.c.intake_id == db.intakes.c.id).scalar_subquery()
+    query = select(db.intakes.c.id, db.intakes.c.patient_id, db.intakes.c.region, db.intakes.c.created_at,
+                   latest.label("verdict"), thread.label("thread_status"))
+    if patient_id is not None:
+        query = query.where(db.intakes.c.patient_id == patient_id)
+    query = query.order_by(db.intakes.c.created_at.desc(), db.intakes.c.id).limit(limit).offset(offset)
+    return [{"intakeId": r["id"], "patientId": r["patient_id"], "region": r["region"],
+             "createdAt": (r["created_at"] if r["created_at"].tzinfo else r["created_at"].replace(tzinfo=UTC)).astimezone(UTC).isoformat(),
+             "lastGateVerdict": r["verdict"], "threadStatus": r["thread_status"]}
+            for r in c.execute(query).mappings()]
+
+
+def count_intakes(c: Connection, patient_id: str | None) -> int:
+    query = select(func.count()).select_from(db.intakes)
+    if patient_id is not None:
+        query = query.where(db.intakes.c.patient_id == patient_id)
+    return c.execute(query).scalar_one()
+
+
 def gate_inputs(c: Connection, intake_id: str) -> tuple[Any, Any]:
     """(answers, movements) exactly as the session gate needs them."""
     bank = bank_for(intake_region(c, intake_id))

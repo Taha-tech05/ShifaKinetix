@@ -14,7 +14,7 @@ from typing import Any
 from sqlalchemy import Connection, func, insert, select, update
 
 from app import db, store
-from app.report import REFERRAL
+from app.report import referral_for
 from app.text_filter import blocked_reasons
 
 OPEN, ESCALATED, DOCTOR_REPLIED = "open", "escalated", "doctor_replied"
@@ -139,20 +139,35 @@ def escalate(c: Connection, intake_id: str, reason: dict[str, Any]) -> bool:
     return result.rowcount == 1
 
 
+def first_message_since_upload_escalation(c: Connection, intake_id: str) -> bool:
+    """True while the patient has sent at most one chat message (the one being handled) after an UPLOAD escalated the thread:
+    that message has not been answered yet, so the patient has had no chat reply saying a doctor is needed."""
+    thread = get_thread(c, intake_id)
+    if thread is None or thread["status"] != ESCALATED or (thread["escalation"] or {}).get("trigger", {}).get("source") != "sync":
+        return False
+    history = messages(c, intake_id)
+    raised = next((m["id"] for m in history if m["kind"] == "escalation" and m["meta"].get("sync")), None)
+    return raised is not None and sum(m["role"] == "patient" and m["id"] > raised for m in history) == 1
+
+
 # ---------------------------------------------------------------- SOAP draft
 
 
-def build_soap(c: Connection, intake_id: str, thread: dict[str, Any]) -> tuple[dict[str, Any], str]:
-    """(SOAP note, patient-facing reply text), built by code. The doctor edits both before anything is sent."""
-    gate = store.run_gate(c, intake_id, "soap_draft")
+def build_soap(c: Connection, intake_id: str, thread: dict[str, Any],
+               gate: dict[str, Any] | None = None) -> tuple[dict[str, Any], str]:
+    """(SOAP note, patient-facing reply text), built by code. The doctor edits both before anything is sent.
+
+    `gate`: a result the caller has just computed and audited from the same stored data; without it the gate runs here."""
+    gate = gate or store.run_gate(c, intake_id, "soap_draft")
     answers, _ = store.gate_inputs(c, intake_id)
     context = store.current_context(c, intake_id)
+    region = store.intake_region(c, intake_id)  # facts are named with the intake's own question wording
     said = [m["text"][:300] for m in messages(c, intake_id) if m["role"] == "patient"][-10:]
     reason = thread.get("escalation") or {}
     soap = {
         "label": LABEL,
         "subjective": {"patientWords": said, "note": "The patient's own words, newest last."},
-        "objective": [f"{f['label']}: {f['value']}" for f in store.facts(answers, context)],
+        "objective": [f"{f['label']}: {f['value']}" for f in store.facts(answers, context, region)],
         "assessment": {
             "gateVerdict": gate["verdict"],
             "level": gate.get("level"),
@@ -238,18 +253,19 @@ def approve(c: Connection, intake_id: str, doctor_id: str, version: int) -> dict
 
 
 def escalate_open_thread(c: Connection, intake_id: str, patient_id: str, gate: dict[str, Any],
-                         trigger: dict[str, Any], message_meta: dict[str, Any] | None = None) -> str:
+                         trigger: dict[str, Any], message_meta: dict[str, Any] | None = None, reuse_gate: bool = False) -> str:
     """Escalate the intake's thread once (referral text, AI draft for the doctor). Returns the thread status.
 
-    Shared by chat-style entry points: check-in and the write-in matcher. A thread that is already
-    escalated is left exactly as it is.
+    Shared by check-in, the write-in matcher and the upload routes. A thread that is already escalated is left
+    exactly as it is. The patient message is the fixed referral sentence of the intake's own region.
     """
     thread = ensure_thread(c, intake_id, patient_id)
     if thread["status"] == OPEN:
         reason = {"verdict": gate["verdict"], "level": gate.get("level"),
                   "firedRules": [r["ruleId"] for r in gate["firedRules"]], "trigger": trigger}
         if escalate(c, intake_id, reason):
-            soap, reply = build_soap(c, intake_id, get_thread(c, intake_id))  # type: ignore[arg-type]
+            soap, reply = build_soap(c, intake_id, get_thread(c, intake_id), gate if reuse_gate else None)  # type: ignore[arg-type]
             add_draft(c, intake_id, "ai", "draft", soap, reply)
-            add_message(c, intake_id, "assistant", "escalation", REFERRAL, {"gate": gate["verdict"], **(message_meta or {})})
+            add_message(c, intake_id, "assistant", "escalation", referral_for(store.intake_region(c, intake_id)),
+                        {"gate": gate["verdict"], **(message_meta or {})})
     return get_thread(c, intake_id)["status"]  # type: ignore[index]

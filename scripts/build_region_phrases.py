@@ -226,8 +226,8 @@ FLAGS = {
                        "An existing test requires that \"my hand went numb\" finds nothing here. Is that right for a patient?",
     ("lumbar", "sexual"): "The Urdu and Roman Urdu wording is sensitive: a native speaker must check it.",
     ("neck", "age65"): "Unlikely to be typed, and only these fixed wordings are caught.",
-    ("chest", "sudden_pressure"): "This bank has no `chest` question, so plain \"chest pain\" opens this one, which asks about sudden pain that "
-                                  "has not gone away. A patient may then answer No. Is another route needed?",
+    ("chest", "sudden_pressure"): "Plain chest-pain words open the shared `chest` question (live list). These wordings open this one too, "
+                                  "because they say the pain came on suddenly or will not go away. Are any missing?",
     ("wrist", "lost_feeling"): "\"Hand is numb\" opens this. An older test expects \"my hand went numb\" to find nothing outside the shoulder: "
                                "decide this before the wrist is switched on.",
     ("elbow", "swelling_fever"): "The question needs both; either word opens it. \"Arm is swollen\" is in this list (see the wrist note).",
@@ -383,11 +383,9 @@ def sheet():
         "The English lists below are the base phrases. The script also adds predictable variations (\"my / the / this\", and",
         "\"is / has gone / has become / has turned / went / feels / is really / is very\" after a body part, \"left / right\" before",
         "many body parts, \"even\" after cant or cannot, and \"just\" before wont or will not). The JSON holds them all.", "",
-        "`chest` and `breathing` use the existing phrases in the regions whose banks ask them.", "",
-        "## A gap that phrases cannot fix", "",
-        ("**The abdomen bank does not ask `chest`.** Typed chest pain in an abdomen chat opens nothing. A phrase can only open a question the bank "
-        "already asks, so Zaid, Saud and the doctor need to decide what should happen before the abdomen is switched on."), "",
-        "## Trial run with everything switched on (2026-11-29, temporary copy)", "",
+        "`chest` and `breathing` use the existing phrases in the regions whose banks ask them. The chest and abdomen banks ask both",
+        "(from version 4), so those phrases open them there too once a region is switched on. Word-for-word matching still misses other wordings.", "",
+        "## Trial run with everything switched on (2026-11-29, temporary copy, before PR #100)", "",
         ("Each of the 363 draft entries had its first phrase typed into chat, in an otherwise SAFE intake. All opened their question, and the "
          "low-risk answers to whatever opened returned the result to SAFE. With the danger answer, 321 gave RED_FLAG and 42 stayed SAFE: "
          "14 questions in three languages, marked **Check** below. In these intakes the recorded start was not an injury."), "",
