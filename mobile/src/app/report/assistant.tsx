@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
 import { AssistantChat } from '../../care/AssistantChat';
+import { useOpenUploadedIntake } from '../../care/useOpenUploadedIntake';
 import { Screen } from '../../components/Screen';
 import { SafeGuard } from '../../flow/SafeGuard';
-import { useServer } from '../../server/connection';
 import { useRoleApi } from '../../server/roleAccess';
 import { useSession } from '../../store/session';
 import { useT } from '../../store/settings';
@@ -12,11 +12,11 @@ export default function Assistant() {
   const t = useT();
   const access = useRoleApi('patient');
   const regionId = useSession((s) => s.selection?.regionId);
-  const intakeId = useServer((s) => s.recentIntakeIds[0] ?? null);
+  const intakeId = useOpenUploadedIntake();
   return (
     <SafeGuard>
       <Screen title={t('choice.assistant')} onBack={() => router.back()}>
-        <AssistantChat api={access?.api ?? null} intakeId={intakeId} regionId={regionId} />
+        {intakeId === undefined ? null : <AssistantChat api={access?.api ?? null} intakeId={intakeId} regionId={regionId} />}
       </Screen>
     </SafeGuard>
   );
