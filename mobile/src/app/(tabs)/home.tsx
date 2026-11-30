@@ -6,7 +6,6 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../../components/AppText';
 import { SosButton } from '../../components/SosButton';
-import { StatusChip } from '../../components/StatusChip';
 import type { TKey } from '../../i18n';
 import { useT } from '../../store/settings';
 import { FloatingControl } from '../../ui/FloatingControl';
@@ -37,7 +36,8 @@ const TILES: {
 
 /**
  * Home, laid out like the "Dashboard" of the light reference: title row with the round control and the bell-sized actions,
- * search pill, a big overview card, an upcoming appointment row with "View All", and the Quick Actions tiles.
+ * search pill, a big overview card and the Quick Actions tiles.
+ * No appointment or doctor activity is shown: the app has neither, and a made-up one would tell the patient something false.
  */
 export default function Home() {
   const { colors, scheme } = useTheme();
@@ -45,7 +45,6 @@ export default function Home() {
   const setPref = useThemePref((s) => s.setPref);
   const insets = useSafeAreaInsets();
   const t = useT();
-  const chevron = I18nManager.isRTL ? 'chevron-back' : 'chevron-forward';
   return (
     <View style={styles.root}>
       <GradientBackground />
@@ -106,47 +105,8 @@ export default function Home() {
           </GlassCard>
         </Animated.View>
 
-        <Animated.View entering={enter(3)}>
-          <GlassCard airy row>
-            <View style={styles.disc}>
-              <Ionicons name="pulse" size={22} color={colors.accentText} />
-            </View>
-            <View style={styles.grow}>
-              <AppText variant="bodyStrong">{t('home.todaysCare')}</AppText>
-              <AppText variant="secondary" color={colors.muted}>
-                {t('home.todaysCareBody')}
-              </AppText>
-            </View>
-            <StatusChip status="unknown" label={t('home.inReview')} />
-          </GlassCard>
-        </Animated.View>
-
-        <SectionHeader title={t('home.upcoming')} actionLabel={t('home.seeAll')} onAction={() => router.push('/my-care')} />
-        <Animated.View entering={enter(4)}>
-          <GlassCard airy row onPress={() => router.push('/my-care')} accessibilityLabel={`${t('home.upcomingDoctor')}, ${t('home.upcomingWhen')}`}>
-            <View style={styles.avatar}>
-              <AppText variant="bodyStrong" color={colors.onAccent}>
-                DA
-              </AppText>
-            </View>
-            <View style={styles.grow}>
-              <AppText variant="bodyStrong">{t('home.upcomingDoctor')}</AppText>
-              <AppText variant="secondary" color={colors.muted}>
-                {t('home.upcomingKind')}
-              </AppText>
-              <View style={styles.when}>
-                <Ionicons name="calendar-outline" size={16} color={colors.accentText} />
-                <AppText variant="secondary" color={colors.accentText} style={styles.bold}>
-                  {t('home.upcomingWhen')}
-                </AppText>
-              </View>
-            </View>
-            <Ionicons name={chevron} size={20} color={colors.muted} />
-          </GlassCard>
-        </Animated.View>
-
         <SectionHeader title={t('home.quickActions')} />
-        <Animated.View entering={enter(5)} style={styles.tiles}>
+        <Animated.View entering={enter(3)} style={styles.tiles}>
           {TILES.map((tile) => (
             <Pressable
               key={tile.label}
@@ -200,14 +160,6 @@ const makeStyles = (colors: Palette) =>
       gap: 14,
       padding: 18,
     },
-    disc: {
-      width: 44,
-      height: 44,
-      borderRadius: 22,
-      backgroundColor: colors.accentTint,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
     big: {
       width: 60,
       height: 60,
@@ -224,15 +176,6 @@ const makeStyles = (colors: Palette) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    avatar: {
-      width: 52,
-      height: 52,
-      borderRadius: 26,
-      backgroundColor: colors.accentFill,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    when: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
     bold: { fontWeight: '700' },
     tiles: { flexDirection: 'row', gap: 10 },
     tile: {
