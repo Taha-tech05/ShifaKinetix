@@ -21,6 +21,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app import (
     accounts_api,
+    case_send,
     chat_api,
     checkin,
     db,
@@ -364,6 +365,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     chat_api.add_routes(app, engine, patient=patient, doctor=doctor, current_user=current_user,
                         readable_intake=readable_intake, error=error)
     matcher_api.add_routes(app, engine, patient=patient, error=error)
+    case_send.add_routes(app, engine, patient=patient, doctor=doctor, current_user=current_user,
+                         readable_intake=readable_intake, error=error, whole_number=whole_number)
     accounts_api.add_routes(app, engine, error=error)
     checkin.add_routes(app, engine, patient=patient, current_user=current_user,
                        readable_intake=readable_intake, error=error)

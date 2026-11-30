@@ -729,3 +729,25 @@ Draft, awaiting clinician review. Demo only, not for real patients. Where an old
 - **`could_not_run` (SD-2):** `POST /answers/match` accepts `report_unavailable` (true or false, default false). When true, the reply also has `could_not_run`: true if there was no model, the model failed or its output was unusable. By DEC-7 the phone must then save nothing and leave the question open. A phrase hit, text refused by the instruction screen, "unclear" and low confidence give false. **Without `report_unavailable` the reply is unchanged**, because the phone refuses a reply with a key it does not know. **The phone does not send it yet.**
 - **Audit (SD-9):** when only the hold for an opened question turns a chat result from SAFE into CLARIFY, one more row is written with cause `chat_message_held`. Earlier rows stay. Chat audit rows now record the rule version of the intake's own region (before, they recorded the shoulder's).
 - **Patient muscle list (SD-12):** `musclesThatMayBeInvolved`, and the chat reply that lists them, are in name order, not score order. Which muscles are chosen is unchanged. The doctor report is unchanged.
+
+### Sending a safe or unclear assessment to a doctor (SD-3)
+
+Draft, awaiting clinician review. **No existing route, thread status or reply key changes.** "Sent" is kept apart from the
+thread: the thread stays `open`, so a later red flag escalates as before and the AI chat stays available.
+
+| Route | Who | What |
+|---|---|---|
+| `POST /intakes/{id}/send` (no body) | the patient, own assessment | `{intakeId, state, sentAt, repliedAt, gate: {verdict, level}, message}`. Safe to repeat. The gate runs and is audited (`case_send`). A red flag is never "sent": it escalates, `state` is `escalated`, `message` is the fixed referral of the region (otherwise `null`). `409 NOTHING_TO_SEND` if no answer is stored |
+| `GET /intakes/{id}/send` | the patient (own) or a doctor | `{intakeId, state, sentAt, repliedAt}` |
+| `GET /doctor/sent?limit=&offset=` | a doctor | `{cases: [{intakeId, state, sentAt, repliedAt, patientId, patientName, region, lastGateVerdict}], total}`, newest first; `limit` 1 to 200, default 50. `lastGateVerdict` is the last audit row, not a fresh result |
+| `POST /doctor/sent/{id}/reply` `{replyText}` | a doctor | One reply per case, 1 to 2000 characters; `{intakeId, state, sentAt, repliedAt}`. The gate runs first (`sent_case_reply`). `404 CASE_NOT_SENT`, `422 REPLY_MALFORMED`, `422 REPLY_BLOCKED` (the patient-text filter), `409 ALREADY_REPLIED`, `409 CASE_ESCALATED` |
+
+`state` is `not_sent`, `sent`, `replied` or `escalated`. `escalated` wins over the others.
+
+- The reply is an ordinary doctor message: `GET /intakes/{id}/chat` returns it with `doctorReplied: true`; `status` stays `open`.
+- After an escalation, an earlier reply stays in the conversation. It was written before the danger sign and the phone must not
+  show it as an answer to it.
+- **"Sent" does not mean a doctor has seen it**, and the server adds no wording that says so. The patient wording is the phone's.
+- Today any doctor account can see and answer a sent case (SD-4). One reply only (more: SD-11). No AI draft and no ranking is
+  made for the patient.
+- Migration `0007` adds the table `case_sends`.
