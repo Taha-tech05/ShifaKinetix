@@ -173,11 +173,17 @@ describe('latest cases', () => {
     expect(urls().some((u) => u.includes('/intakes'))).toBe(false);
   });
   test('the list logic: urgent, not sure, unjudged, safe but still waiting for a doctor, then safe', async () => {
-    server([['s', 'SAFE'], ['w', 'SAFE', 'escalated'], ['n', null], ['c', 'CLARIFY'], ['r', 'RED_FLAG'], ['r2', 'RED_FLAG']]);
+    server([['s', 'SAFE'], ['w', 'SAFE', 'escalated'], ['n', null], ['c', 'CLARIFY'], ['r', 'RED_FLAG'], ['r2', 'RED_FLAG']], { w: 'SAFE' });
     const { rows, total } = await loadCases(direct());
     expect(rows.map((r) => r.id)).toEqual(['r', 'r2', 'c', 'n', 'w', 's']); // the server's newest-first order is kept inside a group
     expect(rows.find((r) => r.id === 'w')?.waiting).toBe(true);
     expect(total).toBe(6);
+  });
+  test('a recorded SAFE with a conversation is checked again: a held result is shown as held, and a failed check is never Safe', async () => {
+    server([['plain', 'SAFE'], ['held', 'SAFE', 'open'], ['gone', 'SAFE', 'open']], { held: 'CLARIFY', gone: 503 });
+    const { rows } = await loadCases(direct());
+    expect(rows.map((r) => [r.id, r.verdict])).toEqual([['held', 'CLARIFY'], ['gone', null], ['plain', 'SAFE']]);
+    expect(urls().filter((u) => u.endsWith('/gate')).sort()).toEqual(['https://demo.example/intakes/gone/gate', 'https://demo.example/intakes/held/gate']);
   });
   test('all pages are read before sorting, so an older urgent case is not left out', async () => {
     const many: Row[] = Array.from({ length: 450 }, (_, n) => [`i-${n}`, n === 449 ? 'RED_FLAG' : 'SAFE']);

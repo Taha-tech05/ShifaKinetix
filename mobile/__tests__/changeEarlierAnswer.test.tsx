@@ -33,6 +33,7 @@ jest.mock('../src/ui/Legend', () => ({ Legend: () => null }));
 const question = bankFor('knee')!.questions.find((q) => q.type === 'yesno')!;
 let tree: ReturnType<typeof create>;
 let push: jest.SpyInstance;
+let replace: jest.SpyInstance;
 const changes = () => tree.root.findAll((n: ReactTestInstance) => (n.type as unknown) === 'Pressable'
   && String(n.props.accessibilityLabel).startsWith('Change: '));
 
@@ -48,6 +49,7 @@ beforeEach(() => {
   jest.useFakeTimers();
   setLanguage('en');
   push = jest.spyOn(expoRouter.router, 'push');
+  replace = jest.spyOn(expoRouter.router, 'replace');
   useSession.getState().reset();
   useSession.setState({
     selection: { regionId: 'knee_left', subRegionId: 'knee_front', point: { x: 0, y: 0, z: 0 }, layer: 'muscle', hitStructure: null },
@@ -59,6 +61,7 @@ afterEach(() => {
   act(() => tree.unmount());
   act(() => { jest.runOnlyPendingTimers(); });
   push.mockRestore();
+  replace.mockRestore();
   jest.useRealTimers();
   forceChatUiForTests(null);
 });
@@ -70,7 +73,9 @@ test.each([[true, 'danger'], [true, 'reask'], [false, 'danger']])('new chat %s, 
   expect(found.map((b) => b.props.accessibilityLabel)).toEqual([`Change: ${question.wording}`]); // not the basics answer
   const before = useSession.getState().answers;
   act(() => found[0].props.onPress());
-  expect(push).toHaveBeenCalledWith({ pathname: '/report/danger', params: { review: question.questionId } });
+  // the safety screen is replaced: nothing out of date stays underneath it
+  expect(replace).toHaveBeenCalledWith({ pathname: '/report/danger', params: { review: question.questionId } });
+  expect(push).not.toHaveBeenCalled();
   expect(useSession.getState().answers).toBe(before); // the button itself saves nothing
 });
 

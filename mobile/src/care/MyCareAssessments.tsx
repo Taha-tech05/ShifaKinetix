@@ -36,6 +36,12 @@ export function MyCareAssessments({ api, recentId, shared, focused }: Props) {
   const [list, setList] = useState<IntakeSummary[] | null>(null);
   const [error, setError] = useState<CareError | null>(null);
   const [chosen, setChosen] = useState<string | null>(null);
+  // a newly sent assessment opens, whatever was picked before (this tab stays mounted)
+  const [seenRecent, setSeenRecent] = useState(recentId);
+  if (seenRecent !== recentId) {
+    setSeenRecent(recentId);
+    setChosen(null);
+  }
   const listed = !!api && !shared;
 
   useEffect(() => {
@@ -49,7 +55,9 @@ export function MyCareAssessments({ api, recentId, shared, focused }: Props) {
 
   const all = listed ? (list ?? []) : [];
   const selected = chosen ?? recentId ?? all.find((i) => i.threadStatus !== null)?.intakeId ?? all[0]?.intakeId ?? null;
-  const choices = all.filter((i) => i.threadStatus !== null || i.intakeId === selected || i.intakeId === recentId).slice(0, MAX_CHOICES);
+  // the newest one is always offered, conversation or not: it must stay possible to open it and check in on it
+  const choices = all.filter((i, n) => n === 0 || i.threadStatus !== null || i.intakeId === selected || i.intakeId === recentId)
+    .slice(0, MAX_CHOICES);
 
   // "there is no assessment" is only said once the server has said so
   if (listed && !selected && error) return <Card tone="gray"><AppText variant="body" accessibilityRole="alert">{t(careErrorKey(error))}</AppText></Card>;

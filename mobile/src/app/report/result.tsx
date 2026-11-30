@@ -129,6 +129,18 @@ export function suggestDoctorLive(s: LiveState | null): boolean {
 }
 
 /**
+ * Mode A's main action. A "not a muscle problem" or unclear category result is not this: it keeps its own text and the physio button.
+ */
+export function doctorIsMainAction(s: LiveState | null, region: RegionKey): boolean {
+  return s?.outcome !== 'category' && questionsOnly(region) && suggestDoctorLive(s);
+}
+
+/** "The questions could not tell these apart" is only true when there are muscles to tell apart. */
+export function mainActionText(s: LiveState | null): 'result.questionsCannotSeparate' | 'result.suggestDoctor' {
+  return s && s.candidates.length > 0 ? 'result.questionsCannotSeparate' : 'result.suggestDoctor';
+}
+
+/**
  * Result (design P13): "Muscles that may be involved. Not a diagnosis. Estimate", tinted on the body with a label for each.
  * It shows EXACTLY what the live strip showed last (the state kept in the session store): nothing is computed again, so
  * the two cannot drift. Each candidate has a band, a match bar (not a probability) and a short "why". Nothing is numbered.
@@ -172,7 +184,7 @@ function ResultBody() {
   const side = sideOfRegion(sel?.regionId) ?? 'right';
   const behind = sel?.subRegionId === 'back' || sel?.subRegionId === 'scapular';
   const doctor = suggestDoctorLive(state);
-  const toDoctor = doctor && questionsOnly(region);
+  const toDoctor = doctorIsMainAction(state, region);
   // the same full-screen body as every other step of the flow (report/_layout draws it); this screen only says what to show on it
   const sex = useSession((s) => s.sex) ?? 'male';
   useSceneStep({
@@ -203,7 +215,7 @@ function ResultBody() {
             <Card tone="mint" row>
               <Ionicons name="medkit-outline" size={24} color={colors.accentText} />
               <AppText variant="bodyStrong" color={colors.text} style={styles.col} accessibilityRole="alert">
-                {t('result.questionsCannotSeparate')}
+                {t(mainActionText(state))}
               </AppText>
             </Card>
             <Button label={t('scene.connectDoctor')} onPress={() => router.push('/report/doctor')} />

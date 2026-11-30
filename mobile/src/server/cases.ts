@@ -29,13 +29,16 @@ const label = (i: IntakeSummary) => DEMO_LABELS.get(i.intakeId) ?? `${i.patientN
 
 /**
  * The doctor's cases, from the server's own list (GET /intakes). The verdict is the last gate run the server recorded; the list runs
- * no gate. Where there is none, the server is asked for a fresh one, and a failure stays "unknown".
+ * no gate. Where there is none, or a recorded SAFE may be out of date, the server is asked for a fresh one, and a failure stays
+ * "unknown", never SAFE.
  */
 export async function loadCases(api: ApiClient): Promise<Cases> {
   const { intakes, total } = await listIntakes(api, 'doctor');
   const rows = await Promise.all(intakes.map(async (i): Promise<CaseRow> => {
     let verdict = i.lastGateVerdict;
-    if (verdict === null) {
+    // A recorded SAFE for an assessment with a conversation is checked again: chat can hold the result at CLARIFY for a question
+    // its words opened without recording that (server/app/chat.py). A fresh gate run applies the hold.
+    if (verdict === null || (verdict === 'SAFE' && i.threadStatus !== null)) {
       try { verdict = (await api.gate(i.intakeId)).verdict; } catch { verdict = null; }
     }
     return { id: i.intakeId, label: label(i), region: i.region, createdAt: i.createdAt, verdict, waiting: i.threadStatus === 'escalated' };

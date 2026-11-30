@@ -1,6 +1,7 @@
 // Mode A: the nine regions with no guided movements are narrowed by questions only, and what the questions cannot separate goes
 // to a doctor. Real narrowing data for every region.
-import { questionsOnly, suggestDoctorLive } from '../src/app/report/result';
+import { doctorIsMainAction, mainActionText, questionsOnly, suggestDoctorLive } from '../src/app/report/result';
+import type { LiveState } from '../src/narrowing/live';
 import type { Answer } from '../src/gate/evaluate';
 import { discriminatorIds, supportsOf } from '../src/narrowing/bank';
 import { NARROWING } from '../src/narrowing/config';
@@ -59,4 +60,24 @@ describe.each(NINE)('%s', (key) => {
 test('the tapped-spot starting scores differ by less than the margin that separates two muscles', () => {
   const priors = Object.values(NARROWING.priors);
   expect(Math.max(...priors) - Math.min(...priors)).toBeLessThan(NARROWING.leadMargin);
+});
+
+const result = (over: object) => ({ outcome: 'muscle', cluster: false, candidates: [], categoryResult: null, ...over }) as unknown as LiveState;
+const cluster = result({ cluster: true, candidates: [{ muscleId: 'a', band: 'higher' }, { muscleId: 'b', band: 'higher' }] });
+
+test('a "not a muscle problem" or unclear category result is not "could not tell these apart": it keeps its own text and the physio button', () => {
+  for (const categoryResult of ['JOINT', 'UNCLEAR']) {
+    expect(doctorIsMainAction(result({ outcome: 'category', categoryResult }), NINE[0])).toBe(false);
+  }
+});
+
+test('muscles the questions cannot separate: a doctor is the main action and the text says why', () => {
+  expect(doctorIsMainAction(cluster, NINE[0])).toBe(true);
+  expect(mainActionText(cluster)).toBe('result.questionsCannotSeparate');
+  expect(doctorIsMainAction(cluster, 'knee')).toBe(false);
+});
+
+test('with no muscles at all a doctor stays the main action, without claiming there were muscles to tell apart', () => {
+  expect(doctorIsMainAction(result({}), NINE[0])).toBe(true);
+  expect(mainActionText(result({}))).toBe('result.suggestDoctor');
 });

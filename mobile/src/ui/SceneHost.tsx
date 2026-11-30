@@ -124,7 +124,8 @@ function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollU
   const changeFor = (pair: Pair) => {
     const id = pair.safetyId;
     if (!safetyStep || mode !== 'questions' || !id) return undefined;
-    return () => router.push({ pathname: '/report/danger', params: { review: id } } as never);
+    // replace, not push: a second safety screen on top would leave the old one underneath, showing an out-of-date question
+    return () => router.replace({ pathname: '/report/danger', params: { review: id } } as never);
   };
 
   const list = useRef<FlatList<Row>>(null);

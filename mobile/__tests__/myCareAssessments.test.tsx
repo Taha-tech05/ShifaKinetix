@@ -36,6 +36,7 @@ test('after a restart (nothing sent in this run) the newest assessment with a co
   expect(dump()).toContain('words of older-doctor');
   expect(asked()).toContain('/intakes?limit=200&offset=0');
   expect(asked().some((u) => u.includes('new-quiet/chat'))).toBe(false);
+  expect(button('Knee · 2026-11-29')).toBeDefined(); // the newest one has no conversation and can still be opened
   expect(dump()).not.toContain('RED_FLAG'); // no verdict is shown from the list
 });
 
@@ -85,3 +86,20 @@ test.each([
   [{ intakes: [{ ...item('a', null), lastGateVerdict: 'OK' }], total: 1 }], [{ intakes: [{ ...item('a', 'closed') }], total: 1 }],
   [{ intakes: [{ ...item('a', null), differential: [] }], total: 1 }], [{ intakes: [], total: -1 }], [{ intakes: {}, total: 0 }], [null],
 ])('a malformed list is refused %#', (bad) => expect(() => parseIntakeList(bad, 'doctor')).toThrow());
+
+test('an assessment sent after an older one was picked opens by itself', async () => {
+  const client = api();
+  const view = (recentId: string | null) => <MyCareAssessments api={client} recentId={recentId} shared={false} focused />;
+  await act(async () => { tree = create(view(null)); });
+  await flush();
+  await flush();
+  await act(async () => { button('Knee · 2026-11-29').props.onPress(); });
+  await act(async () => { button('Neck · 2026-11-20').props.onPress(); });
+  await flush();
+  expect(dump()).toContain('words of older-doctor');
+  await act(async () => { tree.update(view('just-sent')); });
+  await flush();
+  await flush();
+  expect(dump()).toContain('words of just-sent');
+  expect(dump()).not.toContain('words of older-doctor');
+});
