@@ -271,9 +271,6 @@ function LiveScreenBody() {
   const pinMode = onMovement && phase === 'where' && canPinpoint(current, { screenReader, showList });
   const sceneMode = finished || step.kind !== 'movement' ? 'questions' : phase === 'try' || pinMode ? 'moving' : 'feel';
   const stepKey = `${finished ? 'done' : step.kind}-${step.id}${reviewing ? '-review' : ''}`;
-  // how likely each muscle is, shown on the body itself: a strong highlight and a High label, down to a dull one with a Low label.
-  // Only once there are enough answers for the narrowing to say anything (the same rule the strip used for its bands).
-  const levels = useMemo(() => (!showBones && liveState?.bandsVisible ? Object.fromEntries(liveState.candidates.map((c) => [c.muscleId, c.band])) : undefined), [liveState, showBones]);
   const pinPickRef = useRef<(r: PickResult) => void>(() => undefined);
   /** After "Where?": the SAME movement answer as without this step, with where it hurt saved beside it. */
   const finishWithAnswer = (answer: PainZoneAnswer) => {
@@ -321,7 +318,7 @@ function LiveScreenBody() {
       ? onMovement && isStatic(current)
         ? { side, paused: true, autoFocus: false, highlightIds: [], still: stillStage(current, side, sex, true).still, pinpoint }
         : areaStage(otherRegion, side, sex, expandStructureIds(otherRegion, highlightIds, sideOfRegion(selection?.regionId)), step.id)
-      : { movement: current as Exclude<GuidedMovement, { kind: 'static' }>, side, paused: !onMovement || lieDown, highlightIds, autoFocus: !onMovement, levels, labelIds: !onMovement ? highlightIds : undefined, pinpoint },
+      : { movement: current as Exclude<GuidedMovement, { kind: 'static' }>, side, paused: !onMovement || lieDown, highlightIds, autoFocus: !onMovement, pinpoint },
   });
   // the animation has played once: show the answers (the sheet opens by itself unless the patient has moved it)
   const played = useScene((st) => st.playedNonce);
