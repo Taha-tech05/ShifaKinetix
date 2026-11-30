@@ -2,6 +2,7 @@ import bank from '../../../shared/questions_shoulder.json';
 import rules from '../../../shared/gate_rules.json';
 import { SafetyAnswer as Answer, Bank, bankFor, BANKS, CONTENT_VERSION, evaluate, isValidAnswer, isValidAnswerFor, Question, GateOutput, unsupportedRegionOutput } from '../gate/evaluate';
 import { gateRegion, LEGACY_REGION, regionName } from '../gate/region';
+import { releaseHold } from '../description/holds';
 import { REGIONS, type RegionKey } from '../regions/registry';
 import { SavedContext, uploadContext, UploadContext } from './syncContext';
 
@@ -110,7 +111,14 @@ export class IntakeStore {
       CREATE TRIGGER IF NOT EXISTS intake_checkin_no_update BEFORE UPDATE ON intake_checkin_log
         BEGIN SELECT RAISE(ABORT, 'check-in log is append-only'); END;
       CREATE TRIGGER IF NOT EXISTS intake_checkin_no_delete BEFORE DELETE ON intake_checkin_log
-        BEGIN SELECT RAISE(ABORT, 'check-in log is append-only'); END;`);
+        BEGIN SELECT RAISE(ABORT, 'check-in log is append-only'); END;
+      CREATE TABLE IF NOT EXISTS intake_typed_holds (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, intake_id TEXT NOT NULL, question_id TEXT NOT NULL,
+        after_event INTEGER NOT NULL, text_hash TEXT NOT NULL, text_length INTEGER NOT NULL);
+      CREATE TRIGGER IF NOT EXISTS intake_typed_holds_no_update BEFORE UPDATE ON intake_typed_holds
+        BEGIN SELECT RAISE(ABORT, 'typed hold log is append-only'); END;
+      CREATE TRIGGER IF NOT EXISTS intake_typed_holds_no_delete BEFORE DELETE ON intake_typed_holds
+        BEGIN SELECT RAISE(ABORT, 'typed hold log is append-only'); END;`);
     // A database created before the region column existed: add it (old rows keep NULL and fall back as before).
     const columns = await this.db.getAllAsync<{ name: string }>('PRAGMA table_info(intake_sessions)');
     if (!columns.some((c) => c.name === 'region')) await this.db.execAsync('ALTER TABLE intake_sessions ADD COLUMN region TEXT');
@@ -233,6 +241,36 @@ export class IntakeStore {
     return this.db.getAllAsync<{ id: number; intake_id: string; payload: string }>('SELECT * FROM intake_checkin_log ORDER BY id');
   }
 
+  /**
+   * A danger phrase in typed words: which fixed questions it opened, with the length and a hash of the words, never the words.
+   * `after_event` is the newest saved event at that moment: only an answer saved later releases the hold.
+   */
+  async logTypedHold(intakeId: string, questionIds: readonly string[], textHash: string, textLength: number) {
+    await this.db.withExclusiveTransactionAsync(async (tx) => {
+      const last = await tx.getFirstAsync<{ id: number | null }>('SELECT MAX(id) AS id FROM intake_event_history WHERE intake_id = ?', intakeId);
+      for (const questionId of questionIds) {
+        await tx.runAsync('INSERT INTO intake_typed_holds (intake_id, question_id, after_event, text_hash, text_length) VALUES (?, ?, ?, ?, ?)',
+          intakeId, questionId, last?.id ?? 0, textHash, textLength);
+      }
+    });
+  }
+
+  /** The holds still open: no answer to that question has been saved since. A row with no question is never released. */
+  async openTypedHolds(): Promise<{ intakeId: string; questionId: string }[]> {
+    const rows = await this.db.getAllAsync<{ intake_id: string; question_id: string; after_event: number }>(
+      'SELECT intake_id, question_id, after_event FROM intake_typed_holds ORDER BY id');
+    const open: { intakeId: string; questionId: string }[] = [];
+    for (const row of rows) {
+      const later = row.question_id === '' ? [] : await this.db.getAllAsync<{ payload: string }>(
+        'SELECT payload FROM intake_event_history WHERE intake_id = ? AND id > ? ORDER BY id', row.intake_id, row.after_event);
+      const answered = later.some((e) => {
+        try { return (JSON.parse(e.payload) as { answer?: { questionId?: unknown } }).answer?.questionId === row.question_id; } catch { return false; }
+      });
+      if (!answered) open.push({ intakeId: row.intake_id, questionId: row.question_id });
+    }
+    return open;
+  }
+
   async history(intakeId: string) {
     return this.db.getAllAsync<{ id: number; intake_id: string; payload: string }>(
       'SELECT * FROM intake_event_history WHERE intake_id = ? ORDER BY id', intakeId);
@@ -295,6 +333,8 @@ export class IntakeStore {
       await this.enqueue(tx, intakeId,
         JSON.stringify({ contentVersion: version, answer, recordedAt: new Date().toISOString() }));
     });
+    // an answer to a held question has been saved (a tap: a question the app fills in by itself is never held)
+    releaseHold(intakeId, answer.questionId);
     return this.savedGate(intakeId);
   }
 

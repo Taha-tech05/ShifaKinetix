@@ -7,6 +7,7 @@ import { Card } from '../components/Card';
 import { ConversationView } from '../chat/thread/ConversationView';
 import { ThreadComposer } from '../chat/thread/ThreadComposer';
 import { canCheckTyped } from '../description/localDetector';
+import { screenTyped } from '../description/screenTyped';
 import { isRegionEnabled, regionKeyOf } from '../regions/registry';
 import { useSettings, useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
@@ -82,6 +83,8 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
     setBusy(true); setError(null); setText('');
     const mine: Row = { key: `p${++counter.current}`, role: 'patient', text: value };
     setRows((r) => [...r, mine]);
+    // checked on the phone first: a danger phrase holds the fixed question at once, also when the server cannot be reached
+    screenTyped(intakeId, regionId, value);
     try {
       // the region of THIS assessment, not of whatever is picked on the body now: they can differ
       const reply = await sendChat(api, intakeId, value, language ?? undefined, await savedIntakeRegion(intakeId));
