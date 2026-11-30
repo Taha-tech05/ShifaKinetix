@@ -27,12 +27,13 @@ describe('a tap on the body resolves to a zone id of the movement', () => {
     expect(zoneForPick(m, 'left', sel('shoulder_left', 'front'))).toBe('front_shoulder');
   });
 
-  it('outside the region goes to <region>.elsewhere: another body area, the other shoulder, a sub-region no zone covers', () => {
-    expect(elsewhereId('shoulder')).toBe('shoulder.elsewhere');
-    expect(zoneForPick(m, 'right', { type: 'outOfScope', packRegion: 'neck' })).toBe('shoulder.elsewhere');
-    expect(zoneForPick(m, 'right', sel('shoulder_left', 'front'))).toBe('shoulder.elsewhere');
+  it('outside the region goes to the elsewhere id (no prefix on the shoulder): another body area, the other shoulder, a sub-region no zone covers', () => {
+    expect(elsewhereId('shoulder')).toBe('elsewhere');
+    expect(elsewhereId('knee')).toBe('knee.elsewhere');
+    expect(zoneForPick(m, 'right', { type: 'outOfScope', packRegion: 'neck' })).toBe('elsewhere');
+    expect(zoneForPick(m, 'right', sel('shoulder_left', 'front'))).toBe('elsewhere');
     const onlyTop = { region: 'shoulder', pain_zones: [{ id: 'z', label: { en: 'z', ur: 'z', roman: 'z' }, review: 'r', subRegions: ['top' as SubRegionId] }] };
-    expect(zoneForPick(onlyTop, 'right', sel('shoulder_right', 'back'))).toBe('shoulder.elsewhere');
+    expect(zoneForPick(onlyTop, 'right', sel('shoulder_right', 'back'))).toBe('elsewhere');
   });
 
   it('a miss on the background records nothing', () => {
@@ -90,8 +91,8 @@ describe('pointing: confirm, adjust, cap, unknown', () => {
 
   it('"spreads" alone is an answer, and "elsewhere" is a zone id like any other (it has no point to mark)', () => {
     expect(pinAnswer(run([{ type: 'spreads' }, { type: 'done' }]))).toEqual({ state: 'answered', zones: [], spreads: true });
-    const s = run([{ type: 'tap', zoneId: 'shoulder.elsewhere', point: null }, { type: 'confirm' }, { type: 'done' }]);
-    expect(pinAnswer(s)?.zones).toEqual(['shoulder.elsewhere']);
+    const s = run([{ type: 'tap', zoneId: 'elsewhere', point: null }, { type: 'confirm' }, { type: 'done' }]);
+    expect(pinAnswer(s)?.zones).toEqual(['elsewhere']);
   });
 
   it('"I cannot point to it" is unknown with no zones, never "none", and drops anything pointed so far', () => {
@@ -126,7 +127,7 @@ describe('the pointed zone is lit up on the body', () => {
   it('several zones are joined without repeats; "elsewhere" and unknown ids light nothing; nothing pointed lights nothing', () => {
     const both = zoneMeshNames(m, 'right', ['front_shoulder', 'top_shoulder']);
     expect(new Set(both).size).toBe(both.length);
-    expect(zoneMeshNames(m, 'right', ['shoulder.elsewhere', 'nope'])).toEqual([]);
+    expect(zoneMeshNames(m, 'right', ['elsewhere', 'nope'])).toEqual([]);
     expect(zoneMeshNames(m, 'right', [])).toEqual([]);
   });
 });
@@ -142,7 +143,7 @@ describe('the pointed zone is tinted as one patch, with a small marker as a seco
   });
 
   it('outside any zone -> elsewhere: nothing is tinted and there is no point to mark (the text confirmation names it)', () => {
-    const s = run([{ type: 'tap', zoneId: 'shoulder.elsewhere', point: null }]);
+    const s = run([{ type: 'tap', zoneId: 'elsewhere', point: null }]);
     expect(visuals(s)).toEqual({ tintNames: [], markers: [] });
   });
 
