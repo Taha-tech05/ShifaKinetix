@@ -249,7 +249,7 @@ Phone side of early upload (TA-6 b to d) goes with SD-6. Device checks (below) a
 | ZD-2T | Wording for trace guidance, the depth question (sourced) and offline text. **English wording approved by Zaid (2026-11-30), not yet in the app, native review not done (PR #129 open):** `docs/review/trace-wording-zd2t.md` (no depth question: no source; #124 needs a fix first) | R2, R3 | none | question files: **yes** if added to `shared/` |
 | ZD-R8 | R8 list fields and patient wording (what a patient may see about a demo doctor). No matching by condition in version one. **Fields and English wording approved by Zaid (2026-11-30); not in the app, Saud has not agreed the fields, native review not done:** `docs/review/zd-r8-doctor-list.md` | R8 | none | formats: **yes** if a new format |
 | ZD-3 | Phrase lists for the 12 other regions | R3 | none | **yes** (`shared/red_flag_phrases.json`) |
-| ZD-MAP | Description phrase-to-question mapping | R3 | T3 | **yes** (new `shared/` file) |
+| ZD-MAP | Description phrase-to-question mapping. **Zaid approved the draft and its rule, each phrase opens only its own fixed question (2026-11-30); branch `feature/A-zd-map`, built on #129, no PR yet; Saud and Taha have not agreed: `shared/description_phrase_map.json` with tests. Needs all three owners; nothing reads it. All 13 regions map chest and breathing (since ZD-2 none is unmapped); only the shoulder has more (6 topics). Plan section 8 still says chest and abdomen are unmapped: out of date** | R3 | T3 | **yes** (new `shared/` file) |
 | ZD-8 | Native Urdu and Roman Urdu review of new strings | R7 | a native speaker | no |
 | other | ZD-4 to ZD-7 and ZD-9 in 0.5a | | | |
 
