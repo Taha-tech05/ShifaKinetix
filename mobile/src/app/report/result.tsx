@@ -6,8 +6,7 @@ import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { CautionStrip } from '../../components/CautionStrip';
-import { MatchBar } from '../../components/narrowing/MatchBar';
-import { CategoryRows, muscleName, NarrowingChips, useCategoryName } from '../../components/narrowing/CandidateStrip';
+import { muscleName, NarrowingChips, useCategoryName } from '../../components/narrowing/CandidateStrip';
 import { SafeGuard } from '../../flow/SafeGuard';
 import { AutoUploadNotice } from '../../server/autoUpload';
 import { MOVEMENTS, localized } from '../../movement/movements';
@@ -92,17 +91,9 @@ function CandidateRow({ c }: { c: LiveCandidate }) {
   const t = useT();
   return (
     <View style={styles.item}>
-      <View style={styles.itemTop}>
-        <AppText variant="bodyStrong" color={colors.text} style={styles.col}>
-          {muscleName(c.muscleId, narrowingRegion(useSession.getState().selection?.regionId))}
-        </AppText>
-        <View style={[styles.band, c.band === 'higher' ? styles.bandHigher : c.band === 'moderate' ? styles.bandModerate : styles.bandLow]}>
-          <AppText variant="secondary" color={colors.text} style={styles.bold}>
-            {t(`live.band.${c.band}` as const)}
-          </AppText>
-        </View>
-      </View>
-      <MatchBar strength={c.strength} band={c.band} />
+      <AppText variant="bodyStrong" color={colors.text}>
+        {muscleName(c.muscleId, narrowingRegion(useSession.getState().selection?.regionId))}
+      </AppText>
       <AppText variant="secondary" color={colors.text}>
         {c.matched.length > 0 ? t('live.matched', { items: c.matched.map(evidenceName).join(', ') }) : t('live.noWhy')}
       </AppText>
@@ -144,7 +135,8 @@ export function mainActionText(s: LiveState | null): 'result.questionsCannotSepa
 /**
  * Result (design P13): "Muscles that may be involved. Not a diagnosis. Estimate", tinted on the body with a label for each.
  * It shows EXACTLY what the live strip showed last (the state kept in the session store): nothing is computed again, so
- * the two cannot drift. Each candidate has a band, a match bar (not a probability) and a short "why". Nothing is numbered.
+ * the two cannot drift. The patient gets an unordered list (by name) with a short "why": no band, bar, level or label on the
+ * body, and nothing numbered.
  * Reachable only after the verdict SAFE.
  */
 export default function Result() {
@@ -182,6 +174,10 @@ function ResultBody() {
   const categoryName = useCategoryName();
   const leadCategories = (state?.structure.categories ?? []).filter((c) => c.strength > 0).filter((c) => (approxCategory ? c.category === approxCategory : categoryResult === 'UNCLEAR' ? true : c.category === state?.structure.leader));
   const where = sel ? regionLabel(sel.regionId, sel.subRegionId) : null;
+  // shown by name, never in the order of the match (CLAUDE.md section 3: nothing ordered by score reaches a patient)
+  const byName = (a: string, b: string) => a.localeCompare(b);
+  const listed = [...candidates].sort((a, b) => byName(muscleName(a.muscleId, region), muscleName(b.muscleId, region)));
+  const listedCategories = [...leadCategories].sort((a, b) => byName(categoryName(a.category), categoryName(b.category)));
   const side = sideOfRegion(sel?.regionId) ?? 'right';
   const behind = sel?.subRegionId === 'back' || sel?.subRegionId === 'scapular';
   const doctor = suggestDoctorLive(state);
@@ -193,7 +189,7 @@ function ResultBody() {
     mode: 'questions',
     progress: { label: t('result.title'), value: 1 },
     stage: region === LEGACY_FLOW_REGION
-      ? { movement: MOVEMENTS[0], side, paused: true, autoFocus: false, highlightIds: ids, labelIds: approxCategory ? ids.slice(0, 1) : ids, approx: approxCategory !== null, cameraPreset: behind ? BACK : FRONT }
+      ? { movement: MOVEMENTS[0], side, paused: true, autoFocus: false, highlightIds: ids, approx: approxCategory !== null, cameraPreset: behind ? BACK : FRONT }
       : areaStage(region, side, sex, expandStructureIds(region, ids, sideOfRegion(sel?.regionId)), 'result'),
   });
 
@@ -239,9 +235,9 @@ function ResultBody() {
             </AppText>
             {leadCategories.length > 0 ? (
               <>
-                {leadCategories.map((c) => (
+                {listedCategories.map((c) => (
                   <View key={c.category} style={styles.item}>
-                    <CategoryRows categories={[c]} />
+                    <AppText variant="bodyStrong" color={colors.text}>{categoryName(c.category)}</AppText>
                     <AppText variant="secondary" color={colors.text}>
                       {c.matched.length > 0 ? t('live.matched', { items: c.matched.map(evidenceName).join(', ') }) : t('live.noWhy')}
                     </AppText>
@@ -257,9 +253,6 @@ function ResultBody() {
                     {t('live.approxNote')}
                   </AppText>
                 ) : null}
-                <AppText variant="secondary" color={colors.text} style={styles.italic}>
-                  {t('live.matchCaption')}
-                </AppText>
               </>
             ) : null}
           </>
@@ -274,7 +267,7 @@ function ResultBody() {
                 {t('live.possibleSoFar')}
               </AppText>
             ) : null}
-            {state?.structure.leader && !state.provisional ? <CategoryRows categories={(state.structure.categories ?? []).filter((c) => c.category === state.structure.leader)} /> : null}
+            {state?.structure.leader && !state.provisional ? <AppText variant="bodyStrong" color={colors.text}>{categoryName(state.structure.leader)}</AppText> : null}
             {state?.cluster ? (
               <AppText variant="secondary" color={colors.text}>
                 {t('live.clusterNote')}
@@ -285,12 +278,9 @@ function ResultBody() {
                 {where}
               </AppText>
             ) : null}
-            {candidates.map((c) => (
+            {listed.map((c) => (
               <CandidateRow key={c.muscleId} c={c} />
             ))}
-            <AppText variant="secondary" color={colors.text} style={styles.italic}>
-              {t('live.matchCaption')}
-            </AppText>
           </>
         )}
         <ReviewAnswers entries={history.filter((h) => !h.supersededAt)} />
@@ -306,14 +296,8 @@ function ResultBody() {
 const makeStyles = (colors: Palette) => StyleSheet.create({
   title: { paddingTop: 4 },
   bold: { fontWeight: '700' },
-  italic: { fontStyle: 'italic' },
   col: { flex: 1 },
   review: { gap: 8, paddingTop: 4 },
   reviewRow: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: radius.card, backgroundColor: colors.bubble, borderWidth: 1.5, borderColor: colors.lineStrong },
   item: { gap: 6, padding: 14, borderRadius: radius.card, backgroundColor: colors.bubble, borderWidth: 1.5, borderColor: colors.lineStrong },
-  itemTop: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  band: { paddingHorizontal: 10, minHeight: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.lineStrong },
-  bandLow: { backgroundColor: colors.track },
-  bandModerate: { backgroundColor: colors.cautionTint },
-  bandHigher: { backgroundColor: colors.accentTint },
 });

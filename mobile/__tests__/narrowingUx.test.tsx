@@ -125,7 +125,7 @@ describe('fix 1: candidates are highlighted from the first screen and follow eve
     expect(state().stop).toBe(false);
   });
 
-  it('the likelihood is shown on the body (highlight strength and a label), not as a list in the chat; no levels before enough answers', async () => {
+  it('the body highlights the possible muscles with no level and no label, however many answers there are', async () => {
     const tree = render(createElement(LiveScreen));
     let all = textOf(tree.root);
     // no list of muscles in the chat, from the first render on
@@ -136,12 +136,12 @@ describe('fix 1: candidates are highlighted from the first screen and follow eve
     await press(tree, 'Yes');
     await press(tree, 'No');
     const stage = useScene.getState().stage!;
-    // two answers that are not "not sure": every highlighted muscle now has a level (strong for high, dull for low) and a label
-    expect(stage.levels).toBeDefined();
-    expect(Object.keys(stage.levels!).sort()).toEqual([...stage.highlightIds].sort());
-    expect(stage.labelIds).toEqual(stage.highlightIds);
+    // two answers that are not "not sure": the highlight follows them, and still nothing says which is more likely
+    expect(stage.highlightIds.length).toBeGreaterThan(0);
+    expect(stage.levels).toBeUndefined();
+    expect(stage.labelIds).toBeUndefined();
     all = textOf(tree.root);
-    expect(all).not.toMatch(/Low|Moderate|Higher/); // the words are on the body labels, not in the chat
+    expect(all).not.toMatch(/Low|Moderate|Higher/);
     expect(all).not.toMatch(/%|\d/);
   });
 });
@@ -443,16 +443,16 @@ describe('the options and the muscle names are shown in full', () => {
     }
   });
 
-  it('every possible muscle is handed to the body to highlight and label by its full name (the labels wrap, they are not cut to one line)', () => {
+  it('every possible muscle is handed to the body to highlight, with no label on the body', () => {
     render(createElement(LiveScreen));
     const list = state === undefined ? [] : (seedLiveState()?.candidates ?? []);
     expect(list.length).toBeGreaterThan(0);
     const stage = useScene.getState().stage!;
     for (const c of list) {
       expect(stage.highlightIds).toContain(c.muscleId);
-      expect(stage.labelIds).toContain(c.muscleId);
       expect(require('../src/regions/regionMap').REGION_MAP.structures[c.muscleId].name as string).toBeTruthy();
     }
+    expect(stage.labelIds).toBeUndefined();
     expect(src('components/narrowing/LeaderLabels.tsx')).toContain('numberOfLines={2}');
     expect(src('components/narrowing/CandidateStrip.tsx')).not.toContain('numberOfLines={1}');
   });
