@@ -47,7 +47,16 @@
 - Movement steps always show "Move only as far as comfortable. Stop if pain is sharp or severe." Camera angle unclear -> "unknown" + "step back".
 - AI content is always labelled "AI-generated, not a diagnosis".
 - Roles: the SERVER decides who is a patient, doctor or physiotherapist. Registration never reads a role; a doctor or physiotherapist needs a server-side invite code. Every doctor or physiotherapist screen renders nothing and requests nothing until the server confirms the role (`RoleGate`, `useRoleApi`).
-- A typed write-in is only a proposal: it becomes an answer only after the patient confirms. If the matcher ran and nothing is confirmed it is `unknown` (value null), never false. If the matcher could not run, or the confirm failed, nothing is saved: the question stays open, typed words are reported as not checked, and the patient taps an answer (DEC-7). Free text on red-flag questions stays behind the dev flag until the doctor decides.
+- A typed write-in is only a proposal: it becomes an answer only after the patient confirms. If the matcher ran and nothing is confirmed it is `unknown` (value null), never false. If the matcher could not run, or the confirm failed, nothing is saved: the question stays open, typed words are reported as not checked, and the patient taps an answer (DEC-7).
+- **Demo-build decision by Taha (2026-11-30):** typing on red-flag questions is ON in the demo build, with no dev-only flag. This replaces the earlier rule that kept it behind the dev flag until the doctor decides. It is not a clinical decision: no doctor, Zaid or Saud sign-off was required or is claimed. **Safety floor, each item enforced by tests.** While any item is not built, typing on red-flag questions stays off:
+  1. The deterministic phrase detector runs on the typed text first. A hit opens the matching fixed question, which counts as Not sure until the patient taps. The hold survives Back and an app restart.
+  2. A model only proposes one of the question's listed options.
+  3. Only the patient's tap confirms a proposal.
+  4. Question wording stays fixed. No Skip.
+  5. Typing is offered only where danger phrases can be checked for that region. Elsewhere it is off and the reason is shown.
+  6. DEC-7 (above) applies, including when the model is unavailable or fails.
+  7. The "Demo only" banner and the "draft, awaiting clinician review" labels stay.
+  As of this decision the floor is not built, and the code still keeps red-flag typing behind the dev flag (`mobile/src/chat/config.ts`). Status: `docs/pending.md`.
 - A patient's typed words go only to `POST /answers/match` or the chat route; never logged, never in an error message.
 
 ## 4. Content rules
@@ -68,7 +77,7 @@
 - Edit frozen core files unless the task is about them.
 - Change one evaluator without mirroring the other (`scripts/check_gate_parity.py` must pass).
 - Delete, skip or weaken tests.
-- Add LLM calls, auto-answers or default-to-false in the red-flag path.
+- Add LLM calls, auto-answers or default-to-false in the red-flag path. One exception (demo-build decision by Taha, 2026-11-30): the write-in matcher may call a model only to propose a listed option for words the patient typed under a red-flag question, after the phrase detector and within the safety floor in section 3. The model never answers, saves, clears or decides anything.
 - Add dependencies or refactor unrelated code without asking.
 - Commit secrets or `.env` files (`server/.env.example` is the template).
 
