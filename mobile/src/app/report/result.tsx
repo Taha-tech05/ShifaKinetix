@@ -23,7 +23,10 @@ import type { Category } from '../../narrowing/structureBank';
 import { evaluateLive } from '../../narrowing/live';
 import type { LiveCandidate, LiveState } from '../../narrowing/live';
 import { regionLabel, sideOfRegion } from '../../regions/labels';
-import { narrowingInputFrom, useSession } from '../../store/session';
+import { useSession } from '../../store/session';
+import { liveInput } from '../../flow/live';
+import { currentTraceEvidence } from '../../trace/evidence';
+import { TraceGuidance } from '../../trace/TraceGuidance';
 import type { HistoryEntry } from '../../store/session';
 import { useT } from '../../store/settings';
 import { radius } from '../../theme';
@@ -158,7 +161,7 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
   // Only if the screen is opened without a live run (a direct link): evaluate once, from the stored answers.
   const fallback = useMemo<LiveState | null>(() => {
     if (saved) return null;
-    const input = narrowingInputFrom(useSession.getState());
+    const input = liveInput(useSession.getState());
     return input ? evaluateLive(input) : null;
   }, [saved]);
   const state = saved ?? fallback;
@@ -270,12 +273,20 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
                 {where}
               </AppText>
             ) : null}
+            {(currentTraceEvidence()?.clusters ?? []).map((group) => {
+              // only muscles already listed are named: the label never adds one
+              const together = listed.filter((c) => group.includes(c.muscleId)).map((c) => muscleName(c.muscleId, region));
+              return together.length > 1 ? (
+                <AppText key={group.join('|')} variant="secondary" color={colors.text}>{t('trace.cannotTellApart', { names: together.join(', ') })}</AppText>
+              ) : null;
+            })}
             {listed.map((c) => (
               <CandidateRow key={c.muscleId} c={c} />
             ))}
           </>
         )}
         </BotBubble>
+        <TraceGuidance />
         <ReviewAnswers entries={history.filter((h) => !h.supersededAt)} />
         <Handoff initial={initial} doctorFirst={toDoctor} doctorLabel={categoryResult ? t('live.talkPhysio') : undefined} />
       </SceneSheetContent>

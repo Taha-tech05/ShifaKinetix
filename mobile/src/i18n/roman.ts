@@ -615,6 +615,9 @@ export const roman: Translations = {
     onePointSub: 'Dard ek hi jagah rehta hai',
     several: 'Ek se zyada pathay',
     severalSub: 'Dard phailta ya aage jata hai; hifazati sawalon ke baad aap is ka rasta bana sakte hain',
+    guidanceOther: 'Aap ke dard ke raste ka kuch hissa aap ki chuni hui jagah se bahar ho sakta hai. Hifazati sawal sirf usi jagah ke liye thay, is liye doosri jagahon ki khatre ki alamat reh sakti hain. Un jagahon ke bare mein bhi doctor ko dikhayein. Agar mamla fori lage to abhi doctor ko dikhayein ya Rescue 1122 par call karein.',
+    guidanceMany: 'Aap ke dard ke raste mein bohat se pathay aate hain, is liye ye sawal shayad in mein farq na kar sakein. Doctor ko dikhayein taake woh muaina kar sakein.',
+    cannotTellApart: 'Ye sawal in pathon mein farq nahin kar sakte: {{names}}',
   },
   checkIn: {
     title: 'Haal batayein',
