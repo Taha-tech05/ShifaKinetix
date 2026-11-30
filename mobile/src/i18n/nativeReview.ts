@@ -5,11 +5,19 @@ import type { TKey } from './index';
 
 export const AWAITING_NATIVE_REVIEW: TKey[] = [
   // Connect to a doctor (machine-written ur and roman, awaiting native review)
+  'doctorList.title',
+  'doctorList.same',
+  'doctorList.any',
+  'doctorList.anySub',
+  'doctorList.name',
+  'doctorList.demo',
+  'doctorList.confirm',
+  'doctorList.urgentNote',
+  'doctorList.sent',
+  'doctorList.notSent',
+  'doctorList.failed',
   'handoff.question',
   'handoff.ai',
-  'handoff.send',
-  'handoff.sent',
-  'handoff.notSent',
   'connectDoctor.send',
   'connectDoctor.sent',
   'connectDoctor.notListed',

@@ -218,6 +218,21 @@ No file under `mobile/src/gate/`, `shared/`, `server/` or `scripts/` changed, an
 - T7: the patient's thread with a doctor is still read-only apart from the fixed message (R5; SD-3, SD-11). The AI chat and the
   doctor screens are still separate screens until T8.
 
+**Status 2026-11-30, T8 and T9: built** on `taha-chat-handoff` and `taha-doctor-list`, stacked on `chat-view`. T1 to T9 are
+being pushed as stacked pull requests into `develop`, to be merged in order. **None is Done:** not merged, not reviewed, not tried
+on a phone.
+
+- T8: the report is the bot's messages, and "AI chat or doctor?" is asked under it; the chosen chat opens in the same thread.
+  `/report/choice` and `/report/assistant` show that thread. **Still separate screens:** check-in, and `/report/doctor` (from the
+  urgent and unclear screens, My Care and "Talk to a doctor"). The thread's picks are not kept after leaving the screen. AI chat is
+  still offered in areas where the server refuses it (T14).
+- T9: the list is in the thread and on the connect-to-a-doctor screen, below the emergency call and the send button. The built-in
+  adapter **sends nothing**. The urgent screen and SOS do not use it. No matching by condition.
+- **Important for R8 and SD-4: choosing a doctor does not limit who sees a case.** Assessments upload automatically, and every
+  doctor account can already open all of them (Latest cases), whatever the patient picks. "Only that doctor" is not true until SD-4,
+  which must cover the assessment list and reports as well as threads.
+- The keyboard over the AI chat inside the sheet is unverified (device check).
+
 Phone side of early upload (TA-6 b to d) goes with SD-6. Device checks (below) and TA-3 stay Taha's.
 
 #### Zaid: remaining work
@@ -240,7 +255,7 @@ Phone side of early upload (TA-6 b to d) goes with SD-6. Device checks (below) a
 | SD-2 | The matcher says when it **could not run**. Today an unavailable or failing model returns plain "unknown", and the phone saves Not sure, against DEC-7 | R3 | none | no |
 | SD-3 | Send safe and unclear cases to a doctor, and let the doctor reply (PT-1) | R1, R5, R8 | none | no |
 | SD-4 | **R8: server-side assignment and access check.** Today any doctor account can open any assessment and thread. Case goes to the chosen doctor only; the thread list shows only assigned ones, **except that an unassigned red flag stays visible to every doctor**; "any available doctor" leaves the case unassigned until a doctor takes it | R8, R6 | SD-3 | no |
-| SD-5 | **R8: doctor directory endpoint** (demo doctors, clearly fake) | R8 | ZD-R8 | formats: **yes** if a new format |
+| SD-5 | **R8: doctor directory endpoint** (demo doctors, clearly fake; the phone expects `{id, letter, demo: true}` and refuses a list with an unmarked entry) | R8 | ZD-R8 | formats: **yes** if a new format |
 | SD-6 | Early upload, server side (SA-7), so a new assessment exists during the safety questions | R3 | DEC-3 open questions | no |
 | SD-7 | Typed features per region (SA-6); matcher accepts narrowing questions | R3 | ZD-3 | no |
 | SD-8 | Validate and store trace, trace flags, pinpoint detail, description; completion state; doctor report keys (phone accepts them first) | R2, R6 | T3 | **yes** for formats v4 |

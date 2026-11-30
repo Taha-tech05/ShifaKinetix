@@ -2,10 +2,8 @@
 // acknowledgement, and the emergency call never waits for anything.
 import { act, create } from 'react-test-renderer';
 import type { ReactTestInstance } from 'react-test-renderer';
-import { handoffAdapter } from '../src/handoff/adapter';
-import { DoctorPanel } from '../src/handoff/DoctorPanel';
+import { doctorDirectory } from '../src/handoff/doctors/adapter';
 import { Handoff } from '../src/handoff/Handoff';
-import type { HandoffAdapter } from '../src/handoff/contract';
 import { setLanguage, t } from '../src/i18n';
 
 const mockOpen = jest.fn((): string | null | undefined => 'intake-1');
@@ -33,6 +31,7 @@ test('the question is asked first, with both choices, and nothing is opened by i
   expect(pressables(t('result.talkDoctor'))).toHaveLength(1);
   expect(has('AssistantChat')).toBe(false);
   expect(has('MyCareThread')).toBe(false);
+  expect(dump()).not.toContain(t('doctorList.title'));
 });
 
 test('each choice is added to the same thread; the question and the earlier choice stay', async () => {
@@ -41,7 +40,8 @@ test('each choice is added to the same thread; the question and the earlier choi
   expect(has('AssistantChat')).toBe(true);
   await press(t('result.talkDoctor'));
   expect(has('AssistantChat')).toBe(true);
-  expect(has('MyCareThread')).toBe(true);
+  expect(dump()).toContain(t('doctorList.title'));
+  expect(has('MyCareThread')).toBe(false); // a doctor conversation opens only after an acknowledged choice
   expect(dump()).toContain(t('handoff.question'));
 });
 
@@ -52,45 +52,3 @@ test('the doctor goes first when the questions could not settle it', async () =>
   expect(order).toEqual([t('result.talkDoctor'), t('handoff.ai')]);
 });
 
-test('with the built-in adapter nothing is ever said to be sent, and the patient is told what to do', async () => {
-  await render(<DoctorPanel adapter={handoffAdapter} />);
-  await press(t('handoff.send'));
-  expect(dump()).toContain(t('handoff.notSent'));
-  expect(dump()).not.toContain(t('handoff.sent'));
-});
-
-test.each([
-  ['it fails', { sendAssessment: async () => { throw new Error('network'); } }],
-  ['it says not sent', { sendAssessment: async () => ({ status: 'not_sent' as const }) }],
-] as [string, HandoffAdapter][])('when %s, it is not reported as sent and can be tried again', async (_n, adapter) => {
-  await render(<DoctorPanel adapter={adapter} />);
-  await press(t('handoff.send'));
-  expect(dump()).toContain(t('handoff.notSent'));
-  expect(pressables(t('handoff.send'))).toHaveLength(1);
-});
-
-test('only an acknowledgement is shown as sent', async () => {
-  await render(<DoctorPanel adapter={{ sendAssessment: async () => ({ status: 'acknowledged' }) }} />);
-  await press(t('handoff.send'));
-  expect(dump()).toContain(t('handoff.sent'));
-});
-
-test('with no confirmed assessment the adapter is not called', async () => {
-  mockOpen.mockReturnValue(null);
-  const sendAssessment = jest.fn(async () => ({ status: 'acknowledged' as const }));
-  await render(<DoctorPanel adapter={{ sendAssessment }} />);
-  await press(t('handoff.send'));
-  expect(sendAssessment).not.toHaveBeenCalled();
-  expect(dump()).toContain(t('handoff.notSent'));
-});
-
-test('the emergency call is there while the phone is still looking and while a send hangs', async () => {
-  mockOpen.mockReturnValue(undefined);
-  await render(<DoctorPanel adapter={{ sendAssessment: () => new Promise(() => undefined) }} />);
-  expect(dump()).toContain('1122');
-  act(() => tree.unmount());
-  mockOpen.mockReturnValue('intake-1');
-  await render(<DoctorPanel adapter={{ sendAssessment: () => new Promise(() => undefined) }} />);
-  await press(t('handoff.send'));
-  expect(dump()).toContain('1122');
-});

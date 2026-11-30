@@ -1,9 +1,18 @@
-// Sending a finished assessment to a doctor. The server has no route for this yet (docs/pending.md SD-3), so the phone talks to an
-// adapter with this shape. A real adapter replaces the fixture in adapter.ts and nothing else changes.
+// Choosing a doctor and sending the assessment. The server has no directory, assignment or access check yet (docs/pending.md SD-3
+// to SD-5; request: docs/review/trace-and-description-change-request.md section 5), so the phone talks to an adapter with this
+// shape. A real adapter replaces the fixture in doctors/adapter.ts and nothing else changes.
+//
+// There is no matching of a doctor to the patient's condition or symptoms (future scope): the list takes no input about the
+// patient, and the screen shows it in the order given.
 
-/** 'acknowledged' ONLY when the server has confirmed it has the case. Anything else is 'not_sent'. */
+/** 'acknowledged' ONLY when the server has confirmed it has the case for that choice. Anything else is 'not_sent'. */
 export type SendResult = { status: 'acknowledged' } | { status: 'not_sent' };
 
-export interface HandoffAdapter {
-  sendAssessment(intakeId: string): Promise<SendResult>;
+/** Only clearly fake demo doctors may be listed. `letter` makes the name ("Demo Doctor A"): there is no free-text name. */
+export interface DemoDoctor { id: string; letter: string; demo: true }
+
+export interface DoctorDirectory {
+  list(): Promise<DemoDoctor[]>;
+  /** `doctorId` null means any available doctor. */
+  assign(intakeId: string, doctorId: string | null): Promise<SendResult>;
 }

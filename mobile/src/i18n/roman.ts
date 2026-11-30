@@ -632,9 +632,19 @@ export const roman: Translations = {
   handoff: {
     question: 'Kya aap AI muawin se baat karna chahein ge ya doctor se?',
     ai: 'AI muawin',
-    send: 'Mera jaaiza doctor ko bhejein',
-    sent: 'Bhej diya gaya. Ab doctor aap ka jaaiza dekh sakta hai. Agar aap ko abhi madad chahiye to jawab ka intezar na karein.',
-    notSent: 'Nahin bheja gaya. Doctor se ye jaaiza dekhne ko kehne ka rabta abhi mojood nahin, is liye kisi doctor se isay dekhne ya jawab dene ko nahin kaha gaya. Fikar ho to doctor se milein. Emergency mein 1122 par call karein.',
+  },
+  doctorList: {
+    title: 'Doctor chunein',
+    same: 'Sab ko yehi fehrist dikhai jati hai. Ye aap ki alamaat ke mutabiq nahin banai gayi.',
+    any: 'Koi bhi dastiyab doctor',
+    anySub: 'Kisi ko na chunein to yehi muntakhib hai',
+    name: 'Namoona Doctor {{letter}}',
+    demo: 'Demo, asli doctor nahin',
+    confirm: 'Mera intikhab pakka karein',
+    urgentNote: 'Doctor chunne ka intezar na karein. Abhi madad chahiye to 1122 par call karein ya doctor se milein.',
+    sent: 'Bhej diya gaya: {{name}}. Abhi madad chahiye to jawab ka intezar na karein.',
+    notSent: 'Nahin bheja gaya. Doctor chunne ka rabta abhi mojood nahin, is liye aap ke intikhab ki wajah se kisi doctor se jawab dene ko nahin kaha gaya. Fikar ho to doctor se milein. Emergency mein 1122 par call karein.',
+    failed: 'Doctors ki fehrist load nahin ho saki.',
   },
   connectDoctor: {
     checkInNotSent: 'Aap ka bataya hua haal server tak nahin pohancha, is liye doctor isay nahin dekh sakta. Wapas ja kar dobara bhejein. Fori lage to 1122 par call karein.',
