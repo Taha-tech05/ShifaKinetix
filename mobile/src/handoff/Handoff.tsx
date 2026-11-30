@@ -1,7 +1,7 @@
 // After the report, the bot asks in the same thread: the AI chat or a doctor? Each choice is added below as the patient's
 // message and the chat it opens; nothing above is removed. Only drawn behind SafeGuard: a stopped assessment never gets here.
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ASSISTANT_ENABLED } from '../config';
 import { useT } from '../store/settings';
@@ -9,8 +9,10 @@ import { BotBubble, ChipRow, UserBubble } from '../ui/chat';
 import { Chip } from '../ui/Chip';
 import { AiPanel } from './AiPanel';
 import { DoctorPanel } from './DoctorPanel';
+import { useThread } from './thread';
+import type { HandoffChoice } from './thread';
 
-export type HandoffChoice = 'ai' | 'doctor';
+export type { HandoffChoice } from './thread';
 
 interface Props {
   /** A choice already made by the way the screen was opened. */
@@ -23,7 +25,11 @@ interface Props {
 
 export function Handoff({ initial, doctorFirst = false, doctorLabel }: Props) {
   const t = useT();
-  const [picked, setPicked] = useState<HandoffChoice[]>(initial && (initial !== 'ai' || ASSISTANT_ENABLED) ? [initial] : []);
+  const stored = useThread((s) => s.picked);
+  const pick = useThread((s) => s.pick);
+  const preselected = initial && (initial !== 'ai' || ASSISTANT_ENABLED) ? initial : null;
+  useEffect(() => { if (preselected) pick(preselected); }, [preselected, pick]);
+  const picked = stored.filter((c) => c !== 'ai' || ASSISTANT_ENABLED);
   const labels: Record<HandoffChoice, string> = { ai: t('handoff.ai'), doctor: doctorLabel ?? t('result.talkDoctor') };
   const offered = (doctorFirst ? ['doctor', 'ai'] as const : ['ai', 'doctor'] as const)
     .filter((c) => (c !== 'ai' || ASSISTANT_ENABLED) && !picked.includes(c));
@@ -41,7 +47,7 @@ export function Handoff({ initial, doctorFirst = false, doctorLabel }: Props) {
         <ChipRow>
           {offered.map((choice) => (
             <Chip key={choice} large label={labels[choice]} selected={doctorFirst && choice === 'doctor'}
-              onPress={() => setPicked((p) => (p.includes(choice) ? p : [...p, choice]))} />
+              onPress={() => pick(choice)} />
           ))}
           <Chip large emphasis="quiet" label={t('choice.book')} onPress={() => router.push('/book')} />
         </ChipRow>

@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
-import { Card } from '../components/Card';
 import type { ApiClient } from '../storage/apiClient';
 import type { TKey } from '../i18n';
 import { DoctorList } from '../handoff/doctors/DoctorList';
 import { useT } from '../store/settings';
+import { BotBubble } from '../ui/chat';
 import { useTheme } from '../ui/ThemeProvider';
 import { getChat, sendChat } from './chatApi';
 import { careError } from './careError';
@@ -75,14 +75,18 @@ export function ConnectDoctor({ api, intakeId, urgent, named = false, unsentChec
 
   return (
     <View style={styles.stack}>
-      {urgent ? <AppText variant="h2" color={colors.danger} accessibilityRole="header">{t('urgent.title')}</AppText> : null}
+      {urgent ? (
+        <BotBubble tone="alert">
+          <AppText variant="h2" color={colors.danger} accessibilityRole="header">{t('urgent.title')}</AppText>
+        </BotBubble>
+      ) : null}
       <Button label={`${t('scene.callHelp')} · ${t('scene.callHelpSub')}`} icon="call-outline" onPress={() => { void Linking.openURL('tel:1122'); }} />
-      {unsentCheckIn ? <Card tone="gray"><AppText variant="body" accessibilityRole="alert">{t('connectDoctor.checkInNotSent')}</AppText></Card> : null}
+      {unsentCheckIn ? <BotBubble tone="caution"><AppText variant="body" accessibilityRole="alert">{t('connectDoctor.checkInNotSent')}</AppText></BotBubble> : null}
       {urgent && api && intakeId && !unsentCheckIn && state !== 'sent' ? (
         <Button variant="outline" label={state === 'sending' ? t('care.sending') : t('connectDoctor.send')} disabled={state === 'sending'} onPress={() => { void send(); }} />
       ) : null}
-      {state === 'sent' ? <AppText variant="bodyStrong" color={colors.text} accessibilityRole="alert">{t('connectDoctor.sent')}</AppText> : null}
-      {problem ? <Card tone="gray"><AppText variant="body" accessibilityRole="alert">{t(problem)}</AppText></Card> : null}
+      {state === 'sent' ? <BotBubble><AppText variant="bodyStrong" color={colors.text} accessibilityRole="alert">{t('connectDoctor.sent')}</AppText></BotBubble> : null}
+      {problem ? <BotBubble tone="caution"><AppText variant="body" accessibilityRole="alert">{t(problem)}</AppText></BotBubble> : null}
       {/* below the call and the send button: neither ever waits for the list. Not offered for an unsent check-in */}
       {unsentCheckIn ? null : <DoctorList intakeId={intakeId} urgent={urgent} onAcknowledged={() => setVersion((v) => v + 1)} />}
       <MyCareThread key={version} api={api} intakeId={intakeId} focused />
