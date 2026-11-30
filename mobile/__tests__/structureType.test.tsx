@@ -367,7 +367,10 @@ describe('screens', () => {
     expect(all).toContain('approximate');
     expect(all).not.toMatch(/%|emergency|1122|urgent|call/i);
     expect(all).not.toMatch(/Supraspinatus/);
-    expect(all).not.toMatch(/assistant/i);
+    // the result and its conclusion say nothing about the assistant; the question that follows the report offers it
+    const question = all.indexOf('Would you like to talk to the AI assistant or to a doctor?');
+    expect(question).toBeGreaterThan(0);
+    expect(all.slice(0, question)).not.toMatch(/assistant/i);
   });
 
   it('muscle result: the strip and the result still list muscles when muscle or tendon leads', () => {

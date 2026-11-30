@@ -3,11 +3,11 @@ import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../../components/AppText';
-import { Button } from '../../components/Button';
-import { Card } from '../../components/Card';
 import { CautionStrip } from '../../components/CautionStrip';
 import { muscleName, NarrowingChips, useCategoryName } from '../../components/narrowing/CandidateStrip';
 import { SafeGuard } from '../../flow/SafeGuard';
+import { Handoff } from '../../handoff/Handoff';
+import type { HandoffChoice } from '../../handoff/Handoff';
 import { AutoUploadNotice } from '../../server/autoUpload';
 import { MOVEMENTS, localized } from '../../movement/movements';
 import { findGuidedMovement } from '../../movement/regionMovements';
@@ -29,6 +29,7 @@ import type { HistoryEntry } from '../../store/session';
 import { useT } from '../../store/settings';
 import { radius } from '../../theme';
 import type { CameraPreset } from '../../components/body3d/cameraRig';
+import { BotBubble } from '../../ui/chat';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
 import { useTheme } from '../../ui/ThemeProvider';
 import type { Palette } from '../../ui/theme';
@@ -148,7 +149,7 @@ export default function Result() {
   );
 }
 
-function ResultBody() {
+export function ResultBody({ initial }: { initial?: HandoffChoice }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
@@ -198,33 +199,25 @@ function ResultBody() {
       <SceneSheetContent contentKey="result" onBack={() => router.back()}>
         <CautionStrip text={t('moveSafely')} />
         <AutoUploadNotice />
-        <AppText variant="h1" color={colors.text} style={styles.title}>
-          {t('result.title')}
-        </AppText>
-        <NarrowingChips />
-        {state?.stop ? (
-          <AppText variant="secondary" color={colors.safe} style={styles.bold}>
-            {t('live.enough')}
+        <BotBubble>
+          <AppText variant="h1" color={colors.text} style={styles.title}>
+            {t('result.title')}
           </AppText>
-        ) : null}
-        {toDoctor ? (
-          <>
-            <Card tone="mint" row>
-              <Ionicons name="medkit-outline" size={24} color={colors.accentText} />
-              <AppText variant="bodyStrong" color={colors.text} style={styles.col} accessibilityRole="alert">
-                {t(mainActionText(state))}
-              </AppText>
-            </Card>
-            <Button label={t('scene.connectDoctor')} onPress={() => router.push('/report/doctor')} />
-          </>
-        ) : doctor && !categoryResult ? (
-          <Card tone="mint" row>
-            <Ionicons name="medkit-outline" size={24} color={colors.accentText} />
-            <AppText variant="body" color={colors.text} style={styles.col}>
-              {t('result.suggestDoctor')}
+          <NarrowingChips />
+          {state?.stop ? (
+            <AppText variant="secondary" color={colors.safe} style={styles.bold}>
+              {t('live.enough')}
             </AppText>
-          </Card>
+          ) : null}
+        </BotBubble>
+        {toDoctor ? (
+          <BotBubble>
+            <AppText variant="bodyStrong" color={colors.text} accessibilityRole="alert">{t(mainActionText(state))}</AppText>
+          </BotBubble>
+        ) : doctor && !categoryResult ? (
+          <BotBubble>{t('result.suggestDoctor')}</BotBubble>
         ) : null}
+        <BotBubble>
         {categoryResult ? (
           <>
             <AppText variant="h2" color={colors.text}>
@@ -283,11 +276,9 @@ function ResultBody() {
             ))}
           </>
         )}
+        </BotBubble>
         <ReviewAnswers entries={history.filter((h) => !h.supersededAt)} />
-        <Button label={t('result.seeAdvice')} variant={toDoctor ? 'outline' : undefined} onPress={() => router.push('/report/choice')} />
-        {toDoctor ? null : (
-          <Button variant="text" label={categoryResult ? t('live.talkPhysio') : t('result.talkDoctor')} onPress={() => router.push('/report/doctor')} />
-        )}
+        <Handoff initial={initial} doctorFirst={toDoctor} doctorLabel={categoryResult ? t('live.talkPhysio') : undefined} />
       </SceneSheetContent>
     </>
   );
