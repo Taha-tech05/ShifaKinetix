@@ -184,6 +184,36 @@ describe('the doctor detail', () => {
     expect(calls().some((c) => c.url.endsWith('/approve'))).toBe(false);
   });
 
+  const sendButton = () => find('Send reply');
+  const isOff = (n: ReactTestInstance) => n.props.disabled === true || n.props.accessibilityState?.disabled === true;
+
+  test.each([[[], true], [['Names a drug: ibuprofen'], false]])('composer: Send saves the words as a draft; warnings %j, asks to confirm: %s', async (warnings, asks) => {
+    serve([detail(), detail({}, 3)], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings }] });
+    await render();
+    await type('Write your reply', 'Please come in today.');
+    await press('Send reply');
+    const put = calls().find((c) => c.init.method === 'PUT')!;
+    expect(JSON.parse(String(put.init.body))).toEqual({ baseVersion: 2, replyText: 'Please come in today.' });
+    expect(calls().some((c) => c.init.method === 'POST')).toBe(false); // nothing reaches the patient by pressing Send
+    expect(text().includes('The patient will read exactly this:')).toBe(asks);
+    if (!asks) expect(text()).toContain('the wording check flagged this reply');
+  });
+
+  test('composer: off, with the reason, when the conversation cannot be replied to', async () => {
+    serve([detail({ thread: { ...detail().thread, status: 'open' } })]);
+    await render();
+    await type('Write your reply', 'Hello');
+    expect(isOff(sendButton())).toBe(true);
+    expect(text()).toContain('You can write a reply while this conversation is escalated');
+  });
+
+  test('image and voice are shown, switched off', async () => {
+    serve([detail()]);
+    await render();
+    for (const label of ['Add an image (not available yet)', 'Voice message (not available yet)']) expect(isOff(find(label))).toBe(true);
+    expect(calls().filter((c) => c.init.method !== 'GET' && c.init.method !== undefined)).toEqual([]);
+  });
+
   test('the assessment report is requested only when the doctor opens it', async () => {
     serve([detail()], { 'GET https://demo.example/auth/me': [{ id: 'demo', role: 'doctor' }] });
     await render();

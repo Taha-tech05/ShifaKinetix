@@ -256,6 +256,11 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'doctorThreads.hideReport',
   'doctorThreads.approveFlagged',
   'doctorThreads.approveUnchecked',
+  'doctorThreads.composerLabel',
+  'doctorThreads.composerSend',
+  'doctorThreads.composerOff',
+  'doctorThreads.attachImage',
+  'doctorThreads.attachVoice',
   'doctorThreads.backToList',
   // T9 doctor report (machine-written ur and roman, awaiting native review)
   'doctorReport.title',

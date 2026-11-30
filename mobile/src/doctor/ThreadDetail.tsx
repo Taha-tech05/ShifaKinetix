@@ -3,6 +3,9 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
+import { AttachmentButtons } from '../chat/thread/AttachmentButtons';
+import { ConversationView } from '../chat/thread/ConversationView';
+import { ThreadComposer } from '../chat/thread/ThreadComposer';
 import { t } from '../i18n';
 import type { TKey } from '../i18n';
 import { DoctorReportContent } from '../reports/DoctorReportScreen';
@@ -77,6 +80,7 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [reply, setReply] = useState('');
+  const [message, setMessage] = useState('');
   const [objective, setObjective] = useState('');
   const [plan, setPlan] = useState('');
   const [note, setNote] = useState('');
@@ -115,6 +119,18 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
     recordDraftCheck(id, res.draft.version, res.warnings);
     setWarnings(res.warnings); setEditing(false); setNotice(t('doctorThreads.saved'));
   });
+  const sendMessage = () => {
+    const words = message.trim();
+    if (!draft || !escalated || editing || !words) return undefined;
+    setConfirming(false); setWarnings([]);
+    return act(async () => {
+      const res = await threadsApi.saveEdit(api, id, { baseVersion: draft.version, replyText: words });
+      recordDraftCheck(id, res.draft.version, res.warnings);
+      setWarnings(res.warnings); setMessage('');
+      setNotice(t('doctorThreads.saved'));
+      setConfirming(res.warnings.length === 0); // never sent without the doctor's confirmation, and never while flagged
+    });
+  };
   const approve = () => draft && canApprove && act(async () => {
     await threadsApi.approve(api, id, draft.version);
     setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
@@ -166,13 +182,15 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
 
       <Card>
         <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.history')}</AppText>
-        {data.messages.map((m) => (
-          <View key={m.id} accessible accessibilityLabel={`${t(ROLE_LABEL[m.role])}: ${m.text}`} style={{ gap: 2 }}>
-            <AppText variant="secondary" color={colors.muted}>{`${t(ROLE_LABEL[m.role])} · ${m.at}`}</AppText>
-            <AppText color={colors.text}>{m.text}</AppText>
-          </View>
-        ))}
+        <ConversationView items={data.messages.map((m) => ({ id: String(m.id), mine: m.role === 'doctor',
+          author: t(ROLE_LABEL[m.role]), text: m.text, at: m.at }))} />
       </Card>
+
+      {/* the doctor's message box: Send saves the words as the next draft, they are checked, and only then is approval asked */}
+      <ThreadComposer value={message} onChange={setMessage} onSend={() => void sendMessage()} busy={busy}
+        sendLabel={t('doctorThreads.composerSend')} inputLabel={t('doctorThreads.composerLabel')}
+        offReason={escalated && draft && !editing ? null : t('doctorThreads.composerOff')}
+        extras={<AttachmentButtons />} />
 
       {data.differential && data.differential.length ? (
         <Card>
