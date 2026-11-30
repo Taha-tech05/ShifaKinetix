@@ -135,6 +135,15 @@ pinpoint, red-flag answers and the draft suggestion; a safe case carries the ful
 doctor's list shows only assigned threads. **The urgent screen, Rescue 1122 and SOS never wait on the list.** The fixture adapter
 sends nothing and never says "sent".
 
+**Doctor list, version one (Taha, 2026-11-30).** **Matching a doctor to the patient's condition or symptoms is future scope.** The
+patient is shown the doctor list: the same demo doctors for every case, in a fixed order, with no filtering, ranking or
+"recommended for you". "Any available doctor" is preselected. Each is clearly fake and marked "Demo, not a real doctor". While
+no server is connected, confirming says it was not sent.
+
+**Red flags before assignment (Taha, 2026-11-30; for SD-4).** An uploaded red flag already reaches the doctors' list before the
+patient chooses anyone (SA-3). **A red flag stays visible to every doctor until it is assigned to one.** It is never hidden
+while waiting for a choice, and "any available doctor" leaves it visible to all until one takes it.
+
 #### Merged on 2026-11-30, on Taha's instruction
 
 **No review by Zaid or Saud is recorded for any of these. Claude read #107, #108 and #109 on Taha's instruction; that is not a
@@ -167,6 +176,9 @@ reproduced); a misspelled `include` key still loads without the universal questi
 
 #### Taha: remaining work, in PR order
 
+**Order (Taha, 2026-11-30):** T1 to T7, then **T6 -> T7 -> T8 -> T9 leads to the doctor list**: T8 and T9 come before the pain
+trace (T10 to T13) and typing (T14 to T18). The table is in that order.
+
 One branch and PR each, `feature/taha-<name>`. "Protected" means it needs a change in `mobile/src/gate/*`, `shared/` or the answer
 model.
 
@@ -180,7 +192,7 @@ model.
 | T6 | `patient-result-safe` | S3 | R6 | none | no |
 | T7 | `chat-view` | One conversation interface; doctor composer with disabled image and voice | R5 | none | no |
 | T8 | `chat-handoff` | Report and "AI chat or doctor?" as bot messages; handoff adapter says "Not sent" | R1, R4 | T6, T7; live send SD-3 | no |
-| T9 | `doctor-list` | R8 screens and adapter, after chat handoff. Fake demo doctors; "any available doctor" default; urgent actions never wait | R8, R5 | T8; live use SD-3 to SD-5; wording ZD-R8 | no (change request for new fields) |
+| T9 | `doctor-list` | R8 screens and adapter, after chat handoff. Fake demo doctors; "any available doctor" default; urgent actions never wait; no matching by condition (future scope) | R8, R5 | T8; live use SD-3 to SD-5; wording ZD-R8 | no (change request for new fields) |
 | T10 | `pinpoint-extent` | "One point" or "multiple muscles"; fork answer values unchanged | R2 | none | no |
 | T11 | `trace-input` | Tap in order up to 12 (each tap now uses one of 8 strokes); list when 3D fails | R2 | T10 | no |
 | T12 | `trace-split` | Candidate set and fixed-question choice, pure logic | R2 | T4 | no |
@@ -200,7 +212,7 @@ Phone side of early upload (TA-6 b to d) goes with SD-6. Device checks (below) a
 |---|---|---|---|---|
 | ZD-S7 | Put the S7 gap on the doctor list and decide whether flag and guidance are enough | R2, R6 | a clinician | a fix would change gate flow: **yes** |
 | ZD-2T | Wording for trace guidance, the depth question (sourced) and offline text | R2, R3 | none | question files: **yes** if added to `shared/` |
-| ZD-R8 | R8 shortlist fields and patient wording (what a patient may see about a demo doctor) | R8 | none | formats: **yes** if a new format |
+| ZD-R8 | R8 list fields and patient wording (what a patient may see about a demo doctor). No matching by condition in version one | R8 | none | formats: **yes** if a new format |
 | ZD-3 | Phrase lists for the 12 other regions | R3 | none | **yes** (`shared/red_flag_phrases.json`) |
 | ZD-MAP | Description phrase-to-question mapping | R3 | T3 | **yes** (new `shared/` file) |
 | ZD-8 | Native Urdu and Roman Urdu review of new strings | R7 | a native speaker | no |
@@ -213,7 +225,7 @@ Phone side of early upload (TA-6 b to d) goes with SD-6. Device checks (below) a
 | SD-1 | **Server blocks approval** of a reply the text filter flags (drug, dose, definite diagnosis). Today it only warns, so a patient can receive it (S4) | R6 | none | no |
 | SD-2 | The matcher says when it **could not run**. Today an unavailable or failing model returns plain "unknown", and the phone saves Not sure, against DEC-7 | R3 | none | no |
 | SD-3 | Send safe and unclear cases to a doctor, and let the doctor reply (PT-1) | R1, R5, R8 | none | no |
-| SD-4 | **R8: server-side assignment and access check.** Today any doctor account can open any assessment and thread. Case goes to the chosen doctor only; the thread list shows only assigned ones; "any available doctor" needs a rule | R8, R6 | SD-3 | no |
+| SD-4 | **R8: server-side assignment and access check.** Today any doctor account can open any assessment and thread. Case goes to the chosen doctor only; the thread list shows only assigned ones, **except that an unassigned red flag stays visible to every doctor**; "any available doctor" leaves the case unassigned until a doctor takes it | R8, R6 | SD-3 | no |
 | SD-5 | **R8: doctor directory endpoint** (demo doctors, clearly fake) | R8 | ZD-R8 | formats: **yes** if a new format |
 | SD-6 | Early upload, server side (SA-7), so a new assessment exists during the safety questions | R3 | DEC-3 open questions | no |
 | SD-7 | Typed features per region (SA-6); matcher accepts narrowing questions | R3 | ZD-3 | no |
