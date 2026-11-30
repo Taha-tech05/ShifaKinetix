@@ -3,7 +3,7 @@
 import { sideOfRegion } from '../regions/labels';
 import { regionKeyOf } from '../regions/registry';
 import { useSession } from '../store/session';
-import { traceCandidates, traceFlags } from './candidates';
+import { mayBeOutside, traceCandidates, traceFlags } from './candidates';
 import type { TraceFlag } from './candidates';
 import { followUpOrder, inseparable } from './followUp';
 import { currentStops } from './state';
@@ -17,6 +17,8 @@ export interface TraceEvidence {
   /** Traced muscles that no question can tell apart. */
   clusters: string[][];
   flags: TraceFlag[];
+  /** The patient's warning: part of the path is, or may be, outside the chosen area. Not a flag for the doctor. */
+  mayBeOutside: boolean;
 }
 
 export function currentTraceEvidence(): TraceEvidence | null {
@@ -28,5 +30,5 @@ export function currentTraceEvidence(): TraceEvidence | null {
   const stops = currentStops(trace);
   const muscles = traceCandidates(regionId, stops);
   return { muscles, questionIds: followUpOrder(key, side, muscles), clusters: inseparable(key, side, muscles),
-    flags: traceFlags(regionId, stops, muscles) };
+    flags: traceFlags(regionId, stops, muscles), mayBeOutside: mayBeOutside(regionId, stops, trace.points) };
 }
