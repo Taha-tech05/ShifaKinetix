@@ -682,15 +682,16 @@ export const en = {
   doctorList: {
     title: 'Choose a doctor',
     same: 'Everyone is shown the same list. It is not matched to your symptoms.',
+    access: 'Choosing a doctor does not limit who can see your answers. Every doctor account on this demo server can open answers that have reached the server.',
     any: 'Any available doctor',
     anySub: 'Selected unless you pick someone',
     name: 'Demo Doctor {{letter}}',
     demo: 'Demo, not a real doctor',
     confirm: 'Confirm my choice',
     urgentNote: 'Do not wait to choose a doctor. If you need help now, call 1122 or see a doctor.',
-    sent: 'Sent: {{name}}. Do not wait for a reply if you need help now.',
+    sent: 'Your choice was sent: {{name}}. A reply may be late or may not come. Do not wait if you need help now. In an emergency call Rescue 1122.',
     notSent: 'Not sent. Choosing a doctor is not connected yet, so no doctor has been asked to reply because of your choice. If you are worried, see a doctor. In an emergency call 1122.',
-    failed: 'The list of doctors could not be loaded.',
+    failed: 'The list of doctors could not be loaded. If you are worried, see a doctor. In an emergency call Rescue 1122.',
   },
   connectDoctor: {
     checkInNotSent: 'Your check-in has not reached the server, so a doctor cannot see it. Go back and send it again. If it feels urgent, call 1122.',

@@ -64,6 +64,8 @@ export function DoctorList({ intakeId, urgent = false, onAcknowledged, directory
       <BotBubble>{t('doctorList.title')}</BotBubble>
       {urgent ? <BotBubble tone="alert">{t('doctorList.urgentNote')}</BotBubble> : null}
       <BotBubble>{t('doctorList.same')}</BotBubble>
+      {/* while the server does not limit who opens a case (docs/pending.md SD-4): choosing here limits nothing, and says so */}
+      <BotBubble tone="caution">{t('doctorList.access')}</BotBubble>
       <RadioCard icon="people-outline" title={t('doctorList.any')} sub={t('doctorList.anySub')} selected={selected === ANY} onPress={() => pick(ANY)} />
       {listed.map((d) => (
         <RadioCard key={d.id} icon="person-outline" tone="navy" title={t('doctorList.name', { letter: d.letter })} sub={t('doctorList.demo')}

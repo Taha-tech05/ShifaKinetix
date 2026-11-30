@@ -684,15 +684,16 @@ export const roman: Translations = {
   doctorList: {
     title: 'Doctor chunein',
     same: 'Sab ko yehi fehrist dikhai jati hai. Ye aap ki alamaat ke mutabiq nahin banai gayi.',
+    access: 'Doctor chunne se ye hadd nahin lagti ke aap ke jawab kaun dekh sakta hai. Jo jawab server tak pohanch chuke hain, unhein is demo server ka har doctor account khol sakta hai.',
     any: 'Koi bhi dastiyab doctor',
     anySub: 'Kisi ko na chunein to yehi muntakhib hai',
     name: 'Namoona Doctor {{letter}}',
     demo: 'Demo, asli doctor nahin',
     confirm: 'Mera intikhab pakka karein',
     urgentNote: 'Doctor chunne ka intezar na karein. Abhi madad chahiye to 1122 par call karein ya doctor se milein.',
-    sent: 'Bhej diya gaya: {{name}}. Abhi madad chahiye to jawab ka intezar na karein.',
+    sent: 'Aap ka intikhab bhej diya gaya: {{name}}. Jawab der se aa sakta hai ya shayad na aaye. Abhi madad chahiye to intezar na karein. Emergency mein Rescue 1122 par call karein.',
     notSent: 'Nahin bheja gaya. Doctor chunne ka rabta abhi mojood nahin, is liye aap ke intikhab ki wajah se kisi doctor se jawab dene ko nahin kaha gaya. Fikar ho to doctor se milein. Emergency mein 1122 par call karein.',
-    failed: 'Doctors ki fehrist load nahin ho saki.',
+    failed: 'Doctors ki fehrist load nahin ho saki. Fikar ho to doctor se milein. Emergency mein Rescue 1122 par call karein.',
   },
   connectDoctor: {
     checkInNotSent: 'Aap ka bataya hua haal server tak nahin pohancha, is liye doctor isay nahin dekh sakta. Wapas ja kar dobara bhejein. Fori lage to 1122 par call karein.',
