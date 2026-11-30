@@ -65,10 +65,11 @@ def merge_universal(region: str, questions_doc: dict[str, Any], rules_doc: dict[
     shared = {q["questionId"]: q for q in universal_questions["questions"]}
     wanted: set[str] = set()
     for item in includes:
-        name, _, ids = item.partition(":")
+        name, colon, ids = item.partition(":")
         if name != "universal":
             raise UniversalBlockError(f"{region}: unknown include {item!r}")
-        chosen = [i for i in ids.split(",") if i] if ids else list(shared)
+        # After a colon every id must be real: an empty one ("universal:" or a stray comma) fails here instead of loading no question.
+        chosen = ids.split(",") if colon else list(shared)
         for question_id in chosen:
             if question_id not in shared:
                 raise UniversalBlockError(f"{region}: {item!r} names a question the universal block does not have")

@@ -341,7 +341,7 @@ emergency rules (`E_chest`, `E_breathing`) once. A bank takes them with `"includ
 - The universal questions and rules come first, in the shared file's order, then the bank's own. Evaluation order, outputs and care levels are unchanged.
 - A bank may override text only: `universalText` (`wording`, `clarification`, `source`, `sourceSection`, `adaptation`, `label`) and, in its rule file,
   `universalRuleText` (`description`, `source`, `label`). Type, tier, required, danger answers, rule conditions, levels and points cannot be overridden.
-- An unknown include, an unknown id, a forbidden override, or a question or rule listed both in the block and in the bank makes the bank fail to load (fail closed).
+- An unknown include, an unknown or empty id (including a colon with nothing after it, or a stray comma), a forbidden override, or a question or rule listed both in the block and in the bank makes the bank fail to load (fail closed).
 - `shared/universal_merge_cases.json` is tested by both `server/tests/test_universal_block.py` and `mobile/__tests__/universalBlock.test.ts`.
 
 **Banks on the block:** `chest-4` and `abdomen-4` (ZD-2). Both take the full block. Each keeps its own `breathing` wording and source through

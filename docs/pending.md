@@ -177,8 +177,8 @@ come from that shortlist.
 | Doctor report muscle ranking | Missing for the other nine regions (SA-4) |
 | Chat, check-in, typed-answer matcher, "Send my answers to the doctor" | **Shoulder only** (SA-5, ZD-3, SA-6) |
 | A red flag from the fixed questions reaching the doctor's messages | **Does not happen on upload** (SA-3) |
-| Shared universal block (#93) and shoulder phrases (#95) | Merged. Only the chest and abdomen banks use the shared block (ZD-2, PR #100 open); the others do not yet |
-| Chest and abdomen | **ZD-2, PR #100 open:** both ask the general chest-pressure question. Needs Saud's approval |
+| Shared universal block (#93) and shoulder phrases (#95) | Merged. Only the chest and abdomen banks use the shared block (ZD-2, #100 merged); the others do not yet |
+| Chest and abdomen | **ZD-2 merged (#100):** both ask the general chest-pressure question. Not checked on a phone; no clinician review |
 | Early upload (section 7b) | Proposed, not agreed, not built |
 | Pain trace and typed description | Plan only, reviewed (0.6) |
 | CI | Jobs do not start (billing: seen on #97). Every check so far is a local run, **not a CI pass** |
@@ -367,7 +367,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 | ID | P | Task | Waits on |
 |---|---|---|---|
 | ZD-1 | P0 | Reviews waiting on you (the #97 review is done) | none |
-| ZD-2 | P0 | Chest and abdomen: the general chest-pressure question. **Built, PR #100 open** | Saud approves |
+| ZD-2 | P0 | Chest and abdomen: the general chest-pressure question. **DONE, #100 merged** | none |
 | ZD-3 | P1 | Check the phrase lists for the 12 other regions | DEC-2 |
 | ZD-4 | P1 | Universal screening comparison and the rest of Z7 | ZD-2 |
 | ZD-5 | P1 | Pain-zone ids and body-area questions | Saud for ids |
@@ -379,7 +379,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 **ZD-1. Reviews.** #97 (muscle placements, abdomen radius). T8b boxes with Saud (section 4: #85 edits the gate folder). S7: Z1 and Z3 content by a non-author (where you wrote them, Saud or Taha reviews), and who reviewed the knee change from #21. #89 (merged without a recorded review). TA-2, TA-4 and every gate, storage, phrase or wording PR from this list.
 
 **ZD-2. Chest and abdomen chest-pressure gap** (safety change: **Zaid AND Saud**).
-- **Status: BUILT, PR #100 open, NOT done until Saud approves and it merges** (2026-11-29). `chest-4` and `abdomen-4` take the full shared block; each keeps its own breathing wording and source. Every earlier test case gives the same verdict, level, score and rules (only the order of missing answers changed). Chest draft phrases remapped. Typed features stay off in both regions. Added to the doctor list (row 24). Not checked on a phone. The points below describe the gap as it was.
+- **Status: DONE, #100 merged** (2026-11-29, by Zaid). Saud reviewed it in the team chat and reported no blocking problem; no review is recorded on GitHub. Local checks only, not a CI pass. `chest-4` and `abdomen-4` take the full shared block; each keeps its own breathing wording and source. Every earlier test case gives the same verdict, level, score and rules (only the order of missing answers changed). Chest draft phrases remapped. Typed features stay off in both regions. Added to the doctor list (row 24). Not checked on a phone. The points below describe the gap as it was.
 - Neither bank asks `chest`. The chest draft sends "chest pain" to `sudden_pressure` (sudden pain that has not gone away), so a patient can truthfully answer No; in the abdomen it opens nothing.
 - Proposed: both banks use `"includes": ["universal"]` (the full block), their own `breathing` question and rule removed (a duplicate makes the bank fail to load), content versions bumped. A "Yes" is then an EMERGENCY in these regions too: keep it labelled draft and add it to the doctor list.
 - Then fix the draft phrase mapping so chest phrases open `chest`. This does not switch typed features on and does not catch missed wordings.
@@ -393,6 +393,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - Done per region when: Zaid and Saud ticked, native review recorded or stated as not done, tests added. Then Saud runs SA-6 for it.
 
 **ZD-4. Universal screening ("C10").** The shared block holds only `chest` and `breathing`, and no bank uses it. Other topics (weight loss, cancer history, night symptoms, fever, rapid worsening) are asked by each region's own questions with different wording, grouping and effect, so a keyword search is not proof of coverage. Typed detection is shoulder only. Live phrase counts: chest 51, breathing 46.
+- **Include typo (from #93, reported by Saud): FIXED, PR #108 open** (needs Zaid and Saud). `"universal:,"` loaded neither `chest` nor `breathing` with no error, in both evaluators. A colon followed by an empty id now fails the load; `"universal:"` fails too (before, it took every question). No bank file had either form. The outdated "nothing includes this file" note is corrected.
 - (a) Table per region: exact wording, when asked, what each answer does, source. (b) Z7: move regions to the shared `chest` and `breathing` one at a time, versions bumped. (c) Making any other topic universal needs one agreed question and level: a clinical decision, not chosen here.
 
 **ZD-5. Pain zones and body areas** (was Z-E and the seven questions in `docs/review/region-subregion-ids-for-zaid.md`). Ankle has no `ankle.spreads`; the shoulder has no "spreads" or "elsewhere" id, so those picks are saved as unknown (a server test requires shoulder ids without a dot). Answer: `knee.ankle_heel` holds no structure; one body area has two ids; the lower back has no left or right; thin zones; zone placement and box sizes; misspelled model names. The shoulder muscle-to-zone section is empty until the doctor fills it. Z6 (zones for the other nine regions) stays **not planned** while DEC-1 is "no".
@@ -448,21 +449,26 @@ question or escalate, never answer or clear one; if it cannot run, the words are
 outside service would receive the patient's words). Done when it is measured on sentences written by someone who did not build
 it, with caught, missed and false alarms recorded, and tests pass with the method switched off or failing.
 
-**Status of Saud's tasks (2026-11-29). In open pull requests, not merged or reviewed, so none is "done".** Server contract: the last section of `docs/server-api.md`.
+**Status of Saud's tasks (2026-11-29, after #101, #102 and #103 were merged by Taha).** Merged is not reviewed: GitHub showed **no review** on #102 and #103 when checked, so by the definition above none of these is "done". Server contract: the last section of `docs/server-api.md`.
 
 | ID | State | Left |
 |---|---|---|
-| SA-1 | Not recorded. Notes for #92, #93 and #95 were prepared with Claude | Saud reads and posts them; T8b boxes with Zaid |
-| SA-2 | `check_mobile_sync.py` crash on Windows fixed (the venv launcher left the server running) | Results go in the PR; rerun on `develop` after merge |
-| SA-3 | Code and tests: an uploaded red flag escalates once, in all 13 regions; thread wording and draft now use the intake's own region | Unfinished records wait for D11 |
-| SA-4 | Code and tests: nine regions ranked from the fixed muscle questions, in the existing `narrowing` key (no new key for the phone) | The server leaves out the phone's tapped-spot starting value |
-| SA-5 | Reproduced by a test, then fixed; all 13 regions covered | none known |
-| SA-6 | First fix only: chat and the matcher accept an optional `region`; matcher uses the intake's content version and region wording; the comment is corrected | **TA-7: the phone must send `region`** (without it a new intake is still a shoulder one). Switching regions on waits for DEC-2, ZD-2, ZD-3, ZD-6 |
-| SA-7, SA-8 | Not started | DEC-3; DEC-4, DEC-5, TEAM-6 |
-| SA-9 | Code and tests: `GET /intakes` | TA-7: the phone's case list and My Care |
-| SA-10 | `docs/server-api.md` updated | The deletion and physiotherapist questions need the team and the doctor |
+| SA-1 | Not recorded. With Claude's help, code was checked and notes prepared for parts of #92, #93, #95, #99, #105 and for the T8b boxes | Saud reads and posts them; nothing here counts as Saud's review |
+| SA-2 | **Run on `develop` at `eba6593`, all passed** (below) | Rerun after later merges and before the freeze (TEAM-4) |
+| SA-3 | Merged (#102): an uploaded red flag escalates once, in all 13 regions; thread wording and draft use the intake's own region | A review by Zaid or Taha. Unfinished records wait for D11 |
+| SA-4 | Merged (#102): nine regions ranked from the fixed muscle questions, in the existing `narrowing` key | A review. The server leaves out the phone's tapped-spot starting value |
+| SA-5 | Merged (#101): reproduced by a test, then fixed; all 13 regions covered | Check the review is recorded |
+| SA-6 | First fix merged (#102): chat and the matcher accept an optional `region`; the matcher uses the intake's content version and region wording | **TA-7: the phone must send `region`.** Switching regions on waits for ZD-2, ZD-3, ZD-6 and the agreement DEC-2 needs |
+| SA-7 | Not started. TA-6(a) is merged (#105) | DEC-3: Saud's and Zaid's agreement not recorded; two questions in it are open |
+| SA-8 | Not started | DEC-4, DEC-5 (agreement not recorded), TEAM-6 |
+| SA-9 | Merged (#102): `GET /intakes` | A review. TA-7: the phone's case list and My Care |
+| SA-10 | `docs/server-api.md` updated (#102) | The deletion and physiotherapist questions need the team and the doctor |
+| SA-11 | Not started: no method is chosen | Zaid's and Saud's agreement on the method |
 
-- **For TA-7:** `parseChatReply` rejected `next: null`, which the server sends for later chat messages on an escalated thread. Fixed on `feature/taha-ta7-ta9-ta13` (not reviewed).
+**SA-2 results, `develop` at `eba6593`, on a Windows laptop, not a CI pass:** `pytest -q` 5554 passed, 18 skipped; `ruff check .` passed; PostgreSQL (temporary container, `test_api`, `test_pgvector_store` and the chat, check-in, matcher, upload and muscle tests) 427 passed; gate and app-signal parity passed; `check_mobile_sync.py` exit 0, 7 passed; `review_pr8_boundaries.py` 4 passed; mobile `npm test` 89 suites, 2331 passed; `test:storage` 100 passed; `tsc --noEmit` passed; lint 0 errors, 62 warnings; the server Docker image built and started the app. Not checked on a phone.
+
+- **For Taha (found while checking T8b, tried with a temporary test that is not in the repo):** when a typed message makes the server open **two** questions (`unable` and `numb` in the test), the phone opens only the first (`askOpened` in `mobile/src/chat/live/writeInFlow.ts` takes one id and drops the rest). `numb` is asked later only if the `sensation` answer was Yes or unknown, so with a No it is not asked on the phone, while the server still holds the result at CLARIFY until it is answered. Typed answers are behind the dev flag. **Fix before any release switch (DEC-4).** Fixed in #109: every opened question is asked.
+- **For TA-7:** `parseChatReply` rejected `next: null`, which the server sends for later chat messages on an escalated thread. Fixed in #107.
 - **For ZD-3 (S10 drafts):** the drafts now also match with "left/right", "even" and "just" added, and hold more English wordings. **On 26 new made-up sentences they caught 2, before and after those wordings.** With every region on in a temporary copy, 14 knee, ankle, neck and hip questions stayed SAFE after the danger answer, and gave RED_FLAG when the start was recorded as an injury (existing gate rules, unchanged). Details: `docs/review/s10-region-phrases.md`. Nothing is switched on.
 
 ### 0.5c Whole team
