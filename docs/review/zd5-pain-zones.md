@@ -45,7 +45,7 @@ while DEC-1 is "no".
 
 - [x] Zaid approves the proposed answers to questions 1 to 4, 6 and 7 and the choices in section 1 (2026-11-30). For question 6 this accepts that it is unchecked, not that the boxes are right
 - [x] Saud agrees the ids: `ankle.spreads`, and `spreads` and `elsewhere` for the shoulder (Saud's message to Zaid, 2026-11-30; not recorded on GitHub)
-- [ ] Taha agrees the `formats.md` note (frozen file)
+- [x] Taha agrees the shoulder ids and the `formats.md` note (frozen file) (Taha's message to Zaid, received 2026-12-01; not recorded on GitHub)
 - [ ] Question 5 reviewed
 
 ## Question 5: short list (Zaid's answers, 2026-11-30; the rest of question 5 is NOT reviewed)
