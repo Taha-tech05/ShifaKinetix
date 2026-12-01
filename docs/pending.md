@@ -89,6 +89,37 @@ unrecorded can still be missing. Some items need people outside the team (0.7): 
 cut first. **The priorities are a proposal until all three agree them.** "Done" means merged into `develop`, reviewed by a
 different member who read the content, with the named checks run and their result written in the PR.
 
+### 0.000 Update of 2026-12-01: SD-4 rules, TH-1 and the SD-3 phone side
+
+Draft, awaiting clinician review. Demo only, not for real patients.
+
+**SD-4 rules (not built).** The full text is section 3 of `docs/review/zd-r8-doctor-list.md` (merged by #129). **Taha confirmed on 2026-12-01** Acknowledge (opening or replying is not one), the 5 and 30 minute demo values
+(configurable, kept as timestamps, **for a doctor to confirm; no clinician has reviewed them**), and Zaid's five points: a new
+red flag after a reply restarts the rules; only an approved reply made available to the patient stops the timers; the first timer
+starts at the later of the red flag and the assignment, and an earlier Acknowledge does not count; bad or missing times, or an
+unavailable doctor, show a red-flag case to every doctor at once; the urgent screen and Rescue 1122 never wait. Zaid's agreement
+was passed on in a message. **Saud's agreement is not recorded.**
+- Server work this needs: a thread that is `doctor_replied` does not escalate again today (`escalate` acts on `open` only).
+- Not decided: who sees a case after the reply; the names of the availability field and of the Acknowledge route.
+- **Logged mismatch:** unassigned cases stay visible to doctors as today, while the SD-4 line says hidden unless red flag.
+- Phone, waiting on Saud: the availability field (the phone accepts it before the server sends it), Acknowledge, and the new
+  `doctorList.access` wording, which is wrong until SD-4 is built and tested.
+
+**Built on `feature/taha-sd-phone`, stacked on #138. Not reviewed, not tried on a phone.**
+- **TH-1:** the phone asks for `could_not_run`. When it is true it saves nothing (not even "unknown"), offers no option and says
+  the words were not checked. A danger hit and the phone's own phrase check still come first. One existing test now expects the
+  new request key. The server part that counts screened text as not run is #140 (merged).
+- **SD-3, phone side (for #139):** a send button under the doctor choice, with the existing wording "A doctor can now see your
+  answers" (never "seen"). A red flag from this route is not "sent": it stops the app as other server red flags do. After a
+  danger sign, a reply written while the case was safe is not shown. Doctors get a "Sent cases" screen with the report and one
+  reply; its Urdu and Roman Urdu are machine-written. The server's `lastGateVerdict` is not shown.
+  **Checked against #139's code and documentation by reading, not against a running server.** #139 is still a draft.
+
+**Merges (2026-12-01, on Taha's instruction):** #140, #129 and #130 are merged into `develop`. All five CI checks had passed
+on each (CI is running again), and the `develop` runs after the three merges passed. **No review by another member is recorded on
+GitHub for them:** they go in the TEAM-3 backlog. #131 to #133 and #135 to #139 were open when this was written.
+Saud has said #129 needs two fixes. They were not identified before it was merged: **ask Saud what they are.**
+
 ### 0.00 Decisions, merges and plan of 2026-11-30 (R1 to R8). Read this first
 
 Draft, awaiting clinician review. Demo only, not for real patients. Where this section differs from anything below, this section
