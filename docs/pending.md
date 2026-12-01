@@ -117,7 +117,8 @@ was passed on in a message. **Saud's agreement is not recorded.**
 
 **Merges (2026-12-01, on Taha's instruction):** #140, #129 and #130 are merged into `develop`. All five CI checks had passed
 on each (CI is running again), and the `develop` runs after the three merges passed. **No review by another member is recorded on
-GitHub for them:** they go in the TEAM-3 backlog. #131 to #133 and #135 to #139 were open when this was written.
+GitHub for them:** they go in the TEAM-3 backlog. #131 and #132 were merged later the same day (no GitHub review checked
+here); #133 and #135 to #139 were open when this was written.
 Saud has said #129 needs two fixes. They were not identified before it was merged: **ask Saud what they are.**
 
 ### 0.00 Decisions, merges and plan of 2026-11-30 (R1 to R8). Read this first
