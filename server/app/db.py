@@ -139,6 +139,16 @@ threads = Table(
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )
 
+# A safe or unclear assessment the patient sent to a doctor (docs/pending.md SD-3). Not a thread status: see app/case_send.py.
+case_sends = Table(
+    "case_sends", metadata,
+    Column("intake_id", String(200), ForeignKey("intakes.id"), primary_key=True),
+    Column("patient_id", String(100), ForeignKey("users.id"), nullable=False),
+    Column("sent_at", DateTime(timezone=True), nullable=False),
+    Column("replied_at", DateTime(timezone=True), nullable=True),  # set once, with the doctor's one reply
+    Column("replied_by", String(100), nullable=True),
+)
+
 # Every chat message, kept for good (append-only), so escalation never loses history.
 # Everything here is visible to the patient and the doctor; the doctor's working notes live in reply_drafts.
 chat_messages = Table(
