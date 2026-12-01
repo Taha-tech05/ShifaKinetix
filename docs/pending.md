@@ -115,6 +115,11 @@ was passed on in a message. **Saud's agreement is not recorded.**
   reply; its Urdu and Roman Urdu are machine-written. The server's `lastGateVerdict` is not shown.
   **Checked against #139's code and documentation by reading, not against a running server.** #139 is still a draft.
 
+**My Care earlier-reply warning (Zaid, 2026-12-01; found in the #142 review; not reviewed, not tried on a phone).** With #142 a
+replied case can be stopped again. My Care kept showing the earlier reply with no warning. It now shows "Please see a doctor now"
+and says the replies below were written before the new warning sign. The history stays. Urdu and Roman Urdu are machine-written.
+This is only the warning: the phone's doctor list, `available` and Acknowledge are still not built.
+
 **Merges (2026-12-01, on Taha's instruction):** #129 to #133, #135 to #138 and #140 are merged into `develop`. **No GitHub
 review by another member is recorded for #130 or #131; #132 has Zaid's comment (below); the others were not checked for
 reviews.** They go in the TEAM-3 backlog. Saud has said #129 needs two fixes. They were not identified before it was merged:

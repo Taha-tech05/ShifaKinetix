@@ -266,6 +266,7 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'care.threadNoIntake',
   'care.threadNotConnected',
   'care.threadDoctorReplied',
+  'care.threadEarlierReply',
   'care.refresh',
   'care.didYouMean',
   'care.matchNone',

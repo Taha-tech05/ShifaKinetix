@@ -117,6 +117,26 @@ describe('the patient', () => {
     expect(dump()).not.toContain(t('care.threadDoctorReplied'));
   });
 
+  it('a case stopped again after a reply warns that the earlier reply does not answer the new sign', async () => {
+    reply = () => json(page('escalated', [message(1, 'earlier-answer', { draftVersion: 1 })]));
+    await render(<MyCareThread api={api} intakeId="i1" focused />);
+    expect(dump()).toContain('earlier-answer'); // the history stays
+    expect(dump()).toContain(t('urgent.title'));
+    expect(dump()).toContain(t('care.threadEarlierReply'));
+    expect(dump().indexOf(t('care.threadEarlierReply'))).toBeLessThan(dump().indexOf('earlier-answer'));
+    expect(dump()).not.toContain(t('care.threadDoctorReplied'));
+  });
+
+  it.each([
+    ['escalated with no reply to show', 'escalated', [message(1, 'earlier-words', { sentCase: true })]],
+    ['answered after the danger sign', 'doctor_replied', [message(2, 'urgent-answer', { draftVersion: 2 })]],
+    ['open', 'open', [message(1, 'earlier-words', { sentCase: true })]],
+  ])('no earlier-reply warning when %s', async (_name, status, rows) => {
+    reply = () => json(page(status, rows));
+    await render(<MyCareThread api={api} intakeId="i1" focused />);
+    expect(dump()).not.toContain(t('care.threadEarlierReply'));
+  });
+
   it('after the red flag is answered only the approved answer is shown', async () => {
     reply = () => json(page('doctor_replied', [message(1, 'earlier-words', { sentCase: true }), message(2, 'urgent-answer', { draftVersion: 2 })]));
     await render(<MyCareThread api={api} intakeId="i1" focused />);
