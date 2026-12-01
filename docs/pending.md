@@ -117,18 +117,19 @@ under `docs/review/` and use an adapter. An adapter that has no server behind it
 
 #### Requirements
 
-State **with T1 to T16 and T20** (T1 to T9 merged by #111 to #120; T10 to T16 and T20 on local branches, **not pushed**). "Built"
+State **with T1 to T16 and T18 to T20** (T1 to T9 merged by #111 to #120; T10 to T16 and T20 merged by #121 to #128; T18 and
+T19 open as #132 and #133, **not merged**). "Built"
 means code and local tests only: **nothing is reviewed or tried on a phone.**
 
 | ID | Requirement | Built | What is left |
 |---|---|---|---|
 | R1 | Pinpoint, questions, then AI chat or doctor thread; the doctor sees threads | Partial: the choice is asked under the report; AI chat says where it is off | Safe and unclear cases cannot be sent (SD-3); AI chat only on the shoulder (SD-7, ZD-3) |
-| R2 | "One point" or "multiple muscles"; multiple shows the trace | Built on the phone (T10 to T13) | Doctor sees nothing of it (SD-8); guidance wording (ZD-2T); no depth question (no approved wording) |
-| R3 | Own words on every red-flag and narrowing question, confirmed by tap | Partial: phone phrase check, hold, notices (T14 to T16). **Typing on questions is still developer builds only** | T17, T18; SD-2, SD-6, SD-7. Narrowing words are refused by the server |
+| R2 | "One point" or "multiple muscles"; multiple shows the trace | Built on the phone (T10 to T13, merged). **Off in the demo settings** until ZD-S7 is met | Doctor sees nothing of it (SD-8); ZD-S7 conditions; no depth question (no approved wording) |
+| R3 | Own words on every red-flag and narrowing question, confirmed by tap | Partial: phone phrase check, hold, notices (T14 to T16, merged); optional description after SAFE (T18, #132, open). **Typing on questions is still developer builds only** | T17; SD-2 (phone side below), SD-6, SD-7. Narrowing words are refused by the server |
 | R4 | Questions, report and the "AI chat or doctor?" question in one chat thread | Built: report and question in the thread, choices kept; check-in and connect-to-a-doctor use the chat look (T8, T20) | They are still separate routes |
 | R5 | One chat interface for patient and doctor; doctor composer has image and voice placeholders | Mostly: one interface, placeholders (T7) | The patient cannot type to the doctor (T21; SD-3, SD-11) |
-| R6 | Red flag: notes, pinpoint, answers, draft suggestion. Safe: report and differential. Never to the patient | Partial (T5, T6) | Notes (T18), trace (SD-8); SD-1, SD-10, SD-12 |
-| R7 | All screens wired, with adapters; demo flags on; banner, draft labels and gate unchanged | Partial | T17, T18, T19, T22 |
+| R6 | Red flag: notes, pinpoint, answers, draft suggestion. Safe: report and differential. Never to the patient | Partial (T5, T6; the doctor view accepts a description, T18) | The description and the trace are never sent (SD-8); SD-1, SD-10, SD-12 |
+| R7 | All screens wired, with adapters; demo flags on; banner, draft labels and gate unchanged | Partial: demo settings and the Expo Go start script (T19, #133, open) | T17, T22; the full-flow record is all Pending |
 | R8 | Doctor list inside the chat thread, then a thread with that doctor | Phone side built with a fixture that sends nothing (T9) | SD-3, SD-4, SD-5, ZD-R8, then T22 |
 
 **R8.** After the patient chooses "talk to a doctor", the same chat thread shows a list of demo doctors that are clearly fake,
@@ -211,7 +212,7 @@ model.
 | T16 | `typed-hold` | Hold saved with the intake, survives Back and restart; local save | R3 | T15 | **possibly:** "counts as Not sure for the gate" may need a gate input. Change request first |
 | T17 | `red-flag-typing` | Turn typing on for safety questions (S1), no dev flag, with a test for every floor item | R3, R7 | T15, T16, SD-2, SD-6 (early upload), SD-7 per region | possibly, as T16 |
 | T18 | `description-ui` | Consent, description screen, fixture adapter, doctor view accepts the new keys | R3, R6 | T16; live use SD-8 | no (formats v4 is a proposal) |
-| T19 | `demo-build` | Demo build profile and flags; full-flow record; release APK (not built; try a short path such as `D:\sk`) | R7 | the rest | no |
+| T19 | `demo-build` | Demo settings and flags; full-flow record. **Release APK dropped** (Taha, 2026-11-30: testing in Expo Go) | R7 | the rest | no |
 | T20 | `thread-gaps` | Check-in and connect-to-a-doctor inside the chat interface; keep the thread's choices after leaving. Emergency actions never wait | R4 | none | no |
 | T21 | `patient-composer` | The patient's message box in the doctor thread, same interface | R5 | SD-3, SD-11 | no |
 | T22 | `live-adapters` | Replace the fixtures with the real routes, one PR for each (the phone accepts new keys before the server sends them) | R7, R8 | SD-3 to SD-5, SD-8 | no |
@@ -248,7 +249,7 @@ on a failed job of #111 says the account's payments failed or the spending limit
 **Status 2026-11-30, later: #111 to #120 are merged into `develop` on Taha's instruction** (merge commit `dc62fc0`, the same files as
 the tested top of the stack). No review is recorded and CI did not run: they go in the TEAM-3 backlog.
 
-**T10 to T16 and T20 are built** on local branches stacked on `develop`, in this order: `pinpoint-extent` (T10), `trace-input`
+**History, before the merge of #121 to #128 (see the next block).** T10 to T16 and T20 were built on branches stacked on `develop`, in this order: `pinpoint-extent` (T10), `trace-input`
 (T11), `trace-split` (T12), `trace-narrowing` (T13), `local-detector` (T15, built before T14 because T14 uses it),
 `typed-availability` (T14), `typed-hold` (T16), `thread-gaps` (T20). **None is Done:** not pushed, not reviewed, not tried on a
 phone. Local checks on the top of the stack, **not a CI pass:** `npm test` 112 suites, 2813 tests passed; `test:storage` 107 passed; lint 0 errors, 67 warnings; typecheck; gate and app-signal parity; real-server sync 9 passed; the new server parity test with the docs and shoulder phrase tests 124 passed; ruff. After that run one fix was added to T15 (an engine without Unicode pattern properties turns the typed check off instead of stopping the app) and the later branches were rebased onto it: 86 typing tests, typecheck and lint passed. The full server suite was not run. No file under `mobile/src/gate/`, `shared/`, `server/app/` or `scripts/` changed.
@@ -270,6 +271,88 @@ phone. Local checks on the top of the stack, **not a CI pass:** `npm test` 112 s
 - T20: check-in and connect-to-a-doctor are still their own routes, drawn as chat. The thread's choices are kept in memory.
 
 Phone side of early upload (TA-6 b to d) goes with SD-6. Device checks (below) and TA-3 stay Taha's.
+
+**Status 2026-11-30, evening: #121 to #128 (T10 to T16, T20) are merged into `develop` on Taha's instruction** (merge
+commits; `develop` at `2d4c76d`). **No GitHub review is recorded on any of them. CI did not run** (GitHub: the account's payments
+failed or the spending limit must be raised). All go in the TEAM-3 backlog. Nothing was tried on a phone.
+
+- **Before merging #121 to #123** (head of #128, `98f3481`): `npm test` 113 suites, 2814 passed; storage 107; typecheck; lint
+  0 errors, 67 warnings; gate and app-signal parity; real-server sync; `review_pr8_boundaries.py` 4 passed; ruff; full
+  `pytest -q` 5997 passed, 18 skipped.
+- **Zaid's review comment on #124 (asked for a fix first):** the outside-area warning showed for a trace wholly inside a chosen
+  chest, abdomen or head, and did not show for a point that could be inside or outside, or had no area. **Fixed in `c4359ff`:**
+  the warning shows only when part of the path is, or may be, outside the chosen area; **an unknown point shows it too** (Taha's
+  branch decided this); Zaid's approved English wording is in the app, with the machine-written Urdu and Roman Urdu from his
+  file. The doctor-only flags are unchanged. **#124 to #128 were then merged before Zaid checked the fix again.** Before merging,
+  on `develop` plus the fix plus the top of the stack (the same files as `2d4c76d`): `npm test` 2821 passed; storage 107;
+  typecheck; lint 0 errors.
+- **Zaid's note on #128:** no blocker in the parts of #125 to #128 he reviewed. He saw one `chatSafety` test fail once (its file
+  then passed 3 times) and **3 TypeScript errors, not reproduced here** (`npx tsc --noEmit` was clean). For later: adding phrases
+  for another area turns typing on in the phone before the server enables that area. Keep the two in step.
+- GitHub deleted the merged branches on the remote. Taha's local copies are kept.
+
+**T18 (`feature/taha-description-ui`, open as #132, not reviewed):** after SAFE (and after the trace when there is one), an
+optional description with its own consent, a skip at every stage, and typing only where phrases can be checked (the shoulder);
+elsewhere the screen says why. Typed words are checked on the phone on Save, on skip, on Back and when the app goes to the
+background; a hit holds its fixed question (T16). **The built-in sender sends nothing, and the words are kept in memory only.**
+So the consent wording is **not** the plan's: it says nothing is sent, and has its own version, which must change before anything
+is sent. The doctor view accepts the proposed `description` and `lateHits` keys (formats version 4 is still only a proposal).
+`EXPO_PUBLIC_DESCRIPTION=0` turns the step off. Not built: translation, proposed fields (no approved choice lists), upload,
+saving the text across a restart. Urdu and Roman Urdu are machine-written. One test file gained the new step before its old
+route checks.
+
+**T19 (`feature/taha-demo-build`, open as #133, stacked on #132, not reviewed):** a `demo` profile in `mobile/eas.json`
+(`EXPO_PUBLIC_PAIN_TRACE=0`, description and chat UI on, local http allowed), `mobile/scripts/start-demo.ps1` to start Expo Go
+with those settings and no developer switch, and `docs/demo-flow-record.md` (**every row Pending**). **No release APK, on Taha's
+instruction (2026-11-30): Taha tests in Expo Go.** An 85 MB copy at `D:\sk`, made for the dropped APK build, is still there and
+can be deleted by hand.
+
+Local checks on the T19 branch, which holds T18, **not a CI pass:** `npm test` 116 suites, 2853 passed; storage 107; typecheck;
+lint 0 errors, 67 warnings; gate and app-signal parity; real-server sync 9 passed. No file under `mobile/src/gate/`, `shared/`,
+`server/` or `scripts/` changed.
+
+**ZD-S7, the six conditions** (Zaid's provisional decision, in #129): 1 wording in the app: done. 2 no warning inside a chosen
+chest, abdomen or head: done, tested. 3 warning for a point that may be outside: done, tested. 4 offline, trace and result
+screens, Rescue 1122: both screens show it and it needs no network (from the code); **not checked offline on a phone**. 5 nothing
+says a doctor sees the flag: no such string was added. 6 phone check: **not done**. So the demo settings keep the trace off.
+
+**Zaid's open pull requests, not merged** (his order: #129, then #130, then #131, "after approvals"; none is recorded):
+#129 (ZD-4, ZD-6, ZD-7, ZD-2T, ZD-R8, ZD-S7), #130 (`shared/description_phrase_map.json`, new, needs all three), #131 (ZD-5
+maps, Taha and Saud). **Claude checked #131 for Taha (not a member's review):** the knee, ankle and lower-back map changes are
+the five his note describes and nothing else; `build-region-maps.mjs --check` is up to date; 1181 map, zone and picking tests
+passed; the real-server sync check failed once with its output not kept, then passed 9 of 9. Nothing was looked at on the 3D
+body. The missing "spreads or travels" is real: the chip is offered for every area, but the ankle and shoulder lists have no
+`spreads` id, so the tap is dropped (`movement/painZones.ts`, `locationFields`).
+
+**Saud (message of 2026-11-30, passed on by Taha; not checked in code, and not in a pull request):** SD-1, SD-9, SD-12 and the
+server part of SD-2 are built. **The phone must accept the new `could_not_run` answer before it sends `report_unavailable: true`,
+and save nothing when it gets it.** SD-3 is not built and waits on decisions. Saud's proposal: a separate "sent" state, supported
+by the phone first; AI chat stays available after sending and a later red flag still escalates; the patient sees a fixed message
+that does not promise a doctor has seen it. **Not decided by Taha yet.** **Saud also says the new red-flag typing rule
+(`CLAUDE.md` section 3) is recorded as Taha's decision only: it must not be counted as Saud's agreement.**
+
+**Zaid, later the same day (message passed on by Taha; no GitHub review recorded):** he tested the #124 fix and his checks on
+`develop` passed after the five merges. **Keep the warning for unknown points for now**, and check on a phone how often it
+appears. **Keep the trace off until every ZD-S7 condition is met.** He says Saud and he agree that the shoulder uses `spreads`
+and `elsewhere`, without a prefix; it needs a `shared/formats.md` note. **Taha has not agreed yet** (Saud's agreement is as
+Zaid reports it). He plans to add the ids and the note to #131 and asks Taha to make the phone change, and to review #129,
+#130 and, after the update, #131. **Found while checking:** the shoulder list has neither id, while the phone builds
+`shoulder.spreads` and `shoulder.elsewhere` (from the code), so **both shoulder taps are dropped today**.
+His 3 TypeScript errors are in `app/(tabs)/_layout.tsx` and `screens/model3d/loadPack.ts`. They are not seen here, where the
+installed packages match `package-lock.json` (`expo-router` 58.0.32, `expo-file-system` 58.0.14, which has `readBytesSync`).
+Likely older packages on his computer (**not verified**): run `npm ci` in `mobile/` and check again.
+
+**New Taha work from these:**
+
+| ID | Work | Blocked by |
+|---|---|---|
+| TH-1 | Phone side of SD-2: accept `could_not_run`, then send `report_unavailable: true`, save nothing when it comes back | Saud's pull request |
+| TH-2 | Answer Saud on the "sent" state (SD-3) | Taha's decision |
+| TH-3 | ZD-5: **if Taha agrees** to Zaid's proposal, the phone sends `spreads` and `elsewhere` without a prefix for the shoulder. The ankle still needs `ankle.spreads` (or the chip hidden there) | Taha's answer; the ids and `formats.md` note in #131 |
+| TH-4 | ZD-R8 wording: the "every doctor account can open your answers" line, and the changed sent and failed strings | #129 merged |
+| TH-5 | Done: Zaid reports he tested the #124 fix | none |
+| TH-6 | Run `docs/demo-flow-record.md` in Expo Go, including the trace rows (ZD-S7 condition 6) and how often the unknown-point warning appears | a phone |
+| TH-7 | Review #129 and #130; review #131 after Zaid's update | #131: Zaid's update |
 
 #### Zaid: remaining work
 
