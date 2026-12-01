@@ -8,7 +8,7 @@
 
 Sending decides nothing about safety: the gate runs on the stored answers, and a red flag escalates instead of being "sent".
 No typed words are accepted when sending, and the server adds no text for the patient (except the fixed referral on a red flag).
-A doctor sends at most one reply to a sent case (more messages: SD-11). Today any doctor account can see and answer it (SD-4).
+A doctor sends at most one reply to a sent case (more messages: SD-11). Which doctor may see and answer it: visibility.py (SD-4).
 """
 
 from collections.abc import Callable
@@ -21,6 +21,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app import db, store, threads
 from app.report import referral_for
+from app.visibility import visible_to
 
 NOT_SENT, SENT, REPLIED, ESCALATED = "not_sent", "sent", "replied", "escalated"
 
@@ -48,22 +49,27 @@ def _escalate_if_red_flag(c: Connection, intake_id: str, patient_id: str, gate: 
                                      reuse_gate=True)
 
 
+def send_in(c: Connection, intake_id: str, patient_id: str, region: str, error: Callable) -> dict[str, Any]:
+    """Send the patient's own assessment inside the caller's transaction. The caller has checked that it is theirs."""
+    if not store.current_answers(c, intake_id):
+        raise error(409, "NOTHING_TO_SEND", "This assessment has no answers on the server yet.")
+    gate = store.run_gate(c, intake_id, "case_send")
+    _escalate_if_red_flag(c, intake_id, patient_id, gate, "send")
+    result = state_of(c, intake_id)
+    if result["state"] == NOT_SENT:
+        c.execute(insert(db.case_sends).values(intake_id=intake_id, patient_id=patient_id, sent_at=datetime.now(UTC)))
+        result = state_of(c, intake_id)
+    return {**result, "gate": {"verdict": gate["verdict"], "level": gate.get("level")},
+            "message": referral_for(region) if result["state"] == ESCALATED else None}
+
+
 def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Callable, current_user: Callable,
                readable_intake: Callable, error: Callable, whole_number: Callable) -> None:
 
     def send_once(intake_id: str, user: dict[str, Any]) -> dict[str, Any]:
         with engine.begin() as c:
             region = readable_intake(c, intake_id, user)["region"]
-            if not store.current_answers(c, intake_id):
-                raise error(409, "NOTHING_TO_SEND", "This assessment has no answers on the server yet.")
-            gate = store.run_gate(c, intake_id, "case_send")
-            _escalate_if_red_flag(c, intake_id, user["id"], gate, "send")
-            result = state_of(c, intake_id)
-            if result["state"] == NOT_SENT:
-                c.execute(insert(db.case_sends).values(intake_id=intake_id, patient_id=user["id"], sent_at=datetime.now(UTC)))
-                result = state_of(c, intake_id)
-            return {**result, "gate": {"verdict": gate["verdict"], "level": gate.get("level")},
-                    "message": referral_for(region) if result["state"] == ESCALATED else None}
+            return send_in(c, intake_id, user["id"], region, error)
 
     @app.post("/intakes/{intake_id}/send")
     def send(intake_id: str, user: dict[str, Any] = Depends(patient)) -> dict[str, Any]:
@@ -85,8 +91,9 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
         """Cases patients sent, newest first. `limit` 1 to 200 (default 50), `total` counts all."""
         cap, skip = whole_number(limit, "limit", 1, 200), whole_number(offset, "offset", 0)
         table = db.case_sends
+        mine = visible_to(user["id"], table.c.intake_id)
         with engine.connect() as c:
-            rows = c.execute(select(table).order_by(table.c.sent_at.desc(), table.c.intake_id)
+            rows = c.execute(select(table).where(mine).order_by(table.c.sent_at.desc(), table.c.intake_id)
                              .limit(cap or 50).offset(skip or 0)).mappings().all()
             cases = []
             for row in rows:
@@ -95,7 +102,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 cases.append({**state_of(c, row["intake_id"]), "patientId": row["patient_id"],
                               "patientName": threads.patient_name(c, row["patient_id"]),
                               "region": store.intake_region(c, row["intake_id"]), "lastGateVerdict": verdict})
-            return {"cases": cases, "total": c.execute(select(func.count()).select_from(table)).scalar_one()}
+            return {"cases": cases, "total": c.execute(select(func.count()).select_from(table).where(mine)).scalar_one()}
 
     @app.post("/doctor/sent/{intake_id}/reply")
     def reply(intake_id: str, body: dict[str, Any] = Body(...), user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:

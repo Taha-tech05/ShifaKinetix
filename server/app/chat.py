@@ -98,6 +98,11 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
 
     if thread["status"] != threads.OPEN:  # escalated: evidence and audit continue, new AI content does not
         gate = store.run_gate(c, intake_id, "chat_message_after_escalation")
+        if hits and threads.note_new_danger(c, intake_id, gate, {"messageId": message_id, "detected": written}, typed=True,
+                                            tell_patient=False):  # a new danger sign after a doctor's reply
+            reply = safe_patient_text(referral_for(region), fallback_for(region))
+            threads.add_message(c, intake_id, "assistant", "escalation", reply, {"gate": gate["verdict"]})
+            return _result(threads.ESCALATED, reply, "escalation", gate, {"action": "escalate", "message": reply}, written)
         if gate["verdict"] == "RED_FLAG" and threads.first_message_since_upload_escalation(c, intake_id):
             # An upload escalated the thread before the patient wrote anything: their first message gets the same fixed
             # referral reply as an escalation made by chat (the phone relies on this reply). Still no agent and no model.

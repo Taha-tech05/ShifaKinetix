@@ -127,6 +127,9 @@ def handle_check_in(c: Connection, intake_id: str, patient_id: str, body: dict[s
     c.execute(insert(db.check_ins).values(
         intake_id=intake_id, client_id=client_id, status=status, note=note, request_hash=request,
         gate_verdict=gate["verdict"]))
+    # a new danger sign on a case already flagged; before the first escalation below, so that one is not counted twice
+    threads.note_new_danger(c, intake_id, gate, {"checkIn": client_id, "detected": opened},
+                            entered={a["questionId"] for a in answers}, typed=bool(opened))
     thread_status = (threads.escalate_open_thread(c, intake_id, patient_id, gate, {"checkIn": client_id, "detected": opened}, {"checkIn": True})
                      if gate["verdict"] == "RED_FLAG" else (threads.get_thread(c, intake_id) or {"status": threads.OPEN})["status"])
     return _result("stored", client_id, status, gate, thread_status, answers, opened, region)
