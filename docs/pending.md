@@ -108,7 +108,7 @@ Draft, awaiting clinician review. Demo only, not for real patients.
 | ZD-MAP | Done | Phrase-to-question map with tests (#130); nothing reads it | Review; Saud's agreement not recorded; a loader needs its own review |
 | ZD-1 | Deferred until after the demo | Comments on several PRs, including #142 | The remaining reviews |
 | ZD-3 | Done (team decision; review to follow) | Zaid checked the draft lists of all 12 regions in English, Urdu and Roman Urdu; 62 approved English wordings added (20 knee, 42 others) | Saud's check; native review not recorded under this task; no measurement with sentences from someone else; shared chest and breathing phrases not changed. **Lists not loaded: typing stays off in these regions** |
-| ZD-8 | Deferred until after the demo | Nothing recorded | A native speaker's review |
+| ZD-8 | Deferred until after the demo (started) | Zaid, a native Urdu speaker, checked batches 1 to 6 (safety text and live warning phrases, 143 rows) in `docs/review/zd8-native-review.md` and wording changes were applied | Batches 7 to 23 (621 rows); the suggested added warning phrases (live list, needs Saud); whether the safety questions have Urdu and Roman Urdu text at all (the question files hold none) |
 | ZD-9 | Deferred until after the demo | Doctor question list prepared (`docs/doctor-session.md`) | The session with a doctor |
 
 ### Zaid's closing decision, 2026-12-01
