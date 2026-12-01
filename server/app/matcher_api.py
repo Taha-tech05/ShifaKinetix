@@ -52,6 +52,9 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
             raise error(422, "MATCH_MALFORMED", f"text must be non-empty and at most {matcher.MAX_TEXT} characters.")
         if lang not in LANGS:
             raise error(422, "MATCH_MALFORMED", "lang must be 'en', 'ur' or 'roman'.")
+        report_unavailable = body.get("report_unavailable", False)
+        if not isinstance(report_unavailable, bool):
+            raise error(422, "MATCH_MALFORMED", "report_unavailable must be true or false.")
         intake_id, text = intake_id.strip(), text.strip()
 
         with engine.begin() as c:
@@ -77,7 +80,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
                                                      {"match_id": match_id, "detected": opened})
             escalated = thread_status != threads.OPEN
 
-        return {
+        out = {
             "match_id": match_id,
             "option_id": result.option_id,
             "confidence": round(result.confidence, 2),
@@ -88,6 +91,9 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
             "opened_question_ids": opened,  # fixed questions a phrase hit opened: ask them now; nothing was answered
             "message": referral_for(region) if escalated and result.red_flag_hit else None,
         }
+        if report_unavailable:  # only on request: a phone that does not know the key refuses the whole reply
+            out["could_not_run"] = matcher.could_not_run(result)
+        return out
 
     @app.post("/answers/match/{match_id}/confirm")
     def confirm(match_id: int, body: dict[str, Any] = Body(...), user: dict[str, Any] = Depends(patient)) -> dict[str, Any]:
