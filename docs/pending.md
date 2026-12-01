@@ -168,6 +168,25 @@ reviews.** They go in the TEAM-3 backlog. Saud has said #129 needs two fixes. Th
   running the phone's parsers on replies from #139's server code (a local test server), then fixed.
 - `CLAUDE.md` section 1 has Taha's two rules of 2026-12-01 (decisions; no doctor agreement).
 
+### Phone screen fixes of 2026-12-02 (`feature/taha-result-sheet`)
+
+Draft, awaiting clinician review. Demo only. **Not reviewed. Local checks only; each fix still needs checking on a phone.**
+Asked for by Taha after testing in Expo Go with the developer settings on.
+
+- Fixed a crash ("Too many re-renders") when a 3D stage stayed set after the movement or result screen.
+- The final report grows slowly over the 3D body; dragging the handle shows the body again.
+- "Any available doctor" now sends the case (SD-3) from both doctor screens. A named demo doctor still sends nothing. **When #142
+  is merged this must use its assignment route.**
+- Leg movements: the sheet opens after one play; the view can be turned, tilted and zoomed. The picture leaves out the legs' joint
+  tissue and cuts what crosses the knee or ankle. Thin tendons still show apart in the feet. Presentation only, no clinical review.
+- Every fresh start shows sign-in first, with demo doctor and patient buttons (development servers only accept them).
+- **Home shows a sample "today's care" and appointment again (Taha's instruction),** each marked "Sample only, not real", and a
+  search bar that narrows the quick actions. This reverses the earlier removal.
+- Doctor home restyled. The report and escalation reason keep sources, ids, scores and reference text behind "Show sources and
+  technical details". The draft and AI labels stay in view. The patient's doctor thread has an off message box with its reason
+  (none after a danger sign): sending to the doctor is not built (SD-11).
+- New Urdu and Roman Urdu strings are machine-written.
+
 ### 0.00 Decisions, merges and plan of 2026-11-30 (R1 to R8). Read this first
 
 Draft, awaiting clinician review. Demo only, not for real patients. Where this section differs from anything below, this section
