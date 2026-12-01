@@ -64,3 +64,29 @@ Wording and labels only. No rule, level, question wording shown to patients, or 
 Rerun of `scripts/verify_sources.py` after the fixes: headings not found fell from 22 to 5 (all five are the calf leaflet's own typo "medial"); quotes not found fell from 24 to 18 (all 18 are quotes taken from a second page named in the note, or a shortened heading, as described in finding 2).
 
 Not fixed here: findings 2, 4, 5 and 6 above (second source field, severity levels, the "4 steps" number). They need Saud or the doctor.
+
+## Rerun on 2026-11-30 (ZD-7)
+
+Draft, awaiting clinician review. This is a text check, not a clinical review.
+
+- **The script had stopped working.** #100 (ZD-2) made it read the banks through `bank_files.merged` but left out the import, so it failed with `NameError` before checking anything. Fixed, with a test in `server/tests/test_bank_files.py` that builds the list of checks without the network (skipped where `bs4` or `pypdf` is not installed; they are not server requirements).
+- **All 35 pages loaded.** `source-verification-checks.csv` is replaced with this run (699 rows). No check that was in the earlier file changed its result.
+
+| Checked | Verbatim | Close | Not found | Skipped |
+|---|---|---|---|---|
+| Muscle action text | 174 | 27 | 11 | 0 |
+| Quotes in adaptation notes | 161 | 1 | 18 | 0 |
+| Headings named as `sourceSection` | 154 | 74 | 5 | 74 |
+
+- The 5 headings not found are the calf leaflet's own typo (finding 4).
+- Three quotes are newly listed as not found: forearm `snap_shape` and `swelling_fever` now quote the elbow wording as written, from the second page named in the note (finding 2); neck `cannot_turn` is a fragment the script cut out between two quote marks.
+
+### State of the open findings
+
+| Finding | State |
+|---|---|
+| 2. Second source named only in the note | **Open.** Provisional: the note stays as it is. Listing two URLs in `source` needs Saud to confirm the loaders and tests. |
+| 5. Severity wording against the rules | **Open, on the doctor list** (`doctor-session.md` rows 8 and 10). No level changed. |
+| 6. Ankle "4 steps" | **Open, on the doctor list** (row 10). No cited source for the number has been found or added. |
+| Shoulder sources "TO VERIFY" | **Open, left marked.** Seven entries in `shared/narrowing_shoulder.json` and three in `server/data/conditions_shoulder.json`. They were not verified in this pass. |
+| Pain referral zones | Empty, as before. Nothing added. |

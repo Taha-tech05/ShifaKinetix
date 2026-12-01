@@ -26,6 +26,9 @@ from pathlib import Path
 import bs4
 import pypdf
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bank_files import merged  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SHARED = ROOT / "shared"
 REGIONS = ("shoulder", "knee", "lumbar", "ankle", "neck", "hip", "elbow", "wrist", "chest", "abdomen", "calf", "forearm", "head")
