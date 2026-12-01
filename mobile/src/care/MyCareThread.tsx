@@ -66,8 +66,16 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS }: Props
   if (!intakeId) return <Card tone="gray"><AppText variant="body">{t('care.threadNoIntake')}</AppText></Card>;
   // A reply to a case sent while it was safe (SD-3) is never shown once a danger sign has stopped it: it must not read as the answer.
   const shown = status === 'escalated' || status === 'doctor_replied' ? rows.filter((m) => m.meta.sentCase !== true) : rows;
+  // The server can stop a case again after a doctor replied (a new danger sign). Any reply still shown was written before it.
+  const earlierReply = status === 'escalated' && shown.some((m) => m.role === 'doctor');
   return (
     <View style={styles.stack}>
+      {earlierReply ? (
+        <View style={styles.stack} accessibilityRole="alert">
+          <AppText variant="h2" color={colors.danger} accessibilityRole="header">{t('urgent.title')}</AppText>
+          <AppText variant="body">{t('care.threadEarlierReply')}</AppText>
+        </View>
+      ) : null}
       <AppText variant="secondary">{t('care.threadIntro')}</AppText>
       {replied ? <AppText variant="h2" color={colors.accentText} accessibilityRole="header">{t('care.threadDoctorReplied')}</AppText> : null}
       {shown.length === 0 && !error ? <AppText variant="body">{t('care.threadEmpty')}</AppText> : null}

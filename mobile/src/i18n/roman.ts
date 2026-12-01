@@ -560,6 +560,7 @@ export const roman: Translations = {
     threadNoIntake: 'Server ko abhi koi mehfooz jaiza nahin bheja gaya.',
     threadNotConnected: 'Server se rabta nahin hai. Doctor ke jawabat dekhne ke liye sign in karein.',
     threadDoctorReplied: 'Aap ke doctor ne jawab diya hai.',
+    threadEarlierReply: 'Khatre ki aik nayi alamat darj hui hai. Neeche doctor ke jawab is se pehle likhe gaye thay aur is ka jawab nahin hain. Abhi doctor ko dikhayein ya Rescue 1122 par call karein. Yahan jawab ka intezar na karein.',
     listLoading: 'Aap ke jaaize load ho rahe hain...',
     listFailed: 'Aap ke pehle ke jaaize load nahi ho sake. Sirf yahan dikhaya gaya dastiyab hai.',
     listRetry: 'Dobara koshish karein',

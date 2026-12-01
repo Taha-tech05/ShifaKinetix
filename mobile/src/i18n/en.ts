@@ -558,6 +558,7 @@ export const en = {
     threadNoIntake: 'There is no saved assessment sent to the server yet.',
     threadNotConnected: 'Not connected to the server. Sign in to see replies from your doctor.',
     threadDoctorReplied: 'Your doctor has replied.',
+    threadEarlierReply: 'A new warning sign was recorded. The doctor replies below were written before it and do not answer it. See a doctor now or call Rescue 1122. Do not wait for a reply here.',
     listLoading: 'Loading your assessments...',
     listFailed: 'Your earlier assessments could not be loaded. Only the one shown here is available.',
     listRetry: 'Try again',
