@@ -12,7 +12,18 @@
     "shape": {"phraseEntryIds": ["shape_en", "shape_roman", "shape_ur"]},
     "tingling": {"phraseEntryIds": ["tingling_en", "tingling_roman", "tingling_ur"]},
     "temperature": {"phraseEntryIds": ["temperature_en", "temperature_roman", "temperature_ur"]},
-    "swelling": {"phraseEntryIds": ["swelling_en", "swelling_roman", "swelling_ur"]}
+    "swelling": {"phraseEntryIds": ["swelling_en", "swelling_roman", "swelling_ur"]},
+    "knee_weight_bearing": {"phraseEntryIds": ["knee_weight_bearing_en", "knee_weight_bearing_roman", "knee_weight_bearing_ur"]},
+    "knee_bend": {"phraseEntryIds": ["knee_bend_en", "knee_bend_roman", "knee_bend_ur"]},
+    "knee_mechanical": {"phraseEntryIds": ["knee_mechanical_en", "knee_mechanical_roman", "knee_mechanical_ur"]},
+    "knee_shape": {"phraseEntryIds": ["knee_shape_en", "knee_shape_roman", "knee_shape_ur"]},
+    "knee_ottawa_age": {"phraseEntryIds": ["knee_ottawa_age_en", "knee_ottawa_age_roman", "knee_ottawa_age_ur"]},
+    "knee_fibula_tender": {"phraseEntryIds": ["knee_fibula_tender_en", "knee_fibula_tender_roman", "knee_fibula_tender_ur"]},
+    "knee_patella_tender": {"phraseEntryIds": ["knee_patella_tender_en", "knee_patella_tender_roman", "knee_patella_tender_ur"]},
+    "knee_numb_injury": {"phraseEntryIds": ["knee_numb_injury_en", "knee_numb_injury_roman", "knee_numb_injury_ur"]},
+    "knee_colour_injury": {"phraseEntryIds": ["knee_colour_injury_en", "knee_colour_injury_roman", "knee_colour_injury_ur"]},
+    "knee_swelling": {"phraseEntryIds": ["knee_swelling_en", "knee_swelling_roman", "knee_swelling_ur"]},
+    "knee_calf": {"phraseEntryIds": ["knee_calf_en", "knee_calf_roman", "knee_calf_ur"]}
   },
   "regions": {
     "shoulder": {
@@ -29,10 +40,21 @@
       }
     },
     "knee": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
         "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "breathing": {"questionId": "breathing", "value": true},
+        "knee_weight_bearing": {"questionId": "weight_bearing", "value": true},
+        "knee_bend": {"questionId": "bend", "value": true},
+        "knee_mechanical": {"questionId": "mechanical", "value": "locks"},
+        "knee_shape": {"questionId": "shape", "value": true},
+        "knee_ottawa_age": {"questionId": "ottawa_age", "value": true},
+        "knee_fibula_tender": {"questionId": "fibula_tender", "value": true},
+        "knee_patella_tender": {"questionId": "patella_tender", "value": true},
+        "knee_numb_injury": {"questionId": "numb_injury", "value": true},
+        "knee_colour_injury": {"questionId": "colour_injury", "value": true},
+        "knee_swelling": {"questionId": "swelling", "value": "severe"},
+        "knee_calf": {"questionId": "calf", "value": true}
       }
     },
     "lumbar": {
