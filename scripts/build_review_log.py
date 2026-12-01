@@ -92,7 +92,8 @@ def rows_for(region: str) -> tuple[list[dict], dict]:
         adaptation = q.get("adaptation", "")
         if adaptation and (q["type"] == "choice" or any(w in adaptation.lower() for w in ("graded", "adapted", "replaces", "asked after"))):
             flag = adaptation
-        add("gate question", q["questionId"], q["tier"], q["wording"], q["source"], source_status(q["source"]), flag)
+        sources = " ; ".join([q["source"], *q.get("additionalSources", [])])
+        add("gate question", q["questionId"], q["tier"], q["wording"], sources, source_status(q["source"]), flag)
     for r in rules["rules"]:
         level = r.get("level") or f"{r['points']} point(s)"
         add("gate rule", r["ruleId"], level, f"{r['description']}  [fires when: {condition_text(r)}]", r["source"], source_status(r["source"]), "")

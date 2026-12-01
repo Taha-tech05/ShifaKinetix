@@ -63,7 +63,7 @@ def collect():
         qf, rf, nf = files(region)
         questions, rules = merged(region)  # includes the shared universal questions a bank takes
         for q in questions["questions"]:
-            us = urls_in(q.get("source"))
+            us = urls_in(" ".join([q.get("source", ""), *q.get("additionalSources", [])]))
             if q.get("sourceSection"):
                 checks.append((region, "gate question", q["questionId"], "sourceSection", q["sourceSection"], us))
             for f in quotes(q.get("adaptation", "")):
