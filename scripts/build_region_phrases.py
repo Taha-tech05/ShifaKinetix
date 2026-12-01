@@ -285,7 +285,7 @@ for (_region, _question), _langs in ADDED.items():
         PHRASES[_region][_question][_lang] = list(dict.fromkeys([*PHRASES[_region][_question][_lang], *_phrases]))
 
 
-#: Wordings added in Zaid's check of the English knee list (2026-12-01). Suggested by Claude, approved by Zaid.
+#: Wordings added in Zaid's check of the 12 lists (2026-12-01; English only). Suggested by Claude, approved by Zaid.
 CHECK_ADDED = {
     "knee": {
         "weight_bearing": ["cant stand on it", "cant step on it", "cant put my foot down"],
@@ -297,13 +297,25 @@ CHECK_ADDED = {
         "swelling": ["swelled up badly"],
         "calf": ["swelling in my calf", "calf is swelling", "calf is bigger than the other"],
     },
+    "ankle": {"weight_bearing": ["cant stand on it", "cant step on it"], "shape": ["ankle popped out"], "numb": ["numbness in my foot", "numbness in my toes"]},
+    "lumbar": {"bladder_bowel": ["cant hold my pee", "cant control my bowels"], "saddle": ["cant feel between my legs"], "leg_weakness": ["cant feel my legs", "legs gave way"]},
+    "neck": {"limb_tingling": ["numbness in my arm", "numbness in my leg"], "cannot_turn": ["neck wont turn"], "confused": ["cant speak properly"], "walking_unsteady": ["trouble walking"]},
+    "hip": {"weight_bearing": ["cant stand on it"], "numb_leg": ["numbness in my leg"], "testicle_severe": ["testicles hurt", "pain in my testicles"]},
+    "elbow": {"snap_shape": ["elbow looks deformed", "elbow is out of place", "elbow popped out"], "severe_move": ["cant bend my elbow"], "numb_arm": ["numbness in my arm", "no feeling in my arm"]},
+    "wrist": {"cannot_move": ["cant bend my wrist"], "lost_feeling": ["fingers are numb", "numbness in my hand"]},
+    "chest": {"spreads": ["pain going down my arm"], "pe_signs": ["spitting up blood"]},
+    "abdomen": {"vomit_blood": ["puking blood"], "bottom_blood": ["poop is black"], "blood_in_poo": ["blood in my poop"], "cannot_pee": ["cant wee"], "pregnant": ["late period"]},
+    "calf": {"cannot_bear_weight": ["cant stand on it"]},
+    "forearm": {"snap_shape": ["forearm looks deformed"], "numb_arm": ["numbness in my arm", "no feeling in my arm"]},
+    "head": {"seizure": ["having a fit"], "stroke_signs": ["cant talk properly"], "inj_conscious": ["i fainted"]},
 }
 for _region, _questions in CHECK_ADDED.items():
     for _question, _phrases in _questions.items():
         PHRASES[_region][_question]["en"] = list(dict.fromkeys([*PHRASES[_region][_question]["en"], *_phrases]))
 
 #: Who has checked which list. Only a check that really happened goes here.
-CHECKED_BY_ZAID = {"knee": "2026-12-01"}  # English, Urdu and Roman Urdu
+CHECKED_BY_ZAID = {r: "2026-12-01" for r in ("knee", "ankle", "lumbar", "neck", "hip", "elbow", "wrist", "chest", "abdomen", "calf",
+                                          "forearm", "head")}  # English, Urdu and Roman Urdu
 
 
 #: Predictable English variations, applied to every English phrase above, so the lists above stay short enough to check.

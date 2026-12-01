@@ -175,11 +175,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant walk; cannot walk; unable to walk; cant put weight on my ankle; cant put weight on my foot; cant put any weight on it; cant bear weight; cannot bear weight; cant stand on my foot; cant take 4 steps; cant take four steps; unable to stand on it; unable to put weight on my ankle; unable to put weight on my foot; couldnt put my foot down; cant put my foot down
+- **en:** cant walk; cannot walk; unable to walk; cant put weight on my ankle; cant put weight on my foot; cant put any weight on it; cant bear weight; cannot bear weight; cant stand on my foot; cant take 4 steps; cant take four steps; unable to stand on it; unable to put weight on my ankle; unable to put weight on my foot; couldnt put my foot down; cant put my foot down; cant stand on it; cant step on it
 - **roman:** chal nahi sakta; chal nahi sakti; chal nahi pa raha; chal nahi pa rahi; paon par wazan nahi; pair par wazan nahi; paon par khara nahi ho sakta; chaar qadam nahi chal sakta; paon zameen par nahi rakh sakta
 - **ur:** چل نہیں سکتا; چل نہیں سکتی; چل نہیں پا رہا; چل نہیں پا رہی; پاؤں پر وزن نہیں; پاؤں پر کھڑا نہیں ہو سکتا; چار قدم نہیں چل سکتا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -187,11 +187,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** ankle changed shape; ankle has changed shape; foot has changed shape; ankle looks deformed; deformed ankle; deformed foot; ankle is out of place; ankle looks out of place; ankle is at an odd angle; foot is at an odd angle; foot is pointing the wrong way; dislocated ankle; ankle is dislocated; bone sticking out; ankle is bent the wrong way; ankle looks crooked
+- **en:** ankle changed shape; ankle has changed shape; foot has changed shape; ankle looks deformed; deformed ankle; deformed foot; ankle is out of place; ankle looks out of place; ankle is at an odd angle; foot is at an odd angle; foot is pointing the wrong way; dislocated ankle; ankle is dislocated; bone sticking out; ankle is bent the wrong way; ankle looks crooked; ankle popped out
 - **roman:** takhne ki shakal badal gayi; takhna tedha ho gaya; paon tedha ho gaya; takhna apni jagah se hil gaya; takhna utar gaya; takhna nikal gaya; haddi bahar nikli
 - **ur:** ٹخنے کی شکل بدل گئی; ٹخنا ٹیڑھا; پاؤں ٹیڑھا; ٹخنا اپنی جگہ سے ہٹ گیا; ٹخنا اتر گیا; ٹخنا نکل گیا; ہڈی باہر نکلی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -204,7 +204,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** karak ki awaz; tarak ki awaz; tootne ki awaz; chatakne ki awaz; karak sunai di
 - **ur:** کڑک کی آواز; تڑخ کی آواز; ٹوٹنے کی آواز; چٹخنے کی آواز
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -218,7 +218,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** takhne ki haddi dabane se dard; takhne ki haddi mein bohat dard
 - **ur:** ٹخنے کی ہڈی دبانے سے درد; ٹخنے کی ہڈی میں بہت درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -232,7 +232,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** paon ke kinare ki haddi mein dard; paon ki haddi dabane se dard
 - **ur:** پاؤں کے کنارے کی ہڈی میں درد; پاؤں کی ہڈی دبانے سے درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -242,11 +242,11 @@ A hit opens this question (danger answer: `true`).
 **Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 **Note:** A bare "numb" / "numbness" is NOT caught: the phrase must name the foot, ankle or toes. An existing test requires that "my hand went numb" finds nothing here. Is that right for a patient?
 
-- **en:** foot is numb; foot feels numb; numb foot; foot went numb; ankle is numb; toes are numb; toes feel numb; cant feel my foot; cant feel my toes; pins and needles in my foot; pins and needles in my toes; tingling in my foot; tingling in my toes; no feeling in my foot
+- **en:** foot is numb; foot feels numb; numb foot; foot went numb; ankle is numb; toes are numb; toes feel numb; cant feel my foot; cant feel my toes; pins and needles in my foot; pins and needles in my toes; tingling in my foot; tingling in my toes; no feeling in my foot; numbness in my foot; numbness in my toes
 - **roman:** paon sunn; pair sunn; paon sun ho gaya; ungliyan sunn; paon mein jhunjhuni; paon mehsoos nahi
 - **ur:** پاؤں سن; پاؤں کی انگلیاں سن; پاؤں میں جھنجھناہٹ; پاؤں محسوس نہیں
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -258,7 +258,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** paon neela; pair neela; ungliyan neeli; paon thanda; pair thanda
 - **ur:** پاؤں نیلا; انگلیاں نیلی; پاؤں ٹھنڈا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -270,7 +270,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** pindli sooj gayi; pindli mein soojan; pindli laal; pindli mein dhadakta dard; pindli neeli
 - **ur:** پنڈلی سوج گئی; پنڈلی میں سوجن; پنڈلی لال; پنڈلی میں دھڑکتا درد; پنڈلی نیلی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -284,7 +284,7 @@ A hit opens this question (danger answer: `"serious_accident"`).
 - **roman:** gari ka hadsa; car ka accident; road accident; bike ka accident; chhat se gir; seerhi se gir; unchai se gir
 - **ur:** گاڑی کا حادثہ; ٹریفک حادثہ; موٹر سائیکل کا حادثہ; چھت سے گر; سیڑھی سے گر; اونچائی سے گر
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -292,11 +292,11 @@ A hit opens this question (danger answer: `"serious_accident"`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant pee; cannot pee; difficulty peeing; trouble peeing; cant urinate; difficulty urinating; wet myself; wetting myself; peed myself; lost control of my bladder; lost control of my bowels; soiled myself; pooed myself; cant control my bladder; cant control my bowel; bladder problem; cant hold my urine; incontinence; unable to pee; cant control my pee; wet my pants; wet myself by accident; lost bladder control; lost bowel control; leaking urine
+- **en:** cant pee; cannot pee; difficulty peeing; trouble peeing; cant urinate; difficulty urinating; wet myself; wetting myself; peed myself; lost control of my bladder; lost control of my bowels; soiled myself; pooed myself; cant control my bladder; cant control my bowel; bladder problem; cant hold my urine; incontinence; unable to pee; cant control my pee; wet my pants; wet myself by accident; lost bladder control; lost bowel control; leaking urine; cant hold my pee; cant control my bowels
 - **roman:** peshab nahi aa raha; peshab karne mein mushkil; peshab ruk gaya; peshab nikal jata; peshab par control nahi; pakhana nikal jata; pakhana par control nahi; peshab rok nahi
 - **ur:** پیشاب نہیں آ رہا; پیشاب کرنے میں مشکل; پیشاب رک گیا; پیشاب نکل جاتا; پیشاب پر قابو نہیں; پاخانہ نکل جاتا; پاخانے پر قابو نہیں; پیشاب روک نہیں
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -308,7 +308,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** dono taangein sunn; dono taangon mein dard; dono taangon mein jhunjhuni; dono taangon mein kamzori; dono taangein kamzor; dono taangon mein sunn
 - **ur:** دونوں ٹانگیں سن; دونوں ٹانگوں میں درد; دونوں ٹانگوں میں جھنجھناہٹ; دونوں ٹانگوں میں کمزوری; دونوں ٹانگیں کمزور
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -316,11 +316,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** numb between my legs; numbness between my legs; numb around my genitals; numb genitals; numb groin; numb buttocks; numb bottom; numb around my bottom; numb around my anus; cant feel my genitals; cant feel when i wipe; saddle numbness; no feeling down there; groin has gone numb; groin is numb; private parts feel numb; private parts are numb
+- **en:** numb between my legs; numbness between my legs; numb around my genitals; numb genitals; numb groin; numb buttocks; numb bottom; numb around my bottom; numb around my anus; cant feel my genitals; cant feel when i wipe; saddle numbness; no feeling down there; groin has gone numb; groin is numb; private parts feel numb; private parts are numb; cant feel between my legs
 - **roman:** taangon ke darmiyan sunn; sharamgah sunn; sharamgah ke aas paas sunn; koolhe sunn; peeche ki jagah sunn
 - **ur:** ٹانگوں کے درمیان سن; شرمگاہ سن; شرمگاہ کے آس پاس سن; کولہے سن
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -333,7 +333,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** erection nahi; ehsas nahi hota humbistari; humbistari mein ehsas nahi; jinsi masla
 - **ur:** عضو میں تناؤ نہیں; ہمبستری میں احساس نہیں; جنسی مسئلہ
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -341,11 +341,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** legs are very weak; severe weakness in my legs; severe weakness in my leg; leg gives way; legs give way; leg keeps giving way; foot drop; foot is dragging; foot drags; dragging my foot; foot slaps; cant lift my foot; cannot lift my foot; cant move my legs; cannot move my legs; cant move my leg; cant move my ankle; foot keeps dragging; legs feel like they will collapse; legs have become very weak
+- **en:** legs are very weak; severe weakness in my legs; severe weakness in my leg; leg gives way; legs give way; leg keeps giving way; foot drop; foot is dragging; foot drags; dragging my foot; foot slaps; cant lift my foot; cannot lift my foot; cant move my legs; cannot move my legs; cant move my leg; cant move my ankle; foot keeps dragging; legs feel like they will collapse; legs have become very weak; cant feel my legs; legs gave way
 - **roman:** taangon mein bohat kamzori; taang mein bohat kamzori; taang jawab de jati; paon ghisat raha; paon nahi utha sakta; taang nahi hil rahi; taangein nahi hil rahi; paon nahi hil raha
 - **ur:** ٹانگوں میں بہت کمزوری; ٹانگ میں بہت کمزوری; ٹانگ جواب دے جاتی; پاؤں گھسٹ رہا; پاؤں نہیں اٹھا سکتا; ٹانگ نہیں ہل رہی; ٹانگیں نہیں ہل رہی; پاؤں نہیں ہل رہا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -361,7 +361,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** meri umar 65 se zyada; meri umar 65 saal se zyada
 - **ur:** میری عمر 65 سے زیادہ; میری عمر 65 سال سے زیادہ
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -374,7 +374,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** gari ka hadsa; road accident; seerhiyon se gir; unchai se gir; chhat se gir; ghota lagate hue chot
 - **ur:** گاڑی کا حادثہ; ٹریفک حادثہ; سیڑھیوں سے گر; اونچائی سے گر; چھت سے گر; غوطہ لگاتے ہوئے چوٹ
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -383,11 +383,11 @@ A hit opens this question (danger answer: `true`).
 A hit opens this question (danger answer: `true`).
 **Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 
-- **en:** tingling in my arm; tingling in my arms; tingling in my leg; tingling in my legs; pins and needles in my arms; pins and needles in my legs; pins and needles in my arm; arms are tingling; legs are tingling; arms have been tingling; legs have been tingling
+- **en:** tingling in my arm; tingling in my arms; tingling in my leg; tingling in my legs; pins and needles in my arms; pins and needles in my legs; pins and needles in my arm; arms are tingling; legs are tingling; arms have been tingling; legs have been tingling; numbness in my arm; numbness in my leg
 - **roman:** bazu mein jhunjhuni; taangon mein jhunjhuni; haathon mein jhunjhuni
 - **ur:** بازو میں جھنجھناہٹ; ٹانگوں میں جھنجھناہٹ; ہاتھوں میں جھنجھناہٹ
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -396,11 +396,11 @@ A hit opens this question (danger answer: `true`).
 A hit opens this question (danger answer: `true`).
 **Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 
-- **en:** cant turn my head; cannot turn my head; unable to turn my head; cant turn my neck; cannot turn my neck; unable to turn my neck; neck is too stiff to turn
+- **en:** cant turn my head; cannot turn my head; unable to turn my head; cant turn my neck; cannot turn my neck; unable to turn my neck; neck is too stiff to turn; neck wont turn
 - **roman:** gardan nahi ghuma sakta; gardan nahi ghoomti; sar nahi ghuma sakta; gardan mur nahi rahi
 - **ur:** گردن نہیں گھما سکتا; گردن نہیں گھومتی; سر نہیں گھما سکتا; گردن مڑ نہیں رہی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -412,7 +412,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** roshni se aankhon mein dard; roshni bardasht nahi; tez roshni chubhti
 - **ur:** روشنی سے آنکھوں میں درد; روشنی برداشت نہیں; تیز روشنی چبھتی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -424,7 +424,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** jild par daane; surkh dhabbe; rash nikal
 - **ur:** جلد پر دانے; سرخ دھبے; ریش
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -432,11 +432,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** i am confused; feel confused; feeling confused; speech is slurred; slurred speech; slurring my words; very sleepy; hard to wake; cant stay awake
+- **en:** i am confused; feel confused; feeling confused; speech is slurred; slurred speech; slurring my words; very sleepy; hard to wake; cant stay awake; cant speak properly
 - **roman:** zubaan larkhara; bolne mein mushkil; bohat neend; samajh nahi aa raha
 - **ur:** زبان لڑکھڑا; بولنے میں مشکل; بہت نیند; سمجھ نہیں آ رہا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -448,7 +448,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** dono haath kamzor; button band nahi hote; likhne mein mushkil; haathon se cheezein girti
 - **ur:** دونوں ہاتھ کمزور; بٹن بند نہیں ہوتے; لکھنے میں مشکل; ہاتھوں سے چیزیں گرتی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -456,11 +456,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** walking is unsteady; unsteady on my feet; unsteady when i walk; losing my balance; lose my balance; legs are weak; legs are stiff; wobbly when i walk
+- **en:** walking is unsteady; unsteady on my feet; unsteady when i walk; losing my balance; lose my balance; legs are weak; legs are stiff; wobbly when i walk; trouble walking
 - **roman:** chalte hue larkhara; tawazun nahi; taangein kamzor; taangein akar
 - **ur:** چلتے ہوئے لڑکھڑا; توازن نہیں; ٹانگیں کمزور; ٹانگیں اکڑ
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -472,7 +472,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** achanak gardan mein shadeed dard; do do nazar; palak latak; chehra latak; chakkar aa rahe
 - **ur:** اچانک گردن میں شدید درد; دو دو نظر; پلک لٹک; چہرہ لٹک; چکر آ رہے
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -484,7 +484,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** gardan ki shakal badal gayi; gardan tedhi ho gayi; gardan apni jagah se hil gayi
 - **ur:** گردن کی شکل بدل گئی; گردن ٹیڑھی ہو گئی; گردن اپنی جگہ سے ہٹ گئی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -494,11 +494,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant walk; cannot walk; unable to walk; cant put weight on my leg; cant put any weight on it; cant bear weight; cannot bear weight; cant stand on my leg; unable to stand on it
+- **en:** cant walk; cannot walk; unable to walk; cant put weight on my leg; cant put any weight on it; cant bear weight; cannot bear weight; cant stand on my leg; unable to stand on it; cant stand on it
 - **roman:** chal nahi sakta; chal nahi sakti; chal nahi pa raha; taang par wazan nahi; taang par khara nahi ho sakta
 - **ur:** چل نہیں سکتا; چل نہیں سکتی; چل نہیں پا رہا; ٹانگ پر وزن نہیں; ٹانگ پر کھڑا نہیں ہو سکتا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -507,11 +507,11 @@ A hit opens this question (danger answer: `true`).
 A hit opens this question (danger answer: `true`).
 **Check:** if the recorded start is not an injury, answering the danger answer still gives SAFE (see the trial run section).
 
-- **en:** leg is numb; hip is numb; numb leg; cant feel my leg; tingling in my leg; tingling in my hip; pins and needles in my leg; lost feeling in my leg
+- **en:** leg is numb; hip is numb; numb leg; cant feel my leg; tingling in my leg; tingling in my hip; pins and needles in my leg; lost feeling in my leg; numbness in my leg
 - **roman:** taang sunn; koolha sunn; taang mein jhunjhuni; taang mehsoos nahi
 - **ur:** ٹانگ سن; کولہا سن; ٹانگ میں جھنجھناہٹ; ٹانگ محسوس نہیں
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -523,7 +523,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** koolha sooj; koolhe mein soojan; koolha garam
 - **ur:** کولہا سوج; کولہے میں سوجن; کولہا گرم
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -535,7 +535,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** jild ka rang badal gaya; koolhe ka rang badal
 - **ur:** جلد کا رنگ بدل گیا; کولہے کا رنگ بدل
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -547,7 +547,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** bukhar; kapkapi; tabiyat kharab
 - **ur:** بخار; کپکپی; طبیعت خراب
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -559,7 +559,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** gilti mein dard; gaanth mein dard; dard wali gilti
 - **ur:** گلٹی میں درد; گانٹھ میں درد; درد والی گلٹی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -571,7 +571,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** pet phoola; qabz; ulti; matli
 - **ur:** پیٹ پھولا; قبض; الٹی; متلی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -580,11 +580,11 @@ A hit opens this question (danger answer: `true`).
 A hit opens this question (danger answer: `true`).
 **Note:** Sensitive Urdu and Roman Urdu wording: a native speaker must check it.
 
-- **en:** testicle pain; pain in my testicle; testicle hurts; sore testicle; pain in my balls; balls hurt
+- **en:** testicle pain; pain in my testicle; testicle hurts; sore testicle; pain in my balls; balls hurt; testicles hurt; pain in my testicles
 - **roman:** foton mein dard; khusye mein dard; andkosh mein dard
 - **ur:** فوطوں میں درد; خصیے میں درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -596,7 +596,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** foton mein dard aur ulti; foton mein dard aur matli
 - **ur:** فوطوں میں درد اور الٹی; فوطوں میں درد اور متلی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -608,7 +608,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** foton mein musalsal dard; ghante se foton mein dard
 - **ur:** فوطوں میں مسلسل درد; گھنٹے سے فوطوں میں درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -620,7 +620,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** fota sooj; foton mein soojan; khusye mein gilti
 - **ur:** فوطہ سوج; فوطوں میں سوجن; خصیے میں گلٹی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -630,11 +630,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** heard a snap; heard a snapping; heard something snap; arm changed shape; arm looks out of place; arm is out of place; arm looks deformed; bone sticking out
+- **en:** heard a snap; heard a snapping; heard something snap; arm changed shape; arm looks out of place; arm is out of place; arm looks deformed; bone sticking out; elbow looks deformed; elbow is out of place; elbow popped out
 - **roman:** tootne ki awaz; karak ki awaz; bazu ki shakal badal gayi; bazu tedha ho gaya; haddi bahar nikli
 - **ur:** ٹوٹنے کی آواز; کڑک کی آواز; بازو کی شکل بدل گئی; بازو ٹیڑھا; ہڈی باہر نکلی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -646,7 +646,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** chalne se dard; warzish se dard; aaram karne se theek; mehnat se dard
 - **ur:** چلنے سے درد; ورزش سے درد; آرام کرنے سے ٹھیک; محنت سے درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -654,11 +654,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** severe pain; unbearable pain; cant move my arm; cannot move my arm; cant move my elbow; cannot move my elbow; pain is awful
+- **en:** severe pain; unbearable pain; cant move my arm; cannot move my arm; cant move my elbow; cannot move my elbow; pain is awful; cant bend my elbow
 - **roman:** shadeed dard; bazu nahi hil raha; kohni nahi hil rahi
 - **ur:** شدید درد; بازو نہیں ہل رہا; کہنی نہیں ہل رہی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -666,11 +666,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** arm is numb; numb arm; cant feel my arm; tingling in my arm; pins and needles in my arm; lost strength in my arm; arm is suddenly weak
+- **en:** arm is numb; numb arm; cant feel my arm; tingling in my arm; pins and needles in my arm; lost strength in my arm; arm is suddenly weak; numbness in my arm; no feeling in my arm
 - **roman:** bazu sunn; bazu mein jhunjhuni; bazu mehsoos nahi; bazu mein taqat nahi
 - **ur:** بازو سن; بازو میں جھنجھناہٹ; بازو محسوس نہیں; بازو میں طاقت نہیں
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -683,7 +683,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** kohni sooj; bazu sooj; bukhar; kapkapi
 - **ur:** کہنی سوج; بازو سوج; بخار; کپکپی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -697,7 +697,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** tootne ki awaz; karak ki awaz; tarak ki awaz
 - **ur:** ٹوٹنے کی آواز; کڑک کی آواز; تڑخ کی آواز
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -709,7 +709,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** shadeed dard; na qabil e bardasht dard; bohat zyada dard
 - **ur:** شدید درد; ناقابل برداشت درد; بہت زیادہ درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -717,11 +717,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant move my wrist; cannot move my wrist; cant move my fingers; cannot move my fingers; cant move my thumb; cant move my hand; cant hold anything; cant hold things; cant grip
+- **en:** cant move my wrist; cannot move my wrist; cant move my fingers; cannot move my fingers; cant move my thumb; cant move my hand; cant hold anything; cant hold things; cant grip; cant bend my wrist
 - **roman:** kalai nahi hil rahi; ungliyan nahi hil rahi; angootha nahi hil raha; cheez pakar nahi sakta
 - **ur:** کلائی نہیں ہل رہی; انگلیاں نہیں ہل رہیں; انگوٹھا نہیں ہل رہا; چیز پکڑ نہیں سکتا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -730,11 +730,11 @@ A hit opens this question (danger answer: `true`).
 A hit opens this question (danger answer: `true`).
 **Note:** "Hand is numb" opens this. An older test expects "my hand went numb" to find nothing outside the shoulder: decide this before the wrist is switched on.
 
-- **en:** cant feel my hand; cant feel my fingers; hand is numb; lost feeling in my hand; no feeling in my hand; hand is suddenly weak; lost strength in my hand
+- **en:** cant feel my hand; cant feel my fingers; hand is numb; lost feeling in my hand; no feeling in my hand; hand is suddenly weak; lost strength in my hand; fingers are numb; numbness in my hand
 - **roman:** haath sunn; haath mehsoos nahi; haath mein taqat nahi
 - **ur:** ہاتھ سن; ہاتھ محسوس نہیں; ہاتھ میں طاقت نہیں
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -746,7 +746,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** kalai tedhi ho gayi; ungli tedhi ho gayi; haath neela; ungliyan neeli; haath ka rang badal
 - **ur:** کلائی ٹیڑھی; انگلی ٹیڑھی; ہاتھ نیلا; انگلیاں نیلی; ہاتھ کا رنگ بدل
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -758,7 +758,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** dono haath sunn; button band nahi hote; haathon se cheezein girti
 - **ur:** دونوں ہاتھ سن; بٹن بند نہیں ہوتے; ہاتھوں سے چیزیں گرتی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -770,7 +770,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** gilti mein dard; gilti garam; gilti laal
 - **ur:** گلٹی میں درد; گلٹی گرم; گلٹی لال
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -782,7 +782,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** bukhar; kalai sooj; haath sooj
 - **ur:** بخار; کلائی سوج; ہاتھ سوج
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -794,7 +794,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** angoothe ki jar mein dard; angoothe ke neeche dard
 - **ur:** انگوٹھے کی جڑ میں درد; انگوٹھے کے نیچے درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -806,7 +806,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** ungli sooj; ungli laal; ungli seedhi nahi hoti
 - **ur:** انگلی سوج; انگلی لال; انگلی سیدھی نہیں ہوتی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -821,7 +821,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** achanak seene mein dard; seene mein achanak dard; seene ka dard khatam nahi ho raha; seene ka dard nahi ja raha
 - **ur:** اچانک سینے میں درد; سینے میں اچانک درد; سینے کا درد ختم نہیں ہو رہا; سینے کا درد نہیں جا رہا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -829,11 +829,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** pain spreads to my arm; pain in my left arm; pain down my arm; pain down my left arm; pain in my jaw; spreads to my neck; spreads to my jaw; spreads to my back; pain goes down my left arm; pain goes down my right arm; pain goes down my arm
+- **en:** pain spreads to my arm; pain in my left arm; pain down my arm; pain down my left arm; pain in my jaw; spreads to my neck; spreads to my jaw; spreads to my back; pain goes down my left arm; pain goes down my right arm; pain goes down my arm; pain going down my arm
 - **roman:** dard bazu tak; bayen bazu mein dard; jabre mein dard; dard gardan tak; dard kamar tak
 - **ur:** درد بازو تک; بائیں بازو میں درد; جبڑے میں درد; درد گردن تک; درد کمر تک
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -845,7 +845,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** paseena; chakkar; matli; behoshi
 - **ur:** پسینہ; چکر; متلی; بے ہوشی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -853,11 +853,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** coughing up blood; coughing blood; coughed up blood; blood when i cough; heart is racing; racing heart; heart is beating fast; heart beating very fast; coughed up some blood; coughing up some blood
+- **en:** coughing up blood; coughing blood; coughed up blood; blood when i cough; heart is racing; racing heart; heart is beating fast; heart beating very fast; coughed up some blood; coughing up some blood; spitting up blood
 - **roman:** khansi mein khoon; dil tez dharak; dil ki dharkan tez
 - **ur:** کھانسی میں خون; دل تیز دھڑک; دل کی دھڑکن تیز
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -869,7 +869,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** cheerne wala dard; phatne jaisa dard
 - **ur:** چیرنے والا درد; پھٹنے جیسا درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -881,7 +881,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** girne ke baad; hadse ke baad; seene par chot; pasliyon par chot
 - **ur:** گرنے کے بعد; حادثے کے بعد; سینے پر چوٹ; پسلیوں پر چوٹ
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -893,7 +893,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** seene mein achanak tez dard; seene mein chubhne wala dard
 - **ur:** سینے میں اچانک تیز درد; سینے میں چبھنے والا درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -905,7 +905,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** taang sooj; pindli sooj; taang laal; pindli mein dard
 - **ur:** ٹانگ سوج; پنڈلی سوج; ٹانگ لال; پنڈلی میں درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -917,7 +917,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** bazu sunn; taang sunn; bazu kamzor; taang kamzor
 - **ur:** بازو سن; ٹانگ سن; بازو کمزور; ٹانگ کمزور
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -929,7 +929,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** bazu thanda; taang thandi; bazu neela; taang neeli
 - **ur:** بازو ٹھنڈا; ٹانگ ٹھنڈی; بازو نیلا; ٹانگ نیلی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -943,7 +943,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** pet mein achanak shadeed dard; pet mein bohat tez dard
 - **ur:** پیٹ میں اچانک شدید درد; پیٹ میں بہت تیز درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -955,7 +955,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** jild par daane; samajh nahi aa raha; rang peela pad gaya
 - **ur:** جلد پر دانے; سمجھ نہیں آ رہا; رنگ پیلا پڑ گیا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -963,11 +963,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** vomiting blood; vomited blood; throwing up blood; threw up blood; blood in my vomit; green vomit; vomit is green; coffee grounds
+- **en:** vomiting blood; vomited blood; throwing up blood; threw up blood; blood in my vomit; green vomit; vomit is green; coffee grounds; puking blood
 - **roman:** khoon ki ulti; ulti mein khoon; hari ulti
 - **ur:** خون کی الٹی; الٹی میں خون; ہری الٹی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -975,11 +975,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** black poo; poo is black; black sticky poo; black stool; stool is black; lots of blood from my bottom; bleeding from my bottom
+- **en:** black poo; poo is black; black sticky poo; black stool; stool is black; lots of blood from my bottom; bleeding from my bottom; poop is black
 - **roman:** kala pakhana; pakhana kala; peeche se bohat khoon
 - **ur:** کالا پاخانہ; پاخانہ کالا; پیچھے سے بہت خون
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -987,11 +987,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** blood in my poo; blood in poo; blood in my stool; blood in stool; bloody poo; bloody stool; blood when i went to the toilet
+- **en:** blood in my poo; blood in poo; blood in my stool; blood in stool; bloody poo; bloody stool; blood when i went to the toilet; blood in my poop
 - **roman:** pakhane mein khoon; potty mein khoon
 - **ur:** پاخانے میں خون
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -999,11 +999,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant pee; cannot pee; unable to pee; cant urinate; cannot urinate; unable to urinate; not been able to pee; havent been able to pee
+- **en:** cant pee; cannot pee; unable to pee; cant urinate; cannot urinate; unable to urinate; not been able to pee; havent been able to pee; cant wee
 - **roman:** peshab nahi aa raha; peshab ruk gaya; peshab band
 - **ur:** پیشاب نہیں آ رہا; پیشاب رک گیا; پیشاب بند
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1015,7 +1015,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** pakhana nahi aa raha; gas khaarij nahi; pakhana ruk gaya
 - **ur:** پاخانہ نہیں آ رہا; گیس خارج نہیں; پاخانہ رک گیا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1023,11 +1023,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** pregnant; pregnancy; missed my period
+- **en:** pregnant; pregnancy; missed my period; late period
 - **roman:** hamla; hamal; pregnant hoon
 - **ur:** حاملہ; حمل
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1040,7 +1040,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** andam e nihani se khoon; ghair mamooli khoon; ghair mamooli ikhraj
 - **ur:** اندام نہانی سے خون; غیر معمولی خون; غیر معمولی اخراج
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1052,7 +1052,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** dard achanak barh gaya; achanak bohat zyada dard
 - **ur:** درد اچانک بڑھ گیا; اچانک بہت زیادہ درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1064,7 +1064,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** neeche dayen taraf dard; dard dayen taraf neeche
 - **ur:** نیچے دائیں طرف درد; درد دائیں طرف نیچے
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1076,7 +1076,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** dast; ulti; motions
 - **ur:** دست; الٹی; اسہال
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1088,7 +1088,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** gilti mein dard; pet phoola; qabz
 - **ur:** گلٹی میں درد; پیٹ پھولا; قبض
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1100,7 +1100,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** pet mein dharakti gilti; behoshi
 - **ur:** پیٹ میں دھڑکتی گلٹی; بے ہوشی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1112,7 +1112,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** girne ke baad; hadse ke baad; pet par chot
 - **ur:** گرنے کے بعد; حادثے کے بعد; پیٹ پر چوٹ
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1124,7 +1124,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** bazu sunn; taang sunn; bazu kamzor; taang kamzor
 - **ur:** بازو سن; ٹانگ سن; بازو کمزور; ٹانگ کمزور
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1136,7 +1136,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** bazu thanda; taang thandi; bazu neela; taang neeli
 - **ur:** بازو ٹھنڈا; ٹانگ ٹھنڈی; بازو نیلا; ٹانگ نیلی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1150,7 +1150,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** shadeed dard; bohat zyada dard; na qabil e bardasht dard
 - **ur:** شدید درد; بہت زیادہ درد; ناقابل برداشت درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1158,11 +1158,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant walk; cannot walk; unable to walk; cant put weight on my leg; cant put any weight on it; cant bear weight; cannot bear weight; cant stand on my leg; unable to stand on it
+- **en:** cant walk; cannot walk; unable to walk; cant put weight on my leg; cant put any weight on it; cant bear weight; cannot bear weight; cant stand on my leg; unable to stand on it; cant stand on it
 - **roman:** chal nahi sakta; chal nahi sakti; taang par wazan nahi; taang par khara nahi ho sakta
 - **ur:** چل نہیں سکتا; چل نہیں سکتی; ٹانگ پر وزن نہیں; ٹانگ پر کھڑا نہیں ہو سکتا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1174,7 +1174,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** pindli achanak sooj; pindli garam; pindli laal
 - **ur:** پنڈلی اچانک سوج; پنڈلی گرم; پنڈلی لال
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1186,7 +1186,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** taang sooj; taang mein dhadakta dard; taang laal; raggen sooj
 - **ur:** ٹانگ سوج; ٹانگ میں دھڑکتا درد; ٹانگ لال; رگیں سوج
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1199,7 +1199,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** peshab par control nahi; pakhana par control nahi; taangon ke darmiyan sunn; sharamgah sunn
 - **ur:** پیشاب پر قابو نہیں; پاخانے پر قابو نہیں; ٹانگوں کے درمیان سن; شرمگاہ سن
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1212,7 +1212,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** pindli sakht; pindli tani hui; paon hilane se shadeed dard
 - **ur:** پنڈلی سخت; پنڈلی تنی ہوئی; پاؤں ہلانے سے شدید درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1222,11 +1222,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** heard a snap; heard a snapping; heard something snap; arm changed shape; arm looks out of place; arm is out of place; arm looks deformed; bone sticking out; forearm looks crooked; forearm looks bent
+- **en:** heard a snap; heard a snapping; heard something snap; arm changed shape; arm looks out of place; arm is out of place; arm looks deformed; bone sticking out; forearm looks crooked; forearm looks bent; forearm looks deformed
 - **roman:** tootne ki awaz; karak ki awaz; bazu ki shakal badal gayi; bazu tedha ho gaya; haddi bahar nikli
 - **ur:** ٹوٹنے کی آواز; کڑک کی آواز; بازو کی شکل بدل گئی; بازو ٹیڑھا; ہڈی باہر نکلی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1238,7 +1238,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** chalne se dard; warzish se dard; aaram karne se theek; mehnat se dard
 - **ur:** چلنے سے درد; ورزش سے درد; آرام کرنے سے ٹھیک; محنت سے درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1250,7 +1250,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** shadeed dard; bazu nahi hil raha
 - **ur:** شدید درد; بازو نہیں ہل رہا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1258,11 +1258,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** forearm is numb; arm is numb; numb arm; cant feel my arm; tingling in my arm; tingling in my forearm; pins and needles in my arm; lost strength in my arm
+- **en:** forearm is numb; arm is numb; numb arm; cant feel my arm; tingling in my arm; tingling in my forearm; pins and needles in my arm; lost strength in my arm; numbness in my arm; no feeling in my arm
 - **roman:** bazu sunn; bazu mein jhunjhuni; bazu mehsoos nahi; bazu mein taqat nahi
 - **ur:** بازو سن; بازو میں جھنجھناہٹ; بازو محسوس نہیں; بازو میں طاقت نہیں
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1275,7 +1275,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** bazu sooj; bukhar; kapkapi
 - **ur:** بازو سوج; بخار; کپکپی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1287,7 +1287,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** bazu sakht; bazu tana hua; ungliyan hilane se shadeed dard
 - **ur:** بازو سخت; بازو تنا ہوا; انگلیاں ہلانے سے شدید درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1301,7 +1301,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** achanak shadeed sar dard; zindagi ka bad tareen sar dard
 - **ur:** اچانک شدید سر درد; زندگی کا بدترین سر درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1309,11 +1309,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** seizure; had a fit; having fits; convulsion; convulsions
+- **en:** seizure; had a fit; having fits; convulsion; convulsions; having a fit
 - **roman:** daura para; mirgi ka daura; jhatke lage
 - **ur:** دورہ پڑا; مرگی کا دورہ; جھٹکے لگے
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1321,11 +1321,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** face is numb; numb face; face is drooping; face drooping; arm is weak; leg is weak; one side is weak; trouble speaking; cant speak properly; slurred speech; trouble walking; losing my balance; cant remember
+- **en:** face is numb; numb face; face is drooping; face drooping; arm is weak; leg is weak; one side is weak; trouble speaking; cant speak properly; slurred speech; trouble walking; losing my balance; cant remember; cant talk properly
 - **roman:** chehra sunn; chehra latak; ek taraf kamzori; bolne mein mushkil; zubaan larkhara
 - **ur:** چہرہ سن; چہرہ لٹک; ایک طرف کمزوری; بولنے میں مشکل; زبان لڑکھڑا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1337,7 +1337,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** nazar chali gayi; dikhai nahi de raha; kuch nazar nahi
 - **ur:** نظر چلی گئی; دکھائی نہیں دے رہا; کچھ نظر نہیں
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1349,7 +1349,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** ghunoodgi; bohat neend; samajh nahi aa raha
 - **ur:** غنودگی; بہت نیند; سمجھ نہیں آ رہا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1361,7 +1361,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** jild par daane; surkh dhabbe; rash nikal
 - **ur:** جلد پر دانے; سرخ دھبے; ریش
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1373,7 +1373,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** bukhar; gardan akar; roshni bardasht nahi
 - **ur:** بخار; گردن اکڑ; روشنی برداشت نہیں
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1385,7 +1385,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** sar par chot; sar takraya
 - **ur:** سر پر چوٹ; سر ٹکرایا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1393,11 +1393,11 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** knocked out; passed out; blacked out; lost consciousness; cant stay awake; cant keep my eyes open
+- **en:** knocked out; passed out; blacked out; lost consciousness; cant stay awake; cant keep my eyes open; i fainted
 - **roman:** behosh ho gaya; behosh ho gayi; aankhein khuli nahi reh rahi
 - **ur:** بے ہوش ہو گیا; بے ہوش ہو گئی; آنکھیں کھلی نہیں رہ رہیں
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1409,7 +1409,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** unchai se gir; seerhiyon se gir; road accident; gari ka hadsa
 - **ur:** اونچائی سے گر; سیڑھیوں سے گر; ٹریفک حادثہ; گاڑی کا حادثہ
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1421,7 +1421,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** kaan se khoon; kaan se pani; naak se pani; kaan ke peeche neel; sar mein garha
 - **ur:** کان سے خون; کان سے پانی; ناک سے پانی; کان کے پیچھے نیل; سر میں گڑھا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1433,7 +1433,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** sunne mein mushkil; dekhne mein mushkil
 - **ur:** سننے میں مشکل; دیکھنے میں مشکل
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1445,7 +1445,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** rawaiya badal gaya; ajeeb harkatein; chirchira pan
 - **ur:** رویہ بدل گیا; عجیب حرکتیں; چڑچڑا پن
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1457,7 +1457,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** ulti; chakkar; khoon patla karne ki dawa; sharab pi
 - **ur:** الٹی; چکر; خون پتلا کرنے کی دوا; شراب پی
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1469,7 +1469,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** dhundla nazar; do do nazar
 - **ur:** دھندلا نظر; دو دو نظر
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1481,7 +1481,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** khansne se dard barhta; chheenkne se dard; jhukne se dard barhta
 - **ur:** کھانسنے سے درد بڑھتا; چھینکنے سے درد; جھکنے سے درد بڑھتا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1493,7 +1493,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** ulti; qai
 - **ur:** الٹی; قے
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1505,7 +1505,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** chabate waqt jabre mein dard; sar ki jild mein dard; kanpati mein dard
 - **ur:** چباتے وقت جبڑے میں درد; سر کی جلد میں درد; کنپٹی میں درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1517,7 +1517,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** kha nahi sakta; pi nahi sakta; khaya nahi jata
 - **ur:** کھا نہیں سکتا; پی نہیں سکتا; کھایا نہیں جاتا
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
@@ -1529,7 +1529,7 @@ A hit opens this question (danger answer: `true`).
 - **roman:** chalne se jabre mein dard; seerhiyan charhne se jabre mein dard
 - **ur:** چلنے سے جبڑے میں درد; سیڑھیاں چڑھنے سے جبڑے میں درد
 
-- [ ] Zaid checked
+- [x] Zaid checked English, Urdu and Roman Urdu (2026-12-01)
 - [ ] Saud checked
 - [ ] Native speaker checked (Urdu, Roman Urdu)
 
