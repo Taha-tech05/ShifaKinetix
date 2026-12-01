@@ -5,6 +5,7 @@ import { movementsFor } from '../movement/regionMovements';
 import { REGIONS } from '../regions/registry';
 import type { RegionKey } from '../regions/registry';
 import { useT } from '../store/settings';
+import { DoctorDescription } from './DoctorDescription';
 import { useTheme } from '../ui/ThemeProvider';
 import type { Palette } from '../ui/theme';
 import { authorizedReport, DoctorReport, DoctorReportAccess } from './doctorReport';
@@ -90,6 +91,8 @@ function ReportBody({ report, t, styles, extra }: {
       <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.factsTitle')}</Text>
       {report.facts.map((fact, i) => <Text key={i} style={styles.body}>{`${fact.label}: ${factValue(fact.value, t)}`}</Text>)}
     </View>
+
+    <DoctorDescription description={report.description} lateHits={report.lateHits} />
 
     {stopped ? <View style={styles.card}><Text style={styles.body}>{t('doctorReport.blocked')}</Text></View> : <>
       <View style={styles.card}>

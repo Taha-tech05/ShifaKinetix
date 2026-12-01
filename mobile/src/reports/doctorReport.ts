@@ -1,3 +1,4 @@
+import type { LateHit, TypedDescription } from '../description/contract';
 import { GateOutput } from '../gate/evaluate';
 import { validDoctorReport } from './validation';
 
@@ -44,6 +45,9 @@ export interface DoctorReport {
   movementsNotUsed?: string[];
   writeUpBy?: string;
   evidence?: EvidenceBlock | null;
+  /** Proposed for formats version 4: no server sends these yet (docs/pending.md SD-8). Accepted before it does. */
+  description?: TypedDescription | null;
+  lateHits?: LateHit[];
 }
 export interface DoctorReportAccess {
   // Integrator supplies identity from authenticated server session, never a role picker.
