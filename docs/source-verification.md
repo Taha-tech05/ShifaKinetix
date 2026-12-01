@@ -90,3 +90,13 @@ Draft, awaiting clinician review. This is a text check, not a clinical review.
 | 6. Ankle "4 steps" | **Open, on the doctor list** (row 10). No cited source for the number has been found or added. |
 | Shoulder sources "TO VERIFY" | **Open, left marked.** Seven entries in `shared/narrowing_shoulder.json` and three in `server/data/conditions_shoulder.json`. They were not verified in this pass. |
 | Pain referral zones | Empty, as before. Nothing added. |
+
+## Finding 2 fixed (2026-12-01, ZD-7)
+
+Draft, awaiting clinician review. This is a text check, not a clinical review.
+
+- A question that also relies on another page now lists it in a new field, `additionalSources` (a list of links). `source` still holds one link. Suggested by Saud in a group message; agreed by Zaid. No GitHub review by Saud is recorded.
+- Added to 13 questions: knee `bend`; elbow and forearm `snap_shape`, `numb_arm`, `swelling_fever`; wrist `lost_feeling`, `shape_colour`; abdomen `sudden_severe`, `sepsis_signs`; head `vision_problems`, `jaw_eating_scalp`. (The first pass counted 10: forearm quotes were fixed afterwards.) No question wording, rule, level or content version changed.
+- `verify_sources.py` checks these pages too, and the review log lists them in its source column.
+- Rerun the same day: 35 pages loaded. Quotes in adaptation notes: 174 verbatim, 1 close, 5 not found (before: 161 / 1 / 18). The 5 are the neck `cannot_turn` fragment (2 rows) and three head questions quoting a shortened heading. Headings: the 5 not found are still the calf leaflet's typo.
+- Shoulder sources "TO VERIFY": **not checked in this step; they stay marked**, as ZD-7 allows.

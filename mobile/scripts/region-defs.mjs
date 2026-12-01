@@ -152,6 +152,9 @@ export const REGION_DEFS = {
       ['sinus-tarsi', /anterior talocalcaneal/, ['outer_ankle']],
       ['great-toe-capsule', /interphalangeal joint of great toe/, ['toes_underside']],
       ['digiti-minimi', /abductor digiti minimi/, ['outer_foot', 'sole_of_foot']],
+      // ZD-5 question 5 (Zaid, 2026-12-01)
+      ['toe-joints', /^(articular capsules of (distal|proximal) interphalangeal joints|collateral interphalangeal ligaments) of foot$/, ['toes_underside']],
+      ['front-ankle-ligaments', /^anterior (talofibular|tibiofibular)/, ['ankle_front']],
       // foot muscles the pack tags forearm_wrist
       ['short-toe-flexor', /^flexor digitorum brevis$/, ['sole_of_foot']],
       ['short-toe-extensor', /^extensor digitorum brevis$/, ['top_of_foot']],
@@ -179,7 +182,8 @@ export const REGION_DEFS = {
       ['sacrospinous', /sacrospinous/, ['low_back_centre', 'buttock']],
       ['pelvic-floor', /coccygeus|iliococcygeus/, ['buttock']],
       ['gluteus-minimus', /gluteus minimus/, ['buttock', 'outer_hip']],
-      ['hip-bone', /^hip bone/, ['buttock', 'outer_hip']],
+      ['hip-bone', /^hip bone/, ['buttock', 'outer_hip', 'groin_front_hip']],
+      ['iliolumbar-side', /iliolumbar ligament/, ['low_back_side']], // ZD-5 question 5 (Zaid, 2026-12-01)
     ],
     subRegionIds: ['low_back_centre', 'low_back_side', 'buttock', 'back_thigh', 'outer_hip', 'groin_front_hip', 'front_thigh'],
     anchor: A(/^l[1-5]$/, 0.5, 0.5, 0.5),
