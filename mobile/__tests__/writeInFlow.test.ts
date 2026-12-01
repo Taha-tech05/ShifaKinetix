@@ -214,3 +214,48 @@ describe('what the patient typed', () => {
     for (const s of spies) { expect(JSON.stringify(s.mock.calls)).not.toContain('zebra'); s.mockRestore(); }
   });
 });
+
+describe('the server says it could not read the words (could_not_run, DEC-7)', () => {
+  const notRead = { ...MATCH_RESPONSE, option_id: null, result: 'unknown', could_not_run: true };
+
+  it('the phone asks to be told', async () => {
+    await send(host(basicsQ));
+    expect(JSON.parse(calls[0].body).report_unavailable).toBe(true);
+  });
+
+  it('nothing is saved, not even "unknown", and the patient is told the words were not checked', async () => {
+    reply = () => json(notRead);
+    await send(host(basicsQ));
+    expect(log).toEqual([]);
+    expect(entry()).toMatchObject({ status: 'done', notice: 'care.matchFailed' });
+    expect(urls()).toEqual(['https://demo.example/answers/match']); // no confirm and no rejection is sent
+  });
+
+  it('an option sent along with it is never offered', async () => {
+    reply = () => json({ ...MATCH_RESPONSE, could_not_run: true });
+    await send(host(basicsQ));
+    expect(log).toEqual([]);
+    expect(entry().status).toBe('done');
+  });
+
+  it('false keeps the old outcome: the matcher ran and nothing matched, so "unknown" is saved', async () => {
+    reply = () => json({ ...notRead, could_not_run: false });
+    await send(host(basicsQ));
+    expect(log).toEqual(['unknown']);
+    expect(entry().notice).toBe('care.matchNone');
+  });
+
+  it('a danger hit is still handled first', async () => {
+    reply = () => json({ ...notRead, red_flag_hit: true });
+    await send(host(basicsQ));
+    expect(entry().status).toBe('escalation');
+    expect(log).toEqual([]);
+  });
+
+  it('a value that is not true or false is refused, and nothing is saved', async () => {
+    reply = () => json({ ...notRead, could_not_run: 'yes' });
+    await send(host(basicsQ));
+    expect(log).toEqual([]);
+    expect(entry().notice).toBe('care.matchFailed');
+  });
+});

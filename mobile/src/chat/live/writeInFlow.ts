@@ -209,6 +209,8 @@ export async function startWriteIn(host: WriteInHost, text: string, deps?: Write
     return;
   }
   if (local.opened.some((q) => q !== host.question.id)) askOpened(id); // the phone found what the server did not
+  // the server never read the words for an answer: nothing is saved, not even "unknown", and no option is offered (DEC-7)
+  if (p.couldNotRun) return notRun(id, 'care.matchFailed');
   const option = p.result.optionId ? host.question.options.find((o) => o.id === p.result.optionId) : undefined;
   if (!option) return unmatched(id, host, 'care.matchNone');
   useWriteIn.getState().patch(id, { status: 'pending', match: p.result });

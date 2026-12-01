@@ -53,4 +53,4 @@ export const MAX_DESCRIPTION = 500;
  * The wording the patient agrees to. It says nothing is sent. When a real sender exists the wording changes, and this version
  * must change with it: agreeing to this one is never consent to send.
  */
-export const CONSENT_VERSION = 'description-on-phone-1';
+export const CONSENT_VERSION = 'description-on-phone-2';

@@ -1,0 +1,37 @@
+# Full workflow: "no, my whole shoulder hurts" -> body tap -> basics -> 8 safety questions -> narrowing -> movements
+appId: host.exp.exponent
+---
+# the app is opened by run.sh (adb am start exp://<lan-ip>:8081) before this flow
+# onboarding after every fresh launch: language -> login -> consent -> home
+- extendedWaitUntil:
+    visible: "Language|Report a symptom"
+    timeout: 90000
+- tapOn:
+    point: "92%,92%"   # the dev-only "Require cycle" warning toast covers Save
+    optional: true
+- tapOn:
+    text: "Save"
+    optional: true
+- tapOn:
+    text: "Continue"
+    optional: true
+- tapOn:
+    text: "I agree"
+    optional: true
+- extendedWaitUntil:
+    visible: "Report a symptom"
+    timeout: 30000
+- takeScreenshot: 01-home
+- tapOn: "Start"
+- tapOn:
+    text: "Got it"
+    optional: true
+- tapOn: "Start"
+- tapOn: "Female"
+- tapOn: "Next"
+- tapOn: "No, my whole shoulder hurts"
+- tapOn: "Next"
+- extendedWaitUntil:
+    visible: "Tap the body to choose the spot."
+    timeout: 30000
+- takeScreenshot: 02-body-screen

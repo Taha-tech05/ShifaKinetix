@@ -5,6 +5,8 @@
 - Three account roles, decided ONLY by the server (`/auth/me`): patient, doctor, physiotherapist (physiotherapist is "in development": no data access). The app never sends or trusts a role. Current task status and who does what: `docs/pending.md`.
 - University FYP demo. NOT for real patients. Not a medical device.
 - Doctor review is NOT required to show a feature or a region in the demo, and a feature is not hidden or flagged off for lack of it. This does not allow claiming a review: content stays labelled "draft, awaiting clinician review" until a named clinician has really reviewed it. The safety rules in section 3 are unchanged.
+- **Decisions (rule by Taha, 2026-12-01):** a conflicting decision does not need team confirmation. If Taha has agreed, it is agreed. Record it as Taha's decision; never record another member's agreement or review that they did not give.
+- **No doctor agreement is required (rule by Taha, 2026-12-01):** the app is not in production. No decision, demo value, wording or feature waits for a doctor's agreement. This does not allow claiming a review (the line above and section 4 still apply), and the safety rules in section 3 are unchanged.
 - Guided (self-performed) movements: shoulder, knee, ankle and lower back only. Never for the other regions. The lumbar back arch, bridge and side-lying leg lift and any straight leg raise stay out.
 - Team of three: Person A (safety, questions, offline, tests), Person B (3D, animation, camera, mobile shell), Person C (reasoning, agent, backend).
 

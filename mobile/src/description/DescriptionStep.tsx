@@ -15,7 +15,9 @@ import { MAX_DESCRIPTION } from './contract';
 import { canCheckTyped } from './localDetector';
 import { saveDraft, screenDraft, useDescription } from './state';
 
-const CONSENT: TKey[] = ['describe.consentStays', 'describe.consentPhrases', 'describe.consentKept', 'describe.consentDemo'];
+// urgent help comes first: it is read before anyone agrees to type
+const CONSENT: TKey[] = ['describe.consentUrgent', 'describe.consentStays', 'describe.consentPhrases', 'describe.consentSkip',
+  'describe.consentKept', 'describe.consentDemo'];
 
 /** `intakeId` null: there is no saved assessment a danger phrase could hold, so typing is off. */
 export function DescriptionStep({ intakeId, regionId, onDone }: { intakeId: string | null; regionId: string; onDone: () => void }) {

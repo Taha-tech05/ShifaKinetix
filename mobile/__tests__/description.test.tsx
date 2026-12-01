@@ -243,3 +243,33 @@ describe('the doctor report', () => {
     act(() => tree.unmount());
   });
 });
+
+// review of #132: a long paste, and what the patient is told before agreeing
+describe('long text and the consent words', () => {
+  const long = `${'word '.repeat(600)}${DANGER}`; // the danger phrase starts after 3000 characters
+
+  test('Keep refuses a long text, and the phrase near its end still holds its question', () => {
+    expect(long.length).toBeGreaterThan(2000);
+    expect(save(long)).toBe('too_long');
+    expect(held()).toContain('unable');
+  });
+
+  test('the check that Skip, Back and the background run finds it too', () => {
+    useDescription.getState().agree();
+    useDescription.getState().type(long);
+    screenDraft('intake-1', 'shoulder_right');
+    expect(held()).toContain('unable');
+  });
+
+  test('urgent help comes before agreeing, skipped words are said to be checked, and no "fingerprint" is shown', async () => {
+    let tree: ReturnType<typeof create>;
+    await act(async () => { tree = create(<DescriptionStep intakeId="intake-1" regionId="shoulder_right" onDone={() => undefined} />); });
+    const shown = JSON.stringify(tree!.toJSON());
+    expect(t('describe.consentUrgent')).toContain('1122');
+    expect(shown.indexOf(t('describe.consentUrgent'))).toBeGreaterThan(-1);
+    expect(shown.indexOf(t('describe.consentUrgent'))).toBeLessThan(shown.indexOf(t('describe.agree')));
+    expect(shown).toContain(t('describe.consentSkip'));
+    expect(shown).not.toMatch(/fingerprint/i);
+    await act(async () => { tree!.unmount(); });
+  });
+});

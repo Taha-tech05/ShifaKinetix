@@ -52,7 +52,7 @@ test('the matcher is told the region of the spot, by its registry key', async ()
     const f = jest.fn(async () => json(MATCH_RESPONSE));
     await proposeWriteIn(client(f), 'i', regionId, q('basics'), 'no', 'en', on);
     expect(JSON.parse((f.mock.calls[0] as unknown as [string, RequestInit])[1].body as string))
-      .toEqual({ intake_id: 'i', question_id: 'fever', text: 'no', lang: 'en', region: key });
+      .toEqual({ intake_id: 'i', question_id: 'fever', text: 'no', lang: 'en', region: key, report_unavailable: true });
   }
   REGIONS.knee.enabled = knee;
 });

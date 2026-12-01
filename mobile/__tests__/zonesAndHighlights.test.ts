@@ -27,7 +27,8 @@ describe.each(Object.keys(LISTS) as (keyof typeof LISTS)[])('%s pain zones', (re
   });
 
   it('"it spreads" is saved where the list has it, and is otherwise unknown', () => {
-    const id = `${region}.spreads`;
+    // the shoulder's ids have no prefix (shared/formats.md, ZD-5)
+    const id = region === 'shoulder' ? 'spreads' : `${region}.spreads`;
     expect(locationFields(region, { state: 'answered', zones: [], spreads: true }))
       .toEqual(listed.has(id) ? { painZones: [id], painZonesState: 'answered' } : { painZones: [], painZonesState: 'unknown' });
   });
