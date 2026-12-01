@@ -4,6 +4,10 @@
 import type { TKey } from './index';
 
 export const AWAITING_NATIVE_REVIEW: TKey[] = [
+  // My Care retry and the moving picture's name (machine-written ur and roman)
+  'care.listRetry',
+  'movement.pictureMoving',
+  'movement.pictureStill',
   // typed description (machine-written ur and roman, awaiting native review)
   'describe.title',
   'describe.draft',

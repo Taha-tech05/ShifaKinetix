@@ -70,6 +70,31 @@ test('with an assessment just sent, a failed list still shows it and says older 
   expect(dump()).toContain('earlier assessments could not be loaded');
 });
 
+test('a failed list can be tried again, with nothing else on the screen and also beside the assessment just sent', async () => {
+  for (const recentId of [null, 'new-quiet']) {
+    const good = list;
+    list = () => json({}, 503);
+    await render({ recentId });
+    list = good;
+    await act(async () => { button('Try again').props.onPress(); });
+    await flush();
+    await flush();
+    expect(button('Neck · 2026-11-20')).toBeDefined();
+    expect(button('Try again')).toBeUndefined();
+    act(() => tree.unmount());
+  }
+  await render();
+});
+
+test('two assessments of one area on one day show their times, and the end of the id if the minute is shared too', async () => {
+  const at = (id: string, time: string) => ({ ...item(id, 'open'), createdAt: `2026-11-29T${time}+00:00` });
+  list = () => json({ intakes: [at('aa-1111', '15:30:00'), at('bb-2222', '10:00:05'), at('cc-3333', '10:00:40')], total: 3 });
+  await render();
+  expect(button('Knee · 2026-11-29 · 15:30 UTC')).toBeDefined();
+  expect(button('Knee · 2026-11-29 · 10:00 UTC · …2222')).toBeDefined();
+  expect(button('Knee · 2026-11-29 · 10:00 UTC · …3333')).toBeDefined();
+});
+
 test('an account with no assessments says so', async () => {
   list = () => json({ intakes: [], total: 0 });
   await render();

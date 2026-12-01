@@ -303,6 +303,8 @@ export const roman: Translations = {
     resetView: 'View reset karein',
     viewHint: 'Ghumane ke liye drag karein, bara karne ke liye pinch karein',
     layerLabel: 'Tah',
+    pictureMoving: 'Is harkat ki chalti tasveer. Kya karna hai yeh likhi hui hidayaat mein hai.',
+    pictureStill: 'Is harkat ke aakhri maqam ki saakin tasveer. Kya karna hai yeh likhi hui hidayaat mein hai.',
   },
   result: {
     title: 'Woh sakhtein jo shamil ho sakti hain',
@@ -559,6 +561,7 @@ export const roman: Translations = {
     threadDoctorReplied: 'Aap ke doctor ne jawab diya hai.',
     listLoading: 'Aap ke jaaize load ho rahe hain...',
     listFailed: 'Aap ke pehle ke jaaize load nahi ho sake. Sirf yahan dikhaya gaya dastiyab hai.',
+    listRetry: 'Dobara koshish karein',
     listChoose: 'Jaaiza chunein',
     listReplied: 'Doctor ne jawab diya',
     area: {

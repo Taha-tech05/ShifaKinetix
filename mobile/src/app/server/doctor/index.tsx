@@ -59,7 +59,7 @@ export default function DoctorCases() {
       ) : null}
       {rows?.length === 0 ? <AppText>The server has no assessments yet. For the demo cases, run python -m app.seed_cases.</AppText> : null}
       {state.cases && state.cases.total > state.cases.rows.length ? (
-        <Problem text={`Showing the newest ${state.cases.rows.length} of ${state.cases.total} assessments. Older ones, urgent ones included, are not in this list.`} />
+        <Problem text={`Showing ${state.cases.rows.length} of ${state.cases.total} assessments. Some are not in this list, and urgent ones may be among them. Do not treat it as complete. Refresh reads the list again.`} />
       ) : null}
       {rows?.map((c) => {
         const chip = chips(colors)[c.verdict ?? 'NONE'];
