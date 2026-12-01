@@ -2,8 +2,8 @@
 
 Draft, awaiting clinician review. Demo only, not for real patients.
 
-**State: the provisional decision in section 4 is approved by Zaid (2026-11-30). Its six conditions are NOT met yet. No code, rule or question is changed.**
-Read from #124 (open, commit `d129ad7`). Nothing here was run or tried on a phone.
+**State: the provisional decision in section 4 is approved by Zaid (2026-11-30). Not all six conditions are met, so the demo keeps the trace off. This note changes no code, rule or question.**
+**Update 2026-12-01** (as recorded in `pending.md`; #124 is merged with its fix `c4359ff`): conditions 1 to 3 are done; 4 is shown by the code but **not checked offline on a phone**; for 5 no such string was added (SD-8 is not built); 6, the phone check, is **not done**. Sections 1 to 3 below were first read from #124 before that fix (commit `d129ad7`). Nothing was tried on a phone.
 
 ## 1. The gap
 
