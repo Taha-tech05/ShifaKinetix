@@ -1,0 +1,15 @@
+# Answer the current chat question: pick the first chip that matches, then press Send, then wait for the next question.
+# Used with `env: ANSWER` (the chip text).
+appId: host.exp.exponent
+---
+- tapOn: ${ANSWER}
+- tapOn:
+    text: "Send"
+    optional: true
+- tapOn:
+    id: "Send"
+    optional: true
+- extendedWaitUntil:
+    visible: "Write in your own words…|Choose an answer above…"
+    timeout: 8000
+    optional: true

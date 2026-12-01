@@ -1,0 +1,44 @@
+appId: host.exp.exponent
+---
+- tapOn:
+    text: "Next"
+    optional: true
+- extendedWaitUntil:
+    visible: "Yes, this is right|Today"
+    timeout: 20000
+- takeScreenshot: 02-confirm
+- tapOn:
+    text: "Yes, this is right"
+    optional: true
+# basics (4)
+- extendedWaitUntil:
+    visible: "Today"
+    timeout: 15000
+- runFlow: {file: common-chat.yaml, env: {ANSWER: "Today"}}
+- extendedWaitUntil:
+    visible: "After an injury"
+    timeout: 15000
+- runFlow: {file: common-chat.yaml, env: {ANSWER: "After an injury"}}
+- extendedWaitUntil:
+    visible: "3"
+    timeout: 15000
+- runFlow: {file: common-chat.yaml, env: {ANSWER: "3"}}
+- extendedWaitUntil:
+    visible: "Constant"
+    timeout: 15000
+- runFlow: {file: common-chat.yaml, env: {ANSWER: "Constant"}}
+- tapOn: "Next"
+- takeScreenshot: 03-safety-entry
+- tapOn: "Start new safety check"
+# 8 safety questions: every option row must be visible (that was the reported bug), answer No each time
+- repeat:
+    times: 8
+    commands:
+      - extendedWaitUntil:
+          visible: "No"
+          timeout: 15000
+      - assertVisible: "Yes"
+      - assertVisible: "Not sure"
+      - assertNotVisible: "Skip"
+      - runFlow: {file: common-chat.yaml, env: {ANSWER: "No"}}
+- takeScreenshot: 04-after-safety
