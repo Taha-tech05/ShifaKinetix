@@ -16,7 +16,7 @@ import type { Side } from './rig';
 export interface PainZoneAnswer {
   /** "unknown" = Not sure / "I can't point to it". The zones are then empty because there is no answer, never because the patient said "nowhere". */
   state: 'answered' | 'unknown';
-  /** Zone ids only (never muscle names). May include "<region>.elsewhere". */
+  /** Zone ids only (never muscle names). May include the region's "elsewhere" id (elsewhereId). */
   zones: string[];
   /** The patient said the pain spreads or travels. */
   spreads?: boolean;
@@ -47,13 +47,24 @@ const ZONE_LISTS: Partial<Record<RegionKey, { maxZones: number; zones: { id: str
 };
 
 /**
+ * The ids for "it spreads or travels" and "somewhere else". They carry the region's name ("knee.spreads"), except where the region's
+ * own list uses ids without one (the shoulder): then they have none either ("spreads"). Agreed by the three owners on 2026-11-30;
+ * the ids reach the shared list and shared/formats.md with Zaid's pull request. Until the list holds an id, locationFields leaves
+ * it out, as the server would.
+ */
+const sharedZoneId = (region: string, name: 'spreads' | 'elsewhere'): string => {
+  const list = ZONE_LISTS[region as RegionKey];
+  return list && list.zones.every((z) => !z.id.includes('.')) ? name : `${region}.${name}`;
+};
+
+/**
  * What is saved on the movement result. The server keeps a location only when EVERY id is on the region's closed list, so ids that are not
  * on it are left out here. Nothing left (or Not sure) is "unknown" with no zones: never an answered "nowhere".
  */
 export function locationFields(region: string, answer: PainZoneAnswer): { painZones: string[]; painZonesState: 'answered' | 'unknown' } {
   const list = ZONE_LISTS[region as RegionKey];
   const allowed = new Set(list?.zones.map((z) => z.id));
-  const ids = answer.state === 'answered' ? [...answer.zones, ...(answer.spreads ? [`${region}.spreads`] : [])] : [];
+  const ids = answer.state === 'answered' ? [...answer.zones, ...(answer.spreads ? [sharedZoneId(region, 'spreads')] : [])] : [];
   const zones = [...new Set(ids)].filter((id) => allowed.has(id)).slice(0, list?.maxZones ?? 0);
   return zones.length > 0 ? { painZones: zones, painZonesState: 'answered' } : { painZones: [], painZonesState: 'unknown' };
 }
@@ -70,7 +81,7 @@ export function clearPainZones(): void {
 // ---- pointing on the body ----
 
 /** The zone id for a tap outside the region (another shoulder, the neck, the arm, ...). One id per region, for every movement of it. */
-export const elsewhereId = (region: string): string => `${region}.elsewhere`;
+export const elsewhereId = (region: string): string => sharedZoneId(region, 'elsewhere');
 
 /** Up to this many points can be given. */
 export const MAX_POINTS = 3;
@@ -78,7 +89,7 @@ export const MAX_POINTS = 3;
 /**
  * Which zone a tap on the body means for this movement, or null when nothing was touched (a miss on the background: nothing is recorded).
  * Uses the existing picker's result: a tap on the moved shoulder resolves to the zone whose subRegions hold the tapped sub-region; anything
- * else (the other shoulder, a zone without a match, another body area) is "<region>.elsewhere".
+ * else (the other side, a zone without a match, another body area) is the region's "elsewhere" id.
  */
 export function zoneForPick(m: Pick<Movement, 'region' | 'pain_zones'>, side: Side, r: PickResult): string | null {
   if (r.type === 'none') return null;
