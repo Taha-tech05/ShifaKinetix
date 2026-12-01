@@ -9,6 +9,7 @@ import { IconTile } from '../components/IconTile';
 import { Screen } from '../components/Screen';
 import { useServer } from '../server/connection';
 import { homeRouteFor } from '../server/roleRoutes';
+import { useStartChoice } from '../server/startChoice';
 import { useSettings, useT } from '../store/settings';
 import { useTheme } from '../ui/ThemeProvider';
 import type { Palette } from '../ui/theme';
@@ -19,7 +20,8 @@ export default function Login() {
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
   const signIn = useSettings((s) => s.signIn);
-  const { status, error, errorKey, baseUrl, login, setBaseUrl } = useServer();
+  const { status, error, errorKey, baseUrl, login, setBaseUrl, signInDemo } = useServer();
+  const choose = useStartChoice((s) => s.choose);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showServer, setShowServer] = useState(false);
@@ -28,7 +30,16 @@ export default function Login() {
   const submit = async () => {
     await login(baseUrl, email, password);
     const { identity } = useServer.getState();
-    if (identity) router.replace(homeRouteFor(identity.role));
+    if (identity) { choose(); router.replace(homeRouteFor(identity.role)); }
+  };
+  // the demo accounts of a development server (it refuses them unless it was started for development); the SERVER sets the role
+  const demo = async (role: 'doctor' | 'patient') => {
+    await signInDemo(role);
+    const { identity } = useServer.getState();
+    if (!identity) return;
+    signIn();
+    choose();
+    router.replace(homeRouteFor(identity.role));
   };
 
   return (
@@ -37,7 +48,7 @@ export default function Login() {
       footer={
         <>
           <Button label={busy ? t('login.signingIn') : t('login.signIn')} disabled={busy} onPress={submit} />
-          <Button variant="outline" label={t('login.offline')} disabled={busy} onPress={() => { signIn(); router.replace('/'); }} />
+          <Button variant="outline" label={t('login.offline')} disabled={busy} onPress={() => { signIn(); choose(); router.replace('/'); }} />
         </>
       }
     >
@@ -83,6 +94,10 @@ export default function Login() {
         {error ? (
           <AppText variant="body" color={colors.text} accessibilityRole="alert" accessibilityLiveRegion="polite">{errorKey ? t(errorKey.key, { status: errorKey.status ?? '' }) : error}</AppText>
         ) : null}
+      </Card>
+      <Card style={styles.form}>
+        <Button variant="outline" icon="medkit-outline" label={t('serverUi.signInDoctor')} disabled={busy} onPress={() => { void demo('doctor'); }} />
+        <Button variant="outline" icon="person-outline" label={t('serverUi.signInPatient')} disabled={busy} onPress={() => { void demo('patient'); }} />
       </Card>
       {showServer ? (
         <Card style={styles.form}>
