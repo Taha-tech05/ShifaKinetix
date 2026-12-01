@@ -830,3 +830,36 @@ patient and sends no name, contact or anything else about an account.
 - `SHIFA_UNAVAILABLE_DOCTORS=B` says who cannot be chosen. A letter that is not listed makes **every** doctor unavailable.
 - `available` is a demo setting. It does not mean a doctor is online or will reply.
 - **The phone must accept `available` before this is merged**: ZD-R8 says the phone takes the field before the server sends it.
+
+### Early upload (SD-6)
+
+Draft, awaiting clinician review. Demo only. The design is `docs/pending.md` section 7b. **No phone code calls these routes yet.**
+
+**Opt-in.** Only an assessment the phone starts here is `in_progress`. Every other one is `not_recorded` and behaves as before,
+which covers a phone that uploads at the end and everything uploaded earlier. **`not_recorded` never means finished.** Marking
+older assessments this way was not decided by the team (DEC-3); this change proposes it.
+
+| Route | Who | What |
+|---|---|---|
+| `POST /intakes/{id}/start` `{region, contentVersion}` | the patient | Creates the record before the first answer. `region` is required. Safe to repeat, also after finalizing. `422 START_MALFORMED`, `422 REGION_UNSUPPORTED`, `409 CONTENT_VERSION_MISMATCH`, `409 REGION_MISMATCH`, `409 ALREADY_UPLOADED`, `403 NOT_YOUR_INTAKE` |
+| `POST /intakes/{id}/finalize` `{answers: [{questionId, value, state}], contextKey}` | the patient, own assessment | `answers` is the phone's current answer to each question; `contextKey` is the `idempotencyKey` of its last context snapshot, or `null`. Accepted only if the server holds exactly the same (`409 UPLOAD_INCOMPLETE`, which names nothing). Replies `{intakeId, completion, startedAt, completedAt, gate: {verdict, level}}`. Safe to repeat. `409 NOT_STARTED`, `422 FINALIZE_MALFORMED`. Never send typed words here |
+| `GET /intakes/{id}/completion` | the owner, or a doctor who may open it | `{intakeId, completion, startedAt, completedAt}`; `completion` is `in_progress`, `complete` or `not_recorded` |
+
+While an assessment is `in_progress`:
+- **it can only escalate, never clear.** A red flag is returned and escalated at once. A `SAFE` result is held at `CLARIFY` with
+  the rule `H_UNFINISHED`, on every route, and the audit log records the held result. The gate output format is unchanged;
+- the patient report says `INCOMPLETE`, and the doctor report is blocked;
+- it cannot be sent or assigned to a doctor (`409 NOT_FINISHED`), unless it has already escalated;
+- the chat runs **no agent and no model**: the phrase check, the gate and escalation work, a phrase hit still opens its
+  question, and otherwise the reply is the fixed "Please finish the safety questions before continuing."
+
+`complete` means the phone said that was everything and the server held the same. It does not mean safe: read the gate. Later
+answers are judged as usual.
+
+**Not built:**
+- Nothing expires an unfinished assessment (doctor list D11). It stays, unfinished and never safe.
+- The chat and matcher routes still create a missing intake as a shoulder one when no `region` is sent (section 7b asks to stop
+  this). Changing it would break a phone that omits `region` for the shoulder. A phone using early upload calls `start` first.
+- **Whether the patient is told that unfinished answers are uploaded is not decided** (DEC-3). It is phone wording: **the phone
+  must not call `start` until that is settled.**
+- Migration `0009` adds `intake_progress`. Dropping it would let an unfinished assessment be judged safe.

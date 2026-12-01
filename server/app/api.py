@@ -29,6 +29,7 @@ from app import (
     doctors,
     evidence,
     matcher_api,
+    progress,
     question_muscles,
     store,
     threads,
@@ -394,6 +395,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     chat_api.add_routes(app, engine, patient=patient, doctor=doctor, current_user=current_user,
                         readable_intake=readable_intake, error=error)
     matcher_api.add_routes(app, engine, patient=patient, error=error)
+    progress.add_routes(app, engine, patient=patient, current_user=current_user, readable_intake=readable_intake,
+                        error=error)
     doctors.add_routes(app, engine, current_user=current_user, error=error)
     assignment.add_routes(app, engine, patient=patient, doctor=doctor, current_user=current_user,
                           readable_intake=readable_intake, error=error)

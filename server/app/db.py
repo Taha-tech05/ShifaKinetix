@@ -166,6 +166,15 @@ case_assignments = Table(
     Column("opened_reason", String(30), nullable=True),
 )
 
+# Only an assessment the phone STARTED for early upload has a row (progress.py, SD-6). No row means "not recorded": neither
+# unfinished nor finished. `completed_at` is empty until the phone finalizes.
+intake_progress = Table(
+    "intake_progress", metadata,
+    Column("intake_id", String(200), ForeignKey("intakes.id"), primary_key=True),
+    Column("started_at", DateTime(timezone=True), nullable=False),
+    Column("completed_at", DateTime(timezone=True), nullable=True),
+)
+
 # Each time a case got a danger sign, with the rules that had fired: how a NEW one is told from a recheck of old data.
 case_flags = Table(
     "case_flags", metadata,
