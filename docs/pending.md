@@ -115,11 +115,20 @@ was passed on in a message. **Saud's agreement is not recorded.**
   reply; its Urdu and Roman Urdu are machine-written. The server's `lastGateVerdict` is not shown.
   **Checked against #139's code and documentation by reading, not against a running server.** #139 is still a draft.
 
-**Merges (2026-12-01, on Taha's instruction):** #140, #129 and #130 are merged into `develop`. All five CI checks had passed
-on each (CI is running again), and the `develop` runs after the three merges passed. **No review by another member is recorded on
-GitHub for them:** they go in the TEAM-3 backlog. #131 and #132 were merged later the same day (no GitHub review checked
-here); #133 and #135 to #139 were open when this was written.
-Saud has said #129 needs two fixes. They were not identified before it was merged: **ask Saud what they are.**
+**Merges (2026-12-01, on Taha's instruction):** #129 to #133, #135 to #138 and #140 are merged into `develop`. **No GitHub
+review by another member is recorded for #130 or #131; #132 has Zaid's comment (below); the others were not checked for
+reviews.** They go in the TEAM-3 backlog. Saud has said #129 needs two fixes. They were not identified before it was merged:
+**ask Saud what they are.**
+
+**Fixed after merging, in #141:**
+- **Zaid's review comment on #132** asked for this before merging; #132 was already merged. The phone checked only the first 2000
+  characters of a description but counted all of it as checked. It now checks the whole text, with tests. Also: urgent-help
+  advice comes first on the consent step, it says words are checked even on Skip or Back, "fingerprint" is replaced, and the
+  consent version is `description-on-phone-2`. New Urdu and Roman Urdu are machine-written.
+- A test of #136 failed on `develop` once #131 and #136 were both merged (it expected `shoulder.spreads`).
+- The phone refused the care levels `SOON` and `ROUTINE` in SD-3's send reply, so every safe send would have failed. Found by
+  running the phone's parsers on replies from #139's server code (a local test server), then fixed.
+- `CLAUDE.md` section 1 has Taha's two rules of 2026-12-01 (decisions; no doctor agreement).
 
 ### 0.00 Decisions, merges and plan of 2026-11-30 (R1 to R8). Read this first
 

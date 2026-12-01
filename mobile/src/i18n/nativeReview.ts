@@ -438,4 +438,7 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'sentCases.already',
   'sentCases.escalatedNow',
   'sentCases.replyFailed',
+  // consent wording changed after the review of #132 (machine-written ur and roman)
+  'describe.consentUrgent',
+  'describe.consentSkip',
 ];
