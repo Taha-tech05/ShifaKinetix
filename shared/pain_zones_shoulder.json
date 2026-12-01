@@ -11,6 +11,8 @@
     { "id": "back_shoulder", "label": "back of the shoulder" },
     { "id": "shoulder_blade", "label": "shoulder blade" },
     { "id": "upper_arm", "label": "upper arm" },
-    { "id": "neck_side", "label": "side of the neck" }
+    { "id": "neck_side", "label": "side of the neck" },
+    { "id": "spreads", "label": "it spreads or travels" },
+    { "id": "elsewhere", "label": "somewhere else" }
   ]
 }

@@ -155,11 +155,13 @@
      "anterior_meniscotibial_ligament_lateral_meniscus_right",
      "anterior_meniscotibial_ligament_medial_meniscus_right",
      "articular_capsule_of_knee_joint_right",
+     "femur_right",
      "infrapatellar_fat_pad_right",
      "meniscopatellar_ligament_right",
      "patella_right",
      "posterior_cruciate_ligament_right",
      "rectus_femoris_muscle_right",
+     "tibia_right",
      "transverse_ligament_of_knee_right",
      "vastus_lateralis_muscle_right",
      "vastus_medialis_muscle_right"
@@ -167,6 +169,7 @@
     "knee_back": [
      "anterior_cruciate_ligament_right",
      "articular_capsule_of_knee_joint_right",
+     "femur_right",
      "lateral_head_of_gastrocnemius_right",
      "medial_head_of_gastrocnemius_right",
      "oblique_popliteal_ligament_right",
@@ -180,6 +183,7 @@
      "anterior_meniscotibial_ligament_medial_meniscus_right",
      "articular_capsule_of_knee_joint_right",
      "deep_part_of_tibial_collateral_ligament_right",
+     "femur_right",
      "gracilis_muscle_right",
      "medial_meniscus_right",
      "medial_patellar_retinaculum_right",
@@ -193,6 +197,7 @@
     "knee_outer": [
      "anterior_meniscotibial_ligament_lateral_meniscus_right",
      "articular_capsule_of_knee_joint_right",
+     "femur_right",
      "fibula_right",
      "fibular_collateral_ligament_right",
      "lateral_meniscus_right",
@@ -257,11 +262,13 @@
      "anterior_meniscotibial_ligament_lateral_meniscus_left",
      "anterior_meniscotibial_ligament_medial_meniscus_left",
      "articular_capsule_of_knee_joint_left",
+     "femur_left",
      "infrapatellar_fat_pad_left",
      "meniscopatellar_ligament_left",
      "patella_left",
      "posterior_cruciate_ligament_left",
      "rectus_femoris_muscle_left",
+     "tibia_left",
      "transverse_ligament_of_knee_left",
      "vastus_lateralis_muscle_left",
      "vastus_medialis_muscle_left"
@@ -269,6 +276,7 @@
     "knee_back": [
      "anterior_cruciate_ligament_left",
      "articular_capsule_of_knee_joint_left",
+     "femur_left",
      "lateral_head_of_gastrocnemius_left",
      "medial_head_of_gastrocnemius_left",
      "oblique_popliteal_ligament_left",
@@ -282,6 +290,7 @@
      "anterior_meniscotibial_ligament_medial_meniscus_left",
      "articular_capsule_of_knee_joint_left",
      "deep_part_of_tibial_collateral_ligament_left",
+     "femur_left",
      "gracilis_muscle_left",
      "medial_meniscus_left",
      "medial_patellar_retinaculum_left",
@@ -295,6 +304,7 @@
     "knee_outer": [
      "anterior_meniscotibial_ligament_lateral_meniscus_left",
      "articular_capsule_of_knee_joint_left",
+     "femur_left",
      "fibula_left",
      "fibular_collateral_ligament_left",
      "lateral_meniscus_left",
@@ -620,7 +630,11 @@
     "front_thigh",
     "back_thigh",
     "inner_thigh",
-    "outer_thigh"
+    "outer_thigh",
+    "knee_front",
+    "knee_back",
+    "knee_inner",
+    "knee_outer"
    ],
    "rules": [
     "femur"
@@ -641,7 +655,11 @@
     "front_thigh",
     "back_thigh",
     "inner_thigh",
-    "outer_thigh"
+    "outer_thigh",
+    "knee_front",
+    "knee_back",
+    "knee_inner",
+    "knee_outer"
    ],
    "rules": [
     "femur"
@@ -1616,6 +1634,7 @@
    "kind": "bone",
    "subRegions": [
     "calf",
+    "knee_front",
     "knee_inner",
     "knee_outer"
    ],
@@ -1636,6 +1655,7 @@
    "kind": "bone",
    "subRegions": [
     "calf",
+    "knee_front",
     "knee_inner",
     "knee_outer"
    ],

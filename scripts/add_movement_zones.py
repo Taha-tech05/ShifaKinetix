@@ -88,7 +88,7 @@ MUSCLE_ZONES = {
         "tibialis_anterior": ["shin_front", "ankle_front", "inner_ankle"], "extensor_digitorum_longus": ["shin_front", "top_of_foot"],
         "extensor_hallucis_longus": ["shin_front", "top_of_foot"], "tibialis_posterior": ["inner_ankle", "inner_lower_leg"],
         "flexor_digitorum_longus": ["inner_ankle", "inner_lower_leg", "sole_of_foot", "toes_underside"],
-        "flexor_hallucis_longus": ["toes_underside", "inner_lower_leg", "arch_of_foot"],
+        "flexor_hallucis_longus": ["toes_underside", "inner_lower_leg", "arch_of_foot", "sole_of_foot", "inner_ankle"],
         "fibularis_longus": ["outer_ankle", "outer_lower_leg", "outer_foot"], "fibularis_brevis": ["outer_ankle", "outer_lower_leg", "outer_foot"],
         "gastrocnemius": ["calf_back", "achilles"], "soleus": ["calf_back", "achilles"],
     },
@@ -141,6 +141,10 @@ SLR = {"painZones": [("low_back", "Low back"), ("back_thigh", "Back of the thigh
                                  "clinician decision; until then the app should not offer it."}}
 
 
+# "It spreads or travels" is offered after a spot the patient points at; no ankle movement's list holds it (ZD-5).
+POINTING_CHIPS = {"ankle": [("spreads", "It spreads or travels up or down the leg")]}
+
+
 def tri(en, ur, roman):
     return {"en": en, "ur": ur, "roman": roman}
 
@@ -183,6 +187,19 @@ def closed_list(region, doc):
         for z in t.get("painZones", []):
             out.setdefault(z["id"], z)
     return [{k: z[k] for k in ("id", "label", "labels", "review", "source", "subRegions") if k in z} for z in out.values()]
+
+
+def with_pointing_chips(region, zones):
+    """Adds the ids the phone can save when the patient points on the body but that no movement's own list offers.
+
+    The movement lists are unchanged (4 to 6 choices). Each goes in front of "elsewhere".
+    """
+    for local, label in POINTING_CHIPS.get(region, []):
+        zone_id = f"{region}.{local}"
+        if zone_id not in {z["id"] for z in zones}:
+            at = next((i for i, z in enumerate(zones) if z["id"] == f"{region}.elsewhere"), len(zones))
+            zones.insert(at, zone_entry(zone_id, label))
+    return zones
 
 
 def add_movement_text(doc):
@@ -237,7 +254,7 @@ def apply(region):
                                 "'spreads' says the pain travels; it is never an expected zone. selfPerform: proposed safety class and note. All draft, awaiting clinician review.")
     path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    zones = closed_list(region, doc)
+    zones = with_pointing_chips(region, closed_list(region, doc))
     ids = {z["id"] for z in zones}
     assert len(ids) == len(zones)
     (SHARED / f"pain_zones_{region}.json").write_text(json.dumps({

@@ -49,6 +49,17 @@
       ]
     },
     {
+      "id": "ankle.spreads",
+      "label": "It spreads or travels up or down the leg",
+      "labels": {
+        "en": "It spreads or travels up or down the leg",
+        "ur": "درد ٹانگ میں اوپر یا نیچے کی طرف پھیلتا ہے",
+        "roman": "Dard tang mein oopar ya neeche ki taraf phailta hai"
+      },
+      "review": "draft, awaiting clinician review",
+      "source": "unsourced, doctor to confirm"
+    },
+    {
       "id": "ankle.elsewhere",
       "label": "Somewhere else",
       "labels": {

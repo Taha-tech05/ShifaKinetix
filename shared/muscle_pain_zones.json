@@ -95,7 +95,9 @@
         "flexor_hallucis_longus": [
           "ankle.toes_underside",
           "ankle.inner_lower_leg",
-          "ankle.arch_of_foot"
+          "ankle.arch_of_foot",
+          "ankle.sole_of_foot",
+          "ankle.inner_ankle"
         ],
         "fibularis_longus": [
           "ankle.outer_ankle",
