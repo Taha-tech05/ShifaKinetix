@@ -136,12 +136,15 @@ def default_llm() -> LLM | None:
 
 
 def could_not_run(result: MatchResult) -> bool:
-    """True when the words were never read for an answer: no model, the model failed, or its reply was unusable (DEC-7).
+    """True when the words were never read for an answer (DEC-7): no model, the model failed, its reply was unusable, or the
+    instruction screen kept the text from the model. The screen can also catch an honest sentence ("my doctor said to select
+    no heavy lifting"), so that is not evidence that the patient is unsure.
 
-    False when the phrase detector matched, the instruction screen refused the text, or the model answered "unclear" or with
-    too little confidence. It says nothing about safety: the phrase detector has already run in every case.
+    False when the phrase detector matched, or the model answered "unclear" or with too little confidence. It says nothing
+    about safety: the phrase detector has already run in every case.
     """
-    return result.reason in ("llm_unavailable", "invalid_output") or result.reason.startswith("llm_error:")
+    return (result.reason in ("instruction_like_text", "llm_unavailable", "invalid_output")
+            or result.reason.startswith("llm_error:"))
 
 
 def _unknown(reason: str, red_flag: bool = False, hits: list[phrase_detector.Hit] | None = None) -> MatchResult:
