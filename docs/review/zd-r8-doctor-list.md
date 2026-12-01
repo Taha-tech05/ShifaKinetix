@@ -2,7 +2,7 @@
 
 Draft, awaiting clinician review. Demo only, not for real patients.
 
-**State: the first fields and English wording were approved by Zaid (2026-11-30). On 2026-12-01 Zaid also approved the access rules of section 3 and the new `access` wording for after SD-4. The two availability strings are NOT yet approved. Saud has not agreed. No app string, format or server route is changed by this file.**
+**State: the first fields and English wording were approved by Zaid (2026-11-30). On 2026-12-01 Zaid also approved the access rules of section 3 and the new `access` wording for after SD-4. The two availability strings are approved too. Saud has not agreed. No app string, format or server route is changed by this file.**
 Read from `develop`: `mobile/src/handoff/` (T9, #120) and `i18n/` (`doctorList.*`). Urdu and Roman Urdu below are
 machine-written and not native-reviewed.
 
@@ -49,12 +49,12 @@ list does not say this today. Show it under `same`.
 | ur | جب آپ ڈاکٹر چن لیں تو خطرے کی علامت کے بغیر کیس صرف وہی ڈاکٹر دیکھ سکتا ہے۔ اگر اس میں خطرے کی علامت ہو اور وقت پر اسے دیکھنے کی تصدیق یا جواب نہ ملے، یا آپ کا ڈاکٹر دستیاب نہ رہے، تو دوسرے ڈاکٹر اسے دیکھ سکتے ہیں۔ جب تک کوئی ڈاکٹر مقرر نہ ہو، ڈاکٹر آپ کا جائزہ دیکھ سکتے ہیں۔ ڈیمو سرور چلانے والے لوگ بھی آپ کے جواب دیکھ سکتے ہیں۔ جواب کی ضمانت نہیں۔ ایمرجنسی میں انتظار نہ کریں: ریسکیو 1122 پر کال کریں۔ |
 | roman | Jab aap doctor chun lein to khatre ki alamat ke baghair case sirf wohi doctor dekh sakta hai. Agar is mein khatre ki alamat ho aur waqt par ise dekhne ki tasdeeq ya jawab na mile, ya aap ka doctor dastiyab na rahe, to doosre doctor ise dekh sakte hain. Jab tak koi doctor muqarrar na ho, doctor aap ka jaiza dekh sakte hain. Demo server chalane wale log bhi aap ke jawab dekh sakte hain. Jawab ki zamanat nahin. Emergency mein intezar na karein: Rescue 1122 par call karein. |
 
-### New: availability (NOT yet approved; only with the availability flag)
+### New: availability (approved 2026-12-01; only with the availability flag)
 
 | Key | en | ur | roman |
 |---|---|---|---|
 | `doctorList.unavailable` | Not available | دستیاب نہیں | Dastiyab nahin |
-| `doctorList.availability` | Availability is a demo setting. It does not mean a doctor is online or will reply. | دستیابی ڈیمو کی ایک ترتیب ہے۔ اس کا مطلب یہ نہیں کہ کوئی ڈاکٹر آن لائن ہے یا جواب دے گا۔ | Dastiyabi demo ki aik setting hai. Is ka matlab ye nahin ke koi doctor online hai ya jawab dega. |
+| `doctorList.availability` | "Available" means you can choose this doctor. It does not mean the doctor is online now or will reply. If you need urgent help, do not wait for a doctor here. See a doctor in person or call Rescue 1122. | "دستیاب" کا مطلب ہے کہ آپ اس ڈاکٹر کو چن سکتے ہیں۔ اس کا مطلب یہ نہیں کہ ڈاکٹر ابھی آن لائن ہے یا جواب دے گا۔ اگر آپ کو فوری مدد چاہیے تو یہاں ڈاکٹر کا انتظار نہ کریں۔ خود جا کر ڈاکٹر کو دکھائیں یا ریسکیو 1122 پر کال کریں۔ | "Dastiyab" ka matlab hai ke aap is doctor ko chun sakte hain. Is ka matlab ye nahin ke doctor abhi online hai ya jawab dega. Agar aap ko fori madad chahiye to yahan doctor ka intezar na karein. Khud ja kar doctor ko dikhayein ya Rescue 1122 par call karein. |
 
 An unavailable doctor cannot be chosen. "Any available doctor" stays.
 
@@ -94,7 +94,7 @@ An unavailable doctor cannot be chosen. "Any available doctor" stays.
 
 - [x] Zaid approves the first fields and English wording (2026-11-30)
 - [x] Zaid approves the section 3 rules and the `access` wording after SD-4 (2026-12-01)
-- [ ] Zaid approves the two availability strings
+- [x] Zaid approves the two availability strings (2026-12-01)
 - [ ] Saud agrees the fields and section 3, and names the availability field (SD-4, SD-5)
 - [ ] Native Urdu and Roman Urdu review (not done)
 - [ ] Clinician review (not done)
