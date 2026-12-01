@@ -10,6 +10,8 @@ export interface WriteInProposal {
   matchId: number; result: MatchResult; escalated: boolean;
   /** Fixed questions the server opened because of a danger phrase. The host asks them as normal questions; they are never answered here. */
   openedQuestionIds: string[];
+  /** The server could not read the words for an answer (DEC-7). */
+  couldNotRun: boolean;
 }
 
 /**
@@ -22,8 +24,8 @@ export async function proposeWriteIn(api: ApiClient | null, intakeId: string | n
   if (!api || !intakeId || !composerAllowed(question, regionId, flags)) return null;
   // composerAllowed has already refused anything that is not an enabled region, so this is a registry key
   const region = regionName(regionId) || undefined;
-  const p = await match(api, { intake_id: intakeId, question_id: question.id, text, lang, ...(region ? { region } : {}) });
-  return { matchId: p.matchId, escalated: p.escalated, openedQuestionIds: p.openedQuestionIds,
+  const p = await match(api, { intake_id: intakeId, question_id: question.id, text, lang, ...(region ? { region } : {}), report_unavailable: true });
+  return { matchId: p.matchId, escalated: p.escalated, openedQuestionIds: p.openedQuestionIds, couldNotRun: p.couldNotRun,
     result: { optionId: p.result === 'matched' ? p.optionId : null, confidence: p.confidence, needsConfirm: true, redFlagHit: p.redFlagHit } };
 }
 

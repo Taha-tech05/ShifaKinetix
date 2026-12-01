@@ -10,6 +10,8 @@ import { hasForbiddenField, int, isObj, onlyKeys, str } from './strict';
 export interface MatchProposal {
   matchId: number; optionId: string | null; confidence: number; needsConfirm: true; redFlagHit: boolean;
   result: 'matched' | 'unknown'; escalated: boolean; openedQuestionIds: string[]; message: string | null;
+  /** The words were never read for an answer (DEC-7): nothing may be saved, not even "unknown". */
+  couldNotRun: boolean;
 }
 export interface MatchConfirmation { status: string; optionId: string | null; gate: { verdict: 'RED_FLAG' | 'SAFE' | 'CLARIFY'; level: string | null }; escalated: boolean }
 
@@ -18,16 +20,18 @@ function invalid(): never { throw new CareError('The server answer was not in th
 export function parseMatch(v: unknown): MatchProposal {
   // `confidence` is the matcher's own number about the patient's words, not a ranking; the generic ranking check must not reject it.
   if (!isObj(v) || hasForbiddenField(v, 0, ['confidence'])
-    || !onlyKeys(v, ['match_id', 'option_id', 'confidence', 'needs_confirm', 'red_flag_hit', 'result', 'escalated'], ['opened_question_ids', 'message'])) invalid();
+    || !onlyKeys(v, ['match_id', 'option_id', 'confidence', 'needs_confirm', 'red_flag_hit', 'result', 'escalated'], ['opened_question_ids', 'message', 'could_not_run'])) invalid();
   const ids = v.opened_question_ids ?? [];
   if (!int(v.match_id) || !(v.option_id === null || str(v.option_id)) || typeof v.confidence !== 'number' || typeof v.needs_confirm !== 'boolean'
     || typeof v.red_flag_hit !== 'boolean' || !['matched', 'unknown'].includes(v.result as string) || typeof v.escalated !== 'boolean'
-    || !Array.isArray(ids) || !ids.every(str) || !(v.message === undefined || v.message === null || str(v.message))) invalid();
+    || !Array.isArray(ids) || !ids.every(str) || !(v.message === undefined || v.message === null || str(v.message))
+    || !(v.could_not_run === undefined || typeof v.could_not_run === 'boolean')) invalid();
   if (v.result === 'unknown' && v.option_id !== null) invalid();
   return { matchId: v.match_id, optionId: v.option_id as string | null, confidence: v.confidence,
     // Always a proposal: even needs_confirm=false is shown as "Did you mean...?" on the phone.
     needsConfirm: true, redFlagHit: v.red_flag_hit, result: v.result as MatchProposal['result'],
-    escalated: v.escalated, openedQuestionIds: ids as string[], message: (v.message as string | null | undefined) ?? null };
+    escalated: v.escalated, openedQuestionIds: ids as string[], message: (v.message as string | null | undefined) ?? null,
+    couldNotRun: v.could_not_run === true };
 }
 
 export function parseConfirmation(v: unknown): MatchConfirmation {
@@ -40,7 +44,8 @@ export function parseConfirmation(v: unknown): MatchConfirmation {
 }
 
 /** Ask the server which option the patient's words mean. Returns a proposal only; never an answer. The text is never logged. */
-export async function match(api: ApiClient, req: { intake_id: string; question_id: string; text: string; lang: ChatLang; region?: string }): Promise<MatchProposal> {
+export async function match(api: ApiClient,
+  req: { intake_id: string; question_id: string; text: string; lang: ChatLang; region?: string; report_unavailable?: boolean }): Promise<MatchProposal> {
   try { return parseMatch(await api.call('POST', '/answers/match', req)); } catch (e) { throw careError(e); }
 }
 
