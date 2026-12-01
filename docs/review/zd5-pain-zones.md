@@ -46,7 +46,7 @@ while DEC-1 is "no".
 - [x] Zaid approves the proposed answers to questions 1 to 4, 6 and 7 and the choices in section 1 (2026-11-30). For question 6 this accepts that it is unchecked, not that the boxes are right
 - [x] Saud agrees the ids: `ankle.spreads`, and `spreads` and `elsewhere` for the shoulder (Saud's message to Zaid, 2026-11-30; not recorded on GitHub)
 - [x] Taha agrees the shoulder ids and the `formats.md` note (frozen file) (Taha's message to Zaid, received 2026-12-01; not recorded on GitHub)
-- [ ] Question 5 reviewed
+- [x] Question 5 reviewed by Zaid from two short lists (2026-11-30 and 2026-12-01). A grouped review, not entry by entry
 
 ## Question 5: short list (Zaid's answers, 2026-11-30; the rest of question 5 is NOT reviewed)
 
@@ -76,3 +76,17 @@ These are demo choices by Person A, not an anatomy or clinical review. **Changes
 - No muscle lists any of them as a typical zone. `shared/formats.md` has a note for the shoulder exception: **frozen file, needs all three.**
 - **Left for later:** the ankle's list of choices shown without pointing still has no "spreads". Both calf raises already have 6.
 - Not run on a phone.
+
+## Question 5: second list (Zaid: "approve all", 2026-12-01)
+
+Bone and ligament placements of the knee, ankle and lower back, compared in groups by rule and zone. The suggestions were Claude's. **They are not source-checked and are not an anatomy or clinical review.**
+
+| # | Entry | Choice | Made |
+|---|---|---|---|
+| 1 | Foot: capsules of the distal and proximal interphalangeal joints, collateral interphalangeal ligaments (they matched the foot-muscle name rule) | Add `toes_underside` | yes |
+| 2 | Lower back: iliolumbar ligament | Add `low_back_side` | yes |
+| 3 | Lower back map: hip bone | Add `groin_front_hip` | yes |
+| 4 | Ankle: anterior talofibular and anterior tibiofibular ligaments | Add `ankle_front` | yes |
+| 5 | The other grouped bone and ligament placements | Keep for the demo | no change |
+
+Rebuilt with `mobile/scripts/build-region-maps.mjs`: seven entries gained one zone each, none lost one, and the knee map did not change. Not looked at on the 3D body or a phone. **The status line at the top predates this: question 5 is now reviewed as above; the phone check is still not done.**
