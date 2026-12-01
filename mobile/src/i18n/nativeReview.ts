@@ -27,6 +27,7 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   // Connect to a doctor (machine-written ur and roman, awaiting native review)
   'doctorList.title',
   'doctorList.same',
+  'doctorList.access',
   'doctorList.any',
   'doctorList.anySub',
   'doctorList.name',

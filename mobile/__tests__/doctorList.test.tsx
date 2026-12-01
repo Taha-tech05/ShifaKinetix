@@ -42,8 +42,22 @@ test('the built-in list is fake doctors only, "any available doctor" first and p
   await press(t('doctorList.confirm'));
   expect(sent).toHaveBeenCalledWith('intake-1', null);
   expect(dump()).toContain(t('doctorList.notSent'));
-  expect(dump()).not.toContain('Sent:');
+  expect(dump()).not.toContain('was sent');
   sent.mockRestore();
+});
+
+// English approved by Zaid, docs/review/zd-r8-doctor-list.md
+test('before anything is chosen, the patient is told that choosing does not limit who can see the answers', async () => {
+  await render(<DoctorList intakeId="intake-1" />);
+  const access = 'Choosing a doctor does not limit who can see your answers. Every doctor account on this demo server can open answers that have reached the server.';
+  expect(t('doctorList.access')).toBe(access);
+  expect(dump()).toContain(access);
+  expect(dump().indexOf(access)).toBeLessThan(dump().indexOf(t('doctorList.confirm')));
+});
+
+test('the sent and failed words promise no reply and say what to do', () => {
+  expect(t('doctorList.sent', { name: 'X' })).toBe('Your choice was sent: X. A reply may be late or may not come. Do not wait if you need help now. In an emergency call Rescue 1122.');
+  expect(t('doctorList.failed')).toBe('The list of doctors could not be loaded. If you are worried, see a doctor. In an emergency call Rescue 1122.');
 });
 
 test('the list is shown in the order given, whatever the assessment is about: nothing is matched, sorted or filtered', async () => {
