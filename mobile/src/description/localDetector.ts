@@ -19,7 +19,6 @@ const ENTRIES = (phrasesFile as unknown as { entries: Entry[] }).entries;
 const homeOf = (e: Entry) => e.region ?? LEGACY_FLOW_REGION;
 /** Questions that mean the same in every bank, so their phrases also serve other regions that ask them as a hard stop. */
 const UNIVERSAL = new Set(['chest', 'breathing']);
-const MAX_TEXT = 2000;
 
 const ARABIC_TO_URDU: Record<number, number> = { 0x064a: 0x06cc, 0x0649: 0x06cc, 0x0643: 0x06a9, 0x06c0: 0x06c1, 0x0629: 0x06c1 };
 /** Diacritics, tatweel, zero-width characters and direction marks, as code point ranges. */
@@ -87,7 +86,9 @@ export function canCheckTyped(region: string | null | undefined): boolean {
 /** The danger answers the text states, one for each question (the first phrase that matched). Null: it could NOT be checked. */
 export function detect(text: string, region: string | null | undefined): PhraseHit[] | null {
   if (!canCheckTyped(region)) return null;
-  const spaced = ` ${normalize(text.slice(0, MAX_TEXT))} `;
+  // the WHOLE text: words cut off here would be reported as checked and a danger phrase in them would be missed. (The server
+  // reads at most 2000 characters, and its routes refuse longer words; the description box on the phone has no limit.)
+  const spaced = ` ${normalize(text)} `;
   const hits = new Map<string, PhraseHit>();
   for (const { entry, words } of patterns()!) {
     if (!hits.has(entry.questionId) && serves(entry, region!) && spaced.includes(words)) {
