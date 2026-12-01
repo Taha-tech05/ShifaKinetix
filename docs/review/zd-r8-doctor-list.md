@@ -2,7 +2,7 @@
 
 Draft, awaiting clinician review. Demo only, not for real patients.
 
-**State: the first fields and English wording were approved by Zaid (2026-11-30). On 2026-12-01 Zaid also approved the access rules of section 3 and the new `access` wording for after SD-4. The two availability strings are approved too. Saud has not agreed. No app string, format or server route is changed by this file.**
+**State: the first fields and English wording were approved by Zaid (2026-11-30). On 2026-12-01 Zaid also approved the access rules of section 3 and the new `access` wording for after SD-4. The two availability strings are approved too. Saud named the availability field `available` (Saud's group message of 2026-12-01, passed on by Zaid; not recorded on GitHub); Saud's agreement to the other fields and section 3 is not recorded. No app string, format or server route is changed by this file.**
 Read from `develop`: `mobile/src/handoff/` (T9, #120) and `i18n/` (`doctorList.*`). Urdu and Roman Urdu below are
 machine-written and not native-reviewed.
 
@@ -13,7 +13,7 @@ These keep what T9 and `trace-and-description-change-request.md` section 5 alrea
 | Where | Fields | Rules |
 |---|---|---|
 | `GET /doctors`, each entry | `id` (text), `letter` (text), `demo` (always `true`) | The phone builds the name "Demo Doctor A" from `letter`. Demo accounts only. Same list and same order for everyone. One entry without `demo: true` and the whole list is refused |
-| `GET /doctors`, each entry: availability flag | true or false. **Name: Saud to say** | A demo setting. The phone must accept the field **before** the server sends it. The server refuses an assignment to an unavailable doctor |
+| `GET /doctors`, each entry: availability flag | `available`: true or false | A demo setting. The phone must accept the field **before** the server sends it. The server refuses an assignment to an unavailable doctor |
 | `POST /intakes/{id}/assignment` | `doctorId` (text, or `null` for any available doctor) | The patient's own assessment only |
 | Its reply | acknowledged or not | The phone says "sent" only after an acknowledgement. Anything else is "not sent" |
 
@@ -95,6 +95,7 @@ An unavailable doctor cannot be chosen. "Any available doctor" stays.
 - [x] Zaid approves the first fields and English wording (2026-11-30)
 - [x] Zaid approves the section 3 rules and the `access` wording after SD-4 (2026-12-01)
 - [x] Zaid approves the two availability strings (2026-12-01)
-- [ ] Saud agrees the fields and section 3, and names the availability field (SD-4, SD-5)
+- [x] Saud names the availability field: `available` (Saud's group message of 2026-12-01, passed on by Zaid; not recorded on GitHub)
+- [ ] Saud agrees the fields and section 3 (SD-4, SD-5)
 - [ ] Native Urdu and Roman Urdu review (not done)
 - [ ] Clinician review (not done)
