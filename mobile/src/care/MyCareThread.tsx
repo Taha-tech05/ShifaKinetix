@@ -8,7 +8,7 @@ import { useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import { useTheme } from '../ui/ThemeProvider';
 import { getChat } from './chatApi';
-import type { ChatMessageRow } from './chatApi';
+import type { ChatMessageRow, ThreadStatus } from './chatApi';
 import { CareError, careError } from './careError';
 import { careErrorKey } from './careText';
 
@@ -25,6 +25,7 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS }: Props
   const { colors } = useTheme();
   const [rows, setRows] = useState<ChatMessageRow[]>([]);
   const [replied, setReplied] = useState(false);
+  const [status, setStatus] = useState<ThreadStatus | null>(null);
   const [error, setError] = useState<CareError | null>(null);
   const lastId = useRef(0);
   const inFlight = useRef(false);
@@ -38,7 +39,9 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS }: Props
         const page = await getChat(api, intakeId, lastId.current > 0 ? { since: lastId.current, limit: 100 } : { limit: 100 });
         if (stopped.current) return;
         lastId.current = Math.max(lastId.current, page.lastId);
-        setReplied(page.doctorReplied || page.status === 'doctor_replied');
+        // after a danger sign, only the reply approved for it counts: an earlier one was written before it
+        setReplied(page.status === 'doctor_replied' || (page.doctorReplied && page.status !== 'escalated'));
+        setStatus(page.status);
         setRows((r) => {
           const seen = new Set(r.map((m) => m.id));
           return [...r, ...page.messages.filter((m) => m.role !== 'assistant' && !seen.has(m.id))];
@@ -61,12 +64,14 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS }: Props
 
   if (!api) return <Card tone="gray"><AppText variant="body">{t('care.threadNotConnected')}</AppText></Card>;
   if (!intakeId) return <Card tone="gray"><AppText variant="body">{t('care.threadNoIntake')}</AppText></Card>;
+  // A reply to a case sent while it was safe (SD-3) is never shown once a danger sign has stopped it: it must not read as the answer.
+  const shown = status === 'escalated' || status === 'doctor_replied' ? rows.filter((m) => m.meta.sentCase !== true) : rows;
   return (
     <View style={styles.stack}>
       <AppText variant="secondary">{t('care.threadIntro')}</AppText>
       {replied ? <AppText variant="h2" color={colors.accentText} accessibilityRole="header">{t('care.threadDoctorReplied')}</AppText> : null}
-      {rows.length === 0 && !error ? <AppText variant="body">{t('care.threadEmpty')}</AppText> : null}
-      <ConversationView items={rows.map((m) => ({ id: String(m.id), mine: m.role !== 'doctor',
+      {shown.length === 0 && !error ? <AppText variant="body">{t('care.threadEmpty')}</AppText> : null}
+      <ConversationView items={shown.map((m) => ({ id: String(m.id), mine: m.role !== 'doctor',
         author: m.role === 'doctor' ? t('care.doctorName') : t('care.you'), text: m.text }))} />
       {error ? <AppText variant="secondary" accessibilityRole="alert">{t(careErrorKey(error))}</AppText> : null}
       <Button label={t('care.refresh')} variant="outline" onPress={() => { void load(); }} />

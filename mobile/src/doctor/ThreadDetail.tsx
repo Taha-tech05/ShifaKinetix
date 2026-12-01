@@ -52,7 +52,7 @@ function DraftView({ draft }: { draft: Draft }) {
 }
 
 /** The assessment's own doctor report, requested only when the doctor opens it (each view is recorded by the server). */
-function CaseReport({ api, id }: { api: ApiClient; id: string }) {
+export function CaseReport({ api, id }: { api: ApiClient; id: string }) {
   const [open, setOpen] = useState(false);
   const access = useMemo<DoctorReportAccess>(() => ({ role: 'doctor', load: () => api.doctorReport(id) }), [api, id]);
   return (

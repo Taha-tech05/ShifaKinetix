@@ -21,6 +21,7 @@ export default function DoctorHome() {
   const signOut = useServer((s) => s.signOut);
   const cards = [
     { icon: 'folder-open-outline', title: t('dashboards.casesTitle'), body: t('dashboards.casesBody'), href: '/server/doctor' },
+    { icon: 'mail-open-outline', title: t('sentCases.title'), body: t('sentCases.cardBody'), href: '/doctor/sent' },
     { icon: 'document-text-outline', title: t('dashboards.auditTitle'), body: t('dashboards.auditBody'), href: '/server/doctor/audit' },
     { icon: 'chatbubbles-outline', title: t('dashboards.messagesTitle'), body: t('dashboards.messagesBody'), href: '/doctor/threads' },
   ] as const;
