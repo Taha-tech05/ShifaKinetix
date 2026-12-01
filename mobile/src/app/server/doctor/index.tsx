@@ -9,6 +9,10 @@ import { loadCases } from '../../../server/cases';
 import type { Cases } from '../../../server/cases';
 import { DoctorRequired, useDoctorApi } from '../../../server/doctorAccess';
 import { useServer } from '../../../server/connection';
+// outside the hook, so a language change does not load the screen's data again
+import { t as translate } from '../../../i18n';
+import { useT } from '../../../store/settings';
+import type { TKey } from '../../../i18n';
 import { Problem, ServerScreen } from '../../../server/ServerScreen';
 import { radius, spacing } from '../../../theme';
 import { useMemo } from 'react';
@@ -16,11 +20,11 @@ import { useTheme } from '../../../ui/ThemeProvider';
 import type { Palette } from '../../../ui/theme';
 
 const chips = (colors: Palette) => ({
-  RED_FLAG: { text: 'Urgent', color: colors.danger },
-  CLARIFY: { text: 'Not sure', color: colors.caution },
-  SAFE: { text: 'Safe', color: colors.safe },
-  NONE: { text: 'Could not load', color: colors.caution },
-} as const);
+  RED_FLAG: { text: 'serverUi.chipUrgent' as TKey, color: colors.danger },
+  CLARIFY: { text: 'serverUi.chipNotSure' as TKey, color: colors.caution },
+  SAFE: { text: 'serverUi.chipSafe' as TKey, color: colors.safe },
+  NONE: { text: 'serverUi.chipNone' as TKey, color: colors.caution },
+});
 
 /** Two letters for the round avatar of a case. */
 const initials = (label: string) => label.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || '?';
@@ -30,6 +34,7 @@ export default function DoctorCases() {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const doctor = useDoctorApi();
+  const t = useT();
   const setLookupId = useServer((s) => s.setLookupId);
   const [state, setState] = useState<{ cases?: Cases; error?: string }>({});
   const [attempt, setAttempt] = useState(0);
@@ -40,31 +45,31 @@ export default function DoctorCases() {
     let active = true;
     loadCases(api)
       .then((cases) => { if (active) setState({ cases }); })
-      .catch((e: unknown) => { if (active) setState({ error: e instanceof Error ? e.message : 'The cases could not be loaded.' }); });
+      .catch((e: unknown) => { if (active) setState({ error: e instanceof Error ? e.message : translate('serverUi.casesError') }); });
     return () => { active = false; };
   }, [api, attempt]);
 
-  if (!doctor) return <DoctorRequired title="Latest cases" />;
+  if (!doctor) return <DoctorRequired title={t('serverUi.latestCases')} />;
   const rows = state.cases?.rows;
   const everyCaseFailed = rows !== undefined && rows.length > 0 && rows.every((r) => r.verdict === null);
   return (
-    <ServerScreen title="Latest cases">
+    <ServerScreen title={t('serverUi.latestCases')}>
       <AppText variant="secondary" color={colors.muted}>
-        {`Signed in as ${doctor.identity.id} (doctor), confirmed by the server. Urgent cases come first. Draft, awaiting clinician review.`}
+        {t('serverUi.casesIntro', { id: doctor.identity.id })}
       </AppText>
-      {!rows && !state.error ? <AppText accessibilityRole="alert">Loading the cases…</AppText> : null}
-      <Problem text={state.error ? `Cases unavailable. ${state.error}` : ''} />
+      {!rows && !state.error ? <AppText accessibilityRole="alert">{t('serverUi.casesLoading')}</AppText> : null}
+      <Problem text={state.error ? t('serverUi.casesUnavailable', { error: state.error }) : ''} />
       {everyCaseFailed ? (
-        <Problem text="None of the cases could be loaded from the server. This is not a result: check the connection." />
+        <Problem text={t('serverUi.casesAllFailed')} />
       ) : null}
-      {rows?.length === 0 ? <AppText>The server has no assessments yet. For the demo cases, run python -m app.seed_cases.</AppText> : null}
+      {rows?.length === 0 ? <AppText>{t('serverUi.casesNone')}</AppText> : null}
       {state.cases && state.cases.total > state.cases.rows.length ? (
-        <Problem text={`Showing ${state.cases.rows.length} of ${state.cases.total} assessments. Some are not in this list, and urgent ones may be among them. Do not treat it as complete. Refresh reads the list again.`} />
+        <Problem text={t('serverUi.casesIncomplete', { shown: state.cases.rows.length, total: state.cases.total })} />
       ) : null}
       {rows?.map((c) => {
         const chip = chips(colors)[c.verdict ?? 'NONE'];
         return (
-          <Card row key={c.id} accessibilityLabel={`${chip.text}: ${c.label}`} onPress={() => { setLookupId(c.id); router.push('/server/doctor/report' as never); }}>
+          <Card row key={c.id} accessibilityLabel={`${t(chip.text)}: ${c.label}`} onPress={() => { setLookupId(c.id); router.push('/server/doctor/report' as never); }}>
             <View style={[styles.avatar, { backgroundColor: colors.accentFill }]}>
               <AppText variant="bodyStrong" color={colors.onAccent}>{initials(c.label)}</AppText>
             </View>
@@ -72,10 +77,10 @@ export default function DoctorCases() {
               <AppText variant="bodyStrong" color={colors.text}>{c.label}</AppText>
               <AppText variant="secondary" color={colors.muted}>{c.id}</AppText>
               <AppText variant="secondary" color={colors.muted}>{`${c.createdAt.slice(0, 16).replace('T', ' ')} UTC`}</AppText>
-              {c.waiting ? <AppText variant="secondary" color={colors.text}>Waiting for a doctor to reply</AppText> : null}
+              {c.waiting ? <AppText variant="secondary" color={colors.text}>{t('serverUi.waiting')}</AppText> : null}
               <View style={styles.row}>
-                <AppText variant="bodyStrong" color={chip.color}>{chip.text}</AppText>
-                <AppText variant="secondary" color={colors.muted}>Open report</AppText>
+                <AppText variant="bodyStrong" color={chip.color}>{t(chip.text)}</AppText>
+                <AppText variant="secondary" color={colors.muted}>{t('serverUi.openReport')}</AppText>
               </View>
             </View>
             <View style={[styles.go, { backgroundColor: colors.accentFill }]}>
@@ -84,9 +89,9 @@ export default function DoctorCases() {
           </Card>
         );
       })}
-      <Button label="Refresh" variant="outline" onPress={() => { setState({}); setAttempt((n) => n + 1); }} />
+      <Button label={t('serverUi.refresh')} variant="outline" onPress={() => { setState({}); setAttempt((n) => n + 1); }} />
       <AppText variant="secondary" color={colors.muted}>
-        Every assessment on the server, with the result of its last safety check there. Open a case for its report.
+        {t('serverUi.casesFooter')}
       </AppText>
     </ServerScreen>
   );

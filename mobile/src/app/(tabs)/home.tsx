@@ -67,15 +67,6 @@ export default function Home() {
           <SosButton />
         </View>
 
-        <Animated.View entering={enter(1)}>
-          <GlassCard airy row padding={0} style={styles.search} accessibilityLabel={t('home.searchPlaceholder')}>
-            <AppText variant="body" color={colors.muted} style={[styles.grow, styles.searchText]} numberOfLines={1}>
-              {t('home.searchPlaceholder')}
-            </AppText>
-            <Ionicons name="search" size={22} color={colors.muted} style={styles.searchIcon} />
-          </GlassCard>
-        </Animated.View>
-
         <Animated.View entering={enter(2)}>
           <GlassCard airy onPress={() => router.push('/report/intro')} accessibilityLabel={t('home.tileReport')} padding={0} style={styles.overview}>
             <View style={[styles.cardHead, { borderBottomColor: colors.onAccent + '33' }]}>
@@ -111,7 +102,7 @@ export default function Home() {
             <Pressable
               key={tile.label}
               accessibilityRole="button"
-              accessibilityLabel={t(tile.label)}
+              accessibilityLabel={tile.href === '/book' ? `${t(tile.label)}, ${t('home.notInDemo')}` : t(tile.label)}
               onPress={() => router.push(tile.href as never)}
               style={styles.tile}
             >
@@ -121,6 +112,7 @@ export default function Home() {
               <AppText variant="secondary" style={styles.tileLabel} numberOfLines={1}>
                 {t(tile.label)}
               </AppText>
+              {tile.href === '/book' ? <AppText variant="secondary" color={colors.muted} style={styles.tileLabel}>{t('home.notInDemo')}</AppText> : null}
             </Pressable>
           ))}
         </Animated.View>
@@ -135,9 +127,6 @@ const makeStyles = (colors: Palette) =>
     body: { paddingHorizontal: 20, paddingTop: 8, gap: 14 },
     grow: { flex: 1 },
     top: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    search: { height: 56, borderRadius: 28 },
-    searchText: { marginStart: 20 },
-    searchIcon: { marginEnd: 20 },
     overview: {
       overflow: 'hidden',
       backgroundColor: colors.accentFill,

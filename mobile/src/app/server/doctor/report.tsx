@@ -6,6 +6,7 @@ import { DoctorReportScreen } from '../../../reports/DoctorReportScreen';
 import type { DoctorReportAccess } from '../../../reports/doctorReport';
 import { DoctorRequired, useDoctorApi } from '../../../server/doctorAccess';
 import { useServer } from '../../../server/connection';
+import { useT } from '../../../store/settings';
 import { spacing } from '../../../theme';
 import { useTheme } from '../../../ui/ThemeProvider';
 
@@ -13,6 +14,7 @@ import { useTheme } from '../../../ui/ThemeProvider';
 export default function DoctorReportRoute() {
   const { colors } = useTheme();
   const doctor = useDoctorApi();
+  const t = useT();
   const id = useServer((s) => s.lookupId);
   const api = doctor?.api;
   const role = doctor?.identity.role;
@@ -21,12 +23,12 @@ export default function DoctorReportRoute() {
     () => (api && role && id ? { role, load: () => api.doctorReport(id) } : null),
     [api, role, id],
   );
-  if (!doctor || !access) return <DoctorRequired title="Doctor report" />;
+  if (!doctor || !access) return <DoctorRequired title={t('serverUi.reportTitle')} />;
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <View style={{ padding: spacing.md }}>
-        <Button label="Back to cases" variant="outline" onPress={() => router.back()} />
-        <Button label="Audit trail" variant="text" onPress={() => router.push('/server/doctor/audit' as never)} />
+        <Button label={t('serverUi.backToCases')} variant="outline" onPress={() => router.back()} />
+        <Button label={t('serverUi.auditTrail')} variant="text" onPress={() => router.push('/server/doctor/audit' as never)} />
       </View>
       <DoctorReportScreen access={access} />
     </View>

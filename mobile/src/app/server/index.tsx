@@ -7,6 +7,7 @@ import { Card } from '../../components/Card';
 import { Problem, ServerScreen } from '../../server/ServerScreen';
 import { useServer } from '../../server/connection';
 import { routeForRole } from '../../server/roleRoutes';
+import { useT } from '../../store/settings';
 import { radius, spacing } from '../../theme';
 import { useMemo } from 'react';
 import { useTheme } from '../../ui/ThemeProvider';
@@ -20,6 +21,8 @@ export default function ServerConnection() {
   const [showDev, setShowDev] = useState(false);
   const [showToken, setShowToken] = useState(false);
   const [token, setToken] = useState('');
+  const t = useT();
+  const roleName = (role: string) => t(role === 'doctor' ? 'serverUi.roleDoctor' : role === 'patient' ? 'serverUi.rolePatient' : 'serverUi.rolePhysio');
   const busy = status === 'connecting';
   const connected = status === 'connected' && identity !== null;
   /** After the demo doctor sign-in: the dashboard of the role the SERVER confirmed (a patient stays here). */
@@ -29,56 +32,56 @@ export default function ServerConnection() {
   };
 
   return (
-    <ServerScreen title="Server connection">
+    <ServerScreen title={t('serverUi.connectionTitle')}>
       {connected ? (
         <Card>
           <Pressable testID="dev-server-options" accessible={false} onLongPress={() => setShowDev((v) => !v)}>
-            <AppText variant="bodyStrong" color={colors.text}>Connected</AppText>
+            <AppText variant="bodyStrong" color={colors.text}>{t('serverUi.connected')}</AppText>
           </Pressable>
-          <AppText>{`Signed in as ${identity.id} (${identity.role}), confirmed by the server.`}</AppText>
+          <AppText>{t('serverUi.signedInAs', { id: identity.id, role: roleName(identity.role) })}</AppText>
           <AppText variant="secondary" color={colors.muted}>{baseUrl}</AppText>
           {identity.role !== 'patient' ? (
             <>
-              <Button label={`Open ${identity.role} dashboard`} onPress={() => router.push(routeForRole(identity.role, true) as never)} />
-              <Button label="Latest cases" variant="outline" onPress={() => router.push('/server/doctor' as never)} />
+              <Button label={t('serverUi.openDashboard', { role: roleName(identity.role) })} onPress={() => router.push(routeForRole(identity.role, true) as never)} />
+              <Button label={t('serverUi.latestCases')} variant="outline" onPress={() => router.push('/server/doctor' as never)} />
             </>
           ) : showDev ? (
             // developer only (long press on "Connected"): patients never need these, the upload is automatic
             <>
-              <Button label="Server report" onPress={() => router.push('/server/report' as never)} />
-              <Button label="Sync status" variant="outline" onPress={() => router.push('/server/sync' as never)} />
+              <Button label={t('serverUi.patientReport')} onPress={() => router.push('/server/report' as never)} />
+              <Button label={t('serverUi.syncStatus')} variant="outline" onPress={() => router.push('/server/sync' as never)} />
             </>
           ) : null}
-          <Button label="Disconnect" variant="text" onPress={disconnect} />
+          <Button label={t('serverUi.disconnect')} variant="text" onPress={disconnect} />
         </Card>
       ) : (
         <Card>
           {/* Developer only: a long press shows the server address and the access token option. */}
           <Pressable testID="dev-server-options" accessible={false} onLongPress={() => { setShowDev((v) => !v); setShowToken(false); setToken(''); }}>
-            <AppText variant="bodyStrong" color={colors.text}>Not connected</AppText>
+            <AppText variant="bodyStrong" color={colors.text}>{t('serverUi.notConnected')}</AppText>
           </Pressable>
           <AppText variant="secondary" color={colors.muted}>
-            Safety checks work without a server. The server decides the role of each account.
+            {t('serverUi.worksOffline')}
           </AppText>
           {showDev ? (
             <View style={styles.field}>
-              <AppText variant="secondary" color={colors.text} style={styles.label}>API address</AppText>
-              <TextInput accessibilityLabel="API address" value={baseUrl} onChangeText={setBaseUrl} placeholder="http://10.0.2.2:8000"
+              <AppText variant="secondary" color={colors.text} style={styles.label}>{t('serverUi.apiAddress')}</AppText>
+              <TextInput accessibilityLabel={t('serverUi.apiAddress')} value={baseUrl} onChangeText={setBaseUrl} placeholder="http://10.0.2.2:8000"
                 editable={!busy} autoCapitalize="none" autoCorrect={false} style={styles.input} />
             </View>
           ) : null}
-          <Button label="Sign in as Patient" disabled={busy || !baseUrl.trim()} onPress={() => void signInDemo('patient')} />
-          <Button label="Sign in as Doctor" variant="outline" disabled={busy || !baseUrl.trim()} onPress={() => void signInDemo('doctor').then(openDashboard)} />
-          {busy ? <AppText accessibilityRole="alert">Contacting the server…</AppText> : null}
-          {showDev ? <Button label={showToken ? 'Hide access token' : 'Use an access token instead'} variant="text" onPress={() => setShowToken((v) => !v)} /> : null}
+          <Button label={t('serverUi.signInPatient')} disabled={busy || !baseUrl.trim()} onPress={() => void signInDemo('patient')} />
+          <Button label={t('serverUi.signInDoctor')} variant="outline" disabled={busy || !baseUrl.trim()} onPress={() => void signInDemo('doctor').then(openDashboard)} />
+          {busy ? <AppText accessibilityRole="alert">{t('serverUi.contacting')}</AppText> : null}
+          {showDev ? <Button label={t(showToken ? 'serverUi.hideToken' : 'serverUi.useToken')} variant="text" onPress={() => setShowToken((v) => !v)} /> : null}
           {showToken ? (
             <>
               <View style={styles.field}>
-                <AppText variant="secondary" color={colors.text} style={styles.label}>Access token</AppText>
-                <TextInput accessibilityLabel="Access token" value={token} onChangeText={setToken} placeholder="Server-issued access token"
+                <AppText variant="secondary" color={colors.text} style={styles.label}>{t('serverUi.accessToken')}</AppText>
+                <TextInput accessibilityLabel={t('serverUi.accessToken')} value={token} onChangeText={setToken} placeholder={t('serverUi.tokenHint')}
                   editable={!busy} secureTextEntry autoCapitalize="none" autoCorrect={false} style={styles.input} />
               </View>
-              <Button label="Connect with token" variant="outline" disabled={busy || !baseUrl.trim() || !token.trim()}
+              <Button label={t('serverUi.connectToken')} variant="outline" disabled={busy || !baseUrl.trim() || !token.trim()}
                 onPress={() => void connectWithToken(baseUrl, token).then(() => setToken(''))} />
             </>
           ) : null}
