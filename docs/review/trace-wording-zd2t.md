@@ -37,7 +37,9 @@ Changes from the #124 draft:
 | ur | یہ سوالات ان پٹھوں میں فرق نہیں کر سکتے: {{names}} |
 | roman | Ye sawal in pathon mein farq nahin kar sakte: {{names}} |
 
-### A fix #124 needs before `guidanceOther` is true (Taha)
+### A fix #124 needed before `guidanceOther` was true (done in `c4359ff`, merged)
+
+The text below describes the code before that fix.
 
 `mobile/src/trace/candidates.ts` raises `touches_chest_jaw_abdomen` for **any** stop in the chest, abdomen or head, including
 the region the patient chose, and `TraceGuidance.tsx` shows `guidanceOther` for that flag. So a patient who chose the chest and
@@ -49,7 +51,7 @@ traced only inside it would be told the path goes outside. Found by reading the 
 
 ## 2. Depth question
 
-**Not asked, and no wording is proposed.** The only text is the placeholder `Q_DEPTH_PLACEHOLDER`, with no source, and the
+**Not asked: no cited source. No wording is proposed.** Saud agrees the wording task can close without it (Saud's group message of 2026-12-01, passed on by Zaid; not recorded on GitHub). The only text is the placeholder `Q_DEPTH_PLACEHOLDER`, with no source, and the
 findings docs say it never changed the ranking (`docs/movement-ux-findings.md`). I found no source for it in the repository and
 did not search outside it. A depth question needs a cited source for what each answer means before any weight uses it.
 
@@ -71,5 +73,7 @@ did not search outside it. A depth question needs a cited source for what each a
 ## Approval
 
 - [x] Zaid approves the English wording (2026-11-30)
+- [x] Taha agrees to close without a depth question. The offline "checked on this phone only" message moves to T17 (Taha's group message of 2026-12-01)
+- [x] Saud agrees to close without a depth question (Saud's group message of 2026-12-01, passed on by Zaid; not recorded on GitHub)
 - [ ] Native Urdu and Roman Urdu review (not done)
 - [ ] Clinician review (not done)
