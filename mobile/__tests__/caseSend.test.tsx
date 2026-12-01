@@ -22,7 +22,7 @@ const api = new ApiClient('https://demo.example', 'tok', (async (url: string, in
   return reply(call.method, call.path);
 }) as unknown as typeof fetch, false, 200);
 const state = (s: string) => ({ intakeId: 'i1', state: s, sentAt: s === 'not_sent' ? null : '2026-12-01T10:00:00+00:00', repliedAt: null });
-const result = (s: string, verdict = 'SAFE') => ({ ...state(s), gate: { verdict, level: verdict === 'RED_FLAG' ? 'URGENT' : null }, message: null });
+const result = (s: string, verdict = 'SAFE') => ({ ...state(s), gate: { verdict, level: verdict === 'RED_FLAG' ? 'URGENT' : 'ROUTINE' }, message: null });
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const render = async (el: React.ReactElement) => { await act(async () => { tree = create(el); }); await act(async () => { await tick(); }); };
 const dump = () => JSON.stringify(tree.toJSON());
@@ -36,6 +36,11 @@ describe('the server answers are checked strictly', () => {
   it('accepts the documented shapes only', () => {
     expect(parseSendState(state('sent'), 'i1').state).toBe('sent');
     expect(parseSendResult(result('sent'), 'i1').gate.verdict).toBe('SAFE');
+    // the levels the real server sends: SAFE is SOON or ROUTINE, CLARIFY has none
+    for (const [verdict, level] of [['SAFE', 'SOON'], ['SAFE', 'ROUTINE'], ['CLARIFY', null]]) {
+      expect(parseSendResult({ ...result('sent'), gate: { verdict, level } }, 'i1').gate.level).toBe(level);
+    }
+    expect(() => parseSendResult({ ...result('sent'), gate: { verdict: 'SAFE', level: 'LOW' } }, 'i1')).toThrow();
     for (const bad of [{ ...state('sent'), state: 'seen' }, { ...state('sent'), intakeId: 'other' }, { ...state('sent'), differential: [] }, null]) {
       expect(() => parseSendState(bad, 'i1')).toThrow();
     }

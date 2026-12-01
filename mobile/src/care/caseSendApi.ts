@@ -1,3 +1,5 @@
+import type { GateOutput } from '../gate/evaluate';
+import { validGate } from '../reports/validation';
 import type { ApiClient } from '../storage/apiClient';
 import { CareError, careError } from './careError';
 import { hasForbiddenField, isObj, onlyKeys, str } from './strict';
@@ -11,7 +13,7 @@ const STATES: string[] = ['not_sent', 'sent', 'replied', 'escalated'];
 
 export interface CaseSendState { intakeId: string; state: SendState; sentAt: string | null; repliedAt: string | null }
 export interface CaseSendResult extends CaseSendState {
-  gate: { verdict: 'RED_FLAG' | 'SAFE' | 'CLARIFY'; level: 'EMERGENCY' | 'URGENT' | null };
+  gate: { verdict: GateOutput['verdict']; level: NonNullable<GateOutput['level']> | null };
 }
 
 const STATE_KEYS = ['intakeId', 'state', 'sentAt', 'repliedAt'];
@@ -31,8 +33,8 @@ export function parseSendState(v: unknown, intakeId: string): CaseSendState {
 export function parseSendResult(v: unknown, intakeId: string): CaseSendResult {
   if (!isObj(v) || hasForbiddenField(v) || !onlyKeys(v, [...STATE_KEYS, 'gate', 'message'])) invalid();
   const { gate, message } = v;
-  if (!isObj(gate) || !onlyKeys(gate, ['verdict', 'level']) || !['RED_FLAG', 'SAFE', 'CLARIFY'].includes(gate.verdict as string)
-    || !(gate.level === null || gate.level === 'EMERGENCY' || gate.level === 'URGENT') || !(message === null || str(message))) invalid();
+  // the verdict and level are checked like every other server gate result: SAFE comes with SOON or ROUTINE
+  if (!isObj(gate) || !onlyKeys(gate, ['verdict', 'level']) || !validGate({ ...gate, firedRules: [] }) || !(message === null || str(message))) invalid();
   const state = stateFields(v, intakeId);
   // a red flag that is reported as sent contradicts the contract: nothing about it is used
   if (gate.verdict === 'RED_FLAG' && state.state !== 'escalated') invalid();
