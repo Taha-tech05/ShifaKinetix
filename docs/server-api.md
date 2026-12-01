@@ -863,3 +863,30 @@ answers are judged as usual.
 - **Whether the patient is told that unfinished answers are uploaded is not decided** (DEC-3). It is phone wording: **the phone
   must not call `start` until that is settled.**
 - Migration `0009` adds `intake_progress`. Dropping it would let an unfinished assessment be judged safe.
+
+### Messages between the patient and the doctor (SD-11, text only)
+
+Draft, awaiting clinician review. Demo only. **A proposal from `docs/review/sd11-messages.md`: Taha has not confirmed it, and no
+phone code uses it yet.** Images and voice are not part of it.
+
+A patient's words reach the doctor **only through `POST /intakes/{id}/chat`**, after the phrase check and the gate, with no agent
+and no model. The new keys below are optional, so every existing request and reply is unchanged. The phone's parsers for the
+patient's chat page and reply refuse unknown keys, so the page key is sent only when asked for.
+
+| Where | What |
+|---|---|
+| `POST /intakes/{id}/chat` `to: "doctor"` | On an `open` thread of a case that was sent (SD-3), the message is for the doctor: stored with `meta.to = "doctor"`, and the reply is the fixed notice (kind `notice`). A phrase hit asks its fixed question; a red flag escalates with the fixed referral. The thread stays `open`. `409 NOT_SENT` if the case was not sent. On an escalated or replied thread every message already goes to the doctor, so `to` changes nothing. Any other value is `422 MESSAGE_MALFORMED` |
+| `POST /intakes/{id}/chat` `clientMessageId` | 1 to 100 letters, digits, `_` or `-`. The same id and words again store nothing and return the stored reply (`next` and `detected` are not rebuilt). The same id with other words is `409 MESSAGE_ID_REUSED` |
+| `POST /intakes/{id}/chat` hourly limit | At most 30 patient messages in the last hour for a message to the doctor, then `429 RATE_LIMITED` and nothing is stored. **A message with a danger phrase is never refused.** 30 is a storage guard, not a medical value |
+| `GET /intakes/{id}/chat?include=messaging` | Adds `doctorMessaging: {canSend, reason}`. `reason` is `null`, `region_not_enabled` (its danger phrases are not checked) or `case_not_sent`. Without `include` the page is exactly as before. Any other `include` is `422 INCLUDE_UNKNOWN` |
+| `GET /doctor/threads`, `GET /doctor/threads/{id}`, `GET /doctor/sent` | Adds `awaitingDoctor` and `lastPatientMessageAt`. `awaitingDoctor` is true when a patient message is newer than the last approved doctor reply. Opening, reading or saving a draft never clears it |
+| `POST /doctor/sent/{id}/followups` `{replyText, lastSeenMessageId}` | A further reply to a sent case that has its first reply. `lastSeenMessageId` is the newest message the doctor has read. `409 NO_FIRST_REPLY`, `409 STALE_THREAD` (the patient wrote since), `409 CASE_ESCALATED` (a danger sign: the escalation is kept), `422 REPLY_BLOCKED` (the text filter), `422 FOLLOWUP_MALFORMED`, `404 CASE_NOT_SENT`. The same request again stores nothing twice. Recorded as `followed_up_sent_case`. SD-4's access rule applies |
+
+The first reply to a sent case stays `POST /doctor/sent/{id}/reply` (one only). On an escalated thread a doctor already sends further
+replies by saving a draft and approving it.
+
+**Fixed notice (draft wording, awaiting approval):** "Your message was saved. A doctor may read it late, or not at all. If you need
+help now, do not wait: see a doctor or call Rescue 1122." The existing notice on an escalated thread is unchanged.
+
+**Not built:** images and voice; notifications; read receipts; queuing a message while offline; a limit for messages on an
+escalated or replied thread (none, so an urgent message is never refused); deleting messages (SA-10).
