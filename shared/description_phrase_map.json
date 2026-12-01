@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "label": "draft, awaiting clinician review",
+  "source": "Zaid (ZD-MAP), from the entry ids of shared/red_flag_phrases.json and the danger answers of the question banks; format: docs/trace-and-description-plan.md section 8. It adds no phrase and no medical statement.",
+  "note": "Which fixed question a phrase hit in a typed description opens, per region. A hit never answers the question. universalTopics are screened in every region; screening \"universal_only\" means only they are: other typed dangers are NOT detected there. A bad or missing map must disable typed entry. Nothing reads this file yet.",
+  "universalTopics": ["chest", "breathing"],
+  "topics": {
+    "chest": {"phraseEntryIds": ["chest_en", "chest_roman", "chest_ur"]},
+    "breathing": {"phraseEntryIds": ["breathing_en", "breathing_roman", "breathing_ur"]},
+    "unable": {"phraseEntryIds": ["unable_en", "unable_roman", "unable_ur"]},
+    "numb": {"phraseEntryIds": ["numb_en", "numb_roman", "numb_ur"]},
+    "shape": {"phraseEntryIds": ["shape_en", "shape_roman", "shape_ur"]},
+    "tingling": {"phraseEntryIds": ["tingling_en", "tingling_roman", "tingling_ur"]},
+    "temperature": {"phraseEntryIds": ["temperature_en", "temperature_roman", "temperature_ur"]},
+    "swelling": {"phraseEntryIds": ["swelling_en", "swelling_roman", "swelling_ur"]}
+  },
+  "regions": {
+    "shoulder": {
+      "screening": "universal_and_region",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true},
+        "unable": {"questionId": "unable", "value": true},
+        "numb": {"questionId": "numb", "value": true},
+        "shape": {"questionId": "shape", "value": true},
+        "tingling": {"questionId": "tingling", "value": "persistent"},
+        "temperature": {"questionId": "temperature", "value": "cold"},
+        "swelling": {"questionId": "swelling", "value": "severe"}
+      }
+    },
+    "knee": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    },
+    "lumbar": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    },
+    "ankle": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    },
+    "neck": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    },
+    "hip": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    },
+    "elbow": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    },
+    "wrist": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    },
+    "chest": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    },
+    "abdomen": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    },
+    "calf": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    },
+    "forearm": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    },
+    "head": {
+      "screening": "universal_only",
+      "map": {
+        "chest": {"questionId": "chest", "value": true},
+        "breathing": {"questionId": "breathing", "value": true}
+      }
+    }
+  }
+}

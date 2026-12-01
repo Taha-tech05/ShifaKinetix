@@ -179,6 +179,12 @@ no server is connected, confirming says it was not sent.
 patient chooses anyone (SA-3). **A red flag stays visible to every doctor until it is assigned to one.** It is never hidden
 while waiting for a choice, and "any available doctor" leaves it visible to all until one takes it.
 
+**SD-4 access rules (Zaid and Taha, 2026-12-01, in messages; Saud's agreement not recorded; not built).** Full text:
+`docs/review/zd-r8-doctor-list.md` section 3. In short: a case with no danger sign goes to the chosen doctor only; a red-flag case
+is shown to every doctor if not acknowledged within 5 minutes, or not replied to within 30 minutes after that (configurable demo
+placeholders), and at once if the settings or timestamps are bad or the doctor is unavailable. Unassigned cases are left as they
+are, which differs from the SD-4 task line below (hidden unless red flag).
+
 #### Merged on 2026-11-30, on Taha's instruction
 
 **No review by Zaid or Saud is recorded for any of these. Claude read #107, #108 and #109 on Taha's instruction; that is not a
@@ -426,11 +432,11 @@ shoulder depend on Zaid (ZD-3) and Saud (SD-7); sending to a doctor on SD-3 to S
 
 | ID | Work | R | Blocked by | Protected |
 |---|---|---|---|---|
-| ZD-S7 | Put the S7 gap on the doctor list and decide whether flag and guidance are enough | R2, R6 | a clinician | a fix would change gate flow: **yes** |
-| ZD-2T | Wording for trace guidance, the depth question (sourced) and offline text | R2, R3 | none | question files: **yes** if added to `shared/` |
-| ZD-R8 | R8 list fields and patient wording (what a patient may see about a demo doctor). No matching by condition in version one | R8 | none | formats: **yes** if a new format |
+| ZD-S7 | Put the S7 gap on the doctor list and decide whether flag and guidance are enough. **On the list (row 28). Zaid approved the provisional decision (2026-11-30): the trace stays in the demo only if its six conditions are met, else build with `EXPO_PUBLIC_PAIN_TRACE=0`. None is met yet:** `docs/review/zd-s7-trace-other-regions.md`. No doctor sees the flag yet (SD-8) | R2, R6 | a clinician | a fix would change gate flow: **yes** |
+| ZD-2T | Wording for trace guidance, the depth question (sourced) and offline text. **English wording approved by Zaid (2026-11-30), not yet in the app, native review not done (PR #129 open):** `docs/review/trace-wording-zd2t.md` (no depth question: no source; #124 needs a fix first) | R2, R3 | none | question files: **yes** if added to `shared/` |
+| ZD-R8 | R8 list fields and patient wording (what a patient may see about a demo doctor). No matching by condition in version one. **Fields and first English wording approved by Zaid (2026-11-30); the SD-4 access rules and the new wording for after SD-4 approved 2026-12-01 and the two availability strings (2026-12-01); not in the app, Saud has not agreed the fields, native review not done:** `docs/review/zd-r8-doctor-list.md` | R8 | none | formats: **yes** if a new format |
 | ZD-3 | Phrase lists for the 12 other regions | R3 | none | **yes** (`shared/red_flag_phrases.json`) |
-| ZD-MAP | Description phrase-to-question mapping | R3 | T3 | **yes** (new `shared/` file) |
+| ZD-MAP | Description phrase-to-question mapping. **Zaid approved the draft and its rule, each phrase opens only its own fixed question (2026-11-30); PR #130 open, built on #129; Saud and Taha have not agreed: `shared/description_phrase_map.json` with tests. Needs all three owners; nothing reads it. All 13 regions map chest and breathing (since ZD-2 none is unmapped); only the shoulder has more (6 topics). Plan section 8 still says chest and abdomen are unmapped: out of date** | R3 | T3 | **yes** (new `shared/` file) |
 | ZD-8 | Native Urdu and Roman Urdu review of new strings | R7 | a native speaker | no |
 | other | ZD-4 to ZD-7 and ZD-9 in 0.5a | | | |
 
@@ -767,19 +773,29 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - The live shoulder list: keep adding missed wordings (#95 fixed "my arm will not move" and "my arm has gone cold").
 - Done per region when: Zaid and Saud ticked, native review recorded or stated as not done, tests added. Then Saud runs SA-6 for it.
 
-**ZD-4. Universal screening ("C10").** The shared block holds only `chest` and `breathing`, and no bank uses it. Other topics (weight loss, cancer history, night symptoms, fever, rapid worsening) are asked by each region's own questions with different wording, grouping and effect, so a keyword search is not proof of coverage. Typed detection is shoulder only. Live phrase counts: chest 51, breathing 46.
-- **Include typo (from #93, reported by Saud): FIXED, PR #108 open** (needs Zaid and Saud). `"universal:,"` loaded neither `chest` nor `breathing` with no error, in both evaluators. A colon followed by an empty id now fails the load; `"universal:"` fails too (before, it took every question). No bank file had either form. The outdated "nothing includes this file" note is corrected.
+**ZD-4. Universal screening ("C10").** The shared block holds only `chest` and `breathing`; only the chest and abdomen banks use it. Other topics (weight loss, cancer history, night symptoms, fever, rapid worsening) are asked by each region's own questions with different wording, grouping and effect, so a keyword search is not proof of coverage. Typed detection is shoulder only. Live phrase counts: chest 51, breathing 46.
+- **Include typo (from #93, reported by Saud): FIXED, #108 merged** (merged by Taha; no review is recorded). `"universal:,"` loaded neither `chest` nor `breathing` with no error, in both evaluators. A colon followed by an empty id now fails the load; `"universal:"` fails too (before, it took every question). No bank file had either form. The outdated "nothing includes this file" note is corrected.
 - (a) Table per region: exact wording, when asked, what each answer does, source. (b) Z7: move regions to the shared `chest` and `breathing` one at a time, versions bumped. (c) Making any other topic universal needs one agreed question and level: a clinical decision, not chosen here.
+- **Status: (a) BUILT (2026-11-30, PR #129 open). ZD-4 is not Done.** `docs/review/universal-screening.md`, generated by `scripts/build_universal_screening.py` with a freshness test. The topic of each question was chosen by hand.
+- **Chest wording differs.** All 13 regions give EMERGENCY for Yes, but the shoulder, knee, chest and abdomen questions say "pressure or tightness" and do not say "pain"; seven regions say "pain, pressure or tightness"; elbow and forearm say "pressure, heaviness or squeezing". The shared block has the wording without "pain". Not changed (doctor list row 27; the shoulder files are frozen).
+- **27 questions have no outside source:** their `source` is `docs/provisional-until-doctor.md` (weight loss 7, cancer history 7, night pain 8, getting worse 5).
+- **(b) not started.** A region moved to the shared block must keep its own wording and source through `universalText` and `universalRuleText`; without that, most regions would lose words from what the patient reads. Needs Zaid AND Saud.
 
 **ZD-5. Pain zones and body areas** (was Z-E and the seven questions in `docs/review/region-subregion-ids-for-zaid.md`). Ankle has no `ankle.spreads`; the shoulder has no "spreads" or "elsewhere" id, so those picks are saved as unknown (a server test requires shoulder ids without a dot). Answer: `knee.ankle_heel` holds no structure; one body area has two ids; the lower back has no left or right; thin zones; zone placement and box sizes; misspelled model names. The shoulder muscle-to-zone section is empty until the doctor fills it. Z6 (zones for the other nine regions) stays **not planned** while DEC-1 is "no".
+- **Status: PARTLY DONE (2026-11-30, PR #131 open, built on #130). Not Done.** Zaid's choices and five question 5 answers are in `docs/review/zd5-pain-zones.md`; the four map changes are made. `ankle.spreads` and the shoulder `spreads` and `elsewhere` ids are added (Zaid, Saud and Taha agreed in messages, the `formats.md` note included; not recorded on GitHub). Left: the phone change so the shoulder sends them without a prefix (Taha; until then the shoulder drops both), the ankle's no-pointing list (decide separately), the rest of question 5, a phone check, Taha's review of the maps.
 
-**ZD-6. Banks.** Structure-type banks are short (abdomen 2, neck and chest 3; 2 answers are needed, so one "Not sure" in the abdomen gives "unclear"): add sourced questions or record that it is accepted. 17 bank strings are blocked by the patient-text filter in chat (listed in `server/tests/test_chat_question_wording.py`): decide each with the doctor or Saud, **before** SA-6 reaches that region, and never by weakening the filter without agreement. `shared/formats.md` still says chat saves a phrase hit as a yes, which is out of date (frozen file: all three agree the fix).
+**ZD-6. Banks.**
+- **Status: PROVISIONAL decisions written (2026-11-30, PR #129 open). Not Done:** Saud has not agreed, and the doctor has not seen it.
+- **The 17 strings are not blocked in chat.** Since the S3 server work chat shows a question's wording and clarification word for word (`server/app/chat.py`, `_patient_reply`; also noted in #110). The filter would reject them if it were applied to them. Provisional: keep the wording, no filter change (doctor list row 25).
+- **Short structure-type banks are a bigger limit than "short".** Every yes / no / Not sure combination was run through the phone's scoring (a temporary test, not in the repo): neck can only end as nerve or neck, or unclear; chest and abdomen only as bone, or unclear. So this step never leads to a muscle result in these three regions. In the abdomen one "Not sure" always gives unclear. Provisional: keep as a known limit, add no invented question (row 26). Not checked on the result screen or on a phone.
+- **Still open:** `shared/formats.md` still says chat saves a phrase hit as a yes, which is out of date (frozen file: all three agree the fix).
 
 **ZD-7. Sources and records** (`docs/source-verification.md`). Finding 2: a second source named only in the note (10 questions; ask Saud). Findings 5 and 6: severity levels and the "4 steps" number go on the doctor list. Shoulder sources still "TO VERIFY": verify or keep marked. Pain referral zones are empty (no free source): leave empty, never invent. Rerun `scripts/verify_sources.py` and regenerate the review log after any source change. Straight Leg Raise angle and criterion, knee weakness or foot drop, lumbar weight-loss level and the elbow fall level stay "doctor to confirm".
+- **Status: RERUN done (2026-11-30, PR #129 open). Not Done.** `scripts/verify_sources.py` was broken by #100 (missing import) and is fixed with a test. All 35 pages loaded. Findings 2, 5 and 6 and the shoulder "TO VERIFY" sources stay open; 5 and 6 are on the doctor list. No source or question changed, so the review log needed no change. Details: the end of `docs/source-verification.md`.
 
 **ZD-8. Native review.** Every Urdu and Roman Urdu string in `nativeReview.ts`, the question banks, region and zone labels, phrase lists and the new TA-5 and TA-11 strings. Record the reviewer and date only if it happened. RTL layout is checked on the phone (TA-3 pass F).
 
-**ZD-9. Doctor session** (`docs/doctor-session.md`, 24 rows). See 0.7. Each answer becomes its own small PR.
+**ZD-9. Doctor session** (`docs/doctor-session.md`, 28 rows). See 0.7. Each answer becomes its own small PR.
 
 ### 0.5b Saud (server, ranking, chat, API)
 
@@ -884,7 +900,7 @@ No team member may fill these in. Until it happens, content stays "draft, awaiti
 
 | What | Where the questions are |
 |---|---|
-| Orthopedic doctor: D1 to D11 (D11: tell a doctor about an unfinished red-flag record, and how long to keep it) | section 6; `docs/doctor-session.md` (24 rows) |
+| Orthopedic doctor: D1 to D11 (D11: tell a doctor about an unfinished red-flag record, and how long to keep it) | section 6; `docs/doctor-session.md` (28 rows) |
 | Doctor: provisional choices to confirm or change | `docs/provisional-until-doctor.md`; `docs/open-points-for-doctor.md` |
 | Doctor: shoulder-tip pain mimic question (not drafted), shoulder muscle-to-zone map | D1; `docs/shoulder-pain-zones-proposal.md` |
 | Doctor: trace and description questions | plan section 17 |

@@ -42,7 +42,8 @@ def build_patient_report(narrowing: dict[str, Any]) -> dict[str, Any]:
     candidates = narrowing["candidates"]
     report = {
         "banner": BANNER,
-        "musclesThatMayBeInvolved": [c["muscleId"] for c in candidates],
+        # by name, never in score order: a patient sees no ranking (docs/pending.md SD-12). The doctor's list keeps the order.
+        "musclesThatMayBeInvolved": sorted(c["muscleId"] for c in candidates),
         "cluster": narrowing["cluster"],
         "guidance": GUIDANCE if candidates else NO_MUSCLES,
         "talkToDoctor": True,

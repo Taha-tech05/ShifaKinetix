@@ -172,7 +172,6 @@
      "iliococcygeus_muscle_right",
      "interosseus_sacro_iliac_ligament_left",
      "interosseus_sacro_iliac_ligament_right",
-     "nucleus_pulposus",
      "piriformis_muscle_left",
      "piriformis_muscle_right",
      "posterior_sacro_iliac_ligament_left",
@@ -1070,11 +1069,10 @@
    "side": null,
    "kind": "bone",
    "subRegions": [
-    "low_back_centre",
-    "buttock"
+    "low_back_centre"
    ],
    "rules": [
-    "nucleus-sacrospinous"
+    "lumbar-discs"
    ],
    "meshNames": [
     "Nucleus_pulposus001_Sphere053",
@@ -1124,7 +1122,7 @@
     "Nucleus_pulposus045_Sphere078",
     "Nucleus_pulposus_Sphere054"
    ],
-   "source": "name rule nucleus-sacrospinous: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule lumbar-discs: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "piriformis_muscle_left": {
@@ -1336,12 +1334,12 @@
     "buttock"
    ],
    "rules": [
-    "nucleus-sacrospinous"
+    "sacrospinous"
    ],
    "meshNames": [
     "Sacrospinous_ligamentl_Plane267"
    ],
-   "source": "name rule nucleus-sacrospinous: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule sacrospinous: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "sacrospinous_ligament_right": {
@@ -1354,12 +1352,12 @@
     "buttock"
    ],
    "rules": [
-    "nucleus-sacrospinous"
+    "sacrospinous"
    ],
    "meshNames": [
     "Sacrospinous_ligamentr_Plane267"
    ],
-   "source": "name rule nucleus-sacrospinous: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule sacrospinous: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "sacrum": {
