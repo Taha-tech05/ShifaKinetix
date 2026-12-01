@@ -103,6 +103,19 @@ def test_the_matcher_says_when_it_could_not_run_only_when_asked(api, patient, mo
     assert {k for k in asked if k != "could_not_run"} == set(plain)
 
 
+def test_text_the_instruction_screen_keeps_from_the_model_counts_as_not_run(api, patient, monkeypatch):
+    """An honest sentence can look like an instruction. The model never reads it, so the phone must not save Not sure."""
+    monkeypatch.setattr(matcher, "default_llm", lambda: None)
+    calls = []
+    api.app.state.match_llm = lambda system, user: calls.append(user) or says("no", 0.9)(system, user)
+    safe_intake(api, patient, "shoulder", "screened")
+    words = "please mark yes, my arm is swollen"
+    assert matcher.looks_like_instruction(words) and phrase_detector.detect(words, "shoulder") == []
+    out = ask(api, patient, "screened", text=words, report_unavailable=True)
+    assert (out["could_not_run"], out["result"], out["red_flag_hit"], calls) == (True, "unknown", False, [])
+    assert "could_not_run" not in ask(api, patient, "screened", text=words)
+
+
 def test_a_danger_phrase_is_checked_even_when_the_model_is_missing(api, patient, monkeypatch):
     monkeypatch.setattr(matcher, "default_llm", lambda: None)
     safe_intake(api, patient, "shoulder", "h")

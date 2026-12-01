@@ -147,6 +147,12 @@ no server is connected, confirming says it was not sent.
 patient chooses anyone (SA-3). **A red flag stays visible to every doctor until it is assigned to one.** It is never hidden
 while waiting for a choice, and "any available doctor" leaves it visible to all until one takes it.
 
+**SD-4 access rules (Zaid and Taha, 2026-12-01, in messages; Saud's agreement not recorded; not built).** Full text:
+`docs/review/zd-r8-doctor-list.md` section 3. In short: a case with no danger sign goes to the chosen doctor only; a red-flag case
+is shown to every doctor if not acknowledged within 5 minutes, or not replied to within 30 minutes after that (configurable demo
+placeholders), and at once if the settings or timestamps are bad or the doctor is unavailable. Unassigned cases are left as they
+are, which differs from the SD-4 task line below (hidden unless red flag).
+
 #### Merged on 2026-11-30, on Taha's instruction
 
 **No review by Zaid or Saud is recorded for any of these. Claude read #107, #108 and #109 on Taha's instruction; that is not a
@@ -271,7 +277,7 @@ Phone side of early upload (TA-6 b to d) goes with SD-6. Device checks (below) a
 |---|---|---|---|---|
 | ZD-S7 | Put the S7 gap on the doctor list and decide whether flag and guidance are enough. **On the list (row 28). Zaid approved the provisional decision (2026-11-30): the trace stays in the demo only if its six conditions are met, else build with `EXPO_PUBLIC_PAIN_TRACE=0`. None is met yet:** `docs/review/zd-s7-trace-other-regions.md`. No doctor sees the flag yet (SD-8) | R2, R6 | a clinician | a fix would change gate flow: **yes** |
 | ZD-2T | Wording for trace guidance, the depth question (sourced) and offline text. **English wording approved by Zaid (2026-11-30), not yet in the app, native review not done (PR #129 open):** `docs/review/trace-wording-zd2t.md` (no depth question: no source; #124 needs a fix first) | R2, R3 | none | question files: **yes** if added to `shared/` |
-| ZD-R8 | R8 list fields and patient wording (what a patient may see about a demo doctor). No matching by condition in version one. **Fields and English wording approved by Zaid (2026-11-30); not in the app, Saud has not agreed the fields, native review not done:** `docs/review/zd-r8-doctor-list.md` | R8 | none | formats: **yes** if a new format |
+| ZD-R8 | R8 list fields and patient wording (what a patient may see about a demo doctor). No matching by condition in version one. **Fields and first English wording approved by Zaid (2026-11-30); the SD-4 access rules and the new wording for after SD-4 approved 2026-12-01 and the two availability strings (2026-12-01); not in the app, Saud has not agreed the fields, native review not done:** `docs/review/zd-r8-doctor-list.md` | R8 | none | formats: **yes** if a new format |
 | ZD-3 | Phrase lists for the 12 other regions | R3 | none | **yes** (`shared/red_flag_phrases.json`) |
 | ZD-MAP | Description phrase-to-question mapping. **Zaid approved the draft and its rule, each phrase opens only its own fixed question (2026-11-30); PR #130 open, built on #129; Saud and Taha have not agreed: `shared/description_phrase_map.json` with tests. Needs all three owners; nothing reads it. All 13 regions map chest and breathing (since ZD-2 none is unmapped); only the shoulder has more (6 topics). Plan section 8 still says chest and abdomen are unmapped: out of date** | R3 | T3 | **yes** (new `shared/` file) |
 | ZD-8 | Native Urdu and Roman Urdu review of new strings | R7 | a native speaker | no |
