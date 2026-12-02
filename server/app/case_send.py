@@ -51,6 +51,9 @@ def _escalate_if_red_flag(c: Connection, intake_id: str, patient_id: str, gate: 
 
 def send_in(c: Connection, intake_id: str, patient_id: str, region: str, error: Callable) -> dict[str, Any]:
     """Send the patient's own assessment inside the caller's transaction. The caller has checked that it is theirs."""
+    thread = threads.get_thread(c, intake_id)
+    if store.is_unfinished(c, intake_id) and (thread is None or thread["status"] == threads.OPEN):  # SD-6
+        raise error(409, "NOT_FINISHED", "Please finish the safety questions before sending.")
     if not store.current_answers(c, intake_id):
         raise error(409, "NOTHING_TO_SEND", "This assessment has no answers on the server yet.")
     gate = store.run_gate(c, intake_id, "case_send")

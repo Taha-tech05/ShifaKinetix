@@ -31,6 +31,7 @@ NOTICE = (
     "A doctor has been asked to look at your messages. Please wait for their reply, "
     "and seek urgent care if you feel worse."
 )
+FINISH_FIRST = "Please finish the safety questions before continuing."
 NOTED = "Thank you, I have noted that. Please continue in the app, and talk to a doctor if you are worried."
 NEXT_MOVEMENT = "Next, please try the guided movement shown in the app. Move only as far as comfortable. Stop if pain is sharp or severe."
 _WORDING = {q["questionId"]: q for q in QUESTIONS}  # the shoulder bank (kept by this name); another region reads its own: _wording_for
@@ -115,7 +116,11 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
 
     answers, movements = store.gate_inputs(c, intake_id)
     state: dict[str, Any] | None = None
-    if answers is not None:
+    unfinished = store.is_unfinished(c, intake_id)  # SD-6: the gate and escalation work; the agent and any model do not
+    if unfinished:
+        gate = store.run_gate(c, intake_id, "chat_message_unfinished")  # never SAFE while unfinished
+        state = {"gate": gate, "pending": {"action": "escalate"} if gate["verdict"] == "RED_FLAG" else None}
+    elif answers is not None:
         try:
             agent = build_agent(store.DbAuditLog(c, "chat_message"))
             state = run_turn(agent, intake_id, answers, movements, store.current_context(c, intake_id).get("regionId"), region=region,
@@ -127,7 +132,7 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
         state = {"gate": gate, "pending": {"action": "escalate"}}
 
     gate = store.hold_for_open_hits(state["gate"], store.open_detector_questions(c, intake_id))
-    if answers is not None and gate["verdict"] != state["gate"]["verdict"]:
+    if answers is not None and not unfinished and gate["verdict"] != state["gate"]["verdict"]:
         # the agent has already logged its own (SAFE) result; the log must end with the result the server answers with
         store.DbAuditLog(c, "chat_message_held").record(intake_id, gate, answers)
     if (state.get("pending") or {}).get("action") != "escalate" and gate["verdict"] != "RED_FLAG":
@@ -137,7 +142,8 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
         threads.add_message(c, intake_id, "assistant", "escalation", reply, {"gate": gate["verdict"]})
         return _result(threads.ESCALATED, reply, "escalation", gate, state.get("pending"), written)
 
-    reply = _patient_reply(state, region)
+    waiting = unfinished and (state.get("pending") or {}).get("action") != "ask_question"  # a phrase hit's question comes first
+    reply = safe_patient_text(FINISH_FIRST, fallback_for(region)) if waiting else _patient_reply(state, region)
     threads.add_message(c, intake_id, "assistant", "message", reply, {"gate": gate["verdict"]})
     return _result(threads.OPEN, reply, "message", gate, state.get("pending"), written)
 

@@ -293,6 +293,25 @@ def hold_for_open_hits(gate: dict[str, Any], open_questions: set[str]) -> dict[s
     return {**gate, "verdict": "CLARIFY", "level": None, "firedRules": [*gate["firedRules"], *held]}
 
 
+def progress_row(c: Connection, intake_id: str):
+    return c.execute(select(db.intake_progress).where(db.intake_progress.c.intake_id == intake_id)).mappings().first()
+
+
+def is_unfinished(c: Connection, intake_id: str) -> bool:
+    """True only for an assessment started for early upload and not finalized yet (progress.py)."""
+    row = progress_row(c, intake_id)
+    return row is not None and row["completed_at"] is None
+
+
+def hold_for_unfinished(gate: dict[str, Any], unfinished: bool) -> dict[str, Any]:
+    """A partial assessment may only escalate, never clear: SAFE becomes CLARIFY. RED_FLAG and CLARIFY stay as they are."""
+    if gate.get("verdict") != "SAFE" or not unfinished:
+        return gate
+    held = {"ruleId": "H_UNFINISHED", "matchedAnswers": [], "source": POLICY,
+            "reason": "The assessment is not finished yet, so it cannot be judged safe."}
+    return {**gate, "verdict": "CLARIFY", "level": None, "firedRules": [*gate["firedRules"], held]}
+
+
 def run_gate(c: Connection, intake_id: str, cause: str) -> dict[str, Any]:
     """Recompute the gate from stored data and write one audit row, whatever the verdict."""
     region = intake_region(c, intake_id)
@@ -300,6 +319,7 @@ def run_gate(c: Connection, intake_id: str, cause: str) -> dict[str, Any]:
     answers, movements = gate_inputs(c, intake_id)
     gate = hold_for_open_hits(evaluate_session_gate(answers, movements, reviewed_followups(c, intake_id), region),
                               open_detector_questions(c, intake_id))
+    gate = hold_for_unfinished(gate, is_unfinished(c, intake_id))
     row = build_row(intake_id, gate, answers, bank.content_version if bank else region)
     c.execute(insert(db.audit_log).values(
         intake_id=intake_id, cause=cause, verdict=row["verdict"],
