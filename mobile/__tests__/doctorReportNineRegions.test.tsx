@@ -1,3 +1,4 @@
+import './support/mockBody3d';
 // The doctor report for the nine regions whose patients do no movements. The reports in the fixture came from a temporary real
 // server (one "yes" to one fixed muscle question each); quoted reference text was removed. Fictional data only.
 import { act, create } from 'react-test-renderer';

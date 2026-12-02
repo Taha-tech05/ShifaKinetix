@@ -1,3 +1,4 @@
+import './support/mockBody3d';
 import { act, create } from 'react-test-renderer';
 import ServerReport from '../src/app/server/report';
 import { useServer } from '../src/server/connection';

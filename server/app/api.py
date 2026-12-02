@@ -295,6 +295,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             "banner": BANNER,
             "downstream": "blocked_by_gate",
             "narrowing": None,
+            "selection": store.saved_selection(context),  # doctor-only; the patient report never carries it
             "muscleNote": None,
             "movementsNotUsed": [],
             "evidence": None,

@@ -1,3 +1,4 @@
+import './support/mockBody3d';
 import * as expoRouter from 'expo-router';
 import { act, create } from 'react-test-renderer';
 import type { ReactTestInstance } from 'react-test-renderer';
@@ -13,7 +14,7 @@ const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { sta
 let request: jest.SpyInstance;
 let tree: ReturnType<typeof create>;
 const text = () => JSON.stringify(tree.toJSON());
-const calls = () => request.mock.calls.filter((c) => !String(c[0]).endsWith('/auth/me')).map((c) => ({ url: String(c[0]), init: c[1] as RequestInit }));
+const calls = () => request.mock.calls.filter((c) => !String(c[0]).endsWith('/auth/me') && !String(c[0]).endsWith('/doctor-report')).map((c) => ({ url: String(c[0]), init: c[1] as RequestInit }));
 function connect(role: 'patient' | 'doctor' | 'physio') {
   useServer.setState({ status: 'connected', baseUrl: 'https://demo.example', identity: { id: 'demo', role } as never,
     api: new ApiClient('https://demo.example', 'tok', fetch, false, 200), error: '' });
@@ -69,12 +70,10 @@ describe('the doctor detail', () => {
     expect(text()).toContain('I have chest pain');
     expect(text()).toContain('Do you have chest pressure now?');
     expect(text()).toContain('RED_FLAG');
-    expect(text()).not.toContain('E_chest, M_breathing'); // rule codes are technical: one tap away
-    const more = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === 'Show sources and technical details')[0];
-    await act(async () => { more.props.onPress(); });
-    expect(text()).toContain('E_chest, M_breathing');
+    expect(text()).toContain('Escalated: RED_FLAG');
+    expect(text()).not.toContain('E_chest, M_breathing'); // rule codes are technical
+    expect(text()).toContain('Draft reply — Unreviewed');
     expect(text()).toContain('Edited by a doctor'); // version 2 is a doctor's edit of the app's fixed text
-    expect(text()).not.toContain('AI-generated, not a diagnosis');
     expect(text()).toContain('Draft, awaiting clinician review');
     expect(text()).toContain('Reply v2');
     expect(text()).not.toContain('Doctor only. Never shown to the patient.');
@@ -84,6 +83,7 @@ describe('the doctor detail', () => {
   test('shows a differential to the doctor only when the thread response has one', async () => {
     serve([detail({ differential: [{ condition: 'Subacromial impingement', reason: 'five of five', source: 'Michener 2009' }] })]);
     await render();
+    await press('Assessment');
     expect(text()).toContain('Doctor only. Never shown to the patient.');
     expect(text()).toContain('Subacromial impingement');
   });
@@ -91,6 +91,7 @@ describe('the doctor detail', () => {
   test('Make a new draft posts and reloads the thread', async () => {
     serve([detail({}, 1), detail({}, 2)], { 'POST https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(2) }] });
     await render();
+    await press('Assessment');
     await press('Make a new draft');
     expect(calls().map((c) => `${c.init.method} ${c.url.replace('https://demo.example', '')}`)).toEqual([
       'GET /doctor/threads/intake-1', 'POST /doctor/threads/intake-1/draft', 'GET /doctor/threads/intake-1']);
@@ -100,6 +101,7 @@ describe('the doctor detail', () => {
   test('an edit sends baseVersion (the latest) with soap and reply text, and shows filter warnings', async () => {
     serve([detail(), detail({}, 3)], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings: ['Names a drug: ibuprofen'] }] });
     await render();
+    await press('Assessment');
     await press('Edit draft');
     await type('Reply to the patient', 'Please come today.');
     await type('Plan (one per line)', 'Call the patient\nBook a visit');
@@ -116,6 +118,7 @@ describe('the doctor detail', () => {
   test('a stale baseVersion (409) says so, keeps the edit open and overwrites nothing', async () => {
     serve([detail()], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{ detail: { code: 'STALE' } }, 409] });
     await render();
+    await press('Assessment');
     await press('Edit draft');
     await type('Reply to the patient', 'My edit');
     await press('Save edit');
@@ -132,6 +135,7 @@ describe('the doctor detail', () => {
     serve([fixed(), detail({ latestDraft: draft(4, { status: 'approved' }), thread: { ...detail().thread, status: 'doctor_replied' } })],
       { 'POST https://demo.example/doctor/threads/intake-1/approve': [{ draft: draft(4, { status: 'approved' }), threadStatus: 'doctor_replied' }] });
     await render();
+    await press('Assessment');
     await press('Approve');
     expect(calls().some((c) => c.init.method === 'POST')).toBe(false);
     expect(text()).toContain('The patient will read exactly this:');
@@ -146,6 +150,7 @@ describe('the doctor detail', () => {
   test('Cancel in the confirm step sends nothing', async () => {
     serve([fixed()]);
     await render();
+    await press('Assessment');
     await press('Approve');
     await press('Cancel');
     expect(calls().some((c) => c.init.method === 'POST')).toBe(false);
@@ -161,13 +166,15 @@ describe('the doctor detail', () => {
     act(() => tree.unmount());
     serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft', soap: { ...SOAP, generatedBy: 'model' } }) })]);
     await render();
-    expect(text()).toContain('AI-generated, not a diagnosis');
+    expect(text()).toContain('AI Draft — Unreviewed');
+    await press('Assessment');
     expect(blocked()).toBe(true); // not the fixed text: it must be saved and checked first
   });
 
   test('an edit this phone did not save cannot be approved until it is checked', async () => {
     serve([detail()]);
     await render();
+    await press('Assessment');
     expect(blocked()).toBe(true);
     expect(text()).toContain('this phone has not checked this wording');
   });
@@ -175,6 +182,7 @@ describe('the doctor detail', () => {
   test.each([[['Names a drug: ibuprofen'], true], [[], false]])('after saving with warnings %j, approval blocked: %s', async (warnings, isBlocked) => {
     serve([detail(), detail({}, 3)], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings }] });
     await render();
+    await press('Assessment');
     await press('Edit draft');
     await type('Reply to the patient', 'Take rest.');
     await press('Save edit');
@@ -183,6 +191,7 @@ describe('the doctor detail', () => {
     act(() => tree.unmount());
     serve([detail({}, 3)]); // the screen is opened again in the same run: the result of the check is kept
     await render();
+    await press('Assessment');
     expect(blocked()).toBe(isBlocked);
     expect(calls().some((c) => c.url.endsWith('/approve'))).toBe(false);
   });
@@ -220,9 +229,10 @@ describe('the doctor detail', () => {
   test('the assessment report is requested only when the doctor opens it', async () => {
     serve([detail()], { 'GET https://demo.example/auth/me': [{ id: 'demo', role: 'doctor' }] });
     await render();
-    expect(calls().some((c) => c.url.endsWith('/doctor-report'))).toBe(false);
-    await press('Show the assessment report');
-    expect(calls().map((c) => c.url)).toContain('https://demo.example/intakes/intake-1/doctor-report');
+    const asked = () => request.mock.calls.map((c) => String(c[0]));
+    expect(asked().some((u) => u.endsWith('/doctor-report'))).toBe(false);
+    await press('Assessment');
+    expect(asked()).toContain('https://demo.example/intakes/intake-1/doctor-report');
   });
 
   test('a malformed thread is not shown', async () => {

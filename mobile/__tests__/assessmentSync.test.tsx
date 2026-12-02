@@ -1,3 +1,4 @@
+import './support/mockBody3d';
 import { act, create } from 'react-test-renderer';
 import { AssessmentSync } from '../src/gate/AssessmentSync';
 import { openSafetySession } from '../src/gate/safetySession';

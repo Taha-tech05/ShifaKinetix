@@ -9,8 +9,13 @@ export const View = host('View');
 export const Text = host('Text');
 export const TextInput = host('TextInput');
 export const Pressable = host('Pressable');
-export const ScrollView = host('ScrollView');
+// refreshControl is an element: rendered as a child so a test's JSON of the tree has no React internals in a prop
+export const ScrollView = ({ refreshControl, children, ...props }: { refreshControl?: ReactNode; children?: ReactNode } & Record<string, unknown>) =>
+  createElement('ScrollView', props, refreshControl ?? null, children);
 export const Modal = host('Modal');
+export const KeyboardAvoidingView = host('KeyboardAvoidingView');
+export const RefreshControl = host('RefreshControl');
+export const ActivityIndicator = host('ActivityIndicator');
 export const StyleSheet = { create: <T,>(s: T) => s, flatten: (s: unknown) => s };
 
 let rtl = false;

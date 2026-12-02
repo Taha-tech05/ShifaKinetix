@@ -1,0 +1,96 @@
+import { router } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { AppText } from '../components/AppText';
+import { Screen } from '../components/Screen';
+import { t as translate } from '../i18n';
+import type { AuditTrail } from '../reports/validation';
+import { useServer } from '../server/connection';
+import { DoctorRequired, useDoctorApi } from '../server/doctorAccess';
+import { Problem } from '../server/ServerScreen';
+import { useT } from '../store/settings';
+import { Chip } from '../ui/Chip';
+import { GlassCard } from '../ui/GlassCard';
+import { useTheme } from '../ui/ThemeProvider';
+import { answerChanges, auditTabs, snapshots } from './auditModel';
+import type { AuditTab } from './auditModel';
+import { prettyId } from './assessment';
+
+const TAB_LABEL = { gate: 'doctorUi.auditGate', answers: 'doctorUi.auditAnswers', snapshots: 'doctorUi.auditSnapshots', views: 'doctorUi.auditViews' } as const;
+const stamp = (iso: string) => `${iso.slice(0, 16).replace('T', ' ')} UTC`;
+
+/** The audit of one case (the one chosen in the Audit tab or opened from a report): a timeline in four tabs. Only tabs with entries are offered. */
+export function AuditView() {
+  const { colors } = useTheme();
+  const doctor = useDoctorApi();
+  const t = useT();
+  const id = useServer((s) => s.lookupId);
+  const api = doctor?.api;
+  const [state, setState] = useState<{ audit?: AuditTrail; error?: string }>({});
+  const [tab, setTab] = useState<AuditTab>('gate');
+  useEffect(() => {
+    if (!api || !id) return;
+    let active = true;
+    api.audit(id)
+      .then((audit) => { if (active) setState({ audit }); })
+      .catch((e: unknown) => { if (active) setState({ error: e instanceof Error ? e.message : translate('serverUi.auditError') }); });
+    return () => { active = false; };
+  }, [api, id]);
+  const a = state.audit;
+  const tabs = useMemo(() => (a ? auditTabs(a) : []), [a]);
+  const changes = useMemo(() => (a ? answerChanges(a.answerHistory) : []), [a]);
+  const snaps = useMemo(() => (a ? snapshots(a.contextHistory) : []), [a]);
+  if (!doctor || !id) return <DoctorRequired title={t('serverUi.auditTrail')} />;
+  const shown: AuditTab | null = a ? (tabs.includes(tab) ? tab : tabs[0] ?? null) : null;
+  return (
+    <Screen title={t('serverUi.auditTrail')} roleLabel={t('serverUi.roleDoctorChip')} onBack={() => router.back()}>
+      <AppText variant="secondary" color={colors.muted}>{t('serverUi.auditIntro', { id })}</AppText>
+      {!a && !state.error ? <AppText accessibilityRole="alert">{t('serverUi.auditLoading')}</AppText> : null}
+      <Problem text={state.error ? t('serverUi.auditUnavailable', { error: state.error }) : ''} />
+      {a ? (
+        <>
+          {tabs.length === 0 ? <AppText color={colors.muted}>{t('doctorUi.auditNothing')}</AppText> : null}
+          <View style={styles.tabs} accessibilityRole="tablist">
+            {tabs.map((k) => <Chip key={k} label={t(TAB_LABEL[k])} selected={shown === k} onPress={() => setTab(k)} />)}
+          </View>
+          {shown === 'gate' ? a.gateRuns.map((r) => (
+            <GlassCard key={r.id} airy>
+              <AppText variant="bodyStrong">{`${stamp(r.ts)} · ${r.verdict}`}</AppText>
+              <AppText variant="secondary" color={colors.muted}>{`${t('doctorUi.auditCause', { cause: r.cause })} · ${t('serverUi.ruleVersion', { version: r.ruleVersion })}`}</AppText>
+              {r.firedRules.length === 0 ? <AppText variant="secondary">{t('doctorReport.noRules')}</AppText> : null}
+              {r.firedRules.map((f) => (
+                <View key={f.ruleId}>
+                  <AppText>{f.ruleId === 'INPUT_INVALID' ? t('doctorUi.ruleInvalid') : f.reason}</AppText>
+                  <AppText variant="secondary" color={colors.muted}>{`${f.ruleId} · ${f.source}`}</AppText>
+                </View>
+              ))}
+            </GlassCard>
+          )) : null}
+          {shown === 'answers' ? changes.map((c) => (
+            <GlassCard key={`${c.seq}`} airy>
+              <AppText variant="bodyStrong">{prettyId(c.questionId.replace(/^Q_SAFETY_/i, ''))}</AppText>
+              <AppText>{t('doctorUi.auditChange', { from: c.from === 'unknown' ? t('doctorReport.notSure') : c.from, to: c.to === 'unknown' ? t('doctorReport.notSure') : c.to })}</AppText>
+              <AppText variant="secondary" color={colors.muted}>{stamp(c.at)}</AppText>
+            </GlassCard>
+          )) : null}
+          {shown === 'snapshots' ? snaps.map((s) => (
+            <GlassCard key={s.seq} airy>
+              <AppText variant="bodyStrong">{stamp(s.at)}</AppText>
+              <AppText variant="secondary" color={colors.muted}>{t('doctorUi.auditSnapshotLine', { movements: s.movements, answers: s.answers, narrowing: s.narrowing })}</AppText>
+            </GlassCard>
+          )) : null}
+          {shown === 'views' ? a.doctorActions.map((d) => (
+            <GlassCard key={d.id} airy>
+              <AppText variant="bodyStrong">{stamp(d.at)}</AppText>
+              <AppText variant="secondary" color={colors.muted}>{`${d.doctorId} · ${d.action}`}</AppText>
+            </GlassCard>
+          )) : null}
+        </>
+      ) : null}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  tabs: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+});

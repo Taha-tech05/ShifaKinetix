@@ -1,6 +1,6 @@
 import { act, create } from 'react-test-renderer';
 import type { ReactTestInstance } from 'react-test-renderer';
-import DoctorThreadsRoute from '../src/app/doctor/threads';
+import DoctorThreadsRoute from '../src/app/doctor/(tabs)/threads';
 import { useServer } from '../src/server/connection';
 import { ApiClient } from '../src/storage/apiClient';
 import { summary } from './support/doctorThreadsFixtures';
