@@ -194,8 +194,8 @@
           "label": "Low back, on the painful side",
           "labels": {
             "en": "Low back, on the painful side",
-            "ur": "کمر کا نچلا حصہ، دردناک طرف",
-            "roman": "Kamar ka nichla hissa, dardnaak taraf"
+            "ur": "کمر کا نچلا حصہ، درد والی طرف",
+            "roman": "Kamar ka nichla hissa, dard wali taraf"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm",
@@ -208,8 +208,8 @@
           "label": "Buttock",
           "labels": {
             "en": "Buttock",
-            "ur": "کولہا",
-            "roman": "Kolha"
+            "ur": "سرین (کولہے کا پچھلا گوشت والا حصہ)",
+            "roman": "Sureen (kolhe ka pichhla gosht wala hissa)"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm",
@@ -268,13 +268,13 @@
       },
       "startPosition": {
         "en": "Stand next to a wall with your feet apart and your hands on your lower back.",
-        "ur": "دیوار کے پاس پاؤں کھول کر کھڑے ہوں اور ہاتھ کمر کے نچلے حصے پر رکھیں۔",
-        "roman": "Deewar ke paas paaon khol kar khaRay hon aur haath kamar ke nichlay hissay par rakhein."
+        "ur": "دیوار کے پاس دونوں پاؤں کے درمیان تھوڑا فاصلہ رکھ کر کھڑے ہوں اور ہاتھ کمر کے نچلے حصے پر رکھیں۔",
+        "roman": "Deewar ke paas dono paaon ke darmiyan thora faasla rakh kar khare hon aur haath kamar ke nichle hisse par rakhein."
       },
       "instruction": {
         "en": "Gently lean backward a little, then return.",
-        "ur": "آہستہ سے تھوڑا سا پیچھے جھکیں، پھر واپس آئیں۔",
-        "roman": "Aahista se thora sa peechay jhukein, phir wapas aayein."
+        "ur": "آہستہ سے تھوڑا سا پیچھے جھکیں، پھر واپس سیدھے کھڑے ہو جائیں۔",
+        "roman": "Aahista se thora sa peeche jhukein, phir wapas seedhe khare ho jayein."
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Lean back only a little.",
@@ -319,8 +319,8 @@
           "label": "Low back, on the painful side",
           "labels": {
             "en": "Low back, on the painful side",
-            "ur": "کمر کا نچلا حصہ، دردناک طرف",
-            "roman": "Kamar ka nichla hissa, dardnaak taraf"
+            "ur": "کمر کا نچلا حصہ، درد والی طرف",
+            "roman": "Kamar ka nichla hissa, dard wali taraf"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm",
@@ -333,8 +333,8 @@
           "label": "Buttock",
           "labels": {
             "en": "Buttock",
-            "ur": "کولہا",
-            "roman": "Kolha"
+            "ur": "سرین (کولہے کا پچھلا گوشت والا حصہ)",
+            "roman": "Sureen (kolhe ka pichhla gosht wala hissa)"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm",
@@ -393,13 +393,13 @@
       },
       "startPosition": {
         "en": "Stand next to a wall or chair with your feet apart.",
-        "ur": "دیوار یا کرسی کے پاس پاؤں کھول کر کھڑے ہوں۔",
-        "roman": "Deewar ya kursi ke paas paaon khol kar khaRay hon."
+        "ur": "دیوار یا کرسی کے پاس دونوں پاؤں کے درمیان فاصلہ رکھ کر کھڑے ہوں۔",
+        "roman": "Deewar ya kursi ke paas dono paaon ke darmiyan faasla rakh kar khare hon."
       },
       "instruction": {
         "en": "Slide one hand down the side of your leg, then the other side.",
-        "ur": "ایک ہاتھ کو ٹانگ کے ساتھ نیچے سرکائیں، پھر دوسری طرف۔",
-        "roman": "Aik haath ko tang ke saath neeche sarkayein, phir doosri taraf."
+        "ur": "ایک ہاتھ کو ٹانگ کی بیرونی طرف نیچے سرکائیں، پھر دوسری طرف بھی یہی حرکت کریں۔",
+        "roman": "Aik haath ko taang ki baironi taraf neeche sarkayein, phir doosri taraf bhi yehi harkat karein."
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Hold a wall or a sturdy chair so you cannot fall. Slide your hand down only as far as is comfortable.",
@@ -432,8 +432,8 @@
           "label": "Groin or front of the hip",
           "labels": {
             "en": "Groin or front of the hip",
-            "ur": "پیڑو یا کولہے کا اگلا حصہ",
-            "roman": "Pairoo ya kolhay ka agla hissa"
+            "ur": "ران کی جڑ یا کولہے کا اگلا حصہ",
+            "roman": "Raan ki jar ya kolhe ka agla hissa"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm",
@@ -460,8 +460,8 @@
           "label": "Low back, on the painful side",
           "labels": {
             "en": "Low back, on the painful side",
-            "ur": "کمر کا نچلا حصہ، دردناک طرف",
-            "roman": "Kamar ka nichla hissa, dardnaak taraf"
+            "ur": "کمر کا نچلا حصہ، درد والی طرف",
+            "roman": "Kamar ka nichla hissa, dard wali taraf"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm",
@@ -511,13 +511,13 @@
       },
       "instruction": {
         "en": "Lift the knee of the painful side toward your chest, then lower it.",
-        "ur": "دردناک طرف کا گھٹنا سینے کی طرف اٹھائیں، پھر نیچے لائیں۔",
-        "roman": "Dardnaak taraf ka ghutna seenay ki taraf uthayein, phir neeche layein."
+        "ur": "جس طرف درد ہے، اس طرف کے گھٹنے کو سینے کی طرف اٹھائیں، پھر نیچے لائیں۔",
+        "roman": "Jis taraf dard hai, us taraf ke ghutne ko seene ki taraf uthayein, phir neeche layein."
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to foran ruk jayein."
       },
       "inPatientFlow": true,
       "order": 2,
@@ -544,8 +544,8 @@
           "label": "Buttock",
           "labels": {
             "en": "Buttock",
-            "ur": "کولہا",
-            "roman": "Kolha"
+            "ur": "سرین (کولہے کا پچھلا گوشت والا حصہ)",
+            "roman": "Sureen (kolhe ka pichhla gosht wala hissa)"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm",
@@ -614,12 +614,12 @@
       "name": {
         "en": "Lift your hips, lying down",
         "ur": "لیٹ کر کولہے اوپر اٹھائیں",
-        "roman": "Late kar kolhay oopar uthayein"
+        "roman": "Lait kar kolhe oopar uthayein"
       },
       "startPosition": {
         "en": "Lie on your back with your knees bent and your feet flat on the floor.",
-        "ur": "پیٹھ کے بل لیٹیں، گھٹنے موڑیں اور پاؤں فرش پر سیدھے رکھیں۔",
-        "roman": "Peeth ke bal letein, ghutnay moRein aur paaon farsh par seedhay rakhein."
+        "ur": "پیٹھ کے بل لیٹیں، گھٹنے موڑیں اور دونوں پاؤں کے تلوے فرش پر رکھیں۔",
+        "roman": "Peeth ke bal laitein, ghutne morein aur dono paaon ke talwe farsh par rakhein."
       },
       "instruction": {
         "en": "Lift your hips off the floor, then lower slowly.",
@@ -628,8 +628,8 @@
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling. Lift only a little way and lower slowly.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔ صرف تھوڑا سا اٹھیں اور آہستہ سے نیچے آئیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein. Sirf thora sa uthein aur aahista se neeche aayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو فوراً رک جائیں۔ کولہوں کو صرف تھوڑا سا اوپر اٹھائیں اور آہستہ سے نیچے لائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to foran ruk jayein. Kolhon ko sirf thora sa oopar uthayein aur aahista se neeche layein."
       },
       "inPatientFlow": false,
       "order": null,
@@ -668,8 +668,8 @@
           "label": "Buttock",
           "labels": {
             "en": "Buttock",
-            "ur": "کولہا",
-            "roman": "Kolha"
+            "ur": "سرین (کولہے کا پچھلا گوشت والا حصہ)",
+            "roman": "Sureen (kolhe ka pichhla gosht wala hissa)"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm",
@@ -682,8 +682,8 @@
           "label": "Low back, on the painful side",
           "labels": {
             "en": "Low back, on the painful side",
-            "ur": "کمر کا نچلا حصہ، دردناک طرف",
-            "roman": "Kamar ka nichla hissa, dardnaak taraf"
+            "ur": "کمر کا نچلا حصہ، درد والی طرف",
+            "roman": "Kamar ka nichla hissa, dard wali taraf"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm",
@@ -724,12 +724,12 @@
       "name": {
         "en": "Lift your top leg, lying on your side",
         "ur": "پہلو کے بل لیٹ کر اوپر والی ٹانگ اٹھائیں",
-        "roman": "Pehlu ke bal late kar oopar wali tang uthayein"
+        "roman": "Pehlu ke bal lait kar oopar wali taang uthayein"
       },
       "startPosition": {
         "en": "Lie on your side with the painful side up.",
-        "ur": "پہلو کے بل لیٹیں، دردناک طرف اوپر رکھیں۔",
-        "roman": "Pehlu ke bal letein, dardnaak taraf oopar rakhein."
+        "ur": "پہلو کے بل اس طرح لیٹیں کہ درد والی طرف اوپر ہو۔",
+        "roman": "Pehlu ke bal is tarah laitein ke dard wali taraf oopar ho."
       },
       "instruction": {
         "en": "Lift the top leg straight up, then lower slowly.",
@@ -738,8 +738,8 @@
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to foran ruk jayein."
       },
       "inPatientFlow": false,
       "order": null,
@@ -763,8 +763,8 @@
           "label": "Buttock",
           "labels": {
             "en": "Buttock",
-            "ur": "کولہا",
-            "roman": "Kolha"
+            "ur": "سرین (کولہے کا پچھلا گوشت والا حصہ)",
+            "roman": "Sureen (kolhe ka pichhla gosht wala hissa)"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm",
@@ -777,8 +777,8 @@
           "label": "Groin or front of the hip",
           "labels": {
             "en": "Groin or front of the hip",
-            "ur": "پیڑو یا کولہے کا اگلا حصہ",
-            "roman": "Pairoo ya kolhay ka agla hissa"
+            "ur": "ران کی جڑ یا کولہے کا اگلا حصہ",
+            "roman": "Raan ki jar ya kolhe ka agla hissa"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm",
@@ -851,8 +851,8 @@
       },
       "startPosition": {
         "en": "Sit on a chair with your hand on the outer side of your knee.",
-        "ur": "کرسی پر بیٹھیں اور ہاتھ گھٹنے کی باہر کی طرف رکھیں۔",
-        "roman": "Kursi par baithein aur haath ghutnay ki bahar ki taraf rakhein."
+        "ur": "کرسی پر بیٹھیں اور اپنا ہاتھ گھٹنے کے بیرونی حصے پر رکھیں۔",
+        "roman": "Kursi par baithein aur apna haath ghutne ke baironi hisse par rakhein."
       },
       "instruction": {
         "en": "Turn your foot inward so your thigh turns outward, against your hand's pressure on the knee.",
@@ -861,8 +861,8 @@
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to foran ruk jayein."
       },
       "inPatientFlow": true,
       "order": 3,
@@ -1525,8 +1525,8 @@
           "label": "Foot or toes",
           "labels": {
             "en": "Foot or toes",
-            "ur": "پاؤں یا انگلیاں",
-            "roman": "Paaon ya ungliyan"
+            "ur": "پاؤں یا پاؤں کی انگلیاں",
+            "roman": "Paaon ya paaon ki ungliyan"
           },
           "review": "draft, awaiting clinician review",
           "source": "unsourced, doctor to confirm"

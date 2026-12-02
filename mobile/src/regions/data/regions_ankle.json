@@ -13,8 +13,8 @@
    "id": "shin_front",
    "labels": {
     "en": "Front of the shin",
-    "ur": "ٹانگ کی اگلی ہڈی",
-    "roman": "Tang ki agli haddi"
+    "ur": "ٹانگ کے نچلے حصے کا سامنے والا حصہ",
+    "roman": "Taang ke nichle hisse ka samne wala hissa"
    },
    "review": "draft, awaiting clinician review",
    "urduNeedsNativeReview": true
@@ -133,8 +133,8 @@
    "id": "toes_underside",
    "labels": {
     "en": "Underside of the toes",
-    "ur": "انگلیوں کا نچلا حصہ",
-    "roman": "Ungliyon ka nichla hissa"
+    "ur": "پاؤں کی انگلیوں کا نچلا حصہ",
+    "roman": "Paaon ki ungliyon ka nichla hissa"
    },
    "review": "draft, awaiting clinician review",
    "urduNeedsNativeReview": true
