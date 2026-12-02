@@ -43,6 +43,8 @@ export function DoctorList({ intakeId, urgent = false, onAcknowledged, directory
   };
   const pick = (id: string) => {
     if (state === 'sending' || state === 'acknowledged') return;
+    // an unavailable doctor cannot be chosen (SD-5); "any available doctor" always can
+    if (listed.some((d) => d.id === id && d.available === false)) return;
     setSelected(id);
     setState('idle');
   };
@@ -64,13 +66,15 @@ export function DoctorList({ intakeId, urgent = false, onAcknowledged, directory
       <BotBubble>{t('doctorList.title')}</BotBubble>
       {urgent ? <BotBubble tone="alert">{t('doctorList.urgentNote')}</BotBubble> : null}
       <BotBubble>{t('doctorList.same')}</BotBubble>
-      {/* while the server does not limit who opens a case (docs/pending.md SD-4): choosing here limits nothing, and says so */}
+      {/* SD-4: who can see a case after a choice (approved wording, docs/review/zd-r8-doctor-list.md) */}
       <BotBubble tone="caution">{t('doctorList.access')}</BotBubble>
       <RadioCard icon="people-outline" title={t('doctorList.any')} sub={t('doctorList.anySub')} selected={selected === ANY} onPress={() => pick(ANY)} />
       {listed.map((d) => (
-        <RadioCard key={d.id} icon="person-outline" tone="navy" title={t('doctorList.name', { letter: d.letter })} sub={t('doctorList.demo')}
-          selected={selected === d.id} onPress={() => pick(d.id)} />
+        <RadioCard key={d.id} icon="person-outline" tone="navy" title={t('doctorList.name', { letter: d.letter })}
+          sub={d.available === false ? `${t('doctorList.demo')} · ${t('doctorList.unavailable')}` : t('doctorList.demo')}
+          selected={selected === d.id} disabled={d.available === false} onPress={() => pick(d.id)} />
       ))}
+      {listed.some((d) => d.available !== undefined) ? <BotBubble>{t('doctorList.availability')}</BotBubble> : null}
       {doctors === 'failed' ? <BotBubble tone="caution">{t('doctorList.failed')}</BotBubble> : null}
       <Button label={t(state === 'sending' ? 'care.sending' : 'doctorList.confirm')} disabled={state === 'sending' || intakeId === undefined}
         onPress={() => { void confirm(); }} />

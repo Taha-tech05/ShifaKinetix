@@ -4,6 +4,20 @@
 import type { TKey } from './index';
 
 export const AWAITING_NATIVE_REVIEW: TKey[] = [
+  // doctor Take and Acknowledge (SD-4 phone side) (machine-written ur and roman)
+  'doctorCase.title',
+  'doctorCase.unassigned',
+  'doctorCase.offered',
+  'doctorCase.anyTaken',
+  'doctorCase.yours',
+  'doctorCase.other',
+  'doctorCase.openToAll',
+  'doctorCase.acknowledged',
+  'doctorCase.ackNote',
+  'doctorCase.take',
+  'doctorCase.acknowledge',
+  'doctorCase.failed',
+  'doctorCase.actionFailed',
   // server screens in the demo, and the booking labels (machine-written ur and roman)
   'serverUi.demoNote',
   'serverUi.rolePatient',

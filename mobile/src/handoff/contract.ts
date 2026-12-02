@@ -9,7 +9,8 @@
 export type SendResult = { status: 'acknowledged' } | { status: 'not_sent' };
 
 /** Only clearly fake demo doctors may be listed. `letter` makes the name ("Demo Doctor A"): there is no free-text name. */
-export interface DemoDoctor { id: string; letter: string; demo: true }
+/** `available`: a demo setting (SD-5). It does NOT mean the doctor is online or will reply. Missing (the fixture) means available. */
+export interface DemoDoctor { id: string; letter: string; demo: true; available?: boolean }
 
 export interface DoctorDirectory {
   list(): Promise<DemoDoctor[]>;
