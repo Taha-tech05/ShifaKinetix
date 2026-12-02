@@ -900,7 +900,7 @@ it, with caught, missed and false alarms recorded, and tests pass with the metho
 | SA-3 | Merged (#102): an uploaded red flag escalates once, in all 13 regions; thread wording and draft use the intake's own region | A review by Zaid or Taha. Unfinished records wait for D11 |
 | SA-4 | Merged (#102): nine regions ranked from the fixed muscle questions, in the existing `narrowing` key | A review. The server leaves out the phone's tapped-spot starting value |
 | SA-5 | Merged (#101): reproduced by a test, then fixed; all 13 regions covered | Check the review is recorded |
-| SA-6 | First fix merged (#102): chat and the matcher accept an optional `region`; the matcher uses the intake's content version and region wording | **TA-7: the phone must send `region`.** Switching regions on waits for ZD-2, ZD-3, ZD-6 and the agreement DEC-2 needs |
+| SA-6 | **Knee switched on in a draft change (SD-7; `docs/review/knee-typing-check.md`), not merged until Saud checks the knee phrases.** First fix merged (#102): chat and the matcher accept an optional `region`; the matcher uses the intake's content version and region wording | **TA-7: the phone must send `region`.** Switching regions on waits for ZD-2, ZD-3, ZD-6 and the agreement DEC-2 needs |
 | SA-7 | Not started. TA-6(a) is merged (#105) | DEC-3: Saud's and Zaid's agreement not recorded; two questions in it are open |
 | SA-8 | Not started | DEC-4, DEC-5 (agreement not recorded), TEAM-6 |
 | SA-9 | Merged (#102): `GET /intakes` | A review. TA-7: the phone's case list and My Care |

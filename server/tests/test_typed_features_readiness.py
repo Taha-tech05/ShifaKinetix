@@ -19,13 +19,15 @@ from app import chat, phrase_detector
 from app.gate import BANKS, SHARED_DIR
 
 DRAFT = json.loads((SHARED_DIR / "red_flag_phrases_draft_s10.json").read_text(encoding="utf-8"))["entries"]
+# the entries of a region that is already switched on are in the live list, and go through the same flows as the drafts
+POOL = [*DRAFT, *(e for e in phrase_detector.ENTRIES if e.get("region", "shoulder") != "shoulder")]
 REGIONS = [r for r in BANKS if r != "shoulder"]
 
 
 def first_per_question():
     """One entry for each (region, question), taking the three languages in turn so each one goes through the flows."""
     found: dict[tuple[str, str], list] = {}
-    for entry in DRAFT:
+    for entry in POOL:
         found.setdefault((entry["region"], entry["questionId"]), []).append(entry)
     return [entries[n % len(entries)] for n, (_, entries) in enumerate(sorted(found.items()))]
 
@@ -113,7 +115,7 @@ def test_the_matcher_names_the_opened_question_and_answers_nothing(api, patient,
 
 def two_questions(region):
     """Two yes/no draft entries of one region whose phrases together open both of their questions."""
-    entries = [e for e in DRAFT if e["region"] == region and e["lang"] == "en"
+    entries = [e for e in POOL if e["region"] == region and e["lang"] == "en"
                and BANKS[region].by_id[e["questionId"]]["type"] == "yesno"]
     first = entries[0]
     second = next(e for e in entries if e["questionId"] != first["questionId"])
