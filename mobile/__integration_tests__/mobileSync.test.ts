@@ -10,6 +10,7 @@ import * as SafetyCoordinator from '../src/gate/safetySession';
 import { submitMovementDurable, goBackDurable } from '../src/flow/live';
 import { loadCases } from '../src/server/cases';
 import { checkInQuestions, sendCheckIn } from '../src/care/checkInApi';
+import ankleCases from '../../shared/gate_test_cases_ankle.json';
 import kneeCases from '../../shared/gate_test_cases_knee.json';
 import { LOW_RISK } from '../__tests__/support/safetyAnswers';
 
@@ -203,12 +204,13 @@ test('a check-in: calm, then a danger answer escalates; another region is refuse
   const danger = await sendCheckIn(patient, id, 'two', 'worse', [{ ...calm[0], value: true }]);
   expect(danger.gate.verdict).toBe('RED_FLAG');
   expect(danger.escalated).toBe(true);
-  const kneeId = `http-checkin-knee-${++sequence}`;
-  await opened.store.createIntake(kneeId, 'knee');
-  const knee = (kneeCases.cases as { answers: SafetyAnswer[]; expectedOutput: { verdict: string } }[]).find((c) => c.expectedOutput.verdict === 'SAFE')!;
-  for (const a of knee.answers) await opened.store.saveAnswer(kneeId, a);
-  await opened.store.syncOrdered(kneeId, 'fictional-patient', (e) => patient.send(e));
-  await expect(sendCheckIn(patient, kneeId, 'k', 'same', [])).rejects.toMatchObject({ kind: 'region' });
+  // a region that is still off (the knee is on since SD-7)
+  const offId = `http-checkin-ankle-${++sequence}`;
+  await opened.store.createIntake(offId, 'ankle');
+  const off = (ankleCases.cases as { answers: SafetyAnswer[]; expectedOutput: { verdict: string } }[]).find((c) => c.expectedOutput.verdict === 'SAFE')!;
+  for (const a of off.answers) await opened.store.saveAnswer(offId, a);
+  await opened.store.syncOrdered(offId, 'fictional-patient', (e) => patient.send(e));
+  await expect(sendCheckIn(patient, offId, 'k', 'same', [])).rejects.toMatchObject({ kind: 'region' });
 }, 30000);
 
 // T6: a knee intake is uploaded with its region and judged by the SERVER under the knee bank; the answers are the same ones the phone judged.

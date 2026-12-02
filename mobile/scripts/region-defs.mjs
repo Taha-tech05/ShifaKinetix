@@ -35,6 +35,13 @@ export const NAMES = {
   head: L('head and jaw', 'سر اور جبڑا', 'sar aur jabra'),
 };
 export const SIDE_WORD = { right: L('Right', 'دایاں', 'Dayan'), left: L('Left', 'بایاں', 'Bayan') };
+// Native review ZD-8 (Zaid): these regions take the oblique form of the side word. Other regions keep SIDE_WORD.
+export const SIDE_WORD_BY_REGION = {
+  elbow: { right: L('Right', 'دائیں', 'Daayin'), left: L('Left', 'بائیں', 'Baayin') },
+  wrist: { right: L('Right', 'دائیں', 'Daayin'), left: L('Left', 'بائیں', 'Baayin') },
+  calf: { right: L('Right', 'دائیں', 'Daayin'), left: L('Left', 'بائیں', 'Baayin') },
+  forearm: { right: L('Right', 'دائیں', 'Daayein'), left: L('Left', 'بائیں', 'Baayein') },
+};
 
 // ---- boxes: [id, u, v, w] relative to the anchor. u = outward (sided) or the patient's left (midline), v = up, w = front. null = open. ----
 const O = null;

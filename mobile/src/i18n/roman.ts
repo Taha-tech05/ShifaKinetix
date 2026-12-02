@@ -381,7 +381,7 @@ export const roman: Translations = {
     front: 'samne',
     back: 'peeche',
     side: 'pehlu',
-    scapular: 'kandhe ki haddi',
+    scapular: 'Kandhe ke pichhle hisse ki chapti haddi',
   },
   followUp: {
     placeholderTag: 'Aarzi sawal, clinician ke jaiza ka muntazir',

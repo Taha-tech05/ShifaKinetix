@@ -50,7 +50,7 @@ def test_without_a_region_a_new_intake_is_a_shoulder_one_as_before(api, patient,
 
 
 @pytest.mark.parametrize("send", [chat, match])
-@pytest.mark.parametrize("region", sorted(set(BANKS) - {"shoulder"}))
+@pytest.mark.parametrize("region", sorted(set(BANKS) - phrase_detector.READY_REGIONS))
 def test_a_named_region_that_is_off_is_refused_and_creates_nothing(api, patient, send, region):
     reply = send(api, patient, f"off-{region}", region=region)
     assert reply.status_code == 409 and reply.json()["detail"]["code"] == "REGION_NOT_ENABLED"
