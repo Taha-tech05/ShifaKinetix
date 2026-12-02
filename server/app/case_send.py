@@ -104,7 +104,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                                     .order_by(db.audit_log.c.id.desc()).limit(1)).scalar_one_or_none()
                 cases.append({**state_of(c, row["intake_id"]), "patientId": row["patient_id"],
                               "patientName": threads.patient_name(c, row["patient_id"]),
-                              "region": store.intake_region(c, row["intake_id"]), "lastGateVerdict": verdict})
+                              "region": store.intake_region(c, row["intake_id"]), "lastGateVerdict": verdict,
+                              **threads.waiting_signal(c, row["intake_id"])})
             return {"cases": cases, "total": c.execute(select(func.count()).select_from(table).where(mine)).scalar_one()}
 
     @app.post("/doctor/sent/{intake_id}/reply")
@@ -137,5 +138,44 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 store.record_doctor_action(c, intake_id, user["id"], "replied_to_sent_case")
             result = state_of(c, intake_id)
         if escalated:  # raised outside the block, so an escalation made just now is saved, not rolled back
+            raise error(409, "CASE_ESCALATED", "This case now has a danger sign. Answer it in the escalated thread.")
+        return result
+
+    @app.post("/doctor/sent/{intake_id}/followups")
+    def follow_up(intake_id: str, body: dict[str, Any] = Body(...), user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
+        """A further reply to a sent case that already has its first reply. `lastSeenMessageId` is the newest patient message the
+        doctor has read: if the patient wrote since, nothing is sent (`409 STALE_THREAD`). The text filter and the gate apply as
+        for the first reply. The same lastSeenMessageId and words again store nothing twice."""
+        with engine.begin() as c:
+            readable_intake(c, intake_id, user)  # who may open the case comes first, before anything about the body
+            text, seen = body.get("replyText"), body.get("lastSeenMessageId")
+            if set(body) != {"replyText", "lastSeenMessageId"} or not isinstance(text, str) or not text.strip() \
+                    or len(text) > threads.MAX_REPLY or not isinstance(seen, int) or isinstance(seen, bool) or seen < 0:
+                raise error(422, "FOLLOWUP_MALFORMED", f"Send replyText (1 to {threads.MAX_REPLY} characters) and lastSeenMessageId.")
+            row = get_send(c, intake_id)
+            if row is None:
+                raise error(404, "CASE_NOT_SENT", "The patient has not sent this assessment.")
+            if row["replied_at"] is None:
+                raise error(409, "NO_FIRST_REPLY", "Send the first reply first.")
+            if state_of(c, intake_id)["state"] == ESCALATED:
+                raise error(409, "CASE_ESCALATED", "This case has a danger sign. Answer it in the escalated thread.")
+            if threads.newest_patient_message_id(c, intake_id) > seen:
+                raise error(409, "STALE_THREAD", "The patient wrote since you last read the thread. Read it, then reply.")
+            reasons = threads.reply_warnings(text)
+            if reasons:
+                raise error(422, "REPLY_BLOCKED", f"This reply cannot be sent to a patient ({', '.join(reasons)}). Reword it.")
+            doctor_messages = [m for m in threads.messages(c, intake_id) if m["role"] == "doctor"]
+            last = doctor_messages[-1] if doctor_messages else None
+            if last and last["meta"].get("followUp") and last["meta"].get("lastSeen") == seen and last["text"] == text.strip():
+                return state_of(c, intake_id)  # the same reply again: nothing is stored twice
+            gate = store.run_gate(c, intake_id, "sent_case_followup")
+            _escalate_if_red_flag(c, intake_id, row["patient_id"], gate, "sent_case_followup")
+            escalated = state_of(c, intake_id)["state"] == ESCALATED
+            if not escalated:
+                threads.add_message(c, intake_id, "doctor", "reply", text.strip(),
+                                    {"sentCase": True, "followUp": True, "lastSeen": seen, "approvedBy": user["id"]})
+                store.record_doctor_action(c, intake_id, user["id"], "followed_up_sent_case")
+            result = state_of(c, intake_id)
+        if escalated:  # raised outside the block, so the escalation made just now is saved, not rolled back
             raise error(409, "CASE_ESCALATED", "This case now has a danger sign. Answer it in the escalated thread.")
         return result

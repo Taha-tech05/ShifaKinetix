@@ -102,6 +102,25 @@ def doctor_reply_signal(c: Connection, intake_id: str) -> dict[str, Any]:
             "lastDoctorMessageAt": _iso(row[1]) if row else None}
 
 
+def waiting_signal(c: Connection, intake_id: str) -> dict[str, Any]:
+    """Whether a patient message is newer than the last approved doctor reply, and when the newest patient message came.
+
+    Only an approved reply (a `doctor` message) clears it. Reading, opening or drafting never does. For the doctor only.
+    """
+    last_reply = c.execute(select(func.max(db.chat_messages.c.id))
+                           .where(db.chat_messages.c.intake_id == intake_id, db.chat_messages.c.role == "doctor")).scalar_one()
+    newest = c.execute(select(db.chat_messages.c.id, db.chat_messages.c.created_at)
+                       .where(db.chat_messages.c.intake_id == intake_id, db.chat_messages.c.role == "patient")
+                       .order_by(db.chat_messages.c.id.desc()).limit(1)).first()
+    return {"awaitingDoctor": newest is not None and (last_reply is None or newest[0] > last_reply),
+            "lastPatientMessageAt": _iso(newest[1]) if newest else None}
+
+
+def newest_patient_message_id(c: Connection, intake_id: str) -> int:
+    return c.execute(select(func.coalesce(func.max(db.chat_messages.c.id), 0))
+                     .where(db.chat_messages.c.intake_id == intake_id, db.chat_messages.c.role == "patient")).scalar_one()
+
+
 def patient_name(c: Connection, patient_id: str) -> str | None:
     """The patient display name for the doctor thread list (never the email), or None if they gave none."""
     name = c.execute(select(db.users.c.display_name).where(db.users.c.id == patient_id)).scalar_one_or_none()
@@ -134,7 +153,8 @@ def list_threads(c: Connection, status: str | None = None, limit: int | None = N
         count = c.execute(select(func.count()).select_from(db.chat_messages)
                           .where(db.chat_messages.c.intake_id == r["intake_id"])).scalar_one()
         out.append({"intakeId": r["intake_id"], "patientId": r["patient_id"], "patientName": patient_name(c, r["patient_id"]),
-                    "status": r["status"], "escalatedAt": _iso(r["escalated_at"]), "messageCount": count})
+                    "status": r["status"], "escalatedAt": _iso(r["escalated_at"]), "messageCount": count,
+                    **waiting_signal(c, r["intake_id"])})
     return out
 
 
