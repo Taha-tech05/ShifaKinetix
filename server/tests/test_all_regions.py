@@ -70,8 +70,8 @@ def every_region_ready(monkeypatch):
     monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset(ALL))
 
 
-def test_only_the_shoulder_and_the_knee_are_switched_on_by_default():
-    assert DEFAULT_READY == frozenset({"shoulder", "knee"})  # SD-7: one region per change
+def test_only_the_switched_on_regions_are_on_by_default():
+    assert DEFAULT_READY == frozenset({"shoulder", "knee", "ankle"})  # SD-7: one region per change
 
 
 @pytest.mark.parametrize("region", [r for r in OTHERS if r not in phrase_detector.READY_REGIONS])
