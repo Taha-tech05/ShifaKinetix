@@ -106,7 +106,7 @@ Draft, awaiting clinician review. Demo only, not for real patients.
 | ZD-R8 | Done | Doctor-list fields, access rules and wording (#129) | Review; Saud's agreement to the fields and rules not recorded; server and phone work are other tasks |
 | ZD-S7 | Done | Gap on the doctor list; decision made (#129) | Review. **The pain trace stays off**: its offline and phone conditions are not met |
 | ZD-MAP | Done | Phrase-to-question map with tests (#130); nothing reads it | Review; Saud's agreement not recorded; a loader needs its own review |
-| ZD-1 | Deferred until after the demo | Comments on several PRs, including #142 | The remaining reviews |
+| ZD-1 | Done (team decision; review to follow) | Zaid reports the reviews were given and approved by teammates outside GitHub | **No review is recorded on GitHub and no reviewer is named here.** Zaid's report only. The reviewers should add their review on the PRs later |
 | ZD-3 | Done (team decision; review to follow) | Zaid checked the draft lists of all 12 regions in English, Urdu and Roman Urdu; 62 approved English wordings added (20 knee, 42 others) | Saud's check; native review not recorded under this task; no measurement with sentences from someone else; shared chest and breathing phrases not changed. **Lists not loaded: typing stays off in these regions** |
 | ZD-8 | Deferred until after the demo (started) | Zaid, a native Urdu speaker, checked batches 1 to 6 (safety text and live warning phrases, 143 rows) in `docs/review/zd8-native-review.md` and wording changes were applied | Batches 7 to 23 (621 rows); the suggested added warning phrases (live list, needs Saud); whether the safety questions have Urdu and Roman Urdu text at all (the question files hold none) |
 | ZD-9 | Deferred until after the demo | Doctor question list prepared (`docs/doctor-session.md`) | The session with a doctor |
@@ -119,7 +119,8 @@ Zaid decided that Taha's review is enough to close ZD-2T, ZD-4, ZD-5, ZD-6, ZD-7
 - Taha's GitHub reviews of #129 to #131 say Claude did the checks on Taha's instruction and Taha counts them as their own. They say the downloaded sources, the structure-question claim, Urdu wording (#130), the maps on the 3D body and a phone were **not checked**.
 - **No review by Saud is recorded or claimed.** Saud's own group-message agreements are recorded in each task.
 - Closed does not mean all work was done: what was not done is written in each task. No clinician or native review is claimed.
-- Still open: ZD-1, ZD-3, ZD-8, ZD-9.
+- ZD-1 was marked Done on Zaid's report that the reviews were given outside GitHub (see its row). Not recorded as a review by anyone.
+- Still open: ZD-8, ZD-9.
 
 ### 0.000 Update of 2026-12-01: SD-4 rules, TH-1 and the SD-3 phone side
 
