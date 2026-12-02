@@ -499,7 +499,7 @@ shoulder depend on Zaid (ZD-3) and Saud (SD-7); sending to a doctor on SD-3 to S
 | SD-4 | **R8: server-side assignment and access check.** Today any doctor account can open any assessment and thread. Case goes to the chosen doctor only; the thread list shows only assigned ones, **except that an unassigned red flag stays visible to every doctor**; "any available doctor" leaves the case unassigned until a doctor takes it | R8, R6 | SD-3 | no |
 | SD-5 | **R8: doctor directory endpoint** (demo doctors, clearly fake; the phone expects `{id, letter, demo: true}` and refuses a list with an unmarked entry) | R8 | ZD-R8 | formats: **yes** if a new format |
 | SD-6 | Early upload, server side (SA-7), so a new assessment exists during the safety questions | R3 | DEC-3 open questions | no |
-| SD-7 | Typed features per region (SA-6); matcher accepts narrowing questions | R3 | ZD-3 | no |
+| SD-7 | Typed features per region (SA-6); matcher accepts narrowing questions. **Draft PRs: the matcher accepts narrowing questions (`docs/server-api.md`, "The matcher and narrowing questions"); the knee and the ankle are switched on in separate draft changes, not merged until Saud checks their phrases.** | R3 | ZD-3 | no |
 | SD-8 | Validate and store trace, trace flags, pinpoint detail, description; completion state; doctor report keys (phone accepts them first) | R2, R6 | T3 | **yes** for formats v4 |
 | SD-9 | `chat.py`: record the result held at CLARIFY in the audit log. The doctor list now re-checks on the phone, but the log's last row can still say SAFE | R6 | none | no (`audit.py` unchanged) |
 | SD-10 | A draft suggestion for red-flag cases that never ranks or diagnoses, if an AI one is wanted. Today's draft is fixed text | R6 | team choice | no |

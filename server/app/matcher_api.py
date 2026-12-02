@@ -28,10 +28,13 @@ LIMIT_PER_HOUR = 30  # write-ins per intake per hour: a cost and abuse guard on 
 def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callable) -> None:
     app.state.match_llm = None
 
-    def question_for(question_id: Any, bank: Bank) -> dict[str, Any]:
+    def question_for(question_id: Any, bank: Bank, region: str) -> dict[str, Any]:
+        """A safety question of the intake's own bank, or one of the region's narrowing questions (their ids never overlap)."""
         question = bank.by_id.get(question_id) if isinstance(question_id, str) else None
         if question is None:
-            raise error(422, "MATCH_MALFORMED", "question_id is not a known safety question.")
+            question = matcher.narrowing_question(region, question_id)
+        if question is None:
+            raise error(422, "MATCH_MALFORMED", "question_id is not a known safety or narrowing question.")
         if question["type"] not in matcher.SUPPORTED:
             raise error(422, "MATCH_UNSUPPORTED", "Only yes/no and choice questions can be answered in your own words.")
         return question
@@ -60,7 +63,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
         with engine.begin() as c:
             region = chat_api.typed_text_intake(c, intake_id, user["id"], body.get("region"), error)
             bank = bank_for(region)
-            question = question_for(body.get("question_id"), bank)  # the question is read from the intake's OWN bank
+            question = question_for(body.get("question_id"), bank, region)  # read from the intake's OWN bank and region
             if matches.recent_count(c, intake_id, datetime.now(UTC) - timedelta(hours=1)) >= LIMIT_PER_HOUR:
                 raise error(429, "RATE_LIMITED", "Too many answers in your own words. Please use the answer buttons.")
 
@@ -111,7 +114,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
                 raise error(409, "REGION_NOT_ENABLED", store.NO_PHRASE_LIST_MESSAGE)
             if matches.get_confirmation(c, match_id) is not None:
                 raise error(409, "ALREADY_CONFIRMED", "This match was already confirmed or rejected.")
-            question = bank.by_id[found["question_id"]]
+            question = bank.by_id.get(found["question_id"]) or matcher.narrowing_question(intake["region"], found["question_id"])
             option = None
             if confirmed:
                 option = final if final is not None else found["option_id"]
@@ -120,11 +123,12 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
                     raise error(422, "CONFIRM_MALFORMED", "Nothing was matched; send final_option_id to answer.")
                 if option not in options:
                     raise error(422, "CONFIRM_MALFORMED", "final_option_id is not an option of this question.")
-                store.add_answer_event(c, {
-                    "idempotencyKey": f"matchconfirm-{match_id}", "intakeId": found["intake_id"],
-                    "contentVersion": bank.content_version,  # the intake's own bank, never always the shoulder's
-                    "answer": {"questionId": question["questionId"], "type": question["type"],
-                               "value": options[option]["value"], "state": "answered"}})
+                if not question.get("narrowing"):  # a narrowing answer is the phone's own: nothing is stored for it here
+                    store.add_answer_event(c, {
+                        "idempotencyKey": f"matchconfirm-{match_id}", "intakeId": found["intake_id"],
+                        "contentVersion": bank.content_version,  # the intake's own bank, never always the shoulder's
+                        "answer": {"questionId": question["questionId"], "type": question["type"],
+                                   "value": options[option]["value"], "state": "answered"}})
             matches.record_confirmation(c, found, confirmed, option)
             gate = store.run_gate(c, found["intake_id"], "answer_match_confirmed" if confirmed else "answer_match_rejected")
             thread_status = escalate_if_red_flag(c, found["intake_id"], user["id"], gate,
