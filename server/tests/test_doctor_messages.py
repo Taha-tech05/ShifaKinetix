@@ -8,10 +8,12 @@ import pytest
 from test_api import api, doctor, login, patient  # noqa: F401 - fixtures are used by name
 from test_region_sync import danger_case, safe_answers, sync_all
 
-from app import chat
+from app import chat, phrase_detector
+from app.gate import BANKS
 from app.report import referral_for
 
 NUMB = "my arm has gone numb"
+OFF = next(r for r in BANKS if r not in phrase_detector.READY_REGIONS)  # a region whose danger phrases are not checked yet
 
 
 def code(reply):
@@ -182,11 +184,11 @@ def test_the_hourly_limit_refuses_the_next_message_but_never_a_danger_phrase(api
 
 
 def test_where_danger_phrases_cannot_be_checked_nothing_is_stored(api, patient):
-    sync_all(api, patient, "ankle-case", safe_answers("ankle"), "ankle")
-    assert api.post("/intakes/ankle-case/send", headers=patient).status_code == 200
-    refused = say(api, patient, "ankle-case", "for the doctor", to="doctor", region="ankle")
+    sync_all(api, patient, "off-case", safe_answers(OFF), OFF)
+    assert api.post("/intakes/off-case/send", headers=patient).status_code == 200
+    refused = say(api, patient, "off-case", "for the doctor", to="doctor", region=OFF)
     assert refused.status_code == 409 and code(refused) == "REGION_NOT_ENABLED"
-    assert patient_messages(api, patient, "ankle-case") == []
+    assert patient_messages(api, patient, "off-case") == []
 
 
 # ---------------------------------------------------------------- the phone is told whether the box may be shown, only on request
@@ -204,8 +206,8 @@ def test_messaging_state_appears_only_when_asked_for(api, patient):
     assert asked("case") == {"canSend": True, "reason": None}
     sync_all(api, patient, "red", danger_case("shoulder")["answers"], "shoulder")
     assert asked("red") == {"canSend": True, "reason": None}
-    sync_all(api, patient, "ankle-case", safe_answers("ankle"), "ankle")
-    assert asked("ankle-case") == {"canSend": False, "reason": "region_not_enabled"}
+    sync_all(api, patient, "off-case", safe_answers(OFF), OFF)
+    assert asked("off-case") == {"canSend": False, "reason": "region_not_enabled"}
     assert code(api.get("/intakes/plain/chat?include=everything", headers=patient)) == "INCLUDE_UNKNOWN"
 
 
