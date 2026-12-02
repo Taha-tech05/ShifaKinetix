@@ -381,7 +381,7 @@ export const ur: Translations = {
     front: 'سامنے',
     back: 'پیچھے',
     side: 'پہلو',
-    scapular: 'کندھے کی ہڈی',
+    scapular: 'کندھے کے پچھلے حصے کی چپٹی ہڈی',
   },
   followUp: {
     placeholderTag: 'عارضی سوال، طبی جائزے کا منتظر',
