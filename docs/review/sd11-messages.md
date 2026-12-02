@@ -139,6 +139,23 @@ Under `CLAUDE.md` section 1, Taha's agreement settles a decision. It changes no 
 | 4 | `to: "doctor"`, `doctorMessaging` and the follow-up route | As in step 3 |
 | 5 | The hourly limit | 30 per case |
 
+## 8a. Decision (Taha, 2026-12-02)
+
+Recorded under the decision rule in `CLAUDE.md` section 1. Zaid's and Saud's agreement is not recorded. No clinician reviewed this. No safety rule in section 3 changes.
+
+1. **Box on an escalated thread: yes, with limits.** Only inside the doctor thread, never on the urgent or unclear takeover screen, which stays "call 1122 / Connect to a doctor" only. **No box at all at the Emergency care level** (for example chest pressure or breathing); the only action there is calling 1122. Free text is never safety evidence: it never changes, clears or lowers a gate result. Only the structured follow-up route changes evidence.
+2. **Box off without a phrase list: yes, and also per language.** With no phrase list for the region, or none for the patient's language (Urdu and Roman Urdu are still pending), the box stays off. A phrase list may only add a warning ("this sounds urgent, call 1122"), never reassure or clear.
+3. **Notice: approved, with two changes.** It is shown persistently next to the composer **before** sending, not only after. It says "saved", never "sent" or "delivered". The text stays: "Your message was saved. A doctor may read it late, or not at all. If you need help now, do not wait: see a doctor or call Rescue 1122." Urdu and Roman Urdu need native review.
+4. **`to: "doctor"`, `doctorMessaging` and the follow-up route: approved with conditions.** `doctorMessaging` is off by default and on per region and language only where a phrase list exists. The route does not feed the gate and is not an answer or movement event. A patient posts only to their own intake, with the same 403 for another patient's intake and for a missing one. Messages keep the original text, go through the ordered outbox with stable idempotency keys, and write an audit row. A length cap of about 1,000 characters. Doctor screens escape patient text. No gate rule, evaluator or fixture changes; parity is rerun.
+5. **30 messages an hour per case: approved, with handling.** The server answers 429 with an error code. The phone then shows a clear message that repeats the 1122 advice, never fails silently, keeps the message in the outbox and retries with backoff (no tight loop). The limit never disables "call 1122" or "Connect to a doctor".
+
+**Open after merging #152** (checked against the server code at merge time):
+- Per-language switch: the server turns the box off per region only (`REGION_NOT_ENABLED`), not per language.
+- Emergency care level: the server does not refuse a message to the doctor at that level yet.
+- Missing intake: the chat route creates a missing intake instead of answering 403 (as before this PR).
+- Length cap: the chat route allows 2,000 characters (`phrase_detector.MAX_TEXT`), not about 1,000.
+- Phone side (T21): composer, notice before sending, outbox with backoff, 429 message with 1122, no box on the urgent screen.
+
 ## 9. Not in this design
 
 - **Images and voice.** The buttons stay disabled. Before any design: what may be uploaded, where it is stored, who may see it,
