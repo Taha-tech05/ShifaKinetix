@@ -76,6 +76,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
             if result.hits:  # a phrase hit is recorded and opens the fixed question; it never creates an answer (formats v3)
                 opened = store.record_detector_hits(c, intake_id, "match", match_id, result.hits)
                 gate = store.run_gate(c, intake_id, "answer_match")
+                threads.note_new_danger(c, intake_id, gate, {"match_id": match_id, "detected": opened}, typed=True)
                 thread_status = escalate_if_red_flag(c, intake_id, user["id"], gate,
                                                      {"match_id": match_id, "detected": opened})
             escalated = thread_status != threads.OPEN
@@ -127,6 +128,9 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
                                "value": options[option]["value"], "state": "answered"}})
             matches.record_confirmation(c, found, confirmed, option)
             gate = store.run_gate(c, found["intake_id"], "answer_match_confirmed" if confirmed else "answer_match_rejected")
+            if confirmed:  # a rejected match enters nothing
+                threads.note_new_danger(c, found["intake_id"], gate, {"match_id": match_id, "confirmed": option},
+                                        entered={question["questionId"]})
             thread_status = escalate_if_red_flag(c, found["intake_id"], user["id"], gate,
                                                  {"match_id": match_id, "confirmed": option})
         return {"status": "confirmed" if confirmed else "rejected", "option_id": option,

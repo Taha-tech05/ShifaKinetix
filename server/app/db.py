@@ -128,7 +128,7 @@ doctor_actions = Table(
 )
 
 
-# One conversation per intake. The row only moves forward: open -> escalated -> doctor_replied.
+# One conversation per intake: open -> escalated -> doctor_replied; back to escalated only for a new danger sign after a reply.
 threads = Table(
     "threads", metadata,
     Column("intake_id", String(200), ForeignKey("intakes.id"), primary_key=True),
@@ -147,6 +147,41 @@ case_sends = Table(
     Column("sent_at", DateTime(timezone=True), nullable=False),
     Column("replied_at", DateTime(timezone=True), nullable=True),  # set once, with the doctor's one reply
     Column("replied_by", String(100), nullable=True),
+)
+
+# Which doctor a patient chose (docs/pending.md SD-4). `doctor_id` is null while the case waits for any available doctor.
+case_assignments = Table(
+    "case_assignments", metadata,
+    Column("intake_id", String(200), ForeignKey("intakes.id"), primary_key=True),
+    Column("patient_id", String(100), ForeignKey("users.id"), nullable=False),
+    Column("choice", String(10), nullable=False),  # any | doctor: what the patient picked
+    Column("doctor_id", String(100), ForeignKey("users.id"), nullable=True),
+    Column("chosen_at", DateTime(timezone=True), nullable=False),
+    Column("assigned_at", DateTime(timezone=True), nullable=True),
+    # The clocks of a case with a danger sign (visibility.py). Empty for a case that never had one while assigned.
+    Column("clock_from", DateTime(timezone=True), nullable=True),  # the later of the danger sign and the assignment
+    Column("acknowledged_at", DateTime(timezone=True), nullable=True),  # cleared by a new danger sign
+    Column("first_acknowledged_at", DateTime(timezone=True), nullable=True),  # the reply clock; cleared only after a reply
+    Column("opened_to_all_at", DateTime(timezone=True), nullable=True),  # once set, every doctor sees the case
+    Column("opened_reason", String(30), nullable=True),
+)
+
+# Only an assessment the phone STARTED for early upload has a row (progress.py, SD-6). No row means "not recorded": neither
+# unfinished nor finished. `completed_at` is empty until the phone finalizes.
+intake_progress = Table(
+    "intake_progress", metadata,
+    Column("intake_id", String(200), ForeignKey("intakes.id"), primary_key=True),
+    Column("started_at", DateTime(timezone=True), nullable=False),
+    Column("completed_at", DateTime(timezone=True), nullable=True),
+)
+
+# Each time a case got a danger sign, with the rules that had fired: how a NEW one is told from a recheck of old data.
+case_flags = Table(
+    "case_flags", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("intake_id", String(200), ForeignKey("intakes.id"), nullable=False, index=True),
+    Column("flagged_at", DateTime(timezone=True), nullable=False),
+    Column("rules_json", Text, nullable=False),
 )
 
 # Every chat message, kept for good (append-only), so escalation never loses history.

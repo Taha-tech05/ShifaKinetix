@@ -76,8 +76,8 @@
    "side": "right",
    "labels": {
     "en": "Right calf",
-    "ur": "دایاں پنڈلی",
-    "roman": "Dayan pindli"
+    "ur": "دائیں پنڈلی",
+    "roman": "Daayin pindli"
    },
    "subRegions": {
     "front": [
@@ -138,8 +138,8 @@
    "side": "left",
    "labels": {
     "en": "Left calf",
-    "ur": "بایاں پنڈلی",
-    "roman": "Bayan pindli"
+    "ur": "بائیں پنڈلی",
+    "roman": "Baayin pindli"
    },
    "subRegions": {
     "front": [

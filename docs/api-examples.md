@@ -1022,7 +1022,9 @@ Response (200):
       "patientName": "Ana",
       "status": "open",
       "escalatedAt": null,
-      "messageCount": 2
+      "messageCount": 2,
+      "awaitingDoctor": true,
+      "lastPatientMessageAt": "<time>"
     },
     {
       "intakeId": "demo-chat-2",
@@ -1030,7 +1032,9 @@ Response (200):
       "patientName": "Ana",
       "status": "escalated",
       "escalatedAt": "<time>",
-      "messageCount": 5
+      "messageCount": 5,
+      "awaitingDoctor": true,
+      "lastPatientMessageAt": "<time>"
     }
   ],
   "total": 2
@@ -1064,7 +1068,9 @@ Response (200):
       }
     },
     "createdAt": "<time>",
-    "patientName": "Ana"
+    "patientName": "Ana",
+    "awaitingDoctor": true,
+    "lastPatientMessageAt": "<time>"
   },
   "messages": [
     {

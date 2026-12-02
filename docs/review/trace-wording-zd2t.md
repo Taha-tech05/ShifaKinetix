@@ -13,8 +13,8 @@ None of this wording changes a care level, and the safety check never reads the 
 | Language | Wording |
 |---|---|
 | en | Part of your pain path may be outside the area you chose. The safety questions were chosen for that area only, so they may miss warning signs for other places. Please see a doctor about those places too. If it feels urgent, see a doctor now or call Rescue 1122. |
-| ur | آپ کے درد کے راستے کا کچھ حصہ آپ کی چنی ہوئی جگہ سے باہر ہو سکتا ہے۔ حفاظتی سوالات صرف اسی جگہ کے لیے تھے، اس لیے دوسری جگہوں کی خطرے کی علامات رہ سکتی ہیں۔ ان جگہوں کے بارے میں بھی ڈاکٹر کو دکھائیں۔ اگر معاملہ فوری لگے تو ابھی ڈاکٹر کو دکھائیں یا ریسکیو 1122 پر کال کریں۔ |
-| roman | Aap ke dard ke raste ka kuch hissa aap ki chuni hui jagah se bahar ho sakta hai. Hifazati sawal sirf usi jagah ke liye thay, is liye doosri jagahon ki khatre ki alamat reh sakti hain. Un jagahon ke bare mein bhi doctor ko dikhayein. Agar mamla fori lage to abhi doctor ko dikhayein ya Rescue 1122 par call karein. |
+| ur | آپ کے درد کے راستے کا کچھ حصہ آپ کی چنی ہوئی جگہ سے باہر ہو سکتا ہے۔ حفاظتی سوالات صرف اسی جگہ کے لیے تھے، اس لیے دوسری جگہوں کی خطرے کی علامات کا پتا نہیں چل سکتا۔ ان جگہوں کے بارے میں بھی ڈاکٹر کو دکھائیں۔ اگر معاملہ فوری لگے تو ابھی ڈاکٹر کو دکھائیں یا ریسکیو 1122 پر کال کریں۔ |
+| roman | Aap ke dard ke raste ka kuch hissa aap ki chuni hui jagah se bahar ho sakta hai. Hifazati sawal sirf usi jagah ke liye thay, is liye doosri jagahon ki khatre ki alamat ka pata nahi chal sakta. Un jagahon ke bare mein bhi doctor ko dikhayein. Agar mamla fori lage to abhi doctor ko dikhayein ya Rescue 1122 par call karein. |
 
 Changes from the #124 draft:
 - It no longer names `{{area}}`. That value can be the tapped sub-region, while the safety questions belong to the whole region.

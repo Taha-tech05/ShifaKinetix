@@ -456,6 +456,6 @@ describe('no hard-coded shoulder in generic screens', () => {
   });
 });
 
-const SHOULDER_MAP_SHA = 'ffda2212b83fff040201f29baee422769c811094bb81ffdb2d4373d1058b5f37';
+const SHOULDER_MAP_SHA = '337f0cbb66c0c88ff5a92111de9d6cdc4cbf57a29c054a6cd1772c4e064f48d3';
 /** Meshes (of 1610) that no region map holds: face and eye parts, hand and finger muscles, most of the upper back and upper arm, and the mislabelled arm "adductor pollicis longus" and the collar-bone "trapezoid ligament" (TA-2). See docs/region-maps-report.md. */
 const MESHES_WITHOUT_A_REGION = 377; // 384 before the platysma and the scalp and neck sheets were mapped (2026-11-29)

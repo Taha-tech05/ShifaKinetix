@@ -21,15 +21,19 @@ from sqlalchemy.exc import IntegrityError
 
 from app import (
     accounts_api,
+    assignment,
     case_send,
     chat_api,
     checkin,
     db,
+    doctors,
     evidence,
     matcher_api,
+    progress,
     question_muscles,
     store,
     threads,
+    visibility,
 )
 from app.conditions import conditions_for
 from app.gate import Bank, bank_for, is_valid_answer
@@ -73,6 +77,22 @@ def _check_envelope(event: dict[str, Any], body_key: str) -> Bank:
     return bank
 
 
+def _entered(body_key: str, event: dict[str, Any], context_before: dict[str, Any]) -> set[str]:
+    """The ids this upload entered. An answer counts even when it repeats the last one. A context snapshot carries everything
+    again each time, so only the entries that changed count; malformed entries are left to the gate, which fails closed."""
+    body = event[body_key]
+    if body_key == "answer":
+        return {body["questionId"]} if isinstance(body.get("questionId"), str) else set()
+    out: set[str] = set()
+    for key, id_key in (("appAnswers", "questionId"), ("movements", "movementId")):
+        old, new = context_before.get(key), body.get(key)
+        before = old if isinstance(old, list) else []
+        for item in new if isinstance(new, list) else []:
+            if item not in before and isinstance(item, dict) and isinstance(item.get(id_key), str):
+                out.add(item[id_key])
+    return out
+
+
 def create_app(database_url: str | None = None, dev_login: bool | None = None, writer: LLM | None = None) -> FastAPI:
     engine: Engine = db.make_engine(database_url)
     allow_dev_login = os.environ.get("SHIFA_DEV_LOGIN") == "1" if dev_login is None else dev_login
@@ -102,6 +122,9 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             user = store.user_for_token(c, token)
         if user is None:
             raise error(401, "NOT_AUTHENTICATED", "The token is unknown or has expired.")
+        if user["role"] == "doctor":  # its own transaction, so it is kept even when the request itself only reads (SD-4)
+            with engine.begin() as c:
+                visibility.refresh(c)
         return user
 
     def doctor(user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
@@ -115,7 +138,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
         return user
 
     def readable_intake(c, intake_id: str, user: dict[str, Any]) -> dict[str, Any]:
-        """Who may read an intake: an ALLOW-LIST. A patient reads their own; a doctor reads any; every other role (the
+        """Who may read an intake: an ALLOW-LIST. A patient reads their own; a doctor reads any that no other doctor holds; every other role (the
         physiotherapist, or one added later) is refused until someone decides what it may see. An unknown role is never
         treated as a doctor, and the refusal comes before the lookup, so it cannot be used to probe which intake ids exist."""
         if user["role"] not in ("patient", "doctor"):
@@ -126,6 +149,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
         if intake is None:
             raise error(404, "INTAKE_NOT_FOUND", "No intake with this id.")
+        if user["role"] == "doctor" and visibility.assigned_elsewhere(c, intake_id, user["id"]):  # SD-4
+            raise error(403, "ASSIGNED_TO_ANOTHER_DOCTOR", "This assessment is assigned to another doctor.")
         return intake
 
     # ------------------------------------------------------------ general
@@ -187,8 +212,11 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
                     elif intake["region"] != bank.region:  # the region is fixed when the intake is created
                         raise error(409, "REGION_MISMATCH",
                                     "This intake was started for a different body region. Start a new assessment for this region.")
+                    context_before = store.current_context(c, event["intakeId"])
                     seq = add(c, event)
                     gate = store.run_gate(c, event["intakeId"], f"{body_key}_sync")
+                    threads.note_new_danger(c, event["intakeId"], gate, {"source": "sync", "detected": []},
+                                            entered=_entered(body_key, event, context_before))
                     tell_the_doctor(c, event["intakeId"], user["id"], gate)
                     return {"status": "stored", "eventSeq": seq, "gate": gate}
             except IntegrityError:
@@ -234,7 +262,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     @app.get("/intakes")
     def list_intakes(limit: str | None = None, offset: str | None = None,
                      user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
-        """Assessments, newest first: all of them for a doctor, only their own for a patient, nobody else (an allow-list).
+        """Assessments, newest first. A doctor sees all except those another doctor holds (SD-4); a patient sees only their
+        own; nobody else sees any (an allow-list).
 
         `lastGateVerdict` is the verdict of the last gate run in the audit log, or null if there is none. Listing runs no gate, and
         null is never to be read as safe: open the assessment for a fresh result. `limit` 1 to 200 (default 50), `total` counts all.
@@ -243,13 +272,14 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             raise error(403, "ROLE_NOT_ALLOWED", "This account type cannot read intakes.")
         cap, skip = whole_number(limit, "limit", 1, 200), whole_number(offset, "offset", 0)
         own = user["id"] if user["role"] == "patient" else None
+        reader = user["id"] if user["role"] == "doctor" else None
         with engine.begin() as c:
-            rows = store.list_intakes(c, own, cap or 50, skip or 0)
+            rows = store.list_intakes(c, own, cap or 50, skip or 0, reader)
             if own is None:
                 rows = [{**r, "patientName": threads.patient_name(c, r["patientId"])} for r in rows]
             else:
                 rows = [{k: v for k, v in r.items() if k != "patientId"} for r in rows]
-            return {"intakes": rows, "total": store.count_intakes(c, own)}
+            return {"intakes": rows, "total": store.count_intakes(c, own, reader)}
 
     @app.get("/intakes/{intake_id}/gate")
     def gate(intake_id: str, user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
@@ -365,6 +395,11 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     chat_api.add_routes(app, engine, patient=patient, doctor=doctor, current_user=current_user,
                         readable_intake=readable_intake, error=error)
     matcher_api.add_routes(app, engine, patient=patient, error=error)
+    progress.add_routes(app, engine, patient=patient, current_user=current_user, readable_intake=readable_intake,
+                        error=error)
+    doctors.add_routes(app, engine, current_user=current_user, error=error)
+    assignment.add_routes(app, engine, patient=patient, doctor=doctor, current_user=current_user,
+                          readable_intake=readable_intake, error=error)
     case_send.add_routes(app, engine, patient=patient, doctor=doctor, current_user=current_user,
                          readable_intake=readable_intake, error=error, whole_number=whole_number)
     accounts_api.add_routes(app, engine, error=error)

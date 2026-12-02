@@ -106,9 +106,9 @@ Draft, awaiting clinician review. Demo only, not for real patients.
 | ZD-R8 | Done | Doctor-list fields, access rules and wording (#129) | Review; Saud's agreement to the fields and rules not recorded; server and phone work are other tasks |
 | ZD-S7 | Done | Gap on the doctor list; decision made (#129) | Review. **The pain trace stays off**: its offline and phone conditions are not met |
 | ZD-MAP | Done | Phrase-to-question map with tests (#130); nothing reads it | Review; Saud's agreement not recorded; a loader needs its own review |
-| ZD-1 | Deferred until after the demo | Comments on several PRs, including #142 | The remaining reviews |
+| ZD-1 | Done (team decision; review to follow) | Zaid reports the reviews were given and approved by teammates outside GitHub | **No review is recorded on GitHub and no reviewer is named here.** Zaid's report only. The reviewers should add their review on the PRs later |
 | ZD-3 | Done (team decision; review to follow) | Zaid checked the draft lists of all 12 regions in English, Urdu and Roman Urdu; 62 approved English wordings added (20 knee, 42 others) | Saud's check; native review not recorded under this task; no measurement with sentences from someone else; shared chest and breathing phrases not changed. **Lists not loaded: typing stays off in these regions** |
-| ZD-8 | Deferred until after the demo | Nothing recorded | A native speaker's review |
+| ZD-8 | Done (team decision; review to follow) | Zaid, a native Urdu speaker, checked all 23 batches (764 rows) in `docs/review/zd8-native-review.md` from their own corrections files; 296 wording changes applied to the app text and data files | **11 rows held** (Zaid flagged the English: #177, #228, #421, #443, #452, #620, #627, #631, #640, #645, #659; no Urdu or Roman Urdu change made to them); 4 Roman Urdu changes not applied because they equal the English (#246, #284, #323, #399); suggested added warning phrases (live list, needs Saud); the safety questions have no Urdu or Roman Urdu text at all; no clinician review; not checked on a phone |
 | ZD-9 | Deferred until after the demo | Doctor question list prepared (`docs/doctor-session.md`) | The session with a doctor |
 
 ### Zaid's closing decision, 2026-12-01
@@ -119,7 +119,9 @@ Zaid decided that Taha's review is enough to close ZD-2T, ZD-4, ZD-5, ZD-6, ZD-7
 - Taha's GitHub reviews of #129 to #131 say Claude did the checks on Taha's instruction and Taha counts them as their own. They say the downloaded sources, the structure-question claim, Urdu wording (#130), the maps on the 3D body and a phone were **not checked**.
 - **No review by Saud is recorded or claimed.** Saud's own group-message agreements are recorded in each task.
 - Closed does not mean all work was done: what was not done is written in each task. No clinician or native review is claimed.
-- Still open: ZD-1, ZD-3, ZD-8, ZD-9.
+- ZD-1 was marked Done on Zaid's report that the reviews were given outside GitHub (see its row). Not recorded as a review by anyone.
+- ZD-8 was marked Done on Zaid's native-speaker check of all rows; 11 held rows are listed in its row.
+- Still open: ZD-9.
 
 ### 0.000 Update of 2026-12-01: SD-4 rules, TH-1 and the SD-3 phone side
 
@@ -642,12 +644,13 @@ Write the answer, the date and who agreed in the last column. **A recommendation
 |---|---|---|---|---|---|
 | DEC-1 | Does "nothing shoulder only" include guided movements in all regions? | **No.** Keep movements and pain-after-movement pointing to shoulder, knee, ankle, lower back. Every region still gets questions and muscle results. Changing this breaks a hard rule in `CLAUDE.md` and needs the team and a clinician | all three | SA-5 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): go with the recommendation. |
 | DEC-2 | When are typed features switched on outside the shoulder? | After Zaid checks each region's phrases, one region at a time. A native speaker should check Urdu and Roman Urdu. The other choice (unchecked drafts, demo only) still needs SA-5, ZD-2 and Zaid's agreement | all three | SA-6 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **switch it on.** Read as the table's other choice: switch on for the demo without waiting for the phrase checks. By the recommendation column that still needs SA-5, ZD-2 and **Zaid's agreement**. **Nothing is switched on yet** (server work, SA-6). The drafts are unchecked and missed many test sentences (S10), so they stay labelled draft. **2026-11-29, Taha, again:** keep typed features switched on, and make the checking strong; the app is not used by patients, it is a demo (Zaid's agreement still not recorded). |
-| DEC-3 | Early upload: agree section 7b, including the finalize call, how old intakes are marked, and whether the patient is told that unfinished answers are sent | Agree it, or drop early upload for the demo and keep typed answers developer-only | all three | SA-7, TA-6 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): agree section 7b. **Still not answered:** whether the patient is told that unfinished answers are sent, and how old intakes are marked. |
+| DEC-3 | Early upload: agree section 7b, including the finalize call, how old intakes are marked, and whether the patient is told that unfinished answers are sent | Agree it, or drop early upload for the demo and keep typed answers developer-only | all three | SA-7, TA-6 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): agree section 7b. **Still not answered:** whether the patient is told that unfinished answers are sent, and how old intakes are marked. **2026-12-02, Taha:** the patient **is told** (phone notice, TA-6, draft wording, Urdu and Roman Urdu need native review); old intakes are `not_recorded` as #149 proposes. The phone does not call `start` until the notice is on screen. Server part merged (#149). |
 | DEC-4 | Pain trace and typed description: are they in the demo build? As planned they need `__DEV__`, so **a release APK shows neither** | Trace first. Description only if P0 is finished. Anything shown in the demo needs a release switch and its own testing | all three | TA-9, TA-10 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **show everything in the demo**, so each shown feature needs a release switch and its own testing. **Not covered:** free text on red-flag questions stays behind the dev flag until the doctor decides (D10, `CLAUDE.md` section 3). |
 | DEC-5 | A typed danger with no fixed question to open | Keep `shared/formats.md` rule 4: the full escalation, not a softer screen. The contract says this path also needs the doctor's approval | all three (doctor later) | TA-10, SA-8 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): the recommendation (full escalation). The doctor's approval of this path is **not recorded**. |
 | DEC-6 | Phrase matching is word for word and misses other wordings. Change the method? | Decide after ZD-3 measures real wordings | Zaid, Saud | none | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): **check meaning, not word for word** (SA-11). This is Taha's position; the table gives this decision to Zaid and Saud. |
 | DEC-7 | Offline typed answer: the code saves "Not sure" at once | Keep the rule (`CLAUDE.md`: unmatched is unknown), but make sure the patient can still tap the right answer (TA-5). **Found in TA-5:** a hard-stop safety question stays open after the first "Not sure" and Basics has Change, but other safety questions move on and no mid-flow Change button was found (the stop screen offers Review only for answers that fired a rule). The message now says so. Holding the question open changes what is saved and needs a gate-folder edit | all three | the rest of TA-5 | **2026-11-29, Taha** (Zaid's and Saud's agreement not recorded): three steps in order. (1) **Now:** when the matcher cannot run, do not offer typing; if it fails after Send, save nothing and keep the question open. The change is in the chat layer, not `src/gate/`: **in #99**. (2) A Change button on earlier answers, if time allows (TA-13). (3) **Later, not started:** keep the question open when the matcher ran but nothing matched or the patient said "None of these" (that still saves "Not sure"; gate-folder change, Zaid and Saud, parity tests, contract note). |
 | DEC-8 | `DEMO_FREEZE` and `CONTENT_DUE` | Content due before the freeze; leave time after the freeze for phone fixes and a rehearsal. No date is chosen | Taha with the team | planning | **2026-11-29, Taha:** left open. |
+| DEC-9 | SD-11 messages between patient and doctor: the five questions in section 8 of `docs/review/sd11-messages.md` | As in that section | Taha | SD-11, T21 | **2026-12-02, Taha** (Zaid's and Saud's agreement not recorded): all five agreed **with conditions**, written in section 8a of that file. Server part merged (#152). Conditions not yet met are listed there as open work. |
 
 ### 0.3 Order of work
 
@@ -914,16 +917,24 @@ it, with caught, missed and false alarms recorded, and tests pass with the metho
 | ID | State | Left |
 |---|---|---|
 | SA-1 | Not recorded. With Claude's help, code was checked and notes prepared for parts of #92, #93, #95, #99, #105 and for the T8b boxes | Saud reads and posts them; nothing here counts as Saud's review |
-| SA-2 | **Run on `develop` at `eba6593`, all passed** (below) | Rerun after later merges and before the freeze (TEAM-4) |
+| SA-2 | **Run on `develop` at `2b62620` on 2026-12-01, all passed** (below; earlier run: `eba6593`) | Rerun after later merges and before the freeze (TEAM-4). Docker server build not run |
 | SA-3 | Merged (#102): an uploaded red flag escalates once, in all 13 regions; thread wording and draft use the intake's own region | A review by Zaid or Taha. Unfinished records wait for D11 |
 | SA-4 | Merged (#102): nine regions ranked from the fixed muscle questions, in the existing `narrowing` key | A review. The server leaves out the phone's tapped-spot starting value |
 | SA-5 | Merged (#101): reproduced by a test, then fixed; all 13 regions covered | Check the review is recorded |
-| SA-6 | First fix merged (#102): chat and the matcher accept an optional `region`; the matcher uses the intake's content version and region wording | **TA-7: the phone must send `region`.** Switching regions on waits for ZD-2, ZD-3, ZD-6 and the agreement DEC-2 needs |
+| SA-6 | **Knee switched on in a draft change (SD-7; `docs/review/knee-typing-check.md`), not merged until Saud checks the knee phrases.** First fix merged (#102): chat and the matcher accept an optional `region`; the matcher uses the intake's content version and region wording | **TA-7: the phone must send `region`.** Switching regions on waits for ZD-2, ZD-3, ZD-6 and the agreement DEC-2 needs |
 | SA-7 | Not started. TA-6(a) is merged (#105) | DEC-3: Saud's and Zaid's agreement not recorded; two questions in it are open |
 | SA-8 | Not started | DEC-4, DEC-5 (agreement not recorded), TEAM-6 |
 | SA-9 | Merged (#102): `GET /intakes` | A review. TA-7: the phone's case list and My Care |
 | SA-10 | `docs/server-api.md` updated (#102) | The deletion and physiotherapist questions need the team and the doctor |
 | SA-11 | Not started: no method is chosen | Zaid's and Saud's agreement on the method |
+
+**SA-2 results, `develop` at `2b62620` (2026-12-01).** GitHub CI: `mobile`, `offline-storage`, `server`, `server-postgres` and
+`gate-parity` passed. Local, on a Windows laptop, on a copy with the same files as that commit: `ruff check .` passed; `pytest -q`
+6175 passed, 19 skipped; the whole suite with `TEST_DATABASE_URL` on a temporary PostgreSQL 6192 passed, 2 skipped (one needs
+`bs4`, which is not a server requirement; the other is the by-hand migration test); `tests/test_migrations.py` with
+`MIGRATION_TEST_DATABASE_URL` on an empty PostgreSQL 10 passed; `alembic upgrade head` on an empty PostgreSQL reached `0007`;
+gate and app-signal parity passed; `check_mobile_sync.py` 9 passed; `review_pr8_boundaries.py` 4 passed. The other phone
+tests were run by CI only. Not run: the Docker server build, a phone.
 
 **SA-2 results, `develop` at `eba6593`, on a Windows laptop, not a CI pass:** `pytest -q` 5554 passed, 18 skipped; `ruff check .` passed; PostgreSQL (temporary container, `test_api`, `test_pgvector_store` and the chat, check-in, matcher, upload and muscle tests) 427 passed; gate and app-signal parity passed; `check_mobile_sync.py` exit 0, 7 passed; `review_pr8_boundaries.py` 4 passed; mobile `npm test` 89 suites, 2331 passed; `test:storage` 100 passed; `tsc --noEmit` passed; lint 0 errors, 62 warnings; the server Docker image built and started the app. Not checked on a phone.
 

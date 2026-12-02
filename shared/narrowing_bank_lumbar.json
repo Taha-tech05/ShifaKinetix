@@ -14,8 +14,8 @@
       "type": "yesno",
       "text": {
         "en": "Is the pain mostly close to the middle of your lower back, beside the spine?",
-        "ur": "کیا درد زیادہ تر کمر کے نچلے حصے کے درمیان، ریڑھ کی ہڈی کے قریب ہے؟",
-        "roman": "Kya dard zyada tar kamar ke nichle hisse ke darmiyan, reerh ki haddi ke qareeb hai?"
+        "ur": "کیا درد زیادہ تر کمر کے نچلے حصے کے وسط میں، ریڑھ کی ہڈی کے بالکل ساتھ ہے؟",
+        "roman": "Kya dard zyada tar kamar ke nichle hisse ke wast mein, reerh ki haddi ke bilkul saath hai?"
       },
       "supports": [
         "multifidus",
@@ -109,8 +109,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
@@ -132,8 +132,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
@@ -153,8 +153,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
@@ -165,16 +165,16 @@
       "type": "yesno",
       "text": {
         "en": "Does it hurt when you push your leg backward, as when climbing stairs or getting up from a squat?",
-        "ur": "کیا ٹانگ کو پیچھے دھکیلنے پر، جیسے سیڑھیاں چڑھتے یا بیٹھ کر اٹھتے وقت، درد ہوتا ہے؟",
-        "roman": "Kya taang ko peeche dhakelne par, jaise seedhiyan chadhte ya baith kar uthte waqt, dard hota hai?"
+        "ur": "کیا ٹانگ کو پیچھے کی طرف دھکیلنے پر، جیسے سیڑھیاں چڑھتے وقت یا اکڑوں بیٹھنے کے بعد اٹھتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya taang ko peeche ki taraf dhakelne par, jaise seedhiyan charhte waqt ya akroon baithne ke baad uthte waqt, dard hota hai?"
       },
       "supports": [
         "gluteus_maximus"
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
@@ -193,8 +193,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"
@@ -215,8 +215,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
       "label": "draft, awaiting clinician review"

@@ -23,8 +23,8 @@
    "id": "low_back_side",
    "labels": {
     "en": "Low back, on the painful side",
-    "ur": "کمر کا نچلا حصہ، دردناک طرف",
-    "roman": "Kamar ka nichla hissa, dardnaak taraf"
+    "ur": "کمر کا نچلا حصہ، درد والی طرف",
+    "roman": "Kamar ka nichla hissa, dard wali taraf"
    },
    "review": "draft, awaiting clinician review",
    "urduNeedsNativeReview": true
@@ -33,8 +33,8 @@
    "id": "buttock",
    "labels": {
     "en": "Buttock",
-    "ur": "کولہا",
-    "roman": "Kolha"
+    "ur": "سرین (کولہے کا پچھلا گوشت والا حصہ)",
+    "roman": "Sureen (kolhe ka pichhla gosht wala hissa)"
    },
    "review": "draft, awaiting clinician review",
    "urduNeedsNativeReview": true
@@ -63,8 +63,8 @@
    "id": "groin_front_hip",
    "labels": {
     "en": "Groin or front of the hip",
-    "ur": "پیڑو یا کولہے کا اگلا حصہ",
-    "roman": "Pairoo ya kolhay ka agla hissa"
+    "ur": "ران کی جڑ یا کولہے کا اگلا حصہ",
+    "roman": "Raan ki jar ya kolhe ka agla hissa"
    },
    "review": "draft, awaiting clinician review",
    "urduNeedsNativeReview": true

@@ -20,8 +20,8 @@
     },
     "NERVE_NECK": {
       "en": "Nerve",
-      "ur": "عصب",
-      "roman": "Asab"
+      "ur": "نس (عصب)",
+      "roman": "Nas (asab)"
     },
     "UNCLEAR": {
       "en": "Unclear",
@@ -36,8 +36,8 @@
       "type": "yesno",
       "text": {
         "en": "Is there one small spot on a bone of your forearm that is very sore when you press it?",
-        "ur": "کیا بازو کی ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
-        "roman": "Kya bazu ki haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+        "ur": "کیا کہنی اور کلائی کے درمیان بازو کی ہڈی پر کوئی ایک چھوٹی سی جگہ ہے جہاں دبانے سے بہت درد ہوتا ہے؟",
+        "roman": "Kya kohni aur kalai ke darmiyan bazu ki haddi par koi aik chhoti si jagah hai jahan dabane se bohat dard hota hai?"
       },
       "yes": {
         "BONE": 1.5,
@@ -94,8 +94,8 @@
       "type": "yesno",
       "text": {
         "en": "Does any part of your arm or hand feel numb?",
-        "ur": "کیا بازو یا ہاتھ کا کوئی حصہ سن محسوس ہوتا ہے؟",
-        "roman": "Kya bazu ya hath ka koi hissa sunn mehsoos hota hai?"
+        "ur": "کیا آپ کو محسوس ہوتا ہے کہ بازو یا ہاتھ کا کوئی حصہ سن ہے؟",
+        "roman": "Kya aap ko mehsoos hota hai ke bazu ya haath ka koi hissa sunn hai?"
       },
       "yes": {
         "NERVE_NECK": 1.0
