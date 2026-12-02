@@ -338,8 +338,12 @@ ADDED_2026_12_02 = {
     ("ankle", "numb"): {"en": ["foot has no feeling", "toes have gone dead"], "roman": ["pao sunn ho gaya"]},
     ("ankle", "colour"): {"en": ["foot has turned purple", "toes look white", "skin of my foot is very pale"]},
     ("ankle", "calf"): {"en": ["lump in my calf"]},
-    ("lumbar", "bladder_bowel"): {"en": ["cannot control my bladder", "cant control my bladder", "cannot control my bowels"]},
-    ("lumbar", "saddle"): {"en": ["cant feel anything between my legs", "numb between my legs"]},
+    ("lumbar", "bladder_bowel"): {"en": ["cannot control my bladder", "cant control my bladder", "cannot control my bowels", "could not pass urine", "cant pass urine"]},
+    ("lumbar", "saddle"): {"en": ["cant feel anything between my legs", "numb between my legs", "groin and buttocks have no feeling", "skin around my bottom is numb", "cant feel the toilet paper"]},
+    ("lumbar", "both_legs"): {"en": ["legs have gone numb", "pins and needles down both legs", "numb in both legs"]},
+    ("lumbar", "sexual"): {"en": ["lost sexual function", "cant get aroused"]},
+    ("lumbar", "leg_weakness"): {"en": ["legs are getting weaker", "legs keep giving way", "dragged my leg"]},
+    ("lumbar", "onset"): {"en": ["motorbike crash", "motorcycle crash"]},
 }
 for (_region, _question), _langs in ADDED_2026_12_02.items():
     for _lang, _phrases in _langs.items():

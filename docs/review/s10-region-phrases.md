@@ -284,7 +284,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `"serious_accident"`).
 
-- **en:** car accident; car crash; road accident; traffic accident; bike accident; motorbike accident; fell from a height; fell from the roof; fell off a ladder; fell from a ladder; serious accident; bad fall; fell off the roof; hit by a car
+- **en:** car accident; car crash; road accident; traffic accident; bike accident; motorbike accident; fell from a height; fell from the roof; fell off a ladder; fell from a ladder; serious accident; bad fall; fell off the roof; hit by a car; motorbike crash; motorcycle crash
 - **roman:** gari ka hadsa; car ka accident; road accident; bike ka accident; chhat se gir; seerhi se gir; unchai se gir
 - **ur:** گاڑی کا حادثہ; ٹریفک حادثہ; موٹر سائیکل کا حادثہ; چھت سے گر; سیڑھی سے گر; اونچائی سے گر
 
@@ -296,7 +296,7 @@ A hit opens this question (danger answer: `"serious_accident"`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** cant pee; cannot pee; difficulty peeing; trouble peeing; cant urinate; difficulty urinating; wet myself; wetting myself; peed myself; lost control of my bladder; lost control of my bowels; soiled myself; pooed myself; cant control my bladder; cant control my bowel; bladder problem; cant hold my urine; incontinence; unable to pee; cant control my pee; wet my pants; wet myself by accident; lost bladder control; lost bowel control; leaking urine; cant hold my pee; cant control my bowels; cannot control my bladder; cannot control my bowels
+- **en:** cant pee; cannot pee; difficulty peeing; trouble peeing; cant urinate; difficulty urinating; wet myself; wetting myself; peed myself; lost control of my bladder; lost control of my bowels; soiled myself; pooed myself; cant control my bladder; cant control my bowel; bladder problem; cant hold my urine; incontinence; unable to pee; cant control my pee; wet my pants; wet myself by accident; lost bladder control; lost bowel control; leaking urine; cant hold my pee; cant control my bowels; cannot control my bladder; cannot control my bowels; could not pass urine; cant pass urine
 - **roman:** peshab nahi aa raha; peshab karne mein mushkil; peshab ruk gaya; peshab nikal jata; peshab par control nahi; pakhana nikal jata; pakhana par control nahi; peshab rok nahi
 - **ur:** پیشاب نہیں آ رہا; پیشاب کرنے میں مشکل; پیشاب رک گیا; پیشاب نکل جاتا; پیشاب پر قابو نہیں; پاخانہ نکل جاتا; پاخانے پر قابو نہیں; پیشاب روک نہیں
 
@@ -308,7 +308,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** both legs are numb; both my legs are numb; numbness in both legs; pain in both legs; pain down both legs; tingling in both legs; weakness in both legs; both legs are weak; both my legs are weak; both legs hurt; pins and needles in both legs; both of my legs feel numb; numbness in both of my legs
+- **en:** both legs are numb; both my legs are numb; numbness in both legs; pain in both legs; pain down both legs; tingling in both legs; weakness in both legs; both legs are weak; both my legs are weak; both legs hurt; pins and needles in both legs; both of my legs feel numb; numbness in both of my legs; legs have gone numb; pins and needles down both legs; numb in both legs
 - **roman:** dono taangein sunn; dono taangon mein dard; dono taangon mein jhunjhuni; dono taangon mein kamzori; dono taangein kamzor; dono taangon mein sunn
 - **ur:** دونوں ٹانگیں سن; دونوں ٹانگوں میں درد; دونوں ٹانگوں میں جھنجھناہٹ; دونوں ٹانگوں میں کمزوری; دونوں ٹانگیں کمزور
 
@@ -320,7 +320,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** numb between my legs; numbness between my legs; numb around my genitals; numb genitals; numb groin; numb buttocks; numb bottom; numb around my bottom; numb around my anus; cant feel my genitals; cant feel when i wipe; saddle numbness; no feeling down there; groin has gone numb; groin is numb; private parts feel numb; private parts are numb; cant feel between my legs; cant feel anything between my legs
+- **en:** numb between my legs; numbness between my legs; numb around my genitals; numb genitals; numb groin; numb buttocks; numb bottom; numb around my bottom; numb around my anus; cant feel my genitals; cant feel when i wipe; saddle numbness; no feeling down there; groin has gone numb; groin is numb; private parts feel numb; private parts are numb; cant feel between my legs; cant feel anything between my legs; groin and buttocks have no feeling; skin around my bottom is numb; cant feel the toilet paper
 - **roman:** taangon ke darmiyan sunn; sharamgah sunn; sharamgah ke aas paas sunn; koolhe sunn; peeche ki jagah sunn
 - **ur:** ٹانگوں کے درمیان سن; شرمگاہ سن; شرمگاہ کے آس پاس سن; کولہے سن
 
@@ -333,7 +333,7 @@ A hit opens this question (danger answer: `true`).
 A hit opens this question (danger answer: `true`).
 **Note:** The Urdu and Roman Urdu wording is sensitive: a native speaker must check it.
 
-- **en:** cant get an erection; trouble getting an erection; erection problem; erectile problem; no feeling during sex; numb during sex; cant feel anything during sex; cant orgasm; trouble reaching orgasm
+- **en:** cant get an erection; trouble getting an erection; erection problem; erectile problem; no feeling during sex; numb during sex; cant feel anything during sex; cant orgasm; trouble reaching orgasm; lost sexual function; cant get aroused
 - **roman:** erection nahi; ehsas nahi hota humbistari; humbistari mein ehsas nahi; jinsi masla
 - **ur:** عضو میں تناؤ نہیں; ہمبستری میں احساس نہیں; جنسی مسئلہ
 
@@ -345,7 +345,7 @@ A hit opens this question (danger answer: `true`).
 
 A hit opens this question (danger answer: `true`).
 
-- **en:** legs are very weak; severe weakness in my legs; severe weakness in my leg; leg gives way; legs give way; leg keeps giving way; foot drop; foot is dragging; foot drags; dragging my foot; foot slaps; cant lift my foot; cannot lift my foot; cant move my legs; cannot move my legs; cant move my leg; cant move my ankle; foot keeps dragging; legs feel like they will collapse; legs have become very weak; cant feel my legs; legs gave way
+- **en:** legs are very weak; severe weakness in my legs; severe weakness in my leg; leg gives way; legs give way; leg keeps giving way; foot drop; foot is dragging; foot drags; dragging my foot; foot slaps; cant lift my foot; cannot lift my foot; cant move my legs; cannot move my legs; cant move my leg; cant move my ankle; foot keeps dragging; legs feel like they will collapse; legs have become very weak; cant feel my legs; legs gave way; legs are getting weaker; legs keep giving way; dragged my leg
 - **roman:** taangon mein bohat kamzori; taang mein bohat kamzori; taang jawab de jati; paon ghisat raha; paon nahi utha sakta; taang nahi hil rahi; taangein nahi hil rahi; paon nahi hil raha
 - **ur:** ٹانگوں میں بہت کمزوری; ٹانگ میں بہت کمزوری; ٹانگ جواب دے جاتی; پاؤں گھسٹ رہا; پاؤں نہیں اٹھا سکتا; ٹانگ نہیں ہل رہی; ٹانگیں نہیں ہل رہی; پاؤں نہیں ہل رہا
 
