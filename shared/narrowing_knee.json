@@ -323,8 +323,8 @@
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to foran ruk jayein."
       },
       "inPatientFlow": true,
       "order": 1,
@@ -440,18 +440,18 @@
       },
       "startPosition": {
         "en": "Sit on a chair. Hook your other foot in front of the painful ankle.",
-        "ur": "کرسی پر بیٹھیں۔ دوسرا پاؤں دردناک ٹخنے کے آگے پھنسائیں۔",
-        "roman": "Kursi par baithein. Doosra paaon dardnaak takhnay ke aagay phansayein."
+        "ur": "کرسی پر بیٹھیں۔ اپنے دوسرے پاؤں کو درد والے ٹخنے کے سامنے اس طرح رکھیں کہ وہ اسے روک سکے۔",
+        "roman": "Kursi par baithein. Apne doosre paaon ko dard wale takhne ke samne is tarah rakhein ke woh isay rok sake."
       },
       "instruction": {
         "en": "Gently pull the painful heel back under the chair against the other foot, then relax.",
-        "ur": "دوسرے پاؤں کے مقابل دردناک ایڑی کو آہستہ سے کرسی کے نیچے پیچھے کھینچیں، پھر ڈھیلا چھوڑ دیں۔",
-        "roman": "Doosray paaon ke muqabil dardnaak eri ko aahista se kursi ke neeche peechay kheenchein, phir dheela chhor dein."
+        "ur": "دوسرے پاؤں کی مزاحمت کے خلاف درد والی ایڑی کو آہستہ سے کرسی کے نیچے پیچھے کھینچیں، پھر ڈھیلا چھوڑ دیں۔",
+        "roman": "Doosre paaon ki muzahamat ke khilaf dard wali eri ko aahista se kursi ke neeche peeche khenchein, phir dheela chhor dein."
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to foran ruk jayein."
       },
       "inPatientFlow": true,
       "order": 2,
@@ -573,8 +573,8 @@
       },
       "startPosition": {
         "en": "Sit on a sturdy chair next to a wall, with your feet flat on the floor.",
-        "ur": "دیوار کے پاس مضبوط کرسی پر بیٹھیں اور پاؤں فرش پر سیدھے رکھیں۔",
-        "roman": "Deewar ke paas mazboot kursi par baithein aur paaon farsh par seedhay rakhein."
+        "ur": "دیوار کے پاس مضبوط کرسی پر بیٹھیں اور دونوں پاؤں کے تلوے فرش پر رکھیں۔",
+        "roman": "Deewar ke paas mazboot kursi par baithein aur dono paaon ke talwe farsh par rakhein."
       },
       "instruction": {
         "en": "Stand up without using your hands, then sit down slowly.",
@@ -687,8 +687,8 @@
       },
       "startPosition": {
         "en": "Stand facing a wall and hold it.",
-        "ur": "دیوار کی طرف منہ کر کے کھڑے ہوں اور اسے پکڑ لیں۔",
-        "roman": "Deewar ki taraf munh kar ke khaRay hon aur isay pakaR lein."
+        "ur": "دیوار کی طرف منہ کر کے کھڑے ہوں اور دیوار کا سہارا لیں۔",
+        "roman": "Deewar ki taraf munh kar ke khare hon aur deewar ka sahara lein."
       },
       "instruction": {
         "en": "Rise up onto your toes on both feet, then lower slowly.",
@@ -821,8 +821,8 @@
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to foran ruk jayein."
       },
       "inPatientFlow": true,
       "order": 5,
@@ -932,8 +932,8 @@
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe, or if you feel numbness or tingling.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو، یا سن پن یا جھنجھناہٹ محسوس ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho, ya sunn pan ya jhunjhunahat mehsoos ho to foran ruk jayein."
       },
       "inPatientFlow": true,
       "order": 6,

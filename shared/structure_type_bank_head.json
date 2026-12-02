@@ -20,8 +20,8 @@
     },
     "NERVE_NECK": {
       "en": "Nerve",
-      "ur": "عصب",
-      "roman": "Asab"
+      "ur": "نس (عصب)",
+      "roman": "Nas (asab)"
     },
     "UNCLEAR": {
       "en": "Unclear",
@@ -128,8 +128,8 @@
       "type": "yesno",
       "text": {
         "en": "Does any part of your face or jaw feel numb?",
-        "ur": "کیا چہرے یا جبڑے کا کوئی حصہ سن محسوس ہوتا ہے؟",
-        "roman": "Kya chehre ya jabre ka koi hissa sunn mehsoos hota hai?"
+        "ur": "کیا آپ کو محسوس ہوتا ہے کہ چہرے یا جبڑے کا کوئی حصہ سن ہے؟",
+        "roman": "Kya aap ko mehsoos hota hai ke chehre ya jabre ka koi hissa sunn hai?"
       },
       "yes": {
         "NERVE_NECK": 1.0

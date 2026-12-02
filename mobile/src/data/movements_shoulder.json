@@ -67,8 +67,8 @@
           ],
           "label": {
             "en": "Shoulder blade area",
-            "ur": "کندھے کے بلیڈ کا حصہ",
-            "roman": "Kandhe ke blade ka hissa"
+            "ur": "کندھے کے پچھلے حصے کی چپٹی ہڈی والا حصہ",
+            "roman": "Kandhe ke pichhle hisse ki chapti haddi wala hissa"
           },
           "review": "draft, awaiting clinician review"
         }
@@ -135,8 +135,8 @@
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho to foran ruk jayein."
       },
       "sources": [
         "Park 2005",
@@ -225,8 +225,8 @@
           ],
           "label": {
             "en": "Shoulder blade area",
-            "ur": "کندھے کے بلیڈ کا حصہ",
-            "roman": "Kandhe ke blade ka hissa"
+            "ur": "کندھے کے پچھلے حصے کی چپٹی ہڈی والا حصہ",
+            "roman": "Kandhe ke pichhle hisse ki chapti haddi wala hissa"
           },
           "review": "draft, awaiting clinician review"
         }
@@ -291,8 +291,8 @@
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho to foran ruk jayein."
       },
       "sources": [
         "AAOS range norms",
@@ -380,8 +380,8 @@
           ],
           "label": {
             "en": "Shoulder blade area",
-            "ur": "کندھے کے بلیڈ کا حصہ",
-            "roman": "Kandhe ke blade ka hissa"
+            "ur": "کندھے کے پچھلے حصے کی چپٹی ہڈی والا حصہ",
+            "roman": "Kandhe ke pichhle hisse ki chapti haddi wala hissa"
           },
           "review": "draft, awaiting clinician review"
         }
@@ -389,8 +389,8 @@
       "region": "shoulder",
       "name": {
         "en": "Hold your arm in the can position",
-        "ur": "بازو کو ڈبے والی حالت میں روکیں",
-        "roman": "Bazu ko dabbe wali halat mein rokein"
+        "ur": "بازو کو ڈبہ خالی کرنے والی حالت میں رکھیں",
+        "roman": "Bazu ko dabba khali karne wali halat mein rakhein"
       },
       "view": "front",
       "allowed": {
@@ -448,13 +448,13 @@
       "valuesLabel": "test values, replace with researched data",
       "instruction": {
         "en": "Lift your arm out to the side and a little forward, thumb pointing down, as if emptying a can. Hold it there, then lower it.",
-        "ur": "اپنا بازو پہلو اور تھوڑا آگے کی طرف اٹھائیں، انگوٹھا نیچے کی طرف، جیسے ڈبہ خالی کر رہے ہوں۔ وہاں روکیں، پھر نیچے لائیں۔",
-        "roman": "Apna bazu pehlu aur thora aage ki taraf uthayein, angutha neeche ki taraf, jaise dabba khali kar rahe hon. Wahan rokein, phir neeche layein."
+        "ur": "اپنا بازو ایک طرف اور تھوڑا سا آگے اٹھائیں، انگوٹھا نیچے کی طرف رکھیں، جیسے آپ کوئی ڈبہ خالی کر رہے ہوں۔ بازو کو اسی حالت میں رکھیں، پھر نیچے لائیں۔",
+        "roman": "Apna bazu aik taraf aur thora sa aage uthayein, angootha neeche ki taraf rakhein, jaise aap koi dabba khali kar rahe hon. Bazu ko isi halat mein rakhein, phir neeche layein."
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho to foran ruk jayein."
       },
       "sources": [
         "Kelly 1996",
@@ -542,8 +542,8 @@
           ],
           "label": {
             "en": "Shoulder blade area",
-            "ur": "کندھے کے بلیڈ کا حصہ",
-            "roman": "Kandhe ke blade ka hissa"
+            "ur": "کندھے کے پچھلے حصے کی چپٹی ہڈی والا حصہ",
+            "roman": "Kandhe ke pichhle hisse ki chapti haddi wala hissa"
           },
           "review": "draft, awaiting clinician review"
         }
@@ -551,8 +551,8 @@
       "region": "shoulder",
       "name": {
         "en": "Push outward with your elbow at your side",
-        "ur": "کہنی پہلو پر رکھ کر باہر کی طرف دبائیں",
-        "roman": "Kuhni pehlu par rakh kar bahar ki taraf dabayein"
+        "ur": "کہنی جسم کے ساتھ رکھ کر باہر کی طرف دباؤ لگائیں",
+        "roman": "Kohni jism ke saath rakh kar bahar ki taraf dabao lagayein"
       },
       "view": "front",
       "allowed": {
@@ -620,13 +620,13 @@
       "valuesLabel": "test values, replace with researched data",
       "instruction": {
         "en": "Keep your elbow at your side, bent like the letter L. Gently push your hand outward against something steady, like a door frame.",
-        "ur": "کہنی کو پہلو کے ساتھ رکھیں اور L کی شکل میں موڑیں۔ ہاتھ کو کسی مضبوط چیز، جیسے دروازے کی چوکھٹ، کے خلاف آہستہ سے باہر کی طرف دبائیں۔",
-        "roman": "Kuhni ko pehlu ke sath rakhein aur L ki shakal mein modein. Haath ko kisi mazboot cheez, jaise darwaze ki chaukhat, ke khilaf aahista se bahar ki taraf dabayein."
+        "ur": "کہنی جسم کے ساتھ رکھیں اور بازو کو انگریزی حرف L کی شکل میں موڑیں۔ ہاتھ سے کسی مضبوط اور اپنی جگہ قائم چیز، جیسے دروازے کی چوکھٹ، پر باہر کی طرف ہلکا دباؤ لگائیں۔",
+        "roman": "Kohni jism ke saath rakhein aur bazu ko Angrezi harf L ki shakal mein morein. Haath se kisi mazboot aur apni jagah qaim cheez, jaise darwaze ki chaukhat, par bahar ki taraf halka dabao lagayein."
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho to foran ruk jayein."
       },
       "sources": [
         "Hegedus 2012",
@@ -714,8 +714,8 @@
           ],
           "label": {
             "en": "Shoulder blade area",
-            "ur": "کندھے کے بلیڈ کا حصہ",
-            "roman": "Kandhe ke blade ka hissa"
+            "ur": "کندھے کے پچھلے حصے کی چپٹی ہڈی والا حصہ",
+            "roman": "Kandhe ke pichhle hisse ki chapti haddi wala hissa"
           },
           "review": "draft, awaiting clinician review"
         }
@@ -723,8 +723,8 @@
       "region": "shoulder",
       "name": {
         "en": "Press your hand into your belly",
-        "ur": "ہاتھ کو پیٹ میں دبائیں",
-        "roman": "Haath ko pet mein dabayein"
+        "ur": "ہاتھ سے پیٹ پر دباؤ ڈالیں",
+        "roman": "Haath se pait par dabao daalein"
       },
       "view": "front",
       "allowed": {
@@ -790,13 +790,13 @@
       "valuesLabel": "test values, replace with researched data",
       "instruction": {
         "en": "Put your palm flat on your belly with the elbow in front. Gently press your hand into your belly.",
-        "ur": "ہتھیلی کو پیٹ پر رکھیں اور کہنی آگے رکھیں۔ ہاتھ کو آہستہ سے پیٹ میں دبائیں۔",
-        "roman": "Hatheli ko pet par rakhein aur kuhni aage rakhein. Haath ko aahista se pet mein dabayein."
+        "ur": "ہتھیلی کو پوری طرح پیٹ پر رکھیں اور کہنی سامنے کی طرف رکھیں۔ ہاتھ سے پیٹ پر ہلکا دباؤ ڈالیں۔",
+        "roman": "Hatheli ko poori tarah pait par rakhein aur kohni samne ki taraf rakhein. Haath se pait par halka dabao lagayein."
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho to foran ruk jayein."
       },
       "sources": [
         "Gerber 1991",
@@ -884,8 +884,8 @@
           ],
           "label": {
             "en": "Shoulder blade area",
-            "ur": "کندھے کے بلیڈ کا حصہ",
-            "roman": "Kandhe ke blade ka hissa"
+            "ur": "کندھے کے پچھلے حصے کی چپٹی ہڈی والا حصہ",
+            "roman": "Kandhe ke pichhle hisse ki chapti haddi wala hissa"
           },
           "review": "draft, awaiting clinician review"
         }
@@ -982,13 +982,13 @@
       "valuesLabel": "test values, replace with researched data",
       "instruction": {
         "en": "Slowly take your hand behind your back, past your hip, then slide it up your back as far as is comfortable. Then lower it the same way.",
-        "ur": "آہستہ سے اپنا ہاتھ پیٹھ کے پیچھے کولہے سے گزار کر لے جائیں، پھر جتنا آرام دہ ہو پیٹھ پر اوپر سرکائیں۔ پھر اسی طرح نیچے لائیں۔",
-        "roman": "Aahista se apna haath peeth ke peeche, kulhe se guzaar kar le jayein, phir jitna araam deh ho peeth par upar sarkayein. Phir isi tarah neeche layein."
+        "ur": "آہستہ سے اپنا ہاتھ کولہے کے پاس سے کمر کے پیچھے لے جائیں، پھر جتنا آرام دہ ہو ہاتھ کو کمر پر اوپر کی طرف سرکائیں۔ اس کے بعد اسی راستے سے ہاتھ نیچے لائیں۔",
+        "roman": "Aahista se apna haath kolhe ke paas se kamar ke peeche le jayein, phir jitna araam deh ho haath ko kamar par oopar ki taraf sarkayein. Is ke baad isi raste se haath neeche layein."
       },
       "caution": {
         "en": "Move only as far as comfortable. Stop if pain is sharp or severe.",
-        "ur": "صرف اتنا حرکت کریں جتنا آرام دہ ہو۔ شدید یا تیز درد ہو تو رک جائیں۔",
-        "roman": "Sirf itna hilayein jitna araam deh ho. Tez ya shadeed dard ho to ruk jayein."
+        "ur": "صرف اتنی حرکت کریں جتنی آپ کے لیے آرام دہ ہو۔ تیز یا شدید درد ہو تو فوراً رک جائیں۔",
+        "roman": "Sirf itni harkat karein jitni aap ke liye araam deh ho. Tez ya shadeed dard ho to foran ruk jayein."
       },
       "sources": [
         "Gerber 1991",
