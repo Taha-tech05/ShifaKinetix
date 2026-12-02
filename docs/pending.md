@@ -896,7 +896,7 @@ it, with caught, missed and false alarms recorded, and tests pass with the metho
 | ID | State | Left |
 |---|---|---|
 | SA-1 | Not recorded. With Claude's help, code was checked and notes prepared for parts of #92, #93, #95, #99, #105 and for the T8b boxes | Saud reads and posts them; nothing here counts as Saud's review |
-| SA-2 | **Run on `develop` at `eba6593`, all passed** (below) | Rerun after later merges and before the freeze (TEAM-4) |
+| SA-2 | **Run on `develop` at `2b62620` on 2026-12-01, all passed** (below; earlier run: `eba6593`) | Rerun after later merges and before the freeze (TEAM-4). Docker server build not run |
 | SA-3 | Merged (#102): an uploaded red flag escalates once, in all 13 regions; thread wording and draft use the intake's own region | A review by Zaid or Taha. Unfinished records wait for D11 |
 | SA-4 | Merged (#102): nine regions ranked from the fixed muscle questions, in the existing `narrowing` key | A review. The server leaves out the phone's tapped-spot starting value |
 | SA-5 | Merged (#101): reproduced by a test, then fixed; all 13 regions covered | Check the review is recorded |
@@ -906,6 +906,14 @@ it, with caught, missed and false alarms recorded, and tests pass with the metho
 | SA-9 | Merged (#102): `GET /intakes` | A review. TA-7: the phone's case list and My Care |
 | SA-10 | `docs/server-api.md` updated (#102) | The deletion and physiotherapist questions need the team and the doctor |
 | SA-11 | Not started: no method is chosen | Zaid's and Saud's agreement on the method |
+
+**SA-2 results, `develop` at `2b62620` (2026-12-01).** GitHub CI: `mobile`, `offline-storage`, `server`, `server-postgres` and
+`gate-parity` passed. Local, on a Windows laptop, on a copy with the same files as that commit: `ruff check .` passed; `pytest -q`
+6175 passed, 19 skipped; the whole suite with `TEST_DATABASE_URL` on a temporary PostgreSQL 6192 passed, 2 skipped (one needs
+`bs4`, which is not a server requirement; the other is the by-hand migration test); `tests/test_migrations.py` with
+`MIGRATION_TEST_DATABASE_URL` on an empty PostgreSQL 10 passed; `alembic upgrade head` on an empty PostgreSQL reached `0007`;
+gate and app-signal parity passed; `check_mobile_sync.py` 9 passed; `review_pr8_boundaries.py` 4 passed. The other phone
+tests were run by CI only. Not run: the Docker server build, a phone.
 
 **SA-2 results, `develop` at `eba6593`, on a Windows laptop, not a CI pass:** `pytest -q` 5554 passed, 18 skipped; `ruff check .` passed; PostgreSQL (temporary container, `test_api`, `test_pgvector_store` and the chat, check-in, matcher, upload and muscle tests) 427 passed; gate and app-signal parity passed; `check_mobile_sync.py` exit 0, 7 passed; `review_pr8_boundaries.py` 4 passed; mobile `npm test` 89 suites, 2331 passed; `test:storage` 100 passed; `tsc --noEmit` passed; lint 0 errors, 62 warnings; the server Docker image built and started the app. Not checked on a phone.
 

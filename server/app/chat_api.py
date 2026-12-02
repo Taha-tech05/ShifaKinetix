@@ -121,7 +121,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             raise error(422, "STATUS_UNKNOWN", "status must be open, escalated or doctor_replied.")
         cap, skip = whole_number(limit, "limit", 1, 200), whole_number(offset, "offset", 0)
         with engine.begin() as c:
-            return {"threads": threads.list_threads(c, status, cap, skip or 0), "total": threads.count_threads(c, status)}
+            return {"threads": threads.list_threads(c, status, cap, skip or 0, user["id"]),
+                    "total": threads.count_threads(c, status, user["id"])}
 
     @app.get("/doctor/threads/{intake_id}")
     def doctor_thread(intake_id: str, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
