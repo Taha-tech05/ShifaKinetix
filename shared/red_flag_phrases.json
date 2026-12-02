@@ -22,11 +22,11 @@
     },
     {
       "id": "breathing_roman", "questionId": "breathing", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["saans nahi aa rahi", "saans nahi aati", "saans lene mein takleef", "saans phoolna", "saans phool rahi", "saans ruk", "saans lene mein dikkat", "saans lena mushkil", "saans phool gayi", "dam ghut raha", "saans nahi le pa raha", "saans nahin aa rahi"]
+      "phrases": ["saans nahi aa rahi", "saans nahi aati", "saans lene mein takleef", "saans phoolna", "saans phool rahi", "saans ruk", "saans lene mein dikkat", "saans lena mushkil", "saans phool gayi", "dam ghut raha", "saans nahi le pa raha", "saans nahin aa rahi", "saans ruk rahi hai", "saans phool rahi hai", "saans nahi le pa rahi"]
     },
     {
       "id": "breathing_ur", "questionId": "breathing", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["سانس نہیں آ رہی", "سانس لینے میں تکلیف", "سانس پھول", "سانس لینا مشکل", "سانس نہیں لے سکتا", "دم گھٹ رہا", "سانس پھولنا", "سانس لینے میں دشواری"]
+      "phrases": ["سانس نہیں آ رہی", "سانس لینے میں تکلیف", "سانس پھول", "سانس لینا مشکل", "سانس نہیں لے سکتا", "دم گھٹ رہا", "سانس پھولنا", "سانس لینے میں دشواری", "سانس پھول رہی ہے", "سانس نہیں لے پا رہا", "سانس نہیں لے پا رہی"]
     },
     {
       "id": "unable_en", "questionId": "unable", "value": true, "lang": "en",
@@ -34,11 +34,11 @@
     },
     {
       "id": "unable_roman", "questionId": "unable", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["bazu nahi hil raha", "bazu hil nahi sakta", "bazu nahi utha sakta", "haath nahi hil raha", "bazu nahi hilta", "bazu utha nahi sakta", "bazu hila nahi sakta", "haath utha nahi sakta", "bazu nahi uth raha", "kandha nahi hil raha", "bazu nahi hil sakta", "bazu uthta nahi", "bazu nahi uthta", "bazu nahi chal raha", "haath nahi hilta", "haath nahi uth raha", "kandha nahi uthta", "kandha nahi hilta", "bazu hilta nahi"]
+      "phrases": ["bazu nahi hil raha", "bazu hil nahi sakta", "bazu nahi utha sakta", "haath nahi hil raha", "bazu nahi hilta", "bazu utha nahi sakta", "bazu hila nahi sakta", "haath utha nahi sakta", "bazu nahi uth raha", "kandha nahi hil raha", "bazu nahi hil sakta", "bazu uthta nahi", "bazu nahi uthta", "bazu nahi chal raha", "haath nahi hilta", "haath nahi uth raha", "kandha nahi uthta", "kandha nahi hilta", "bazu hilta nahi", "kandha nahi utha pa raha", "kandha nahi utha pa rahi"]
     },
     {
       "id": "unable_ur", "questionId": "unable", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["بازو نہیں ہل رہا", "بازو نہیں اٹھا سکتا", "بازو ہلا نہیں سکتا", "بازو نہیں اٹھتا", "ہاتھ نہیں اٹھا سکتا", "کندھا نہیں ہل رہا", "بازو اٹھا نہیں سکتا", "بازو نہیں ہلتا", "بازو ہل نہیں رہا", "بازو نہیں اٹھ رہا", "ہاتھ نہیں ہلتا", "ہاتھ نہیں اٹھ رہا", "کندھا نہیں ہلتا", "کندھا نہیں اٹھتا"]
+      "phrases": ["بازو نہیں ہل رہا", "بازو نہیں اٹھا سکتا", "بازو ہلا نہیں سکتا", "بازو نہیں اٹھتا", "ہاتھ نہیں اٹھا سکتا", "کندھا نہیں ہل رہا", "بازو اٹھا نہیں سکتا", "بازو نہیں ہلتا", "بازو ہل نہیں رہا", "بازو نہیں اٹھ رہا", "ہاتھ نہیں ہلتا", "ہاتھ نہیں اٹھ رہا", "کندھا نہیں ہلتا", "کندھا نہیں اٹھتا", "کندھا نہیں اٹھا پا رہا", "کندھا نہیں اٹھا پا رہی"]
     },
     {
       "id": "numb_en", "questionId": "numb", "value": true, "lang": "en",
@@ -46,11 +46,11 @@
     },
     {
       "id": "numb_roman", "questionId": "numb", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["sunn ho gaya", "sunn ho gayi", "sun ho gaya", "sun ho gayi", "sunn pan", "sun pan", "bazu sunn", "haath sunn", "sunn pad gaya", "sunn hai", "ungliyan sunn", "unglian sunn", "bazu mehsoos nahi", "mehsoos nahi ho raha", "bazu so gaya", "haath so gaya", "bazu mein kuch mehsoos nahi", "haath mein kuch mehsoos nahi"]
+      "phrases": ["sunn ho gaya", "sunn ho gayi", "sun ho gaya", "sun ho gayi", "sunn pan", "sun pan", "bazu sunn", "haath sunn", "sunn pad gaya", "sunn hai", "ungliyan sunn", "unglian sunn", "bazu mehsoos nahi", "mehsoos nahi ho raha", "bazu so gaya", "haath so gaya", "bazu mein kuch mehsoos nahi", "haath mein kuch mehsoos nahi", "bazu sunn ho gaya hai", "haath sunn ho gaya hai", "bazu mein kuch mehsoos nahi ho raha"]
     },
     {
       "id": "numb_ur", "questionId": "numb", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["سن ہو گیا", "سن ہو گئی", "سن پن", "بازو سن", "ہاتھ سن", "انگلیاں سن", "بازو سن ہے", "ہاتھ سن ہے", "محسوس نہیں ہو رہا", "سن پڑ گیا", "بازو سو گیا", "ہاتھ سو گیا", "کچھ محسوس نہیں ہوتا"]
+      "phrases": ["سن ہو گیا", "سن ہو گئی", "سن پن", "بازو سن", "ہاتھ سن", "انگلیاں سن", "بازو سن ہے", "ہاتھ سن ہے", "محسوس نہیں ہو رہا", "سن پڑ گیا", "بازو سو گیا", "ہاتھ سو گیا", "کچھ محسوس نہیں ہوتا", "بازو سن ہو گیا ہے", "ہاتھ سن ہو گیا ہے", "بازو میں کچھ محسوس نہیں ہو رہا"]
     },
     {
       "id": "shape_en", "questionId": "shape", "value": true, "lang": "en",
@@ -58,11 +58,11 @@
     },
     {
       "id": "shape_roman", "questionId": "shape", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["kandha apni jagah se hil gaya", "kandha nikal gaya", "kandha utar gaya", "kandha bahar nikal gaya", "kandha jagah se hil gaya", "kandha tedha ho gaya", "haddi bahar nikli", "kandha apni jagah se nikal gaya", "kandha apni jagah par nahi"]
+      "phrases": ["kandha apni jagah se hil gaya", "kandha nikal gaya", "kandha utar gaya", "kandha bahar nikal gaya", "kandha jagah se hil gaya", "kandha tedha ho gaya", "haddi bahar nikli", "kandha apni jagah se nikal gaya", "kandha apni jagah par nahi", "haddi bahar nikal aayi hai"]
     },
     {
       "id": "shape_ur", "questionId": "shape", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["کندھا اپنی جگہ سے ہٹ گیا", "کندھا اتر گیا", "کندھا نکل گیا", "کندھا اپنی جگہ سے ہل گیا", "کندھا ٹیڑھا", "کاندھا اتر گیا", "ہڈی باہر نکلی", "کندھا اپنی جگہ سے نکل گیا", "کندھا اپنی جگہ پر نہیں"]
+      "phrases": ["کندھا اپنی جگہ سے ہٹ گیا", "کندھا اتر گیا", "کندھا نکل گیا", "کندھا اپنی جگہ سے ہل گیا", "کندھا ٹیڑھا", "کاندھا اتر گیا", "ہڈی باہر نکلی", "کندھا اپنی جگہ سے نکل گیا", "کندھا اپنی جگہ پر نہیں", "ہڈی باہر نکل آئی ہے"]
     },
     {
       "id": "tingling_en", "questionId": "tingling", "value": "persistent", "lang": "en",
@@ -70,11 +70,11 @@
     },
     {
       "id": "tingling_roman", "questionId": "tingling", "value": "persistent", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["jhunjhuni jati nahi", "hamesha jhunjhuni", "jhunjhuni rehti hai", "jhunjhuni khatam nahi hoti"]
+      "phrases": ["jhunjhuni jati nahi", "hamesha jhunjhuni", "jhunjhuni rehti hai", "jhunjhuni khatam nahi hoti", "har waqt jhunjhuni hoti hai"]
     },
     {
       "id": "tingling_ur", "questionId": "tingling", "value": "persistent", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["جھنجھناہٹ ختم نہیں ہوتی", "مسلسل جھنجھناہٹ", "ہر وقت جھنجھناہٹ", "جھنجھنی نہیں جاتی"]
+      "phrases": ["جھنجھناہٹ ختم نہیں ہوتی", "مسلسل جھنجھناہٹ", "ہر وقت جھنجھناہٹ", "جھنجھنی نہیں جاتی", "مسلسل جھنجھناہٹ ہوتی ہے", "ہر وقت جھنجھناہٹ محسوس ہوتی ہے"]
     },
     {
       "id": "temperature_en", "questionId": "temperature", "value": "cold", "lang": "en",
@@ -82,11 +82,11 @@
     },
     {
       "id": "temperature_roman", "questionId": "temperature", "value": "cold", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["bazu thanda", "haath thanda", "bazu thanda pad gaya", "haath thanda pad gaya", "bazu thanda ho gaya", "haath thanda ho gaya", "bazu thanda ho raha", "haath thanda ho raha"]
+      "phrases": ["bazu thanda", "haath thanda", "bazu thanda pad gaya", "haath thanda pad gaya", "bazu thanda ho gaya", "haath thanda ho gaya", "bazu thanda ho raha", "haath thanda ho raha", "mera bazu thanda ho gaya hai", "mera haath thanda ho gaya hai", "mera bazu thanda par raha hai", "mera haath thanda par raha hai"]
     },
     {
       "id": "temperature_ur", "questionId": "temperature", "value": "cold", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["بازو ٹھنڈا", "ہاتھ ٹھنڈا", "بازو ٹھنڈا پڑ گیا", "ہاتھ ٹھنڈا پڑ گیا", "بازو ٹھنڈا ہو گیا", "ہاتھ ٹھنڈا ہو گیا", "بازو ٹھنڈا ہو رہا", "ہاتھ ٹھنڈا ہو رہا"]
+      "phrases": ["بازو ٹھنڈا", "ہاتھ ٹھنڈا", "بازو ٹھنڈا پڑ گیا", "ہاتھ ٹھنڈا پڑ گیا", "بازو ٹھنڈا ہو گیا", "ہاتھ ٹھنڈا ہو گیا", "بازو ٹھنڈا ہو رہا", "ہاتھ ٹھنڈا ہو رہا", "میرا بازو ٹھنڈا ہو گیا ہے", "میرا ہاتھ ٹھنڈا ہو گیا ہے", "میرا بازو ٹھنڈا پڑ رہا ہے", "میرا ہاتھ ٹھنڈا پڑ رہا ہے"]
     },
     {
       "id": "swelling_en", "questionId": "swelling", "value": "severe", "lang": "en",
@@ -94,11 +94,11 @@
     },
     {
       "id": "swelling_roman", "questionId": "swelling", "value": "severe", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["bohat soojan", "bahut sujan", "bohat zyada soojan", "bohat soja hua", "bahut soojan"]
+      "phrases": ["bohat soojan", "bahut sujan", "bohat zyada soojan", "bohat soja hua", "bahut soojan", "bohat sooj gaya hai", "bohat zyada soojan hai"]
     },
     {
       "id": "swelling_ur", "questionId": "swelling", "value": "severe", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["بہت سوجن", "شدید سوجن", "بہت زیادہ سوجن", "بہت سوجا ہوا"]
+      "phrases": ["بہت سوجن", "شدید سوجن", "بہت زیادہ سوجن", "بہت سوجا ہوا", "بہت زیادہ سوجن ہے", "بہت سوج گیا ہے"]
     }
   ]
 }
