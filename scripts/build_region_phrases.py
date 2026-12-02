@@ -316,6 +316,35 @@ for _region, _questions in CHECK_ADDED.items():
     for _question, _phrases in _questions.items():
         PHRASES[_region][_question]["en"] = list(dict.fromkeys([*PHRASES[_region][_question]["en"], *_phrases]))
 
+#: Wordings Zaid approved on 2026-12-02 from Saud's missed-sentence lists (knee-typing-check.md, ankle-typing-check.md) and two lower back
+#: examples. Short core phrases: matching is by whole phrase inside the text. Machine-written Roman Urdu, no native check recorded.
+ADDED_2026_12_02 = {
+    ("knee", "weight_bearing"): {"en": ["cannot take a step", "cant take a step", "will not hold me up", "can only hop", "hurts too much to stand",
+                                        "cannot put weight on", "cant put weight on"],
+                                 "roman": ["weight nahi daal sakta", "weight nahi daal sakti", "chalna mushkil ho gaya"]},
+    ("knee", "shape"): {"en": ["looks out of shape", "looks deformed", "strange shape"]},
+    ("knee", "mechanical"): {"en": ["gets stuck when i bend", "jammed in one position"], "roman": ["ghutna jam gaya"]},
+    ("knee", "swelling"): {"en": ["blown up like a balloon"]},
+    ("knee", "calf"): {"en": ["back of my lower leg", "calf is hot"]},
+    ("knee", "colour_injury"): {"en": ["foot looks pale"]},
+    ("knee", "patella_tender"): {"en": ["bone below my kneecap"]},
+    ("knee", "fibula_tender"): {"en": ["bone on the outside of my knee"]},
+    ("ankle", "weight_bearing"): {"en": ["cannot stand on my foot", "cant stand on my foot", "cannot take a step", "cant take a step",
+                                         "will not carry me", "carried off the pitch"], "roman": ["weight nahi pad raha"]},
+    ("ankle", "shape"): {"en": ["foot is pointing sideways", "looks out of place"], "roman": ["takhna mur gaya"]},
+    ("ankle", "crack"): {"en": ["heard a loud pop", "crunch when i landed", "felt something snap"]},
+    ("ankle", "malleolus_tender"): {"en": ["bony bump on the inside of my ankle", "outer ankle bone", "bone at the back of my ankle"]},
+    ("ankle", "midfoot_tender"): {"en": ["bone on the outer edge of my foot", "bone in the middle of my foot"]},
+    ("ankle", "numb"): {"en": ["foot has no feeling", "toes have gone dead"], "roman": ["pao sunn ho gaya"]},
+    ("ankle", "colour"): {"en": ["foot has turned purple", "toes look white", "skin of my foot is very pale"]},
+    ("ankle", "calf"): {"en": ["lump in my calf"]},
+    ("lumbar", "bladder_bowel"): {"en": ["cannot control my bladder", "cant control my bladder", "cannot control my bowels"]},
+    ("lumbar", "saddle"): {"en": ["cant feel anything between my legs", "numb between my legs"]},
+}
+for (_region, _question), _langs in ADDED_2026_12_02.items():
+    for _lang, _phrases in _langs.items():
+        PHRASES[_region][_question][_lang] = list(dict.fromkeys([*PHRASES[_region][_question][_lang], *_phrases]))
+
 #: Who has checked which list. Only a check that really happened goes here.
 CHECKED_BY_ZAID = {r: "2026-12-01" for r in ("knee", "ankle", "lumbar", "neck", "hip", "elbow", "wrist", "chest", "abdomen", "calf",
                                           "forearm", "head")}  # English, Urdu and Roman Urdu
