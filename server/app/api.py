@@ -98,6 +98,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     allow_dev_login = os.environ.get("SHIFA_DEV_LOGIN") == "1" if dev_login is None else dev_login
     app = FastAPI(title="ShifaKinetix server", description="Demo only, not for real patients.")
     app.state.engine = engine
+    app.state.draft_llm = None  # tests set this; otherwise the configured model (SD-10)
     app.state.rag_index = None  # tests set this; otherwise the local corpus named by RAG_CHUNKS_PATH, if any
     rag_loaded: list[bool] = [False]
 
