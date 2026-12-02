@@ -57,8 +57,8 @@
       "type": "yesno",
       "text": {
         "en": "Does the pain spread along the top of your shoulder?",
-        "ur": "کیا درد کندھے کے اوپری حصے تک پھیلتا ہے؟",
-        "roman": "Kya dard kandhe ke upri hisse tak phailta hai?"
+        "ur": "کیا درد کندھے کے اوپری حصے کے ساتھ ساتھ پھیلتا ہے؟",
+        "roman": "Kya dard kandhe ke oopari hisse ke saath saath phailta hai?"
       },
       "supports": [
         "trapezius_upper"
@@ -85,8 +85,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you turn your head away from the painful side?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
@@ -108,8 +108,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you turn your head toward the painful side?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
@@ -130,8 +130,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you bring your chin down to your chest against your hand?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
@@ -153,8 +153,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you tilt your head back against your hand?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
@@ -174,8 +174,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you shrug your shoulders up toward your ears?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
@@ -195,8 +195,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does the neck pain get worse when you take a deep breath in?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
@@ -208,8 +208,8 @@
       "type": "yesno",
       "text": {
         "en": "Have you noticed pain when you tilt your head to the side, for example when cradling a phone?",
-        "ur": "کیا آپ نے محسوس کیا ہے کہ سر کو ایک طرف جھکانے پر، مثلاً فون کو کندھے سے دباتے وقت، درد ہوتا ہے؟",
-        "roman": "Kya aap ne mehsoos kiya hai ke sar ko aik taraf jhukane par, masalan phone ko kandhe se dabate waqt, dard hota hai?"
+        "ur": "کیا آپ نے محسوس کیا ہے کہ سر کو ایک طرف جھکانے پر، مثلاً فون کو کان اور کندھے کے درمیان پکڑتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke sar ko aik taraf jhukane par, masalan phone ko kaan aur kandhe ke darmiyan pakarte waqt, dard hota hai?"
       },
       "supports": [
         "sternocleidomastoid",
@@ -219,8 +219,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you tilt your ear toward your shoulder on the painful side?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
