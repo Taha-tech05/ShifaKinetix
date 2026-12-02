@@ -108,8 +108,8 @@ Draft, awaiting clinician review. Demo only, not for real patients.
 | ZD-MAP | Done | Phrase-to-question map with tests (#130); nothing reads it | Review; Saud's agreement not recorded; a loader needs its own review |
 | ZD-1 | Done (team decision; review to follow) | Zaid reports the reviews were given and approved by teammates outside GitHub | **No review is recorded on GitHub and no reviewer is named here.** Zaid's report only. The reviewers should add their review on the PRs later |
 | ZD-3 | Done (team decision; review to follow) | Zaid checked the draft lists of all 12 regions in English, Urdu and Roman Urdu; 62 approved English wordings added (20 knee, 42 others) | Saud's check; native review not recorded under this task; no measurement with sentences from someone else; shared chest and breathing phrases not changed. **Lists not loaded: typing stays off in these regions** |
-| ZD-8 | Done (team decision; review to follow) | Zaid, a native Urdu speaker, checked all 23 batches (764 rows) in `docs/review/zd8-native-review.md` from their own corrections files; 296 wording changes applied to the app text and data files | **11 rows held** (Zaid flagged the English: #177, #228, #421, #443, #452, #620, #627, #631, #640, #645, #659; no Urdu or Roman Urdu change made to them); 4 Roman Urdu changes not applied because they equal the English (#246, #284, #323, #399); suggested added warning phrases (live list, needs Saud); the safety questions have no Urdu or Roman Urdu text at all; no clinician review; not checked on a phone |
-| ZD-9 | Deferred until after the demo | Doctor question list prepared (`docs/doctor-session.md`) | The session with a doctor |
+| ZD-8 | Done (team decision; review to follow) | Zaid, a native Urdu speaker, checked all 23 batches (764 rows) in `docs/review/zd8-native-review.md` from their own corrections files; 296 wording changes applied to the app text and data files | **11 rows held** (Zaid flagged the English: #177, #228, #421, #443, #452, #620, #627, #631, #640, #645, #659; no Urdu or Roman Urdu change made to them); 4 Roman Urdu changes not applied because they equal the English (#246, #284, #323, #399); the 33 added warning phrases (live list, PR #156; Saud's review of them is not recorded); the knee and ankle typing wordings Zaid approved on 2026-12-02 are in #160 (merged into Saud's ankle branch) and the lower back ones in #164, both waiting for Saud's ankle PR #157 and Saud's re-check; the safety questions have no Urdu or Roman Urdu text in the app: a machine-written draft of all 239 question wordings is in `docs/review/safety-questions-urdu-draft.md` (not checked by a native speaker, not used by the app; adding it to the question files needs Zaid, Taha and Saud to agree); the help lines and answer choices are not translated yet; no clinician review; not checked on a phone |
+| ZD-9 | Done (Zaid's decision; no doctor session held) | Doctor question list prepared (`docs/doctor-session.md`) | **No session with a doctor has happened and no doctor has reviewed anything.** Zaid marked it Done on 2026-12-02, saying the team gave them the authority to decide. No agreement from Taha or Saud is recorded. The questions in `docs/doctor-session.md` stay open for a doctor |
 
 ### Zaid's closing decision, 2026-12-01
 
@@ -121,7 +121,8 @@ Zaid decided that Taha's review is enough to close ZD-2T, ZD-4, ZD-5, ZD-6, ZD-7
 - Closed does not mean all work was done: what was not done is written in each task. No clinician or native review is claimed.
 - ZD-1 was marked Done on Zaid's report that the reviews were given outside GitHub (see its row). Not recorded as a review by anyone.
 - ZD-8 was marked Done on Zaid's native-speaker check of all rows; 11 held rows are listed in its row.
-- Still open: ZD-9.
+- ZD-9 was marked Done by Zaid's own decision; no doctor session was held (see its row).
+- Still open: none of Zaid's 13 tasks. Open items are listed in each row.
 
 ### 0.000 Update of 2026-12-01: SD-4 rules, TH-1 and the SD-3 phone side
 
