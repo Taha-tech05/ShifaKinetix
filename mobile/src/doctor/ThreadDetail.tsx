@@ -1,27 +1,34 @@
+import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
-import { Card } from '../components/Card';
-import { AttachmentButtons } from '../chat/thread/AttachmentButtons';
-import { ConversationView } from '../chat/thread/ConversationView';
-import { ThreadComposer } from '../chat/thread/ThreadComposer';
 import { t } from '../i18n';
 import type { TKey } from '../i18n';
+import { AssessmentPanel } from './AssessmentPanel';
+import { CareBadge } from './CareBadge';
+import { Composer, MessageList } from './ChatParts';
+import type { ChatItem } from './ChatParts';
+import { openCase } from './DoctorPage';
 import { DoctorReportContent } from '../reports/DoctorReportScreen';
-import type { DoctorReportAccess } from '../reports/doctorReport';
+import type { DoctorReport, DoctorReportAccess } from '../reports/doctorReport';
 import { Problem } from '../server/ServerScreen';
 import type { ApiClient } from '../storage/apiClient';
 import { MIN_TAP, spacing } from '../theme';
+import { Chip } from '../ui/Chip';
+import { GlassCard } from '../ui/GlassCard';
 import { useTheme } from '../ui/ThemeProvider';
 import { CaseAssignment } from './CaseAssignment';
 import { approvalState, isFixedDraft, recordDraftCheck } from './draftChecks';
 import { threadsApi } from './threadsApi';
 import type { Draft, ThreadDetailData, ThreadMessage, ThreadStatus } from './threadsApi';
+import type { Level, Verdict } from '../gate/evaluate';
 
 const ROLE_LABEL: Record<ThreadMessage['role'], TKey> = { patient: 'doctorThreads.rolePatient', assistant: 'doctorThreads.roleAssistant', doctor: 'doctorThreads.roleDoctor' };
 const STATUS_LABEL: Record<ThreadStatus, TKey> = { open: 'doctorThreads.statusOpen', escalated: 'doctorThreads.statusEscalated', doctor_replied: 'doctorThreads.statusReplied' };
 const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
+const VERDICTS: Verdict[] = ['RED_FLAG', 'SAFE', 'CLARIFY'];
+const LEVELS: Level[] = ['EMERGENCY', 'URGENT', 'SOON', 'ROUTINE'];
 
 function Field({ label, value, onChange, multiline = true }: { label: string; value: string; onChange: (v: string) => void; multiline?: boolean }) {
   const { colors } = useTheme();
@@ -70,7 +77,23 @@ function draftSourceKey(draft: Draft | null): TKey {
   return 'doctorThreads.aiLabel';
 }
 
-/** One conversation for the doctor: history, why it escalated, drafts, generate / edit / approve. Receives a connection the SERVER confirmed as a doctor. */
+/** The report of one case, fetched when the Assessment view opens (the server records each doctor view). */
+function useReport(api: ApiClient, id: string, enabled: boolean) {
+  const [state, setState] = useState<{ report?: DoctorReport; error?: boolean }>({});
+  useEffect(() => {
+    if (!enabled) return undefined;
+    let active = true;
+    api.doctorReport(id).then((report) => { if (active) setState({ report }); }).catch(() => { if (active) setState({ error: true }); });
+    return () => { active = false; };
+  }, [api, id, enabled]);
+  return state;
+}
+
+/**
+ * One conversation for the doctor, as a chat: header, Chat | Assessment, the messages, the draft reply card and the message box.
+ * Nothing is sent without the doctor: Use draft only fills the box, Send saves the words as the next draft, they are checked, and
+ * only then is approval asked. Receives a connection the SERVER confirmed as a doctor.
+ */
 export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
   const { colors } = useTheme();
   const [data, setData] = useState<ThreadDetailData | null>(null);
@@ -79,14 +102,17 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
   const [warnings, setWarnings] = useState<string[]>([]);
   const [busy, setBusy] = useState(true);
   const [editing, setEditing] = useState(false);
-  const [details, setDetails] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [reply, setReply] = useState('');
   const [message, setMessage] = useState('');
   const [objective, setObjective] = useState('');
   const [plan, setPlan] = useState('');
   const [note, setNote] = useState('');
+  const [view, setView] = useState<'chat' | 'assessment'>('chat');
+  const [draftOpen, setDraftOpen] = useState(true);
+  const [dismissed, setDismissed] = useState<number | null>(null);
   const ticket = useRef(0);
+  const { report, error: reportError } = useReport(api, id, view === 'assessment');
 
   const load = useCallback(async (mark = true) => {
     const mine = ++ticket.current;
@@ -109,7 +135,7 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
     try { await fn(); } catch (e) { setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle')); setBusy(false); return; }
     await load();
   };
-  const generate = () => act(async () => { await threadsApi.generateDraft(api, id); setWarnings([]); setEditing(false); setConfirming(false); setNotice(t('doctorThreads.draftMade')); });
+  const generate = () => act(async () => { await threadsApi.generateDraft(api, id); setWarnings([]); setEditing(false); setConfirming(false); setDismissed(null); setNotice(t('doctorThreads.draftMade')); });
   const startEdit = () => {
     if (!draft) return;
     setReply(draft.replyText); setObjective(draft.soap.objective.join('\n')); setPlan(draft.soap.plan.join('\n')); setNote(draft.soap.assessment.note ?? '');
@@ -152,15 +178,44 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
   const approvable = !!draft && draft.status !== 'approved' && !editing && escalated;
   const check = draft ? approvalState(id, draft) : 'unchecked';
   const canApprove = approvable && check === 'ok';
+  const esc = thread.escalation;
+  const verdict = esc && (VERDICTS as string[]).includes(esc.verdict) ? (esc.verdict as Verdict) : null;
+  const level = esc && (LEVELS as string[]).includes(esc.level) ? (esc.level as Level) : null;
+  // the plain reason is the gate's own text for the first rule it fired; until the report is open, the chip says what the escalation recorded
+  const reason = report?.gate.firedRules[0]?.reason ?? (esc ? `${esc.verdict} · ${esc.level}` : null);
+  const items: ChatItem[] = data.messages.map((m) => ({
+    id: String(m.id), side: m.role === 'doctor' ? 'doctor' : 'other', author: t(ROLE_LABEL[m.role]), text: m.text, at: m.at,
+    ...(m.role === 'assistant' ? { note: t('doctorThreads.aiLabel') } : {}),
+  }));
+  const showDraft = !!draft && !editing && dismissed !== draft.version;
+  const aiSource = draftSourceKey(draft) === 'doctorThreads.aiLabel';
+  const open = () => { openCase(id, name); router.push('/server/doctor/report' as never); };
 
   return (
-    <View style={styles.col}>
-      <AppText variant="bodyStrong" color={colors.text}>{`${name} · ${t(STATUS_LABEL[thread.status])}`}</AppText>
+    <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+      <View style={styles.head}>
+        <View style={styles.headTop}>
+          <AppText variant="h3" numberOfLines={1} style={styles.grow} accessibilityRole="header">{name}</AppText>
+          <CareBadge verdict={verdict} level={level} small />
+        </View>
+        <View style={styles.headTop}>
+          <AppText variant="secondary" color={colors.muted}>{t(STATUS_LABEL[thread.status])}</AppText>
+          {reason ? (
+            <View accessible accessibilityLabel={t('doctorUi.escalatedReason', { reason })} style={[styles.reason, { backgroundColor: colors.cautionTint, borderColor: colors.cautionBase }]}>
+              <AppText variant="secondary" color={colors.caution} numberOfLines={2}>{t('doctorUi.escalatedReason', { reason })}</AppText>
+            </View>
+          ) : null}
+        </View>
+        <View style={styles.headTop} accessibilityRole="tablist">
+          <Chip label={t('doctorUi.tabChat')} icon="chatbubbles-outline" selected={view === 'chat'} onPress={() => setView('chat')} />
+          <Chip label={t('doctorUi.tabAssessment')} icon="body-outline" selected={view === 'assessment'} onPress={() => setView('assessment')} />
+        </View>
+      </View>
       {error ? (
-        <>
+        <View style={{ gap: spacing.sm }}>
           <Problem text={error} />
           <Button variant="outline" icon="refresh-outline" label={t('doctorThreads.reload')} onPress={() => void reload()} />
-        </>
+        </View>
       ) : null}
       {notice ? <AppText accessibilityRole="alert" color={colors.accentText}>{notice}</AppText> : null}
       <CaseAssignment api={api} intakeId={id} />
@@ -171,89 +226,117 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
         </View>
       ) : null}
 
-      <Card>
-        <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.whyEscalated')}</AppText>
-        {thread.escalation ? (
-          <>
-            <AppText color={colors.dangerDark}>{`${thread.escalation.verdict} · ${thread.escalation.level}`}</AppText>
-            {details && thread.escalation.firedRules.length ? <AppText variant="secondary" color={colors.muted}>{`${t('doctorThreads.rulesFired')}: ${thread.escalation.firedRules.join(', ')}`}</AppText> : null}
-            {thread.escalation.firedRules.length ? <Button variant="text" label={t(details ? 'doctorReport.hideDetails' : 'doctorReport.showDetails')} onPress={() => setDetails((v) => !v)} /> : null}
-          </>
-        ) : <AppText color={colors.muted}>{t('doctorThreads.notEscalated')}</AppText>}
-      </Card>
-
-      {/* the conversation and its message box, drawn as the AI chat is. Send saves the words as the next draft, they are checked,
-          and only then is approval asked */}
-      <ConversationView items={data.messages.map((m) => ({ id: String(m.id), mine: m.role === 'doctor',
-        author: t(ROLE_LABEL[m.role]), text: m.text, at: m.at.slice(0, 16).replace('T', ' ') }))} />
-      <ThreadComposer value={message} onChange={setMessage} onSend={() => void sendMessage()} busy={busy}
-        sendLabel={t('doctorThreads.composerSend')} inputLabel={t('doctorThreads.composerLabel')}
-        offReason={escalated && draft && !editing ? null : t('doctorThreads.composerOff')}
-        extras={<AttachmentButtons />} />
-
-      <CaseReport api={api} id={id} />
-
-      {data.differential && data.differential.length ? (
-        <Card>
-          <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.differentialTitle')}</AppText>
-          {data.differential.map((d, i) => <AppText key={i} color={colors.text}>{`${d.condition}: ${d.reason} (${d.source})`}</AppText>)}
-        </Card>
+      {confirming && draft && canApprove ? (
+        <View accessibilityRole="alert" style={[styles.warn, { borderColor: colors.accent, backgroundColor: colors.accentTint }]}>
+          <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.confirmTitle')}</AppText>
+          <AppText color={colors.muted}>{t('doctorThreads.confirmBody')}</AppText>
+          <AppText accessibilityLabel={draft.replyText} color={colors.text}>{draft.replyText}</AppText>
+          <Button label={t('doctorThreads.confirmYes')} disabled={busy} onPress={() => void approve()} />
+          <Button variant="outline" label={t('doctorThreads.cancel')} onPress={() => setConfirming(false)} />
+        </View>
+      ) : null}
+      {approvable && !canApprove && !confirming ? (
+        <AppText accessibilityRole="alert" color={colors.caution}>{t(check === 'flagged' ? 'doctorThreads.approveFlagged' : 'doctorThreads.approveUnchecked')}</AppText>
       ) : null}
 
-      <Card>
-        <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.draftTitle')}</AppText>
-        <AppText variant="secondary" color={colors.ai}>{t(draftSourceKey(draft))}</AppText>
-        <AppText variant="secondary" color={colors.muted}>{t('doctorThreads.reviewLabel')}</AppText>
-        {draft && !editing ? <DraftView draft={draft} /> : null}
-        {!draft ? <AppText color={colors.muted}>{t('doctorThreads.noDraft')}</AppText> : null}
-        {editing && draft ? (
-          <View style={{ gap: spacing.md }}>
-            <Field label={t('doctorThreads.objectiveLabel')} value={objective} onChange={setObjective} />
-            <Field label={t('doctorThreads.assessmentNote')} value={note} onChange={setNote} />
-            <Field label={t('doctorThreads.planLabel')} value={plan} onChange={setPlan} />
-            <Field label={t('doctorThreads.replyLabel')} value={reply} onChange={setReply} />
-            <Button label={t('doctorThreads.save')} disabled={busy || !reply.trim()} onPress={() => void save()} />
-            <Button variant="outline" label={t('doctorThreads.cancel')} onPress={() => setEditing(false)} />
-          </View>
-        ) : null}
-        {confirming && draft && canApprove ? (
-          <View accessibilityRole="alert" style={[styles.warn, { borderColor: colors.accent, backgroundColor: colors.accentTint }]}>
-            <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.confirmTitle')}</AppText>
-            <AppText color={colors.muted}>{t('doctorThreads.confirmBody')}</AppText>
-            <AppText accessibilityLabel={draft.replyText} color={colors.text}>{draft.replyText}</AppText>
-            <Button label={t('doctorThreads.confirmYes')} disabled={busy} onPress={() => void approve()} />
-            <Button variant="outline" label={t('doctorThreads.cancel')} onPress={() => setConfirming(false)} />
-          </View>
-        ) : null}
-        {!editing && !confirming ? (
-          <View style={{ gap: spacing.sm }}>
-            {escalated ? <Button label={t('doctorThreads.generate')} disabled={busy} onPress={() => void generate()} /> : null}
-            {draft && thread.status !== 'doctor_replied' ? <Button variant="outline" label={t('doctorThreads.edit')} disabled={busy} onPress={startEdit} /> : null}
-            {approvable ? <Button variant="outline" label={t('doctorThreads.approve')} disabled={busy || !canApprove} onPress={() => setConfirming(true)} /> : null}
-            {approvable && !canApprove ? (
-              <AppText accessibilityRole="alert" color={colors.caution}>{t(check === 'flagged' ? 'doctorThreads.approveFlagged' : 'doctorThreads.approveUnchecked')}</AppText>
+
+      {view === 'chat' ? (
+        <>
+          <MessageList items={items} />
+
+          {showDraft && draft ? (
+            <GlassCard airy padding={12} style={styles.draftCard}>
+              <View style={styles.headTop}>
+                <AppText variant="bodyStrong" color={colors.ai} style={styles.grow} accessibilityRole="header">
+                  {t(aiSource ? 'doctorUi.aiDraftTitle' : 'doctorUi.draftTitle')}
+                </AppText>
+                <Chip label={t(draftOpen ? 'doctorUi.collapse' : 'doctorUi.expand')} icon={draftOpen ? 'chevron-down' : 'chevron-up'} compact onPress={() => setDraftOpen((o) => !o)} />
+              </View>
+              {draftOpen ? (
+                <>
+                  <AppText variant="secondary" color={colors.ai}>{t(draftSourceKey(draft))}</AppText>
+                  <AppText variant="secondary" color={colors.muted}>{t('doctorThreads.reviewLabel')}</AppText>
+                  <AppText color={colors.text}>{draft.replyText}</AppText>
+                  <View style={styles.headTop}>
+                    <Chip label={t('doctorUi.useDraft')} icon="create-outline" emphasis="primary" onPress={() => setMessage(draft.replyText)} />
+                    <Chip label={t('doctorUi.dismiss')} icon="close" onPress={() => setDismissed(draft.version)} />
+                  </View>
+                </>
+              ) : null}
+            </GlassCard>
+          ) : null}
+          {escalated && (!draft || dismissed === draft.version) ? (
+            <Button variant="outline" label={t('doctorThreads.generate')} disabled={busy} onPress={() => void generate()} />
+          ) : null}
+
+          <Composer value={message} onChange={setMessage} onSend={() => void sendMessage()} busy={busy}
+            sendLabel={t('doctorThreads.composerSend')} inputLabel={t('doctorThreads.composerLabel')}
+            offReason={escalated && draft && !editing ? null : t('doctorThreads.composerOff')} />
+        </>
+      ) : (
+        <ScrollView style={styles.fill} contentContainerStyle={styles.assess} showsVerticalScrollIndicator={false}>
+          {report ? <AssessmentPanel report={report} /> : null}
+          {!report && !reportError ? <AppText accessibilityRole="alert" color={colors.muted}>{t('doctorReport.loading')}</AppText> : null}
+          {reportError ? <Problem text={t('doctorReport.error')} /> : null}
+          <Button variant="outline" icon="document-text-outline" label={t('doctorUi.openFullReport')} onPress={open} />
+
+          {data.differential && data.differential.length ? (
+            <GlassCard airy padding={14}>
+              <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.differentialTitle')}</AppText>
+              {data.differential.map((d, i) => <AppText key={i} color={colors.text}>{`${d.condition}: ${d.reason} (${d.source})`}</AppText>)}
+            </GlassCard>
+          ) : null}
+
+          <GlassCard airy padding={14} style={styles.draftCard}>
+            <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.draftTitle')}</AppText>
+            <AppText variant="secondary" color={colors.ai}>{t(draftSourceKey(draft))}</AppText>
+            <AppText variant="secondary" color={colors.muted}>{t('doctorThreads.reviewLabel')}</AppText>
+            {draft && !editing ? <DraftView draft={draft} /> : null}
+            {!draft ? <AppText color={colors.muted}>{t('doctorThreads.noDraft')}</AppText> : null}
+            {editing && draft ? (
+              <View style={{ gap: spacing.md }}>
+                <Field label={t('doctorThreads.objectiveLabel')} value={objective} onChange={setObjective} />
+                <Field label={t('doctorThreads.assessmentNote')} value={note} onChange={setNote} />
+                <Field label={t('doctorThreads.planLabel')} value={plan} onChange={setPlan} />
+                <Field label={t('doctorThreads.replyLabel')} value={reply} onChange={setReply} />
+                <Button label={t('doctorThreads.save')} disabled={busy || !reply.trim()} onPress={() => void save()} />
+                <Button variant="outline" label={t('doctorThreads.cancel')} onPress={() => setEditing(false)} />
+              </View>
             ) : null}
-          </View>
-        ) : null}
-      </Card>
+            {!editing ? (
+              <View style={{ gap: spacing.sm }}>
+                {escalated ? <Button label={t('doctorThreads.generate')} disabled={busy} onPress={() => void generate()} /> : null}
+                {draft && thread.status !== 'doctor_replied' ? <Button variant="outline" label={t('doctorThreads.edit')} disabled={busy} onPress={startEdit} /> : null}
+                {approvable ? <Button variant="outline" label={t('doctorThreads.approve')} disabled={busy || !canApprove} onPress={() => setConfirming(true)} /> : null}
+              </View>
+            ) : null}
+          </GlassCard>
 
-      {data.draftHistory.length > 1 ? (
-        <Card>
-          <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.versionsTitle')}</AppText>
-          {data.draftHistory.filter((d) => d.version !== draft?.version).map((d) => (
-            <View key={d.id} style={{ gap: 2 }}>
-              <AppText variant="secondary" color={colors.muted}>{t('doctorThreads.versionLine', { n: d.version, status: d.status })}</AppText>
-              <AppText color={colors.text}>{d.replyText}</AppText>
-            </View>
-          ))}
-        </Card>
-      ) : null}
-    </View>
+          {data.draftHistory.length > 1 ? (
+            <GlassCard airy padding={14}>
+              <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.versionsTitle')}</AppText>
+              {data.draftHistory.filter((d) => d.version !== draft?.version).map((d) => (
+                <View key={d.id} style={{ gap: 2 }}>
+                  <AppText variant="secondary" color={colors.muted}>{t('doctorThreads.versionLine', { n: d.version, status: d.status })}</AppText>
+                  <AppText color={colors.text}>{d.replyText}</AppText>
+                </View>
+              ))}
+            </GlassCard>
+          ) : null}
+        </ScrollView>
+      )}
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  col: { gap: spacing.md },
+  fill: { flex: 1 },
+  grow: { flex: 1 },
+  head: { gap: spacing.sm },
+  headTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
+  reason: { flexShrink: 1, borderWidth: 1, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4 },
+  assess: { gap: spacing.md, paddingBottom: 24 },
+  draftCard: { gap: spacing.sm },
   input: { minHeight: MIN_TAP, borderWidth: 1, borderRadius: 12, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, fontSize: 16, textAlignVertical: 'top' },
   warn: { borderWidth: 1, borderRadius: 12, padding: spacing.md, gap: spacing.sm },
 });

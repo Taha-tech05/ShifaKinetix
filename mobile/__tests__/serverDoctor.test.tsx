@@ -1,3 +1,4 @@
+import './support/mockBody3d';
 import { act, create } from 'react-test-renderer';
 import DoctorLookup from '../src/app/server/doctor';
 import * as expoRouter from 'expo-router';

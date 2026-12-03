@@ -1,3 +1,4 @@
+import './support/mockBody3d';
 import { act, create } from 'react-test-renderer';
 import { DoctorReportScreen } from '../src/reports/DoctorReportScreen';
 import type { DoctorReport, DoctorReportAccess } from '../src/reports/doctorReport';

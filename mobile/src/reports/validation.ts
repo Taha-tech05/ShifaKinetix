@@ -18,7 +18,7 @@ export function validGate(v: unknown): v is GateOutput {
 }
 const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(text);
 const onlyKeys = (r: Record<string, unknown>, keys: string[]) => Object.keys(r).every((k) => keys.includes(k));
-const DOCTOR_KEYS = ['audience', 'label', 'intakeId', 'region', 'facts', 'gate', 'differential', 'banner', 'downstream', 'narrowing',
+const DOCTOR_KEYS = ['audience', 'label', 'intakeId', 'region', 'facts', 'gate', 'differential', 'banner', 'downstream', 'narrowing', 'selection',
   'muscleNote', 'movementsNotUsed', 'writeUpBy', 'evidence', 'description', 'lateHits'];
 const ITEM_KEYS = ['condition', 'reason', 'source', 'conditionId', 'rank', 'flagged', 'score', 'matchedFacts', 'contradictedFacts',
   'unknownFacts', 'rankRationale', 'label'];
@@ -64,6 +64,12 @@ const validLateHits = (v: unknown) => Array.isArray(v) && v.every((h: unknown) =
  * condition table makes the whole response invalid. The newer fields (region, downstream, narrowing, write-up, evidence) are optional
  * so an older server still validates.
  */
+const validSelection = (s: unknown) => record(s) && onlyKeys(s, ['regionId', 'subRegionId', 'point', 'hitStructure', 'layer'])
+  && text(s.regionId) && text(s.subRegionId)
+  && (s.point === null || (record(s.point) && onlyKeys(s.point, ['x', 'y', 'z']) && ['x', 'y', 'z'].every((k) => typeof (s.point as Record<string, unknown>)[k] === 'number' && Number.isFinite((s.point as Record<string, unknown>)[k]))))
+  && (s.hitStructure === null || (record(s.hitStructure) && onlyKeys(s.hitStructure, ['name', 'meshName', 'kind']) && text(s.hitStructure.name) && text(s.hitStructure.meshName)
+    && (s.hitStructure.kind === null || s.hitStructure.kind === 'muscle' || s.hitStructure.kind === 'bone')))
+  && (s.layer === null || s.layer === 'muscle' || s.layer === 'bone');
 export function validDoctorReport(v: unknown): v is DoctorReport {
   return record(v) && onlyKeys(v, DOCTOR_KEYS) && v.audience === 'doctor' && v.label === 'draft, awaiting clinician review'
     && text(v.intakeId) && validGate(v.gate) && opt(v.region, text)
@@ -73,7 +79,7 @@ export function validDoctorReport(v: unknown): v is DoctorReport {
     && opt(v.banner, text) && opt(v.downstream, (x) => x === null || DOWNSTREAM.includes(x as string))
     && (v.downstream !== 'no_condition_table' || v.differential.length === 0)
     && (v.downstream !== 'blocked_by_gate' || v.differential.length === 0)
-    && opt(v.narrowing, (x) => x === null || validNarrowing(x)) && opt(v.muscleNote, (x) => x === null || text(x))
+    && opt(v.narrowing, (x) => x === null || validNarrowing(x)) && opt(v.selection, (x) => x === null || validSelection(x)) && opt(v.muscleNote, (x) => x === null || text(x))
     && opt(v.movementsNotUsed, strings) && opt(v.writeUpBy, text) && opt(v.evidence, (x) => x === null || validEvidence(x))
     && opt(v.description, (x) => x === null || validDescription(x)) && opt(v.lateHits, validLateHits);
 }
