@@ -906,9 +906,10 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 
 **SA-10. Smaller items.** `chat_messages` keeps the patient's words with no deletion path (decide with Zaid and the team). What a physiotherapist may see, and whether an invite code is limited to a number of accounts (doctor and Zaid; until then no access). Keep `docs/server-api.md` and `docs/gate-contract.md` current.
 
-**SA-11. Meaning-based danger screening** (DEC-6). No method is chosen. Existing rules limit it: only the deterministic gate
-decides, and `CLAUDE.md` section 6 forbids LLM calls in the red-flag path, so an LLM method needs that rule changed by the team
-first. Proposed limits, not yet agreed: it runs **on top of** the word list, never instead of it; it may only open a fixed
+**SA-11. Meaning-based danger screening** (DEC-6). **Taha chose option A on 2026-12-03: keep exact matching and add a looser
+rule-based match beside it. Nothing is built yet. Zaid's and Saud's agreement is not recorded.** Existing rules limit it: only the
+deterministic gate decides, and `CLAUDE.md` section 6 forbids LLM calls in the red-flag path, so an LLM method needs that rule
+changed by the team first. Proposed limits, not yet agreed: it runs **on top of** the word list, never instead of it; it may only open a fixed
 question or escalate, never answer or clear one; if it cannot run, the words are reported as not checked. Say where it runs (an
 outside service would receive the patient's words). Done when it is measured on sentences written by someone who did not build
 it, with caught, missed and false alarms recorded, and tests pass with the method switched off or failing.
@@ -927,7 +928,7 @@ it, with caught, missed and false alarms recorded, and tests pass with the metho
 | SA-8 | Not started | DEC-4, DEC-5 (agreement not recorded), TEAM-6 |
 | SA-9 | Merged (#102): `GET /intakes` | A review. TA-7: the phone's case list and My Care |
 | SA-10 | `docs/server-api.md` updated (#102) | The deletion and physiotherapist questions need the team and the doctor |
-| SA-11 | Not started: no method is chosen | Zaid's and Saud's agreement on the method |
+| SA-11 | Options paper and a first measurement in a draft change (`docs/review/sa11-options.md`): a rule-based looser match caught 107 of 192 made-up danger sentences against 74 now, with 4 false alarms of 120 against 1. **Taha chose option A on 2026-12-03**; nothing is built | Build A; Zaid AND Saud review the detector change. Their agreement is not recorded |
 
 **SA-2 results, `develop` at `2b62620` (2026-12-01).** GitHub CI: `mobile`, `offline-storage`, `server`, `server-postgres` and
 `gate-parity` passed. Local, on a Windows laptop, on a copy with the same files as that commit: `ruff check .` passed; `pytest -q`
