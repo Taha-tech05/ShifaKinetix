@@ -1,6 +1,7 @@
 """Chat threads, the doctor's AI draft reply, edits and approval. Draft, awaiting clinician review.
 
-One thread per intake. Its status only moves forward: open -> escalated -> doctor_replied.
+One thread per intake. Its status moves open -> escalated -> doctor_replied, and back to escalated only when a NEW danger
+sign arrives after a reply (note_new_danger). It never returns to open.
 Messages and drafts are append-only (see db.py), so escalation keeps the whole conversation and
 every draft version. The SOAP draft is built by code from what the patient said and what the gate
 decided. It never contains a ranking or a diagnosis for a patient the gate has stopped, and its
@@ -13,9 +14,10 @@ from typing import Any
 
 from sqlalchemy import Connection, func, insert, select, update
 
-from app import db, store
+from app import db, store, visibility
 from app.report import referral_for
 from app.text_filter import blocked_reasons
+from app.visibility import visible_to
 
 OPEN, ESCALATED, DOCTOR_REPLIED = "open", "escalated", "doctor_replied"
 SOAP_KEYS = ("subjective", "objective", "assessment", "plan")
@@ -100,22 +102,46 @@ def doctor_reply_signal(c: Connection, intake_id: str) -> dict[str, Any]:
             "lastDoctorMessageAt": _iso(row[1]) if row else None}
 
 
+def waiting_signal(c: Connection, intake_id: str) -> dict[str, Any]:
+    """Whether a patient message is newer than the last approved doctor reply, and when the newest patient message came.
+
+    Only an approved reply (a `doctor` message) clears it. Reading, opening or drafting never does. For the doctor only.
+    """
+    last_reply = c.execute(select(func.max(db.chat_messages.c.id))
+                           .where(db.chat_messages.c.intake_id == intake_id, db.chat_messages.c.role == "doctor")).scalar_one()
+    newest = c.execute(select(db.chat_messages.c.id, db.chat_messages.c.created_at)
+                       .where(db.chat_messages.c.intake_id == intake_id, db.chat_messages.c.role == "patient")
+                       .order_by(db.chat_messages.c.id.desc()).limit(1)).first()
+    return {"awaitingDoctor": newest is not None and (last_reply is None or newest[0] > last_reply),
+            "lastPatientMessageAt": _iso(newest[1]) if newest else None}
+
+
+def newest_patient_message_id(c: Connection, intake_id: str) -> int:
+    return c.execute(select(func.coalesce(func.max(db.chat_messages.c.id), 0))
+                     .where(db.chat_messages.c.intake_id == intake_id, db.chat_messages.c.role == "patient")).scalar_one()
+
+
 def patient_name(c: Connection, patient_id: str) -> str | None:
     """The patient display name for the doctor thread list (never the email), or None if they gave none."""
     name = c.execute(select(db.users.c.display_name).where(db.users.c.id == patient_id)).scalar_one_or_none()
     return (name.strip() or None) if isinstance(name, str) else None
 
 
-def count_threads(c: Connection, status: str | None = None) -> int:
+def count_threads(c: Connection, status: str | None = None, doctor_id: str | None = None) -> int:
     query = select(func.count()).select_from(db.threads)
+    if doctor_id is not None:
+        query = query.where(visible_to(doctor_id, db.threads.c.intake_id))
     if status:
         query = query.where(db.threads.c.status == status)
     return c.execute(query).scalar_one()
 
 
-def list_threads(c: Connection, status: str | None = None, limit: int | None = None, offset: int = 0) -> list[dict[str, Any]]:
+def list_threads(c: Connection, status: str | None = None, limit: int | None = None, offset: int = 0,
+                 doctor_id: str | None = None) -> list[dict[str, Any]]:
     """Newest first. `limit` and `offset` page through them (no limit: all, as before). Ties break on the intake id, so pages are stable."""
     query = select(db.threads).order_by(db.threads.c.created_at.desc(), db.threads.c.intake_id)
+    if doctor_id is not None:
+        query = query.where(visible_to(doctor_id, db.threads.c.intake_id))
     if status:
         query = query.where(db.threads.c.status == status)
     if limit is not None:
@@ -127,7 +153,8 @@ def list_threads(c: Connection, status: str | None = None, limit: int | None = N
         count = c.execute(select(func.count()).select_from(db.chat_messages)
                           .where(db.chat_messages.c.intake_id == r["intake_id"])).scalar_one()
         out.append({"intakeId": r["intake_id"], "patientId": r["patient_id"], "patientName": patient_name(c, r["patient_id"]),
-                    "status": r["status"], "escalatedAt": _iso(r["escalated_at"]), "messageCount": count})
+                    "status": r["status"], "escalatedAt": _iso(r["escalated_at"]), "messageCount": count,
+                    **waiting_signal(c, r["intake_id"])})
     return out
 
 
@@ -136,7 +163,46 @@ def escalate(c: Connection, intake_id: str, reason: dict[str, Any]) -> bool:
     result = c.execute(update(db.threads)
                        .where(db.threads.c.intake_id == intake_id, db.threads.c.status == OPEN)
                        .values(status=ESCALATED, escalated_at=datetime.now(UTC), escalation_json=json.dumps(reason)))
-    return result.rowcount == 1
+    if result.rowcount != 1:
+        return False
+    visibility.on_flag(c, intake_id, reason.get("firedRules", []))
+    return True
+
+
+def note_new_danger(c: Connection, intake_id: str, gate: dict[str, Any], trigger: dict[str, Any],
+                    entered: set[str] = frozenset(), typed: bool = False, tell_patient: bool = True) -> bool:
+    """Call when NEW input arrives for a case, BEFORE any first escalation. Does nothing to a case never escalated.
+
+    The input is a new danger sign when: the patient's typed words held a danger phrase (`typed`); or the gate says RED_FLAG
+    and either a rule fires that no earlier sign of this case fired, or something just entered (`entered`: question or movement
+    ids) is part of a fired rule, even if it repeats an old answer. Rechecking unchanged data is not new input: never call this
+    for a retry or a read.
+
+    A new sign restarts the access clocks (visibility.py). After a doctor's reply the thread is also escalated again, with a
+    new draft for the doctor and, unless the caller answers the patient itself, the fixed referral. True only after a reply.
+    """
+    thread = get_thread(c, intake_id)
+    if thread is None or thread["status"] == OPEN:
+        return False
+    red = gate["verdict"] == "RED_FLAG"
+    fired = [r["ruleId"] for r in gate["firedRules"]] if red else []
+    matched = {m for r in gate["firedRules"] for m in r.get("matchedAnswers", [])} if red else set()
+    known = visibility.known_rules(c, intake_id) | set((thread["escalation"] or {}).get("firedRules", []))
+    if not (typed or set(fired) - known or set(entered) & matched):
+        return False
+    replied = thread["status"] == DOCTOR_REPLIED
+    visibility.on_flag(c, intake_id, fired, after_reply=replied)
+    if not replied:
+        return False
+    reason = {"verdict": gate["verdict"], "level": gate.get("level"), "firedRules": fired, "trigger": trigger}
+    c.execute(update(db.threads).where(db.threads.c.intake_id == intake_id, db.threads.c.status == DOCTOR_REPLIED)
+              .values(status=ESCALATED, escalated_at=datetime.now(UTC), escalation_json=json.dumps(reason)))
+    soap, reply = build_soap(c, intake_id, get_thread(c, intake_id), gate)  # type: ignore[arg-type]
+    add_draft(c, intake_id, "ai", "draft", soap, reply)
+    if tell_patient:
+        add_message(c, intake_id, "assistant", "escalation", referral_for(store.intake_region(c, intake_id)),
+                    {"gate": gate["verdict"]})
+    return True
 
 
 def first_message_since_upload_escalation(c: Connection, intake_id: str) -> bool:

@@ -269,7 +269,7 @@ def test_the_shoulder_doctor_report_is_unchanged(api, patient, doctor):
 # ---------------------------------------------------------------- endpoints whose question lists are the shoulder's
 
 def test_chat_check_in_and_write_in_are_not_available_for_another_region_yet(api, patient):
-    sync_all(api, patient, "kg", safe_answers("knee")[:2], "knee")
+    sync_all(api, patient, "kg", safe_answers("ankle")[:2], "ankle")
     for path, body in (("/intakes/kg/chat", {"text": "hello"}),
                        ("/intakes/kg/check-in", {"checkInId": "c1", "status": "same", "answers": []}),
                        ("/answers/match", {"intake_id": "kg", "question_id": "chest", "text": "a heavy feeling", "lang": "en"})):

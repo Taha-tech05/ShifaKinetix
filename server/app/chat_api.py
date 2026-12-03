@@ -9,13 +9,14 @@ Same rules as the rest of the API, enforced here on the server:
 
 # ruff: noqa: B008 - Depends() and Body() in argument defaults are how FastAPI declares inputs
 
+import re
 from collections.abc import Callable
 from typing import Any
 
 from fastapi import Body, Depends, FastAPI
 from sqlalchemy import Engine
 
-from app import chat, phrase_detector, store, threads
+from app import case_send, chat, phrase_detector, store, threads
 from app.gate import bank_for
 
 
@@ -40,6 +41,9 @@ def typed_text_intake(c, intake_id: str, patient_id: str, asked: Any, error) -> 
     if intake is None:
         store.create_intake(c, intake_id, patient_id, bank.content_version, region)
     return region
+
+
+CLIENT_ID = re.compile(r"[A-Za-z0-9_-]{1,100}")
 
 
 def paging_number(error):
@@ -74,6 +78,16 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
 
     whole_number = paging_number(error)
 
+    def messaging_state(c, intake_id: str, thread: dict[str, Any] | None) -> dict[str, Any]:
+        """Can the patient type to the doctor here? `reason` is null, "region_not_enabled" (its danger phrases are not checked) or
+        "case_not_sent". The answer is for the phone's screen only: the chat route decides again on every message."""
+        if not phrase_detector.supports(store.intake_region(c, intake_id)):
+            return {"canSend": False, "reason": "region_not_enabled"}
+        with_doctor = thread is not None and thread["status"] != threads.OPEN
+        if with_doctor or case_send.get_send(c, intake_id) is not None:
+            return {"canSend": True, "reason": None}
+        return {"canSend": False, "reason": "case_not_sent"}
+
     # ------------------------------------------------------------ patient chat
 
     @app.post("/intakes/{intake_id}/chat")
@@ -85,12 +99,24 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             raise error(422, "MESSAGE_MALFORMED", f"text must be a non-empty string of at most {chat.MAX_TEXT} characters.")
         if lang is not None and lang not in ("en", "ur", "roman"):
             raise error(422, "MESSAGE_MALFORMED", "lang must be 'en', 'ur' or 'roman'.")
-        with engine.begin() as c:
-            typed_text_intake(c, intake_id, user["id"], body.get("region"), error)
-            return chat.handle_patient_message(c, intake_id, user["id"], text, lang)
+        to, client_id = body.get("to"), body.get("clientMessageId")
+        if to is not None and to != "doctor":
+            raise error(422, "MESSAGE_MALFORMED", "to can only be 'doctor'.")
+        if client_id is not None and not (isinstance(client_id, str) and CLIENT_ID.fullmatch(client_id)):
+            raise error(422, "MESSAGE_MALFORMED", "clientMessageId must be 1 to 100 letters, digits, _ or -.")
+        try:
+            with engine.begin() as c:
+                typed_text_intake(c, intake_id, user["id"], body.get("region"), error)
+                return chat.handle_message(c, intake_id, user["id"], text, lang, to, client_id)
+        except chat.NotSent:
+            raise error(409, "NOT_SENT", "This assessment was not sent to a doctor.") from None
+        except chat.RateLimited:
+            raise error(429, "RATE_LIMITED", "Too many messages. Your message was not sent.") from None
+        except chat.MessageIdReused:
+            raise error(409, "MESSAGE_ID_REUSED", "This clientMessageId was already used for other words.") from None
 
     @app.get("/intakes/{intake_id}/chat")
-    def get_chat(intake_id: str, since: str | None = None, limit: str | None = None,
+    def get_chat(intake_id: str, since: str | None = None, limit: str | None = None, include: str | None = None,
                  user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
         """The conversation, oldest first. The patient reads their own; a doctor reads any.
 
@@ -99,6 +125,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
         `moreAvailable` says a `limit` cut the list short. `doctorReplied` and `lastDoctorMessageId` tell a patient a doctor answered.
         """
         after, cap = whole_number(since, "since", 0), whole_number(limit, "limit", 1, 500)
+        if include is not None and include != "messaging":
+            raise error(422, "INCLUDE_UNKNOWN", "include can only be 'messaging'.")
         with engine.begin() as c:
             readable_intake(c, intake_id, user)
             if user["role"] == "doctor":
@@ -108,8 +136,11 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             last = threads.last_message_id(c, intake_id) if thread else 0
             signal = threads.doctor_reply_signal(c, intake_id) if thread else {
                 "doctorReplied": False, "lastDoctorMessageId": None, "lastDoctorMessageAt": None}
-            return {"intakeId": intake_id, "status": thread["status"] if thread else None, "messages": shown,
+            page = {"intakeId": intake_id, "status": thread["status"] if thread else None, "messages": shown,
                     "lastId": last, "moreAvailable": bool(shown) and shown[-1]["id"] < last, **signal}
+            if include == "messaging":  # only on request: a phone that does not know the key refuses the whole page
+                page["doctorMessaging"] = messaging_state(c, intake_id, thread)
+            return page
 
     # ------------------------------------------------------------ doctor thread
 
@@ -121,7 +152,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             raise error(422, "STATUS_UNKNOWN", "status must be open, escalated or doctor_replied.")
         cap, skip = whole_number(limit, "limit", 1, 200), whole_number(offset, "offset", 0)
         with engine.begin() as c:
-            return {"threads": threads.list_threads(c, status, cap, skip or 0), "total": threads.count_threads(c, status)}
+            return {"threads": threads.list_threads(c, status, cap, skip or 0, user["id"]),
+                    "total": threads.count_threads(c, status, user["id"])}
 
     @app.get("/doctor/threads/{intake_id}")
     def doctor_thread(intake_id: str, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
@@ -133,9 +165,13 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 raise error(404, "THREAD_NOT_FOUND", "No chat thread for this intake.")
             store.record_doctor_action(c, intake_id, user["id"], "viewed_thread")
             history = threads.drafts(c, intake_id)
-            thread = {**thread, "patientName": threads.patient_name(c, thread["patientId"])}
+            thread = {**thread, "patientName": threads.patient_name(c, thread["patientId"]),
+                      **threads.waiting_signal(c, intake_id)}
+            # what the text filter says about the CURRENT draft, so a doctor who reopens a thread knows at once if approval is blocked
+            # (SD-1 refuses it on the server anyway). Reason names only, never the text. The phone ignores keys it does not know.
             return {"thread": thread, "messages": threads.messages(c, intake_id),
-                    "latestDraft": history[-1] if history else None, "draftHistory": history}
+                    "latestDraft": history[-1] if history else None, "draftHistory": history,
+                    "latestDraftWarnings": threads.reply_warnings(history[-1]["replyText"]) if history else []}
 
     @app.post("/doctor/threads/{intake_id}/draft")
     def regenerate_draft(intake_id: str, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:

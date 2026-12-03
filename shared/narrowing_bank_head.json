@@ -54,8 +54,8 @@
       "type": "yesno",
       "text": {
         "en": "Is the pain mostly under your chin or jaw, or in the floor of your mouth?",
-        "ur": "کیا درد زیادہ تر ٹھوڑی یا جبڑے کے نیچے، یا منہ کے فرش میں ہے؟",
-        "roman": "Kya dard zyada tar thori ya jabre ke neeche, ya munh ke farsh mein hai?"
+        "ur": "کیا درد زیادہ تر ٹھوڑی یا جبڑے کے نیچے، یا منہ کے اندر زبان کے نیچے والے حصے میں ہے؟",
+        "roman": "Kya dard zyada tar thori ya jabre ke neeche, ya munh ke andar zaban ke neeche wale hisse mein hai?"
       },
       "supports": [
         "digastric",
@@ -129,8 +129,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you clench your teeth together?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
@@ -142,8 +142,8 @@
       "type": "yesno",
       "text": {
         "en": "Have you noticed pain when you open your mouth wide, for example when yawning?",
-        "ur": "کیا آپ نے محسوس کیا ہے کہ منہ چوڑا کھولنے پر، مثلاً جمائی لیتے وقت، درد ہوتا ہے؟",
-        "roman": "Kya aap ne mehsoos kiya hai ke munh chaura kholne par, masalan jamai lete waqt, dard hota hai?"
+        "ur": "کیا آپ نے محسوس کیا ہے کہ منہ پوری طرح کھولنے پر، مثلاً جمائی لیتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke munh poori tarah kholne par, masalan jamai lete waqt, dard hota hai?"
       },
       "supports": [
         "lateral_pterygoid",
@@ -152,8 +152,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you open your mouth wide?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
@@ -174,8 +174,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you slide your lower jaw from side to side?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
@@ -198,8 +198,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
       "label": "draft, awaiting clinician review"
@@ -218,8 +218,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you press your tongue up against the roof of your mouth?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
@@ -239,8 +239,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you raise your eyebrows?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
@@ -260,8 +260,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you frown or scowl?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",

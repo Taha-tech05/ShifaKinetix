@@ -13,7 +13,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { GENERIC, NAMES, REGION_DEFS, REGION_ORDER, REVIEW, SIDE_WORD } from './region-defs.mjs';
+import { GENERIC, NAMES, REGION_DEFS, REGION_ORDER, REVIEW, SIDE_WORD, SIDE_WORD_BY_REGION } from './region-defs.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PACK = (f) => path.join(root, 'assets', 'models', 'pack', f);
@@ -157,7 +157,7 @@ for (const key of REGION_ORDER) {
     regions: regionIds.map((rid) => {
       const sd = def.sided ? rid.slice(key.length + 1) : null;
       const n = NAMES[key];
-      const lab = (lang) => (sd ? `${SIDE_WORD[sd][lang]} ${n[lang]}` : n[lang].replace(/^./, (c) => c.toUpperCase()));
+      const lab = (lang) => (sd ? `${(SIDE_WORD_BY_REGION[key] ?? SIDE_WORD)[sd][lang]} ${n[lang]}` : n[lang].replace(/^./, (c) => c.toUpperCase()));
       return { id: rid, side: sd, labels: { en: lab('en'), ur: sd ? lab('ur') : n.ur, roman: lab('roman') }, subRegions: byRegion[rid], review: REVIEW, urduNeedsNativeReview: true };
     }),
     structures: items,

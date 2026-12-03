@@ -43,7 +43,7 @@ const SUB_REGIONS = [
   { id: 'front', labels: { en: 'front', ur: 'سامنے', roman: 'samne' } },
   { id: 'side', labels: { en: 'side', ur: 'پہلو', roman: 'pehlu' } },
   { id: 'back', labels: { en: 'back', ur: 'پیچھے', roman: 'peeche' } },
-  { id: 'scapular', labels: { en: 'shoulder blade', ur: 'کندھے کی ہڈی', roman: 'kandhe ki haddi' } },
+  { id: 'scapular', labels: { en: 'shoulder blade', ur: 'کندھے کے پچھلے حصے کی چپٹی ہڈی', roman: 'Kandhe ke pichhle hisse ki chapti haddi' } },
 ];
 
 // ---- rules: structure name (lower case, side removed) -> sub-regions. Anatomical location by name (textbook). ----

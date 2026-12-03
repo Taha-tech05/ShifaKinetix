@@ -17,7 +17,9 @@ afterEach(() => { if (tree) act(() => tree.unmount()); useServer.getState().disc
 
 test('Home has no search bar, and both booking tiles are marked, also for a screen reader', () => {
   const home = source('app/(tabs)/home.tsx');
-  expect(home).not.toContain('searchPlaceholder');
+  // the search bar is back (Taha, 2026-12-01), and it must do something: it narrows the quick actions
+  expect(home).toContain('onChangeText={setQuery}');
+  expect(home).toMatch(/TILES\.filter\(/);
   expect(home.match(/home\.notInDemo/g)).toHaveLength(2); // the visible line and the spoken label
 });
 

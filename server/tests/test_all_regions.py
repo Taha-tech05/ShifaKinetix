@@ -70,11 +70,11 @@ def every_region_ready(monkeypatch):
     monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset(ALL))
 
 
-def test_only_the_shoulder_is_switched_on_by_default():
-    assert DEFAULT_READY == frozenset({"shoulder"})
+def test_only_the_shoulder_and_the_knee_are_switched_on_by_default():
+    assert DEFAULT_READY == frozenset({"shoulder", "knee"})  # SD-7: one region per change
 
 
-@pytest.mark.parametrize("region", OTHERS)
+@pytest.mark.parametrize("region", [r for r in OTHERS if r not in phrase_detector.READY_REGIONS])
 def test_by_default_another_region_keeps_chat_check_in_and_write_in_off(api, patient, monkeypatch, region):
     monkeypatch.setattr(phrase_detector, "READY_REGIONS", DEFAULT_READY)
     intake = safe_intake(api, patient, region, f"off-{region}")

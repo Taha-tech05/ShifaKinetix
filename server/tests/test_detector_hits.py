@@ -150,15 +150,15 @@ def test_the_gate_run_is_audited_with_the_hold(api, safe):
 
 # ---------------------------------------------------------------- the detector reads each region's own list
 
-def test_only_the_shoulder_has_a_phrase_list_today():
-    assert phrase_detector.supports("shoulder")
-    assert not any(phrase_detector.supports(r) for r in ("knee", "lumbar", "ankle", "hip", "neck", "elbow", "wrist", "head", "nonsense"))
+def test_only_the_shoulder_and_the_knee_have_a_phrase_list_today():
+    assert phrase_detector.supports("shoulder") and phrase_detector.supports("knee")
+    assert not any(phrase_detector.supports(r) for r in ("lumbar", "ankle", "hip", "neck", "elbow", "wrist", "head", "nonsense"))
     assert phrase_detector.supports(None) is False and phrase_detector.supports(["shoulder"]) is False
 
 
 def test_a_region_without_a_list_finds_nothing_even_in_the_words_of_another_region():
     assert phrase_detector.detect("I have chest pain", "shoulder")
-    assert phrase_detector.detect("I have chest pain", "knee") == []
+    assert phrase_detector.detect("I have chest pain", "ankle") == []
     assert phrase_detector.detect("I have chest pain", "not-a-region") == []
 
 
@@ -180,15 +180,17 @@ def test_an_entry_is_checked_against_its_own_regions_bank():
 
 def test_entries_without_a_region_are_shoulder_entries():
     data = json.loads((gate_module.SHARED_DIR / "red_flag_phrases.json").read_text(encoding="utf-8"))
-    assert all(e.get("region", "shoulder") == "shoulder" for e in data["entries"])
+    # the live list holds entries for exactly the switched-on regions: a region is never loaded without being on, or on without being loaded
+    assert {e.get("region", "shoulder") for e in data["entries"]} == phrase_detector.READY_REGIONS
+    assert all(e.get("region", "shoulder") == "shoulder" for e in data["entries"] if "region" not in e)
 
 
 def test_the_write_in_stays_off_for_a_region_without_a_list(api, patient):
-    first = gate_module.bank_for("knee").questions[0]
-    event = {"idempotencyKey": "k1", "intakeId": "knee-intake", "contentVersion": gate_module.BANKS["knee"].content_version, "region": "knee",
+    first = gate_module.bank_for("ankle").questions[0]
+    event = {"idempotencyKey": "k1", "intakeId": "ankle-intake", "contentVersion": gate_module.BANKS["ankle"].content_version, "region": "ankle",
              "answer": {"questionId": first["questionId"], "type": first["type"], "value": None, "state": "unknown"}}
     assert api.post("/sync/answers", json=event, headers=patient).status_code == 200
-    reply = api.post("/answers/match", json={"intake_id": "knee-intake", "question_id": first["questionId"],
+    reply = api.post("/answers/match", json={"intake_id": "ankle-intake", "question_id": first["questionId"],
                                              "text": "no", "lang": "en"}, headers=patient)
     assert reply.status_code == 409 and reply.json()["detail"]["code"] == "REGION_NOT_ENABLED"
     assert store.NO_PHRASE_LIST_MESSAGE in reply.text

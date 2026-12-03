@@ -59,8 +59,8 @@
       "type": "yesno",
       "text": {
         "en": "Is the pain a sharp line between two ribs?",
-        "ur": "کیا درد دو پسلیوں کے درمیان ایک تیز لکیر کی طرح ہے؟",
-        "roman": "Kya dard do pasliyon ke darmiyan aik tez lakeer ki tarah hai?"
+        "ur": "کیا دو پسلیوں کے درمیان ایک لکیر کی شکل میں تیز درد محسوس ہوتا ہے؟",
+        "roman": "Kya do pasliyon ke darmiyan aik lakeer ki shakal mein tez dard mehsoos hota hai?"
       },
       "supports": [
         "external_intercostals",
@@ -92,8 +92,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does the pain get worse when you take a deep breath in?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
@@ -115,8 +115,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does the pain get worse when you push the air out hard, as when blowing out candles?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
@@ -138,8 +138,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does the pain get worse when you cough or sneeze?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
@@ -159,8 +159,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does the pain get worse when you hold your breath?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
@@ -172,16 +172,16 @@
       "type": "yesno",
       "text": {
         "en": "Have you noticed pain when you hug someone or reach across your body?",
-        "ur": "کیا آپ نے محسوس کیا ہے کہ کسی کو گلے لگاتے یا جسم کے آر پار ہاتھ بڑھاتے وقت درد ہوتا ہے؟",
-        "roman": "Kya aap ne mehsoos kiya hai ke kisi ko gale lagate ya jism ke aar paar hath barhate waqt dard hota hai?"
+        "ur": "کیا آپ نے محسوس کیا ہے کہ کسی کو گلے لگاتے وقت یا ہاتھ کو جسم کے سامنے سے دوسری طرف بڑھاتے وقت درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke kisi ko gale lagate waqt ya haath ko jism ke samne se doosri taraf barhate waqt dard hota hai?"
       },
       "supports": [
         "pectoralis_major"
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you bring your arms together across your chest, or lift your elbows up, as in a hug?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
@@ -202,8 +202,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you push your arm forward from your side, as in punching or throwing?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
@@ -224,8 +224,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you press your shoulders down, as when pushing yourself up from a chair?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",

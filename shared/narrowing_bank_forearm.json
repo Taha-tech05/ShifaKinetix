@@ -14,8 +14,8 @@
       "type": "yesno",
       "text": {
         "en": "Is the pain mostly on the palm side (the front) of your forearm?",
-        "ur": "کیا درد زیادہ تر بازو کے ہتھیلی والے حصے (سامنے) میں ہے؟",
-        "roman": "Kya dard zyada tar bazu ke hatheli wale hisse (samne) mein hai?"
+        "ur": "کیا درد زیادہ تر کہنی اور کلائی کے درمیان بازو کے ہتھیلی والے حصے میں ہے؟",
+        "roman": "Kya dard zyada tar kohni aur kalai ke darmiyan bazu ke hatheli wale hisse mein hai?"
       },
       "supports": [
         "pronator_teres",
@@ -41,8 +41,8 @@
       "type": "yesno",
       "text": {
         "en": "Is the pain mostly on the back of your forearm?",
-        "ur": "کیا درد زیادہ تر بازو کی پشت پر ہے؟",
-        "roman": "Kya dard zyada tar bazu ki pusht par hai?"
+        "ur": "کیا درد زیادہ تر کہنی اور کلائی کے درمیان بازو کے پچھلے حصے میں ہے؟",
+        "roman": "Kya dard zyada tar kohni aur kalai ke darmiyan bazu ke pichhle hisse mein hai?"
       },
       "supports": [
         "supinator",
@@ -69,8 +69,8 @@
       "type": "yesno",
       "text": {
         "en": "Is the pain mostly on the thumb side (outer side) of your forearm, near the elbow?",
-        "ur": "کیا درد زیادہ تر انگوٹھے کی طرف (بیرونی طرف)، کہنی کے قریب ہے؟",
-        "roman": "Kya dard zyada tar angoothe ki taraf (beruni taraf), kohni ke qareeb hai?"
+        "ur": "کیا درد زیادہ تر بازو کے نچلے حصے میں، کہنی کے قریب انگوٹھے والی بیرونی طرف ہے؟",
+        "roman": "Kya dard zyada tar bazu ke nichle hisse mein, kohni ke qareeb angoothe wali baironi taraf hai?"
       },
       "supports": [
         "brachioradialis",
@@ -92,8 +92,8 @@
       "type": "yesno",
       "text": {
         "en": "Is the pain mostly on the little-finger side (inner side) of your forearm?",
-        "ur": "کیا درد زیادہ تر چھوٹی انگلی کی طرف (اندرونی طرف) ہے؟",
-        "roman": "Kya dard zyada tar chhoti ungli ki taraf (andaruni taraf) hai?"
+        "ur": "کیا درد زیادہ تر بازو کے نچلے حصے میں چھوٹی انگلی والی اندرونی طرف ہے؟",
+        "roman": "Kya dard zyada tar bazu ke nichle hisse mein chhoti ungli wali andarooni taraf hai?"
       },
       "supports": [
         "flexor_carpi_ulnaris",
@@ -122,8 +122,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
       "label": "draft, awaiting clinician review"
@@ -142,8 +142,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
       "label": "draft, awaiting clinician review"
@@ -154,8 +154,8 @@
       "type": "yesno",
       "text": {
         "en": "Does it hurt when you lift your hand up at the wrist, back toward your forearm, against resistance?",
-        "ur": "کیا رکاوٹ کے خلاف ہاتھ کو کلائی سے پیچھے بازو کی طرف اٹھانے پر درد ہوتا ہے؟",
-        "roman": "Kya rukawat ke khilaf hath ko kalai se peeche bazu ki taraf uthane par dard hota hai?"
+        "ur": "کیا مزاحمت کے خلاف ہاتھ کو کلائی سے اوپر، بازو کے نچلے حصے کی طرف موڑنے پر درد ہوتا ہے؟",
+        "roman": "Kya muzahamat ke khilaf haath ko kalai se oopar, bazu ke nichle hisse ki taraf morne par dard hota hai?"
       },
       "supports": [
         "extensor_carpi_radialis_longus",
@@ -165,8 +165,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
       "label": "draft, awaiting clinician review"
@@ -188,8 +188,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
       "label": "draft, awaiting clinician review"
@@ -200,8 +200,8 @@
       "type": "yesno",
       "text": {
         "en": "Does it hurt when you make a tight fist?",
-        "ur": "کیا مضبوط مٹھی بنانے پر درد ہوتا ہے؟",
-        "roman": "Kya mazboot mutthi banane par dard hota hai?"
+        "ur": "کیا مٹھی کو زور سے بند کرنے پر درد ہوتا ہے؟",
+        "roman": "Kya mutthi ko zor se band karne par dard hota hai?"
       },
       "supports": [
         "flexor_digitorum_superficialis",
@@ -210,8 +210,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
       "label": "draft, awaiting clinician review"
@@ -222,8 +222,8 @@
       "type": "yesno",
       "text": {
         "en": "Does it hurt when you open your fingers wide or straighten them?",
-        "ur": "کیا انگلیوں کو چوڑا کھولنے یا سیدھا کرنے پر درد ہوتا ہے؟",
-        "roman": "Kya ungliyon ko chaura kholne ya seedha karne par dard hota hai?"
+        "ur": "کیا انگلیوں کو پوری طرح پھیلانے یا سیدھا کرنے پر درد ہوتا ہے؟",
+        "roman": "Kya ungliyon ko poori tarah phailane ya seedha karne par dard hota hai?"
       },
       "supports": [
         "extensor_digitorum",
@@ -232,8 +232,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
       "label": "draft, awaiting clinician review"
@@ -253,8 +253,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
       "label": "draft, awaiting clinician review"
@@ -275,8 +275,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
       "label": "draft, awaiting clinician review"

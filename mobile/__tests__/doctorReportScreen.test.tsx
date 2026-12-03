@@ -73,6 +73,11 @@ describe('validation of the current doctor report shape', () => {
 describe('DoctorReportScreen', () => {
   test('shoulder: header, gate, facts, narrowing, differential in server order, write-up label, evidence with credit', async () => {
     await show(SHOULDER);
+    // first view: nothing technical (sources, ids, scores, reference text) until the doctor asks for it
+    for (const w of ['demo-1', 'Source: Src 2009', 'A quoted sentence.', 'Score 0.71']) expect(out()).not.toContain(w);
+    for (const w of ['Draft, awaiting clinician review', 'AI-generated, not a diagnosis']) expect(out()).toContain(w);
+    const toggle = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === 'Show sources and technical details')[0];
+    await act(async () => { toggle.props.onPress(); });
     const s = out();
     for (const w of ['Shoulder', 'demo-1', 'Verdict: SAFE', 'Draft, awaiting clinician review', 'Demo only', 'Subacromial impingement', 'Source: Src 2009',
       'Supraspinatus', 'AI-generated, not a diagnosis', 'never reorders', 'A quoted sentence.', 'Credit: StatPearls Publishing, CC BY-NC-ND 4.0', 'Score 0.71']) {

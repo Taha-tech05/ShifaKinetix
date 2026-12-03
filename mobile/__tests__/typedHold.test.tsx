@@ -44,7 +44,7 @@ test('a danger phrase holds its fixed question at once, answers nothing, and the
 
 test('ordinary words hold nothing; an unchecked area is "not checked", never "no danger"', () => {
   expect(screenTyped('intake-1', 'shoulder_right', 'it is a bit sore')).toEqual({ checked: true, opened: [], unmapped: false });
-  expect(screenTyped('intake-1', 'knee_left', DANGER)).toEqual({ checked: false, opened: [], unmapped: false });
+  expect(screenTyped('intake-1', 'ankle_left', DANGER)).toEqual({ checked: false, opened: [], unmapped: false });
   expect(held()).toEqual([]);
 });
 
