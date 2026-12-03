@@ -22,8 +22,8 @@ from app.gate import bank_for
 
 PATH = ROOT / "shared" / "red_flag_phrases_draft_s10.json"
 LIVE = ROOT / "shared" / "red_flag_phrases.json"
-#: Regions whose entries are in the LIVE list (and in phrase_detector.READY_REGIONS), not in the draft file. SD-7 / SA-6, one region per PR.
-SWITCHED_ON = ("knee",)
+#: Regions whose entries are in the LIVE list (and in phrase_detector.READY_REGIONS), not in the draft file. T17 (Taha, 2026-12-02): all 12 regions are on.
+SWITCHED_ON = ("knee", "ankle", "lumbar", "neck", "hip", "elbow", "wrist", "chest", "abdomen", "calf", "forearm", "head")
 SHEET = ROOT / "docs" / "review" / "s10-region-phrases.md"
 REVIEW = {
     "en": "machine-written, awaiting clinician review",

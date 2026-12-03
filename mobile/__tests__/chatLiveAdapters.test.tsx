@@ -30,12 +30,12 @@ const chips = (lq: LiveQuestion): string[] => {
 const chipEvent = (q: Question, id: string): AnswerEvent => ({ questionId: q.questionId, optionId: id, source: 'chip', rawText: null });
 
 describe('flags', () => {
-  it('free text is off in live builds: red-flag and composer flags are off without the dev flag', () => {
-    expect(FREE_TEXT_ON_RED_FLAG).toBe(false);
-    expect(FREE_TEXT_COMPOSER).toBe(false);
+  it('free text is on in every build (T17): red-flag and composer flags need no dev flag', () => {
+    expect(FREE_TEXT_ON_RED_FLAG).toBe(true);
+    expect(FREE_TEXT_COMPOSER).toBe(true);
   });
 
-  it('both free-text flags need __DEV__ AND EXPO_PUBLIC_DEV_ANIM=1: false when __DEV__ is false even if the env var is set', () => {
+  it('the dev flag helper still needs __DEV__ AND EXPO_PUBLIC_DEV_ANIM=1, but the free-text flags no longer use it', () => {
     expect(devFlag(true, '1')).toBe(true);
     expect(devFlag(false, '1')).toBe(false);
     expect(devFlag(true, undefined)).toBe(false);
@@ -64,9 +64,9 @@ describe('flags', () => {
       }
     };
     expect(load(true, '1')).toEqual({ red: true, composer: true });
-    expect(load(false, '1')).toEqual({ red: false, composer: false });
-    expect(load(undefined, '1')).toEqual({ red: false, composer: false });
-    expect(load(true, undefined)).toEqual({ red: false, composer: false });
+    expect(load(false, '1')).toEqual({ red: true, composer: true });
+    expect(load(undefined, '1')).toEqual({ red: true, composer: true });
+    expect(load(true, undefined)).toEqual({ red: true, composer: true });
   });
 
   it('the chat is on by default (release too); EXPO_PUBLIC_CHAT_UI=0 turns it off at once, =1 keeps it on', () => {
@@ -110,7 +110,7 @@ describe('red-flag (danger) questions', () => {
       expect(chips(lq)).toEqual([...source, 'Not sure']);
       expect(lq.chat.type).toBe('red_flag');
       expect(lq.chat.allow_skip).toBe(false);
-      expect(lq.chat.allow_free_text).toBe(false);
+      expect(lq.chat.allow_free_text).toBe(true);
       expect(lq.chat.text).toBe(q.text);
       expect(lq.chat.label).toBe(q.label);
     }

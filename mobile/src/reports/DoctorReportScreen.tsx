@@ -20,6 +20,7 @@ export function factValue(value: string, t: T): string {
 }
 const regionName = (key: string) => key.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 const list = (items: string[]) => items.join(', ');
+const factLabel = (label: string, t: T) => label.startsWith('App answer ') ? t('doctorAudit.additionalAnswer') : label;
 
 // Integration component, deliberately absent from the patient Router routes.
 // The SERVER enforces the doctor role (and ApiClient.doctorReport re-checks /auth/me); this client check is not security.
@@ -77,8 +78,10 @@ function ReportBody({ report, t, styles, extra }: {
     <View style={styles.card} accessible accessibilityLabel={`${t('doctorReport.demoOnly')} ${t('doctorReport.draft')}`}>
       {report.region ? <Text style={styles.heading}>{t('doctorReport.region', { region: regionName(report.region) })}</Text> : null}
       <View style={[extra.chip, verdictLook]}><Text style={extra.chipText}>{verdictWords}</Text></View>
-      {details ? <Text style={styles.caption}>{t('doctorReport.intake', { id: report.intakeId })}</Text> : null}
-      <Text style={styles.caption}>{t('doctorReport.gateVerdict', { verdict: gate.verdict })}{gate.level ? ` · ${t('doctorReport.gateLevel', { level: gate.level })}` : ''}</Text>
+      {details ? <>
+        <Text style={styles.caption}>{t('doctorReport.intake', { id: report.intakeId })}</Text>
+        <Text style={styles.caption}>{t('doctorReport.gateVerdict', { verdict: gate.verdict })}{gate.level ? ` · ${t('doctorReport.gateLevel', { level: gate.level })}` : ''}</Text>
+      </> : null}
       <Text style={styles.caption}>{t('doctorReport.draft')}</Text>
       <Text style={styles.caption}>{t('doctorReport.demoOnly')}</Text>
     </View>
@@ -95,7 +98,11 @@ function ReportBody({ report, t, styles, extra }: {
 
     <View style={styles.card}>
       <Text accessibilityRole="header" style={styles.heading}>{t('doctorReport.factsTitle')}</Text>
-      {report.facts.map((fact, i) => <View key={i} style={extra.fact}><Text style={styles.body}>{`${fact.label}: ${factValue(fact.value, t)}`}</Text></View>)}
+      {report.facts.map((fact, i) => <View key={i} style={extra.fact}>
+        <Text style={styles.caption}>{factLabel(fact.label, t)}</Text>
+        <Text style={styles.body}>{factValue(fact.value, t)}</Text>
+        {details && factLabel(fact.label, t) !== fact.label ? <Text style={styles.caption}>{fact.label}</Text> : null}
+      </View>)}
     </View>
 
     <DoctorDescription description={report.description} lateHits={report.lateHits} />

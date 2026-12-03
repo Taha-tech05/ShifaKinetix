@@ -189,7 +189,7 @@ test('a changed safety answer: the server history keeps the first and the change
 }, 30000);
 
 // Follow-up check-in: the phone's client against the real server.
-test('a check-in: calm, then a danger answer escalates; another region is refused until it is switched on', async () => {
+test('a check-in: calm, then a danger answer escalates; a non-shoulder region is served too (T17)', async () => {
   const id = `http-checkin-${++sequence}`;
   await opened.store.createIntake(id, 'shoulder');
   await opened.store.saveAnswer(id, negative('numb'));
@@ -204,13 +204,13 @@ test('a check-in: calm, then a danger answer escalates; another region is refuse
   const danger = await sendCheckIn(patient, id, 'two', 'worse', [{ ...calm[0], value: true }]);
   expect(danger.gate.verdict).toBe('RED_FLAG');
   expect(danger.escalated).toBe(true);
-  // a region that is still off (the knee is on since SD-7)
+  // every region has phrase checking and check-in since T17: the ankle is served, not refused
   const offId = `http-checkin-ankle-${++sequence}`;
   await opened.store.createIntake(offId, 'ankle');
   const off = (ankleCases.cases as { answers: SafetyAnswer[]; expectedOutput: { verdict: string } }[]).find((c) => c.expectedOutput.verdict === 'SAFE')!;
   for (const a of off.answers) await opened.store.saveAnswer(offId, a);
   await opened.store.syncOrdered(offId, 'fictional-patient', (e) => patient.send(e));
-  await expect(sendCheckIn(patient, offId, 'k', 'same', [])).rejects.toMatchObject({ kind: 'region' });
+  await expect(sendCheckIn(patient, offId, 'k', 'same', [])).resolves.toMatchObject({ status: 'stored' });
 }, 30000);
 
 // T6: a knee intake is uploaded with its region and judged by the SERVER under the knee bank; the answers are the same ones the phone judged.

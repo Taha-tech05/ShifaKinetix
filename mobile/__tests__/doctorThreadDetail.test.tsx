@@ -78,7 +78,8 @@ describe('the doctor detail', () => {
     expect(text()).toContain('Draft, awaiting clinician review');
     expect(text()).toContain('Reply v2');
     expect(text()).not.toContain('Doctor only. Never shown to the patient.');
-    expect(calls().map((c) => c.url)).toEqual(['https://demo.example/doctor/threads/intake-1']);
+    // the thread, then who has the case (SD-4, read-only: opening is never an Acknowledge)
+    expect(calls().map((c) => c.url)).toEqual(['https://demo.example/doctor/threads/intake-1', 'https://demo.example/intakes/intake-1/assignment']);
   });
 
   test('shows a differential to the doctor only when the thread response has one', async () => {
@@ -93,7 +94,7 @@ describe('the doctor detail', () => {
     await render();
     await press('Make a new draft');
     expect(calls().map((c) => `${c.init.method} ${c.url.replace('https://demo.example', '')}`)).toEqual([
-      'GET /doctor/threads/intake-1', 'POST /doctor/threads/intake-1/draft', 'GET /doctor/threads/intake-1']);
+      'GET /doctor/threads/intake-1', 'GET /intakes/intake-1/assignment', 'POST /doctor/threads/intake-1/draft', 'GET /doctor/threads/intake-1']);
     expect(text()).toContain('Reply v2');
   });
 

@@ -10,22 +10,22 @@ const yesno: Question = { questionId: 'q_yn', type: 'yesno', text: 'Yes or no?',
 const ev = (over: Partial<AnswerEvent>): AnswerEvent => ({ questionId: 'q_yn', optionId: null, source: 'chip', rawText: null, ...over });
 
 describe('chat adapters', () => {
-  it('the free-text flag for red-flag questions is off by default', () => {
-    expect(FREE_TEXT_ON_RED_FLAG).toBe(false);
+  it('the free-text flag for red-flag questions is on in every build (T17)', () => {
+    expect(FREE_TEXT_ON_RED_FLAG).toBe(true);
   });
 
-  it('every real red-flag question becomes red_flag with Skip off and free text off', () => {
+  it('every real red-flag question becomes red_flag with Skip off and free text on', () => {
     for (const q of dangerQuestions()) {
       const c = toChatQuestion(q, { type: 'red_flag', allowSkip: true, allowFreeText: true, yesNoLabels: { yes: 'Yes', no: 'No' } });
       expect(c.type).toBe('red_flag');
       expect(c.allow_skip).toBe(false);
-      expect(c.allow_free_text).toBe(false);
+      expect(c.allow_free_text).toBe(true);
       expect(c.id).toBe(q.questionId);
       expect(c.text).toBe(q.text);
     }
   });
 
-  it('red-flag free text is allowed only when the flag is on (dev screen)', () => {
+  it('red-flag free text is allowed only when the flag is on', () => {
     expect(resolveFlags({ type: 'red_flag', freeTextOnRedFlag: true }).allow_free_text).toBe(true);
     expect(resolveFlags({ type: 'red_flag', freeTextOnRedFlag: true }).allow_skip).toBe(false);
   });
@@ -41,8 +41,8 @@ describe('chat adapters', () => {
     expect(redFlagBadFlagsFixture.allow_skip).toBe(true);
     const fixed = enforceChatRules(redFlagBadFlagsFixture);
     expect(fixed.allow_skip).toBe(false);
-    expect(fixed.allow_free_text).toBe(false);
-    expect(enforceChatRules(redFlagBadFlagsFixture, true).allow_free_text).toBe(true);
+    expect(fixed.allow_free_text).toBe(true);
+    expect(enforceChatRules(redFlagBadFlagsFixture, false).allow_free_text).toBe(false);
     expect(enforceChatRules(redFlagBadFlagsFixture, true).allow_skip).toBe(false);
   });
 

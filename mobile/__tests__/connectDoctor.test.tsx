@@ -8,7 +8,7 @@ import { ApiClient } from '../src/storage/apiClient';
 import { CHAT_NOTICE, CHAT_PAGE, CHAT_REPLY, json } from './fixtures/careExamples';
 
 const mockOpenAssessment = jest.fn(async (): Promise<string | null> => null);
-jest.mock('../src/care/phoneAssessment', () => ({ openAssessmentId: () => mockOpenAssessment(), savedIntakeRegion: async () => 'knee' }));
+jest.mock('../src/care/phoneAssessment', () => ({ openAssessmentId: () => mockOpenAssessment(), savedIntakeRegion: async () => 'knee', savedIntakeLevel: async () => null }));
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 

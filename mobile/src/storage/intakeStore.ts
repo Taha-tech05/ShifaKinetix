@@ -100,6 +100,7 @@ export class IntakeStore {
       CREATE TABLE IF NOT EXISTS intake_sync_state (
         intake_id TEXT PRIMARY KEY, identity TEXT, last_context TEXT);
       CREATE TABLE IF NOT EXISTS intake_finished (intake_id TEXT PRIMARY KEY);
+      CREATE TABLE IF NOT EXISTS intake_server_started (intake_id TEXT PRIMARY KEY);
       CREATE TABLE IF NOT EXISTS intake_event_history (
         id INTEGER PRIMARY KEY, intake_id TEXT NOT NULL, payload TEXT NOT NULL);
       CREATE TRIGGER IF NOT EXISTS intake_history_no_update BEFORE UPDATE ON intake_event_history
@@ -311,6 +312,33 @@ export class IntakeStore {
   }
 
   /** The region stored on the intake when it was created, or null for an old row. */
+  /** The server holds this intake as started early (SD-6), so it must be finalized at the end. Kept across restarts. */
+  async markServerStarted(intakeId: string) {
+    await this.db.runAsync('INSERT OR IGNORE INTO intake_server_started SELECT id FROM intake_sessions WHERE id = ?', intakeId);
+  }
+
+  async serverStarted(intakeId: string): Promise<boolean> {
+    return !!(await this.db.getFirstAsync<{ intake_id: string }>('SELECT intake_id FROM intake_server_started WHERE intake_id = ?', intakeId));
+  }
+
+  /** The content version this intake was created under (early upload's `start`). Throws like every read of an outdated intake. */
+  async contentVersion(intakeId: string): Promise<string> {
+    return this.checkIntake(this.db, intakeId);
+  }
+
+  /**
+   * The idempotency key of the newest context snapshot this phone made for the intake (`${intakeId}:${eventId}`, as syncOrdered sends
+   * it), or null if it made none. Early upload's `finalize` sends it so the server can check it holds the same last snapshot.
+   */
+  async lastContextKey(intakeId: string): Promise<string | null> {
+    const rows = await this.db.getAllAsync<{ id: number; payload: string }>(
+      'SELECT id, payload FROM intake_event_history WHERE intake_id = ? ORDER BY id DESC', intakeId);
+    for (const row of rows) {
+      try { if (JSON.parse(row.payload).kind === 'context') return `${intakeId}:${row.id}`; } catch { /* not a context event */ }
+    }
+    return null;
+  }
+
   async storedRegion(intakeId: string): Promise<string | null> {
     return (await this.db.getFirstAsync<{ region: string | null }>('SELECT region FROM intake_sessions WHERE id = ?', intakeId))?.region ?? null;
   }

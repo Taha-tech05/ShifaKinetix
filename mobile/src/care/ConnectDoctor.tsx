@@ -92,7 +92,7 @@ export function ConnectDoctor({ api, intakeId, urgent, named = false, unsentChec
       {problem ? <BotBubble tone="caution"><AppText variant="body" accessibilityRole="alert">{t(problem)}</AppText></BotBubble> : null}
       {/* below the call and the send button: neither ever waits for the list. Not offered for an unsent check-in */}
       {unsentCheckIn ? null : <DoctorList intakeId={intakeId} urgent={urgent} directory={live} onAcknowledged={() => setVersion((v) => v + 1)} />}
-      <MyCareThread key={version} api={api} intakeId={intakeId} focused />
+      <MyCareThread key={version} api={api} intakeId={intakeId} focused urgent={urgent} />
     </View>
   );
 }

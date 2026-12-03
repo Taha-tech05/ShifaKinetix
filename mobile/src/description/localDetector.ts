@@ -83,6 +83,11 @@ export function canCheckTyped(region: string | null | undefined): boolean {
   return !!region && !!patterns() && ENTRIES.some((e) => homeOf(e) === region);
 }
 
+/** Can typed words in this language be checked for this region? The box is off unless both a region and its language are listed. */
+export function canCheckLang(region: string | null | undefined, lang: string | null | undefined): boolean {
+  return !!region && !!lang && !!patterns() && ENTRIES.some((e) => e.lang === lang && serves(e, region));
+}
+
 /** The danger answers the text states, one for each question (the first phrase that matched). Null: it could NOT be checked. */
 export function detect(text: string, region: string | null | undefined): PhraseHit[] | null {
   if (!canCheckTyped(region)) return null;

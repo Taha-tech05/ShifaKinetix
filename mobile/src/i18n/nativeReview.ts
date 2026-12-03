@@ -463,4 +463,15 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'doctorReport.showDetails',
   'doctorReport.hideDetails',
   'care.threadReplyOff',
+  // the patient's message box in the doctor thread (T21; machine-written ur and roman)
+  'care.composerNotice',
+  'care.composerDanger',
+  'care.messageSaved',
+  'care.messageNotSent',
+  'care.rateLimit1122',
+  'care.composerOffLanguage',
+  'care.composerOffRegion',
+  'care.composerOffNotSent',
+  // early upload notice (machine-written ur and roman)
+  'earlyUpload.notice',
 ];

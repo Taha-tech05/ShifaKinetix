@@ -2,8 +2,8 @@
 """Chat and the write-in matcher must not make another region's assessment a shoulder one (docs/pending.md SA-6, first fix).
 
 Draft, awaiting clinician review. They take an optional `region`; without it the old default (the shoulder) stays, so a phone that
-does not send it yet behaves as before. Only the shoulder is switched on today; the tests below switch the knee on with a made-up
-phrase for one test, to prove the stored region and content version follow the request.
+does not send it yet behaves as before. Every region is on (T17); a test removes one from READY_REGIONS to prove the stored region
+and content version follow the request and that an off region creates nothing.
 """
 
 import json
@@ -50,8 +50,9 @@ def test_without_a_region_a_new_intake_is_a_shoulder_one_as_before(api, patient,
 
 
 @pytest.mark.parametrize("send", [chat, match])
-@pytest.mark.parametrize("region", sorted(set(BANKS) - phrase_detector.READY_REGIONS))
-def test_a_named_region_that_is_off_is_refused_and_creates_nothing(api, patient, send, region):
+@pytest.mark.parametrize("region", sorted(set(BANKS) - {"shoulder"}))
+def test_a_named_region_that_is_off_is_refused_and_creates_nothing(api, patient, send, region, monkeypatch):
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset(BANKS) - {region})
     reply = send(api, patient, f"off-{region}", region=region)
     assert reply.status_code == 409 and reply.json()["detail"]["code"] == "REGION_NOT_ENABLED"
     assert intake_row(api, f"off-{region}") is None

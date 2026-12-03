@@ -25,9 +25,9 @@ EVERY_ENTRY = [*phrase_detector.ENTRIES, *ENTRIES]  # the live list plus the dra
 
 @pytest.fixture
 def switched_on(monkeypatch):
-    """Load the draft next to the live list and switch every region on, for one test only."""
+    """Load the live list (and any remaining draft) and switch every region on, for one test only."""
     monkeypatch.setattr(phrase_detector, "_PATTERNS", phrase_detector._compile(EVERY_ENTRY))
-    monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset({"shoulder", *REGIONS}))
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset(BANKS))
     phrase_detector._patterns_for.cache_clear()
     yield
     phrase_detector._patterns_for.cache_clear()
@@ -74,21 +74,23 @@ def test_every_hard_stop_of_the_region_has_phrases_in_all_three_languages(region
 
 
 def test_every_new_entry_is_marked_as_not_reviewed():
-    assert ENTRIES and all(e["review"] == build.REVIEW[e["lang"]] for e in ENTRIES)
+    new = [e for e in EVERY_ENTRY if e.get("region", "shoulder") != "shoulder"]
+    assert new and all(e["review"] == build.REVIEW[e["lang"]] for e in new)
+    assert not ENTRIES  # T17: the draft is empty; every list is live
     assert len({e["id"] for e in EVERY_ENTRY}) == len(EVERY_ENTRY)
 
 
 def test_every_phrase_opens_its_own_question(switched_on):
-    for entry in ENTRIES:
+    for entry in EVERY_ENTRY:
         for phrase in entry["phrases"]:
-            hits = {h.question_id: h.value for h in phrase_detector.detect(phrase, entry["region"])}
+            hits = {h.question_id: h.value for h in phrase_detector.detect(phrase, entry.get("region", "shoulder"))}
             assert hits.get(entry["questionId"]) == entry["value"], (entry["id"], phrase)
 
 
 def test_a_regions_hits_come_only_from_its_own_list_or_the_universal_phrases(switched_on):
     everything = [(e, p) for e in EVERY_ENTRY for p in e["phrases"]]
     by_id = {e["id"]: e for e in EVERY_ENTRY}
-    for region in ("shoulder", *REGIONS):
+    for region in BANKS:
         for _, phrase in everything:
             for hit in phrase_detector.detect(phrase, region):
                 source = by_id[hit.entry_id]
