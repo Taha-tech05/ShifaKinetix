@@ -1,7 +1,7 @@
 # SA-11: checking what typed words mean, not only exact phrases (options and a first measurement)
 
 Draft, awaiting clinician review. Demo only, not for real patients. **A paper for a decision. Nothing in the app or the server
-changes.** SA-11 and DEC-6 in `docs/pending.md` say no method is chosen.
+changes.** **Taha chose option A on 2026-12-03**; nothing is built yet. Zaid's and Saud's agreement is not recorded.
 
 ## The problem
 
@@ -55,9 +55,15 @@ question), "my calf is a bit tight after running". An opened question only asks 
 and added about 2.5 percentage points of false alarms. It still misses 44%. It does not understand meaning ("i cannot control my
 bladder" still needs a listed phrase), so it is a step, not a solution.
 
+## Decision by Taha (2026-12-03)
+
+**Option A is chosen as the direction.** Keep today's exact match and add the looser rule-based match beside it. It needs no rule
+change, keeps every word on the device, can be measured, and cannot clear anything. Options B and C are not chosen. Nothing is built
+yet; Zaid's and Saud's agreement is not recorded.
+
 ## What I suggest
 
-1. **Do A first, if the team wants anything**: it needs no rule change, keeps every word on the device, can be measured, and cannot
+1. **Build A first**: it needs no rule change, keeps every word on the device, can be measured, and cannot
    clear anything. Keep today's exact match as it is and add the looser match beside it.
 2. **Zaid or a doctor writes new sentences** for the measurement, and the phrase lists get the wordings in the miss lists of
    `docs/review/*-typing-check.md`. That adds more than any matcher.
@@ -71,5 +77,5 @@ that a detector change needs. The prototype's window (6 words), stop words and s
 
 ## Not done
 
-No method is chosen, nothing is built into the app, no independent measurement, no Urdu or Roman Urdu measurement beyond a few
-sentences, no measurement of option B or C.
+Option A is chosen, but nothing is built into the app, no independent measurement exists, and there is no Urdu or Roman Urdu
+measurement beyond a few sentences. Options B and C are not measured.
