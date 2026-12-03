@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import type { ApiClient } from '../storage/apiClient';
 import type { TKey } from '../i18n';
 import { DoctorList } from '../handoff/doctors/DoctorList';
+import { liveDoctorDirectory } from '../handoff/doctors/liveDirectory';
 import { useT } from '../store/settings';
 import { BotBubble } from '../ui/chat';
 import { useTheme } from '../ui/ThemeProvider';
@@ -49,6 +50,8 @@ export function ConnectDoctor({ api, intakeId, urgent, named = false, unsentChec
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [problem, setProblem] = useState<TKey | null>(null);
   const [version, setVersion] = useState(0);
+  // after a danger sign the server raises the case on the doctors' list itself: the "send" button above is for that
+  const live = useMemo(() => (api && !urgent ? liveDoctorDirectory(api, !named) : undefined), [api, urgent, named]);
 
   const send = async () => {
     if (!api || !intakeId || unsentCheckIn || state !== 'idle') return;
@@ -88,7 +91,7 @@ export function ConnectDoctor({ api, intakeId, urgent, named = false, unsentChec
       {state === 'sent' ? <BotBubble><AppText variant="bodyStrong" color={colors.text} accessibilityRole="alert">{t('connectDoctor.sent')}</AppText></BotBubble> : null}
       {problem ? <BotBubble tone="caution"><AppText variant="body" accessibilityRole="alert">{t(problem)}</AppText></BotBubble> : null}
       {/* below the call and the send button: neither ever waits for the list. Not offered for an unsent check-in */}
-      {unsentCheckIn ? null : <DoctorList intakeId={intakeId} urgent={urgent} onAcknowledged={() => setVersion((v) => v + 1)} />}
+      {unsentCheckIn ? null : <DoctorList intakeId={intakeId} urgent={urgent} directory={live} onAcknowledged={() => setVersion((v) => v + 1)} />}
       <MyCareThread key={version} api={api} intakeId={intakeId} focused />
     </View>
   );
