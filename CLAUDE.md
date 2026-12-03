@@ -80,6 +80,7 @@
 - Change one evaluator without mirroring the other (`scripts/check_gate_parity.py` must pass).
 - Delete, skip or weaken tests.
 - Add LLM calls, auto-answers or default-to-false in the red-flag path. One exception (demo-build decision by Taha, 2026-11-30): the write-in matcher may call a model only to propose a listed option for words the patient typed under a red-flag question, after the phrase detector and within the safety floor in section 3. The model never answers, saves, clears or decides anything.
+- A second exception (decision by Taha, 2026-12-03): a model may draft wording for a doctor's reply to a case the gate has already referred, only when a doctor asks, only from structured facts (region, care level, the fixed rule reasons, and the reported answers as label/value pairs; never the patient's typed words, name, email or id), with output checked by code and a fallback to the code-built draft. It never decides, changes or questions a safety result, never ranks or diagnoses, and is labelled "AI-generated, not a diagnosis". Off unless `SHIFA_AI_DRAFT=1`. Taha approved sending the reported answers to Groq for the demo; no identifier is sent.
 - Add dependencies or refactor unrelated code without asking.
 - Commit secrets or `.env` files (`server/.env.example` is the template).
 

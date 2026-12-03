@@ -74,8 +74,8 @@
    "side": "right",
    "labels": {
     "en": "Right wrist",
-    "ur": "دایاں کلائی",
-    "roman": "Dayan kalai"
+    "ur": "دائیں کلائی",
+    "roman": "Daayin kalai"
    },
    "subRegions": {
     "front": [
@@ -142,8 +142,8 @@
    "side": "left",
    "labels": {
     "en": "Left wrist",
-    "ur": "بایاں کلائی",
-    "roman": "Bayan kalai"
+    "ur": "بائیں کلائی",
+    "roman": "Baayin kalai"
    },
    "subRegions": {
     "front": [

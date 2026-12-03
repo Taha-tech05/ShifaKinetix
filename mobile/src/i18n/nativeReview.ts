@@ -442,4 +442,11 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   // consent wording changed after the review of #132 (machine-written ur and roman)
   'describe.consentUrgent',
   'describe.consentSkip',
+  // Home samples and search (restored; machine-written ur and roman)
+  'home.sample',
+  'home.noMatch',
+  // doctor report details and the patient's message box (machine-written ur and roman)
+  'doctorReport.showDetails',
+  'doctorReport.hideDetails',
+  'care.threadReplyOff',
 ];

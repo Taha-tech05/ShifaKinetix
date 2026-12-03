@@ -76,8 +76,8 @@
    "side": "right",
    "labels": {
     "en": "Right forearm",
-    "ur": "دایاں بازو کا نچلا حصہ",
-    "roman": "Dayan bazu ka nichla hissa"
+    "ur": "دائیں بازو کا نچلا حصہ",
+    "roman": "Daayein bazu ka nichla hissa"
    },
    "subRegions": {
     "front": [
@@ -137,8 +137,8 @@
    "side": "left",
    "labels": {
     "en": "Left forearm",
-    "ur": "بایاں بازو کا نچلا حصہ",
-    "roman": "Bayan bazu ka nichla hissa"
+    "ur": "بائیں بازو کا نچلا حصہ",
+    "roman": "Baayein bazu ka nichla hissa"
    },
    "subRegions": {
     "front": [

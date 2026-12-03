@@ -19,8 +19,8 @@
     },
     "NERVE_NECK": {
       "en": "Nerve or neck",
-      "ur": "عصب یا گردن",
-      "roman": "Asab ya gardan"
+      "ur": "نس (عصب) یا گردن",
+      "roman": "Nas (asab) ya gardan"
     },
     "UNCLEAR": {
       "en": "Unclear",
@@ -56,8 +56,8 @@
       "type": "yesno",
       "text": {
         "en": "When your other hand helps lift your sore arm, does it go higher than on its own?",
-        "ur": "جب آپ کا دوسرا ہاتھ دکھتے بازو کو اٹھانے میں مدد کرے تو کیا وہ اپنے آپ سے زیادہ اوپر جاتا ہے؟",
-        "roman": "Jab aap ka doosra haath dukhte bazu ko uthane mein madad kare to kya woh apne aap se ziyada upar jata hai?"
+        "ur": "جب آپ دوسرے ہاتھ کی مدد سے درد والے بازو کو اٹھاتے ہیں، تو کیا وہ بغیر مدد کے اٹھانے کے مقابلے میں زیادہ اوپر جاتا ہے؟",
+        "roman": "Jab aap doosre haath ki madad se dard wale bazu ko uthate hain, to kya woh baghair madad ke uthane ke muqable mein zyada oopar jata hai?"
       },
       "yes": {
         "MUSCLE_TENDON": 1.0
@@ -102,8 +102,8 @@
       "type": "yesno",
       "text": {
         "en": "Does any part of your arm feel numb?",
-        "ur": "کیا آپ کے بازو کا کوئی حصہ سن محسوس ہوتا ہے؟",
-        "roman": "Kya aap ke bazu ka koi hissa sunn mehsoos hota hai?"
+        "ur": "کیا آپ کو محسوس ہوتا ہے کہ آپ کے بازو کا کوئی حصہ سن ہے؟",
+        "roman": "Kya aap ko mehsoos hota hai ke aap ke bazu ka koi hissa sunn hai?"
       },
       "yes": {
         "NERVE_NECK": 1.0
@@ -149,8 +149,8 @@
       "type": "yesno",
       "text": {
         "en": "Is your arm stuck even when your other hand helps it?",
-        "ur": "کیا آپ کا بازو دوسرے ہاتھ کی مدد سے بھی پھنسا رہتا ہے؟",
-        "roman": "Kya aap ka bazu doosre haath ki madad se bhi phansa rehta hai?"
+        "ur": "کیا دوسرے ہاتھ کی مدد سے بھی آپ کا بازو اٹکا رہتا ہے؟",
+        "roman": "Kya doosre haath ki madad se bhi aap ka bazu atka rehta hai?"
       },
       "yes": {
         "JOINT_CAPSULE": 1.0,
@@ -190,8 +190,8 @@
       "type": "yesno",
       "text": {
         "en": "Does pulling your arm across your chest hurt the very top of the shoulder?",
-        "ur": "کیا بازو کو سینے کے آر پار کھینچنے سے کندھے کے بالکل اوپر درد ہوتا ہے؟",
-        "roman": "Kya bazu ko seene ke aar paar khenchne se kandhe ke bilkul upar dard hota hai?"
+        "ur": "کیا بازو کو سینے کے سامنے سے دوسری طرف لے جانے پر کندھے کے بالکل اوپری حصے میں درد ہوتا ہے؟",
+        "roman": "Kya bazu ko seene ke samne se doosri taraf le jane par kandhe ke bilkul oopari hisse mein dard hota hai?"
       },
       "yes": {
         "JOINT_CAPSULE": 1.0,
@@ -235,8 +235,8 @@
       "type": "yesno",
       "text": {
         "en": "Does your shoulder feel like it gives way?",
-        "ur": "کیا ایسا لگتا ہے کہ آپ کا کندھا جواب دے جاتا ہے؟",
-        "roman": "Kya aisa lagta hai ke aap ka kandha jawab de jata hai?"
+        "ur": "کیا ایسا محسوس ہوتا ہے کہ کندھے کا جوڑ اچانک سہارا کھو دیتا ہے؟",
+        "roman": "Kya aisa mehsoos hota hai ke kandhe ka jor achanak sahara kho deta hai?"
       },
       "yes": {
         "JOINT_CAPSULE": 0.75,

@@ -76,8 +76,8 @@
    "side": "right",
    "labels": {
     "en": "Right elbow",
-    "ur": "دایاں کہنی",
-    "roman": "Dayan kohni"
+    "ur": "دائیں کہنی",
+    "roman": "Daayin kohni"
    },
    "subRegions": {
     "front": [
@@ -138,8 +138,8 @@
    "side": "left",
    "labels": {
     "en": "Left elbow",
-    "ur": "بایاں کہنی",
-    "roman": "Bayan kohni"
+    "ur": "بائیں کہنی",
+    "roman": "Baayin kohni"
    },
    "subRegions": {
     "front": [

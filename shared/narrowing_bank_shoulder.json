@@ -32,8 +32,8 @@
       ],
       "why": {
         "en": "Pain with lifting overhead matches muscles that raise the arm.",
-        "ur": "سر سے اوپر اٹھانے پر درد ان پٹھوں سے ملتا ہے جو بازو اٹھاتے ہیں۔",
-        "roman": "Sar se upar uthane par dard un patthon se milta hai jo bazu uthate hain."
+        "ur": "بازو کو سر سے اوپر اٹھانے کے دوران ہونے والا درد بازو اٹھانے والے پٹھوں سے مطابقت رکھتا ہے۔",
+        "roman": "Bazu ko sar se oopar uthane ke dauran hone wala dard bazu uthane wale pathon se mutabiqat rakhta hai."
       },
       "source": "PLACEHOLDER, Person C replaces",
       "label": "placeholder - draft from published sources, awaiting clinician review"
@@ -53,8 +53,8 @@
       ],
       "why": {
         "en": "Pain turning the arm outward matches the muscles at the back of the shoulder blade.",
-        "ur": "بازو باہر گھمانے پر درد کندھے کی ہڈی کے پیچھے کے پٹھوں سے ملتا ہے۔",
-        "roman": "Bazu bahar ghumane par dard kandhe ki haddi ke peeche ke patthon se milta hai."
+        "ur": "بازو کو باہر کی طرف گھمانے پر ہونے والا درد کندھے کے پچھلے حصے کی چپٹی ہڈی کے پیچھے موجود پٹھوں سے مطابقت رکھتا ہے۔",
+        "roman": "Bazu ko bahar ki taraf ghumane par hone wala dard kandhe ke pichhle hisse ki chapti haddi ke peeche mojood pathon se mutabiqat rakhta hai."
       },
       "source": "PLACEHOLDER, Person C replaces",
       "label": "placeholder - draft from published sources, awaiting clinician review"
@@ -75,8 +75,8 @@
       ],
       "why": {
         "en": "Pain turning the arm inward matches the muscle at the front of the shoulder blade.",
-        "ur": "بازو اندر گھمانے پر درد کندھے کی ہڈی کے سامنے کے پٹھے سے ملتا ہے۔",
-        "roman": "Bazu andar ghumane par dard kandhe ki haddi ke samne ke pathe se milta hai."
+        "ur": "بازو کو اندر کی طرف گھمانے پر ہونے والا درد کندھے کے پچھلے حصے کی چپٹی ہڈی کے سامنے موجود پٹھے سے مطابقت رکھتا ہے۔",
+        "roman": "Bazu ko andar ki taraf ghumane par hone wala dard kandhe ke pichhle hisse ki chapti haddi ke samne mojood pathe se mutabiqat rakhta hai."
       },
       "source": "PLACEHOLDER, Person C replaces",
       "label": "placeholder - draft from published sources, awaiting clinician review"
@@ -109,8 +109,8 @@
       "type": "yesno",
       "text": {
         "en": "Does it bother you at night?",
-        "ur": "کیا یہ رات کو آپ کو تنگ کرتا ہے؟",
-        "roman": "Kya yeh raat ko aap ko tang karta hai?"
+        "ur": "کیا درد رات کو آپ کو پریشان کرتا ہے؟",
+        "roman": "Kya dard raat ko aap ko pareshan karta hai?"
       },
       "supports": [
         "supraspinatus_muscle_right",
@@ -118,8 +118,8 @@
       ],
       "why": {
         "en": "Night pain often goes with the muscles that hold the shoulder joint.",
-        "ur": "رات کا درد اکثر کندھے کے جوڑ کو سنبھالنے والے پٹھوں سے ملتا ہے۔",
-        "roman": "Raat ka dard aksar kandhe ke jod ko sambhalne wale patthon se milta hai."
+        "ur": "رات کے وقت ہونے والا درد اکثر کندھے کے جوڑ کو سہارا دینے والے پٹھوں سے متعلق ہوتا ہے۔",
+        "roman": "Raat ke waqt hone wala dard aksar kandhe ke jor ko sahara dene wale pathon se mutaliq hota hai."
       },
       "source": "PLACEHOLDER, Person C replaces",
       "label": "placeholder - draft from published sources, awaiting clinician review"
