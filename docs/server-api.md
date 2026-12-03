@@ -64,7 +64,7 @@ enabling dev login. Keep tokens out of commits and group messages. Real login
 (passwords or OTP) is not built; that is future work.
 
 Intake ownership: the first event for an `intakeId` creates the intake and
-makes the caller its owner. Any doctor can read any intake. That is a demo
+makes the caller its owner. A doctor can read any intake that is not assigned to another doctor (SD-4, below). That is a demo
 simplification; a real deployment needs a doctor-to-patient assignment.
 
 ## Offline answer sync (implemented)
@@ -401,7 +401,7 @@ The SOAP draft (`subjective`, `objective`, `assessment`, `plan`) is built by cod
 the gate result. It carries no ranking or differential for a patient the gate has stopped. It is labelled
 `generatedBy: "code"`; a model can be added later behind the same text filter.
 
-Tables: `threads` (status moves forward only: open, escalated, doctor_replied), `chat_messages` and
+Tables: `threads` (status open, escalated, doctor_replied; back to escalated only for a new danger sign, see below), `chat_messages` and
 `reply_drafts` (both append-only with the same database triggers as the audit log). Every doctor read, edit and
 approval is written to `doctor_actions`.
 
@@ -432,7 +432,7 @@ chat thread once, exactly as chat does (fixed referral text, AI draft for the do
 | `GET /intakes/{id}/check-ins` | owner or doctor | Every check-in, oldest first. A doctor's read is recorded. |
 
 - **Idempotent:** the app chooses `checkInId`; a retry returns the same result and stores nothing twice.
-- **A calm check-in does not close an escalation.** A thread only moves forward; the doctor decides. The gate result can
+- **A calm check-in does not close an escalation.** A thread never returns to open; the doctor decides. The gate result can
   be `SAFE` again while the thread stays `escalated`.
 - **Replies are fixed sentences**, filtered like all patient text.
 - Table `check_ins` is append-only, like the audit log.
@@ -512,7 +512,7 @@ sync (waits for the answer-format agreement); migrations for the three new table
 | Write-in matcher with detector-first, injection screen, strict model schema, audit, confirmation | Implemented; needs Zaid's labelled set for a real error rate |
 | Matcher evaluation harness (confusion matrix, dangerous-error rate, sensitivity) | Implemented; run on a synthetic example only |
 | Follow-up check-in that re-runs the same gate | Implemented; timing and alert rules to agree with Zaid |
-| Real login, hosted URL, doctor-to-patient assignment | Not implemented |
+| Real login, hosted URL | Not implemented here (see the later sections). A case can be assigned to a doctor (SD-4, below) |
 | Old-version (`shoulder-1`) event handling | 409 today; archive option to agree with A |
 | One narrowing for the patient: app's live bank or the server's | Not agreed; needs B and C |
 
@@ -630,7 +630,7 @@ Draft, awaiting clinician review. Demo only. Added for the phone's single login 
 **Roles.** `patient`, `doctor` and `physiotherapist`. The physiotherapist can sign in and read `/auth/me`, and **nothing else**: every intake route and every
 doctor route answers `403`, until the doctor and Zaid decide what that role may see. The phone shows an "in development" screen for it.
 
-**Who may read an intake is an allow-list** (`readable_intake`): a patient reads their own, a doctor reads any, every other role is refused with
+**Who may read an intake is an allow-list** (`readable_intake`): a patient reads their own, a doctor reads any that no other doctor holds (SD-4), every other role is refused with
 `403 ROLE_NOT_ALLOWED` **before the intake is looked up**, so it cannot be used to find out which intake ids exist. Before this change only patients were
 restricted, so any new role would have read every intake. A test walks **every route of the app** and fails if a physiotherapist is not refused on any
 route that needs a role, so a route added later is covered without anyone remembering to add it.
@@ -748,6 +748,200 @@ thread: the thread stays `open`, so a later red flag escalates as before and the
 - After an escalation, an earlier reply stays in the conversation. It was written before the danger sign and the phone must not
   show it as an answer to it.
 - **"Sent" does not mean a doctor has seen it**, and the server adds no wording that says so. The patient wording is the phone's.
-- Today any doctor account can see and answer a sent case (SD-4). One reply only (more: SD-11). No AI draft and no ranking is
+- Which doctor can see and answer a sent case: SD-4, below. One reply only (more: SD-11). No AI draft and no ranking is
   made for the patient.
 - Migration `0007` adds the table `case_sends`.
+
+### The matcher and narrowing questions (SD-7)
+
+Draft, awaiting clinician review. Demo only. **No phone code uses this yet.**
+
+`POST /answers/match` and its `/confirm` also accept a region's fixed narrowing (muscle) questions, the ones in
+`shared/narrowing_bank_<region>.json` (every region has them; all are yes or no). Send the question's id as `question_id`. The ids
+of narrowing questions never equal a safety question's id (a test pins it), so an id names one or the other. The request and the
+reply have the same keys as before.
+
+- The phrase check still runs first, and the instruction screen still keeps instruction-like text from the model. A danger phrase
+  typed under a narrowing question opens its own fixed safety question, as under any other question; the narrowing question stays
+  unanswered.
+- The model only proposes `yes` or `no`. **A narrowing proposal always has `needs_confirm: true`, whatever the confidence.** Only
+  the patient's tap makes it an answer.
+- **Confirming stores nothing on the server for a narrowing question.** The phone keeps its own narrowing answers and sends them
+  with the context. So a confirmed match changes no gate result, no ranking and no doctor report; it returns the chosen
+  `option_id` for the phone to apply. The gate still runs and is audited, as on every confirm.
+- A question id from another region, or one that does not exist, is `422 MATCH_MALFORMED`. A region whose danger phrases are not
+  checked still answers `409 REGION_NOT_ENABLED`. The hourly limit is shared with safety questions.
+- The model's prompt still says "safety question". It reads the question's English wording.
+### Choosing a doctor and who may open a case (SD-4)
+
+Draft, awaiting clinician review. Demo accounts only. The rule is checked on the server, in `app/visibility.py`.
+
+The rules are section 3 of `docs/review/zd-r8-doctor-list.md`, **confirmed by Taha on 2026-12-01** (`docs/pending.md`), which
+settles them under the decision rule in `CLAUDE.md`. Saud's agreement is not recorded. The two times are not confirmed by a
+clinician. The names `available` and `POST /doctor/cases/{id}/acknowledge` are proposed by this change.
+
+**A case assigned to a doctor can be opened by that doctor and its patient.** Another doctor gets
+`403 ASSIGNED_TO_ANOTHER_DOCTOR` on every route that names the intake, and the case is left out of `GET /intakes`,
+`GET /doctor/threads` and `GET /doctor/sent` (and of their `total`), **unless the case has a danger sign and is shown to
+every doctor** (below). **A case with no assigned doctor is visible to every doctor, as before.**
+
+| Route | Who | What |
+|---|---|---|
+| `POST /intakes/{id}/assignment` `{doctorId}` | the patient, own assessment | A doctor account id, or `null` for any available doctor. The key is required. It also sends the assessment (SD-3) in the same step. Replies with the SD-3 send reply plus `choice` (`doctor` or `any`) and `doctorId`. `422 ASSIGNMENT_MALFORMED`, `422 DOCTOR_UNKNOWN`, `409 DOCTOR_UNAVAILABLE`, `409 NOTHING_TO_SEND`, `409 ALREADY_ASSIGNED` |
+| `GET /intakes/{id}/assignment` | the patient (own) or a doctor who may open it | `{intakeId, choice, doctorId}`; a doctor also gets `assignedToYou`, `canTake`, `acknowledgedAt`, `canAcknowledge` and `openToAll`. `choice` is `null` if the patient has not chosen |
+| `POST /doctor/cases/{id}/take` (no body) | a doctor | Takes a case offered to any available doctor. Same reply as the doctor's `GET`. `409 NOT_OFFERED`, `409 ALREADY_TAKEN`, `409 DOCTOR_UNAVAILABLE`. Recorded as `took_case` |
+| `POST /doctor/cases/{id}/acknowledge` (no body) | the assigned doctor | The Acknowledge tap on a case with a danger sign waiting for a reply. A second tap changes nothing. Same reply as the doctor's `GET`. `409 NOT_ASSIGNED_TO_YOU`, `409 NOTHING_TO_ACKNOWLEDGE`. Recorded as `acknowledged_case` |
+
+- **A chosen doctor cannot be changed.** "Any available doctor" can be changed to one doctor until the case is taken.
+  Repeating the same choice changes nothing.
+- **A doctor can take a case only if the patient asked for any available doctor**, so nobody can take an unchosen red flag
+  and hide it from the others.
+- When the patient chose "any", they are never told which account took it (`doctorId` stays `null`).
+- Only a listed and available demo doctor can be chosen or can take a case (`422 DOCTOR_UNKNOWN`, `409 DOCTOR_UNAVAILABLE`).
+  A refusal is made before the gate runs, so it writes nothing.
+- **Not covered:** an assessment with no assigned doctor, sent or not, is still readable by every doctor.
+- Who runs the server or its database can still read everything.
+- Migration `0008` adds the tables `case_assignments` (the choice and the clocks) and `case_flags` (each danger sign and the
+  rule ids it fired). Dropping them would open every case to every doctor again.
+
+#### When an assigned red-flag case is shown to every doctor
+
+It applies only to a case with an assigned doctor and a danger sign waiting for a reply. It never applies to a case without a
+danger sign. The urgent screen and Rescue 1122 on the phone do not depend on any of this.
+
+| Cause | When |
+|---|---|
+| No Acknowledge | `SHIFA_ACK_MINUTES` after the later of the danger sign and the assignment. Opening or listing is not an Acknowledge |
+| No reply after Acknowledge | `SHIFA_REPLY_MINUTES` after the first Acknowledge |
+| The assigned doctor is unavailable or no longer listed | At once, also after Acknowledge |
+| A time setting is empty or not a whole number from 1 to 10080, or a stored time is missing or in the future | At once |
+
+- **There is no default time in the code.** `.env.example` has 5 and 30. They are **demo placeholders for a doctor to confirm**, not
+  a medical response time, and they promise no reply. **A server without them shows every assigned red-flag case to every doctor.**
+- Once shown to every doctor, it stays shown until a reply: a late Acknowledge or the doctor becoming available does not hide it.
+  Any doctor can then reply. **Who sees it after that reply is not decided; the server does not hide it again.**
+- Only an approved reply stops the clocks. A saved draft or an automatic message does not.
+- Showing a case to every doctor **notifies nobody**. The server has no background job: the rule is applied before each
+  request a doctor makes, so `openToAll` is recorded at the first such request after it falls due.
+
+#### A new danger sign
+
+New means: something entered afterwards. It is a danger phrase in typed words (chat, check-in, typed answer), or the gate says
+RED_FLAG and either a rule fires that had not fired for this case, or an answer or movement just entered is part of a fired rule,
+also when it repeats the old one. An upload retry, sending or choosing again, a read and a chat message with no danger phrase are
+not new. For a context snapshot only the entries that changed count.
+
+| The thread was | What a new sign does |
+|---|---|
+| `doctor_replied` | Back to `escalated`, with a new AI draft for the doctor and the fixed referral as a new message. All clocks start again, so an assigned case goes back to the assigned doctor first. This also applies to an unassigned case |
+| `escalated`, acknowledged | It needs a new Acknowledge, with a new clock. The reply clock keeps running from the first Acknowledge |
+| `escalated`, not acknowledged | Nothing moves: the first clock keeps running |
+
+The phone sees `escalated` again after `doctor_replied`. Both values existed before; **the phone has not been checked with that change**.
+
+### The demo doctor list (SD-5)
+
+`GET /doctors` (a patient or a doctor; others `403 ROLE_NOT_ALLOWED`) replies
+`{"doctors": [{"id", "letter", "demo": true, "available"}]}`, by letter, the same for everyone. It takes nothing about the
+patient and sends no name, contact or anything else about an account.
+
+- `SHIFA_DEMO_DOCTORS=A=<doctor id>,B=<doctor id>` says who is listed. An id that is not a doctor account is left out. If any
+  part cannot be read, or a letter or id repeats, the list is **empty**.
+- `SHIFA_UNAVAILABLE_DOCTORS=B` says who cannot be chosen. A letter that is not listed makes **every** doctor unavailable.
+- `available` is a demo setting. It does not mean a doctor is online or will reply.
+- **The phone must accept `available` before this is merged**: ZD-R8 says the phone takes the field before the server sends it.
+
+### Early upload (SD-6)
+
+Draft, awaiting clinician review. Demo only. The design is `docs/pending.md` section 7b. **No phone code calls these routes yet.**
+
+**Opt-in.** Only an assessment the phone starts here is `in_progress`. Every other one is `not_recorded` and behaves as before,
+which covers a phone that uploads at the end and everything uploaded earlier. **`not_recorded` never means finished.** Marking
+older assessments this way was not decided by the team (DEC-3); this change proposes it.
+
+| Route | Who | What |
+|---|---|---|
+| `POST /intakes/{id}/start` `{region, contentVersion}` | the patient | Creates the record before the first answer. `region` is required. Safe to repeat, also after finalizing. `422 START_MALFORMED`, `422 REGION_UNSUPPORTED`, `409 CONTENT_VERSION_MISMATCH`, `409 REGION_MISMATCH`, `409 ALREADY_UPLOADED`, `403 NOT_YOUR_INTAKE` |
+| `POST /intakes/{id}/finalize` `{answers: [{questionId, value, state}], contextKey}` | the patient, own assessment | `answers` is the phone's current answer to each question; `contextKey` is the `idempotencyKey` of its last context snapshot, or `null`. Accepted only if the server holds exactly the same (`409 UPLOAD_INCOMPLETE`, which names nothing). Replies `{intakeId, completion, startedAt, completedAt, gate: {verdict, level}}`. Safe to repeat. `409 NOT_STARTED`, `422 FINALIZE_MALFORMED`. Never send typed words here |
+| `GET /intakes/{id}/completion` | the owner, or a doctor who may open it | `{intakeId, completion, startedAt, completedAt}`; `completion` is `in_progress`, `complete` or `not_recorded` |
+
+While an assessment is `in_progress`:
+- **it can only escalate, never clear.** A red flag is returned and escalated at once. A `SAFE` result is held at `CLARIFY` with
+  the rule `H_UNFINISHED`, on every route, and the audit log records the held result. The gate output format is unchanged;
+- the patient report says `INCOMPLETE`, and the doctor report is blocked;
+- it cannot be sent or assigned to a doctor (`409 NOT_FINISHED`), unless it has already escalated;
+- the chat runs **no agent and no model**: the phrase check, the gate and escalation work, a phrase hit still opens its
+  question, and otherwise the reply is the fixed "Please finish the safety questions before continuing."
+
+`complete` means the phone said that was everything and the server held the same. It does not mean safe: read the gate. Later
+answers are judged as usual.
+
+**Not built:**
+- Nothing expires an unfinished assessment (doctor list D11). It stays, unfinished and never safe.
+- The chat and matcher routes still create a missing intake as a shoulder one when no `region` is sent (section 7b asks to stop
+  this). Changing it would break a phone that omits `region` for the shoulder. A phone using early upload calls `start` first.
+- **Whether the patient is told that unfinished answers are uploaded is not decided** (DEC-3). It is phone wording: **the phone
+  must not call `start` until that is settled.**
+- Migration `0009` adds `intake_progress`. Dropping it would let an unfinished assessment be judged safe.
+
+### Messages between the patient and the doctor (SD-11, text only)
+
+Draft, awaiting clinician review. Demo only. **A proposal from `docs/review/sd11-messages.md`: Taha has not confirmed it, and no
+phone code uses it yet.** Images and voice are not part of it.
+
+A patient's words reach the doctor **only through `POST /intakes/{id}/chat`**, after the phrase check and the gate, with no agent
+and no model. The new keys below are optional, so every existing request and reply is unchanged. The phone's parsers for the
+patient's chat page and reply refuse unknown keys, so the page key is sent only when asked for.
+
+| Where | What |
+|---|---|
+| `POST /intakes/{id}/chat` `to: "doctor"` | On an `open` thread of a case that was sent (SD-3), the message is for the doctor: stored with `meta.to = "doctor"`, and the reply is the fixed notice (kind `notice`). A phrase hit asks its fixed question; a red flag escalates with the fixed referral. The thread stays `open`. `409 NOT_SENT` if the case was not sent. On an escalated or replied thread every message already goes to the doctor, so `to` changes nothing. Any other value is `422 MESSAGE_MALFORMED` |
+| `POST /intakes/{id}/chat` `clientMessageId` | 1 to 100 letters, digits, `_` or `-`. The same id and words again store nothing and return the stored reply (`next` and `detected` are not rebuilt). The same id with other words is `409 MESSAGE_ID_REUSED` |
+| `POST /intakes/{id}/chat` conditions for `to: "doctor"` (Taha's decision DEC-9) | `lang` is required (`422`). Only a language in `READY_LANGUAGES` (today English only: Urdu and Roman Urdu wait for a native review) is accepted, else `409 LANGUAGE_NOT_ENABLED` and nothing is stored. A thread escalated at the Emergency care level refuses it: `409 EMERGENCY_CARE` ("Please call Rescue 1122 now"), nothing stored. A missing intake is `403 NOT_YOUR_INTAKE`, the same answer as another patient's, and nothing is created. At most 1,000 characters (`422`). A message that was stored already is still answered when it is retried. **Without `to` the route is unchanged**, so an urgent message to an escalated thread is never refused |
+| `POST /intakes/{id}/chat` hourly limit | At most 30 patient messages in the last hour for a message to the doctor, then `429 RATE_LIMITED` and nothing is stored. **A message with a danger phrase is never refused.** 30 is a storage guard, not a medical value |
+| `GET /intakes/{id}/chat?include=messaging` | Adds `doctorMessaging: {canSend, reason}`; add `&lang=en`, `ur` or `roman` for the patient's language (default English, else `422 LANG_UNKNOWN`). `reason` is `null`, `region_not_enabled` (its danger phrases are not checked), `language_not_enabled`, `emergency_care` (only 1122) or `case_not_sent`. Without `include` the page is exactly as before. Any other `include` is `422 INCLUDE_UNKNOWN` |
+| `GET /doctor/threads`, `GET /doctor/threads/{id}`, `GET /doctor/sent` | Adds `awaitingDoctor` and `lastPatientMessageAt`. `awaitingDoctor` is true when a patient message is newer than the last approved doctor reply. Opening, reading or saving a draft never clears it |
+| `POST /doctor/sent/{id}/followups` `{replyText, lastSeenMessageId}` | A further reply to a sent case that has its first reply. `lastSeenMessageId` is the newest message the doctor has read. `409 NO_FIRST_REPLY`, `409 STALE_THREAD` (the patient wrote since), `409 CASE_ESCALATED` (a danger sign: the escalation is kept), `422 REPLY_BLOCKED` (the text filter), `422 FOLLOWUP_MALFORMED`, `404 CASE_NOT_SENT`. The same request again stores nothing twice. Recorded as `followed_up_sent_case`. SD-4's access rule applies |
+
+The first reply to a sent case stays `POST /doctor/sent/{id}/reply` (one only). On an escalated thread a doctor already sends further
+replies by saving a draft and approving it.
+
+**Fixed notice (draft wording, awaiting approval):** "Your message was saved. A doctor may read it late, or not at all. If you need
+help now, do not wait: see a doctor or call Rescue 1122." The existing notice on an escalated thread is unchanged.
+
+**Not built:** images and voice; notifications; read receipts; queuing a message while offline; a limit for messages on an
+escalated or replied thread (none, so an urgent message is never refused); deleting messages (SA-10).
+
+### An AI-written suggestion for the doctor's draft (SD-10)
+
+Draft, awaiting clinician review. Demo only. **Off by default.** Taha confirmed the SD-10 exception on 2026-12-03; `CLAUDE.md`
+section 6 now carries it, and the reported answers (label/value pairs, no identifier) may go to Groq for the demo. Limits:
+`docs/review/sd8-sd10-decision.md`.
+
+`POST /doctor/threads/{id}/suggestion` (no body; a doctor who may open the case):
+
+- `409 AI_DRAFT_OFF` unless the server has `SHIFA_AI_DRAFT=1`. The access check comes first. `404 THREAD_NOT_FOUND` or `409 THREAD_NOT_ESCALATED` for a case with no danger sign.
+- The safety gate runs again first and is audited (cause `ai_draft`). Only if it says RED_FLAG is a model asked. The doctor's request is recorded as `requested_ai_draft`.
+- The model receives `{region, careLevel, ruleReasons, facts}` only: structured facts, never the patient's own words, name, email or id.
+  It must reply with exactly `{"doctorNote", "replyText"}`. Code refuses anything else, anything the patient-text filter blocks, and anything
+  that reassures, and always appends the fixed urgent advice as the last sentence of the reply.
+- Reply: `{"draft": {...}, "suggestion": {"by": "ai" | "code", "reason": null | "model_unavailable" | "model_error:<type>" | "invalid_output" | "blocked_by_text_filter" | "reassuring" | "not_red_flag"}}`.
+  `by: "code"` is today's code-built draft. A suggestion from the model is a new draft version with `soap.generatedBy: "ai"`,
+  `soap.aiLabel: "AI-generated, not a diagnosis"` and the note as the first line of `soap.plan`.
+- It is only a draft: the doctor edits and approves it, and approval still refuses flagged text (SD-1). The model call is made outside the database transaction.
+- `POST /doctor/threads/{id}/draft` (regenerate) is unchanged and never calls a model. `SHIFA_LLM=mock` gives a deterministic demo suggestion without a key.
+### Two doctor keys that need no new format (SD-8, first part)
+
+Draft, awaiting clinician review. Demo only. **The rest of SD-8 is not built** (see the end).
+
+| Where | What |
+|---|---|
+| `GET /doctor/threads/{id}` | Adds `latestDraftWarnings`: the reason names (`drug`, `dose`, `definite_diagnosis`, ...) the text filter gives for the **current** draft, `[]` if none. So a doctor who reopens a thread sees at once that approval is blocked. Never the text. The server still refuses to approve a flagged draft (SD-1). The phone ignores keys it does not know |
+| `GET /intakes/{id}/doctor-report?include=completion` | Adds `completion`: `in_progress`, `complete` or `not_recorded` (SD-6). **Only when asked**: the phone's report check refuses a key it does not know. Without `include` the report is exactly as before. Any other value is `422 INCLUDE_UNKNOWN` |
+
+**Not built, and why:**
+- **Pain trace, trace flags and pinpoint detail.** The shapes are only proposals (`docs/review/trace-and-description-change-request.md` section 2),
+  nothing sends them, and the trace stays off in the demo (ZD-S7).
+- **The typed description.** It needs `shared/formats.md` version 4 (a protected file) and an amendment to `CLAUDE.md` section 3, which
+  today allows a patient's typed words to reach the server only through `/answers/match` and the chat route. The change request names a
+  third route, `POST /sync/description`.

@@ -20,8 +20,8 @@
     },
     "NERVE_NECK": {
       "en": "Nerve",
-      "ur": "عصب",
-      "roman": "Asab"
+      "ur": "نس (عصب)",
+      "roman": "Nas (asab)"
     },
     "UNCLEAR": {
       "en": "Unclear",
@@ -75,8 +75,8 @@
       "type": "yesno",
       "text": {
         "en": "Do you hear or feel clicking or popping at the front of your chest, near the breastbone?",
-        "ur": "کیا آپ کو سینے کے سامنے، سینے کی ہڈی کے قریب، کلک یا پاپ کی آواز آتی یا محسوس ہوتی ہے؟",
-        "roman": "Kya aapko seene ke samne, seene ki haddi ke qareeb, click ya pop ki awaz aati ya mehsoos hoti hai?"
+        "ur": "کیا سینے کے سامنے، سینے کی ہڈی کے قریب، آپ کو چٹخنے یا کلک کی آواز سنائی دیتی ہے یا ایسا محسوس ہوتا ہے؟",
+        "roman": "Kya seene ke samne, seene ki haddi ke qareeb, aap ko chatakhne ya click ki awaaz sunai deti hai ya aisa mehsoos hota hai?"
       },
       "yes": {
         "JOINT_CAPSULE": 0.5

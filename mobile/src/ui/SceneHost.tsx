@@ -15,6 +15,7 @@ import { MovementStage } from '../components/movement/MovementStage';
 import type { MovementStageHandle } from '../components/movement/MovementStage';
 import { SosButton } from '../components/SosButton';
 import { chatUiEnabled } from '../chat/config';
+import { chatLog } from '../chat/devLog';
 import { EarlierHandle } from '../chat/live/EarlierHandle';
 import { BOTTOM_ANCHOR, composerAllowed, composerBottomOffset, isCompact, isImmediate, selectRows } from '../chat/live/helpers';
 import { LiveComposer } from '../chat/live/LiveComposer';
@@ -43,7 +44,7 @@ import { BotBubble, TypingDots, UserBubble, useTypingDelay } from './chat';
 import { Chip } from './Chip';
 import { FloatingControl } from './FloatingControl';
 import { GlassCard } from './GlassCard';
-import { GlassSheet, OPEN_MS } from './GlassSheet';
+import { COVER_MS, GlassSheet, OPEN_MS } from './GlassSheet';
 import { GradientBackground } from './GradientBackground';
 import type { GlassSheetHandle, SnapName } from './GlassSheet';
 import { LanguageMenu } from './LanguageMenu';
@@ -64,6 +65,8 @@ const MOVEMENT_STAGE_ROUTES = new Set(['movement', 'result']);
 const TOP_ROW = 56;
 /** The body is drawn this long after the sheet starts to shrink from full screen, so the sheet animation is not interrupted by the 3D mount. */
 const BODY_MOUNT_DELAY_MS = OPEN_MS - 120;
+/** On the final report the body is shown this long, then the sheet grows over it. */
+export const COVER_HOLD_MS = 1200;
 
 /** The phone's "reduce motion" setting, kept up to date. */
 function useReduceMotion() {
@@ -285,9 +288,9 @@ function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollU
   );
 }
 
-function StaticMovementStage({ still, side, layer, frameInset, reduceMotion, onStatus }: {
+function StaticMovementStage({ still, side, layer, frameInset, reduceMotion, onStatus, onPlayedOnce }: {
   still: NonNullable<StageProps['still']>; side: 'right' | 'left'; layer: BodyLayer; frameInset: number; reduceMotion: boolean;
-  onStatus: (s: 'loading' | 'ready' | 'plain') => void;
+  onStatus: (s: 'loading' | 'ready' | 'plain') => void; onPlayedOnce: () => void;
 }) {
   const picture = (
     <BodyViewer
@@ -303,7 +306,7 @@ function StaticMovementStage({ still, side, layer, frameInset, reduceMotion, onS
     />
   );
   if (!LEG_MOVEMENTS[still.id]) return picture;
-  return <LegStage key={still.id} movementId={still.id} side={side} layer={layer} tintNames={still.tintNames} frameInset={frameInset}
+  return <LegStage key={still.id} movementId={still.id} side={side} layer={layer} tintNames={still.tintNames} frameInset={frameInset} onPlayedOnce={onPlayedOnce}
     reduceMotion={reduceMotion} fallback={picture} />;
 }
 
@@ -414,6 +417,25 @@ export function SceneHost({ leaf }: { leaf: string }) {
     if (userOverride.current || dragging.current) return;
     sheetRef.current?.snapTo(s);
   }, []);
+  // the final report (with the choice of the AI chat or a doctor) grows over the body; the patient can drag it down again
+  const finalReport = leaf === 'result';
+  // Only dragging the handle stops it. Scrolling or touching the report does not.
+  const [due, setDue] = useState(false);
+  const [pulled, setPulled] = useState(false);
+  useEffect(() => {
+    if (!finalReport) return undefined;
+    const id = setTimeout(() => {
+      chatLog('final report: the sheet grows');
+      setDue(true);
+    }, reduceMotion ? 0 : COVER_HOLD_MS);
+    return () => {
+      clearTimeout(id);
+      setDue(false);
+      setPulled(false);
+    };
+  }, [finalReport, reduceMotion]);
+  const covering = finalReport && due && !pulled;
+  const covered = finalReport && (covering || snap === 'expanded');
   useEffect(() => {
     // a new step: automation is on again. Moving steps collapse to peek, everything else sits on the compressed snap.
     userOverride.current = false;
@@ -454,14 +476,15 @@ export function SceneHost({ leaf }: { leaf: string }) {
   // the movement stage stays mounted through the brief gaps between steps (the route unmounts and mounts again): a new 3D canvas for every
   // answer is what made the transition between movements stutter
   const [lastStage, setLastStage] = useState(scene.stage);
-  if (scene.stage && scene.stage !== lastStage) setLastStage(scene.stage);
+  if (movementStage && scene.stage && scene.stage !== lastStage) setLastStage(scene.stage);
   if (!movementStage && lastStage !== null) setLastStage(null);
   const stage = scene.stage ?? (movementStage ? lastStage : null);
   const moving = scene.mode === 'moving';
   const fullChat = !bodyVisible;
   const screenH = box.h;
   // what the sheet covers at the bottom: the movement stage is framed above it, and the callout, the instruction chip and the buttons stay clear of it
-  const stageBottom = sheetH > 0 ? sheetH : Math.round(screenH * 0.4);
+  // under the grown report the body is hidden: it is not re-framed into the strip that is left
+  const stageBottom = finalReport && snap === 'expanded' ? Math.round(screenH * 0.5) : sheetH > 0 ? sheetH : Math.round(screenH * 0.4);
   // the layer toggle and the region chip sit behind the expanded sheet: they are not drawn then (no edge peeking out)
   const showTools = bodyVisible && snap !== 'expanded';
   const showCallout = bodyVisible && !movementStage && !!label && !!selection && TAPPABLE.has(leaf) && status === 'ready';
@@ -494,7 +517,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none" onLayout={onLayout}>
       {/* the screen is the body and the chat: no header bar. The status bar icons follow the background behind them. */}
-      <StatusBar style={bodyVisible || scheme === 'light' ? 'dark' : 'light'} />
+      <StatusBar style={(bodyVisible && !covered) || scheme === 'light' ? 'dark' : 'light'} />
       {/* everything the sheet blurs: the body's own background, as in the original app, and the body itself (full screen). With no body
           the chat sits on the app's own background. */}
       <BlurTargetView ref={blurTarget} style={StyleSheet.absoluteFill} pointerEvents="box-none">
@@ -522,7 +545,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
             ) : movementStage && stage?.still ? (
               // knee, ankle and lower back: the movement moves on the body where there is a picture for it (movement/legPose.ts); the
               // still body, framed on the region with the structures that may hurt tinted, is shown otherwise and while it loads
-              <StaticMovementStage still={stage.still} side={stage.side} layer={layer} frameInset={stageBottom} reduceMotion={reduceMotion} onStatus={setStatus} />
+              <StaticMovementStage still={stage.still} side={stage.side} layer={layer} frameInset={stageBottom} reduceMotion={reduceMotion} onStatus={setStatus} onPlayedOnce={onPlayedOnce} />
             ) : movementStage && stage?.movement ? (
               <MovementStage
                 ref={stageRef}
@@ -563,6 +586,12 @@ export function SceneHost({ leaf }: { leaf: string }) {
             {showCallout && label ? <Callout label={label} x={px} y={py} facing={facing} width={box.w} height={Math.max(0, screenH - (insets.top + 8 + TOP_ROW + 4))} topInset={8} bottomInset={stageBottom + 8} reduceMotion={reduceMotion} /> : null}
           </Animated.View>
         ) : null}
+        {covered ? (
+          // the app's own background fades in over the body, which stays mounted underneath
+          <Animated.View testID="body-cover" entering={reduceMotion ? undefined : FadeIn.duration(COVER_MS)} style={StyleSheet.absoluteFill} pointerEvents="none">
+            <GradientBackground />
+          </Animated.View>
+        ) : null}
       </BlurTargetView>
 
       {/* floating controls: just Back and SOS at the corners, the Muscle/Bone toggle and the region chip. The progress, language and the
@@ -593,7 +622,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
       ) : null}
 
       {/* movement controls, bottom right of the body, as in the original; the instruction chip (with the safety line) stays while the sheet is collapsed */}
-      {bodyVisible && movementStage && stage && !stage.still ? (
+      {bodyVisible && !covered && movementStage && stage && !stage.still ? (
         <View style={[styles.actions, { bottom: stageBottom + 12 }]} pointerEvents="box-none">
           {!stage.paused ? <FloatingControl icon="refresh" label={t('movement.replay')} onPress={replay} /> : null}
           {stage.autoFocus && stage.highlightIds.length > 0 ? <FloatingControl icon="scan" label={t('movement.refocus')} onPress={() => stageRef.current?.refocus()} /> : null}
@@ -628,10 +657,18 @@ export function SceneHost({ leaf }: { leaf: string }) {
           alert={redFlag}
           reduceMotion={reduceMotion}
           blurTarget={blurTarget}
-          onUserInteract={mark}
+          cover={covering}
+          onUserInteract={() => {
+            mark();
+            if (finalReport) {
+              setDue(true);
+              setPulled(true);
+            }
+          }}
           onFitChange={() => {
             // a new question changes how tall the sheet must be to show it and its options at one glance
-            if (bodyVisible && Date.now() > openingUntil.current) move(scene.mode === 'moving' ? 'peek' : 'compressed');
+            // the final report keeps its own height: new lines in it (a choice, a reply) must not shrink it
+            if (bodyVisible && !finalReport && Date.now() > openingUntil.current) move(scene.mode === 'moving' ? 'peek' : 'compressed');
           }}
           onSettle={(s, byUser, height) => {
             setSnap(s);

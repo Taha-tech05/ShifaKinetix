@@ -20,8 +20,8 @@
     },
     "NERVE_NECK": {
       "en": "Nerve",
-      "ur": "عصب",
-      "roman": "Asab"
+      "ur": "نس (عصب)",
+      "roman": "Nas (asab)"
     },
     "UNCLEAR": {
       "en": "Unclear",
@@ -94,8 +94,8 @@
       "type": "yesno",
       "text": {
         "en": "Does any part of your leg or foot feel numb?",
-        "ur": "کیا ٹانگ یا پاؤں کا کوئی حصہ سن محسوس ہوتا ہے؟",
-        "roman": "Kya taang ya paon ka koi hissa sunn mehsoos hota hai?"
+        "ur": "کیا آپ کو محسوس ہوتا ہے کہ ٹانگ یا پاؤں کا کوئی حصہ سن ہے؟",
+        "roman": "Kya aap ko mehsoos hota hai ke taang ya paaon ka koi hissa sunn hai?"
       },
       "yes": {
         "NERVE_NECK": 1.0
@@ -131,8 +131,8 @@
       "type": "yesno",
       "text": {
         "en": "Does your knee feel like it gives way?",
-        "ur": "کیا ایسا لگتا ہے کہ گھٹنا جواب دے دیتا ہے؟",
-        "roman": "Kya aisa lagta hai ke ghutna jawab de deta hai?"
+        "ur": "کیا ایسا محسوس ہوتا ہے کہ گھٹنا اچانک جسم کا وزن سنبھال نہیں پاتا؟",
+        "roman": "Kya aisa mehsoos hota hai ke ghutna achanak jism ka wazan sambhal nahi pata?"
       },
       "yes": {
         "JOINT_CAPSULE": 0.75,

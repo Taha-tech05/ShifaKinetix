@@ -1,7 +1,8 @@
 """Thin wrapper around the Groq-hosted model.
 
-The model is used for two things only: choosing the next tool from an allowed
-list, and writing up a ranking that code already produced. It never makes a
+The model is used for three things only: choosing the next tool from an allowed
+list, writing up a ranking that code already produced, and (off by default, SD-10) drafting wording for the doctor's reply to a case the
+gate has already referred. It never makes a
 safety decision. Without GROQ_API_KEY everything falls back to code.
 
 MOCK MODE (SHIFA_LLM=mock): a deterministic stand-in for the model, for demos and for phone development with no key and no
@@ -83,6 +84,13 @@ def _mock_writeup(user: str) -> str:
     return json.dumps({"explanations": explanations, "muscleNote": "Demo note: the movement results are listed above."})
 
 
+def _mock_draft(user: str) -> str:
+    """A plain demo suggestion built only from the facts the request carries (SD-10). It never diagnoses or reassures."""
+    facts = json.loads(user).get("facts") or []
+    return json.dumps({"doctorNote": f"Demo note: {len(facts)} facts were reported and the safety check has already referred this patient.",
+                       "replyText": "A doctor will look at your answers."})
+
+
 def _mock_reply(system: str, user: str) -> str:
     if system.startswith("You supervise a physiotherapy triage flow"):
         return _mock_planner(user)
@@ -90,6 +98,8 @@ def _mock_reply(system: str, user: str) -> str:
         return _mock_match(user)
     if system.startswith("You write short explanations for a doctor"):
         return _mock_writeup(user)
+    if system.startswith("You help a doctor by drafting wording"):
+        return _mock_draft(user)
     raise LLMUnavailableError("the mock model has no reply for this prompt")
 
 
