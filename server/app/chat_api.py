@@ -167,8 +167,11 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             history = threads.drafts(c, intake_id)
             thread = {**thread, "patientName": threads.patient_name(c, thread["patientId"]),
                       **threads.waiting_signal(c, intake_id)}
+            # what the text filter says about the CURRENT draft, so a doctor who reopens a thread knows at once if approval is blocked
+            # (SD-1 refuses it on the server anyway). Reason names only, never the text. The phone ignores keys it does not know.
             return {"thread": thread, "messages": threads.messages(c, intake_id),
-                    "latestDraft": history[-1] if history else None, "draftHistory": history}
+                    "latestDraft": history[-1] if history else None, "draftHistory": history,
+                    "latestDraftWarnings": threads.reply_warnings(history[-1]["replyText"]) if history else []}
 
     @app.post("/doctor/threads/{intake_id}/draft")
     def regenerate_draft(intake_id: str, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:

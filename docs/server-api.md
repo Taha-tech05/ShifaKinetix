@@ -890,3 +890,19 @@ help now, do not wait: see a doctor or call Rescue 1122." The existing notice on
 
 **Not built:** images and voice; notifications; read receipts; queuing a message while offline; a limit for messages on an
 escalated or replied thread (none, so an urgent message is never refused); deleting messages (SA-10).
+
+### Two doctor keys that need no new format (SD-8, first part)
+
+Draft, awaiting clinician review. Demo only. **The rest of SD-8 is not built** (see the end).
+
+| Where | What |
+|---|---|
+| `GET /doctor/threads/{id}` | Adds `latestDraftWarnings`: the reason names (`drug`, `dose`, `definite_diagnosis`, ...) the text filter gives for the **current** draft, `[]` if none. So a doctor who reopens a thread sees at once that approval is blocked. Never the text. The server still refuses to approve a flagged draft (SD-1). The phone ignores keys it does not know |
+| `GET /intakes/{id}/doctor-report?include=completion` | Adds `completion`: `in_progress`, `complete` or `not_recorded` (SD-6). **Only when asked**: the phone's report check refuses a key it does not know. Without `include` the report is exactly as before. Any other value is `422 INCLUDE_UNKNOWN` |
+
+**Not built, and why:**
+- **Pain trace, trace flags and pinpoint detail.** The shapes are only proposals (`docs/review/trace-and-description-change-request.md` section 2),
+  nothing sends them, and the trace stays off in the demo (ZD-S7).
+- **The typed description.** It needs `shared/formats.md` version 4 (a protected file) and an amendment to `CLAUDE.md` section 3, which
+  today allows a patient's typed words to reach the server only through `/answers/match` and the chat route. The change request names a
+  third route, `POST /sync/description`.
