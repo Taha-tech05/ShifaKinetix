@@ -1,7 +1,7 @@
 """An AI-written suggestion for the doctor's draft on a red-flag case (docs/pending.md SD-10). Draft, awaiting clinician review.
 
-OFF by default (`SHIFA_AI_DRAFT=1` turns it on). A model call on the red-flag path is a hard rule's exception that Taha agreed
-(relayed by Saud; `docs/review/sd8-sd10-decision.md`), so every limit below is in code:
+OFF by default (`SHIFA_AI_DRAFT=1` turns it on). A model call on the red-flag path is a hard rule's exception that Taha confirmed on
+2026-12-03 (the original request was relayed by Saud; `docs/review/sd8-sd10-decision.md`), so every limit below is in code:
 
 - It runs ONLY when a doctor asks, after the safety gate has already decided RED_FLAG and the thread is already escalated. It never
   runs automatically, so it can never delay an escalation. The model call is made outside the database transaction.

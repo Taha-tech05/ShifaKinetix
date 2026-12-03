@@ -4,6 +4,7 @@ import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { ConversationView } from '../chat/thread/ConversationView';
+import { ThreadComposer } from '../chat/thread/ThreadComposer';
 import { useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import { useTheme } from '../ui/ThemeProvider';
@@ -82,6 +83,9 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS }: Props
       <ConversationView items={shown.map((m) => ({ id: String(m.id), mine: m.role !== 'doctor',
         author: m.role === 'doctor' ? t('care.doctorName') : t('care.you'), text: m.text }))} />
       {error ? <AppText variant="secondary" accessibilityRole="alert">{t(careErrorKey(error))}</AppText> : null}
+      {/* after a danger sign there is no message box, not even an off one: the screen keeps to urgent help */}
+      {status === 'escalated' ? null : <ThreadComposer value="" onChange={() => undefined} onSend={() => undefined} sendLabel={t('care.send')}
+        inputLabel={t('care.inputLabel')} placeholder={t('care.inputHint')} offReason={t('care.threadReplyOff')} />}
       <Button label={t('care.refresh')} variant="outline" onPress={() => { void load(); }} />
     </View>
   );

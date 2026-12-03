@@ -69,6 +69,9 @@ describe('the doctor detail', () => {
     expect(text()).toContain('I have chest pain');
     expect(text()).toContain('Do you have chest pressure now?');
     expect(text()).toContain('RED_FLAG');
+    expect(text()).not.toContain('E_chest, M_breathing'); // rule codes are technical: one tap away
+    const more = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === 'Show sources and technical details')[0];
+    await act(async () => { more.props.onPress(); });
     expect(text()).toContain('E_chest, M_breathing');
     expect(text()).toContain('Edited by a doctor'); // version 2 is a doctor's edit of the app's fixed text
     expect(text()).not.toContain('AI-generated, not a diagnosis');

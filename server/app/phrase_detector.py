@@ -104,6 +104,10 @@ UNIVERSAL_QUESTIONS = frozenset({"chest", "breathing"})
 #: The knee is on (SD-7): its entries are in the live list and scripts/build_region_phrases.py (SWITCHED_ON) keeps them there.
 READY_REGIONS = frozenset({"shoulder", "knee"})
 
+#: Languages in which a patient may type to a doctor (SD-11, Taha's decision DEC-9): only where this language's phrases have had a native
+#: review. Urdu and Roman Urdu are still pending, so only English. Add one here once its review is recorded.
+READY_LANGUAGES = frozenset({"en"})
+
 
 def _serves(entry: dict[str, Any], region: str) -> bool:
     """Does this phrase entry apply to `region`: it is that region's own, or it is a universal question that region's bank also asks."""

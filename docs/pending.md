@@ -108,7 +108,7 @@ Draft, awaiting clinician review. Demo only, not for real patients.
 | ZD-MAP | Done | Phrase-to-question map with tests (#130); nothing reads it | Review; Saud's agreement not recorded; a loader needs its own review |
 | ZD-1 | Done (team decision; review to follow) | Zaid reports the reviews were given and approved by teammates outside GitHub | **No review is recorded on GitHub and no reviewer is named here.** Zaid's report only. The reviewers should add their review on the PRs later |
 | ZD-3 | Done (team decision; review to follow) | Zaid checked the draft lists of all 12 regions in English, Urdu and Roman Urdu; 62 approved English wordings added (20 knee, 42 others) | Saud's check; native review not recorded under this task; no measurement with sentences from someone else; shared chest and breathing phrases not changed. **Lists not loaded: typing stays off in these regions** |
-| ZD-8 | Done (team decision; review to follow) | Zaid, a native Urdu speaker, checked all 23 batches (764 rows) in `docs/review/zd8-native-review.md` from their own corrections files; 296 wording changes applied to the app text and data files | **11 rows held** (Zaid flagged the English: #177, #228, #421, #443, #452, #620, #627, #631, #640, #645, #659; no Urdu or Roman Urdu change made to them); 4 Roman Urdu changes not applied because they equal the English (#246, #284, #323, #399); suggested added warning phrases (live list, needs Saud); the safety questions have no Urdu or Roman Urdu text in the app: a machine-written draft of all 239 question wordings is in `docs/review/safety-questions-urdu-draft.md` (not checked by a native speaker, not used by the app; adding it to the question files needs Zaid, Taha and Saud to agree); the help lines and answer choices are not translated yet; no clinician review; not checked on a phone |
+| ZD-8 | Done (team decision; review to follow) | Zaid, a native Urdu speaker, checked all 23 batches (764 rows) in `docs/review/zd8-native-review.md` from their own corrections files; 296 wording changes applied to the app text and data files | **11 rows held** (Zaid flagged the English: #177, #228, #421, #443, #452, #620, #627, #631, #640, #645, #659; no Urdu or Roman Urdu change made to them); 4 Roman Urdu changes not applied because they equal the English (#246, #284, #323, #399); the 33 added warning phrases (live list, PR #156; Saud's review of them is not recorded); the knee and ankle typing wordings Zaid approved on 2026-12-02 are in #160 (merged into Saud's ankle branch) and the lower back ones in #164, both waiting for Saud's ankle PR #157 and Saud's re-check; the safety questions have no Urdu or Roman Urdu text in the app: a machine-written draft of all 239 question wordings is in `docs/review/safety-questions-urdu-draft.md` (not checked by a native speaker, not used by the app; adding it to the question files needs Zaid, Taha and Saud to agree); the help lines and answer choices are not translated yet; no clinician review; not checked on a phone |
 | ZD-9 | Done (Zaid's decision; no doctor session held) | Doctor question list prepared (`docs/doctor-session.md`) | **No session with a doctor has happened and no doctor has reviewed anything.** Zaid marked it Done on 2026-12-02, saying the team gave them the authority to decide. No agreement from Taha or Saud is recorded. The questions in `docs/doctor-session.md` stay open for a doctor |
 
 ### Zaid's closing decision, 2026-12-01
@@ -170,6 +170,25 @@ reviews.** They go in the TEAM-3 backlog. Saud has said #129 needs two fixes. Th
 - The phone refused the care levels `SOON` and `ROUTINE` in SD-3's send reply, so every safe send would have failed. Found by
   running the phone's parsers on replies from #139's server code (a local test server), then fixed.
 - `CLAUDE.md` section 1 has Taha's two rules of 2026-12-01 (decisions; no doctor agreement).
+
+### Phone screen fixes of 2026-12-02 (`feature/taha-result-sheet`)
+
+Draft, awaiting clinician review. Demo only. **Not reviewed. Local checks only; each fix still needs checking on a phone.**
+Asked for by Taha after testing in Expo Go with the developer settings on.
+
+- Fixed a crash ("Too many re-renders") when a 3D stage stayed set after the movement or result screen.
+- The final report grows slowly over the 3D body; dragging the handle shows the body again.
+- "Any available doctor" now sends the case (SD-3) from both doctor screens. A named demo doctor still sends nothing. **When #142
+  is merged this must use its assignment route.**
+- Leg movements: the sheet opens after one play; the view can be turned, tilted and zoomed. The picture leaves out the legs' joint
+  tissue and cuts what crosses the knee or ankle. Thin tendons still show apart in the feet. Presentation only, no clinical review.
+- Every fresh start shows sign-in first, with demo doctor and patient buttons (development servers only accept them).
+- **Home shows a sample "today's care" and appointment again (Taha's instruction),** each marked "Sample only, not real", and a
+  search bar that narrows the quick actions. This reverses the earlier removal.
+- Doctor home restyled. The report and escalation reason keep sources, ids, scores and reference text behind "Show sources and
+  technical details". The draft and AI labels stay in view. The patient's doctor thread has an off message box with its reason
+  (none after a danger sign): sending to the doctor is not built (SD-11).
+- New Urdu and Roman Urdu strings are machine-written.
 
 ### 0.00 Decisions, merges and plan of 2026-11-30 (R1 to R8). Read this first
 
@@ -501,10 +520,10 @@ shoulder depend on Zaid (ZD-3) and Saud (SD-7); sending to a doctor on SD-3 to S
 | SD-4 | **R8: server-side assignment and access check.** Today any doctor account can open any assessment and thread. Case goes to the chosen doctor only; the thread list shows only assigned ones, **except that an unassigned red flag stays visible to every doctor**; "any available doctor" leaves the case unassigned until a doctor takes it | R8, R6 | SD-3 | no |
 | SD-5 | **R8: doctor directory endpoint** (demo doctors, clearly fake; the phone expects `{id, letter, demo: true}` and refuses a list with an unmarked entry) | R8 | ZD-R8 | formats: **yes** if a new format |
 | SD-6 | Early upload, server side (SA-7), so a new assessment exists during the safety questions | R3 | DEC-3 open questions | no |
-| SD-7 | Typed features per region (SA-6); matcher accepts narrowing questions | R3 | ZD-3 | no |
+| SD-7 | Typed features per region (SA-6); matcher accepts narrowing questions. **Draft PRs: the matcher accepts narrowing questions (`docs/server-api.md`, "The matcher and narrowing questions"); the knee and the ankle are switched on in separate draft changes, not merged until Saud checks their phrases.** | R3 | ZD-3 | no |
 | SD-8 | Validate and store trace, trace flags, pinpoint detail, description; completion state; doctor report keys (phone accepts them first) | R2, R6 | T3 | **yes** for formats v4 |
 | SD-9 | `chat.py`: record the result held at CLARIFY in the audit log. The doctor list now re-checks on the phone, but the log's last row can still say SAFE | R6 | none | no (`audit.py` unchanged) |
-| SD-10 | **Built in a draft change, off by default (`SHIFA_AI_DRAFT=1`): Taha wants it (WhatsApp to Saud, 2026-12-02, not in the repo; `docs/review/sd8-sd10-decision.md`). `CLAUDE.md` section 6 is not yet amended: Taha to apply the proposed wording and say whether the model may receive the reported answers.** A draft suggestion for red-flag cases that never ranks or diagnoses. Today's draft is fixed text | R6 | Taha: the exception and the data | no |
+| SD-10 | **Built, off by default (`SHIFA_AI_DRAFT=1`): Taha confirmed the exception on 2026-12-03; `CLAUDE.md` section 6 is amended, and the reported answers (label/value pairs, no identifier) may go to Groq for the demo. A draft suggestion for red-flag cases that never ranks or diagnoses. Details: `docs/review/sd8-sd10-decision.md`** | R6 | Zaid: prompt review; phone button | no |
 | SD-11 | Free doctor messages after the first reply, and image or voice (needs a privacy decision) | R5 | SD-3 | no |
 | SD-12 | S3 on the server: the patient report (`musclesThatMayBeInvolved`) and the chat reply that lists muscles keep the score order. Return them by name (from reading the code, not run) | R6 | none | no |
 
@@ -887,9 +906,10 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 
 **SA-10. Smaller items.** `chat_messages` keeps the patient's words with no deletion path (decide with Zaid and the team). What a physiotherapist may see, and whether an invite code is limited to a number of accounts (doctor and Zaid; until then no access). Keep `docs/server-api.md` and `docs/gate-contract.md` current.
 
-**SA-11. Meaning-based danger screening** (DEC-6). No method is chosen. Existing rules limit it: only the deterministic gate
-decides, and `CLAUDE.md` section 6 forbids LLM calls in the red-flag path, so an LLM method needs that rule changed by the team
-first. Proposed limits, not yet agreed: it runs **on top of** the word list, never instead of it; it may only open a fixed
+**SA-11. Meaning-based danger screening** (DEC-6). **Taha chose option A on 2026-12-03: keep exact matching and add a looser
+rule-based match beside it. Nothing is built yet. Zaid's and Saud's agreement is not recorded.** Existing rules limit it: only the
+deterministic gate decides, and `CLAUDE.md` section 6 forbids LLM calls in the red-flag path, so an LLM method needs that rule
+changed by the team first. Proposed limits, not yet agreed: it runs **on top of** the word list, never instead of it; it may only open a fixed
 question or escalate, never answer or clear one; if it cannot run, the words are reported as not checked. Say where it runs (an
 outside service would receive the patient's words). Done when it is measured on sentences written by someone who did not build
 it, with caught, missed and false alarms recorded, and tests pass with the method switched off or failing.
@@ -908,7 +928,7 @@ it, with caught, missed and false alarms recorded, and tests pass with the metho
 | SA-8 | Not started | DEC-4, DEC-5 (agreement not recorded), TEAM-6 |
 | SA-9 | Merged (#102): `GET /intakes` | A review. TA-7: the phone's case list and My Care |
 | SA-10 | `docs/server-api.md` updated (#102) | The deletion and physiotherapist questions need the team and the doctor |
-| SA-11 | Not started: no method is chosen | Zaid's and Saud's agreement on the method |
+| SA-11 | Options paper and a first measurement in a draft change (`docs/review/sa11-options.md`): a rule-based looser match caught 107 of 192 made-up danger sentences against 74 now, with 4 false alarms of 120 against 1. **Taha chose option A on 2026-12-03**; nothing is built | Build A; Zaid AND Saud review the detector change. Their agreement is not recorded |
 
 **SA-2 results, `develop` at `2b62620` (2026-12-01).** GitHub CI: `mobile`, `offline-storage`, `server`, `server-postgres` and
 `gate-parity` passed. Local, on a Windows laptop, on a copy with the same files as that commit: `ruff check .` passed; `pytest -q`

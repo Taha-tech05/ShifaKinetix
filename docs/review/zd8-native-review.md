@@ -180,7 +180,7 @@ Not in this sheet: the 12 draft phrase lists (`s10-region-phrases.md`). The safe
 | 136 | warning phrases for: shape |  | kandha apni jagah se hil gaya; kandha nikal gaya; kandha utar gaya; kandha bahar nikal gaya; kandha jagah se hil gaya; kandha tedha ho gaya; haddi bahar nikli; kandha apni jagah se nikal gaya; kandha apni jagah par nahi | `shape_roman` |
 | 137 | warning phrases for: shape | کندھا اپنی جگہ سے ہٹ گیا؛ کندھا اتر گیا؛ کندھا نکل گیا؛ کندھا اپنی جگہ سے ہل گیا؛ کندھا ٹیڑھا؛ کاندھا اتر گیا؛ ہڈی باہر نکلی؛ کندھا اپنی جگہ سے نکل گیا؛ کندھا اپنی جگہ پر نہیں |  | `shape_ur` |
 
-- [x] Batch 5 checked by Zaid, native Urdu speaker, in Urdu and Roman Urdu (2026-12-02; Zaid states they read every row). Zaid read the batch. Suggestions to ADD complete expressions are not applied yet (these are live warning phrases: needs its own tested change with Saud). Do not remove the short phrases: they also match longer sentences.
+- [x] Batch 5 checked by Zaid, native Urdu speaker, in Urdu and Roman Urdu (2026-12-02; Zaid states they read every row). Zaid read the batch. The suggested complete expressions were ADDED to the live warning list (33 phrases, short phrases kept); needs Saud's review. Do not remove the short phrases: they also match longer sentences.
 
 ### Batch 6
 
@@ -193,7 +193,7 @@ Not in this sheet: the 12 draft phrase lists (`s10-region-phrases.md`). The safe
 | 142 | warning phrases for: swelling |  | bohat soojan; bahut sujan; bohat zyada soojan; bohat soja hua; bahut soojan | `swelling_roman` |
 | 143 | warning phrases for: swelling | بہت سوجن؛ شدید سوجن؛ بہت زیادہ سوجن؛ بہت سوجا ہوا |  | `swelling_ur` |
 
-- [x] Batch 6 checked by Zaid, native Urdu speaker, in Urdu and Roman Urdu (2026-12-02; Zaid states they read every row). As batch 5: suggested additions are not applied.
+- [x] Batch 6 checked by Zaid, native Urdu speaker, in Urdu and Roman Urdu (2026-12-02; Zaid states they read every row). As batch 5: the suggested additions were added to the live list; needs Saud's review.
 
 ## C. Other app text waiting for review: 292 rows
 
