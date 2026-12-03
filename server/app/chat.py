@@ -23,9 +23,10 @@ from typing import Any
 from sqlalchemy import Connection, func, select
 
 from app import case_send, db, phrase_detector, store, threads
-from app.agent import build_agent, run_turn
+from app.agent import answer_patient_question, build_agent, run_turn
 from app.chat_questions import normalize_answer, question_for, questions_for
 from app.gate import QUESTIONS, bank_for
+from app.narrowing import narrow
 from app.report import REFERRAL, referral_for, unclear_for  # noqa: F401 - REFERRAL is still read as chat.REFERRAL
 from app.text_filter import fallback_for, safe_patient_text
 
@@ -39,6 +40,7 @@ FINISH_FIRST = "Please finish the safety questions before continuing."
 DOCTOR_MESSAGE_NOTICE = ("Your message was saved. A doctor may read it late, or not at all. If you need help now, do not wait: "
                          "see a doctor or call Rescue 1122.")  # draft wording (docs/review/sd11-messages.md), awaiting approval
 MESSAGES_PER_HOUR = 30  # a storage and abuse guard for messages to a doctor, not a medical value
+QA_FALLBACK = "I can't answer that right now. A doctor can help. Would you like to talk to a doctor?"
 
 
 class NotSent(Exception):
@@ -206,17 +208,26 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
 
     if any(m["role"] == "assistant" and m["kind"] == "explanation" for m in threads.messages(c, intake_id)):
         qa_gate = store.hold_for_open_hits(store.run_gate(c, intake_id, "chat_qa"), store.open_detector_questions(c, intake_id))
-        if qa_gate["verdict"] == "SAFE" and qa_gate.get("level") == "ROUTINE":
-            reply = safe_patient_text(_faq_reply(text), fallback_for(region))
+        if hits or qa_gate["verdict"] != "SAFE" or qa_gate.get("level") != "ROUTINE":
+            reply = safe_patient_text(_escalate(c, intake_id, thread, qa_gate, message_id, hits, region), fallback_for(region))
+            threads.add_message(c, intake_id, "assistant", "escalation", reply, {"gate": qa_gate["verdict"], "next": {"action": "escalate"}})
+            return _result(threads.ESCALATED, reply, "escalation", qa_gate, {"action": "escalate"}, written)
+        try:
+            _, movements = store.gate_inputs(c, intake_id)
+            muscles = sorted(item["muscleId"] for item in narrow(movements or [], region)["candidates"])
+            explanation = next(m["text"] for m in threads.messages(c, intake_id)
+                               if m["role"] == "assistant" and m["kind"] == "explanation")
+            answer = answer_patient_question(text, region=region, answers=_chat_answers(c, intake_id),
+                                             muscles=muscles, explanation=explanation)
+            filtered = safe_patient_text(answer, fallback_for(region))
+            reply = filtered if filtered == answer else QA_FALLBACK
+        except Exception:  # noqa: BLE001 - unavailable model, timeout, or malformed context all use the fixed fallback
+            reply = QA_FALLBACK
             pending = {"action": "qa"}
-            threads.add_message(c, intake_id, "assistant", "message", reply,
-                                {"gate": qa_gate["verdict"], "next": pending})
-            return _result(threads.OPEN, reply, "message", qa_gate, pending, written)
-        if qa_gate["verdict"] == "SAFE":
-            reply = safe_patient_text("Please see a doctor in the next few days.", fallback_for(region))
-            pending = {"action": "doctor"}
-            threads.add_message(c, intake_id, "assistant", "notice", reply, {"gate": qa_gate["verdict"], "next": pending})
-            return _result(threads.OPEN, reply, "notice", qa_gate, pending, written)
+        pending = {"action": "qa"}
+        threads.add_message(c, intake_id, "assistant", "message", reply,
+                            {"gate": qa_gate["verdict"], "next": pending})
+        return _result(threads.OPEN, reply, "message", qa_gate, pending, written)
 
     if structured:
         waiting = next((m["meta"].get("next") for m in reversed(threads.messages(c, intake_id))
@@ -272,20 +283,6 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
     meta = {"gate": gate["verdict"], "next": pending}
     threads.add_message(c, intake_id, "assistant", kind, reply, meta)
     return _result(threads.OPEN, reply, kind, gate, pending, written)
-
-
-def _faq_reply(text: str) -> str:
-    value = text.lower()
-    if any(word in value for word in ("medicine", "medication", "drug", "pill", "tablet", "dose", "diet", "food",
-                                      "exercise", "stretch", "workout", "ice", "heat", "rest", "massage", "treatment")):
-        return "I can't advise on that yet. A doctor can help. Would you like to talk to a doctor?"
-    if ("muscle" in value or "muscles" in value) and any(word in value for word in ("mean", "means", "involved")):
-        return "It means the movements and answers pointed to these muscles as possibilities. It does not confirm a cause or diagnosis."
-    if "uncertain" in value or ("why" in value and ("result" in value or "diagnos" in value)):
-        return "This result is uncertain because a chat and a few movement answers cannot confirm what is causing pain. A doctor can assess you."
-    if "warning sign" in value or "sooner" in value or ("doctor" in value and any(term in value for term in ("when", "should i see", "need to see"))):
-        return WARNING_SIGNS + " If it does not improve or gets worse, please see a doctor."
-    return "I can't advise on that yet. A doctor can help. Would you like to talk to a doctor?"
 
 
 def start_chat(c: Connection, intake_id: str, patient_id: str) -> dict[str, Any]:
