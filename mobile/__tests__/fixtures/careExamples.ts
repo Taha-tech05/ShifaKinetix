@@ -2,9 +2,10 @@
 export const CHAT_REQUEST = { text: 'my shoulder hurts at night', lang: 'en' };
 export const CHAT_REPLY = {
   aiLabel: 'AI-generated, not a diagnosis', threadStatus: 'open', escalated: false,
-  reply: { text: 'Do you have chest pressure or tightness now?', kind: 'message' },
-  gate: { verdict: 'CLARIFY', level: null },
-  next: { action: 'ask_question', questionId: 'chest', clarification: false }, detected: [],
+  reply: { text: 'Does the pain get worse when you lift the arm overhead?', kind: 'message' },
+  gate: { verdict: 'SAFE', level: 'ROUTINE' },
+  next: { action: 'ask_question', questionId: 'CHAT_SHOULDER_OVERHEAD', clarification: false,
+    wording: 'Does the pain get worse when you lift the arm overhead?', type: 'yes_no', options: ['Yes', 'No'] }, detected: [],
 };
 export const CHAT_ESCALATED = {
   aiLabel: 'AI-generated, not a diagnosis', threadStatus: 'escalated', escalated: true,
@@ -22,7 +23,8 @@ export const CHAT_PAGE = {
   intakeId: 'demo-chat-1', status: 'open',
   messages: [
     { id: 1, role: 'patient', kind: 'message', text: 'my shoulder hurts at night', meta: { lang: 'en' }, at: '2026-01-01T00:00:00Z' },
-    { id: 2, role: 'assistant', kind: 'message', text: 'Do you have chest pressure or tightness now?', meta: { gate: 'CLARIFY' }, at: '2026-01-01T00:00:01Z' },
+    { id: 2, role: 'assistant', kind: 'message', text: 'Does the pain get worse when you lift the arm overhead?',
+      meta: { gate: 'SAFE', next: { action: 'ask_question', questionId: 'CHAT_SHOULDER_OVERHEAD', wording: 'Does the pain get worse when you lift the arm overhead?', type: 'yes_no', options: ['Yes', 'No'] } }, at: '2026-01-01T00:00:01Z' },
   ],
   lastId: 2, moreAvailable: false, doctorReplied: false, lastDoctorMessageId: null, lastDoctorMessageAt: null,
 };

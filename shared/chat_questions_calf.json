@@ -1,0 +1,50 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {
+      "id": "CHAT_CALF_UPPER_LOWER",
+      "wording": "Where in your calf do you feel the discomfort most?",
+      "type": "choice",
+      "options": [
+        "Upper",
+        "Middle",
+        "Lower"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_CALF_INNER_OUTER",
+      "wording": "Is it more toward the inner or outer side of your calf?",
+      "type": "choice",
+      "options": [
+        "Inner",
+        "Outer"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_CALF_ANKLE_MOVE",
+      "wording": "Does moving your ankle change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_CALF_KNEE_MOVE",
+      "wording": "Does bending your knee change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

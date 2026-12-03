@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ASSISTANT_ENABLED } from '../config';
+import { useSession } from '../store/session';
 import { useT } from '../store/settings';
 import { BotBubble, ChipRow, UserBubble } from '../ui/chat';
 import { Chip } from '../ui/Chip';
@@ -25,14 +26,24 @@ interface Props {
 
 export function Handoff({ initial, doctorFirst = false, doctorLabel }: Props) {
   const t = useT();
+  const routine = useSession((s) => s.gateVerdict === 'SAFE' && s.gateOutput?.level === 'ROUTINE');
   const stored = useThread((s) => s.picked);
   const pick = useThread((s) => s.pick);
-  const preselected = initial && (initial !== 'ai' || ASSISTANT_ENABLED) ? initial : null;
+  const allowAi = ASSISTANT_ENABLED && routine;
+  const preselected = initial && (initial !== 'ai' || allowAi) ? initial : null;
   useEffect(() => { if (preselected) pick(preselected); }, [preselected, pick]);
-  const picked = stored.filter((c) => c !== 'ai' || ASSISTANT_ENABLED);
+  const picked = stored.filter((c) => c !== 'ai' || allowAi);
   const labels: Record<HandoffChoice, string> = { ai: t('handoff.ai'), doctor: doctorLabel ?? t('result.talkDoctor') };
   const offered = (doctorFirst ? ['doctor', 'ai'] as const : ['ai', 'doctor'] as const)
-    .filter((c) => (c !== 'ai' || ASSISTANT_ENABLED) && !picked.includes(c));
+    .filter((c) => (c !== 'ai' || allowAi) && !picked.includes(c));
+
+  if (!routine) return (
+    <View style={styles.stack}>
+      {picked.includes('doctor') ? <DoctorPanel /> : <ChipRow>
+        <Chip large label={labels.doctor} onPress={() => pick('doctor')} />
+      </ChipRow>}
+    </View>
+  );
 
   return (
     <View style={styles.stack}>

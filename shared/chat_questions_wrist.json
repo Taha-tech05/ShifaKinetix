@@ -1,0 +1,49 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {
+      "id": "CHAT_WRIST_PALM_BACK",
+      "wording": "Where around your wrist do you feel the discomfort most?",
+      "type": "choice",
+      "options": [
+        "Palm side",
+        "Back"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_WRIST_THUMB_LITTLE",
+      "wording": "Is it closer to the thumb side or little-finger side?",
+      "type": "choice",
+      "options": [
+        "Thumb side",
+        "Little-finger side"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_WRIST_BEND",
+      "wording": "Does bending your wrist change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_WRIST_TURN",
+      "wording": "Does turning your palm up or down change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

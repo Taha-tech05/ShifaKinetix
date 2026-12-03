@@ -12,13 +12,13 @@ import { isRegionEnabled, regionKeyOf } from '../regions/registry';
 import { useSettings, useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import { useTheme } from '../ui/ThemeProvider';
-import { getChat, sendChat } from './chatApi';
+import { AI_LABEL, getChat, sendChat, sendChatAnswer, startChat } from './chatApi';
 import type { ChatLang } from './chatApi';
 import { CareError, careError } from './careError';
 import { careErrorKey } from './careText';
 import { savedIntakeRegion } from './phoneAssessment';
 
-interface Row { key: string; role: 'patient' | 'assistant'; text: string; aiLabel?: string }
+interface Row { key: string; role: 'patient' | 'assistant'; text: string; aiLabel?: string; next?: import('./chatApi').ChatReply['next']; kind?: string }
 
 interface Props {
   /** The patient's server connection, or null when not signed in as a patient. */
@@ -41,6 +41,7 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [escalated, setEscalated] = useState(false);
+  const [doctorOnly, setDoctorOnly] = useState(false);
   const [error, setError] = useState<CareError | null>(null);
   const counter = useRef(0);
   const regionOk = isRegionEnabled(regionId);
@@ -57,10 +58,20 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
     getChat(api, intakeId).then((page) => {
       if (!live) return;
       if (page.status === 'escalated') { setEscalated(true); return; }
-      setRows(page.messages.filter((m) => m.role !== 'doctor').map((m) => ({ key: `s${m.id}`, role: m.role as 'patient' | 'assistant', text: m.text })));
+      setRows(page.messages.filter((m) => m.role !== 'doctor').map((m) => ({ key: `s${m.id}`, role: m.role as 'patient' | 'assistant', text: m.text,
+        next: (m.meta.next as Row['next']) ?? (m.kind === 'explanation' ? { action: 'qa' } : undefined), kind: m.kind,
+        aiLabel: m.role === 'assistant' ? `${AI_LABEL} · draft, awaiting clinician review` : undefined })));
+      if (page.messages.length === 0) void startChat(api, intakeId, regionKeyOf(regionId) ?? undefined).then((reply) => {
+        if (!live) return;
+        if (reply.gate.verdict === 'RED_FLAG') { router.replace('/report/urgent'); return; }
+        if (reply.gate.verdict === 'CLARIFY') { router.replace(reply.next?.questionId ? `/report/danger?review=${reply.next.questionId}` as never : '/report/danger'); return; }
+        if (reply.gate.level !== 'ROUTINE') setDoctorOnly(true);
+        setRows([{ key: `a${++counter.current}`, role: 'assistant', text: reply.reply.text,
+          aiLabel: `${reply.aiLabel} · draft, awaiting clinician review`, next: reply.next, kind: reply.reply.kind }]);
+      }).catch((e) => { if (live) fail(e); });
     }).catch((e) => { if (live) fail(e); });
     return () => { live = false; };
-  }, [ready, api, intakeId, fail]);
+  }, [ready, api, intakeId, fail, regionId]);
 
   if (!api) return <Note text={t('care.notConnected')} />;
   if (!regionOk) return <Note text={t('care.notAvailable')} />;
@@ -72,7 +83,7 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
       <View style={styles.stack}>
         <AppText variant="h2" color={colors.danger} accessibilityRole="header">{t('urgent.title')}</AppText>
         <Button label={`${t('scene.callHelp')} · ${t('scene.callHelpSub')}`} icon="call-outline" onPress={() => { void Linking.openURL('tel:1122'); }} />
-        <Button label={t('scene.connectDoctor')} variant="outline" onPress={() => router.push('/report/doctor')} />
+        <Button label="Talk to a doctor" variant="outline" onPress={() => router.push('/report/doctor')} />
       </View>
     );
   }
@@ -89,26 +100,57 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
       // the region of THIS assessment, not of whatever is picked on the body now: they can differ
       const reply = await sendChat(api, intakeId, value, language ?? undefined, await savedIntakeRegion(intakeId));
       if (reply.escalated || reply.gate.verdict === 'RED_FLAG' || reply.threadStatus === 'escalated') { setEscalated(true); return; }
-      setRows((r) => [...r, { key: `a${++counter.current}`, role: 'assistant', text: reply.reply.text, aiLabel: reply.aiLabel }]);
+      if (reply.gate.verdict === 'CLARIFY') { router.replace(reply.next?.questionId ? `/report/danger?review=${reply.next.questionId}` as never : '/report/danger'); return; }
+      if (reply.gate.level !== 'ROUTINE') { setDoctorOnly(true); }
+      setRows((r) => [...r, { key: `a${++counter.current}`, role: 'assistant', text: reply.reply.text,
+        aiLabel: `${reply.aiLabel} · draft, awaiting clinician review`, next: reply.next, kind: reply.reply.kind }]);
     } catch (e) { fail(e); } finally { setBusy(false); }
   };
 
+  const answer = async (questionId: string, value: string) => {
+    if (busy || !api || !intakeId) return;
+    const label = value === 'unknown' ? 'Not sure' : value;
+    setBusy(true); setError(null);
+    setRows((r) => [...r, { key: `p${++counter.current}`, role: 'patient', text: label }]);
+    try {
+      const reply = await sendChatAnswer(api, intakeId, questionId, value, await savedIntakeRegion(intakeId));
+      if (reply.escalated || reply.gate.verdict === 'RED_FLAG' || reply.threadStatus === 'escalated') { setEscalated(true); return; }
+      if (reply.gate.verdict === 'CLARIFY') { router.replace(reply.next?.questionId ? `/report/danger?review=${reply.next.questionId}` as never : '/report/danger'); return; }
+      if (reply.gate.level !== 'ROUTINE') setDoctorOnly(true);
+      setRows((r) => [...r, { key: `a${++counter.current}`, role: 'assistant', text: reply.reply.text,
+        aiLabel: `${reply.aiLabel} · draft, awaiting clinician review`, next: reply.next, kind: reply.reply.kind }]);
+    } catch (e) { fail(e); } finally { setBusy(false); }
+  };
+  const pending = [...rows].reverse().find((r) => r.role === 'assistant')?.next;
+  const questionPending = pending?.action === 'ask_question' && pending.questionId && pending.options ? pending : null;
+  const qa = pending?.action === 'qa' || rows.some((r) => r.kind === 'explanation');
+
   return (
     <View style={styles.stack}>
+      <Card tone="gray"><AppText variant="secondary">Demo only, not for real patients.</AppText></Card>
       <AppText variant="secondary">{t('care.assistantIntro')}</AppText>
       <ConversationView items={rows.map((r) => ({ id: r.key, mine: r.role === 'patient',
         author: r.role === 'patient' ? t('care.you') : t('care.assistantName'), text: r.text, note: r.aiLabel }))} />
       {error ? <AppText variant="secondary" color={colors.text} accessibilityRole="alert">{t(careErrorKey(error))}</AppText> : null}
-      {error?.kind === 'region' ? null : (
+      {questionPending ? <View style={styles.stack}>
+        {questionPending.options?.map((option) => <Button key={option} label={option} variant="outline" disabled={busy}
+          onPress={() => { void answer(questionPending.questionId!, option); }} />)}
+        <Button label="Not sure" variant="outline" disabled={busy} onPress={() => { void answer(questionPending.questionId!, 'unknown'); }} />
+      </View> : null}
+      {!doctorOnly && !questionPending && qa && error?.kind !== 'region' ? (
         <ThreadComposer value={text} onChange={setText} onSend={() => { void send(); }} busy={busy}
           sendLabel={busy ? t('care.sending') : t('care.send')} inputLabel={t('care.inputLabel')} placeholder={t('care.inputHint')} />
-      )}
+      ) : null}
+      <Button label="Talk to a doctor" variant="outline" onPress={() => router.push('/report/doctor')} />
     </View>
   );
 }
 
 function Note({ text }: { text: string }) {
-  return <Card tone="gray"><AppText variant="body" accessibilityRole="alert">{text}</AppText></Card>;
+  return <View style={styles.stack}>
+    <Card tone="gray"><AppText variant="body" accessibilityRole="alert">{text}</AppText></Card>
+    <Button label="Talk to a doctor" variant="outline" onPress={() => router.push('/report/doctor')} />
+  </View>;
 }
 
 const styles = StyleSheet.create({ stack: { gap: 12 } });

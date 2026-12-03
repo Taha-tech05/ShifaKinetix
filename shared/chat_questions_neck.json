@@ -1,0 +1,50 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {
+      "id": "CHAT_NECK_FRONT_BACK",
+      "wording": "Where around your neck do you feel the discomfort most?",
+      "type": "choice",
+      "options": [
+        "Front",
+        "Side",
+        "Back"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_NECK_ONE_BOTH",
+      "wording": "Is it more on one side or both sides of your neck?",
+      "type": "choice",
+      "options": [
+        "One side",
+        "Both sides"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_NECK_TURN",
+      "wording": "Does turning your head change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_NECK_TILT",
+      "wording": "Does tilting your head to either side change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

@@ -222,6 +222,6 @@ describe('every screen that needs the verdict SAFE is wrapped in SafeGuard', () 
   const path = require('path') as typeof import('path');
   const read = (f: string) => fs.readFileSync(path.join(__dirname, '..', 'src', 'app', 'report', f), 'utf8');
   it.each(['movement.tsx', 'feel.tsx', 'followup.tsx', 'result.tsx', 'choice.tsx', 'assistant.tsx', 'safe.tsx'])('%s', (file) => {
-    expect(read(file)).toContain('<SafeGuard>');
+    expect(read(file)).toMatch(/<SafeGuard(?: routineOnly)?>/);
   });
 });

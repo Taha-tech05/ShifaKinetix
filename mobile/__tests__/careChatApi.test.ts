@@ -1,4 +1,4 @@
-import { getChat, parseChatPage, parseChatReply, sendChat } from '../src/care/chatApi';
+import { getChat, parseChatPage, parseChatReply, sendChat, sendChatAnswer, startChat } from '../src/care/chatApi';
 import { ApiClient } from '../src/storage/apiClient';
 import { CHAT_ESCALATED, CHAT_NOTICE, CHAT_PAGE, CHAT_PAGE_DOCTOR, CHAT_REPLY, CHAT_REQUEST, json } from './fixtures/careExamples';
 
@@ -59,6 +59,20 @@ describe('sendChat', () => {
     const err = await sendChat(client(f), 'i', 'secret words').catch((e) => e);
     expect(err.kind).toBe('network');
     expect(err.message).not.toContain('secret');
+  });
+});
+
+describe('structured chat answers', () => {
+  test('sends a selected answer and the initial chat start request', async () => {
+    const f = jest.fn(async () => json(CHAT_REPLY));
+    const api = client(f);
+    const answer = await sendChatAnswer(api, 'demo-chat-1', 'CHAT_SHOULDER_OVERHEAD', 'Yes', 'shoulder');
+    expect(answer.next?.options).toEqual(['Yes', 'No']);
+    await startChat(api, 'demo-chat-1', 'shoulder');
+    expect(JSON.parse((f.mock.calls[0] as unknown as [string, RequestInit])[1].body as string))
+      .toEqual({ questionId: 'CHAT_SHOULDER_OVERHEAD', value: 'Yes', region: 'shoulder' });
+    expect(JSON.parse((f.mock.calls[1] as unknown as [string, RequestInit])[1].body as string))
+      .toEqual({ start: true, region: 'shoulder' });
   });
 });
 
