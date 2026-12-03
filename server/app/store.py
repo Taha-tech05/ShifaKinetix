@@ -8,6 +8,7 @@ sent by a client is never read.
 
 import hashlib
 import json
+import math
 import secrets
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -346,7 +347,7 @@ class DbAuditLog:
 
 
 def _num(v: Any) -> bool:
-    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and abs(v) < 1e6
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and abs(v) < 1e6
 
 
 def saved_selection(context: dict[str, Any]) -> dict[str, Any] | None:

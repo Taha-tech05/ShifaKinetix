@@ -1,4 +1,7 @@
 """The doctor report carries the patient's saved body selection (read-only). The patient's own report carries none of it."""
+# Ruff sees the explicitly imported pytest fixtures as redefinitions of test parameters.
+# They are intentionally imported so this module can use test_api's fixtures.
+# ruff: noqa: F811
 from test_api import api, complete_screen, doctor, patient, send_context  # noqa: F401 - fixtures are used by name
 
 SELECTION = {"regionId": "shoulder_right", "subRegionId": "back", "point": {"x": 0.1, "y": 1.4, "z": -0.05},
