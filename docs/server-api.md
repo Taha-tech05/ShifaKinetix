@@ -912,6 +912,24 @@ help now, do not wait: see a doctor or call Rescue 1122." The existing notice on
 **Not built:** images and voice; notifications; read receipts; queuing a message while offline; a limit for messages on an
 escalated or replied thread (none, so an urgent message is never refused); deleting messages (SA-10).
 
+### An AI-written suggestion for the doctor's draft (SD-10)
+
+Draft, awaiting clinician review. Demo only. **Off by default.** Taha confirmed the SD-10 exception on 2026-12-03; `CLAUDE.md`
+section 6 now carries it, and the reported answers (label/value pairs, no identifier) may go to Groq for the demo. Limits:
+`docs/review/sd8-sd10-decision.md`.
+
+`POST /doctor/threads/{id}/suggestion` (no body; a doctor who may open the case):
+
+- `409 AI_DRAFT_OFF` unless the server has `SHIFA_AI_DRAFT=1`. The access check comes first. `404 THREAD_NOT_FOUND` or `409 THREAD_NOT_ESCALATED` for a case with no danger sign.
+- The safety gate runs again first and is audited (cause `ai_draft`). Only if it says RED_FLAG is a model asked. The doctor's request is recorded as `requested_ai_draft`.
+- The model receives `{region, careLevel, ruleReasons, facts}` only: structured facts, never the patient's own words, name, email or id.
+  It must reply with exactly `{"doctorNote", "replyText"}`. Code refuses anything else, anything the patient-text filter blocks, and anything
+  that reassures, and always appends the fixed urgent advice as the last sentence of the reply.
+- Reply: `{"draft": {...}, "suggestion": {"by": "ai" | "code", "reason": null | "model_unavailable" | "model_error:<type>" | "invalid_output" | "blocked_by_text_filter" | "reassuring" | "not_red_flag"}}`.
+  `by: "code"` is today's code-built draft. A suggestion from the model is a new draft version with `soap.generatedBy: "ai"`,
+  `soap.aiLabel: "AI-generated, not a diagnosis"` and the note as the first line of `soap.plan`.
+- It is only a draft: the doctor edits and approves it, and approval still refuses flagged text (SD-1). The model call is made outside the database transaction.
+- `POST /doctor/threads/{id}/draft` (regenerate) is unchanged and never calls a model. `SHIFA_LLM=mock` gives a deterministic demo suggestion without a key.
 ### Two doctor keys that need no new format (SD-8, first part)
 
 Draft, awaiting clinician review. Demo only. **The rest of SD-8 is not built** (see the end).

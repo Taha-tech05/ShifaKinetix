@@ -523,7 +523,7 @@ shoulder depend on Zaid (ZD-3) and Saud (SD-7); sending to a doctor on SD-3 to S
 | SD-7 | Typed features per region (SA-6); matcher accepts narrowing questions. **Draft PRs: the matcher accepts narrowing questions (`docs/server-api.md`, "The matcher and narrowing questions"); the knee and the ankle are switched on in separate draft changes, not merged until Saud checks their phrases.** | R3 | ZD-3 | no |
 | SD-8 | Validate and store trace, trace flags, pinpoint detail, description; completion state; doctor report keys (phone accepts them first) | R2, R6 | T3 | **yes** for formats v4 |
 | SD-9 | `chat.py`: record the result held at CLARIFY in the audit log. The doctor list now re-checks on the phone, but the log's last row can still say SAFE | R6 | none | no (`audit.py` unchanged) |
-| SD-10 | A draft suggestion for red-flag cases that never ranks or diagnoses, if an AI one is wanted. Today's draft is fixed text | R6 | team choice | no |
+| SD-10 | **Built, off by default (`SHIFA_AI_DRAFT=1`): Taha confirmed the exception on 2026-12-03; `CLAUDE.md` section 6 is amended, and the reported answers (label/value pairs, no identifier) may go to Groq for the demo. A draft suggestion for red-flag cases that never ranks or diagnoses. Details: `docs/review/sd8-sd10-decision.md`** | R6 | Zaid: prompt review; phone button | no |
 | SD-11 | Free doctor messages after the first reply, and image or voice (needs a privacy decision) | R5 | SD-3 | no |
 | SD-12 | S3 on the server: the patient report (`musclesThatMayBeInvolved`) and the chat reply that lists muscles keep the score order. Return them by name (from reading the code, not run) | R6 | none | no |
 

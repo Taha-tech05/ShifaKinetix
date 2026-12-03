@@ -16,7 +16,8 @@ from typing import Any
 from fastapi import Body, Depends, FastAPI
 from sqlalchemy import Engine
 
-from app import case_send, chat, phrase_detector, store, threads
+from app import ai_draft, case_send, chat, phrase_detector, store, threads
+from app import llm as groq_llm
 from app.gate import bank_for
 
 
@@ -189,6 +190,34 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             return {"thread": thread, "messages": threads.messages(c, intake_id),
                     "latestDraft": history[-1] if history else None, "draftHistory": history,
                     "latestDraftWarnings": threads.reply_warnings(history[-1]["replyText"]) if history else []}
+
+    @app.post("/doctor/threads/{intake_id}/suggestion")
+    def ai_suggestion(intake_id: str, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
+        """An AI-written suggestion for the draft of an escalated case, only when a doctor asks (SD-10; app/ai_draft.py).
+
+        OFF unless SHIFA_AI_DRAFT=1 (`409 AI_DRAFT_OFF`). The model sees structured facts only, writes wording only, and any failure gives
+        today's code-built draft (`suggestion.by` says which, and why). The model call is made OUTSIDE the database transaction."""
+        with engine.begin() as c:  # 1. read what the model may see; the safety gate runs and is audited first
+            region = readable_intake(c, intake_id, user)["region"]  # who may open the case comes first, also when the feature is off
+            if not ai_draft.enabled():
+                raise error(409, "AI_DRAFT_OFF", "The AI suggestion is switched off on this server.")
+            escalated_thread(c, intake_id)
+            gate = store.run_gate(c, intake_id, "ai_draft")
+            answers, _ = store.gate_inputs(c, intake_id)
+            prompt = ai_draft.model_input(region, gate, store.facts(answers, store.current_context(c, intake_id), region))
+            red_flag = gate["verdict"] == "RED_FLAG"
+        configured = (lambda system, text: groq_llm.chat(system, text, json_mode=True)) if groq_llm.available() else None
+        result = ai_draft.suggest(app.state.draft_llm or configured, prompt) if red_flag else "not_red_flag"
+        with engine.begin() as c:  # 2. store the draft (the model is not running now)
+            thread = escalated_thread(c, intake_id)
+            soap, reply = threads.build_soap(c, intake_id, thread)
+            by = "code"
+            if isinstance(result, tuple):
+                soap, reply = ai_draft.apply(soap, result[1], result[0], groq_llm.model_name())
+                by = "ai"
+            draft = threads.add_draft(c, intake_id, "ai", "draft", soap, reply)
+            store.record_doctor_action(c, intake_id, user["id"], "requested_ai_draft")
+            return {"draft": draft, "suggestion": {"by": by, "reason": None if by == "ai" else result}}
 
     @app.post("/doctor/threads/{intake_id}/draft")
     def regenerate_draft(intake_id: str, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
