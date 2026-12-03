@@ -92,6 +92,7 @@
       "wording": "Are you unable to bend this knee to a right angle, as when sitting on a chair?",
       "required": true,
       "source": "https://pubmed.ncbi.nlm.nih.gov/7574120/",
+      "additionalSources": ["https://www.nhs.uk/symptoms/knee-pain/"],
       "label": "draft, awaiting clinician review",
       "sourceSection": "Results: inability to flex to 90 degrees",
       "adaptation": "Self-reported version of the Ottawa finding 'inability to flex to 90 degrees', which the rule applies after an injury; also matches NHS 'you cannot move your knee'. Draft, requires clinician review.",

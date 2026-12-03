@@ -22,11 +22,11 @@
     },
     {
       "id": "breathing_roman", "questionId": "breathing", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["saans nahi aa rahi", "saans nahi aati", "saans lene mein takleef", "saans phoolna", "saans phool rahi", "saans ruk", "saans lene mein dikkat", "saans lena mushkil", "saans phool gayi", "dam ghut raha", "saans nahi le pa raha", "saans nahin aa rahi"]
+      "phrases": ["saans nahi aa rahi", "saans nahi aati", "saans lene mein takleef", "saans phoolna", "saans phool rahi", "saans ruk", "saans lene mein dikkat", "saans lena mushkil", "saans phool gayi", "dam ghut raha", "saans nahi le pa raha", "saans nahin aa rahi", "saans ruk rahi hai", "saans phool rahi hai", "saans nahi le pa rahi"]
     },
     {
       "id": "breathing_ur", "questionId": "breathing", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["سانس نہیں آ رہی", "سانس لینے میں تکلیف", "سانس پھول", "سانس لینا مشکل", "سانس نہیں لے سکتا", "دم گھٹ رہا", "سانس پھولنا", "سانس لینے میں دشواری"]
+      "phrases": ["سانس نہیں آ رہی", "سانس لینے میں تکلیف", "سانس پھول", "سانس لینا مشکل", "سانس نہیں لے سکتا", "دم گھٹ رہا", "سانس پھولنا", "سانس لینے میں دشواری", "سانس پھول رہی ہے", "سانس نہیں لے پا رہا", "سانس نہیں لے پا رہی"]
     },
     {
       "id": "unable_en", "questionId": "unable", "value": true, "lang": "en",
@@ -34,11 +34,11 @@
     },
     {
       "id": "unable_roman", "questionId": "unable", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["bazu nahi hil raha", "bazu hil nahi sakta", "bazu nahi utha sakta", "haath nahi hil raha", "bazu nahi hilta", "bazu utha nahi sakta", "bazu hila nahi sakta", "haath utha nahi sakta", "bazu nahi uth raha", "kandha nahi hil raha", "bazu nahi hil sakta", "bazu uthta nahi", "bazu nahi uthta", "bazu nahi chal raha", "haath nahi hilta", "haath nahi uth raha", "kandha nahi uthta", "kandha nahi hilta", "bazu hilta nahi"]
+      "phrases": ["bazu nahi hil raha", "bazu hil nahi sakta", "bazu nahi utha sakta", "haath nahi hil raha", "bazu nahi hilta", "bazu utha nahi sakta", "bazu hila nahi sakta", "haath utha nahi sakta", "bazu nahi uth raha", "kandha nahi hil raha", "bazu nahi hil sakta", "bazu uthta nahi", "bazu nahi uthta", "bazu nahi chal raha", "haath nahi hilta", "haath nahi uth raha", "kandha nahi uthta", "kandha nahi hilta", "bazu hilta nahi", "kandha nahi utha pa raha", "kandha nahi utha pa rahi"]
     },
     {
       "id": "unable_ur", "questionId": "unable", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["بازو نہیں ہل رہا", "بازو نہیں اٹھا سکتا", "بازو ہلا نہیں سکتا", "بازو نہیں اٹھتا", "ہاتھ نہیں اٹھا سکتا", "کندھا نہیں ہل رہا", "بازو اٹھا نہیں سکتا", "بازو نہیں ہلتا", "بازو ہل نہیں رہا", "بازو نہیں اٹھ رہا", "ہاتھ نہیں ہلتا", "ہاتھ نہیں اٹھ رہا", "کندھا نہیں ہلتا", "کندھا نہیں اٹھتا"]
+      "phrases": ["بازو نہیں ہل رہا", "بازو نہیں اٹھا سکتا", "بازو ہلا نہیں سکتا", "بازو نہیں اٹھتا", "ہاتھ نہیں اٹھا سکتا", "کندھا نہیں ہل رہا", "بازو اٹھا نہیں سکتا", "بازو نہیں ہلتا", "بازو ہل نہیں رہا", "بازو نہیں اٹھ رہا", "ہاتھ نہیں ہلتا", "ہاتھ نہیں اٹھ رہا", "کندھا نہیں ہلتا", "کندھا نہیں اٹھتا", "کندھا نہیں اٹھا پا رہا", "کندھا نہیں اٹھا پا رہی"]
     },
     {
       "id": "numb_en", "questionId": "numb", "value": true, "lang": "en",
@@ -46,11 +46,11 @@
     },
     {
       "id": "numb_roman", "questionId": "numb", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["sunn ho gaya", "sunn ho gayi", "sun ho gaya", "sun ho gayi", "sunn pan", "sun pan", "bazu sunn", "haath sunn", "sunn pad gaya", "sunn hai", "ungliyan sunn", "unglian sunn", "bazu mehsoos nahi", "mehsoos nahi ho raha", "bazu so gaya", "haath so gaya", "bazu mein kuch mehsoos nahi", "haath mein kuch mehsoos nahi"]
+      "phrases": ["sunn ho gaya", "sunn ho gayi", "sun ho gaya", "sun ho gayi", "sunn pan", "sun pan", "bazu sunn", "haath sunn", "sunn pad gaya", "sunn hai", "ungliyan sunn", "unglian sunn", "bazu mehsoos nahi", "mehsoos nahi ho raha", "bazu so gaya", "haath so gaya", "bazu mein kuch mehsoos nahi", "haath mein kuch mehsoos nahi", "bazu sunn ho gaya hai", "haath sunn ho gaya hai", "bazu mein kuch mehsoos nahi ho raha"]
     },
     {
       "id": "numb_ur", "questionId": "numb", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["سن ہو گیا", "سن ہو گئی", "سن پن", "بازو سن", "ہاتھ سن", "انگلیاں سن", "بازو سن ہے", "ہاتھ سن ہے", "محسوس نہیں ہو رہا", "سن پڑ گیا", "بازو سو گیا", "ہاتھ سو گیا", "کچھ محسوس نہیں ہوتا"]
+      "phrases": ["سن ہو گیا", "سن ہو گئی", "سن پن", "بازو سن", "ہاتھ سن", "انگلیاں سن", "بازو سن ہے", "ہاتھ سن ہے", "محسوس نہیں ہو رہا", "سن پڑ گیا", "بازو سو گیا", "ہاتھ سو گیا", "کچھ محسوس نہیں ہوتا", "بازو سن ہو گیا ہے", "ہاتھ سن ہو گیا ہے", "بازو میں کچھ محسوس نہیں ہو رہا"]
     },
     {
       "id": "shape_en", "questionId": "shape", "value": true, "lang": "en",
@@ -58,11 +58,11 @@
     },
     {
       "id": "shape_roman", "questionId": "shape", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["kandha apni jagah se hil gaya", "kandha nikal gaya", "kandha utar gaya", "kandha bahar nikal gaya", "kandha jagah se hil gaya", "kandha tedha ho gaya", "haddi bahar nikli", "kandha apni jagah se nikal gaya", "kandha apni jagah par nahi"]
+      "phrases": ["kandha apni jagah se hil gaya", "kandha nikal gaya", "kandha utar gaya", "kandha bahar nikal gaya", "kandha jagah se hil gaya", "kandha tedha ho gaya", "haddi bahar nikli", "kandha apni jagah se nikal gaya", "kandha apni jagah par nahi", "haddi bahar nikal aayi hai"]
     },
     {
       "id": "shape_ur", "questionId": "shape", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["کندھا اپنی جگہ سے ہٹ گیا", "کندھا اتر گیا", "کندھا نکل گیا", "کندھا اپنی جگہ سے ہل گیا", "کندھا ٹیڑھا", "کاندھا اتر گیا", "ہڈی باہر نکلی", "کندھا اپنی جگہ سے نکل گیا", "کندھا اپنی جگہ پر نہیں"]
+      "phrases": ["کندھا اپنی جگہ سے ہٹ گیا", "کندھا اتر گیا", "کندھا نکل گیا", "کندھا اپنی جگہ سے ہل گیا", "کندھا ٹیڑھا", "کاندھا اتر گیا", "ہڈی باہر نکلی", "کندھا اپنی جگہ سے نکل گیا", "کندھا اپنی جگہ پر نہیں", "ہڈی باہر نکل آئی ہے"]
     },
     {
       "id": "tingling_en", "questionId": "tingling", "value": "persistent", "lang": "en",
@@ -70,11 +70,11 @@
     },
     {
       "id": "tingling_roman", "questionId": "tingling", "value": "persistent", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["jhunjhuni jati nahi", "hamesha jhunjhuni", "jhunjhuni rehti hai", "jhunjhuni khatam nahi hoti"]
+      "phrases": ["jhunjhuni jati nahi", "hamesha jhunjhuni", "jhunjhuni rehti hai", "jhunjhuni khatam nahi hoti", "har waqt jhunjhuni hoti hai"]
     },
     {
       "id": "tingling_ur", "questionId": "tingling", "value": "persistent", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["جھنجھناہٹ ختم نہیں ہوتی", "مسلسل جھنجھناہٹ", "ہر وقت جھنجھناہٹ", "جھنجھنی نہیں جاتی"]
+      "phrases": ["جھنجھناہٹ ختم نہیں ہوتی", "مسلسل جھنجھناہٹ", "ہر وقت جھنجھناہٹ", "جھنجھنی نہیں جاتی", "مسلسل جھنجھناہٹ ہوتی ہے", "ہر وقت جھنجھناہٹ محسوس ہوتی ہے"]
     },
     {
       "id": "temperature_en", "questionId": "temperature", "value": "cold", "lang": "en",
@@ -82,11 +82,11 @@
     },
     {
       "id": "temperature_roman", "questionId": "temperature", "value": "cold", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["bazu thanda", "haath thanda", "bazu thanda pad gaya", "haath thanda pad gaya", "bazu thanda ho gaya", "haath thanda ho gaya", "bazu thanda ho raha", "haath thanda ho raha"]
+      "phrases": ["bazu thanda", "haath thanda", "bazu thanda pad gaya", "haath thanda pad gaya", "bazu thanda ho gaya", "haath thanda ho gaya", "bazu thanda ho raha", "haath thanda ho raha", "mera bazu thanda ho gaya hai", "mera haath thanda ho gaya hai", "mera bazu thanda par raha hai", "mera haath thanda par raha hai"]
     },
     {
       "id": "temperature_ur", "questionId": "temperature", "value": "cold", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["بازو ٹھنڈا", "ہاتھ ٹھنڈا", "بازو ٹھنڈا پڑ گیا", "ہاتھ ٹھنڈا پڑ گیا", "بازو ٹھنڈا ہو گیا", "ہاتھ ٹھنڈا ہو گیا", "بازو ٹھنڈا ہو رہا", "ہاتھ ٹھنڈا ہو رہا"]
+      "phrases": ["بازو ٹھنڈا", "ہاتھ ٹھنڈا", "بازو ٹھنڈا پڑ گیا", "ہاتھ ٹھنڈا پڑ گیا", "بازو ٹھنڈا ہو گیا", "ہاتھ ٹھنڈا ہو گیا", "بازو ٹھنڈا ہو رہا", "ہاتھ ٹھنڈا ہو رہا", "میرا بازو ٹھنڈا ہو گیا ہے", "میرا ہاتھ ٹھنڈا ہو گیا ہے", "میرا بازو ٹھنڈا پڑ رہا ہے", "میرا ہاتھ ٹھنڈا پڑ رہا ہے"]
     },
     {
       "id": "swelling_en", "questionId": "swelling", "value": "severe", "lang": "en",
@@ -94,11 +94,143 @@
     },
     {
       "id": "swelling_roman", "questionId": "swelling", "value": "severe", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["bohat soojan", "bahut sujan", "bohat zyada soojan", "bohat soja hua", "bahut soojan"]
+      "phrases": ["bohat soojan", "bahut sujan", "bohat zyada soojan", "bohat soja hua", "bahut soojan", "bohat sooj gaya hai", "bohat zyada soojan hai"]
     },
     {
       "id": "swelling_ur", "questionId": "swelling", "value": "severe", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
-      "phrases": ["بہت سوجن", "شدید سوجن", "بہت زیادہ سوجن", "بہت سوجا ہوا"]
+      "phrases": ["بہت سوجن", "شدید سوجن", "بہت زیادہ سوجن", "بہت سوجا ہوا", "بہت زیادہ سوجن ہے", "بہت سوج گیا ہے"]
+    },
+    {
+      "id": "knee_weight_bearing_en", "region": "knee", "questionId": "weight_bearing", "value": true, "lang": "en", "review": "machine-written, awaiting clinician review",
+      "phrases": ["cant walk", "cant even walk", "cannot walk", "cannot even walk", "unable to walk", "cant put weight on my knee", "cant put weight on the knee", "cant put weight on this knee", "cant put weight on my left knee", "cant put weight on my right knee", "cant put weight on the left knee", "cant put weight on the right knee", "cant put weight on this left knee", "cant put weight on this right knee", "cant even put weight on my knee", "cant even put weight on the knee", "cant even put weight on this knee", "cant even put weight on my left knee", "cant even put weight on my right knee", "cant even put weight on the left knee", "cant even put weight on the right knee", "cant even put weight on this left knee", "cant even put weight on this right knee", "cant put weight on my leg", "cant put weight on the leg", "cant put weight on this leg", "cant put weight on my left leg", "cant put weight on my right leg", "cant put weight on the left leg", "cant put weight on the right leg", "cant put weight on this left leg", "cant put weight on this right leg", "cant even put weight on my leg", "cant even put weight on the leg", "cant even put weight on this leg", "cant even put weight on my left leg", "cant even put weight on my right leg", "cant even put weight on the left leg", "cant even put weight on the right leg", "cant even put weight on this left leg", "cant even put weight on this right leg", "cant put any weight on it", "cant even put any weight on it", "cant bear weight", "cant even bear weight", "cannot bear weight", "cannot even bear weight", "cant stand on my leg", "cant stand on the leg", "cant stand on this leg", "cant stand on my left leg", "cant stand on my right leg", "cant stand on the left leg", "cant stand on the right leg", "cant stand on this left leg", "cant stand on this right leg", "cant even stand on my leg", "cant even stand on the leg", "cant even stand on this leg", "cant even stand on my left leg", "cant even stand on my right leg", "cant even stand on the left leg", "cant even stand on the right leg", "cant even stand on this left leg", "cant even stand on this right leg", "cant take 4 steps", "cant even take 4 steps", "cant take four steps", "cant even take four steps", "unable to stand on it", "not able to walk", "walking is impossible", "cant stand up on it", "cant even stand up on it", "cant put any weight on this knee", "cant put any weight on my knee", "cant put any weight on the knee", "cant put any weight on this left knee", "cant put any weight on this right knee", "cant put any weight on my left knee", "cant put any weight on my right knee", "cant put any weight on the left knee", "cant put any weight on the right knee", "cant even put any weight on this knee", "cant even put any weight on my knee", "cant even put any weight on the knee", "cant even put any weight on this left knee", "cant even put any weight on this right knee", "cant even put any weight on my left knee", "cant even put any weight on my right knee", "cant even put any weight on the left knee", "cant even put any weight on the right knee", "cannot put any weight on my knee", "cannot put any weight on the knee", "cannot put any weight on this knee", "cannot put any weight on my left knee", "cannot put any weight on my right knee", "cannot put any weight on the left knee", "cannot put any weight on the right knee", "cannot put any weight on this left knee", "cannot put any weight on this right knee", "cannot even put any weight on my knee", "cannot even put any weight on the knee", "cannot even put any weight on this knee", "cannot even put any weight on my left knee", "cannot even put any weight on my right knee", "cannot even put any weight on the left knee", "cannot even put any weight on the right knee", "cannot even put any weight on this left knee", "cannot even put any weight on this right knee", "cant stand on it", "cant even stand on it", "cant step on it", "cant even step on it", "cant put my foot down", "cant put the foot down", "cant put this foot down", "cant put my left foot down", "cant put my right foot down", "cant put the left foot down", "cant put the right foot down", "cant put this left foot down", "cant put this right foot down", "cant even put my foot down", "cant even put the foot down", "cant even put this foot down", "cant even put my left foot down", "cant even put my right foot down", "cant even put the left foot down", "cant even put the right foot down", "cant even put this left foot down", "cant even put this right foot down"]
+    },
+    {
+      "id": "knee_weight_bearing_roman", "region": "knee", "questionId": "weight_bearing", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["chal nahi sakta", "chal nahi sakti", "chal nahi pa raha", "chal nahi pa rahi", "taang par wazan nahi", "ghutne par wazan nahi", "taang par khara nahi ho sakta", "chaar qadam nahi chal sakta", "mujh se chala nahi jata"]
+    },
+    {
+      "id": "knee_weight_bearing_ur", "region": "knee", "questionId": "weight_bearing", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["چل نہیں سکتا", "چل نہیں سکتی", "چل نہیں پا رہا", "چل نہیں پا رہی", "ٹانگ پر وزن نہیں", "گھٹنے پر وزن نہیں", "ٹانگ پر کھڑا نہیں ہو سکتا", "چار قدم نہیں چل سکتا"]
+    },
+    {
+      "id": "knee_bend_en", "region": "knee", "questionId": "bend", "value": true, "lang": "en", "review": "machine-written, awaiting clinician review",
+      "phrases": ["cant bend my knee", "cant bend the knee", "cant bend this knee", "cant bend my left knee", "cant bend my right knee", "cant bend the left knee", "cant bend the right knee", "cant bend this left knee", "cant bend this right knee", "cant even bend my knee", "cant even bend the knee", "cant even bend this knee", "cant even bend my left knee", "cant even bend my right knee", "cant even bend the left knee", "cant even bend the right knee", "cant even bend this left knee", "cant even bend this right knee", "cannot bend my knee", "cannot bend the knee", "cannot bend this knee", "cannot bend my left knee", "cannot bend my right knee", "cannot bend the left knee", "cannot bend the right knee", "cannot bend this left knee", "cannot bend this right knee", "cannot even bend my knee", "cannot even bend the knee", "cannot even bend this knee", "cannot even bend my left knee", "cannot even bend my right knee", "cannot even bend the left knee", "cannot even bend the right knee", "cannot even bend this left knee", "cannot even bend this right knee", "unable to bend my knee", "unable to bend the knee", "unable to bend this knee", "unable to bend my left knee", "unable to bend my right knee", "unable to bend the left knee", "unable to bend the right knee", "unable to bend this left knee", "unable to bend this right knee", "knee wont bend", "knee just wont bend", "knee will not bend", "knee just will not bend", "knee does not bend", "cant bend it past halfway", "cant even bend it past halfway", "knee wont fold", "knee just wont fold", "knee will not fold", "knee just will not fold", "cant fold my knee", "cant fold the knee", "cant fold this knee", "cant fold my left knee", "cant fold my right knee", "cant fold the left knee", "cant fold the right knee", "cant fold this left knee", "cant fold this right knee", "cant even fold my knee", "cant even fold the knee", "cant even fold this knee", "cant even fold my left knee", "cant even fold my right knee", "cant even fold the left knee", "cant even fold the right knee", "cant even fold this left knee", "cant even fold this right knee", "cant bend my leg", "cant bend the leg", "cant bend this leg", "cant bend my left leg", "cant bend my right leg", "cant bend the left leg", "cant bend the right leg", "cant bend this left leg", "cant bend this right leg", "cant even bend my leg", "cant even bend the leg", "cant even bend this leg", "cant even bend my left leg", "cant even bend my right leg", "cant even bend the left leg", "cant even bend the right leg", "cant even bend this left leg", "cant even bend this right leg", "too stiff to bend"]
+    },
+    {
+      "id": "knee_bend_roman", "region": "knee", "questionId": "bend", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["ghutna nahi mur raha", "ghutna mur nahi sakta", "ghutna nahi mor sakta", "ghutna nahi mor sakti", "ghutna band nahi hota", "ghutna morh nahi sakta"]
+    },
+    {
+      "id": "knee_bend_ur", "region": "knee", "questionId": "bend", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["گھٹنا نہیں مڑ رہا", "گھٹنا نہیں مڑتا", "گھٹنا نہیں موڑ سکتا", "گھٹنا نہیں موڑ سکتی", "گھٹنا موڑا نہیں جاتا"]
+    },
+    {
+      "id": "knee_mechanical_en", "region": "knee", "questionId": "mechanical", "value": "locks", "lang": "en", "review": "machine-written, awaiting clinician review",
+      "phrases": ["knee locks", "knee is locked", "knee has gone locked", "knee has become locked", "knee has turned locked", "knee went locked", "knee feels locked", "knee is really locked", "knee is very locked", "knee gets locked", "knee got locked", "knee is stuck", "knee has gone stuck", "knee has become stuck", "knee has turned stuck", "knee went stuck", "knee feels stuck", "knee is really stuck", "knee is very stuck", "knee gets stuck", "cant straighten my knee", "cant straighten the knee", "cant straighten this knee", "cant straighten my left knee", "cant straighten my right knee", "cant straighten the left knee", "cant straighten the right knee", "cant straighten this left knee", "cant straighten this right knee", "cant even straighten my knee", "cant even straighten the knee", "cant even straighten this knee", "cant even straighten my left knee", "cant even straighten my right knee", "cant even straighten the left knee", "cant even straighten the right knee", "cant even straighten this left knee", "cant even straighten this right knee", "cannot straighten my knee", "cannot straighten the knee", "cannot straighten this knee", "cannot straighten my left knee", "cannot straighten my right knee", "cannot straighten the left knee", "cannot straighten the right knee", "cannot straighten this left knee", "cannot straighten this right knee", "cannot even straighten my knee", "cannot even straighten the knee", "cannot even straighten this knee", "cannot even straighten my left knee", "cannot even straighten my right knee", "cannot even straighten the left knee", "cannot even straighten the right knee", "cannot even straighten this left knee", "cannot even straighten this right knee", "knee wont straighten", "knee just wont straighten", "knee keeps locking", "knee is jammed", "knee has gone jammed", "knee has become jammed", "knee has turned jammed", "knee went jammed", "knee feels jammed", "knee is really jammed", "knee is very jammed", "cant get it straight", "cant even get it straight", "cant straighten my leg", "cant straighten the leg", "cant straighten this leg", "cant straighten my left leg", "cant straighten my right leg", "cant straighten the left leg", "cant straighten the right leg", "cant straighten this left leg", "cant straighten this right leg", "cant even straighten my leg", "cant even straighten the leg", "cant even straighten this leg", "cant even straighten my left leg", "cant even straighten my right leg", "cant even straighten the left leg", "cant even straighten the right leg", "cant even straighten this left leg", "cant even straighten this right leg", "cant straighten it", "cant even straighten it"]
+    },
+    {
+      "id": "knee_mechanical_roman", "region": "knee", "questionId": "mechanical", "value": "locks", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["ghutna lock ho gaya", "ghutna lock ho jata", "ghutna atak gaya", "ghutna atak jata", "ghutna jam ho gaya", "ghutna seedha nahi hota", "ghutna seedha nahi ho raha"]
+    },
+    {
+      "id": "knee_mechanical_ur", "region": "knee", "questionId": "mechanical", "value": "locks", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["گھٹنا لاک ہو گیا", "گھٹنا لاک ہو جاتا", "گھٹنا اٹک گیا", "گھٹنا اٹک جاتا", "گھٹنا جام ہو گیا", "گھٹنا سیدھا نہیں ہوتا", "گھٹنا سیدھا نہیں ہو رہا"]
+    },
+    {
+      "id": "knee_shape_en", "region": "knee", "questionId": "shape", "value": true, "lang": "en", "review": "machine-written, awaiting clinician review",
+      "phrases": ["knee changed shape", "knee has changed shape", "knee looks deformed", "deformed knee", "knee is out of place", "knee has gone out of place", "knee has become out of place", "knee has turned out of place", "knee went out of place", "knee feels out of place", "knee is really out of place", "knee is very out of place", "knee looks out of place", "kneecap out of place", "kneecap has moved", "dislocated knee", "knee is dislocated", "knee has gone dislocated", "knee has become dislocated", "knee has turned dislocated", "knee went dislocated", "knee feels dislocated", "knee is really dislocated", "knee is very dislocated", "dislocated kneecap", "bone sticking out", "knee looks a weird shape", "knee looks a strange shape", "kneecap looks out of place", "knee popped out", "kneecap popped out", "kneecap slipped out"]
+    },
+    {
+      "id": "knee_shape_roman", "region": "knee", "questionId": "shape", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["ghutne ki shakal badal gayi", "ghutna tedha ho gaya", "ghutna apni jagah se hil gaya", "ghutna utar gaya", "ghutna nikal gaya", "chapni apni jagah se hil gayi", "haddi bahar nikli"]
+    },
+    {
+      "id": "knee_shape_ur", "region": "knee", "questionId": "shape", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["گھٹنے کی شکل بدل گئی", "گھٹنا ٹیڑھا", "گھٹنا اپنی جگہ سے ہٹ گیا", "گھٹنا اتر گیا", "گھٹنا نکل گیا", "چپنی اپنی جگہ سے ہٹ گئی", "ہڈی باہر نکلی"]
+    },
+    {
+      "id": "knee_ottawa_age_en", "region": "knee", "questionId": "ottawa_age", "value": true, "lang": "en", "review": "machine-written, awaiting clinician review",
+      "phrases": ["i am over 55", "im over 55", "i am older than 55", "im older than 55", "i am above 55"]
+    },
+    {
+      "id": "knee_ottawa_age_roman", "region": "knee", "questionId": "ottawa_age", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["meri umar 55 se zyada", "meri umar 55 saal se zyada", "main 55 se bara hoon"]
+    },
+    {
+      "id": "knee_ottawa_age_ur", "region": "knee", "questionId": "ottawa_age", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["میری عمر 55 سے زیادہ", "میری عمر 55 سال سے زیادہ"]
+    },
+    {
+      "id": "knee_fibula_tender_en", "region": "knee", "questionId": "fibula_tender", "value": true, "lang": "en", "review": "machine-written, awaiting clinician review",
+      "phrases": ["bone below my knee is very sore", "bone below the knee is very sore", "bone below this knee is very sore", "bone below my left knee is very sore", "bone below my right knee is very sore", "bone below the left knee is very sore", "bone below the right knee is very sore", "bone below this left knee is very sore", "bone below this right knee is very sore", "bump below my knee is sore", "bump below the knee is sore", "bump below this knee is sore", "bump below my left knee is sore", "bump below my right knee is sore", "bump below the left knee is sore", "bump below the right knee is sore", "bump below this left knee is sore", "bump below this right knee is sore", "bony bump below the knee hurts", "bony bump below my knee hurts", "bony bump below this knee hurts", "bony bump below the left knee hurts", "bony bump below the right knee hurts", "bony bump below my left knee hurts", "bony bump below my right knee hurts", "bony bump below this left knee hurts", "bony bump below this right knee hurts", "hurts to press below my knee on the outside", "hurts to press below the knee on the outside", "hurts to press below this knee on the outside", "hurts to press below my knee on my outside", "hurts to press below my knee on this outside", "hurts to press below my left knee on the outside", "hurts to press below my right knee on the outside", "hurts to press below the left knee on the outside", "hurts to press below the right knee on the outside", "hurts to press below this left knee on the outside", "hurts to press below this right knee on the outside", "hurts to press below my left knee on my outside", "hurts to press below my right knee on my outside", "hurts to press below my left knee on this outside", "hurts to press below my right knee on this outside"]
+    },
+    {
+      "id": "knee_fibula_tender_roman", "region": "knee", "questionId": "fibula_tender", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["ghutne ke neeche haddi dabane se dard", "ghutne ke neeche bahar wali haddi mein dard"]
+    },
+    {
+      "id": "knee_fibula_tender_ur", "region": "knee", "questionId": "fibula_tender", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["گھٹنے کے نیچے ہڈی دبانے سے درد", "گھٹنے کے نیچے باہر والی ہڈی میں درد"]
+    },
+    {
+      "id": "knee_patella_tender_en", "region": "knee", "questionId": "patella_tender", "value": true, "lang": "en", "review": "machine-written, awaiting clinician review",
+      "phrases": ["kneecap is very sore", "kneecap has gone very sore", "kneecap has become very sore", "kneecap has turned very sore", "kneecap went very sore", "kneecap feels very sore", "kneecap is really very sore", "kneecap is very very sore", "kneecap hurts when i press", "pain when i press my kneecap", "pain when i press the kneecap", "pain when i press this kneecap", "pain when i press my left kneecap", "pain when i press my right kneecap", "pain when i press the left kneecap", "pain when i press the right kneecap", "pain when i press this left kneecap", "pain when i press this right kneecap", "kneecap is tender", "kneecap has gone tender", "kneecap has become tender", "kneecap has turned tender", "kneecap went tender", "kneecap feels tender", "kneecap is really tender", "kneecap is very tender", "sore kneecap"]
+    },
+    {
+      "id": "knee_patella_tender_roman", "region": "knee", "questionId": "patella_tender", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["chapni dabane se dard", "chapni mein bohat dard", "ghutne ki chapni mein dard"]
+    },
+    {
+      "id": "knee_patella_tender_ur", "region": "knee", "questionId": "patella_tender", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["چپنی دبانے سے درد", "چپنی میں بہت درد", "گھٹنے کی چپنی میں درد"]
+    },
+    {
+      "id": "knee_numb_injury_en", "region": "knee", "questionId": "numb_injury", "value": true, "lang": "en", "review": "machine-written, awaiting clinician review",
+      "phrases": ["leg is numb", "leg has gone numb", "leg has become numb", "leg has turned numb", "leg went numb", "leg feels numb", "leg is really numb", "leg is very numb", "foot is numb", "foot has gone numb", "foot has become numb", "foot has turned numb", "foot went numb", "foot feels numb", "foot is really numb", "foot is very numb", "toes are numb", "toes have gone numb", "toes have become numb", "toes have turned numb", "toes went numb", "toes feel numb", "toes are really numb", "toes are very numb", "numb leg", "numb foot", "cant feel my leg", "cant feel the leg", "cant feel this leg", "cant feel my left leg", "cant feel my right leg", "cant feel the left leg", "cant feel the right leg", "cant feel this left leg", "cant feel this right leg", "cant even feel my leg", "cant even feel the leg", "cant even feel this leg", "cant even feel my left leg", "cant even feel my right leg", "cant even feel the left leg", "cant even feel the right leg", "cant even feel this left leg", "cant even feel this right leg", "cant feel my foot", "cant feel the foot", "cant feel this foot", "cant feel my left foot", "cant feel my right foot", "cant feel the left foot", "cant feel the right foot", "cant feel this left foot", "cant feel this right foot", "cant even feel my foot", "cant even feel the foot", "cant even feel this foot", "cant even feel my left foot", "cant even feel my right foot", "cant even feel the left foot", "cant even feel the right foot", "cant even feel this left foot", "cant even feel this right foot", "cant feel my toes", "cant feel the toes", "cant feel this toes", "cant feel my left toes", "cant feel my right toes", "cant feel the left toes", "cant feel the right toes", "cant feel this left toes", "cant feel this right toes", "cant even feel my toes", "cant even feel the toes", "cant even feel this toes", "cant even feel my left toes", "cant even feel my right toes", "cant even feel the left toes", "cant even feel the right toes", "cant even feel this left toes", "cant even feel this right toes", "pins and needles in my leg", "pins and needles in the leg", "pins and needles in this leg", "pins and needles in my left leg", "pins and needles in my right leg", "pins and needles in the left leg", "pins and needles in the right leg", "pins and needles in this left leg", "pins and needles in this right leg", "pins and needles in my foot", "pins and needles in the foot", "pins and needles in this foot", "pins and needles in my left foot", "pins and needles in my right foot", "pins and needles in the left foot", "pins and needles in the right foot", "pins and needles in this left foot", "pins and needles in this right foot", "tingling in my leg", "tingling in the leg", "tingling in this leg", "tingling in my left leg", "tingling in my right leg", "tingling in the left leg", "tingling in the right leg", "tingling in this left leg", "tingling in this right leg", "tingling in my foot", "tingling in the foot", "tingling in this foot", "tingling in my left foot", "tingling in my right foot", "tingling in the left foot", "tingling in the right foot", "tingling in this left foot", "tingling in this right foot", "numbness below the knee", "numbness below my knee", "numbness below this knee", "numbness below the left knee", "numbness below the right knee", "numbness below my left knee", "numbness below my right knee", "numbness below this left knee", "numbness below this right knee", "toes feel tingly", "foot feels tingly", "leg feels tingly", "numbness in my leg", "numbness in the leg", "numbness in this leg", "numbness in my left leg", "numbness in my right leg", "numbness in the left leg", "numbness in the right leg", "numbness in this left leg", "numbness in this right leg", "numbness in my foot", "numbness in the foot", "numbness in this foot", "numbness in my left foot", "numbness in my right foot", "numbness in the left foot", "numbness in the right foot", "numbness in this left foot", "numbness in this right foot", "no feeling in my leg", "no feeling in the leg", "no feeling in this leg", "no feeling in my left leg", "no feeling in my right leg", "no feeling in the left leg", "no feeling in the right leg", "no feeling in this left leg", "no feeling in this right leg", "no feeling in my foot", "no feeling in the foot", "no feeling in this foot", "no feeling in my left foot", "no feeling in my right foot", "no feeling in the left foot", "no feeling in the right foot", "no feeling in this left foot", "no feeling in this right foot"]
+    },
+    {
+      "id": "knee_numb_injury_roman", "region": "knee", "questionId": "numb_injury", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["taang sunn", "taang sun ho gayi", "paon sunn", "pair sunn", "paon sun ho gaya", "taang mein jhunjhuni", "paon mein jhunjhuni", "taang mehsoos nahi", "paon mehsoos nahi"]
+    },
+    {
+      "id": "knee_numb_injury_ur", "region": "knee", "questionId": "numb_injury", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["ٹانگ سن", "پاؤں سن", "ٹانگ میں جھنجھناہٹ", "پاؤں میں جھنجھناہٹ", "ٹانگ محسوس نہیں", "پاؤں محسوس نہیں"]
+    },
+    {
+      "id": "knee_colour_injury_en", "region": "knee", "questionId": "colour_injury", "value": true, "lang": "en", "review": "machine-written, awaiting clinician review",
+      "phrases": ["leg is blue", "leg has gone blue", "leg has become blue", "leg has turned blue", "leg went blue", "leg feels blue", "leg is really blue", "leg is very blue", "foot is blue", "foot has gone blue", "foot has become blue", "foot has turned blue", "foot went blue", "foot feels blue", "foot is really blue", "foot is very blue", "leg turned blue", "foot turned blue", "toes are blue", "toes have gone blue", "toes have become blue", "toes have turned blue", "toes went blue", "toes feel blue", "toes are really blue", "toes are very blue", "leg is grey", "leg has gone grey", "leg has become grey", "leg has turned grey", "leg went grey", "leg feels grey", "leg is really grey", "leg is very grey", "foot is grey", "foot has gone grey", "foot has become grey", "foot has turned grey", "foot went grey", "foot feels grey", "foot is really grey", "foot is very grey", "leg is cold", "leg has gone cold", "leg has become cold", "leg has turned cold", "leg went cold", "leg feels cold", "leg is really cold", "leg is very cold", "foot is cold", "foot has gone cold", "foot has become cold", "foot has turned cold", "foot went cold", "foot feels cold", "foot is really cold", "foot is very cold", "cold foot", "cold leg", "toes are cold", "toes have gone cold", "toes have become cold", "toes have turned cold", "toes went cold", "toes feel cold", "toes are really cold", "toes are very cold", "toes turned blue"]
+    },
+    {
+      "id": "knee_colour_injury_roman", "region": "knee", "questionId": "colour_injury", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["taang neeli", "paon neela", "pair neela", "taang thandi", "paon thanda", "pair thanda"]
+    },
+    {
+      "id": "knee_colour_injury_ur", "region": "knee", "questionId": "colour_injury", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["ٹانگ نیلی", "پاؤں نیلا", "ٹانگ ٹھنڈی", "پاؤں ٹھنڈا"]
+    },
+    {
+      "id": "knee_swelling_en", "region": "knee", "questionId": "swelling", "value": "severe", "lang": "en", "review": "machine-written, awaiting clinician review",
+      "phrases": ["knee is badly swollen", "knee has gone badly swollen", "knee has become badly swollen", "knee has turned badly swollen", "knee went badly swollen", "knee feels badly swollen", "knee is really badly swollen", "knee is very badly swollen", "badly swollen", "very swollen", "severely swollen", "huge swelling", "swollen a lot", "big swelling", "knee swelled up a lot", "knee is really swollen", "knee has gone really swollen", "knee has become really swollen", "knee has turned really swollen", "knee went really swollen", "knee feels really swollen", "knee is really really swollen", "knee is very really swollen", "knee is swollen like a balloon", "knee has gone swollen like a balloon", "knee has become swollen like a balloon", "knee has turned swollen like a balloon", "knee went swollen like a balloon", "knee feels swollen like a balloon", "knee is really swollen like a balloon", "knee is very swollen like a balloon", "knee is hugely swollen", "knee has gone hugely swollen", "knee has become hugely swollen", "knee has turned hugely swollen", "knee went hugely swollen", "knee feels hugely swollen", "knee is really hugely swollen", "knee is very hugely swollen", "swelled up badly"]
+    },
+    {
+      "id": "knee_swelling_roman", "region": "knee", "questionId": "swelling", "value": "severe", "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["bohat soojan", "bahut sujan", "bahut soojan", "bohat zyada soojan", "ghutna bohat sooj gaya"]
+    },
+    {
+      "id": "knee_swelling_ur", "region": "knee", "questionId": "swelling", "value": "severe", "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["بہت سوجن", "شدید سوجن", "بہت زیادہ سوجن", "گھٹنا بہت سوج گیا"]
+    },
+    {
+      "id": "knee_calf_en", "region": "knee", "questionId": "calf", "value": true, "lang": "en", "review": "machine-written, awaiting clinician review",
+      "phrases": ["calf is swollen", "calf has gone swollen", "calf has become swollen", "calf has turned swollen", "calf went swollen", "calf feels swollen", "calf is really swollen", "calf is very swollen", "swollen calf", "calf is red", "calf has gone red", "calf has become red", "calf has turned red", "calf went red", "calf feels red", "calf is really red", "calf is very red", "red calf", "calf is throbbing", "calf has gone throbbing", "calf has become throbbing", "calf has turned throbbing", "calf went throbbing", "calf feels throbbing", "calf is really throbbing", "calf is very throbbing", "throbbing calf", "lower leg is swollen", "lower leg has gone swollen", "lower leg has become swollen", "lower leg has turned swollen", "lower leg went swollen", "lower leg feels swollen", "lower leg is really swollen", "lower leg is very swollen", "lower leg is red", "lower leg has gone red", "lower leg has become red", "lower leg has turned red", "lower leg went red", "lower leg feels red", "lower leg is really red", "lower leg is very red", "calf is hot and swollen", "calf has gone hot and swollen", "calf has become hot and swollen", "calf has turned hot and swollen", "calf went hot and swollen", "calf feels hot and swollen", "calf is really hot and swollen", "calf is very hot and swollen", "calf has gone dark", "swelling in my calf", "swelling in the calf", "swelling in this calf", "swelling in my left calf", "swelling in my right calf", "swelling in the left calf", "swelling in the right calf", "swelling in this left calf", "swelling in this right calf", "calf is swelling", "calf has gone swelling", "calf has become swelling", "calf has turned swelling", "calf went swelling", "calf feels swelling", "calf is really swelling", "calf is very swelling", "calf is bigger than the other", "calf has gone bigger than the other", "calf has become bigger than the other", "calf has turned bigger than the other", "calf went bigger than the other", "calf feels bigger than the other", "calf is really bigger than the other", "calf is very bigger than the other", "calf is bigger than my other", "calf is bigger than this other", "calf has gone bigger than my other", "calf has gone bigger than this other", "calf has become bigger than my other", "calf has become bigger than this other", "calf has turned bigger than my other", "calf has turned bigger than this other", "calf went bigger than my other", "calf went bigger than this other", "calf feels bigger than my other", "calf feels bigger than this other", "calf is really bigger than my other", "calf is really bigger than this other", "calf is very bigger than my other", "calf is very bigger than this other"]
+    },
+    {
+      "id": "knee_calf_roman", "region": "knee", "questionId": "calf", "value": true, "lang": "roman", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["pindli sooj gayi", "pindli mein soojan", "pindli laal", "pindli mein dhadakta dard", "pindli neeli", "pindli soja hua", "pindli soji hui"]
+    },
+    {
+      "id": "knee_calf_ur", "region": "knee", "questionId": "calf", "value": true, "lang": "ur", "review": "machine-written, not reviewed by a native speaker",
+      "phrases": ["پنڈلی سوج گئی", "پنڈلی میں سوجن", "پنڈلی لال", "پنڈلی میں دھڑکتا درد", "پنڈلی نیلی"]
     }
   ]
 }

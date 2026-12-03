@@ -13,8 +13,8 @@
    "id": "shin_front",
    "labels": {
     "en": "Front of the shin",
-    "ur": "ٹانگ کی اگلی ہڈی",
-    "roman": "Tang ki agli haddi"
+    "ur": "ٹانگ کے نچلے حصے کا سامنے والا حصہ",
+    "roman": "Taang ke nichle hisse ka samne wala hissa"
    },
    "review": "draft, awaiting clinician review",
    "urduNeedsNativeReview": true
@@ -133,8 +133,8 @@
    "id": "toes_underside",
    "labels": {
     "en": "Underside of the toes",
-    "ur": "انگلیوں کا نچلا حصہ",
-    "roman": "Ungliyon ka nichla hissa"
+    "ur": "پاؤں کی انگلیوں کا نچلا حصہ",
+    "roman": "Paaon ki ungliyon ka nichla hissa"
    },
    "review": "draft, awaiting clinician review",
    "urduNeedsNativeReview": true
@@ -157,6 +157,8 @@
      "tibialis_anterior_muscle_right"
     ],
     "ankle_front": [
+     "anterior_talofibular_ligamentf",
+     "anterior_tibiofibular_ligament_right",
      "fibularis_tertius_right",
      "talus_right",
      "tibialis_anterior_muscle_right"
@@ -331,6 +333,10 @@
     ],
     "toes_underside": [
      "articular_capsule_of_interphalangeal_joint_of_great_toe_right",
+     "articular_capsules_of_distal_interphalangeal_joints_of_foot",
+     "articular_capsules_of_distal_interphalangeal_joints_of_foot_right",
+     "articular_capsules_of_proximal_interphalangeal_joints_of_foot_right",
+     "collateral_interphalangeal_ligaments_of_foot_right",
      "deep_transverse_metatarsal_ligament_right",
      "distal_phalanx_of_1st_finger_of_foot_right",
      "distal_phalanx_of_2d_finger_of_foot_right",
@@ -370,6 +376,8 @@
      "tibialis_anterior_muscle_left"
     ],
     "ankle_front": [
+     "anterior_talofibular_ligamentf",
+     "anterior_tibiofibular_ligament_left",
      "fibularis_tertius_left",
      "talus_left",
      "tibialis_anterior_muscle_left"
@@ -541,6 +549,8 @@
     ],
     "toes_underside": [
      "articular_capsule_of_interphalangeal_joint_of_great_toe_left",
+     "articular_capsules_of_distal_interphalangeal_joints_of_foot",
+     "collateral_interphalangeal_ligaments_of_foot_left",
      "deep_transverse_metatarsal_ligament_left",
      "distal_phalanx_of_1st_finger_of_foot_left",
      "distal_phalanx_of_2d_finger_of_foot_left",
@@ -861,16 +871,18 @@
    "side": null,
    "kind": "muscle",
    "subRegions": [
-    "outer_ankle"
+    "outer_ankle",
+    "ankle_front"
    ],
    "rules": [
-    "lateral-ligaments"
+    "lateral-ligaments",
+    "front-ankle-ligaments"
    ],
    "meshNames": [
     "Anterior_talofibular_ligamentf001_Plane354",
     "Anterior_talofibular_ligamentf_Plane354"
    ],
-   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule lateral-ligaments, front-ankle-ligaments: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "anterior_tibiofibular_ligament_left": {
@@ -879,16 +891,18 @@
    "side": "left",
    "kind": "muscle",
    "subRegions": [
-    "outer_ankle"
+    "outer_ankle",
+    "ankle_front"
    ],
    "rules": [
-    "lateral-ligaments"
+    "lateral-ligaments",
+    "front-ankle-ligaments"
    ],
    "meshNames": [
     "Anterior_tibiofibular_ligamentl001_Plane352",
     "Anterior_tibiofibular_ligamentl_Plane353"
    ],
-   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule lateral-ligaments, front-ankle-ligaments: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "anterior_tibiofibular_ligament_right": {
@@ -897,16 +911,18 @@
    "side": "right",
    "kind": "muscle",
    "subRegions": [
-    "outer_ankle"
+    "outer_ankle",
+    "ankle_front"
    ],
    "rules": [
-    "lateral-ligaments"
+    "lateral-ligaments",
+    "front-ankle-ligaments"
    ],
    "meshNames": [
     "Anterior_tibiofibular_ligamentr001_Plane353",
     "Anterior_tibiofibular_ligamentr_Plane352"
    ],
-   "source": "name rule lateral-ligaments: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule lateral-ligaments, front-ankle-ligaments: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "articular_capsule_of_interphalangeal_joint_of_great_toe_left": {
@@ -949,15 +965,17 @@
    "side": null,
    "kind": "muscle",
    "subRegions": [
+    "toes_underside",
     "sole_of_foot"
    ],
    "rules": [
+    "toe-joints",
     "foot-muscles"
    ],
    "meshNames": [
     "Articular_capsules_of_distal_interphalangeal_joints_of_foot_Cube099"
    ],
-   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule toe-joints, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "articular_capsules_of_distal_interphalangeal_joints_of_foot_right": {
@@ -966,15 +984,17 @@
    "side": "right",
    "kind": "muscle",
    "subRegions": [
+    "toes_underside",
     "sole_of_foot"
    ],
    "rules": [
+    "toe-joints",
     "foot-muscles"
    ],
    "meshNames": [
     "Articular_capsules_of_distal_interphalangeal_joints_of_footr_Cube099"
    ],
-   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule toe-joints, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "articular_capsules_of_proximal_interphalangeal_joints_of_foot_right": {
@@ -983,15 +1003,17 @@
    "side": "right",
    "kind": "muscle",
    "subRegions": [
+    "toes_underside",
     "sole_of_foot"
    ],
    "rules": [
+    "toe-joints",
     "foot-muscles"
    ],
    "meshNames": [
     "Articular_capsules_of_proximal_interphalangeal_joints_of_footr_Cube094"
    ],
-   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule toe-joints, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "calcaneal_tendon_left": {
@@ -1176,15 +1198,17 @@
    "side": "left",
    "kind": "muscle",
    "subRegions": [
+    "toes_underside",
     "sole_of_foot"
    ],
    "rules": [
+    "toe-joints",
     "foot-muscles"
    ],
    "meshNames": [
     "Collateral_interphalangeal_ligaments_of_footl_Cube090"
    ],
-   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule toe-joints, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "collateral_interphalangeal_ligaments_of_foot_right": {
@@ -1193,15 +1217,17 @@
    "side": "right",
    "kind": "muscle",
    "subRegions": [
+    "toes_underside",
     "sole_of_foot"
    ],
    "rules": [
+    "toe-joints",
     "foot-muscles"
    ],
    "meshNames": [
     "Collateral_interphalangeal_ligaments_of_footr_Cube090"
    ],
-   "source": "name rule foot-muscles: anatomical location from the structure name (textbook), not from geometry",
+   "source": "name rule toe-joints, foot-muscles: anatomical location from the structure name (textbook), not from geometry",
    "review": "draft, awaiting clinician review"
   },
   "cuboid_bone_left": {

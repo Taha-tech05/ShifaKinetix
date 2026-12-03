@@ -89,6 +89,41 @@ unrecorded can still be missing. Some items need people outside the team (0.7): 
 cut first. **The priorities are a proposal until all three agree them.** "Done" means merged into `develop`, reviewed by a
 different member who read the content, with the named checks run and their result written in the PR.
 
+### Zaid's tasks: status for the demo (2026-12-01, latest; replaces the closing note below)
+
+Draft, awaiting clinician review. Demo only, not for real patients.
+
+**Team decision, as reported by Zaid (not recorded by the others on GitHub):** work is marked Done now and **reviews are done later**. This is an exception to the "Done" rule above. **"Done" here does not mean reviewed**, tested on a phone, checked by a native speaker or checked by a clinician.
+
+| Task | Status | Delivered | Still to do (not claimed) |
+|---|---|---|---|
+| ZD-2 | Done | Chest and abdomen ask the chest-pressure question (#100) | Phone check |
+| ZD-2T | Done | Pain-trace wording approved in English; no depth question (no cited source) | Review; offline message moved to T17; native review under ZD-8 |
+| ZD-4 | Done (reduced scope) | Universal screening comparison for 13 regions (#129) | Part (b), moving banks to the shared block: **not built**, moved to later; needs Zaid AND Saud. Review |
+| ZD-5 | Done | Pain-zone ids, question 5 map changes (#131, #144) | **Phone check not recorded**; review; no source check of the placements |
+| ZD-6 | Done | Decisions on the 17 strings and the short banks; Saud agreed in a message | Review; `formats.md` line out of date |
+| ZD-7 | Done | Source check rerun; `additionalSources` on 13 questions (#144) | Review; shoulder "TO VERIFY" sources stay marked; severity and "4 steps" are on the doctor list |
+| ZD-R8 | Done | Doctor-list fields, access rules and wording (#129) | Review; Saud's agreement to the fields and rules not recorded; server and phone work are other tasks |
+| ZD-S7 | Done | Gap on the doctor list; decision made (#129) | Review. **The pain trace stays off**: its offline and phone conditions are not met |
+| ZD-MAP | Done | Phrase-to-question map with tests (#130); nothing reads it | Review; Saud's agreement not recorded; a loader needs its own review |
+| ZD-1 | Done (team decision; review to follow) | Zaid reports the reviews were given and approved by teammates outside GitHub | **No review is recorded on GitHub and no reviewer is named here.** Zaid's report only. The reviewers should add their review on the PRs later |
+| ZD-3 | Done (team decision; review to follow) | Zaid checked the draft lists of all 12 regions in English, Urdu and Roman Urdu; 62 approved English wordings added (20 knee, 42 others) | Saud's check; native review not recorded under this task; no measurement with sentences from someone else; shared chest and breathing phrases not changed. **Lists not loaded: typing stays off in these regions** |
+| ZD-8 | Done (team decision; review to follow) | Zaid, a native Urdu speaker, checked all 23 batches (764 rows) in `docs/review/zd8-native-review.md` from their own corrections files; 296 wording changes applied to the app text and data files | **11 rows held** (Zaid flagged the English: #177, #228, #421, #443, #452, #620, #627, #631, #640, #645, #659; no Urdu or Roman Urdu change made to them); 4 Roman Urdu changes not applied because they equal the English (#246, #284, #323, #399); the 33 added warning phrases (live list, PR #156; Saud's review of them is not recorded); the knee and ankle typing wordings Zaid approved on 2026-12-02 are in #160 (merged into Saud's ankle branch) and the lower back ones in #164, both waiting for Saud's ankle PR #157 and Saud's re-check; the safety questions have no Urdu or Roman Urdu text in the app: a machine-written draft of all 239 question wordings is in `docs/review/safety-questions-urdu-draft.md` (not checked by a native speaker, not used by the app; adding it to the question files needs Zaid, Taha and Saud to agree); the help lines and answer choices are not translated yet; no clinician review; not checked on a phone |
+| ZD-9 | Done (Zaid's decision; no doctor session held) | Doctor question list prepared (`docs/doctor-session.md`) | **No session with a doctor has happened and no doctor has reviewed anything.** Zaid marked it Done on 2026-12-02, saying the team gave them the authority to decide. No agreement from Taha or Saud is recorded. The questions in `docs/doctor-session.md` stay open for a doctor |
+
+### Zaid's closing decision, 2026-12-01
+
+Draft, awaiting clinician review. Demo only, not for real patients.
+
+Zaid decided that Taha's review is enough to close ZD-2T, ZD-4, ZD-5, ZD-6, ZD-7, ZD-R8, ZD-S7 and ZD-MAP (ZD-2 was already done). This is an exception to the "Done" rule above.
+- Taha's GitHub reviews of #129 to #131 say Claude did the checks on Taha's instruction and Taha counts them as their own. They say the downloaded sources, the structure-question claim, Urdu wording (#130), the maps on the 3D body and a phone were **not checked**.
+- **No review by Saud is recorded or claimed.** Saud's own group-message agreements are recorded in each task.
+- Closed does not mean all work was done: what was not done is written in each task. No clinician or native review is claimed.
+- ZD-1 was marked Done on Zaid's report that the reviews were given outside GitHub (see its row). Not recorded as a review by anyone.
+- ZD-8 was marked Done on Zaid's native-speaker check of all rows; 11 held rows are listed in its row.
+- ZD-9 was marked Done by Zaid's own decision; no doctor session was held (see its row).
+- Still open: none of Zaid's 13 tasks. Open items are listed in each row.
+
 ### 0.000 Update of 2026-12-01: SD-4 rules, TH-1 and the SD-3 phone side
 
 Draft, awaiting clinician review. Demo only, not for real patients.
@@ -100,7 +135,8 @@ starts at the later of the red flag and the assignment, and an earlier Acknowled
 unavailable doctor, show a red-flag case to every doctor at once; the urgent screen and Rescue 1122 never wait. Zaid's agreement
 was passed on in a message. **Saud's agreement is not recorded.**
 - Server work this needs: a thread that is `doctor_replied` does not escalate again today (`escalate` acts on `open` only).
-- Not decided: who sees a case after the reply; the names of the availability field and of the Acknowledge route.
+- Availability field: `available` (Saud's group message of 2026-12-01, passed on by Zaid; not recorded on GitHub). The phone must accept it before the server sends it.
+- Not decided: who sees a case after the reply; the name of the Acknowledge route.
 - **Logged mismatch:** unassigned cases stay visible to doctors as today, while the SD-4 line says hidden unless red flag.
 - Phone, waiting on Saud: the availability field (the phone accepts it before the server sends it), Acknowledge, and the new
   `doctorList.access` wording, which is wrong until SD-4 is built and tested.
@@ -114,6 +150,11 @@ was passed on in a message. **Saud's agreement is not recorded.**
   danger sign, a reply written while the case was safe is not shown. Doctors get a "Sent cases" screen with the report and one
   reply; its Urdu and Roman Urdu are machine-written. The server's `lastGateVerdict` is not shown.
   **Checked against #139's code and documentation by reading, not against a running server.** #139 is still a draft.
+
+**My Care earlier-reply warning (Zaid, 2026-12-01; found in the #142 review; not reviewed, not tried on a phone).** With #142 a
+replied case can be stopped again. My Care kept showing the earlier reply with no warning. It now shows "Please see a doctor now"
+and says the replies below were written before the new warning sign. The history stays. Urdu and Roman Urdu are machine-written.
+Zaid approved the English wording (2026-12-01). This is only the warning: the phone's doctor list, `available` and Acknowledge are still not built.
 
 **Merges (2026-12-01, on Taha's instruction):** #129 to #133, #135 to #138 and #140 are merged into `develop`. **No GitHub
 review by another member is recorded for #130 or #131; #132 has Zaid's comment (below); the others were not checked for
@@ -129,6 +170,25 @@ reviews.** They go in the TEAM-3 backlog. Saud has said #129 needs two fixes. Th
 - The phone refused the care levels `SOON` and `ROUTINE` in SD-3's send reply, so every safe send would have failed. Found by
   running the phone's parsers on replies from #139's server code (a local test server), then fixed.
 - `CLAUDE.md` section 1 has Taha's two rules of 2026-12-01 (decisions; no doctor agreement).
+
+### Phone screen fixes of 2026-12-02 (`feature/taha-result-sheet`)
+
+Draft, awaiting clinician review. Demo only. **Not reviewed. Local checks only; each fix still needs checking on a phone.**
+Asked for by Taha after testing in Expo Go with the developer settings on.
+
+- Fixed a crash ("Too many re-renders") when a 3D stage stayed set after the movement or result screen.
+- The final report grows slowly over the 3D body; dragging the handle shows the body again.
+- "Any available doctor" now sends the case (SD-3) from both doctor screens. A named demo doctor still sends nothing. **When #142
+  is merged this must use its assignment route.**
+- Leg movements: the sheet opens after one play; the view can be turned, tilted and zoomed. The picture leaves out the legs' joint
+  tissue and cuts what crosses the knee or ankle. Thin tendons still show apart in the feet. Presentation only, no clinical review.
+- Every fresh start shows sign-in first, with demo doctor and patient buttons (development servers only accept them).
+- **Home shows a sample "today's care" and appointment again (Taha's instruction),** each marked "Sample only, not real", and a
+  search bar that narrows the quick actions. This reverses the earlier removal.
+- Doctor home restyled. The report and escalation reason keep sources, ids, scores and reference text behind "Show sources and
+  technical details". The draft and AI labels stay in view. The patient's doctor thread has an off message box with its reason
+  (none after a danger sign): sending to the doctor is not built (SD-11).
+- New Urdu and Roman Urdu strings are machine-written.
 
 ### 0.00 Decisions, merges and plan of 2026-11-30 (R1 to R8). Read this first
 
@@ -442,11 +502,11 @@ shoulder depend on Zaid (ZD-3) and Saud (SD-7); sending to a doctor on SD-3 to S
 
 | ID | Work | R | Blocked by | Protected |
 |---|---|---|---|---|
-| ZD-S7 | Put the S7 gap on the doctor list and decide whether flag and guidance are enough. **On the list (row 28). Zaid approved the provisional decision (2026-11-30): the trace stays in the demo only if its six conditions are met, else build with `EXPO_PUBLIC_PAIN_TRACE=0`. None is met yet:** `docs/review/zd-s7-trace-other-regions.md`. No doctor sees the flag yet (SD-8) | R2, R6 | a clinician | a fix would change gate flow: **yes** |
-| ZD-2T | Wording for trace guidance, the depth question (sourced) and offline text. **English wording approved by Zaid (2026-11-30), not yet in the app, native review not done (PR #129 open):** `docs/review/trace-wording-zd2t.md` (no depth question: no source; #124 needs a fix first) | R2, R3 | none | question files: **yes** if added to `shared/` |
-| ZD-R8 | R8 list fields and patient wording (what a patient may see about a demo doctor). No matching by condition in version one. **Fields and first English wording approved by Zaid (2026-11-30); the SD-4 access rules and the new wording for after SD-4 approved 2026-12-01 and the two availability strings (2026-12-01); not in the app, Saud has not agreed the fields, native review not done:** `docs/review/zd-r8-doctor-list.md` | R8 | none | formats: **yes** if a new format |
-| ZD-3 | Phrase lists for the 12 other regions | R3 | none | **yes** (`shared/red_flag_phrases.json`) |
-| ZD-MAP | Description phrase-to-question mapping. **Zaid approved the draft and its rule, each phrase opens only its own fixed question (2026-11-30); PR #130 open, built on #129; Saud and Taha have not agreed: `shared/description_phrase_map.json` with tests. Needs all three owners; nothing reads it. All 13 regions map chest and breathing (since ZD-2 none is unmapped); only the shoulder has more (6 topics). Plan section 8 still says chest and abdomen are unmapped: out of date** | R3 | T3 | **yes** (new `shared/` file) |
+| ZD-S7 | **DONE (team decision 2026-12-01; review to follow).** Closes the decision only: the unmet conditions stay, so the demo keeps the trace off. Put the S7 gap on the doctor list and decide whether flag and guidance are enough. **On the list (row 28). Zaid approved the provisional decision (2026-11-30): the trace stays in the demo only if its six conditions are met, else build with `EXPO_PUBLIC_PAIN_TRACE=0`. None is met yet:** `docs/review/zd-s7-trace-other-regions.md`. No doctor sees the flag yet (SD-8) | R2, R6 | a clinician | a fix would change gate flow: **yes** |
+| ZD-2T | **DONE (team decision 2026-12-01; review to follow).** First closed on Taha's decision (group message; Zaid and Saud also agree to no depth question). Taha's review of #129 is on GitHub: checks done by Claude on Taha's instruction, which Taha counts as their review. The offline message (section 3 of the note) moves to T17; native review stays under ZD-8. Wording for trace guidance, the depth question (sourced) and offline text. **English wording approved by Zaid (2026-11-30), not yet in the app, native review not done (#129 merged):** `docs/review/trace-wording-zd2t.md`. **Depth question: not asked, no cited source.** Saud agrees the wording task can close without it (Saud's group message of 2026-12-01, passed on by Zaid; not recorded on GitHub). No GitHub review recorded. The #124 fix is merged | R2, R3 | none | question files: **yes** if added to `shared/` |
+| ZD-R8 | **DONE (team decision 2026-12-01; review to follow).** Server, app and native review work is not part of this closing. R8 list fields and patient wording (what a patient may see about a demo doctor). No matching by condition in version one. **Fields and first English wording approved by Zaid (2026-11-30); the SD-4 access rules and the new wording for after SD-4 approved 2026-12-01 and the two availability strings (2026-12-01); not in the app. Saud names the availability field `available` (Saud's group message of 2026-12-01, passed on by Zaid; not recorded on GitHub); Saud's agreement to the other fields and section 3 is not recorded; native review not done:** `docs/review/zd-r8-doctor-list.md` | R8 | none | formats: **yes** if a new format |
+| ZD-3 | **DONE (team decision; review to follow); lists not loaded.** Phrase lists for the 12 other regions | R3 | none | **yes** (`shared/red_flag_phrases.json`) |
+| ZD-MAP | **DONE (team decision 2026-12-01; review to follow).** Nothing reads the file; a loader needs its own review. Description phrase-to-question mapping. **Zaid approved the draft and its rule, each phrase opens only its own fixed question (2026-11-30); #130 merged 2026-12-01; no agreement or review by Saud or Taha is recorded: `shared/description_phrase_map.json` with tests. Needs all three owners; nothing reads it. All 13 regions map chest and breathing (since ZD-2 none is unmapped); only the shoulder has more (6 topics). Plan section 8 still says chest and abdomen are unmapped: out of date** | R3 | T3 | **yes** (new `shared/` file) |
 | ZD-8 | Native Urdu and Roman Urdu review of new strings | R7 | a native speaker | no |
 | other | ZD-4 to ZD-7 and ZD-9 in 0.5a | | | |
 
@@ -460,7 +520,7 @@ shoulder depend on Zaid (ZD-3) and Saud (SD-7); sending to a doctor on SD-3 to S
 | SD-4 | **R8: server-side assignment and access check.** Today any doctor account can open any assessment and thread. Case goes to the chosen doctor only; the thread list shows only assigned ones, **except that an unassigned red flag stays visible to every doctor**; "any available doctor" leaves the case unassigned until a doctor takes it | R8, R6 | SD-3 | no |
 | SD-5 | **R8: doctor directory endpoint** (demo doctors, clearly fake; the phone expects `{id, letter, demo: true}` and refuses a list with an unmarked entry) | R8 | ZD-R8 | formats: **yes** if a new format |
 | SD-6 | Early upload, server side (SA-7), so a new assessment exists during the safety questions | R3 | DEC-3 open questions | no |
-| SD-7 | Typed features per region (SA-6); matcher accepts narrowing questions | R3 | ZD-3 | no |
+| SD-7 | Typed features per region (SA-6); matcher accepts narrowing questions. **Draft PRs: the matcher accepts narrowing questions (`docs/server-api.md`, "The matcher and narrowing questions"); the knee and the ankle are switched on in separate draft changes, not merged until Saud checks their phrases.** | R3 | ZD-3 | no |
 | SD-8 | Validate and store trace, trace flags, pinpoint detail, description; completion state; doctor report keys (phone accepts them first) | R2, R6 | T3 | **yes** for formats v4 |
 | SD-9 | `chat.py`: record the result held at CLARIFY in the audit log. The doctor list now re-checks on the phone, but the log's last row can still say SAFE | R6 | none | no (`audit.py` unchanged) |
 | SD-10 | A draft suggestion for red-flag cases that never ranks or diagnoses, if an AI one is wanted. Today's draft is fixed text | R6 | team choice | no |
@@ -778,6 +838,7 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 - Done when: gate parity, universal tests, server and mobile tests pass; old queued events with the old version are handled as `docs/gate-contract.md` says; case builders (not the JSON) are updated.
 
 **ZD-3. Phrase lists** (was Z-C and Z-D). The drafts for all 12 regions (`shared/red_flag_phrases_draft_s10.json`, sheet `docs/review/s10-region-phrases.md`) are machine-written and **not loaded**.
+- **Status: DONE (team decision; review to follow), 2026-12-02.** Zaid states they checked the draft lists of all 12 regions in English, Urdu and Roman Urdu, and approved 62 added English wordings suggested by Claude (20 knee, 42 for the other 11). No Urdu or Roman Urdu wording was added. **Not done or not claimed:** Saud's check, a recorded native review, measurement with sentences from someone who did not write the lists, the shared `chest` and `breathing` phrases. "Gives way" and painful clicking of the knee have no phrases. Older tests treat some wrist, elbow and forearm phrases differently: decide before switching those on. The draft is not loaded by the server and nothing is switched on. `test_region_phrases.py` and `test_typed_features_readiness.py`: 460 passed (local, not CI).
 - One region at a time, knee, ankle, lower back first: correct each question's phrases, add real patient-style wordings, tick the sheet, then move them into the live list through the build script.
 - Also check: wrist "hand is numb", elbow and forearm "arm is swollen" against the old tests in `test_all_regions.py`; "I cant feel my legs" for the lower back; abdomen and chest after ZD-2.
 - Measure with sentences written by someone who did not write the lists. Record caught and missed; never call it a real-world catch rate. Zero dangerous errors in the labelled set.
@@ -787,22 +848,23 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 **ZD-4. Universal screening ("C10").** The shared block holds only `chest` and `breathing`; only the chest and abdomen banks use it. Other topics (weight loss, cancer history, night symptoms, fever, rapid worsening) are asked by each region's own questions with different wording, grouping and effect, so a keyword search is not proof of coverage. Typed detection is shoulder only. Live phrase counts: chest 51, breathing 46.
 - **Include typo (from #93, reported by Saud): FIXED, #108 merged** (merged by Taha; no review is recorded). `"universal:,"` loaded neither `chest` nor `breathing` with no error, in both evaluators. A colon followed by an empty id now fails the load; `"universal:"` fails too (before, it took every question). No bank file had either form. The outdated "nothing includes this file" note is corrected.
 - (a) Table per region: exact wording, when asked, what each answer does, source. (b) Z7: move regions to the shared `chest` and `breathing` one at a time, versions bumped. (c) Making any other topic universal needs one agreed question and level: a clinical decision, not chosen here.
-- **Status: (a) BUILT (2026-11-30, PR #129 open). ZD-4 is not Done.** `docs/review/universal-screening.md`, generated by `scripts/build_universal_screening.py` with a freshness test. The topic of each question was chosen by hand.
+- **Status: DONE (team decision 2026-12-01; review to follow).** Part (b), moving banks to the shared block, was **not done**; as a protected change it still needs Zaid AND Saud if taken up. Earlier status, kept for the record: (a) BUILT (2026-11-30, #129 merged). ZD-4 is not Done.** `docs/review/universal-screening.md`, generated by `scripts/build_universal_screening.py` with a freshness test. The topic of each question was chosen by hand.
 - **Chest wording differs.** All 13 regions give EMERGENCY for Yes, but the shoulder, knee, chest and abdomen questions say "pressure or tightness" and do not say "pain"; seven regions say "pain, pressure or tightness"; elbow and forearm say "pressure, heaviness or squeezing". The shared block has the wording without "pain". Not changed (doctor list row 27; the shoulder files are frozen).
 - **27 questions have no outside source:** their `source` is `docs/provisional-until-doctor.md` (weight loss 7, cancer history 7, night pain 8, getting worse 5).
 - **(b) not started.** A region moved to the shared block must keep its own wording and source through `universalText` and `universalRuleText`; without that, most regions would lose words from what the patient reads. Needs Zaid AND Saud.
 
 **ZD-5. Pain zones and body areas** (was Z-E and the seven questions in `docs/review/region-subregion-ids-for-zaid.md`). Ankle has no `ankle.spreads`; the shoulder has no "spreads" or "elsewhere" id, so those picks are saved as unknown (a server test requires shoulder ids without a dot). Answer: `knee.ankle_heel` holds no structure; one body area has two ids; the lower back has no left or right; thin zones; zone placement and box sizes; misspelled model names. The shoulder muscle-to-zone section is empty until the doctor fills it. Z6 (zones for the other nine regions) stays **not planned** while DEC-1 is "no".
-- **Status: PARTLY DONE (2026-11-30, PR #131 open, built on #130). Not Done.** Zaid's choices and five question 5 answers are in `docs/review/zd5-pain-zones.md`; the four map changes are made. `ankle.spreads` and the shoulder `spreads` and `elsewhere` ids are added (Zaid, Saud and Taha agreed in messages, the `formats.md` note included; not recorded on GitHub). Left: the phone change so the shoulder sends them without a prefix (Taha; until then the shoulder drops both), the ankle's no-pointing list (decide separately), the rest of question 5, a phone check, Taha's review of the maps.
+- **Status: DONE (team decision 2026-12-01; review to follow).** **Update 2026-12-01:** Zaid decided the ankle's no-pointing list stays without "spreads", and reviewed question 5 from two grouped lists (the second list's map changes are in `docs/review/zd5-pain-zones.md`; not yet reviewed by another member, no source check). **Not done:** a phone check. Earlier status, kept for the record: PARTLY DONE (2026-11-30; #131 and the shoulder phone change #136 merged 2026-12-01). Not Done.** Zaid's choices and five question 5 answers are in `docs/review/zd5-pain-zones.md`; the four map changes are made. `ankle.spreads` and the shoulder `spreads` and `elsewhere` ids are added (Zaid, Saud and Taha agreed in messages, the `formats.md` note included; not recorded on GitHub). Left: the ankle's no-pointing list (decide separately), the rest of question 5, a phone check, a recorded review of #131 by another member.
 
 **ZD-6. Banks.**
-- **Status: PROVISIONAL decisions written (2026-11-30, PR #129 open). Not Done:** Saud has not agreed, and the doctor has not seen it.
+- **Status: DONE (team decision 2026-12-01; review to follow).** The `formats.md` line about chat saving a phrase hit as a yes is still out of date. Earlier status, kept for the record: PROVISIONAL decisions written (2026-11-30, #129 merged). Not Done:** no GitHub review is recorded. **Saud agrees** to keep the 17 strings unchanged and to accept the short banks as a known demo limit, without adding unsourced questions (Saud's group message of 2026-12-01, passed on by Zaid; not recorded on GitHub). No doctor has seen it.
 - **The 17 strings are not blocked in chat.** Since the S3 server work chat shows a question's wording and clarification word for word (`server/app/chat.py`, `_patient_reply`; also noted in #110). The filter would reject them if it were applied to them. Provisional: keep the wording, no filter change (doctor list row 25).
 - **Short structure-type banks are a bigger limit than "short".** Every yes / no / Not sure combination was run through the phone's scoring (a temporary test, not in the repo): neck can only end as nerve or neck, or unclear; chest and abdomen only as bone, or unclear. So this step never leads to a muscle result in these three regions. In the abdomen one "Not sure" always gives unclear. Provisional: keep as a known limit, add no invented question (row 26). Not checked on the result screen or on a phone.
 - **Still open:** `shared/formats.md` still says chat saves a phrase hit as a yes, which is out of date (frozen file: all three agree the fix).
 
 **ZD-7. Sources and records** (`docs/source-verification.md`). Finding 2: a second source named only in the note (10 questions; ask Saud). Findings 5 and 6: severity levels and the "4 steps" number go on the doctor list. Shoulder sources still "TO VERIFY": verify or keep marked. Pain referral zones are empty (no free source): leave empty, never invent. Rerun `scripts/verify_sources.py` and regenerate the review log after any source change. Straight Leg Raise angle and criterion, knee weakness or foot drop, lumbar weight-loss level and the elbow fall level stay "doctor to confirm".
-- **Status: RERUN done (2026-11-30, PR #129 open). Not Done.** `scripts/verify_sources.py` was broken by #100 (missing import) and is fixed with a test. All 35 pages loaded. Findings 2, 5 and 6 and the shoulder "TO VERIFY" sources stay open; 5 and 6 are on the doctor list. No source or question changed, so the review log needed no change. Details: the end of `docs/source-verification.md`.
+- **Status: DONE (team decision 2026-12-01; review to follow).** All listed ZD-7 work is now done: finding 2 is fixed with `additionalSources` on 13 questions, the source check was rerun and the review log regenerated (that change is not yet reviewed). Findings 5 and 6 are on the doctor list; the shoulder "TO VERIFY" sources were not checked and stay marked (the task allows this).
+- Earlier status: RERUN done (2026-11-30, #129 merged). `scripts/verify_sources.py` was broken by #100 (missing import) and was fixed with a test. All 35 pages loaded. Details: the end of `docs/source-verification.md`.
 
 **ZD-8. Native review.** Every Urdu and Roman Urdu string in `nativeReview.ts`, the question banks, region and zone labels, phrase lists and the new TA-5 and TA-11 strings. Record the reviewer and date only if it happened. RTL layout is checked on the phone (TA-3 pass F).
 
@@ -844,9 +906,10 @@ Longest chains: **DEC-2 -> SA-5 and ZD-2 -> ZD-3 -> SA-6 -> phone test** and **D
 
 **SA-10. Smaller items.** `chat_messages` keeps the patient's words with no deletion path (decide with Zaid and the team). What a physiotherapist may see, and whether an invite code is limited to a number of accounts (doctor and Zaid; until then no access). Keep `docs/server-api.md` and `docs/gate-contract.md` current.
 
-**SA-11. Meaning-based danger screening** (DEC-6). No method is chosen. Existing rules limit it: only the deterministic gate
-decides, and `CLAUDE.md` section 6 forbids LLM calls in the red-flag path, so an LLM method needs that rule changed by the team
-first. Proposed limits, not yet agreed: it runs **on top of** the word list, never instead of it; it may only open a fixed
+**SA-11. Meaning-based danger screening** (DEC-6). **Taha chose option A on 2026-12-03: keep exact matching and add a looser
+rule-based match beside it. Nothing is built yet. Zaid's and Saud's agreement is not recorded.** Existing rules limit it: only the
+deterministic gate decides, and `CLAUDE.md` section 6 forbids LLM calls in the red-flag path, so an LLM method needs that rule
+changed by the team first. Proposed limits, not yet agreed: it runs **on top of** the word list, never instead of it; it may only open a fixed
 question or escalate, never answer or clear one; if it cannot run, the words are reported as not checked. Say where it runs (an
 outside service would receive the patient's words). Done when it is measured on sentences written by someone who did not build
 it, with caught, missed and false alarms recorded, and tests pass with the method switched off or failing.
@@ -860,12 +923,12 @@ it, with caught, missed and false alarms recorded, and tests pass with the metho
 | SA-3 | Merged (#102): an uploaded red flag escalates once, in all 13 regions; thread wording and draft use the intake's own region | A review by Zaid or Taha. Unfinished records wait for D11 |
 | SA-4 | Merged (#102): nine regions ranked from the fixed muscle questions, in the existing `narrowing` key | A review. The server leaves out the phone's tapped-spot starting value |
 | SA-5 | Merged (#101): reproduced by a test, then fixed; all 13 regions covered | Check the review is recorded |
-| SA-6 | First fix merged (#102): chat and the matcher accept an optional `region`; the matcher uses the intake's content version and region wording | **TA-7: the phone must send `region`.** Switching regions on waits for ZD-2, ZD-3, ZD-6 and the agreement DEC-2 needs |
+| SA-6 | **Knee switched on in a draft change (SD-7; `docs/review/knee-typing-check.md`), not merged until Saud checks the knee phrases.** First fix merged (#102): chat and the matcher accept an optional `region`; the matcher uses the intake's content version and region wording | **TA-7: the phone must send `region`.** Switching regions on waits for ZD-2, ZD-3, ZD-6 and the agreement DEC-2 needs |
 | SA-7 | Not started. TA-6(a) is merged (#105) | DEC-3: Saud's and Zaid's agreement not recorded; two questions in it are open |
 | SA-8 | Not started | DEC-4, DEC-5 (agreement not recorded), TEAM-6 |
 | SA-9 | Merged (#102): `GET /intakes` | A review. TA-7: the phone's case list and My Care |
 | SA-10 | `docs/server-api.md` updated (#102) | The deletion and physiotherapist questions need the team and the doctor |
-| SA-11 | Not started: no method is chosen | Zaid's and Saud's agreement on the method |
+| SA-11 | Options paper and a first measurement in a draft change (`docs/review/sa11-options.md`): a rule-based looser match caught 107 of 192 made-up danger sentences against 74 now, with 4 false alarms of 120 against 1. **Taha chose option A on 2026-12-03**; nothing is built | Build A; Zaid AND Saud review the detector change. Their agreement is not recorded |
 
 **SA-2 results, `develop` at `2b62620` (2026-12-01).** GitHub CI: `mobile`, `offline-storage`, `server`, `server-postgres` and
 `gate-parity` passed. Local, on a Windows laptop, on a copy with the same files as that commit: `ruff check .` passed; `pytest -q`

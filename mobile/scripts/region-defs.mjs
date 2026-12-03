@@ -35,6 +35,13 @@ export const NAMES = {
   head: L('head and jaw', 'سر اور جبڑا', 'sar aur jabra'),
 };
 export const SIDE_WORD = { right: L('Right', 'دایاں', 'Dayan'), left: L('Left', 'بایاں', 'Bayan') };
+// Native review ZD-8 (Zaid): these regions take the oblique form of the side word. Other regions keep SIDE_WORD.
+export const SIDE_WORD_BY_REGION = {
+  elbow: { right: L('Right', 'دائیں', 'Daayin'), left: L('Left', 'بائیں', 'Baayin') },
+  wrist: { right: L('Right', 'دائیں', 'Daayin'), left: L('Left', 'بائیں', 'Baayin') },
+  calf: { right: L('Right', 'دائیں', 'Daayin'), left: L('Left', 'بائیں', 'Baayin') },
+  forearm: { right: L('Right', 'دائیں', 'Daayein'), left: L('Left', 'بائیں', 'Baayein') },
+};
 
 // ---- boxes: [id, u, v, w] relative to the anchor. u = outward (sided) or the patient's left (midline), v = up, w = front. null = open. ----
 const O = null;
@@ -152,6 +159,9 @@ export const REGION_DEFS = {
       ['sinus-tarsi', /anterior talocalcaneal/, ['outer_ankle']],
       ['great-toe-capsule', /interphalangeal joint of great toe/, ['toes_underside']],
       ['digiti-minimi', /abductor digiti minimi/, ['outer_foot', 'sole_of_foot']],
+      // ZD-5 question 5 (Zaid, 2026-12-01)
+      ['toe-joints', /^(articular capsules of (distal|proximal) interphalangeal joints|collateral interphalangeal ligaments) of foot$/, ['toes_underside']],
+      ['front-ankle-ligaments', /^anterior (talofibular|tibiofibular)/, ['ankle_front']],
       // foot muscles the pack tags forearm_wrist
       ['short-toe-flexor', /^flexor digitorum brevis$/, ['sole_of_foot']],
       ['short-toe-extensor', /^extensor digitorum brevis$/, ['top_of_foot']],
@@ -179,7 +189,8 @@ export const REGION_DEFS = {
       ['sacrospinous', /sacrospinous/, ['low_back_centre', 'buttock']],
       ['pelvic-floor', /coccygeus|iliococcygeus/, ['buttock']],
       ['gluteus-minimus', /gluteus minimus/, ['buttock', 'outer_hip']],
-      ['hip-bone', /^hip bone/, ['buttock', 'outer_hip']],
+      ['hip-bone', /^hip bone/, ['buttock', 'outer_hip', 'groin_front_hip']],
+      ['iliolumbar-side', /iliolumbar ligament/, ['low_back_side']], // ZD-5 question 5 (Zaid, 2026-12-01)
     ],
     subRegionIds: ['low_back_centre', 'low_back_side', 'buttock', 'back_thigh', 'outer_hip', 'groin_front_hip', 'front_thigh'],
     anchor: A(/^l[1-5]$/, 0.5, 0.5, 0.5),

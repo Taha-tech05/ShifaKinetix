@@ -78,6 +78,7 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
   const [warnings, setWarnings] = useState<string[]>([]);
   const [busy, setBusy] = useState(true);
   const [editing, setEditing] = useState(false);
+  const [details, setDetails] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [reply, setReply] = useState('');
   const [message, setMessage] = useState('');
@@ -173,24 +174,22 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
         {thread.escalation ? (
           <>
             <AppText color={colors.dangerDark}>{`${thread.escalation.verdict} · ${thread.escalation.level}`}</AppText>
-            {thread.escalation.firedRules.length ? <AppText variant="secondary" color={colors.muted}>{`${t('doctorThreads.rulesFired')}: ${thread.escalation.firedRules.join(', ')}`}</AppText> : null}
+            {details && thread.escalation.firedRules.length ? <AppText variant="secondary" color={colors.muted}>{`${t('doctorThreads.rulesFired')}: ${thread.escalation.firedRules.join(', ')}`}</AppText> : null}
+            {thread.escalation.firedRules.length ? <Button variant="text" label={t(details ? 'doctorReport.hideDetails' : 'doctorReport.showDetails')} onPress={() => setDetails((v) => !v)} /> : null}
           </>
         ) : <AppText color={colors.muted}>{t('doctorThreads.notEscalated')}</AppText>}
       </Card>
 
-      <CaseReport api={api} id={id} />
-
-      <Card>
-        <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.history')}</AppText>
-        <ConversationView items={data.messages.map((m) => ({ id: String(m.id), mine: m.role === 'doctor',
-          author: t(ROLE_LABEL[m.role]), text: m.text, at: m.at }))} />
-      </Card>
-
-      {/* the doctor's message box: Send saves the words as the next draft, they are checked, and only then is approval asked */}
+      {/* the conversation and its message box, drawn as the AI chat is. Send saves the words as the next draft, they are checked,
+          and only then is approval asked */}
+      <ConversationView items={data.messages.map((m) => ({ id: String(m.id), mine: m.role === 'doctor',
+        author: t(ROLE_LABEL[m.role]), text: m.text, at: m.at.slice(0, 16).replace('T', ' ') }))} />
       <ThreadComposer value={message} onChange={setMessage} onSend={() => void sendMessage()} busy={busy}
         sendLabel={t('doctorThreads.composerSend')} inputLabel={t('doctorThreads.composerLabel')}
         offReason={escalated && draft && !editing ? null : t('doctorThreads.composerOff')}
         extras={<AttachmentButtons />} />
+
+      <CaseReport api={api} id={id} />
 
       {data.differential && data.differential.length ? (
         <Card>

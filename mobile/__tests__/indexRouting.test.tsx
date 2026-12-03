@@ -1,6 +1,7 @@
 import { act, create } from 'react-test-renderer';
 import Index from '../src/app/index';
 import { useServer } from '../src/server/connection';
+import { useStartChoice } from '../src/server/startChoice';
 import { useSettings } from '../src/store/settings';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -13,6 +14,7 @@ const identity = (role: 'patient' | 'doctor' | 'physiotherapist') =>
 beforeEach(() => {
   useServer.getState().disconnect();
   useSettings.setState({ language: 'en', signedIn: true, consented: false });
+  useStartChoice.setState({ chosen: false });
 });
 afterEach(() => { act(() => tree.unmount()); useServer.getState().disconnect(); });
 
@@ -26,7 +28,13 @@ test('not signed in goes to login', async () => {
   await render();
   expect(target()).toBe('/login');
 });
+// every fresh start asks how to start, so a doctor can sign in first (Taha, 2026-12-01)
+test('a fresh start with no server identity asks to sign in, also after an earlier sign-in', async () => {
+  await render();
+  expect(target()).toBe('/login');
+});
 test('an offline demo user (no server identity) is a patient who still gives consent first', async () => {
+  useStartChoice.getState().choose();
   await render();
   expect(target()).toBe('/consent');
 });

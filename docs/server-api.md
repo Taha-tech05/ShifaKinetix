@@ -752,6 +752,26 @@ thread: the thread stays `open`, so a later red flag escalates as before and the
   made for the patient.
 - Migration `0007` adds the table `case_sends`.
 
+### The matcher and narrowing questions (SD-7)
+
+Draft, awaiting clinician review. Demo only. **No phone code uses this yet.**
+
+`POST /answers/match` and its `/confirm` also accept a region's fixed narrowing (muscle) questions, the ones in
+`shared/narrowing_bank_<region>.json` (every region has them; all are yes or no). Send the question's id as `question_id`. The ids
+of narrowing questions never equal a safety question's id (a test pins it), so an id names one or the other. The request and the
+reply have the same keys as before.
+
+- The phrase check still runs first, and the instruction screen still keeps instruction-like text from the model. A danger phrase
+  typed under a narrowing question opens its own fixed safety question, as under any other question; the narrowing question stays
+  unanswered.
+- The model only proposes `yes` or `no`. **A narrowing proposal always has `needs_confirm: true`, whatever the confidence.** Only
+  the patient's tap makes it an answer.
+- **Confirming stores nothing on the server for a narrowing question.** The phone keeps its own narrowing answers and sends them
+  with the context. So a confirmed match changes no gate result, no ranking and no doctor report; it returns the chosen
+  `option_id` for the phone to apply. The gate still runs and is audited, as on every confirm.
+- A question id from another region, or one that does not exist, is `422 MATCH_MALFORMED`. A region whose danger phrases are not
+  checked still answers `409 REGION_NOT_ENABLED`. The hourly limit is shared with safety questions.
+- The model's prompt still says "safety question". It reads the question's English wording.
 ### Choosing a doctor and who may open a case (SD-4)
 
 Draft, awaiting clinician review. Demo accounts only. The rule is checked on the server, in `app/visibility.py`.
@@ -891,3 +911,19 @@ help now, do not wait: see a doctor or call Rescue 1122." The existing notice on
 
 **Not built:** images and voice; notifications; read receipts; queuing a message while offline; a limit for messages on an
 escalated or replied thread (none, so an urgent message is never refused); deleting messages (SA-10).
+
+### Two doctor keys that need no new format (SD-8, first part)
+
+Draft, awaiting clinician review. Demo only. **The rest of SD-8 is not built** (see the end).
+
+| Where | What |
+|---|---|
+| `GET /doctor/threads/{id}` | Adds `latestDraftWarnings`: the reason names (`drug`, `dose`, `definite_diagnosis`, ...) the text filter gives for the **current** draft, `[]` if none. So a doctor who reopens a thread sees at once that approval is blocked. Never the text. The server still refuses to approve a flagged draft (SD-1). The phone ignores keys it does not know |
+| `GET /intakes/{id}/doctor-report?include=completion` | Adds `completion`: `in_progress`, `complete` or `not_recorded` (SD-6). **Only when asked**: the phone's report check refuses a key it does not know. Without `include` the report is exactly as before. Any other value is `422 INCLUDE_UNKNOWN` |
+
+**Not built, and why:**
+- **Pain trace, trace flags and pinpoint detail.** The shapes are only proposals (`docs/review/trace-and-description-change-request.md` section 2),
+  nothing sends them, and the trace stays off in the demo (ZD-S7).
+- **The typed description.** It needs `shared/formats.md` version 4 (a protected file) and an amendment to `CLAUDE.md` section 3, which
+  today allows a patient's typed words to reach the server only through `/answers/match` and the chat route. The change request names a
+  third route, `POST /sync/description`.

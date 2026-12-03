@@ -22,8 +22,8 @@ export const SNAPS = { min: 40, peek: 0.18, fitMin: 0.4, fitMax: 0.5 } as const;
 export type SnapName = 'min' | 'peek' | 'compressed' | 'expanded' | 'free';
 
 export interface GlassSheetHandle {
-  /** Move the sheet from code (automation). The change is not reported as the user's. */
-  snapTo: (snap: Exclude<SnapName, 'free'>) => void;
+  /** Move the sheet from code (automation). The change is not reported as the user's. `slow`: over COVER_MS, eased. */
+  snapTo: (snap: Exclude<SnapName, 'free'>, options?: { slow?: boolean }) => void;
 }
 
 interface Props {
@@ -43,6 +43,8 @@ interface Props {
   /** The user touched the handle: automation stops for this step. */
   onUserInteract?: () => void;
   reduceMotion?: boolean;
+  /** Grow slowly to the full height and stay there (the final report). The sheet does this itself: no step automation can skip it. */
+  cover?: boolean;
   /** The view that holds what is behind the sheet (the body). On Android the blur needs it; without it the sheet is nearly solid. */
   blurTarget?: RefObject<ComponentRef<typeof View> | null>;
   /** Red-flag state: a red border. Nothing animates. */
@@ -55,13 +57,15 @@ interface Props {
 const HANDLE = 36;
 /** How long the sheet takes to shrink from full screen to its half height when the body appears. */
 export const OPEN_MS = 480;
+/** How long the final report's sheet takes to grow over the body. Slow on purpose, so it is seen to grow. */
+export const COVER_MS = 1100;
 
 /**
  * The chat sheet. It is always anchored to the bottom edge: only its HEIGHT changes, so it can never float, move sideways or leave a gap.
  * It is frosted glass over the body: translucent, blurred, and still clear enough to read.
  */
 export const GlassSheet = forwardRef<GlassSheetHandle, Props>(function GlassSheet(
-  { screenHeight, topInset, fitContent = 0, allowPeek = false, fullScreen = false, onSettle, onFitChange, onUserInteract, reduceMotion = false, blurTarget, alert = false, header, children },
+  { screenHeight, topInset, fitContent = 0, allowPeek = false, fullScreen = false, onSettle, onFitChange, onUserInteract, reduceMotion = false, blurTarget, alert = false, cover = false, header, children },
   ref,
 ) {
   const { colors } = useTheme();
@@ -97,19 +101,33 @@ export const GlassSheet = forwardRef<GlassSheetHandle, Props>(function GlassShee
     if (fullScreen) h.value = expanded; // eslint-disable-line react-hooks/immutability
   }, [fullScreen, expanded, h]);
 
+  // the latest onSettle, without restarting the growth when it changes
+  const settleRef = useRef(onSettle);
+  settleRef.current = onSettle;
+  const settled = useCallback((target: number) => settleRef.current?.('expanded', false, target), []);
+  // also follows a later change of the screen's height, so the report stays full
+  useEffect(() => {
+    if (!cover || expanded <= 0) return;
+    // shared value: animated on the UI thread
+    h.value = withTiming(expanded, { duration: reduceMotion ? 0 : COVER_MS, easing: Easing.inOut(Easing.cubic) }, (done) => {
+      if (done) runOnJS(settled)(expanded);
+    });
+  }, [cover, expanded, reduceMotion, h, settled]);
+
   const goTo = useCallback(
-    (snap: Exclude<SnapName, 'free'>, byUser: boolean) => {
+    (snap: Exclude<SnapName, 'free'>, byUser: boolean, slow = false) => {
       const name = snap === 'peek' && !allowPeek ? 'compressed' : snap;
       const target = fullScreen ? expanded : heights[name];
       // eslint-disable-next-line react-hooks/immutability -- shared value: animated on the UI thread
       const opening = !reduceMotion && Date.now() < openingUntil.current;
-      h.value = withTiming(target, opening ? { duration: OPEN_MS, easing: Easing.inOut(Easing.cubic) } : { duration }, (done) => {
+      const eased = slow && !reduceMotion ? COVER_MS : opening ? OPEN_MS : 0;
+      h.value = withTiming(target, eased ? { duration: eased, easing: Easing.inOut(Easing.cubic) } : { duration }, (done) => {
         if (done && onSettle) runOnJS(onSettle)(name, byUser, target);
       });
     },
     [allowPeek, duration, reduceMotion, expanded, fullScreen, h, heights, onSettle],
   );
-  useImperativeHandle(ref, () => ({ snapTo: (snap) => goTo(snap, false) }), [goTo]);
+  useImperativeHandle(ref, () => ({ snapTo: (snap, options) => goTo(snap, false, options?.slow) }), [goTo]);
 
   const toggle = useCallback(() => {
     onUserInteract?.();

@@ -14,8 +14,8 @@
       "type": "yesno",
       "text": {
         "en": "Is the pain mostly in the middle of the front of your tummy, either side of the belly button?",
-        "ur": "کیا درد زیادہ تر پیٹ کے سامنے کے درمیان، ناف کے دونوں طرف ہے؟",
-        "roman": "Kya dard zyada tar pait ke samne ke darmiyan, naaf ke dono taraf hai?"
+        "ur": "کیا درد زیادہ تر پیٹ کے سامنے والے درمیانی حصے میں، ناف کے کسی بھی طرف ہے؟",
+        "roman": "Kya dard zyada tar pait ke samne wale darmiyani hisse mein, naaf ke kisi bhi taraf hai?"
       },
       "supports": [
         "rectus_abdominis"
@@ -34,8 +34,8 @@
       "type": "yesno",
       "text": {
         "en": "Is the pain mostly at the side of your waist?",
-        "ur": "کیا درد زیادہ تر کمر کے کنارے، کولہے کے اوپر ہے؟",
-        "roman": "Kya dard zyada tar kamar ke kinare, koolhe ke upar hai?"
+        "ur": "کیا درد زیادہ تر کمر کے ایک طرف ہے؟",
+        "roman": "Kya dard zyada tar kamar ke aik taraf hai?"
       },
       "supports": [
         "external_oblique",
@@ -85,8 +85,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you sit up from lying down, or do a crunch?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
@@ -107,8 +107,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you twist your upper body round at the waist?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
@@ -129,8 +129,8 @@
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you bend sideways at the waist?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
@@ -143,15 +143,15 @@
       "text": {
         "en": "Have you noticed pain when you cough or laugh hard?",
         "ur": "کیا آپ نے محسوس کیا ہے کہ زور سے کھانسنے یا ہنسنے پر درد ہوتا ہے؟",
-        "roman": "Kya aap ne mehsoos kiya hai ke zor se khansne ya hanske par dard hota hai?"
+        "roman": "Kya aap ne mehsoos kiya hai ke zor se khansne ya hansne par dard hota hai?"
       },
       "supports": [
         "transversus_abdominis"
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you force the air out hard, as in a big cough or blowing up a balloon?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
@@ -163,16 +163,16 @@
       "type": "yesno",
       "text": {
         "en": "Does it hurt when you strain to poo or pass urine?",
-        "ur": "کیا پاخانہ یا پیشاب کے لیے زور لگانے پر درد ہوتا ہے؟",
-        "roman": "Kya pakhana ya peshab ke liye zor lagane par dard hota hai?"
+        "ur": "کیا پاخانہ کرنے یا پیشاب کرنے کے لیے زور لگانے پر درد ہوتا ہے؟",
+        "roman": "Kya pakhana karne ya peshab karne ke liye zor lagane par dard hota hai?"
       },
       "supports": [
         "transversus_abdominis"
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
       "label": "draft, awaiting clinician review"
@@ -183,16 +183,16 @@
       "type": "yesno",
       "text": {
         "en": "Have you noticed pain when you tighten your tummy, for example when doing up tight trousers?",
-        "ur": "کیا آپ نے محسوس کیا ہے کہ پیٹ کو سخت کرنے پر، مثلاً تنگ پتلون کا بٹن بند کرتے وقت، درد ہوتا ہے؟",
-        "roman": "Kya aap ne mehsoos kiya hai ke pait ko sakht karne par, masalan tang patloon ka button band karte waqt, dard hota hai?"
+        "ur": "کیا آپ نے محسوس کیا ہے کہ پیٹ کے پٹھوں کو کسنے پر، مثلاً تنگ پتلون بند کرتے وقت، درد ہوتا ہے؟",
+        "roman": "Kya aap ne mehsoos kiya hai ke pait ke pathon ko kasne par, masalan tang patloon band karte waqt, dard hota hai?"
       },
       "supports": [
         "transversus_abdominis"
       ],
       "why": {
         "en": "Pain with this movement matches the muscles that do it.",
-        "ur": "اس حرکت پر درد ان پٹھوں سے ملتا ہے جو یہ حرکت کرتے ہیں۔",
-        "roman": "Is harkat par dard un patthon se milta hai jo yeh harkat karte hain."
+        "ur": "اس حرکت کے دوران ہونے والا درد ان پٹھوں سے مطابقت رکھتا ہے جو یہ حرکت کرتے ہیں۔",
+        "roman": "Is harkat ke dauran hone wala dard un pathon se mutabiqat rakhta hai jo yeh harkat karte hain."
       },
       "sourceWording": "Does it hurt when you pull your tummy in tightly?",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",

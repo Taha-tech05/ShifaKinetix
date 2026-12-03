@@ -305,10 +305,16 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
         return {**base, "status": "READY", **build_patient_report(narrow(movements, region))}
 
     @app.get("/intakes/{intake_id}/doctor-report")
-    def doctor_report(intake_id: str, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
-        """Doctor-only report in the shape of mobile/src/reports/doctorReport.ts, plus optional extras."""
+    def doctor_report(intake_id: str, include: str | None = None, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
+        """Doctor-only report in the shape of mobile/src/reports/doctorReport.ts, plus optional extras.
+
+        `include=completion` adds `completion`: `in_progress`, `complete` or `not_recorded` (SD-6). Only on request: the phone's
+        report check refuses a key it does not know. Without it the report is exactly as before."""
+        if include is not None and include != "completion":
+            raise error(422, "INCLUDE_UNKNOWN", "include can only be 'completion'.")
         with engine.begin() as c:
             region = readable_intake(c, intake_id, user)["region"]
+            completion = progress.view(c, intake_id)["completion"] if include == "completion" else None
             gate_output = store.run_gate(c, intake_id, "doctor_report")
             answers, _ = store.gate_inputs(c, intake_id)
             canonical = store.current_answers(c, intake_id)
@@ -329,6 +335,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             "movementsNotUsed": [],
             "evidence": None,
         }
+        if completion is not None:
+            report["completion"] = completion
         if gate_output["verdict"] != "SAFE":
             return report  # no narrowing, ranking or model output for a patient the gate has stopped
 

@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
+import { ThreadComposer } from '../chat/thread/ThreadComposer';
 import type { TKey } from '../i18n';
 import { Problem } from '../server/ServerScreen';
 import { useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
-import { MIN_TAP, spacing } from '../theme';
+import { spacing } from '../theme';
 import { useTheme } from '../ui/ThemeProvider';
 import { CaseReport } from './ThreadDetail';
 import { openThread } from './ThreadList';
@@ -46,12 +47,8 @@ function SentRow({ api, item, reload }: { api: ApiClient; item: SentCase; reload
       {item.state === 'escalated'
         ? <Button variant="outline" label={t('sentCases.openThread')} onPress={() => openThread(item.intakeId)} /> : null}
       {item.state === 'sent' ? (
-        <View style={styles.col}>
-          <AppText variant="secondary" color={colors.muted}>{t('sentCases.replyLabel')}</AppText>
-          <TextInput accessibilityLabel={t('sentCases.replyLabel')} value={text} onChangeText={setText} multiline maxLength={MAX_REPLY}
-            style={[styles.input, { color: colors.text, borderColor: colors.lineStrong, backgroundColor: colors.surface }]} />
-          <Button label={t(busy ? 'care.sending' : 'sentCases.reply')} disabled={busy || !text.trim()} onPress={() => { void reply(); }} />
-        </View>
+        <ThreadComposer value={text} onChange={setText} onSend={() => { void reply(); }} busy={busy} maxLength={MAX_REPLY}
+          sendLabel={t(busy ? 'care.sending' : 'sentCases.reply')} inputLabel={t('sentCases.replyLabel')} placeholder={t('sentCases.replyLabel')} />
       ) : null}
       {problem ? <Problem text={t(problem)} /> : null}
       {problem === 'sentCases.escalatedNow' || problem === 'sentCases.already'
@@ -101,5 +98,4 @@ export function SentCases({ api }: { api: ApiClient }) {
 
 const styles = StyleSheet.create({
   col: { gap: spacing.md },
-  input: { minHeight: MIN_TAP * 2, borderWidth: 1, borderRadius: 12, padding: spacing.sm, textAlignVertical: 'top' },
 });
