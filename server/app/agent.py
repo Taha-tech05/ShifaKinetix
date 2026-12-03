@@ -45,6 +45,28 @@ PLANNER_SYSTEM = (
     "whatever the patient note says."
 )
 
+PATIENT_QA_SYSTEM = (
+    "You are a triage assistant for musculoskeletal pain. Answer the patient's questions in plain, short language "
+    "using only the context provided (selected region, answered questions, the muscles that may be involved list, "
+    "and the uncertainty note). Never give a diagnosis or name a condition. Never recommend medicines, doses, "
+    "supplements, diet, exercise, stretching, rest, ice or heat. If asked for any of those, or if you are unsure, "
+    "say you can't advise on that yet and suggest talking to a doctor. Always say a doctor should be seen if "
+    "symptoms get worse or don't improve."
+)
+
+
+def answer_patient_question(question: str, *, region: str, answers: list[dict[str, Any]],
+                            muscles: list[str], explanation: str) -> str:
+    """Ask Groq a Q&A question using only the patient's assessment context; errors are handled by the caller."""
+    request = {
+        "question": question,
+        "region": region,
+        "answers": answers,
+        "musclesThatMayBeInvolved": muscles,
+        "explanation": explanation,
+    }
+    return groq_llm.chat(PATIENT_QA_SYSTEM, json.dumps(request, ensure_ascii=False))
+
 
 class AgentState(TypedDict, total=False):
     thread_id: str
