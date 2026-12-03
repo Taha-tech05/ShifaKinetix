@@ -15,7 +15,8 @@ from app import matcher, phrase_detector
 from app.gate import BANKS
 
 ALL = list(BANKS)
-OFF = next(r for r in ALL if r not in phrase_detector.READY_REGIONS)  # a region whose danger phrases are not checked yet
+# Every region is live now, so the test switches one off explicitly rather than relying on a draft region.
+OFF = "ankle"
 
 
 @pytest.fixture
@@ -124,7 +125,8 @@ def test_another_regions_narrowing_question_is_refused(api, patient, every_regio
     assert code(ask(api, patient, intake, first_question(other))) == "MATCH_MALFORMED"
 
 
-def test_a_region_whose_danger_phrases_are_not_checked_still_refuses_it(api, patient):
+def test_a_region_whose_danger_phrases_are_not_checked_still_refuses_it(api, patient, monkeypatch):
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", phrase_detector.READY_REGIONS - {OFF})
     intake = safe_intake(api, patient, OFF, "n6")
     refused = ask(api, patient, intake, first_question(OFF), region=OFF)
     assert refused.status_code == 409 and code(refused) == "REGION_NOT_ENABLED"
