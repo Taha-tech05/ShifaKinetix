@@ -103,7 +103,8 @@ export function AuditView() {
             </GlassCard>
           )) : null}
           {shown === 'gate' || shown === 'views' ? <>
-            <Pressable accessibilityRole="button" accessibilityState={{ expanded: technical }} onPress={() => setTechnical((v) => !v)}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t(technical ? 'doctorAudit.hideTechnical' : 'doctorAudit.showTechnical')}
+              accessibilityState={{ expanded: technical }} onPress={() => setTechnical((v) => !v)}>
               <AppText variant="secondary" color={colors.muted}>{t(technical ? 'doctorAudit.hideTechnical' : 'doctorAudit.showTechnical')}</AppText>
             </Pressable>
             {technical && shown === 'gate' ? a.gateRuns.map((r) => <GlassCard key={`technical-${r.id}`} airy>

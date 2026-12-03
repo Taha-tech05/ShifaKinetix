@@ -19,8 +19,12 @@ const REPORT = { audience: 'doctor', label: 'draft, awaiting clinician review', 
 const AUDIT = { intakeId: 'intake-1', ruleVersion: 'shoulder-2',
   gateRuns: [{ id: 1, ts: '2026-10-14T10:00:00+00:00', cause: 'answer_sync', verdict: 'CLARIFY',
     firedRules: [{ ruleId: 'R_TEST', reason: 'an unanswered question', source: 'Test source' }], matchedAnswers: [], ruleVersion: 'shoulder-2' }],
-  answerHistory: [{ seq: 1, receivedAt: '2026-10-14T10:00:01+00:00', questionId: 'injury', answer: { questionId: 'injury', state: 'answered', value: false },
-    contentVersion: 'shoulder-2', idempotencyKey: 'k1' }],
+  answerHistory: [
+    { seq: 1, receivedAt: '2026-10-14T10:00:01+00:00', questionId: 'injury', answer: { questionId: 'injury', state: 'answered', value: true },
+      contentVersion: 'shoulder-2', idempotencyKey: 'k1' },
+    { seq: 2, receivedAt: '2026-10-14T10:01:01+00:00', questionId: 'injury', answer: { questionId: 'injury', state: 'answered', value: false },
+      contentVersion: 'shoulder-2', idempotencyKey: 'k2' },
+  ],
   contextHistory: [{ seq: 1, receivedAt: '2026-10-14T10:00:02+00:00', context: { regionId: 'shoulder_right_front', appAnswers: [], movements: [{}, {}] },
     contentVersion: 'shoulder-2', idempotencyKey: 'k2' }],
   doctorActions: [{ id: 1, at: '2026-10-14T10:05:00+00:00', doctorId: 'demo-doctor', action: 'viewed_audit' }] };
@@ -114,7 +118,9 @@ function server(rows: Row[], gate: Record<string, string | number> = {}, role: '
     return json({}, 404);
   });
 }
-const order = () => (JSON.stringify(tree.toJSON()).match(/"(?:Urgent|Not sure|Safe|Could not load)"/g) ?? []).map((x) => x.replace(/"/g, ''));
+const cardLabels = () => tree.root.findAll((n) => (n.type as unknown) === 'Pressable'
+  && typeof n.props.accessibilityLabel === 'string' && n.props.accessibilityLabel.startsWith('Patient.')).map((n) => n.props.accessibilityLabel as string);
+const order = () => (JSON.stringify(tree.toJSON()).match(/"(?:Urgent|Clarify|Routine|Not recorded)"/g) ?? []).map((x) => x.replace(/"/g, ''));
 const direct = () => new ApiClient('https://demo.example', 'tok', fetch, false, 200);
 
 describe('latest cases', () => {
@@ -122,7 +128,7 @@ describe('latest cases', () => {
   test('lists every assessment urgent first, judged by the server, with no ID typing', async () => {
     connect('doctor', ''); server(ALL);
     await render(<DoctorLookup />);
-    expect(order().slice(0, 3)).toEqual(['Urgent', 'Not sure', 'Safe']);
+    expect(cardLabels().map((label) => label.split('. ')[2])).toEqual(['Urgent', 'Clarify', 'Routine']);
     expect(text()).toContain('Latest cases');
     expect(tree.root.findAll((n) => (n.type as unknown) === 'TextInput')).toHaveLength(0);
     expect(urls().filter((u) => u.includes('/intakes?'))).toEqual(['https://demo.example/intakes?limit=200&offset=0']);
@@ -132,7 +138,7 @@ describe('latest cases', () => {
     connect('doctor', ''); server(ALL);
     const push = jest.spyOn(expoRouter.router, 'push');
     await render(<DoctorLookup />);
-    const danger = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && String(n.props.accessibilityLabel).startsWith('Urgent:'))[0];
+    const danger = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && String(n.props.accessibilityLabel).includes('. Urgent.'))[0];
     await act(async () => { danger.props.onPress(); });
     expect(useServer.getState().lookupId).toBe('demo-case-danger');
     expect(push).toHaveBeenCalledWith('/server/doctor/report');
@@ -142,13 +148,13 @@ describe('latest cases', () => {
     connect('doctor', ''); server([['demo-case-safe', 'SAFE'], ['intake-77', 'RED_FLAG']]);
     await render(<DoctorLookup />);
     expect(text()).toContain('Patient'); expect(text()).toContain('Knee');
-    expect(order()[0]).toBe('Urgent');
+    expect(cardLabels()[0]).toContain('. Urgent.');
     expect(text()).not.toContain('intake-77');
   });
   test('with no recorded gate run the server is asked, and an answer it cannot give is never safe nor placed after the safe ones', async () => {
     connect('doctor', ''); server([['safe', 'SAFE'], ['broken', null], ['fresh', null], ['unsure', 'CLARIFY']], { broken: 500, fresh: 'RED_FLAG' });
     await render(<DoctorLookup />);
-    expect(order().slice(0, 4)).toEqual(['Urgent', 'Not sure', 'Could not load', 'Safe']);
+    expect(cardLabels().map((label) => label.split('. ')[2])).toEqual(['Urgent', 'Clarify', 'Not recorded', 'Routine']);
     expect(urls().filter((u) => u.endsWith('/gate')).sort()).toEqual(['broken', 'fresh', 'safe', 'unsure'].map((id) => `https://demo.example/intakes/${id}/gate`).sort());
   });
   test('if no case can be judged it says so and shows no verdict', async () => {
@@ -156,7 +162,7 @@ describe('latest cases', () => {
     await render(<DoctorLookup />);
     expect(text()).toContain('None of the cases could be loaded');
     expect(text()).toContain('This is not a result');
-    expect(order().every((x) => x === 'Could not load')).toBe(true);
+    expect(order().every((x) => x === 'Not recorded')).toBe(true);
     expect(text()).not.toContain('"Safe"');
   });
   test.each([['a server error', async () => json({}, 503)], ['a network failure', async () => { throw new Error('Network request failed'); }],
@@ -275,7 +281,9 @@ describe('audit trail', () => {
     expect(request.mock.calls.every((c) => (c[1]?.method ?? 'GET') === 'GET')).toBe(true);
   });
   test('an unknown answer is shown as unknown, never as a yes or a no', async () => {
-    const a = { ...AUDIT, answerHistory: [{ ...AUDIT.answerHistory[0], answer: { questionId: 'injury', state: 'unknown', value: null } }] };
+    const a = { ...AUDIT, answerHistory: [
+      AUDIT.answerHistory[0], { ...AUDIT.answerHistory[1], answer: { questionId: 'injury', state: 'unknown', value: null } },
+    ] };
     connect('doctor'); serverRole('doctor', { '/audit': [a] });
     await render(<DoctorAudit />);
     await choose('Answer changes');

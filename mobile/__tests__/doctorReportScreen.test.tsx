@@ -79,6 +79,7 @@ describe('validation of the current doctor report shape', () => {
 describe('DoctorReportScreen', () => {
   test('shoulder: header, gate, facts, narrowing, differential in server order, write-up label, evidence with credit', async () => {
     await show(SHOULDER);
+    await press('Write-up. Expand');
     // first view: nothing technical (sources, ids, scores, reference text) until the doctor asks for it
     for (const w of ['demo-1', 'Source: Src 2009', 'A quoted sentence.', 'Score 0.71']) expect(out()).not.toContain(w);
     for (const w of ['Draft, awaiting clinician review', 'AI-generated, not a diagnosis']) expect(out()).toContain(w);

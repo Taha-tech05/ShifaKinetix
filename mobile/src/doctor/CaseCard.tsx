@@ -7,6 +7,7 @@ import { useT } from '../store/settings';
 import { GlassCard } from '../ui/GlassCard';
 import { useTheme } from '../ui/ThemeProvider';
 import { CareBadge } from './CareBadge';
+import { CARE_LABEL, careKey } from './careLevel';
 import { initials } from './DoctorPage';
 import { agoParts } from './time';
 
@@ -17,9 +18,10 @@ export function CaseCard({ row, onPress }: { row: CaseRow; onPress: () => void }
   const name = row.patientName ?? t('doctorUi.patient');
   const area = t(`care.area.${row.region}` as TKey);
   const ago = agoParts(row.createdAt);
+  const care = t(CARE_LABEL[careKey(row.verdict, row.level)]);
   const reason = row.topReason ?? (row.verdict === 'SAFE' ? t('doctorUi.noDangerSigns') : row.verdict ? t('doctorUi.reasonNone') : t('doctorUi.notChecked'));
   return (
-    <GlassCard row airy onPress={onPress} accessibilityLabel={`${name}. ${area}. ${reason}`}>
+    <GlassCard row airy onPress={onPress} accessibilityLabel={`${name}. ${area}. ${care}. ${reason}`}>
       <View style={[styles.avatar, { backgroundColor: colors.accentFill }]}>
         <AppText variant="bodyStrong" color={colors.onAccent}>{initials(name)}</AppText>
       </View>

@@ -598,6 +598,7 @@ Response (200):
     ],
     "cluster": false
   },
+  "selection": null,
   "muscleNote": "Demo note: the movement results are listed above.",
   "movementsNotUsed": [],
   "evidence": {
