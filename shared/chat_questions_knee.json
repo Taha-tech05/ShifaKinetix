@@ -1,0 +1,49 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {
+      "id": "CHAT_KNEE_FRONT_BACK",
+      "wording": "Where around your knee do you feel the discomfort most?",
+      "type": "choice",
+      "options": [
+        "Front",
+        "Back"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_KNEE_INNER_OUTER",
+      "wording": "Is it more on the inner or outer side of your knee?",
+      "type": "choice",
+      "options": [
+        "Inner",
+        "Outer"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_KNEE_BEND",
+      "wording": "Does bending your knee change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_KNEE_STRAIGHTEN",
+      "wording": "Does straightening your knee change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

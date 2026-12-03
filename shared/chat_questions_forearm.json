@@ -1,0 +1,50 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {
+      "id": "CHAT_FOREARM_UPPER_LOWER",
+      "wording": "Where along your forearm do you feel the discomfort most?",
+      "type": "choice",
+      "options": [
+        "Near the elbow",
+        "Middle",
+        "Near the wrist"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_FOREARM_PALM_SIDE",
+      "wording": "Is it more on the palm side or back of your forearm?",
+      "type": "choice",
+      "options": [
+        "Palm side",
+        "Back"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_FOREARM_WRIST_MOVE",
+      "wording": "Does moving your wrist change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_FOREARM_ELBOW_MOVE",
+      "wording": "Does bending your elbow change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

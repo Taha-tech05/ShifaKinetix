@@ -4,7 +4,7 @@ import { ResultBody } from './result';
 /** The same thread as the result: the report as the bot's messages, then its question "AI chat or doctor?". */
 export default function Choice() {
   return (
-    <SafeGuard>
+    <SafeGuard routineOnly>
       <ResultBody />
     </SafeGuard>
   );

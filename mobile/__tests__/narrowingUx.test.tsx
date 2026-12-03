@@ -200,8 +200,9 @@ describe('fix 2: the non-muscle conclusion only at the end', () => {
     expect(ASSISTANT_ENABLED).toBe(true);
     // the one entry is the question under the report, and the flag removes both the choice and a preselected AI chat
     const handoff = src('handoff/Handoff.tsx');
-    expect(handoff).toContain("(c !== 'ai' || ASSISTANT_ENABLED)");
-    expect(handoff).toContain("(initial !== 'ai' || ASSISTANT_ENABLED)");
+    expect(handoff).toContain('const allowAi = ASSISTANT_ENABLED && routine;');
+    expect(handoff).toContain("(initial !== 'ai' || allowAi)");
+    expect(handoff).toContain("c !== 'ai' || allowAi");
     for (const f of ['app/report/result.tsx', 'app/report/movement.tsx', 'components/narrowing/CandidateStrip.tsx']) expect(src(f)).not.toMatch(/<Assistant|assistantButton|ChatButton/i);
   });
 

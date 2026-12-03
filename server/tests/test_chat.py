@@ -5,7 +5,8 @@ import pytest
 from sqlalchemy import text as sql
 from test_api import answer, api, complete_screen, doctor, login, patient, send  # noqa: F401
 
-from app import chat, phrase_detector, threads
+from app import chat, phrase_detector, store, threads
+from app.chat_questions import questions_for
 from app.report import REFERRAL
 from app.text_filter import blocked_reasons
 
@@ -109,6 +110,39 @@ def test_an_ordinary_message_gets_a_safe_fixed_reply_and_an_audited_gate_run(api
     causes = audit_causes(api, doctor)
     assert len(causes) > before and "chat_message" in causes
 
+
+def test_chat_starts_with_structured_followups_and_persists_unknown_answers(api, safe):
+    opened = api.post(f"/intakes/{INTAKE}/chat", json={"start": True}, headers=safe)
+    assert opened.status_code == 200, opened.text
+    first = opened.json()
+    assert first["gate"] == {"verdict": "SAFE", "level": "ROUTINE"}
+    assert first["next"]["action"] == "ask_question"
+    assert first["next"]["wording"] == first["reply"]["text"]
+    assert first["next"]["options"]
+    answered = api.post(f"/intakes/{INTAKE}/chat", json={"questionId": first["next"]["questionId"], "value": "unknown"}, headers=safe)
+    assert answered.status_code == 200, answered.text
+    second = answered.json()
+    assert second["next"]["action"] == "ask_question"
+    assert second["next"]["questionId"] != first["next"]["questionId"]
+    with api.app.state.engine.begin() as c:
+        saved = store.current_context(c, INTAKE)["appAnswers"]
+    assert saved == [{"questionId": first["next"]["questionId"], "type": first["next"]["type"], "value": None, "state": "unknown"}]
+    assert len(questions_for("shoulder")) == 4
+
+
+def test_unsupported_region_gets_doctor_handoff_without_chat_questions(api, safe):
+    with api.app.state.engine.begin() as c:
+        c.execute(sql("UPDATE intakes SET region='unknown' WHERE id=:id"), {"id": INTAKE})
+    opened = api.post(f"/intakes/{INTAKE}/chat", json={"start": True}, headers=safe)
+    assert opened.status_code == 200, opened.text
+    result = opened.json()
+    assert result["reply"]["text"] == "Guided assessment is not available for this area yet. Please talk to a doctor."
+    assert result["next"] == {"action": "doctor"}
+    assert result["reply"]["kind"] == "notice"
+
+    followup = say(api, safe, "Can you help me with this area?")
+    assert followup["reply"]["text"] == "Guided assessment is not available for this area yet. Please talk to a doctor."
+    assert followup["next"] == {"action": "doctor"}
 
 def test_the_gate_runs_again_on_every_message(api, safe, doctor):
     counts = []

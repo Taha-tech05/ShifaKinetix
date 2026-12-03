@@ -18,8 +18,9 @@ import { isSafe, routeAfterGate } from './intake';
  * A stricter result from the server for the open assessment also blocks these screens (server/serverStop.ts). It only ever adds
  * a stop: without the phone's own SAFE nothing here is shown, whatever the server says.
  */
-export function SafeGuard({ children }: { children: React.ReactNode }) {
+export function SafeGuard({ children, routineOnly = false }: { children: React.ReactNode; routineOnly?: boolean }) {
   const verdict = useSession((s) => s.gateVerdict);
+  const level = useSession((s) => s.gateOutput?.level);
   const reaskDone = useSession((s) => s.reaskDone);
   const fingerprint = useSession(safetyFingerprint);
   const answers = useSession((s) => s.answers);
@@ -53,9 +54,12 @@ export function SafeGuard({ children }: { children: React.ReactNode }) {
   if (open.includes(UNMAPPED)) return <Redirect href="/report/urgent" />;
   if (open.length > 0) return <Redirect href={`/report/danger?review=${open[0]}` as never} />;
   if (rechecking) return <AppText>Saving and verifying safety answers…</AppText>;
-  if (isSafe(verdict)) return confirmed && confirmed.fingerprint === fingerprint && confirmed.answers === answers
-    && confirmed.movements === movements && confirmed.selection === selection
-    ? <>{children}</> : <AppText>Verifying saved safety answers…</AppText>;
+  if (isSafe(verdict)) {
+    if (!confirmed || confirmed.fingerprint !== fingerprint || confirmed.answers !== answers
+      || confirmed.movements !== movements || confirmed.selection !== selection) return <AppText>Verifying saved safety answers…</AppText>;
+    if (routineOnly && level !== 'ROUTINE') return <Redirect href="/report/result" />;
+    return <>{children}</>;
+  }
   if (verdict === null) return <Redirect href="/report/danger" />;
   return <Redirect href={routeAfterGate(verdict, reaskDone) as never} />;
 }
