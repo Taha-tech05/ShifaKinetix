@@ -41,6 +41,6 @@ export function snapshots(history: AuditTrail['contextHistory']): Snapshot[] {
 export type AuditTab = 'gate' | 'answers' | 'snapshots' | 'views';
 /** The tabs that have something to show. A tab with no entries is not offered, and nothing is made up for it. */
 export function auditTabs(a: AuditTrail): AuditTab[] {
-  const tabs: [AuditTab, number][] = [['gate', a.gateRuns.length], ['answers', answerChanges(a.answerHistory).length], ['snapshots', a.contextHistory.length], ['views', a.doctorActions.length]];
+  const tabs: [AuditTab, number][] = [['gate', a.gateRuns.length], ['answers', a.answerHistory.length], ['snapshots', a.contextHistory.length], ['views', a.doctorActions.length]];
   return tabs.filter(([, n]) => n > 0).map(([k]) => k);
 }

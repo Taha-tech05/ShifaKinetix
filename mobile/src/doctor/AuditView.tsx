@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Screen } from '../components/Screen';
 import { t as translate } from '../i18n';
+import { bankFor } from '../gate/evaluate';
 import type { AuditTrail } from '../reports/validation';
 import { useServer } from '../server/connection';
 import { DoctorRequired, useDoctorApi } from '../server/doctorAccess';
@@ -43,6 +44,13 @@ export function AuditView() {
   const snaps = useMemo(() => (a ? snapshots(a.contextHistory) : []), [a]);
   if (!doctor || !id) return <DoctorRequired title={t('serverUi.auditTrail')} />;
   const shown: AuditTab | null = a ? (tabs.includes(tab) ? tab : tabs[0] ?? null) : null;
+  const bank = bankFor(a?.region);
+  const answerText = (answer: Record<string, unknown>) => {
+    if (answer.state === 'unknown' || answer.value === null || answer.value === undefined) return t('doctorAudit.notSure');
+    if (answer.value === true) return t('doctorAudit.yes');
+    if (answer.value === false) return t('doctorAudit.no');
+    return typeof answer.value === 'string' || typeof answer.value === 'number' ? String(answer.value) : t('doctorAudit.recorded');
+  };
   const answerLabel = (value: string) => value === 'true' ? t('doctorAudit.yes') : value === 'false' ? t('doctorAudit.no') : value === 'unknown' ? t('doctorAudit.notSure') : value;
   const verdictLabel = (v: string) => t(v === 'RED_FLAG' ? 'serverUi.chipUrgent' : v === 'CLARIFY' ? 'serverUi.chipNotSure' : 'serverUi.chipSafe');
   const actionLabel = (action: string) => {
@@ -52,6 +60,7 @@ export function AuditView() {
   return (
     <Screen title={t('serverUi.auditTrail')} roleLabel={t('serverUi.roleDoctorChip')} onBack={() => router.back()}>
       <AppText variant="secondary" color={colors.muted}>{t('serverUi.auditIntro', { id })}</AppText>
+      <AppText variant="secondary" color={colors.muted}>{t('serverUi.demoNote')}</AppText>
       {!a && !state.error ? <AppText accessibilityRole="alert">{t('serverUi.auditLoading')}</AppText> : null}
       <Problem text={state.error ? t('serverUi.auditUnavailable', { error: state.error }) : ''} />
       {a ? (
@@ -71,13 +80,15 @@ export function AuditView() {
               ))}
             </GlassCard>
           )) : null}
-          {shown === 'answers' ? changes.map((c) => (
-            <GlassCard key={`${c.seq}`} airy>
-              <AppText variant="bodyStrong">{prettyId(c.questionId.replace(/^Q_SAFETY_/i, ''))}</AppText>
-              <AppText>{t('doctorUi.auditChange', { from: answerLabel(c.from), to: answerLabel(c.to) })}</AppText>
-              <AppText variant="secondary" color={colors.muted}>{stamp(c.at)}</AppText>
-            </GlassCard>
-          )) : null}
+          {shown === 'answers' ? a.answerHistory.map((entry) => {
+            const wording = bank?.questions.find((q) => q.questionId === entry.questionId)?.wording ?? t('doctorAudit.additionalAnswer');
+            const change = changes.find((c) => c.seq === entry.seq);
+            return <GlassCard key={entry.seq} airy>
+              <AppText variant="bodyStrong">{wording}</AppText>
+              <AppText>{change ? t('doctorUi.auditChange', { from: answerLabel(change.from), to: answerText(entry.answer) }) : answerText(entry.answer)}</AppText>
+              <AppText variant="secondary" color={colors.muted}>{stamp(entry.receivedAt)}</AppText>
+            </GlassCard>;
+          }) : null}
           {shown === 'snapshots' ? snaps.map((s) => (
             <GlassCard key={s.seq} airy>
               <AppText variant="bodyStrong">{stamp(s.at)}</AppText>

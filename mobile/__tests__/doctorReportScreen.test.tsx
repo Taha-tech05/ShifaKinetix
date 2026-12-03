@@ -43,6 +43,11 @@ const STOPPED = { ...base, intakeId: 'red-1', region: 'shoulder', downstream: 'b
 
 let tree: ReturnType<typeof create>;
 const out = () => JSON.stringify(tree.toJSON());
+async function press(label: string) {
+  const button = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === label)[0];
+  expect(button).toBeDefined();
+  await act(async () => { button.props.onPress(); });
+}
 async function show(r: unknown, role: DoctorReportAccess['role'] = 'doctor') {
   const load = jest.fn(async () => r as DoctorReport);
   await act(async () => { tree = create(<DoctorReportScreen access={{ role, load }} />); });
@@ -88,11 +93,13 @@ describe('DoctorReportScreen', () => {
   });
   test('an unsure fact is shown as Not sure, never as No', async () => {
     await show({ ...SHOULDER, facts: [{ label: 'Fever', value: 'unknown' }] });
+    await press('All answers. Expand');
     expect(out()).toContain('Fever: Not sure');
     expect(out()).not.toContain('Fever: No"');
   });
   test('knee without a table: calm message, gate/facts/narrowing, no differential list', async () => {
     await show(KNEE_NO_TABLE);
+    await press('All answers. Expand');
     const s = out();
     expect(s).toContain('No condition table for this region yet; showing the gate result, facts and narrowing only.');
     expect(s).toContain('Knee'); expect(s).toContain('Quadriceps'); expect(s).toContain('Can you bear weight?: Not sure');
@@ -113,8 +120,9 @@ describe('DoctorReportScreen', () => {
   });
   test('gate not SAFE: only the gate result and facts, no differential, narrowing, write-up or evidence', async () => {
     await show(STOPPED);
+    await press('All answers. Expand');
     const s = out();
-    expect(s).toContain('Chest pressure now'); expect(s).toContain('Chest pressure: Yes'); expect(s).toContain('RED_FLAG');
+    expect(s).toContain('Chest pressure now'); expect(s).toContain('Chest pressure: Yes'); expect(s).toContain('Urgent');
     for (const w of ['Ranked differential', 'AI-generated', 'Reference text', 'Muscles that may be involved']) expect(s).not.toContain(w);
   });
   test('loading state, then an error in plain words (no raw server text)', async () => {

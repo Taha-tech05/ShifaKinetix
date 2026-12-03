@@ -95,6 +95,7 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
   const t = useT();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { gate } = report;
+  const [details, setDetails] = useState(false);
   const [audit, setAudit] = useState<AuditTrail | null>(null);
   const load = extras.loadAudit;
   useEffect(() => {
@@ -142,10 +143,11 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
         </View>;
       })}
     </Section>
-    <Section title={t('doctorAudit.technicalTitle')} open={false}>
+    {details ? <Section title={t('doctorAudit.technicalTitle')}>
+      <AppText variant="secondary">{t('doctorReport.intake', { id: report.intakeId })}</AppText>
       <AppText variant="secondary">{t('doctorReport.gateVerdict', { verdict: gate.verdict })}{gate.level ? ` · ${t('doctorReport.gateLevel', { level: gate.level })}` : ''}</AppText>
       {gate.firedRules.map((rule) => <AppText key={rule.ruleId} variant="secondary" color={colors.muted}>{`${rule.ruleId} · ${rule.source}`}</AppText>)}
-    </Section>
+    </Section> : null}
 
     {audit && (changed! > 0 || flips! > 0) ? (
       <GlassCard airy padding={14} onPress={extras.onOpenAudit} accessibilityLabel={t('doctorUi.changesTitle')} style={styles.changes}>
@@ -186,9 +188,11 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
             {(item.contradictedFacts ?? []).map((f) => <Chip key={`c${f}`} tone="warn" label={f} icon="close" accessibilityLabel={`${t('doctorUi.contradicted')}: ${f}`} />)}
             {(item.unknownFacts ?? []).map((f) => <Chip key={`u${f}`} label={f} icon="help" accessibilityLabel={`${t('doctorUi.unknownFact')}: ${f}`} />)}
           </View>
-          <AppText variant="secondary" color={colors.muted}>{t('doctorReport.source', { source: item.source })}</AppText>
-          <AppText variant="secondary" color={colors.muted}>{item.label ?? t('doctorReport.draft')}</AppText>
-          {typeof item.score === 'number' ? <AppText variant="secondary" color={colors.muted}>{t('doctorReport.score', { score: item.score })}</AppText> : null}
+          {details ? <>
+            <AppText variant="secondary" color={colors.muted}>{t('doctorReport.source', { source: item.source })}</AppText>
+            <AppText variant="secondary" color={colors.muted}>{item.label ?? t('doctorReport.draft')}</AppText>
+            {typeof item.score === 'number' ? <AppText variant="secondary" color={colors.muted}>{t('doctorReport.score', { score: item.score })}</AppText> : null}
+          </> : null}
         </View>)}
       </Section>
 
@@ -198,7 +202,7 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
         {report.muscleNote ? <AppText>{report.muscleNote}</AppText> : null}
       </Section>
 
-      {report.evidence && report.evidence.items.length > 0 ? (
+      {details && report.evidence && report.evidence.items.length > 0 ? (
         <Section title={t('doctorReport.evidenceTitle')} open={false}>
           <AppText variant="secondary" color={colors.muted}>{report.evidence.label}</AppText>
           {report.evidence.items.map((it) => <View key={it.conditionId} style={styles.item}>
@@ -219,6 +223,7 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
         {extras.onOpenAudit ? <Button variant="outline" label={t('doctorUi.viewAudit')} icon="document-text-outline" onPress={extras.onOpenAudit} /> : null}
       </View>
     ) : null}
+    <Button variant="outline" label={t(details ? 'doctorReport.hideDetails' : 'doctorReport.showDetails')} onPress={() => setDetails((value) => !value)} />
   </View>;
 }
 

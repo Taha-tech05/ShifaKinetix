@@ -47,7 +47,9 @@ function serverRole(role: 'patient' | 'doctor', routes: Record<string, [unknown,
     return json({}, 404);
   });
 }
-async function render(el: React.ReactElement) { await act(async () => { tree = create(el); }); }
+async function render(el: React.ReactElement) {
+  await act(async () => { tree = create(el); await new Promise((resolve) => setTimeout(resolve, 0)); await new Promise((resolve) => setTimeout(resolve, 0)); });
+}
 const urls = () => request.mock.calls.map((c) => String(c[0]));
 
 beforeEach(() => { request = jest.spyOn(globalThis, 'fetch'); });
@@ -92,7 +94,8 @@ describe('every doctor screen carries the demo notice and the Doctor chip', () =
   });
 });
 
-const GATE = (verdict: string) => ({ verdict, firedRules: verdict === 'SAFE' ? [] : [{ ruleId: 'R', reason: 'r', source: 's', matchedAnswers: [] }] });
+const GATE = (verdict: string) => ({ verdict, level: verdict === 'SAFE' ? 'ROUTINE' : verdict === 'RED_FLAG' ? 'URGENT' : null,
+  firedRules: verdict === 'SAFE' ? [] : [{ ruleId: 'R', reason: 'r', source: 's', matchedAnswers: [] }] });
 type Row = [id: string, verdict: string | null, thread?: string | null];
 const item = ([intakeId, lastGateVerdict, threadStatus = null]: Row) => ({ intakeId, region: 'knee', createdAt: '2026-11-29T10:00:00+00:00',
   lastGateVerdict, threadStatus, patientId: 'p-1', patientName: null });
@@ -104,7 +107,8 @@ function server(rows: Row[], gate: Record<string, string | number> = {}, role: '
     if (page) return json({ intakes: rows.slice(Number(page[2]), Number(page[2]) + Number(page[1])).map(item), total });
     const m = /\/intakes\/([^/]+)\/gate$/.exec(url);
     if (m) {
-      const v = gate[decodeURIComponent(m[1])];
+      const intakeId = decodeURIComponent(m[1]);
+      const v = gate[intakeId] ?? rows.find(([id]) => id === intakeId)?.[1] ?? null;
       return typeof v === 'string' ? json(GATE(v)) : json({}, typeof v === 'number' ? v : 404);
     }
     return json({}, 404);
@@ -115,13 +119,14 @@ const direct = () => new ApiClient('https://demo.example', 'tok', fetch, false, 
 
 describe('latest cases', () => {
   const ALL: Row[] = [['demo-case-safe', 'SAFE'], ['demo-case-danger', 'RED_FLAG'], ['demo-case-unsure', 'CLARIFY']];
-  test('lists every assessment urgent first, from the server list, with no ID typing and no gate run', async () => {
+  test('lists every assessment urgent first, judged by the server, with no ID typing', async () => {
     connect('doctor', ''); server(ALL);
     await render(<DoctorLookup />);
     expect(order().slice(0, 3)).toEqual(['Urgent', 'Not sure', 'Safe']);
     expect(text()).toContain('Latest cases');
     expect(tree.root.findAll((n) => (n.type as unknown) === 'TextInput')).toHaveLength(0);
-    expect(urls().filter((u) => !u.endsWith('/auth/me'))).toEqual(['https://demo.example/intakes?limit=200&offset=0']);
+    expect(urls().filter((u) => u.includes('/intakes?'))).toEqual(['https://demo.example/intakes?limit=200&offset=0']);
+    expect(urls().filter((u) => u.endsWith('/gate'))).toHaveLength(3);
   });
   test('tapping a case opens its doctor report', async () => {
     connect('doctor', ''); server(ALL);
@@ -136,15 +141,15 @@ describe('latest cases', () => {
   test('an assessment this phone never uploaded is listed too, and ranked by its own verdict', async () => {
     connect('doctor', ''); server([['demo-case-safe', 'SAFE'], ['intake-77', 'RED_FLAG']]);
     await render(<DoctorLookup />);
-    expect(text()).toContain('Patient · knee');
+    expect(text()).toContain('Patient'); expect(text()).toContain('Knee');
     expect(order()[0]).toBe('Urgent');
-    expect(text().indexOf('intake-77')).toBeLessThan(text().indexOf('demo-case-safe'));
+    expect(text()).not.toContain('intake-77');
   });
   test('with no recorded gate run the server is asked, and an answer it cannot give is never safe nor placed after the safe ones', async () => {
     connect('doctor', ''); server([['safe', 'SAFE'], ['broken', null], ['fresh', null], ['unsure', 'CLARIFY']], { broken: 500, fresh: 'RED_FLAG' });
     await render(<DoctorLookup />);
     expect(order().slice(0, 4)).toEqual(['Urgent', 'Not sure', 'Could not load', 'Safe']);
-    expect(urls().filter((u) => u.endsWith('/gate')).sort()).toEqual(['https://demo.example/intakes/broken/gate', 'https://demo.example/intakes/fresh/gate']);
+    expect(urls().filter((u) => u.endsWith('/gate')).sort()).toEqual(['broken', 'fresh', 'safe', 'unsure'].map((id) => `https://demo.example/intakes/${id}/gate`).sort());
   });
   test('if no case can be judged it says so and shows no verdict', async () => {
     connect('doctor', ''); server([['a', null], ['b', null]], { a: 503, b: 503 });
@@ -165,7 +170,7 @@ describe('latest cases', () => {
   test('an empty server says so', async () => {
     connect('doctor', ''); server([]);
     await render(<DoctorLookup />);
-    expect(text()).toContain('The server has no assessments yet.');
+    expect(text()).toContain('No cases yet');
   });
   test('cases are not asked for as a patient', async () => {
     connect('patient', ''); server(ALL, {}, 'patient');
@@ -184,7 +189,7 @@ describe('latest cases', () => {
     server([['plain', 'SAFE'], ['held', 'SAFE', 'open'], ['gone', 'SAFE', 'open']], { held: 'CLARIFY', gone: 503 });
     const { rows } = await loadCases(direct());
     expect(rows.map((r) => [r.id, r.verdict])).toEqual([['held', 'CLARIFY'], ['gone', null], ['plain', 'SAFE']]);
-    expect(urls().filter((u) => u.endsWith('/gate')).sort()).toEqual(['https://demo.example/intakes/gone/gate', 'https://demo.example/intakes/held/gate']);
+    expect(urls().filter((u) => u.endsWith('/gate')).sort()).toEqual(['gone', 'held', 'plain'].map((id) => `https://demo.example/intakes/${id}/gate`).sort());
   });
   test('safety checks are asked a few at a time, every case is still judged and the order is unchanged', async () => {
     const many: Row[] = Array.from({ length: 23 }, (_, n) => [`g-${n}`, null]);
@@ -209,7 +214,8 @@ describe('latest cases', () => {
     const { rows } = await loadCases(direct());
     expect(rows).toHaveLength(450);
     expect(rows[0].id).toBe('i-449');
-    expect(urls()).toEqual([0, 200, 400].map((o) => `https://demo.example/intakes?limit=200&offset=${o}`));
+    expect(urls().filter((u) => u.includes('/intakes?'))).toEqual([0, 200, 400].map((o) => `https://demo.example/intakes?limit=200&offset=${o}`));
+    expect(urls().filter((u) => u.endsWith('/gate'))).toHaveLength(450);
   });
   test('more assessments than are read: the screen says some, urgent ones perhaps, are missing, without saying which', async () => {
     connect('doctor', ''); server(ALL, {}, 'doctor', 5000);
@@ -224,7 +230,6 @@ describe('doctor report', () => {
     connect('doctor', 'intake-1'); serverRole('doctor', { '/doctor-report': [REPORT] });
     await render(<DoctorReportRoute />);
     expect(text()).toContain('Doctor report');
-    expect(text()).toContain('shoulder_right_front');
     expect(text()).toContain('Subacromial impingement');
     expect(urls().filter((u) => u.endsWith('/doctor-report'))).toEqual(['https://demo.example/intakes/intake-1/doctor-report']);
   });
@@ -249,14 +254,23 @@ describe('doctor report', () => {
 });
 
 describe('audit trail', () => {
+  const choose = async (label: string) => {
+    const tab = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === label)[0];
+    expect(tab).toBeDefined();
+    await act(async () => { tab.props.onPress(); });
+  };
   test('shows gate runs, answers, snapshots and doctor views, read-only', async () => {
     connect('doctor'); serverRole('doctor', { '/audit': [AUDIT] });
     await render(<DoctorAudit />);
-    expect(text()).toContain('Server gate runs (1)');
-    expect(text()).toContain('R_TEST (an unanswered question; Test source)');
-    expect(text()).toContain('injury = false');
-    expect(text()).toContain('shoulder_right_front · 0 app answers · 2 movements');
-    expect(text()).toContain('demo-doctor · viewed_audit');
+    expect(text()).toContain('Demo only, not for real patients.');
+    expect(text()).toContain('an unanswered question');
+    expect(text()).not.toContain('R_TEST'); expect(text()).not.toContain('Test source');
+    await choose('Answer changes');
+    expect(text()).toContain('Additional answer'); expect(text()).toContain('No'); expect(text()).not.toContain('injury = false');
+    await choose('Doctor views');
+    expect(text()).toContain('Audit history opened'); expect(text()).not.toContain('viewed_audit');
+    await choose('Show technical details');
+    expect(text()).toContain('demo-doctor'); expect(text()).toContain('viewed_audit');
     expect(urls().filter((u) => u.endsWith('/audit'))).toEqual(['https://demo.example/intakes/intake-1/audit']);
     expect(request.mock.calls.every((c) => (c[1]?.method ?? 'GET') === 'GET')).toBe(true);
   });
@@ -264,7 +278,9 @@ describe('audit trail', () => {
     const a = { ...AUDIT, answerHistory: [{ ...AUDIT.answerHistory[0], answer: { questionId: 'injury', state: 'unknown', value: null } }] };
     connect('doctor'); serverRole('doctor', { '/audit': [a] });
     await render(<DoctorAudit />);
-    expect(text()).toContain('injury = unknown');
+    await choose('Answer changes');
+    expect(text()).toContain('Not sure');
+    expect(text()).not.toContain('injury = unknown');
   });
   test.each([[401], [403], [404], [500]])('HTTP %i is "unavailable" and shows no history', async (status) => {
     connect('doctor'); serverRole('doctor', { '/audit': [{ detail: {} }, status] });
