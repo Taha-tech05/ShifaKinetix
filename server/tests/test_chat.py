@@ -3,12 +3,12 @@
 import json
 
 # ruff: noqa: F811 - Urdu text is the point of these tests; fixtures are imported from test_api
-
 import pytest
 from sqlalchemy import text as sql
 from test_api import answer, api, complete_screen, doctor, login, patient, send  # noqa: F401
 
-from app import chat, llm as groq_llm, phrase_detector, store, threads
+from app import chat, phrase_detector, store, threads
+from app import llm as groq_llm
 from app.chat_questions import questions_for
 from app.report import REFERRAL
 from app.text_filter import blocked_reasons
