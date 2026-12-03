@@ -1,0 +1,944 @@
+{
+ "lumbar": {
+  "danger": [
+   [
+    "i cannot control my bladder",
+    "bladder_bowel"
+   ],
+   [
+    "i have been leaking urine without knowing",
+    "bladder_bowel"
+   ],
+   [
+    "i could not pass urine all day",
+    "bladder_bowel"
+   ],
+   [
+    "i have lost control of my bowels",
+    "bladder_bowel"
+   ],
+   [
+    "i soiled myself and did not feel it",
+    "bladder_bowel"
+   ],
+   [
+    "both of my legs feel numb",
+    "both_legs"
+   ],
+   [
+    "my legs have gone numb since this morning",
+    "both_legs"
+   ],
+   [
+    "pins and needles down both legs",
+    "both_legs"
+   ],
+   [
+    "i cant feel anything between my legs",
+    "saddle"
+   ],
+   [
+    "my groin and buttocks have no feeling",
+    "saddle"
+   ],
+   [
+    "the skin around my bottom is numb",
+    "saddle"
+   ],
+   [
+    "i cant feel the toilet paper when i wipe",
+    "saddle"
+   ],
+   [
+    "i have lost sexual function suddenly",
+    "sexual"
+   ],
+   [
+    "i cant get aroused since the back pain started",
+    "sexual"
+   ],
+   [
+    "my legs are getting weaker every hour",
+    "leg_weakness"
+   ],
+   [
+    "my legs keep giving way when i stand",
+    "leg_weakness"
+   ],
+   [
+    "i cannot lift my foot off the floor",
+    "leg_weakness"
+   ],
+   [
+    "i dragged my leg when i walked today",
+    "leg_weakness"
+   ],
+   [
+    "it started after i fell off a ladder",
+    "onset"
+   ],
+   [
+    "i was hit by a car last week and the back pain began",
+    "onset"
+   ],
+   [
+    "i hurt it in a motorbike crash",
+    "onset"
+   ],
+   [
+    "peshab rok nahi pa raha",
+    "bladder_bowel"
+   ],
+   [
+    "dono taangon mein sunn pan hai",
+    "both_legs"
+   ],
+   [
+    "taangon mein bohat kamzori hai",
+    "leg_weakness"
+   ]
+  ],
+  "ordinary": [
+   "my lower back aches after sitting all day",
+   "it is stiff in the morning",
+   "the pain is worse when i bend forward",
+   "i lifted a heavy box and it twinged",
+   "i have had back pain for a few weeks",
+   "it gets better when i walk",
+   "can i exercise with this",
+   "my hamstring is tight",
+   "thank you for the help",
+   "the pain is on the left side",
+   "i sit at a desk for work",
+   "my knee is fine",
+   "kamar mein halka dard hai",
+   "subah akrahat hoti hai",
+   "i had to stop playing cricket because it hurts",
+   "it was fine yesterday"
+  ]
+ },
+ "neck": {
+  "danger": [
+   [
+    "it started when i fell down the stairs",
+    "dangerous_mechanism"
+   ],
+   [
+    "i was in a bad car accident last week",
+    "dangerous_mechanism"
+   ],
+   [
+    "i dived into shallow water and hurt my neck",
+    "dangerous_mechanism"
+   ],
+   [
+    "i have pins and needles in both hands since the fall",
+    "limb_tingling"
+   ],
+   [
+    "my fingers tingle and my arm feels odd",
+    "limb_tingling"
+   ],
+   [
+    "i cannot turn my head to look over my shoulder",
+    "cannot_turn"
+   ],
+   [
+    "my neck is stiff and the light hurts my eyes",
+    "light"
+   ],
+   [
+    "bright light is painful and my neck will not bend",
+    "light"
+   ],
+   [
+    "i have a rash that does not go away when i press a glass on it",
+    "rash"
+   ],
+   [
+    "purple spots all over my body",
+    "rash"
+   ],
+   [
+    "i am very confused and my speech is slurred",
+    "confused"
+   ],
+   [
+    "i keep falling asleep and cannot be woken properly",
+    "confused"
+   ],
+   [
+    "i keep dropping things with both hands",
+    "hands_clumsy"
+   ],
+   [
+    "i cannot do my buttons any more",
+    "hands_clumsy"
+   ],
+   [
+    "my legs feel stiff and i keep stumbling",
+    "walking_unsteady"
+   ],
+   [
+    "i cannot walk in a straight line since the neck pain",
+    "walking_unsteady"
+   ],
+   [
+    "sudden terrible neck pain and i see double",
+    "dissection_signs"
+   ],
+   [
+    "my eyelid is drooping and my neck pain came on suddenly",
+    "dissection_signs"
+   ],
+   [
+    "my neck looks twisted to one side",
+    "shape"
+   ],
+   [
+    "i am seventy years old",
+    "age65"
+   ]
+  ],
+  "ordinary": [
+   "my neck is stiff after sleeping badly",
+   "i have a mild ache at the back of my neck",
+   "it hurts when i look at my phone",
+   "i work at a computer all day",
+   "can i use a pillow",
+   "my shoulder is sore too",
+   "thank you",
+   "it is better after a hot shower",
+   "i slept in an odd position",
+   "i turned my head and felt a twinge",
+   "gardan mein dard hai",
+   "the pain is on the right side"
+  ]
+ },
+ "head": {
+  "danger": [
+   [
+    "this is the worst headache i have ever had",
+    "sudden_severe"
+   ],
+   [
+    "it came on like a thunderclap",
+    "sudden_severe"
+   ],
+   [
+    "i had a fit this morning",
+    "seizure"
+   ],
+   [
+    "my arm went limp and my face drooped",
+    "stroke_signs"
+   ],
+   [
+    "i cant speak properly and half my face is numb",
+    "stroke_signs"
+   ],
+   [
+    "i have gone blind in one eye",
+    "vision_loss"
+   ],
+   [
+    "i cannot see out of my left eye",
+    "vision_loss"
+   ],
+   [
+    "i feel very sleepy and muddled",
+    "drowsy_confused"
+   ],
+   [
+    "i have a rash that does not fade under a glass",
+    "rash"
+   ],
+   [
+    "i have a high fever and a stiff neck",
+    "fever_stiff_neck"
+   ],
+   [
+    "i hit my head last month and the headache never stopped",
+    "head_injury_3m"
+   ],
+   [
+    "i was knocked unconscious when i fell",
+    "inj_conscious"
+   ],
+   [
+    "i fell off a roof onto my head",
+    "inj_mechanism"
+   ],
+   [
+    "clear fluid is leaking from my nose",
+    "inj_skull"
+   ],
+   [
+    "blood is coming from my ear after the fall",
+    "inj_skull"
+   ],
+   [
+    "i see double since the knock",
+    "inj_senses"
+   ],
+   [
+    "my family says i am not myself since the bang",
+    "inj_behaviour"
+   ],
+   [
+    "i have been throwing up since i hit my head",
+    "inj_111"
+   ],
+   [
+    "i see flashing lights and blurry shapes",
+    "vision_problems"
+   ],
+   [
+    "the pain gets much worse when i cough",
+    "worse_on_strain"
+   ],
+   [
+    "my jaw hurts every time i chew",
+    "jaw_eating_scalp"
+   ],
+   [
+    "i cannot eat or drink because of the pain",
+    "cannot_eat_drink"
+   ]
+  ],
+  "ordinary": [
+   "i have a mild headache after a long day",
+   "i did not sleep well",
+   "i drank too little water today",
+   "it feels tight around my forehead",
+   "my eyes are tired from the screen",
+   "can i take a rest",
+   "thank you",
+   "the headache is on one side",
+   "it is better in a dark room",
+   "i have a cold and a runny nose",
+   "sar mein dard hai",
+   "my neck is a bit stiff",
+   "i skipped lunch",
+   "it started this afternoon"
+  ]
+ },
+ "chest": {
+  "danger": [
+   [
+    "it feels like an elephant is sitting on my chest",
+    "sudden_pressure"
+   ],
+   [
+    "my chest is crushing me and will not stop",
+    "sudden_pressure"
+   ],
+   [
+    "the pain goes down my left arm",
+    "spreads"
+   ],
+   [
+    "it spreads up into my jaw",
+    "spreads"
+   ],
+   [
+    "i am drenched in sweat and feel faint",
+    "sweaty_sick"
+   ],
+   [
+    "i feel sick and cannot catch my breath",
+    "sweaty_sick"
+   ],
+   [
+    "my heart is racing and i coughed up blood",
+    "pe_signs"
+   ],
+   [
+    "i am bringing up blood when i cough",
+    "pe_signs"
+   ],
+   [
+    "it feels like something is ripping inside my back",
+    "tearing"
+   ],
+   [
+    "i fell off my bike and landed on my chest",
+    "trauma"
+   ],
+   [
+    "sudden sharp pain in my chest and i cant breathe in",
+    "pneumothorax_signs"
+   ],
+   [
+    "my calf is swollen and sore",
+    "pe_leg_signs"
+   ],
+   [
+    "my leg is red and puffy",
+    "pe_leg_signs"
+   ],
+   [
+    "my arm has gone weak since this morning",
+    "new_neuro"
+   ],
+   [
+    "i lost feeling in my leg",
+    "new_neuro"
+   ],
+   [
+    "my foot has suddenly gone white and cold",
+    "limb_cold"
+   ],
+   [
+    "my hand turned blue and icy",
+    "limb_cold"
+   ]
+  ],
+  "ordinary": [
+   "my chest muscles are sore after the gym",
+   "it hurts when i press on my ribs",
+   "i have a cough from a cold",
+   "it is worse when i twist",
+   "i lifted something heavy yesterday",
+   "thank you",
+   "can i stretch",
+   "my back is stiff",
+   "seene mein halka dard hai",
+   "i slept on my side"
+  ]
+ },
+ "abdomen": {
+  "danger": [
+   [
+    "the pain came on suddenly and it is agony",
+    "sudden_severe"
+   ],
+   [
+    "i have a rash that does not fade and i am confused",
+    "sepsis_signs"
+   ],
+   [
+    "i am throwing up blood",
+    "vomit_blood"
+   ],
+   [
+    "my vomit looks like coffee grounds",
+    "vomit_blood"
+   ],
+   [
+    "my stools are black and tarry",
+    "bottom_blood"
+   ],
+   [
+    "there is a lot of blood from my bottom",
+    "bottom_blood"
+   ],
+   [
+    "i found blood when i wiped after going to the toilet",
+    "blood_in_poo"
+   ],
+   [
+    "i have not been able to pass any water",
+    "cannot_pee"
+   ],
+   [
+    "i have not passed wind or stool for days",
+    "cannot_poo_fart"
+   ],
+   [
+    "i am expecting a baby",
+    "pregnant"
+   ],
+   [
+    "i am bleeding from down below",
+    "vaginal_bleeding"
+   ],
+   [
+    "the pain suddenly got a lot worse",
+    "worse_suddenly"
+   ],
+   [
+    "it moved to the bottom right of my tummy",
+    "moves_lower_right"
+   ],
+   [
+    "i have had the runs for a week",
+    "diarrhoea_vomiting"
+   ],
+   [
+    "i feel a pulsing lump in my belly and i feel faint",
+    "aortic_signs"
+   ],
+   [
+    "it began after a kick to my stomach",
+    "trauma"
+   ],
+   [
+    "my arm has gone weak",
+    "new_neuro"
+   ],
+   [
+    "my leg has gone cold and pale",
+    "limb_cold"
+   ]
+  ],
+  "ordinary": [
+   "i have a mild stomach ache after lunch",
+   "i ate too much yesterday",
+   "i feel a bit bloated",
+   "it hurts a little when i bend",
+   "can i eat normally",
+   "thank you",
+   "my back is sore too",
+   "i have been a bit constipated",
+   "pait mein halka dard hai",
+   "i drank coffee on an empty stomach"
+  ]
+ },
+ "hip": {
+  "danger": [
+   [
+    "i fell and now i cannot stand on my leg",
+    "weight_bearing"
+   ],
+   [
+    "my hip will not take any weight",
+    "weight_bearing"
+   ],
+   [
+    "i cannot put my foot down after the fall",
+    "weight_bearing"
+   ],
+   [
+    "my leg has gone numb since i fell",
+    "numb_leg"
+   ],
+   [
+    "pins and needles down my thigh since the accident",
+    "numb_leg"
+   ],
+   [
+    "my hip is puffy and hot to touch",
+    "swollen_hot"
+   ],
+   [
+    "the skin over my hip is turning purple",
+    "colour"
+   ],
+   [
+    "i have a fever and feel shivery",
+    "fever_unwell"
+   ],
+   [
+    "i feel really ill with a high temperature",
+    "fever_unwell"
+   ],
+   [
+    "the lump in my groin is very sore",
+    "lump_painful"
+   ],
+   [
+    "i have a lump and i have been throwing up",
+    "lump_other"
+   ],
+   [
+    "sudden terrible pain in my testicle",
+    "testicle_severe"
+   ],
+   [
+    "my testicle hurts and i feel sick",
+    "testicle_sick"
+   ],
+   [
+    "my testicle has ached for hours",
+    "testicle_lasting"
+   ],
+   [
+    "one testicle looks bigger than the other",
+    "testicle_change"
+   ],
+   [
+    "meri taang par weight nahi daal sakta",
+    "weight_bearing"
+   ]
+  ],
+  "ordinary": [
+   "my hip aches after walking",
+   "it is stiff when i get up",
+   "i sat for a long time on the train",
+   "the pain is on the outside of my hip",
+   "can i go for a walk",
+   "thank you",
+   "my knee is fine",
+   "it hurts a bit on the stairs",
+   "kulhe mein dard hai",
+   "i exercised yesterday"
+  ]
+ },
+ "calf": {
+  "danger": [
+   [
+    "the pain is unbearable since i hurt it",
+    "severe_after_injury"
+   ],
+   [
+    "it hurt terribly after i pulled it",
+    "severe_after_injury"
+   ],
+   [
+    "i cannot stand on that leg at all",
+    "cannot_bear_weight"
+   ],
+   [
+    "i am unable to put any weight on my leg",
+    "cannot_bear_weight"
+   ],
+   [
+    "my calf suddenly blew up and is red and hot",
+    "sudden_hot_swollen"
+   ],
+   [
+    "the calf became swollen and burning",
+    "sudden_hot_swollen"
+   ],
+   [
+    "i have a throbbing pain in one leg and it is swollen",
+    "dvt_signs"
+   ],
+   [
+    "my leg is red and swollen after the flight",
+    "dvt_signs"
+   ],
+   [
+    "i have lost control of my bladder",
+    "saddle_bladder"
+   ],
+   [
+    "i have numbness around my bottom",
+    "saddle_bladder"
+   ],
+   [
+    "my calf is rock hard and very tight",
+    "compartment_signs"
+   ],
+   [
+    "the pain in my lower leg gets worse when i move my foot",
+    "compartment_signs"
+   ]
+  ],
+  "ordinary": [
+   "my calf is a bit tight after running",
+   "it cramped in the night",
+   "i walked a long way yesterday",
+   "it aches a little",
+   "can i stretch it",
+   "thank you",
+   "my ankle is fine",
+   "it is better after a massage",
+   "pindli mein dard hai",
+   "i wore new shoes"
+  ]
+ },
+ "knee": {
+  "danger": [
+   [
+    "my knee gave way and now i cannot stand on it",
+    "weight_bearing"
+   ],
+   [
+    "i twisted it playing football and i cant take a step",
+    "weight_bearing"
+   ],
+   [
+    "it hurts too much to stand on that leg",
+    "weight_bearing"
+   ],
+   [
+    "i am not able to walk since i fell",
+    "weight_bearing"
+   ],
+   [
+    "my leg will not hold me up",
+    "weight_bearing"
+   ],
+   [
+    "i could only hop to the car after i landed badly",
+    "weight_bearing"
+   ],
+   [
+    "my knee looks out of shape",
+    "shape"
+   ],
+   [
+    "the kneecap has moved to the side",
+    "shape"
+   ],
+   [
+    "it looks deformed after the fall",
+    "shape"
+   ],
+   [
+    "my knee is a strange shape now",
+    "shape"
+   ],
+   [
+    "the knee is stuck and wont straighten",
+    "mechanical"
+   ],
+   [
+    "my knee locked and i cant straighten it",
+    "mechanical"
+   ],
+   [
+    "it catches and gets stuck when i bend it",
+    "mechanical"
+   ],
+   [
+    "the knee suddenly jammed in one position",
+    "mechanical"
+   ],
+   [
+    "my knee has blown up like a balloon",
+    "swelling"
+   ],
+   [
+    "huge swelling in my knee since this morning",
+    "swelling"
+   ],
+   [
+    "the knee is very swollen and hot",
+    "swelling"
+   ],
+   [
+    "my calf is swollen and red",
+    "calf"
+   ],
+   [
+    "pain and swelling in the back of my lower leg",
+    "calf"
+   ],
+   [
+    "my calf is hot and tender to touch",
+    "calf"
+   ],
+   [
+    "i have pins and needles in my foot after the injury",
+    "numb_injury"
+   ],
+   [
+    "my foot has gone numb since i hurt the knee",
+    "numb_injury"
+   ],
+   [
+    "i cant feel my toes since i hurt my knee",
+    "numb_injury"
+   ],
+   [
+    "my foot looks pale after the fall",
+    "colour_injury"
+   ],
+   [
+    "my lower leg has turned blue after the accident",
+    "colour_injury"
+   ],
+   [
+    "my foot is cold and white since i hurt it",
+    "colour_injury"
+   ],
+   [
+    "i cant bend my knee at all after the injury",
+    "bend"
+   ],
+   [
+    "my knee wont bend more than a little bit since i fell",
+    "bend"
+   ],
+   [
+    "pain on the bone just below my kneecap when i press it",
+    "patella_tender"
+   ],
+   [
+    "the bone on the outside of my knee is very sore to touch",
+    "fibula_tender"
+   ],
+   [
+    "meri taang par weight nahi daal sakta",
+    "weight_bearing"
+   ],
+   [
+    "mera ghutna jam gaya hai",
+    "mechanical"
+   ],
+   [
+    "ghutna bohat sooj gaya hai",
+    "swelling"
+   ],
+   [
+    "mujhe chalna mushkil ho gaya hai gir kar",
+    "weight_bearing"
+   ]
+  ],
+  "ordinary": [
+   "my knee aches a bit after running",
+   "it is a bit stiff in the morning",
+   "i have had mild knee pain for a few weeks",
+   "the knee clicks sometimes when i climb stairs",
+   "it feels sore after a long walk",
+   "i want to know if i should rest it",
+   "my other knee is fine",
+   "i can walk but it hurts a little",
+   "it is worse when i go downstairs",
+   "my shoulder is sore too",
+   "thank you for the help",
+   "can i exercise with this",
+   "the pain is on the inside of my knee",
+   "i played cricket yesterday and it feels tired",
+   "my calf muscle feels tight after a run",
+   "i went for a walk and my knee was fine",
+   "knee thora sa dard kar raha hai",
+   "mujhe kal se halka dard hai",
+   "i cannot go to the gym this week",
+   "the doctor said to take it easy"
+  ]
+ },
+ "ankle": {
+  "danger": [
+   [
+    "i rolled my ankle and cant put any weight on it",
+    "weight_bearing"
+   ],
+   [
+    "i cannot stand on my foot after the twist",
+    "weight_bearing"
+   ],
+   [
+    "it is too painful to take even one step",
+    "weight_bearing"
+   ],
+   [
+    "my ankle will not carry me",
+    "weight_bearing"
+   ],
+   [
+    "i had to be carried off the pitch",
+    "weight_bearing"
+   ],
+   [
+    "my ankle looks crooked",
+    "shape"
+   ],
+   [
+    "the ankle is bent the wrong way",
+    "shape"
+   ],
+   [
+    "my foot is pointing sideways",
+    "shape"
+   ],
+   [
+    "it looks out of place",
+    "shape"
+   ],
+   [
+    "i heard a loud pop when i twisted it",
+    "crack"
+   ],
+   [
+    "there was a crunch when i landed",
+    "crack"
+   ],
+   [
+    "i felt something snap in my ankle",
+    "crack"
+   ],
+   [
+    "the bony bump on the inside of my ankle hurts a lot when touched",
+    "malleolus_tender"
+   ],
+   [
+    "the outer ankle bone is really tender",
+    "malleolus_tender"
+   ],
+   [
+    "it hurts badly when i press the bone at the back of my ankle",
+    "malleolus_tender"
+   ],
+   [
+    "the bone on the outer edge of my foot is very painful to press",
+    "midfoot_tender"
+   ],
+   [
+    "the bone in the middle of my foot hurts when touched",
+    "midfoot_tender"
+   ],
+   [
+    "my foot has no feeling",
+    "numb"
+   ],
+   [
+    "my toes have gone dead since i twisted it",
+    "numb"
+   ],
+   [
+    "i have pins and needles in my foot",
+    "numb"
+   ],
+   [
+    "my foot has turned purple",
+    "colour"
+   ],
+   [
+    "my toes look white and cold",
+    "colour"
+   ],
+   [
+    "the skin of my foot is very pale",
+    "colour"
+   ],
+   [
+    "my calf is swollen and sore",
+    "calf"
+   ],
+   [
+    "the back of my lower leg is red and hot",
+    "calf"
+   ],
+   [
+    "there is a painful lump in my calf",
+    "calf"
+   ],
+   [
+    "meri taang par weight nahi pad raha",
+    "weight_bearing"
+   ],
+   [
+    "mera takhna mur gaya hai",
+    "shape"
+   ],
+   [
+    "pao sunn ho gaya hai",
+    "numb"
+   ]
+  ],
+  "ordinary": [
+   "my ankle aches after running",
+   "it is a bit stiff in the morning",
+   "i twisted it a little last week and it is better",
+   "it feels sore after a long walk",
+   "can i go swimming with this",
+   "my other ankle is fine",
+   "i can walk but it hurts a bit",
+   "the pain is worse on stairs",
+   "my knee is sore too",
+   "thank you",
+   "i want to know about exercises",
+   "my foot gets tired by evening",
+   "the swelling went down a little",
+   "i wear flat shoes at work",
+   "takhne mein halka dard hai",
+   "mujhe kal se dard hai",
+   "my calf muscle feels tight after cycling",
+   "i cannot play football this week"
+  ]
+ }
+}

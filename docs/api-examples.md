@@ -1191,7 +1191,8 @@ Response (200):
       "replyText": "Thank you for telling us. A doctor will look at what you wrote. If your symptoms get worse, or you feel unsafe, go to the nearest emergency department or call local emergency services now.",
       "at": "<time>"
     }
-  ]
+  ],
+  "latestDraftWarnings": []
 }
 ```
 
