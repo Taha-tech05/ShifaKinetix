@@ -16,18 +16,20 @@ interface Props {
   tone?: Tone;
   selected: boolean;
   onPress: () => void;
+  /** Cannot be chosen: not pressable and shown faded. */
+  disabled?: boolean;
 }
 
 /** Choice card with an icon, a title, a short line and a radio dot (design P29 and P25a). */
-export function RadioCard({ title, sub, icon, tone = 'teal', selected, onPress }: Props) {
+export function RadioCard({ title, sub, icon, tone = 'teal', selected, onPress, disabled = false }: Props) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
     <Card
       row
-      onPress={onPress}
-      accessibilityLabel={title}
-      style={[styles.card, selected && styles.on]}
+      onPress={disabled ? undefined : onPress}
+      accessibilityLabel={disabled && sub ? `${title}, ${sub}` : title}
+      style={[styles.card, selected && styles.on, disabled && styles.off]}
     >
       <IconTile icon={icon} tone={tone} />
       <View style={styles.col}>
@@ -48,6 +50,7 @@ export function RadioCard({ title, sub, icon, tone = 'teal', selected, onPress }
 const makeStyles = (colors: Palette) => StyleSheet.create({
   card: { minHeight: 72, borderWidth: 2, borderColor: 'transparent' },
   on: { borderColor: colors.accentFill, backgroundColor: colors.accentTint },
+  off: { opacity: 0.55 },
   col: { flex: 1 },
   radio: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: colors.lineStrong, alignItems: 'center', justifyContent: 'center' },
   radioOn: { borderColor: colors.accentFill, backgroundColor: colors.accentFill },

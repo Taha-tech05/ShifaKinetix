@@ -32,11 +32,13 @@ describe('OptionChips', () => {
     expect(labels(tree)).toContain('Not sure');
   });
 
-  it('narrowing and movement questions show Skip; red-flag free text is off by default', () => {
+  it('narrowing and movement questions show Skip; red-flag free text follows the fixture and the flag (on by default after T17)', () => {
     expect(labels(render(<OptionChips question={narrowingFixture} onAnswer={() => undefined} reduceMotion />))).toContain('Skip');
     expect(labels(render(<OptionChips question={movementFixture} onAnswer={() => undefined} reduceMotion />))).toContain('Skip');
     const red = render(<OptionChips question={redFlagBadFlagsFixture} onWriteIn={() => undefined} onAnswer={() => undefined} reduceMotion />);
-    expect(labels(red)).not.toContain('Write in your own words');
+    expect(labels(red)).toContain('Write in your own words');
+    const redOff = render(<OptionChips question={redFlagBadFlagsFixture} freeTextOnRedFlag={false} onWriteIn={() => undefined} onAnswer={() => undefined} reduceMotion />);
+    expect(labels(redOff)).not.toContain('Write in your own words');
     const redOn = render(<OptionChips question={redFlagFixture} freeTextOnRedFlag onWriteIn={() => undefined} onAnswer={() => undefined} reduceMotion />);
     expect(labels(redOn)).not.toContain('Write in your own words'); // the fixture itself says no free text
     const redBadOn = render(<OptionChips question={redFlagBadFlagsFixture} freeTextOnRedFlag onWriteIn={() => undefined} onAnswer={() => undefined} reduceMotion />);

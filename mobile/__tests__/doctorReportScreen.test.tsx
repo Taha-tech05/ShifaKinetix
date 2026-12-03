@@ -1,3 +1,4 @@
+import './support/mockBody3d';
 import { act, create } from 'react-test-renderer';
 import { DoctorReportScreen } from '../src/reports/DoctorReportScreen';
 import type { DoctorReport, DoctorReportAccess } from '../src/reports/doctorReport';
@@ -42,6 +43,11 @@ const STOPPED = { ...base, intakeId: 'red-1', region: 'shoulder', downstream: 'b
 
 let tree: ReturnType<typeof create>;
 const out = () => JSON.stringify(tree.toJSON());
+async function press(label: string) {
+  const button = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === label)[0];
+  expect(button).toBeDefined();
+  await act(async () => { button.props.onPress(); });
+}
 async function show(r: unknown, role: DoctorReportAccess['role'] = 'doctor') {
   const load = jest.fn(async () => r as DoctorReport);
   await act(async () => { tree = create(<DoctorReportScreen access={{ role, load }} />); });
@@ -73,11 +79,13 @@ describe('validation of the current doctor report shape', () => {
 describe('DoctorReportScreen', () => {
   test('shoulder: header, gate, facts, narrowing, differential in server order, write-up label, evidence with credit', async () => {
     await show(SHOULDER);
+    await press('Write-up. Expand');
     // first view: nothing technical (sources, ids, scores, reference text) until the doctor asks for it
     for (const w of ['demo-1', 'Source: Src 2009', 'A quoted sentence.', 'Score 0.71']) expect(out()).not.toContain(w);
     for (const w of ['Draft, awaiting clinician review', 'AI-generated, not a diagnosis']) expect(out()).toContain(w);
     const toggle = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === 'Show sources and technical details')[0];
     await act(async () => { toggle.props.onPress(); });
+    await press('Reference text. Expand');
     const s = out();
     for (const w of ['Shoulder', 'demo-1', 'Verdict: SAFE', 'Draft, awaiting clinician review', 'Demo only', 'Subacromial impingement', 'Source: Src 2009',
       'Supraspinatus', 'AI-generated, not a diagnosis', 'never reorders', 'A quoted sentence.', 'Credit: StatPearls Publishing, CC BY-NC-ND 4.0', 'Score 0.71']) {
@@ -87,11 +95,13 @@ describe('DoctorReportScreen', () => {
   });
   test('an unsure fact is shown as Not sure, never as No', async () => {
     await show({ ...SHOULDER, facts: [{ label: 'Fever', value: 'unknown' }] });
+    await press('All answers. Expand');
     expect(out()).toContain('Fever: Not sure');
     expect(out()).not.toContain('Fever: No"');
   });
   test('knee without a table: calm message, gate/facts/narrowing, no differential list', async () => {
     await show(KNEE_NO_TABLE);
+    await press('All answers. Expand');
     const s = out();
     expect(s).toContain('No condition table for this region yet; showing the gate result, facts and narrowing only.');
     expect(s).toContain('Knee'); expect(s).toContain('Quadriceps'); expect(s).toContain('Can you bear weight?: Not sure');
@@ -112,8 +122,9 @@ describe('DoctorReportScreen', () => {
   });
   test('gate not SAFE: only the gate result and facts, no differential, narrowing, write-up or evidence', async () => {
     await show(STOPPED);
+    await press('All answers. Expand');
     const s = out();
-    expect(s).toContain('Chest pressure now'); expect(s).toContain('Chest pressure: Yes'); expect(s).toContain('RED_FLAG');
+    expect(s).toContain('Chest pressure now'); expect(s).toContain('Chest pressure: Yes'); expect(s).toContain('Urgent');
     for (const w of ['Ranked differential', 'AI-generated', 'Reference text', 'Muscles that may be involved']) expect(s).not.toContain(w);
   });
   test('loading state, then an error in plain words (no raw server text)', async () => {

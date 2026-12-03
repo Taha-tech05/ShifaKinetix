@@ -52,12 +52,11 @@ def test_breathing_keeps_the_region_wording_and_source(region, source):
 @pytest.mark.parametrize("region", REGIONS)
 @pytest.mark.parametrize("text", ["I have chest pain", "burning in my chest", "pressure on the chest", "squeezing in the chest",
                                   "seene mein dard", "سینے میں درد"])
-def test_typed_chest_pain_would_open_the_chest_question(region, text, monkeypatch):
-    # Both regions are still switched off (next test). Switched on here only, to check what their phrases would open.
-    monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset({"shoulder", region}))
+def test_typed_chest_pain_opens_the_chest_question(region, text):
+    # T17: both regions' own lists are live, so this is the default behaviour.
     assert "chest" in [h.question_id for h in phrase_detector.detect(text, region)]
 
 
-def test_typed_features_stay_off_for_both_regions():
-    assert not phrase_detector.supports("chest")
-    assert not phrase_detector.supports("abdomen")
+def test_typed_features_are_on_for_both_regions():
+    assert phrase_detector.supports("chest")
+    assert phrase_detector.supports("abdomen")

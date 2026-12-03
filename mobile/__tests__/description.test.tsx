@@ -103,7 +103,7 @@ describe('keeping the words', () => {
   });
 
   test('an area that cannot be checked keeps nothing', () => {
-    expect(save(DANGER, 'hip_left')).toBe('not_checked');
+    expect(save(DANGER, 'toe_left')).toBe('not_checked');
     expect(useDescription.getState().saved).toBeNull();
   });
 
@@ -141,7 +141,7 @@ describe('the screen', () => {
     expect(useDescription.getState().saved).toBeNull();
   });
 
-  test.each([['hip_left', 'intake-1', 'describe.offArea'], ['shoulder_right', null, 'describe.offNoRecord']] as const)(
+  test.each([['toe_left', 'intake-1', 'describe.offArea'], ['shoulder_right', null, 'describe.offNoRecord']] as const)(
     'no box for %s with record %s, with the reason shown', async (regionId, intakeId, reason) => {
       await mount(intakeId, regionId);
       expect(inputs()).toHaveLength(0);

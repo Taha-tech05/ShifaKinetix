@@ -39,7 +39,8 @@ export function GlassCard({ children, onPress, accessibilityLabel, blur = false,
       {children}
     </>
   );
-  if (!onPress) return <View style={[base, style]}>{inner}</View>;
+  // not pressable: a label still reaches the screen reader, read as one unit
+  if (!onPress) return <View style={[base, style]} accessible={accessibilityLabel ? true : undefined} accessibilityLabel={accessibilityLabel}>{inner}</View>;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={({ pressed }) => [base, { minHeight: 48 }, pressed && { opacity: 0.88, transform: [{ scale: 0.985 }] }, style]}>
       {inner}

@@ -1,3 +1,4 @@
+import './support/mockBody3d';
 import { act, create } from 'react-test-renderer';
 import { AssessmentSync } from '../src/gate/AssessmentSync';
 import { openSafetySession } from '../src/gate/safetySession';
@@ -39,6 +40,8 @@ test('server-authorized report loads and disconnect immediately removes it', asy
     : json({ audience: 'doctor', label: 'draft, awaiting clinician review', intakeId: 'demo-intake',
       facts: [{ label: 'Test fact', value: 'fictional finding' }], gate: { verdict: 'SAFE', firedRules: [] }, differential: [] }));
   await press('Connect'); await press('Load doctor report');
+  const allAnswers = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === 'All answers. Expand')[0];
+  await act(async () => { allAnswers.props.onPress(); });
   expect(JSON.stringify(tree.toJSON())).toContain('fictional finding');
   await press('Disconnect');
   expect(JSON.stringify(tree.toJSON())).not.toContain('fictional finding');

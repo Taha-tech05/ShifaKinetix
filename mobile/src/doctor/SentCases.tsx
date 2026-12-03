@@ -10,6 +10,7 @@ import { useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import { spacing } from '../theme';
 import { useTheme } from '../ui/ThemeProvider';
+import { CaseAssignment } from './CaseAssignment';
 import { CaseReport } from './ThreadDetail';
 import { openThread } from './ThreadList';
 import { listSent, replyProblem, replySent } from './sentApi';
@@ -43,6 +44,7 @@ function SentRow({ api, item, reload }: { api: ApiClient; item: SentCase; reload
       <AppText variant="bodyStrong" color={colors.text}>{name}</AppText>
       <AppText variant="secondary" color={colors.muted}>{[area, item.sentAt ?? ''].filter(Boolean).join(' · ')}</AppText>
       <AppText variant="secondary" color={item.state === 'escalated' ? colors.dangerDark : colors.text}>{t(STATE_LABEL[item.state])}</AppText>
+      <CaseAssignment api={api} intakeId={item.intakeId} />
       <CaseReport api={api} id={item.intakeId} />
       {item.state === 'escalated'
         ? <Button variant="outline" label={t('sentCases.openThread')} onPress={() => openThread(item.intakeId)} /> : null}

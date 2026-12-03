@@ -8,6 +8,7 @@ sent by a client is never read.
 
 import hashlib
 import json
+import math
 import secrets
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -343,6 +344,28 @@ class DbAuditLog:
             fired_rules_json=json.dumps(row["fired_rules"]),
             matched_answers_json=json.dumps(row["matched_answers"]), rule_version=row["rule_version"]))
         return row
+
+
+def _num(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and abs(v) < 1e6
+
+
+def saved_selection(context: dict[str, Any]) -> dict[str, Any] | None:
+    """The patient's saved body selection for the doctor report, read-only: only the known fields, each checked. A malformed or
+    missing selection gives None (shown as "Not recorded"), never a guess. Never a safety input."""
+    raw = context.get("selection")
+    if not isinstance(raw, dict) or not isinstance(raw.get("regionId"), str) or not isinstance(raw.get("subRegionId"), str):
+        return None
+    out: dict[str, Any] = {"regionId": raw["regionId"][:60], "subRegionId": raw["subRegionId"][:60], "point": None,
+                           "hitStructure": None, "layer": raw["layer"] if raw.get("layer") in ("muscle", "bone") else None}
+    point = raw.get("point")
+    if isinstance(point, dict) and all(_num(point.get(k)) for k in ("x", "y", "z")):
+        out["point"] = {k: float(point[k]) for k in ("x", "y", "z")}
+    hit = raw.get("hitStructure")
+    if isinstance(hit, dict) and isinstance(hit.get("name"), str) and isinstance(hit.get("meshName"), str):
+        out["hitStructure"] = {"name": hit["name"][:120], "meshName": hit["meshName"][:200],
+                               "kind": hit["kind"] if hit.get("kind") in ("muscle", "bone") else None}
+    return out
 
 
 def record_doctor_action(c: Connection, intake_id: str, doctor_id: str, action: str) -> None:

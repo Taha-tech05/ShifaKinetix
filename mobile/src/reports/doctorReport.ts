@@ -29,6 +29,15 @@ export interface EvidenceBlock {
 /** `ranked`: a condition table ranked it. `blocked_by_gate`: the gate stopped it. `no_condition_table`: the region has no table yet. */
 export type DownstreamState = 'ranked' | 'blocked_by_gate' | 'no_condition_table';
 
+/** The patient's saved body selection, read-only, as the server sends it to a doctor. Null parts were not recorded: never guessed. */
+export interface SavedSelection {
+  regionId: string;
+  subRegionId: string;
+  point: { x: number; y: number; z: number } | null;
+  hitStructure: { name: string; meshName: string; kind: 'muscle' | 'bone' | null } | null;
+  layer: 'muscle' | 'bone' | null;
+}
+
 export interface DoctorReport {
   audience: 'doctor';
   label: 'draft, awaiting clinician review';
@@ -41,6 +50,8 @@ export interface DoctorReport {
   banner?: string;
   downstream?: DownstreamState | null;
   narrowing?: NarrowingOutput | null;
+  /** Doctor-only. Absent on an older server; null when the patient's selection was not recorded. */
+  selection?: SavedSelection | null;
   muscleNote?: string | null;
   movementsNotUsed?: string[];
   writeUpBy?: string;

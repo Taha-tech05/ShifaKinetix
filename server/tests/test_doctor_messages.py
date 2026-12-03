@@ -13,7 +13,7 @@ from app.gate import BANKS
 from app.report import referral_for
 
 NUMB = "my arm has gone numb"
-OFF = next(r for r in BANKS if r not in phrase_detector.READY_REGIONS)  # a region whose danger phrases are not checked yet
+OFF = "ankle"  # a region removed from READY_REGIONS by the tests below, to prove the guard still holds
 
 
 def code(reply):
@@ -185,7 +185,8 @@ def test_the_hourly_limit_refuses_the_next_message_but_never_a_danger_phrase(api
     assert danger.status_code == 200 and danger.json()["detected"]
 
 
-def test_where_danger_phrases_cannot_be_checked_nothing_is_stored(api, patient):
+def test_where_danger_phrases_cannot_be_checked_nothing_is_stored(api, patient, monkeypatch):
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset(BANKS) - {OFF})
     sync_all(api, patient, "off-case", safe_answers(OFF), OFF)
     assert api.post("/intakes/off-case/send", headers=patient).status_code == 200
     refused = say(api, patient, "off-case", "for the doctor", to="doctor", region=OFF)
@@ -196,7 +197,8 @@ def test_where_danger_phrases_cannot_be_checked_nothing_is_stored(api, patient):
 # ---------------------------------------------------------------- the phone is told whether the box may be shown, only on request
 
 
-def test_messaging_state_appears_only_when_asked_for(api, patient):
+def test_messaging_state_appears_only_when_asked_for(api, patient, monkeypatch):
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset(BANKS) - {OFF})
     sync_all(api, patient, "plain", safe_answers("shoulder"), "shoulder")
     default = api.get("/intakes/plain/chat", headers=patient).json()
     assert "doctorMessaging" not in default  # the phone's parser refuses keys it does not know

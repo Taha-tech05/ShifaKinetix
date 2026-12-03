@@ -18,9 +18,10 @@ test('exactly these settings', () => {
   expect(Object.keys(env).filter((k) => /DEV_|DISABLE|SIMPLE|API_URL/.test(k))).toEqual([]);
 });
 
-test('typing on safety questions stays developer only, whatever the demo settings', () => {
+test('typing on safety questions is on in every build (T17), with no developer switch', () => {
   const config = readFileSync(join(__dirname, '..', 'src', 'chat', 'config.ts'), 'utf8');
-  expect(config).toContain('export const FREE_TEXT_ON_RED_FLAG = DEV_FLAG;');
+  expect(config).toContain('export const FREE_TEXT_ON_RED_FLAG = true;');
+  expect(config).toContain('export const FREE_TEXT_COMPOSER = true;');
 });
 
 test('the Expo Go start script takes its settings from the demo profile and clears the others first', () => {

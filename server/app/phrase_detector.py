@@ -101,8 +101,11 @@ UNIVERSAL_QUESTIONS = frozenset({"chest", "breathing"})
 #: Regions where typed text is switched on (chat, check-in and the write-in matcher). The universal phrases alone are NOT enough: they miss every other danger
 #: a patient may type (numbness, "cannot move my arms"), and the chest and abdomen banks do not even ask `chest`. Add a region here only when Zaid's phrase list
 #: for it is in shared/red_flag_phrases.json. A tap or a phrase file edit alone never switches a region on.
-#: The regions other than the shoulder that are on (SD-7): their entries are in the live list and scripts/build_region_phrases.py (SWITCHED_ON) keeps them there.
-READY_REGIONS = frozenset({"shoulder", "knee", "ankle"})
+
+#: T17 (Taha, 2026-12-02): every region's draft list is now in the live list, so every region is on.
+READY_REGIONS = frozenset({
+    "shoulder", "knee", "ankle", "lumbar", "neck", "hip", "elbow", "wrist", "chest", "abdomen", "calf", "forearm", "head",
+})
 
 #: Languages in which a patient may type to a doctor (SD-11, Taha's decision DEC-9): only where this language's phrases have had a native
 #: review. Urdu and Roman Urdu are still pending, so only English. Add one here once its review is recorded.

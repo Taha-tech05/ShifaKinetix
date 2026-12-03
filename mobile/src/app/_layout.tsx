@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Banner } from '../components/Banner';
 import { UploadRetry } from '../server/autoUpload';
+import { EarlyUploadPump } from '../server/EarlyUploadNotice';
 import { useChrome } from '../store/chrome';
 import { useSettings } from '../store/settings';
 import { ThemeProvider, useTheme } from '../ui/ThemeProvider';
@@ -42,6 +43,7 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <ThemeProvider>
           <UploadRetry />
+          <EarlyUploadPump />
           <Shell />
         </ThemeProvider>
       </SafeAreaProvider>

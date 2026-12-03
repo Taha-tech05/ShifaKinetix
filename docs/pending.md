@@ -178,8 +178,8 @@ Asked for by Taha after testing in Expo Go with the developer settings on.
 
 - Fixed a crash ("Too many re-renders") when a 3D stage stayed set after the movement or result screen.
 - The final report grows slowly over the 3D body; dragging the handle shows the body again.
-- "Any available doctor" now sends the case (SD-3) from both doctor screens. A named demo doctor still sends nothing. **When #142
-  is merged this must use its assignment route.**
+- "Any available doctor" now sends the case (SD-3) from both doctor screens. **Since 2026-12-02 both it and a named demo doctor
+  use #142's assignment route (see the next block).**
 - Leg movements: the sheet opens after one play; the view can be turned, tilted and zoomed. The picture leaves out the legs' joint
   tissue and cuts what crosses the knee or ankle. Thin tendons still show apart in the feet. Presentation only, no clinical review.
 - Every fresh start shows sign-in first, with demo doctor and patient buttons (development servers only accept them).
@@ -189,6 +189,23 @@ Asked for by Taha after testing in Expo Go with the developer settings on.
   technical details". The draft and AI labels stay in view. The patient's doctor thread has an off message box with its reason
   (none after a danger sign): sending to the doctor is not built (SD-11).
 - New Urdu and Roman Urdu strings are machine-written.
+
+### Taha's remaining work, 2026-12-02 (after #142, #149, #151, #152 and #154 were merged)
+
+Draft, awaiting clinician review. Demo only. Built by Claude on Taha's instruction. **Not reviewed by another member, not tried on a
+phone.** One line per task, updated as each is done.
+
+| Task | Status |
+|---|---|
+| #148 brought up to date | `develop` merged into `feature/taha-result-sheet` (clean). |
+| T22 doctor list and choice (SD-4/SD-5 phone side) | **Built on #148.** `GET /doctors` with `available` (strict parser: one unmarked or odd entry refuses the list); an unavailable doctor is marked "Not available" and cannot be chosen; approved availability note. "Any available doctor" and a named demo doctor both use `POST /intakes/{id}/assignment`; "sent" only on the server's word; a red flag is never sent. `doctorList.access` is now Zaid's approved after-SD-4 wording. New `doctorList.notSent` English (draft) with machine-written ur/roman. Tests: `liveDirectory`, `doctorList`. |
+| SD-4 doctor side (Take, Acknowledge) | **Built on #148.** The doctor thread and sent cases show who has the case; Take only for a case offered to any available doctor, Acknowledge only when the server allows it, with "opening the case is not an acknowledgement". New `doctorCase` strings: draft English, machine-written ur/roman. Test: `caseAssignment`. |
+| T22 description sender | **Blocked:** SD-8 (no server route). |
+| Doctor screen redesign (tabs, case cards, assessment panel, audit view; server `selection` on the doctor report) | **Integrated on `feature/taha-demo-doctor-redesign`; draft PR to `develop` pending.** The report and audit put readable clinical summaries first and tuck rule codes/action identifiers into technical details. The original redesign branch recorded 20 failing mobile tests due to changed list order, per-case gate requests and report text; this integration has not rerun tests. Phone review remains pending. |
+| TA-6 (b) to (d) early upload, phone side | In progress. |
+| T21 patient message box (DEC-9 conditions) | Not started. |
+| T17 red-flag typing without the dev flag | Not started. |
+| TA-3 / TH-6 phone checks D1 to D46, demo flow record | **Cannot be done here:** no phone is connected. Taha runs them in Expo Go. |
 
 ### 0.00 Decisions, merges and plan of 2026-11-30 (R1 to R8). Read this first
 
@@ -316,7 +333,7 @@ model.
 | T19 | `demo-build` | Demo settings and flags; full-flow record. **Release APK dropped** (Taha, 2026-11-30: testing in Expo Go) | R7 | the rest | no |
 | T20 | `thread-gaps` | Check-in and connect-to-a-doctor inside the chat interface; keep the thread's choices after leaving. Emergency actions never wait | R4 | none | no |
 | T21 | `patient-composer` | The patient's message box in the doctor thread, same interface | R5 | SD-3, SD-11 | no |
-| T22 | `live-adapters` | Replace the fixtures with the real routes, one PR for each (the phone accepts new keys before the server sends them) | R7, R8 | SD-3 to SD-5, SD-8 | no |
+| T22 | `live-adapters` | Replace the fixtures with the real routes, one PR for each (the phone accepts new keys before the server sends them). **2026-12-02: doctor list and choice done on #148; description sender waits on SD-8** | R7, R8 | SD-3 to SD-5, SD-8 | no |
 
 **Status 2026-11-30: T1 to T9 are built and open as stacked pull requests into `develop`. Merge in number order.** #111 plan,
 #112 T1, #113 T2, #114 T3, #115 T4, #116 T5, #117 T6, #118 T7, #119 T8, #120 T9. **None is Done:** not merged, not reviewed, not

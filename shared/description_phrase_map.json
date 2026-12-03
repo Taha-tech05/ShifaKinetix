@@ -3,151 +3,1591 @@
   "label": "draft, awaiting clinician review",
   "source": "Zaid (ZD-MAP), from the entry ids of shared/red_flag_phrases.json and the danger answers of the question banks; format: docs/trace-and-description-plan.md section 8. It adds no phrase and no medical statement.",
   "note": "Which fixed question a phrase hit in a typed description opens, per region. A hit never answers the question. universalTopics are screened in every region; screening \"universal_only\" means only they are: other typed dangers are NOT detected there. A bad or missing map must disable typed entry. Nothing reads this file yet.",
-  "universalTopics": ["chest", "breathing"],
+  "universalTopics": [
+    "chest",
+    "breathing"
+  ],
   "topics": {
-    "chest": {"phraseEntryIds": ["chest_en", "chest_roman", "chest_ur"]},
-    "breathing": {"phraseEntryIds": ["breathing_en", "breathing_roman", "breathing_ur"]},
-    "unable": {"phraseEntryIds": ["unable_en", "unable_roman", "unable_ur"]},
-    "numb": {"phraseEntryIds": ["numb_en", "numb_roman", "numb_ur"]},
-    "shape": {"phraseEntryIds": ["shape_en", "shape_roman", "shape_ur"]},
-    "tingling": {"phraseEntryIds": ["tingling_en", "tingling_roman", "tingling_ur"]},
-    "temperature": {"phraseEntryIds": ["temperature_en", "temperature_roman", "temperature_ur"]},
-    "swelling": {"phraseEntryIds": ["swelling_en", "swelling_roman", "swelling_ur"]},
-    "knee_weight_bearing": {"phraseEntryIds": ["knee_weight_bearing_en", "knee_weight_bearing_roman", "knee_weight_bearing_ur"]},
-    "knee_bend": {"phraseEntryIds": ["knee_bend_en", "knee_bend_roman", "knee_bend_ur"]},
-    "knee_mechanical": {"phraseEntryIds": ["knee_mechanical_en", "knee_mechanical_roman", "knee_mechanical_ur"]},
-    "knee_shape": {"phraseEntryIds": ["knee_shape_en", "knee_shape_roman", "knee_shape_ur"]},
-    "knee_ottawa_age": {"phraseEntryIds": ["knee_ottawa_age_en", "knee_ottawa_age_roman", "knee_ottawa_age_ur"]},
-    "knee_fibula_tender": {"phraseEntryIds": ["knee_fibula_tender_en", "knee_fibula_tender_roman", "knee_fibula_tender_ur"]},
-    "knee_patella_tender": {"phraseEntryIds": ["knee_patella_tender_en", "knee_patella_tender_roman", "knee_patella_tender_ur"]},
-    "knee_numb_injury": {"phraseEntryIds": ["knee_numb_injury_en", "knee_numb_injury_roman", "knee_numb_injury_ur"]},
-    "knee_colour_injury": {"phraseEntryIds": ["knee_colour_injury_en", "knee_colour_injury_roman", "knee_colour_injury_ur"]},
-    "knee_swelling": {"phraseEntryIds": ["knee_swelling_en", "knee_swelling_roman", "knee_swelling_ur"]},
-    "knee_calf": {"phraseEntryIds": ["knee_calf_en", "knee_calf_roman", "knee_calf_ur"]},
-    "ankle_weight_bearing": {"phraseEntryIds": ["ankle_weight_bearing_en", "ankle_weight_bearing_roman", "ankle_weight_bearing_ur"]},
-    "ankle_shape": {"phraseEntryIds": ["ankle_shape_en", "ankle_shape_roman", "ankle_shape_ur"]},
-    "ankle_crack": {"phraseEntryIds": ["ankle_crack_en", "ankle_crack_roman", "ankle_crack_ur"]},
-    "ankle_malleolus_tender": {"phraseEntryIds": ["ankle_malleolus_tender_en", "ankle_malleolus_tender_roman", "ankle_malleolus_tender_ur"]},
-    "ankle_midfoot_tender": {"phraseEntryIds": ["ankle_midfoot_tender_en", "ankle_midfoot_tender_roman", "ankle_midfoot_tender_ur"]},
-    "ankle_numb": {"phraseEntryIds": ["ankle_numb_en", "ankle_numb_roman", "ankle_numb_ur"]},
-    "ankle_colour": {"phraseEntryIds": ["ankle_colour_en", "ankle_colour_roman", "ankle_colour_ur"]},
-    "ankle_calf": {"phraseEntryIds": ["ankle_calf_en", "ankle_calf_roman", "ankle_calf_ur"]}
+    "chest": {
+      "phraseEntryIds": [
+        "chest_en",
+        "chest_roman",
+        "chest_ur"
+      ]
+    },
+    "breathing": {
+      "phraseEntryIds": [
+        "breathing_en",
+        "breathing_roman",
+        "breathing_ur"
+      ]
+    },
+    "unable": {
+      "phraseEntryIds": [
+        "unable_en",
+        "unable_roman",
+        "unable_ur"
+      ]
+    },
+    "numb": {
+      "phraseEntryIds": [
+        "numb_en",
+        "numb_roman",
+        "numb_ur"
+      ]
+    },
+    "shape": {
+      "phraseEntryIds": [
+        "shape_en",
+        "shape_roman",
+        "shape_ur"
+      ]
+    },
+    "tingling": {
+      "phraseEntryIds": [
+        "tingling_en",
+        "tingling_roman",
+        "tingling_ur"
+      ]
+    },
+    "temperature": {
+      "phraseEntryIds": [
+        "temperature_en",
+        "temperature_roman",
+        "temperature_ur"
+      ]
+    },
+    "swelling": {
+      "phraseEntryIds": [
+        "swelling_en",
+        "swelling_roman",
+        "swelling_ur"
+      ]
+    },
+    "knee_weight_bearing": {
+      "phraseEntryIds": [
+        "knee_weight_bearing_en",
+        "knee_weight_bearing_roman",
+        "knee_weight_bearing_ur"
+      ]
+    },
+    "knee_bend": {
+      "phraseEntryIds": [
+        "knee_bend_en",
+        "knee_bend_roman",
+        "knee_bend_ur"
+      ]
+    },
+    "knee_mechanical": {
+      "phraseEntryIds": [
+        "knee_mechanical_en",
+        "knee_mechanical_roman",
+        "knee_mechanical_ur"
+      ]
+    },
+    "knee_shape": {
+      "phraseEntryIds": [
+        "knee_shape_en",
+        "knee_shape_roman",
+        "knee_shape_ur"
+      ]
+    },
+    "knee_ottawa_age": {
+      "phraseEntryIds": [
+        "knee_ottawa_age_en",
+        "knee_ottawa_age_roman",
+        "knee_ottawa_age_ur"
+      ]
+    },
+    "knee_fibula_tender": {
+      "phraseEntryIds": [
+        "knee_fibula_tender_en",
+        "knee_fibula_tender_roman",
+        "knee_fibula_tender_ur"
+      ]
+    },
+    "knee_patella_tender": {
+      "phraseEntryIds": [
+        "knee_patella_tender_en",
+        "knee_patella_tender_roman",
+        "knee_patella_tender_ur"
+      ]
+    },
+    "knee_numb_injury": {
+      "phraseEntryIds": [
+        "knee_numb_injury_en",
+        "knee_numb_injury_roman",
+        "knee_numb_injury_ur"
+      ]
+    },
+    "knee_colour_injury": {
+      "phraseEntryIds": [
+        "knee_colour_injury_en",
+        "knee_colour_injury_roman",
+        "knee_colour_injury_ur"
+      ]
+    },
+    "knee_swelling": {
+      "phraseEntryIds": [
+        "knee_swelling_en",
+        "knee_swelling_roman",
+        "knee_swelling_ur"
+      ]
+    },
+    "knee_calf": {
+      "phraseEntryIds": [
+        "knee_calf_en",
+        "knee_calf_roman",
+        "knee_calf_ur"
+      ]
+    },
+    "ankle_weight_bearing": {
+      "phraseEntryIds": [
+        "ankle_weight_bearing_en",
+        "ankle_weight_bearing_roman",
+        "ankle_weight_bearing_ur"
+      ]
+    },
+    "ankle_shape": {
+      "phraseEntryIds": [
+        "ankle_shape_en",
+        "ankle_shape_roman",
+        "ankle_shape_ur"
+      ]
+    },
+    "ankle_crack": {
+      "phraseEntryIds": [
+        "ankle_crack_en",
+        "ankle_crack_roman",
+        "ankle_crack_ur"
+      ]
+    },
+    "ankle_malleolus_tender": {
+      "phraseEntryIds": [
+        "ankle_malleolus_tender_en",
+        "ankle_malleolus_tender_roman",
+        "ankle_malleolus_tender_ur"
+      ]
+    },
+    "ankle_midfoot_tender": {
+      "phraseEntryIds": [
+        "ankle_midfoot_tender_en",
+        "ankle_midfoot_tender_roman",
+        "ankle_midfoot_tender_ur"
+      ]
+    },
+    "ankle_numb": {
+      "phraseEntryIds": [
+        "ankle_numb_en",
+        "ankle_numb_roman",
+        "ankle_numb_ur"
+      ]
+    },
+    "ankle_colour": {
+      "phraseEntryIds": [
+        "ankle_colour_en",
+        "ankle_colour_roman",
+        "ankle_colour_ur"
+      ]
+    },
+    "ankle_calf": {
+      "phraseEntryIds": [
+        "ankle_calf_en",
+        "ankle_calf_roman",
+        "ankle_calf_ur"
+      ]
+    },
+    "lumbar_onset": {
+      "phraseEntryIds": [
+        "lumbar_onset_en",
+        "lumbar_onset_roman",
+        "lumbar_onset_ur"
+      ]
+    },
+    "lumbar_bladder_bowel": {
+      "phraseEntryIds": [
+        "lumbar_bladder_bowel_en",
+        "lumbar_bladder_bowel_roman",
+        "lumbar_bladder_bowel_ur"
+      ]
+    },
+    "lumbar_both_legs": {
+      "phraseEntryIds": [
+        "lumbar_both_legs_en",
+        "lumbar_both_legs_roman",
+        "lumbar_both_legs_ur"
+      ]
+    },
+    "lumbar_saddle": {
+      "phraseEntryIds": [
+        "lumbar_saddle_en",
+        "lumbar_saddle_roman",
+        "lumbar_saddle_ur"
+      ]
+    },
+    "lumbar_sexual": {
+      "phraseEntryIds": [
+        "lumbar_sexual_en",
+        "lumbar_sexual_roman",
+        "lumbar_sexual_ur"
+      ]
+    },
+    "lumbar_leg_weakness": {
+      "phraseEntryIds": [
+        "lumbar_leg_weakness_en",
+        "lumbar_leg_weakness_roman",
+        "lumbar_leg_weakness_ur"
+      ]
+    },
+    "neck_age65": {
+      "phraseEntryIds": [
+        "neck_age65_en",
+        "neck_age65_roman",
+        "neck_age65_ur"
+      ]
+    },
+    "neck_dangerous_mechanism": {
+      "phraseEntryIds": [
+        "neck_dangerous_mechanism_en",
+        "neck_dangerous_mechanism_roman",
+        "neck_dangerous_mechanism_ur"
+      ]
+    },
+    "neck_limb_tingling": {
+      "phraseEntryIds": [
+        "neck_limb_tingling_en",
+        "neck_limb_tingling_roman",
+        "neck_limb_tingling_ur"
+      ]
+    },
+    "neck_cannot_turn": {
+      "phraseEntryIds": [
+        "neck_cannot_turn_en",
+        "neck_cannot_turn_roman",
+        "neck_cannot_turn_ur"
+      ]
+    },
+    "neck_light": {
+      "phraseEntryIds": [
+        "neck_light_en",
+        "neck_light_roman",
+        "neck_light_ur"
+      ]
+    },
+    "neck_rash": {
+      "phraseEntryIds": [
+        "neck_rash_en",
+        "neck_rash_roman",
+        "neck_rash_ur"
+      ]
+    },
+    "neck_confused": {
+      "phraseEntryIds": [
+        "neck_confused_en",
+        "neck_confused_roman",
+        "neck_confused_ur"
+      ]
+    },
+    "neck_hands_clumsy": {
+      "phraseEntryIds": [
+        "neck_hands_clumsy_en",
+        "neck_hands_clumsy_roman",
+        "neck_hands_clumsy_ur"
+      ]
+    },
+    "neck_walking_unsteady": {
+      "phraseEntryIds": [
+        "neck_walking_unsteady_en",
+        "neck_walking_unsteady_roman",
+        "neck_walking_unsteady_ur"
+      ]
+    },
+    "neck_dissection_signs": {
+      "phraseEntryIds": [
+        "neck_dissection_signs_en",
+        "neck_dissection_signs_roman",
+        "neck_dissection_signs_ur"
+      ]
+    },
+    "neck_shape": {
+      "phraseEntryIds": [
+        "neck_shape_en",
+        "neck_shape_roman",
+        "neck_shape_ur"
+      ]
+    },
+    "hip_weight_bearing": {
+      "phraseEntryIds": [
+        "hip_weight_bearing_en",
+        "hip_weight_bearing_roman",
+        "hip_weight_bearing_ur"
+      ]
+    },
+    "hip_numb_leg": {
+      "phraseEntryIds": [
+        "hip_numb_leg_en",
+        "hip_numb_leg_roman",
+        "hip_numb_leg_ur"
+      ]
+    },
+    "hip_swollen_hot": {
+      "phraseEntryIds": [
+        "hip_swollen_hot_en",
+        "hip_swollen_hot_roman",
+        "hip_swollen_hot_ur"
+      ]
+    },
+    "hip_colour": {
+      "phraseEntryIds": [
+        "hip_colour_en",
+        "hip_colour_roman",
+        "hip_colour_ur"
+      ]
+    },
+    "hip_fever_unwell": {
+      "phraseEntryIds": [
+        "hip_fever_unwell_en",
+        "hip_fever_unwell_roman",
+        "hip_fever_unwell_ur"
+      ]
+    },
+    "hip_lump_painful": {
+      "phraseEntryIds": [
+        "hip_lump_painful_en",
+        "hip_lump_painful_roman",
+        "hip_lump_painful_ur"
+      ]
+    },
+    "hip_lump_other": {
+      "phraseEntryIds": [
+        "hip_lump_other_en",
+        "hip_lump_other_roman",
+        "hip_lump_other_ur"
+      ]
+    },
+    "hip_testicle_severe": {
+      "phraseEntryIds": [
+        "hip_testicle_severe_en",
+        "hip_testicle_severe_roman",
+        "hip_testicle_severe_ur"
+      ]
+    },
+    "hip_testicle_sick": {
+      "phraseEntryIds": [
+        "hip_testicle_sick_en",
+        "hip_testicle_sick_roman",
+        "hip_testicle_sick_ur"
+      ]
+    },
+    "hip_testicle_lasting": {
+      "phraseEntryIds": [
+        "hip_testicle_lasting_en",
+        "hip_testicle_lasting_roman",
+        "hip_testicle_lasting_ur"
+      ]
+    },
+    "hip_testicle_change": {
+      "phraseEntryIds": [
+        "hip_testicle_change_en",
+        "hip_testicle_change_roman",
+        "hip_testicle_change_ur"
+      ]
+    },
+    "elbow_snap_shape": {
+      "phraseEntryIds": [
+        "elbow_snap_shape_en",
+        "elbow_snap_shape_roman",
+        "elbow_snap_shape_ur"
+      ]
+    },
+    "elbow_exertion_pain": {
+      "phraseEntryIds": [
+        "elbow_exertion_pain_en",
+        "elbow_exertion_pain_roman",
+        "elbow_exertion_pain_ur"
+      ]
+    },
+    "elbow_severe_move": {
+      "phraseEntryIds": [
+        "elbow_severe_move_en",
+        "elbow_severe_move_roman",
+        "elbow_severe_move_ur"
+      ]
+    },
+    "elbow_numb_arm": {
+      "phraseEntryIds": [
+        "elbow_numb_arm_en",
+        "elbow_numb_arm_roman",
+        "elbow_numb_arm_ur"
+      ]
+    },
+    "elbow_swelling_fever": {
+      "phraseEntryIds": [
+        "elbow_swelling_fever_en",
+        "elbow_swelling_fever_roman",
+        "elbow_swelling_fever_ur"
+      ]
+    },
+    "wrist_snap": {
+      "phraseEntryIds": [
+        "wrist_snap_en",
+        "wrist_snap_roman",
+        "wrist_snap_ur"
+      ]
+    },
+    "wrist_severe_pain": {
+      "phraseEntryIds": [
+        "wrist_severe_pain_en",
+        "wrist_severe_pain_roman",
+        "wrist_severe_pain_ur"
+      ]
+    },
+    "wrist_cannot_move": {
+      "phraseEntryIds": [
+        "wrist_cannot_move_en",
+        "wrist_cannot_move_roman",
+        "wrist_cannot_move_ur"
+      ]
+    },
+    "wrist_lost_feeling": {
+      "phraseEntryIds": [
+        "wrist_lost_feeling_en",
+        "wrist_lost_feeling_roman",
+        "wrist_lost_feeling_ur"
+      ]
+    },
+    "wrist_shape_colour": {
+      "phraseEntryIds": [
+        "wrist_shape_colour_en",
+        "wrist_shape_colour_roman",
+        "wrist_shape_colour_ur"
+      ]
+    },
+    "wrist_both_hands_clumsy": {
+      "phraseEntryIds": [
+        "wrist_both_hands_clumsy_en",
+        "wrist_both_hands_clumsy_roman",
+        "wrist_both_hands_clumsy_ur"
+      ]
+    },
+    "wrist_lump_painful": {
+      "phraseEntryIds": [
+        "wrist_lump_painful_en",
+        "wrist_lump_painful_roman",
+        "wrist_lump_painful_ur"
+      ]
+    },
+    "wrist_swelling_fever": {
+      "phraseEntryIds": [
+        "wrist_swelling_fever_en",
+        "wrist_swelling_fever_roman",
+        "wrist_swelling_fever_ur"
+      ]
+    },
+    "wrist_scaphoid_tender": {
+      "phraseEntryIds": [
+        "wrist_scaphoid_tender_en",
+        "wrist_scaphoid_tender_roman",
+        "wrist_scaphoid_tender_ur"
+      ]
+    },
+    "wrist_finger_infection": {
+      "phraseEntryIds": [
+        "wrist_finger_infection_en",
+        "wrist_finger_infection_roman",
+        "wrist_finger_infection_ur"
+      ]
+    },
+    "chest_sudden_pressure": {
+      "phraseEntryIds": [
+        "chest_sudden_pressure_en",
+        "chest_sudden_pressure_roman",
+        "chest_sudden_pressure_ur"
+      ]
+    },
+    "chest_spreads": {
+      "phraseEntryIds": [
+        "chest_spreads_en",
+        "chest_spreads_roman",
+        "chest_spreads_ur"
+      ]
+    },
+    "chest_sweaty_sick": {
+      "phraseEntryIds": [
+        "chest_sweaty_sick_en",
+        "chest_sweaty_sick_roman",
+        "chest_sweaty_sick_ur"
+      ]
+    },
+    "chest_pe_signs": {
+      "phraseEntryIds": [
+        "chest_pe_signs_en",
+        "chest_pe_signs_roman",
+        "chest_pe_signs_ur"
+      ]
+    },
+    "chest_tearing": {
+      "phraseEntryIds": [
+        "chest_tearing_en",
+        "chest_tearing_roman",
+        "chest_tearing_ur"
+      ]
+    },
+    "chest_trauma": {
+      "phraseEntryIds": [
+        "chest_trauma_en",
+        "chest_trauma_roman",
+        "chest_trauma_ur"
+      ]
+    },
+    "chest_pneumothorax_signs": {
+      "phraseEntryIds": [
+        "chest_pneumothorax_signs_en",
+        "chest_pneumothorax_signs_roman",
+        "chest_pneumothorax_signs_ur"
+      ]
+    },
+    "chest_pe_leg_signs": {
+      "phraseEntryIds": [
+        "chest_pe_leg_signs_en",
+        "chest_pe_leg_signs_roman",
+        "chest_pe_leg_signs_ur"
+      ]
+    },
+    "chest_new_neuro": {
+      "phraseEntryIds": [
+        "chest_new_neuro_en",
+        "chest_new_neuro_roman",
+        "chest_new_neuro_ur"
+      ]
+    },
+    "chest_limb_cold": {
+      "phraseEntryIds": [
+        "chest_limb_cold_en",
+        "chest_limb_cold_roman",
+        "chest_limb_cold_ur"
+      ]
+    },
+    "abdomen_sudden_severe": {
+      "phraseEntryIds": [
+        "abdomen_sudden_severe_en",
+        "abdomen_sudden_severe_roman",
+        "abdomen_sudden_severe_ur"
+      ]
+    },
+    "abdomen_sepsis_signs": {
+      "phraseEntryIds": [
+        "abdomen_sepsis_signs_en",
+        "abdomen_sepsis_signs_roman",
+        "abdomen_sepsis_signs_ur"
+      ]
+    },
+    "abdomen_vomit_blood": {
+      "phraseEntryIds": [
+        "abdomen_vomit_blood_en",
+        "abdomen_vomit_blood_roman",
+        "abdomen_vomit_blood_ur"
+      ]
+    },
+    "abdomen_bottom_blood": {
+      "phraseEntryIds": [
+        "abdomen_bottom_blood_en",
+        "abdomen_bottom_blood_roman",
+        "abdomen_bottom_blood_ur"
+      ]
+    },
+    "abdomen_blood_in_poo": {
+      "phraseEntryIds": [
+        "abdomen_blood_in_poo_en",
+        "abdomen_blood_in_poo_roman",
+        "abdomen_blood_in_poo_ur"
+      ]
+    },
+    "abdomen_cannot_pee": {
+      "phraseEntryIds": [
+        "abdomen_cannot_pee_en",
+        "abdomen_cannot_pee_roman",
+        "abdomen_cannot_pee_ur"
+      ]
+    },
+    "abdomen_cannot_poo_fart": {
+      "phraseEntryIds": [
+        "abdomen_cannot_poo_fart_en",
+        "abdomen_cannot_poo_fart_roman",
+        "abdomen_cannot_poo_fart_ur"
+      ]
+    },
+    "abdomen_pregnant": {
+      "phraseEntryIds": [
+        "abdomen_pregnant_en",
+        "abdomen_pregnant_roman",
+        "abdomen_pregnant_ur"
+      ]
+    },
+    "abdomen_vaginal_bleeding": {
+      "phraseEntryIds": [
+        "abdomen_vaginal_bleeding_en",
+        "abdomen_vaginal_bleeding_roman",
+        "abdomen_vaginal_bleeding_ur"
+      ]
+    },
+    "abdomen_worse_suddenly": {
+      "phraseEntryIds": [
+        "abdomen_worse_suddenly_en",
+        "abdomen_worse_suddenly_roman",
+        "abdomen_worse_suddenly_ur"
+      ]
+    },
+    "abdomen_moves_lower_right": {
+      "phraseEntryIds": [
+        "abdomen_moves_lower_right_en",
+        "abdomen_moves_lower_right_roman",
+        "abdomen_moves_lower_right_ur"
+      ]
+    },
+    "abdomen_diarrhoea_vomiting": {
+      "phraseEntryIds": [
+        "abdomen_diarrhoea_vomiting_en",
+        "abdomen_diarrhoea_vomiting_roman",
+        "abdomen_diarrhoea_vomiting_ur"
+      ]
+    },
+    "abdomen_lump_symptoms": {
+      "phraseEntryIds": [
+        "abdomen_lump_symptoms_en",
+        "abdomen_lump_symptoms_roman",
+        "abdomen_lump_symptoms_ur"
+      ]
+    },
+    "abdomen_aortic_signs": {
+      "phraseEntryIds": [
+        "abdomen_aortic_signs_en",
+        "abdomen_aortic_signs_roman",
+        "abdomen_aortic_signs_ur"
+      ]
+    },
+    "abdomen_trauma": {
+      "phraseEntryIds": [
+        "abdomen_trauma_en",
+        "abdomen_trauma_roman",
+        "abdomen_trauma_ur"
+      ]
+    },
+    "abdomen_new_neuro": {
+      "phraseEntryIds": [
+        "abdomen_new_neuro_en",
+        "abdomen_new_neuro_roman",
+        "abdomen_new_neuro_ur"
+      ]
+    },
+    "abdomen_limb_cold": {
+      "phraseEntryIds": [
+        "abdomen_limb_cold_en",
+        "abdomen_limb_cold_roman",
+        "abdomen_limb_cold_ur"
+      ]
+    },
+    "calf_severe_after_injury": {
+      "phraseEntryIds": [
+        "calf_severe_after_injury_en",
+        "calf_severe_after_injury_roman",
+        "calf_severe_after_injury_ur"
+      ]
+    },
+    "calf_cannot_bear_weight": {
+      "phraseEntryIds": [
+        "calf_cannot_bear_weight_en",
+        "calf_cannot_bear_weight_roman",
+        "calf_cannot_bear_weight_ur"
+      ]
+    },
+    "calf_sudden_hot_swollen": {
+      "phraseEntryIds": [
+        "calf_sudden_hot_swollen_en",
+        "calf_sudden_hot_swollen_roman",
+        "calf_sudden_hot_swollen_ur"
+      ]
+    },
+    "calf_dvt_signs": {
+      "phraseEntryIds": [
+        "calf_dvt_signs_en",
+        "calf_dvt_signs_roman",
+        "calf_dvt_signs_ur"
+      ]
+    },
+    "calf_saddle_bladder": {
+      "phraseEntryIds": [
+        "calf_saddle_bladder_en",
+        "calf_saddle_bladder_roman",
+        "calf_saddle_bladder_ur"
+      ]
+    },
+    "calf_compartment_signs": {
+      "phraseEntryIds": [
+        "calf_compartment_signs_en",
+        "calf_compartment_signs_roman",
+        "calf_compartment_signs_ur"
+      ]
+    },
+    "forearm_snap_shape": {
+      "phraseEntryIds": [
+        "forearm_snap_shape_en",
+        "forearm_snap_shape_roman",
+        "forearm_snap_shape_ur"
+      ]
+    },
+    "forearm_exertion_pain": {
+      "phraseEntryIds": [
+        "forearm_exertion_pain_en",
+        "forearm_exertion_pain_roman",
+        "forearm_exertion_pain_ur"
+      ]
+    },
+    "forearm_severe_move": {
+      "phraseEntryIds": [
+        "forearm_severe_move_en",
+        "forearm_severe_move_roman",
+        "forearm_severe_move_ur"
+      ]
+    },
+    "forearm_numb_arm": {
+      "phraseEntryIds": [
+        "forearm_numb_arm_en",
+        "forearm_numb_arm_roman",
+        "forearm_numb_arm_ur"
+      ]
+    },
+    "forearm_swelling_fever": {
+      "phraseEntryIds": [
+        "forearm_swelling_fever_en",
+        "forearm_swelling_fever_roman",
+        "forearm_swelling_fever_ur"
+      ]
+    },
+    "forearm_compartment_signs": {
+      "phraseEntryIds": [
+        "forearm_compartment_signs_en",
+        "forearm_compartment_signs_roman",
+        "forearm_compartment_signs_ur"
+      ]
+    },
+    "head_sudden_severe": {
+      "phraseEntryIds": [
+        "head_sudden_severe_en",
+        "head_sudden_severe_roman",
+        "head_sudden_severe_ur"
+      ]
+    },
+    "head_seizure": {
+      "phraseEntryIds": [
+        "head_seizure_en",
+        "head_seizure_roman",
+        "head_seizure_ur"
+      ]
+    },
+    "head_stroke_signs": {
+      "phraseEntryIds": [
+        "head_stroke_signs_en",
+        "head_stroke_signs_roman",
+        "head_stroke_signs_ur"
+      ]
+    },
+    "head_vision_loss": {
+      "phraseEntryIds": [
+        "head_vision_loss_en",
+        "head_vision_loss_roman",
+        "head_vision_loss_ur"
+      ]
+    },
+    "head_drowsy_confused": {
+      "phraseEntryIds": [
+        "head_drowsy_confused_en",
+        "head_drowsy_confused_roman",
+        "head_drowsy_confused_ur"
+      ]
+    },
+    "head_rash": {
+      "phraseEntryIds": [
+        "head_rash_en",
+        "head_rash_roman",
+        "head_rash_ur"
+      ]
+    },
+    "head_fever_stiff_neck": {
+      "phraseEntryIds": [
+        "head_fever_stiff_neck_en",
+        "head_fever_stiff_neck_roman",
+        "head_fever_stiff_neck_ur"
+      ]
+    },
+    "head_head_injury_3m": {
+      "phraseEntryIds": [
+        "head_head_injury_3m_en",
+        "head_head_injury_3m_roman",
+        "head_head_injury_3m_ur"
+      ]
+    },
+    "head_inj_conscious": {
+      "phraseEntryIds": [
+        "head_inj_conscious_en",
+        "head_inj_conscious_roman",
+        "head_inj_conscious_ur"
+      ]
+    },
+    "head_inj_mechanism": {
+      "phraseEntryIds": [
+        "head_inj_mechanism_en",
+        "head_inj_mechanism_roman",
+        "head_inj_mechanism_ur"
+      ]
+    },
+    "head_inj_skull": {
+      "phraseEntryIds": [
+        "head_inj_skull_en",
+        "head_inj_skull_roman",
+        "head_inj_skull_ur"
+      ]
+    },
+    "head_inj_senses": {
+      "phraseEntryIds": [
+        "head_inj_senses_en",
+        "head_inj_senses_roman",
+        "head_inj_senses_ur"
+      ]
+    },
+    "head_inj_behaviour": {
+      "phraseEntryIds": [
+        "head_inj_behaviour_en",
+        "head_inj_behaviour_roman",
+        "head_inj_behaviour_ur"
+      ]
+    },
+    "head_inj_111": {
+      "phraseEntryIds": [
+        "head_inj_111_en",
+        "head_inj_111_roman",
+        "head_inj_111_ur"
+      ]
+    },
+    "head_vision_problems": {
+      "phraseEntryIds": [
+        "head_vision_problems_en",
+        "head_vision_problems_roman",
+        "head_vision_problems_ur"
+      ]
+    },
+    "head_worse_on_strain": {
+      "phraseEntryIds": [
+        "head_worse_on_strain_en",
+        "head_worse_on_strain_roman",
+        "head_worse_on_strain_ur"
+      ]
+    },
+    "head_sick_vomiting": {
+      "phraseEntryIds": [
+        "head_sick_vomiting_en",
+        "head_sick_vomiting_roman",
+        "head_sick_vomiting_ur"
+      ]
+    },
+    "head_jaw_eating_scalp": {
+      "phraseEntryIds": [
+        "head_jaw_eating_scalp_en",
+        "head_jaw_eating_scalp_roman",
+        "head_jaw_eating_scalp_ur"
+      ]
+    },
+    "head_cannot_eat_drink": {
+      "phraseEntryIds": [
+        "head_cannot_eat_drink_en",
+        "head_cannot_eat_drink_roman",
+        "head_cannot_eat_drink_ur"
+      ]
+    },
+    "head_jaw_exertion": {
+      "phraseEntryIds": [
+        "head_jaw_exertion_en",
+        "head_jaw_exertion_roman",
+        "head_jaw_exertion_ur"
+      ]
+    }
   },
   "regions": {
     "shoulder": {
       "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true},
-        "unable": {"questionId": "unable", "value": true},
-        "numb": {"questionId": "numb", "value": true},
-        "shape": {"questionId": "shape", "value": true},
-        "tingling": {"questionId": "tingling", "value": "persistent"},
-        "temperature": {"questionId": "temperature", "value": "cold"},
-        "swelling": {"questionId": "swelling", "value": "severe"}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "unable": {
+          "questionId": "unable",
+          "value": true
+        },
+        "numb": {
+          "questionId": "numb",
+          "value": true
+        },
+        "shape": {
+          "questionId": "shape",
+          "value": true
+        },
+        "tingling": {
+          "questionId": "tingling",
+          "value": "persistent"
+        },
+        "temperature": {
+          "questionId": "temperature",
+          "value": "cold"
+        },
+        "swelling": {
+          "questionId": "swelling",
+          "value": "severe"
+        }
       }
     },
     "knee": {
       "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true},
-        "knee_weight_bearing": {"questionId": "weight_bearing", "value": true},
-        "knee_bend": {"questionId": "bend", "value": true},
-        "knee_mechanical": {"questionId": "mechanical", "value": "locks"},
-        "knee_shape": {"questionId": "shape", "value": true},
-        "knee_ottawa_age": {"questionId": "ottawa_age", "value": true},
-        "knee_fibula_tender": {"questionId": "fibula_tender", "value": true},
-        "knee_patella_tender": {"questionId": "patella_tender", "value": true},
-        "knee_numb_injury": {"questionId": "numb_injury", "value": true},
-        "knee_colour_injury": {"questionId": "colour_injury", "value": true},
-        "knee_swelling": {"questionId": "swelling", "value": "severe"},
-        "knee_calf": {"questionId": "calf", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "knee_weight_bearing": {
+          "questionId": "weight_bearing",
+          "value": true
+        },
+        "knee_bend": {
+          "questionId": "bend",
+          "value": true
+        },
+        "knee_mechanical": {
+          "questionId": "mechanical",
+          "value": "locks"
+        },
+        "knee_shape": {
+          "questionId": "shape",
+          "value": true
+        },
+        "knee_ottawa_age": {
+          "questionId": "ottawa_age",
+          "value": true
+        },
+        "knee_fibula_tender": {
+          "questionId": "fibula_tender",
+          "value": true
+        },
+        "knee_patella_tender": {
+          "questionId": "patella_tender",
+          "value": true
+        },
+        "knee_numb_injury": {
+          "questionId": "numb_injury",
+          "value": true
+        },
+        "knee_colour_injury": {
+          "questionId": "colour_injury",
+          "value": true
+        },
+        "knee_swelling": {
+          "questionId": "swelling",
+          "value": "severe"
+        },
+        "knee_calf": {
+          "questionId": "calf",
+          "value": true
+        }
       }
     },
     "lumbar": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "lumbar_onset": {
+          "unmapped": true,
+          "note": "The onset detail is prefilled from the basics answer and is not opened by typed phrase matching."
+        },
+        "lumbar_bladder_bowel": {
+          "questionId": "bladder_bowel",
+          "value": true
+        },
+        "lumbar_both_legs": {
+          "questionId": "both_legs",
+          "value": true
+        },
+        "lumbar_saddle": {
+          "questionId": "saddle",
+          "value": true
+        },
+        "lumbar_sexual": {
+          "questionId": "sexual",
+          "value": true
+        },
+        "lumbar_leg_weakness": {
+          "questionId": "leg_weakness",
+          "value": true
+        }
       }
     },
     "ankle": {
       "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true},
-        "ankle_weight_bearing": {"questionId": "weight_bearing", "value": true},
-        "ankle_shape": {"questionId": "shape", "value": true},
-        "ankle_crack": {"questionId": "crack", "value": true},
-        "ankle_malleolus_tender": {"questionId": "malleolus_tender", "value": true},
-        "ankle_midfoot_tender": {"questionId": "midfoot_tender", "value": true},
-        "ankle_numb": {"questionId": "numb", "value": true},
-        "ankle_colour": {"questionId": "colour", "value": true},
-        "ankle_calf": {"questionId": "calf", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "ankle_weight_bearing": {
+          "questionId": "weight_bearing",
+          "value": true
+        },
+        "ankle_shape": {
+          "questionId": "shape",
+          "value": true
+        },
+        "ankle_crack": {
+          "questionId": "crack",
+          "value": true
+        },
+        "ankle_malleolus_tender": {
+          "questionId": "malleolus_tender",
+          "value": true
+        },
+        "ankle_midfoot_tender": {
+          "questionId": "midfoot_tender",
+          "value": true
+        },
+        "ankle_numb": {
+          "questionId": "numb",
+          "value": true
+        },
+        "ankle_colour": {
+          "questionId": "colour",
+          "value": true
+        },
+        "ankle_calf": {
+          "questionId": "calf",
+          "value": true
+        }
       }
     },
     "neck": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "neck_age65": {
+          "questionId": "age65",
+          "value": true
+        },
+        "neck_dangerous_mechanism": {
+          "questionId": "dangerous_mechanism",
+          "value": true
+        },
+        "neck_limb_tingling": {
+          "questionId": "limb_tingling",
+          "value": true
+        },
+        "neck_cannot_turn": {
+          "questionId": "cannot_turn",
+          "value": true
+        },
+        "neck_light": {
+          "questionId": "light",
+          "value": true
+        },
+        "neck_rash": {
+          "questionId": "rash",
+          "value": true
+        },
+        "neck_confused": {
+          "questionId": "confused",
+          "value": true
+        },
+        "neck_hands_clumsy": {
+          "questionId": "hands_clumsy",
+          "value": true
+        },
+        "neck_walking_unsteady": {
+          "questionId": "walking_unsteady",
+          "value": true
+        },
+        "neck_dissection_signs": {
+          "questionId": "dissection_signs",
+          "value": true
+        },
+        "neck_shape": {
+          "questionId": "shape",
+          "value": true
+        }
       }
     },
     "hip": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "hip_weight_bearing": {
+          "questionId": "weight_bearing",
+          "value": true
+        },
+        "hip_numb_leg": {
+          "questionId": "numb_leg",
+          "value": true
+        },
+        "hip_swollen_hot": {
+          "questionId": "swollen_hot",
+          "value": true
+        },
+        "hip_colour": {
+          "questionId": "colour",
+          "value": true
+        },
+        "hip_fever_unwell": {
+          "questionId": "fever_unwell",
+          "value": true
+        },
+        "hip_lump_painful": {
+          "questionId": "lump_painful",
+          "value": true
+        },
+        "hip_lump_other": {
+          "questionId": "lump_other",
+          "value": true
+        },
+        "hip_testicle_severe": {
+          "questionId": "testicle_severe",
+          "value": true
+        },
+        "hip_testicle_sick": {
+          "questionId": "testicle_sick",
+          "value": true
+        },
+        "hip_testicle_lasting": {
+          "questionId": "testicle_lasting",
+          "value": true
+        },
+        "hip_testicle_change": {
+          "questionId": "testicle_change",
+          "value": true
+        }
       }
     },
     "elbow": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "elbow_snap_shape": {
+          "questionId": "snap_shape",
+          "value": true
+        },
+        "elbow_exertion_pain": {
+          "questionId": "exertion_pain",
+          "value": true
+        },
+        "elbow_severe_move": {
+          "questionId": "severe_move",
+          "value": true
+        },
+        "elbow_numb_arm": {
+          "questionId": "numb_arm",
+          "value": true
+        },
+        "elbow_swelling_fever": {
+          "questionId": "swelling_fever",
+          "value": true
+        }
       }
     },
     "wrist": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "wrist_snap": {
+          "questionId": "snap",
+          "value": true
+        },
+        "wrist_severe_pain": {
+          "questionId": "severe_pain",
+          "value": true
+        },
+        "wrist_cannot_move": {
+          "questionId": "cannot_move",
+          "value": true
+        },
+        "wrist_lost_feeling": {
+          "questionId": "lost_feeling",
+          "value": true
+        },
+        "wrist_shape_colour": {
+          "questionId": "shape_colour",
+          "value": true
+        },
+        "wrist_both_hands_clumsy": {
+          "questionId": "both_hands_clumsy",
+          "value": true
+        },
+        "wrist_lump_painful": {
+          "questionId": "lump_painful",
+          "value": true
+        },
+        "wrist_swelling_fever": {
+          "questionId": "swelling_fever",
+          "value": true
+        },
+        "wrist_scaphoid_tender": {
+          "questionId": "scaphoid_tender",
+          "value": true
+        },
+        "wrist_finger_infection": {
+          "questionId": "finger_infection",
+          "value": true
+        }
       }
     },
     "chest": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "chest_sudden_pressure": {
+          "questionId": "sudden_pressure",
+          "value": true
+        },
+        "chest_spreads": {
+          "questionId": "spreads",
+          "value": true
+        },
+        "chest_sweaty_sick": {
+          "questionId": "sweaty_sick",
+          "value": true
+        },
+        "chest_pe_signs": {
+          "questionId": "pe_signs",
+          "value": true
+        },
+        "chest_tearing": {
+          "questionId": "tearing",
+          "value": true
+        },
+        "chest_trauma": {
+          "questionId": "trauma",
+          "value": true
+        },
+        "chest_pneumothorax_signs": {
+          "questionId": "pneumothorax_signs",
+          "value": true
+        },
+        "chest_pe_leg_signs": {
+          "questionId": "pe_leg_signs",
+          "value": true
+        },
+        "chest_new_neuro": {
+          "questionId": "new_neuro",
+          "value": true
+        },
+        "chest_limb_cold": {
+          "questionId": "limb_cold",
+          "value": true
+        }
       }
     },
     "abdomen": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "abdomen_sudden_severe": {
+          "questionId": "sudden_severe",
+          "value": true
+        },
+        "abdomen_sepsis_signs": {
+          "questionId": "sepsis_signs",
+          "value": true
+        },
+        "abdomen_vomit_blood": {
+          "questionId": "vomit_blood",
+          "value": true
+        },
+        "abdomen_bottom_blood": {
+          "questionId": "bottom_blood",
+          "value": true
+        },
+        "abdomen_blood_in_poo": {
+          "questionId": "blood_in_poo",
+          "value": true
+        },
+        "abdomen_cannot_pee": {
+          "questionId": "cannot_pee",
+          "value": true
+        },
+        "abdomen_cannot_poo_fart": {
+          "questionId": "cannot_poo_fart",
+          "value": true
+        },
+        "abdomen_pregnant": {
+          "questionId": "pregnant",
+          "value": true
+        },
+        "abdomen_vaginal_bleeding": {
+          "questionId": "vaginal_bleeding",
+          "value": true
+        },
+        "abdomen_worse_suddenly": {
+          "questionId": "worse_suddenly",
+          "value": true
+        },
+        "abdomen_moves_lower_right": {
+          "questionId": "moves_lower_right",
+          "value": true
+        },
+        "abdomen_diarrhoea_vomiting": {
+          "questionId": "diarrhoea_vomiting",
+          "value": true
+        },
+        "abdomen_lump_symptoms": {
+          "questionId": "lump_symptoms",
+          "value": true
+        },
+        "abdomen_aortic_signs": {
+          "questionId": "aortic_signs",
+          "value": true
+        },
+        "abdomen_trauma": {
+          "questionId": "trauma",
+          "value": true
+        },
+        "abdomen_new_neuro": {
+          "questionId": "new_neuro",
+          "value": true
+        },
+        "abdomen_limb_cold": {
+          "questionId": "limb_cold",
+          "value": true
+        }
       }
     },
     "calf": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "calf_severe_after_injury": {
+          "questionId": "severe_after_injury",
+          "value": true
+        },
+        "calf_cannot_bear_weight": {
+          "questionId": "cannot_bear_weight",
+          "value": true
+        },
+        "calf_sudden_hot_swollen": {
+          "questionId": "sudden_hot_swollen",
+          "value": true
+        },
+        "calf_dvt_signs": {
+          "questionId": "dvt_signs",
+          "value": true
+        },
+        "calf_saddle_bladder": {
+          "questionId": "saddle_bladder",
+          "value": true
+        },
+        "calf_compartment_signs": {
+          "questionId": "compartment_signs",
+          "value": true
+        }
       }
     },
     "forearm": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "forearm_snap_shape": {
+          "questionId": "snap_shape",
+          "value": true
+        },
+        "forearm_exertion_pain": {
+          "questionId": "exertion_pain",
+          "value": true
+        },
+        "forearm_severe_move": {
+          "questionId": "severe_move",
+          "value": true
+        },
+        "forearm_numb_arm": {
+          "questionId": "numb_arm",
+          "value": true
+        },
+        "forearm_swelling_fever": {
+          "questionId": "swelling_fever",
+          "value": true
+        },
+        "forearm_compartment_signs": {
+          "questionId": "compartment_signs",
+          "value": true
+        }
       }
     },
     "head": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
-        "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "chest": {
+          "questionId": "chest",
+          "value": true
+        },
+        "breathing": {
+          "questionId": "breathing",
+          "value": true
+        },
+        "head_sudden_severe": {
+          "questionId": "sudden_severe",
+          "value": true
+        },
+        "head_seizure": {
+          "questionId": "seizure",
+          "value": true
+        },
+        "head_stroke_signs": {
+          "questionId": "stroke_signs",
+          "value": true
+        },
+        "head_vision_loss": {
+          "questionId": "vision_loss",
+          "value": true
+        },
+        "head_drowsy_confused": {
+          "questionId": "drowsy_confused",
+          "value": true
+        },
+        "head_rash": {
+          "questionId": "rash",
+          "value": true
+        },
+        "head_fever_stiff_neck": {
+          "questionId": "fever_stiff_neck",
+          "value": true
+        },
+        "head_head_injury_3m": {
+          "questionId": "head_injury_3m",
+          "value": true
+        },
+        "head_inj_conscious": {
+          "questionId": "inj_conscious",
+          "value": true
+        },
+        "head_inj_mechanism": {
+          "questionId": "inj_mechanism",
+          "value": true
+        },
+        "head_inj_skull": {
+          "questionId": "inj_skull",
+          "value": true
+        },
+        "head_inj_senses": {
+          "questionId": "inj_senses",
+          "value": true
+        },
+        "head_inj_behaviour": {
+          "questionId": "inj_behaviour",
+          "value": true
+        },
+        "head_inj_111": {
+          "questionId": "inj_111",
+          "value": true
+        },
+        "head_vision_problems": {
+          "questionId": "vision_problems",
+          "value": true
+        },
+        "head_worse_on_strain": {
+          "questionId": "worse_on_strain",
+          "value": true
+        },
+        "head_sick_vomiting": {
+          "questionId": "sick_vomiting",
+          "value": true
+        },
+        "head_jaw_eating_scalp": {
+          "questionId": "jaw_eating_scalp",
+          "value": true
+        },
+        "head_cannot_eat_drink": {
+          "questionId": "cannot_eat_drink",
+          "value": true
+        },
+        "head_jaw_exertion": {
+          "questionId": "jaw_exertion",
+          "value": true
+        }
       }
     }
   }
