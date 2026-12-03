@@ -129,7 +129,7 @@ describe('latest cases', () => {
     connect('doctor', ''); server(ALL);
     await render(<DoctorLookup />);
     expect(cardLabels().map((label) => label.split('. ')[2])).toEqual(['Urgent', 'Clarify', 'Routine']);
-    expect(text()).toContain('Latest cases');
+    expect(text()).toContain('Cases');
     expect(tree.root.findAll((n) => (n.type as unknown) === 'TextInput')).toHaveLength(0);
     expect(urls().filter((u) => u.includes('/intakes?'))).toEqual(['https://demo.example/intakes?limit=200&offset=0']);
     expect(urls().filter((u) => u.endsWith('/gate'))).toHaveLength(3);

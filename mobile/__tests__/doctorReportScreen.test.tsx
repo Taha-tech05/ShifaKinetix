@@ -85,6 +85,7 @@ describe('DoctorReportScreen', () => {
     for (const w of ['Draft, awaiting clinician review', 'AI-generated, not a diagnosis']) expect(out()).toContain(w);
     const toggle = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === 'Show sources and technical details')[0];
     await act(async () => { toggle.props.onPress(); });
+    await press('Reference text. Expand');
     const s = out();
     for (const w of ['Shoulder', 'demo-1', 'Verdict: SAFE', 'Draft, awaiting clinician review', 'Demo only', 'Subacromial impingement', 'Source: Src 2009',
       'Supraspinatus', 'AI-generated, not a diagnosis', 'never reorders', 'A quoted sentence.', 'Credit: StatPearls Publishing, CC BY-NC-ND 4.0', 'Score 0.71']) {
