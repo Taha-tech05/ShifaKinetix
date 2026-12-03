@@ -78,11 +78,16 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
 
     whole_number = paging_number(error)
 
-    def messaging_state(c, intake_id: str, thread: dict[str, Any] | None) -> dict[str, Any]:
-        """Can the patient type to the doctor here? `reason` is null, "region_not_enabled" (its danger phrases are not checked) or
-        "case_not_sent". The answer is for the phone's screen only: the chat route decides again on every message."""
+    def messaging_state(c, intake_id: str, thread: dict[str, Any] | None, lang: str) -> dict[str, Any]:
+        """Can the patient type to the doctor here, in this language (default English)? `reason` is null, "region_not_enabled" (its danger
+        phrases are not checked), "language_not_enabled" (that language is not ready), "emergency_care" (the Emergency care level: only
+        1122) or "case_not_sent". The answer is for the phone's screen only: the chat route decides again on every message."""
         if not phrase_detector.supports(store.intake_region(c, intake_id)):
             return {"canSend": False, "reason": "region_not_enabled"}
+        if lang not in phrase_detector.READY_LANGUAGES:
+            return {"canSend": False, "reason": "language_not_enabled"}
+        if chat.at_emergency_level(thread):
+            return {"canSend": False, "reason": "emergency_care"}
         with_doctor = thread is not None and thread["status"] != threads.OPEN
         if with_doctor or case_send.get_send(c, intake_id) is not None:
             return {"canSend": True, "reason": None}
@@ -102,14 +107,24 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
         to, client_id = body.get("to"), body.get("clientMessageId")
         if to is not None and to != "doctor":
             raise error(422, "MESSAGE_MALFORMED", "to can only be 'doctor'.")
+        if to == "doctor" and lang is None:
+            raise error(422, "MESSAGE_MALFORMED", "lang is required for a message to a doctor.")
+        if to == "doctor" and len(text) > chat.DOCTOR_MESSAGE_MAX:
+            raise error(422, "MESSAGE_MALFORMED", f"A message to a doctor can have at most {chat.DOCTOR_MESSAGE_MAX} characters.")
         if client_id is not None and not (isinstance(client_id, str) and CLIENT_ID.fullmatch(client_id)):
             raise error(422, "MESSAGE_MALFORMED", "clientMessageId must be 1 to 100 letters, digits, _ or -.")
         try:
             with engine.begin() as c:
+                if to == "doctor" and store.get_intake(c, intake_id) is None:  # nothing is created for it; same answer as another's intake
+                    raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
                 typed_text_intake(c, intake_id, user["id"], body.get("region"), error)
                 return chat.handle_message(c, intake_id, user["id"], text, lang, to, client_id)
         except chat.NotSent:
             raise error(409, "NOT_SENT", "This assessment was not sent to a doctor.") from None
+        except chat.LanguageNotEnabled:
+            raise error(409, "LANGUAGE_NOT_ENABLED", "Messages to a doctor are not available in this language yet. Nothing was stored.") from None
+        except chat.EmergencyCare:
+            raise error(409, "EMERGENCY_CARE", "Please call Rescue 1122 now. Nothing was stored.") from None
         except chat.RateLimited:
             raise error(429, "RATE_LIMITED", "Too many messages. Your message was not sent.") from None
         except chat.MessageIdReused:
@@ -117,7 +132,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
 
     @app.get("/intakes/{intake_id}/chat")
     def get_chat(intake_id: str, since: str | None = None, limit: str | None = None, include: str | None = None,
-                 user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
+                 lang: str | None = None, user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
         """The conversation, oldest first. The patient reads their own; a doctor reads any.
 
         `since` (a message id) returns only newer messages, for polling; `limit` (1 to 500) caps how many. Without them: all,
@@ -127,6 +142,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
         after, cap = whole_number(since, "since", 0), whole_number(limit, "limit", 1, 500)
         if include is not None and include != "messaging":
             raise error(422, "INCLUDE_UNKNOWN", "include can only be 'messaging'.")
+        if lang is not None and lang not in ("en", "ur", "roman"):
+            raise error(422, "LANG_UNKNOWN", "lang must be 'en', 'ur' or 'roman'.")
         with engine.begin() as c:
             readable_intake(c, intake_id, user)
             if user["role"] == "doctor":
@@ -139,7 +156,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             page = {"intakeId": intake_id, "status": thread["status"] if thread else None, "messages": shown,
                     "lastId": last, "moreAvailable": bool(shown) and shown[-1]["id"] < last, **signal}
             if include == "messaging":  # only on request: a phone that does not know the key refuses the whole page
-                page["doctorMessaging"] = messaging_state(c, intake_id, thread)
+                page["doctorMessaging"] = messaging_state(c, intake_id, thread, lang or "en")
             return page
 
     # ------------------------------------------------------------ doctor thread
