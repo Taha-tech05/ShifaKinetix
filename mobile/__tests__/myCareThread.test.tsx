@@ -36,9 +36,9 @@ test('shows only approved doctor replies and the patient\'s own words, never the
 test('polls with since every 15 s while focused and stops on unmount', async () => {
   const f = jest.fn(async () => json(CHAT_PAGE));
   await mount(f);
-  expect(urls(f)).toEqual(['https://demo.example/intakes/demo-chat-1/chat?limit=100']);
+  expect(urls(f)).toEqual(['https://demo.example/intakes/demo-chat-1/chat?limit=100&include=messaging']);
   await tick(15000);
-  expect(urls(f)[1]).toBe('https://demo.example/intakes/demo-chat-1/chat?since=2&limit=100');
+  expect(urls(f)[1]).toBe('https://demo.example/intakes/demo-chat-1/chat?since=2&limit=100&include=messaging');
   await tick(15000);
   expect(f).toHaveBeenCalledTimes(3);
   await act(async () => { tree.unmount(); });

@@ -6,14 +6,14 @@ the gate. A doctor can send further replies. Nothing here changes a gate rule.""
 
 import pytest
 from test_api import api, doctor, login, patient  # noqa: F401 - fixtures are used by name
-from test_region_sync import danger_case, safe_answers, sync_all
+from test_region_sync import cases, danger_case, safe_answers, sync_all
 
 from app import chat, phrase_detector
 from app.gate import BANKS
 from app.report import referral_for
 
 NUMB = "my arm has gone numb"
-OFF = next(r for r in BANKS if r not in phrase_detector.READY_REGIONS)  # a region whose danger phrases are not checked yet
+OFF = "ankle"  # a region removed from READY_REGIONS by the tests below, to prove the guard still holds
 
 
 def code(reply):
@@ -21,6 +21,8 @@ def code(reply):
 
 
 def say(api, who, intake, text="hello", **extra):
+    if "to" in extra and "lang" not in extra:  # a message to a doctor must name its language (DEC-9)
+        extra["lang"] = "en"
     return api.post(f"/intakes/{intake}/chat", headers=who, json={"text": text, **extra})
 
 
@@ -164,7 +166,7 @@ def test_a_danger_phrase_in_a_message_to_the_doctor_is_recorded_and_never_safe(a
 
 
 def test_on_an_escalated_thread_every_message_goes_to_the_doctor_with_or_without_to(api, patient, doctor):
-    sync_all(api, patient, "red", danger_case("shoulder")["answers"], "shoulder")
+    sync_all(api, patient, "red", red_flag_at("URGENT"), "shoulder")  # below the Emergency level, where the box is allowed
     for extra in ({}, {"to": "doctor"}):
         reply = say(api, patient, "red", "still waiting", **extra)
         assert reply.status_code == 200 and reply.json()["threadStatus"] == "escalated"
@@ -183,7 +185,8 @@ def test_the_hourly_limit_refuses_the_next_message_but_never_a_danger_phrase(api
     assert danger.status_code == 200 and danger.json()["detected"]
 
 
-def test_where_danger_phrases_cannot_be_checked_nothing_is_stored(api, patient):
+def test_where_danger_phrases_cannot_be_checked_nothing_is_stored(api, patient, monkeypatch):
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset(BANKS) - {OFF})
     sync_all(api, patient, "off-case", safe_answers(OFF), OFF)
     assert api.post("/intakes/off-case/send", headers=patient).status_code == 200
     refused = say(api, patient, "off-case", "for the doctor", to="doctor", region=OFF)
@@ -194,7 +197,8 @@ def test_where_danger_phrases_cannot_be_checked_nothing_is_stored(api, patient):
 # ---------------------------------------------------------------- the phone is told whether the box may be shown, only on request
 
 
-def test_messaging_state_appears_only_when_asked_for(api, patient):
+def test_messaging_state_appears_only_when_asked_for(api, patient, monkeypatch):
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset(BANKS) - {OFF})
     sync_all(api, patient, "plain", safe_answers("shoulder"), "shoulder")
     default = api.get("/intakes/plain/chat", headers=patient).json()
     assert "doctorMessaging" not in default  # the phone's parser refuses keys it does not know
@@ -204,7 +208,7 @@ def test_messaging_state_appears_only_when_asked_for(api, patient):
     assert asked("plain") == {"canSend": False, "reason": "case_not_sent"}
     sent_case(api, patient)
     assert asked("case") == {"canSend": True, "reason": None}
-    sync_all(api, patient, "red", danger_case("shoulder")["answers"], "shoulder")
+    sync_all(api, patient, "red", red_flag_at("URGENT"), "shoulder")
     assert asked("red") == {"canSend": True, "reason": None}
     sync_all(api, patient, "off-case", safe_answers(OFF), OFF)
     assert asked("off-case") == {"canSend": False, "reason": "region_not_enabled"}
@@ -286,3 +290,111 @@ def test_only_a_doctor_follows_up_and_only_on_a_sent_case(api, patient, doctor):
     sync_all(api, patient, "plain", safe_answers("shoulder"), "shoulder")
     assert code(api.post("/doctor/sent/plain/followups", headers=doctor, json=body)) == "CASE_NOT_SENT"
     assert api.post("/doctor/sent/nothing/followups", headers=doctor, json=body).status_code == 404
+
+
+# ---------------------------------------------------------------- Taha's conditions (DEC-9): language, Emergency level, a missing intake, length
+
+
+def red_flag_at(level):
+    """A shoulder case whose gate result is RED_FLAG at this care level."""
+    return next(c for c in cases("shoulder") if c["expectedOutput"]["verdict"] == "RED_FLAG"
+                and c["expectedOutput"].get("level") == level
+                and not any(r["ruleId"] == "INPUT_INVALID" for r in c["expectedOutput"]["firedRules"]))["answers"]
+
+
+def raw_post(api, who, intake, **body):
+    return api.post(f"/intakes/{intake}/chat", headers=who, json={"text": "for the doctor", **body})
+
+
+def test_a_message_to_the_doctor_must_name_its_language(api, patient):
+    sent_case(api, patient)
+    refused = raw_post(api, patient, "case", to="doctor")
+    assert refused.status_code == 422 and code(refused) == "MESSAGE_MALFORMED"
+    assert patient_messages(api, patient, "case") == []
+
+
+@pytest.mark.parametrize("lang", ["ur", "roman"])
+def test_a_language_that_is_not_ready_is_refused_and_nothing_is_stored(api, patient, lang):
+    assert phrase_detector.READY_LANGUAGES == frozenset({"en"})  # Urdu and Roman Urdu wait for a native review
+    sent_case(api, patient)
+    refused = raw_post(api, patient, "case", to="doctor", lang=lang)
+    assert refused.status_code == 409 and code(refused) == "LANGUAGE_NOT_ENABLED"
+    assert patient_messages(api, patient, "case") == []
+    sync_all(api, patient, "red", danger_case("shoulder")["answers"], "shoulder")
+    assert code(raw_post(api, patient, "red", to="doctor", lang=lang)) == "LANGUAGE_NOT_ENABLED"
+    assert say(api, patient, "red", "ordinary chat is not refused", lang=lang).status_code == 200  # only the new box is limited
+
+
+def test_a_language_becomes_available_when_it_is_made_ready(api, patient, monkeypatch):
+    monkeypatch.setattr(phrase_detector, "READY_LANGUAGES", frozenset({"en", "ur"}))
+    sent_case(api, patient)
+    assert raw_post(api, patient, "case", to="doctor", lang="ur").status_code == 200
+
+
+def test_a_retry_is_answered_even_if_the_language_was_switched_off_since(api, patient, monkeypatch):
+    monkeypatch.setattr(phrase_detector, "READY_LANGUAGES", frozenset({"en", "ur"}))
+    sent_case(api, patient)
+    assert raw_post(api, patient, "case", to="doctor", lang="ur", clientMessageId="u-1").status_code == 200
+    monkeypatch.setattr(phrase_detector, "READY_LANGUAGES", frozenset({"en"}))
+    again = raw_post(api, patient, "case", to="doctor", lang="ur", clientMessageId="u-1")
+    assert again.status_code == 200 and len(patient_messages(api, patient, "case")) == 1
+
+
+def test_there_is_no_box_at_the_emergency_care_level(api, patient, doctor):
+    sync_all(api, patient, "emergency", red_flag_at("EMERGENCY"), "shoulder")
+    assert api.get("/doctor/threads/emergency", headers=doctor).json()["thread"]["escalation"]["level"] == "EMERGENCY"
+    refused = raw_post(api, patient, "emergency", to="doctor", lang="en")
+    assert refused.status_code == 409 and code(refused) == "EMERGENCY_CARE" and "1122" in refused.text
+    assert patient_messages(api, patient, "emergency") == []
+    state = api.get("/intakes/emergency/chat?include=messaging", headers=patient).json()["doctorMessaging"]
+    assert state == {"canSend": False, "reason": "emergency_care"}
+    # a message without `to` is the existing route: it is still stored and screened
+    assert say(api, patient, "emergency", "I am waiting").status_code == 200
+
+
+def test_below_the_emergency_level_the_box_is_allowed_inside_the_doctor_thread(api, patient, doctor):
+    sync_all(api, patient, "urgent", red_flag_at("URGENT"), "shoulder")
+    assert api.get("/doctor/threads/urgent", headers=doctor).json()["thread"]["escalation"]["level"] == "URGENT"
+    assert raw_post(api, patient, "urgent", to="doctor", lang="en").status_code == 200
+    state = api.get("/intakes/urgent/chat?include=messaging", headers=patient).json()["doctorMessaging"]
+    assert state == {"canSend": True, "reason": None}
+
+
+def test_a_message_to_a_missing_or_foreign_intake_gets_the_same_403_and_creates_nothing(api, patient):
+    sent_case(api, patient)
+    stranger = login(api, "patient-2", "patient")
+    missing = raw_post(api, patient, "no-such-intake", to="doctor", lang="en")
+    foreign = raw_post(api, stranger, "case", to="doctor", lang="en")
+    assert (missing.status_code, foreign.status_code) == (403, 403)
+    assert missing.json() == foreign.json() and code(missing) == "NOT_YOUR_INTAKE"
+    assert api.get("/intakes", headers=patient).json()["total"] == 1  # only the sent case; nothing was created for the missing id
+    assert raw_post(api, patient, "created-as-before", lang="en").status_code == 200  # without `to`, the existing behaviour
+
+
+def test_the_length_cap_for_a_message_to_the_doctor(api, patient):
+    sent_case(api, patient)
+    assert say(api, patient, "case", "a" * chat.DOCTOR_MESSAGE_MAX, to="doctor").status_code == 200
+    refused = say(api, patient, "case", "a" * (chat.DOCTOR_MESSAGE_MAX + 1), to="doctor")
+    assert refused.status_code == 422 and code(refused) == "MESSAGE_MALFORMED"
+    assert len(patient_messages(api, patient, "case")) == 1
+    assert say(api, patient, "case", "a" * (chat.DOCTOR_MESSAGE_MAX + 1)).status_code == 200  # the AI chat keeps its own limit
+
+
+def test_the_messaging_state_names_the_language(api, patient):
+    sent_case(api, patient)
+    def ask(query):
+        return api.get(f"/intakes/case/chat?include=messaging{query}", headers=patient)
+
+    assert ask("").json()["doctorMessaging"] == {"canSend": True, "reason": None}
+    assert ask("&lang=en").json()["doctorMessaging"] == {"canSend": True, "reason": None}
+    assert ask("&lang=ur").json()["doctorMessaging"] == {"canSend": False, "reason": "language_not_enabled"}
+    assert ask("&lang=roman").json()["doctorMessaging"]["reason"] == "language_not_enabled"
+    assert code(ask("&lang=fr")) == "LANG_UNKNOWN"
+
+
+def test_every_message_to_the_doctor_runs_the_gate_and_leaves_an_audit_row(api, patient, doctor):
+    sent_case(api, patient)
+    before = len(api.get("/intakes/case/audit", headers=doctor).json()["gateRuns"])
+    assert say(api, patient, "case", "a note for the doctor", to="doctor").status_code == 200
+    rows = api.get("/intakes/case/audit", headers=doctor).json()["gateRuns"]
+    assert len(rows) == before + 1 and rows[-1]["cause"] == "doctor_message"

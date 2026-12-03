@@ -1,4 +1,4 @@
-import type { Verdict } from '../gate/evaluate';
+import type { Level, Verdict } from '../gate/evaluate';
 import type { ApiClient } from '../storage/apiClient';
 import { listIntakes } from './intakeList';
 import type { IntakeSummary } from './intakeList';
@@ -19,6 +19,12 @@ export interface CaseRow {
   verdict: Verdict | null;
   /** The conversation is waiting for a doctor. It stays so even if a later check says SAFE. */
   waiting: boolean;
+  /** The patient's name as the server gave it, or null. */
+  patientName: string | null;
+  /** The care level exactly as the server's gate returned it (never worked out here). Null: the gate gave none or could not run. */
+  level: Level | null;
+  /** The reason of the first rule the gate fired, or null when it fired none or could not run. */
+  topReason: string | null;
 }
 export interface Cases { rows: CaseRow[]; total: number }
 
@@ -49,17 +55,38 @@ async function inTurns<T, R>(items: readonly T[], limit: number, work: (item: T)
  * no gate. Where there is none, or a recorded SAFE may be out of date, the server is asked for a fresh one, and a failure stays
  * "unknown", never SAFE.
  */
+async function enrich(api: ApiClient, i: IntakeSummary): Promise<CaseRow> {
+  let verdict = i.lastGateVerdict;
+  let level: Level | null = null;
+  let topReason: string | null = null;
+  // The care level and the reason are the gate's own output, so every row asks the server for a fresh run (which it records in its
+  // audit log). A failure leaves the verdict as the list had it, or unknown; it is never turned into SAFE.
+  try {
+    const gate = await api.gate(i.intakeId);
+    // chat can hold the result at CLARIFY for a question its words opened without recording that (server/app/chat.py): the fresh run applies it
+    verdict = gate.verdict;
+    level = gate.level;
+    topReason = gate.firedRules[0]?.reason ?? null;
+  } catch { if (verdict === 'SAFE') verdict = null; }
+  return { id: i.intakeId, label: label(i), region: i.region, createdAt: i.createdAt, verdict, waiting: i.threadStatus === 'escalated',
+    patientName: i.patientName?.trim() || null, level, topReason };
+}
+
+/**
+ * The doctor's cases, from the server's own list (GET /intakes), each judged by a fresh gate run on the server. Urgent first; ties keep
+ * the server's order (newest first).
+ */
 export async function loadCases(api: ApiClient): Promise<Cases> {
   const { intakes, total } = await listIntakes(api, 'doctor');
-  const rows = await inTurns(intakes, GATE_CHECKS_AT_ONCE, async (i): Promise<CaseRow> => {
-    let verdict = i.lastGateVerdict;
-    // A recorded SAFE for an assessment with a conversation is checked again: chat can hold the result at CLARIFY for a question
-    // its words opened without recording that (server/app/chat.py). A fresh gate run applies the hold.
-    if (verdict === null || (verdict === 'SAFE' && i.threadStatus !== null)) {
-      try { verdict = (await api.gate(i.intakeId)).verdict; } catch { verdict = null; }
-    }
-    return { id: i.intakeId, label: label(i), region: i.region, createdAt: i.createdAt, verdict, waiting: i.threadStatus === 'escalated' };
-  });
-  // sort is stable, so cases with the same urgency keep the server's order (newest first)
+  const rows = await inTurns(intakes, GATE_CHECKS_AT_ONCE, (i) => enrich(api, i));
   return { rows: rows.sort((a, b) => rank(a) - rank(b)), total };
+}
+
+/** The first `n` cases for the home screen: chosen by the recorded verdicts (urgent first), then only those are judged afresh. */
+export async function loadLatest(api: ApiClient, n = 3): Promise<{ rows: CaseRow[]; urgent: number; total: number }> {
+  const { intakes, total } = await listIntakes(api, 'doctor');
+  const listRank = (i: IntakeSummary) => (i.lastGateVerdict === 'RED_FLAG' ? 0 : i.lastGateVerdict === 'CLARIFY' ? 1 : i.lastGateVerdict === null ? 2 : i.threadStatus === 'escalated' ? 3 : 4);
+  const first = [...intakes].sort((a, b) => listRank(a) - listRank(b)).slice(0, n);
+  const rows = await inTurns(first, GATE_CHECKS_AT_ONCE, (i) => enrich(api, i));
+  return { rows: rows.sort((a, b) => rank(a) - rank(b)), urgent: intakes.filter((i) => i.lastGateVerdict === 'RED_FLAG').length, total };
 }

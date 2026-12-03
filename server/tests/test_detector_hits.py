@@ -150,15 +150,15 @@ def test_the_gate_run_is_audited_with_the_hold(api, safe):
 
 # ---------------------------------------------------------------- the detector reads each region's own list
 
-def test_only_the_shoulder_and_the_knee_have_a_phrase_list_today():
-    assert phrase_detector.supports("shoulder") and phrase_detector.supports("knee")
-    assert not any(phrase_detector.supports(r) for r in ("lumbar", "ankle", "hip", "neck", "elbow", "wrist", "head", "nonsense"))
+def test_every_region_has_a_phrase_list_today():
+    assert all(phrase_detector.supports(r) for r in gate_module.BANKS)
+    assert not phrase_detector.supports("nonsense")
     assert phrase_detector.supports(None) is False and phrase_detector.supports(["shoulder"]) is False
 
 
-def test_a_region_without_a_list_finds_nothing_even_in_the_words_of_another_region():
-    assert phrase_detector.detect("I have chest pain", "shoulder")
-    assert phrase_detector.detect("I have chest pain", "ankle") == []
+def test_a_region_never_uses_another_regions_own_phrase():
+    assert phrase_detector.detect("my shoulder is dislocated", "ankle") == []
+    assert phrase_detector.detect("my shoulder is dislocated", "knee") == []
     assert phrase_detector.detect("I have chest pain", "not-a-region") == []
 
 
@@ -185,7 +185,8 @@ def test_entries_without_a_region_are_shoulder_entries():
     assert all(e.get("region", "shoulder") == "shoulder" for e in data["entries"] if "region" not in e)
 
 
-def test_the_write_in_stays_off_for_a_region_without_a_list(api, patient):
+def test_the_write_in_stays_off_for_a_region_the_detector_does_not_serve(api, patient, monkeypatch):
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", phrase_detector.READY_REGIONS - {"ankle"})
     first = gate_module.bank_for("ankle").questions[0]
     event = {"idempotencyKey": "k1", "intakeId": "ankle-intake", "contentVersion": gate_module.BANKS["ankle"].content_version, "region": "ankle",
              "answer": {"questionId": first["questionId"], "type": first["type"], "value": None, "state": "unknown"}}

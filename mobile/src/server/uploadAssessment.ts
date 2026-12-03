@@ -1,4 +1,5 @@
 import type { Verdict } from '../gate/evaluate';
+import { finalizeIfStarted } from './earlyUpload';
 import { recordServerGate } from './serverStop';
 import type { ApiClient, ApiIdentity } from '../storage/apiClient';
 import type { IntakeStore } from '../storage/intakeStore';
@@ -6,7 +7,7 @@ import type { IntakeStore } from '../storage/intakeStore';
 export interface SafetySessionLike { activeId: string | null; checkpoint: () => Promise<unknown> }
 export interface UploadDeps {
   openSession: () => Promise<SafetySessionLike>;
-  openStore: () => Promise<Pick<IntakeStore, 'latestIntake' | 'pending' | 'syncOrdered' | 'markFinished' | 'isFinished'>>;
+  openStore: () => Promise<Pick<IntakeStore, 'latestIntake' | 'pending' | 'syncOrdered' | 'markFinished' | 'isFinished' | 'answers' | 'lastContextKey' | 'serverStarted'>>;
 }
 
 const defaults: UploadDeps = {
@@ -54,6 +55,9 @@ export async function uploadSavedAssessment(api: ApiClient, expected: ApiIdentit
     if (!isCurrent()) throw new Error('Upload stopped. Remaining data is retained.');
     await api.send(event);
   });
+  // early upload (SD-6): an assessment started on the server is finalized first, so the result read next is for the whole of it.
+  // A failure leaves it unfinished on the server, which holds SAFE at CLARIFY: never less careful.
+  if (result.remaining === 0) await finalizeIfStarted(api, intakeId, store).catch(() => false);
   const gate = await api.gate(intakeId);
   // read after the server answered: an answer changed while we waited makes the assessment unfinished again
   const finished = await store.isFinished(intakeId);

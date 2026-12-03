@@ -3,10 +3,10 @@
  *
  *  - chatUiEnabled(): the new chat in the LIVE flow. Default: ON, in development and in release builds. EXPO_PUBLIC_CHAT_UI=0 turns it off
  *    at once (the old UI, unchanged), =1 forces it on. The old UI is deleted in a later PR.
- *  - FREE_TEXT_ON_RED_FLAG: free text on red-flag questions. Dev only (__DEV__ and EXPO_PUBLIC_DEV_ANIM=1), off in live builds until the matcher
- *    and a clinician review exist.
- *  - FREE_TEXT_COMPOSER: the persistent "Write in your own words" composer. Dev only for now: there is no matcher yet, so in dev
- *    the text only shows a user bubble and the question is recorded as Not sure (unknown).
+ *  - FREE_TEXT_ON_RED_FLAG: free text on red-flag questions. ON in every build (T17, Taha 2026-12-02): the deterministic detector
+ *    runs first, a hit opens the fixed question and counts as Not sure until the patient taps, and only a tap confirms.
+ *  - FREE_TEXT_COMPOSER: the persistent "Write in your own words" composer. ON in every build; a match is only a proposal until the
+ *    patient confirms it (DEC-7).
  */
 /** The dev switch: a development build (__DEV__) AND EXPO_PUBLIC_DEV_ANIM=1. Either one alone is not enough. */
 export function devFlag(isDev: boolean, env: string | undefined): boolean {
@@ -18,10 +18,8 @@ export function devFlag(isDev: boolean, env: string | undefined): boolean {
  */
 export const STREAM_RED_FLAG = false;
 
-const DEV_FLAG = devFlag(typeof __DEV__ !== 'undefined' && __DEV__, process.env.EXPO_PUBLIC_DEV_ANIM);
-
-export const FREE_TEXT_ON_RED_FLAG = DEV_FLAG;
-export const FREE_TEXT_COMPOSER = DEV_FLAG;
+export const FREE_TEXT_ON_RED_FLAG = true;
+export const FREE_TEXT_COMPOSER = true;
 /**
  * "Where did you feel it?" after the patient picks Pain in a movement. Always on, in every build, for movements with pain zones in
  * their data. The location answer is still UI-side only until its format is agreed with the other owners (see movement/painZones.ts).

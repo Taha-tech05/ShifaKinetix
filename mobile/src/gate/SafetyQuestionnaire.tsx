@@ -23,6 +23,8 @@ import { followUpPrompt, helpFor } from './questionHelp';
 import { nextSafetyStep, safetyProgress } from './safetyFlow';
 import { openSafetySession } from './safetySession';
 import { withMovementUncertainty } from './sessionEvaluator';
+import { beginEarlyUpload } from '../server/earlyUpload';
+import { EarlyUploadNotice } from '../server/EarlyUploadNotice';
 
 type Reason = 'new' | 'clarify' | 'followup' | 'review';
 
@@ -155,10 +157,21 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
       <BotBubble><AppText variant="h3">Safety check</AppText>
         <AppText>Start a new assessment for new symptoms. Resume only to continue the same saved assessment.</AppText>
         <AppText>A few quick questions check for warning signs. We only ask more about a topic when your answer calls for it.</AppText></BotBubble>
+      {/* TA-6/DEC-3: the patient is told before `start` that unfinished answers are uploaded as they go. */}
+      <EarlyUploadNotice />
       <Button label="Start new safety check" disabled={busy || !useSession.getState().selection}
-        onPress={() => { void perform(async () => { useWriteIn.getState().clearOpened(); await (await openSafetySession()).start(randomUUID()); await load(); }); }} />
+        onPress={() => { void perform(async () => {
+          useWriteIn.getState().clearOpened();
+          await (await openSafetySession()).start(randomUUID());
+          void beginEarlyUpload(); // best effort: the phone keeps working offline and the end upload still sends everything
+          await load();
+        }); }} />
       <Button label="Resume saved assessment" variant="outline" disabled={busy}
-        onPress={() => { void perform(async () => { await (await openSafetySession()).resumeLatest(); await load(); }); }} />
+        onPress={() => { void perform(async () => {
+          await (await openSafetySession()).resumeLatest();
+          void beginEarlyUpload();
+          await load();
+        }); }} />
       {!useSession.getState().selection && <Button label="Choose a body location" onPress={() => router.replace('/report/intro')} />}
     </>}
     {question && !entry && <>

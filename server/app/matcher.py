@@ -16,6 +16,7 @@ The model never writes patient-visible text and never makes a safety decision: i
 question bank already defines. Without a model everything except step 1 gives "unknown".
 """
 
+import functools
 import json
 import re
 from collections.abc import Callable
@@ -65,6 +66,26 @@ def options_for(question: dict[str, Any]) -> list[dict[str, Any]]:
         return [{"id": str(o["value"]), "value": o["value"], "label": o.get("label") or str(o["value"])}
                 for o in question["options"]]
     raise ValueError(f"{question['questionId']}: only yes/no and choice questions can be matched")
+
+
+@functools.lru_cache(maxsize=32)
+def _narrowing_questions(region: str) -> dict[str, dict[str, Any]]:
+    path = SHARED_DIR / f"narrowing_bank_{region}.json"
+    if not path.is_file():
+        return {}
+    questions = json.loads(path.read_text(encoding="utf-8"))["questions"]
+    return {q["questionId"]: {"questionId": q["questionId"], "type": q["type"], "wording": q["text"]["en"], "narrowing": True}
+            for q in questions if q.get("type") == "yesno" and isinstance(q.get("text"), dict) and q["text"].get("en")}
+
+
+def narrowing_question(region: str, question_id: Any) -> dict[str, Any] | None:
+    """One of the region's fixed narrowing (muscle) questions, in the shape the matcher reads, or None.
+
+    A narrowing question has no danger direction and its answers are never safety answers. The matcher can propose yes or no for
+    it, and only the patient's tap makes that an answer: the phone keeps narrowing answers itself, so nothing is stored here.
+    The ids of these questions never equal a safety question's id (a test pins it), so an id names one or the other.
+    """
+    return _narrowing_questions(region).get(question_id) if isinstance(question_id, str) else None
 
 
 def danger_ids(question: dict[str, Any]) -> set[str]:
@@ -183,5 +204,5 @@ def match_text(question: dict[str, Any], text: str, lang: str, llm: LLM | None,
         return _unknown("low_confidence")
 
     # 4. a low-risk answer to a danger question is never accepted without the patient's tap
-    needs_confirm = confidence < CONFIDENCE_AUTO or option in low_risk_ids(question)
+    needs_confirm = confidence < CONFIDENCE_AUTO or option in low_risk_ids(question) or bool(question.get("narrowing"))  # a tap always
     return MatchResult(option, confidence, needs_confirm, False, "matched", "model")

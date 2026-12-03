@@ -268,7 +268,9 @@ def test_the_shoulder_doctor_report_is_unchanged(api, patient, doctor):
 
 # ---------------------------------------------------------------- endpoints whose question lists are the shoulder's
 
-def test_chat_check_in_and_write_in_are_not_available_for_another_region_yet(api, patient):
+def test_chat_check_in_and_write_in_are_not_available_for_a_region_removed_from_ready(api, patient, monkeypatch):
+    from app import phrase_detector
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", phrase_detector.READY_REGIONS - {"ankle"})
     sync_all(api, patient, "kg", safe_answers("ankle")[:2], "ankle")
     for path, body in (("/intakes/kg/chat", {"text": "hello"}),
                        ("/intakes/kg/check-in", {"checkInId": "c1", "status": "same", "answers": []}),

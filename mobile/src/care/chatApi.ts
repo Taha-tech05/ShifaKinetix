@@ -18,11 +18,15 @@ export interface ChatReply {
   detected: string[];
 }
 export interface ChatMessageRow { id: number; role: 'patient' | 'assistant' | 'doctor'; kind: string; text: string; at: string; meta: Record<string, unknown> }
+export interface DoctorMessaging { canSend: boolean; reason: 'region_not_enabled' | 'case_not_sent' | null }
+const MESSAGING_REASONS: (DoctorMessaging['reason'])[] = [null, 'region_not_enabled', 'case_not_sent'];
 export interface ChatPage {
   intakeId: string;
   /** Null while nobody has written anything: the assessment has no conversation yet. */
   status: ThreadStatus | null; messages: ChatMessageRow[]; lastId: number; moreAvailable: boolean;
   doctorReplied: boolean; lastDoctorMessageId: number | null; lastDoctorMessageAt: string | null;
+  /** Only present when the page was asked for with `include: 'messaging'`. */
+  doctorMessaging?: DoctorMessaging;
 }
 
 function invalid(): never { throw new CareError('The server answer was not in the expected form, so it is not shown.', 'shape'); }
@@ -47,10 +51,14 @@ export function parseChatReply(v: unknown): ChatReply {
 
 /** Strict check of the conversation page. */
 export function parseChatPage(v: unknown): ChatPage {
-  if (!isObj(v) || hasForbiddenField(v) || !onlyKeys(v, ['intakeId', 'status', 'messages', 'lastId', 'moreAvailable', 'doctorReplied', 'lastDoctorMessageId', 'lastDoctorMessageAt'])) invalid();
+  if (!isObj(v) || hasForbiddenField(v) || !onlyKeys(v, ['intakeId', 'status', 'messages', 'lastId', 'moreAvailable', 'doctorReplied', 'lastDoctorMessageId', 'lastDoctorMessageAt'], ['doctorMessaging'])) invalid();
   if (!str(v.intakeId) || !(v.status === null || STATUSES.includes(v.status as string)) || !Array.isArray(v.messages) || !int(v.lastId) || v.lastId < 0
     || typeof v.moreAvailable !== 'boolean' || typeof v.doctorReplied !== 'boolean'
     || !(v.lastDoctorMessageId === null || int(v.lastDoctorMessageId)) || !(v.lastDoctorMessageAt === null || str(v.lastDoctorMessageAt))) invalid();
+  if ('doctorMessaging' in v) {
+    const m = v.doctorMessaging;
+    if (!isObj(m) || !onlyKeys(m, ['canSend', 'reason']) || typeof m.canSend !== 'boolean' || !MESSAGING_REASONS.includes(m.reason as DoctorMessaging['reason'])) invalid();
+  }
   for (const m of v.messages) {
     if (!isObj(m) || !onlyKeys(m, ['id', 'role', 'kind', 'text', 'at'], ['meta']) || !int(m.id) || !['patient', 'assistant', 'doctor'].includes(m.role as string)
       || !str(m.kind) || !str(m.text) || !str(m.at) || ('meta' in m && !isObj(m.meta))) invalid();
@@ -62,8 +70,10 @@ export function parseChatPage(v: unknown): ChatPage {
  * POST one patient message. The text is sent as typed and never logged. `region` is the assessment's own region (a registry key):
  * the server needs it to create an assessment it does not have yet. Left out when unknown.
  */
-export async function sendChat(api: ApiClient, intakeId: string, text: string, lang?: ChatLang, region?: string): Promise<ChatReply> {
-  const body = { text, ...(lang ? { lang } : {}), ...(region ? { region } : {}) };
+export async function sendChat(api: ApiClient, intakeId: string, text: string, lang?: ChatLang, region?: string,
+  opts: { to?: 'doctor'; clientMessageId?: string } = {}): Promise<ChatReply> {
+  const body = { text, ...(lang ? { lang } : {}), ...(region ? { region } : {}), ...(opts.to ? { to: opts.to } : {}),
+    ...(opts.clientMessageId ? { clientMessageId: opts.clientMessageId } : {}) };
   try { return parseChatReply(await api.call('POST', path(intakeId), body)); } catch (e) { throw careError(e); }
 }
 
@@ -78,9 +88,10 @@ export async function startChat(api: ApiClient, intakeId: string, region?: strin
 }
 
 /** GET the conversation, or only what is newer than `since`. Keep `lastId` as the next `since`; `moreAvailable` says the page was cut by `limit`. */
-export async function getChat(api: ApiClient, intakeId: string, opts: { since?: number; limit?: number } = {}): Promise<ChatPage> {
+export async function getChat(api: ApiClient, intakeId: string, opts: { since?: number; limit?: number; include?: 'messaging' } = {}): Promise<ChatPage> {
   const q: string[] = [];
   if (opts.since !== undefined) { if (!int(opts.since) || opts.since < 0) throw new CareError('Bad page position.', 'invalid'); q.push(`since=${opts.since}`); }
   if (opts.limit !== undefined) { if (!int(opts.limit) || opts.limit < 1 || opts.limit > 500) throw new CareError('Bad page size.', 'invalid'); q.push(`limit=${opts.limit}`); }
+  if (opts.include !== undefined) q.push(`include=${opts.include}`);
   try { return parseChatPage(await api.call('GET', path(intakeId) + (q.length ? `?${q.join('&')}` : ''))); } catch (e) { throw careError(e); }
 }

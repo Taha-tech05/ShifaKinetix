@@ -46,10 +46,10 @@ test('the built-in list is fake doctors only, "any available doctor" first and p
   sent.mockRestore();
 });
 
-// English approved by Zaid, docs/review/zd-r8-doctor-list.md
-test('before anything is chosen, the patient is told that choosing does not limit who can see the answers', async () => {
+// English approved by Zaid for after SD-4 (2026-12-01), docs/review/zd-r8-doctor-list.md
+test('before anything is chosen, the patient is told who can see the case after a choice', async () => {
   await render(<DoctorList intakeId="intake-1" />);
-  const access = 'Choosing a doctor does not limit who can see your answers. Every doctor account on this demo server can open answers that have reached the server.';
+  const access = 'After you choose a doctor, a case without a danger sign can be seen only by that doctor. If it has a danger sign and is not acknowledged or replied to in time, or your doctor becomes unavailable, other doctors can see it. Until a doctor is assigned, doctors can see your assessment. People who manage the demo server may also be able to see your answers. A reply is not guaranteed. In an emergency, do not wait: call Rescue 1122.';
   expect(t('doctorList.access')).toBe(access);
   expect(dump()).toContain(access);
   expect(dump().indexOf(access)).toBeLessThan(dump().indexOf(t('doctorList.confirm')));
@@ -98,6 +98,20 @@ test.each([
   expect(dump()).toContain(t('doctorList.notSent'));
   expect(done).not.toHaveBeenCalled();
   expect(pressables(t('doctorList.confirm'))).toHaveLength(1);
+});
+
+test('an unavailable doctor is marked, cannot be chosen, and the availability note promises nothing', async () => {
+  const d = directory({ list: async () => [{ id: 'a', letter: 'A', demo: true, available: true }, { id: 'b', letter: 'B', demo: true, available: false }] });
+  await render(<DoctorList intakeId="intake-1" directory={d} />);
+  expect(t('doctorList.availability')).toBe('"Available" means you can choose this doctor. It does not mean the doctor is online now or will reply. If you need urgent help, do not wait for a doctor here. See a doctor in person or call Rescue 1122.');
+  expect(dump()).toContain('Available\\" means you can choose');
+  const b = tree.root.findAll((n) => typeof n.type === 'string' && String(n.props.accessibilityLabel).startsWith(name('B')));
+  expect(b.length).toBeGreaterThan(0);
+  expect(b.some((n) => (n.type as unknown) === 'Pressable' || n.props.onPress)).toBe(false); // not choosable
+  expect(String(b[0].props.accessibilityLabel)).toContain(t('doctorList.unavailable'));
+  await press(name('A'));
+  await press(t('doctorList.confirm'));
+  expect(d.assign).toHaveBeenCalledWith('intake-1', 'a');
 });
 
 test('with no confirmed assessment nothing is sent', async () => {

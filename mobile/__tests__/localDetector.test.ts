@@ -20,7 +20,7 @@ test('every shared case gives the same hits as the server', () => {
 });
 
 test('a region with no list is "not checked" (null), never "no hit"', () => {
-  expect(detect('chest pain', 'ankle')).toBeNull();
+  expect(detect('chest pain', 'toe')).toBeNull();
   expect(detect('chest pain', null)).toBeNull();
   expect(detect('', 'shoulder')).toEqual([]);
 });

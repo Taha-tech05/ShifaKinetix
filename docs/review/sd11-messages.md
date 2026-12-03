@@ -150,10 +150,7 @@ Recorded under the decision rule in `CLAUDE.md` section 1. Zaid's and Saud's agr
 5. **30 messages an hour per case: approved, with handling.** The server answers 429 with an error code. The phone then shows a clear message that repeats the 1122 advice, never fails silently, keeps the message in the outbox and retries with backoff (no tight loop). The limit never disables "call 1122" or "Connect to a doctor".
 
 **Open after merging #152** (checked against the server code at merge time):
-- Per-language switch: the server turns the box off per region only (`REGION_NOT_ENABLED`), not per language.
-- Emergency care level: the server does not refuse a message to the doctor at that level yet.
-- Missing intake: the chat route creates a missing intake instead of answering 403 (as before this PR).
-- Length cap: the chat route allows 2,000 characters (`phrase_detector.MAX_TEXT`), not about 1,000.
+- ~~Per-language switch~~, ~~Emergency care level~~, ~~missing intake~~ and ~~length cap~~: **built for `to: "doctor"` messages** (Saud, draft change on top of #152; `docs/server-api.md`). The language switch is `READY_LANGUAGES` (English only today). **Not changed:** a message without `to`, so an urgent message to an escalated thread is never refused, and the chat route still creates a missing intake for it (as before).
 - Phone side (T21): composer, notice before sending, outbox with backoff, 429 message with 1122, no box on the urgent screen.
 
 ## 9. Not in this design

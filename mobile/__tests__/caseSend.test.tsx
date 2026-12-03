@@ -1,5 +1,6 @@
 // Sending a safe or unclear assessment to a doctor, and the doctor's one reply (SD-3). "Sent" is never "seen", a red flag is
 // never "sent", and a reply written while a case was safe is never shown after a danger sign. Fictional data only.
+import './support/mockBody3d';
 import { act, create } from 'react-test-renderer';
 import { MyCareThread } from '../src/care/MyCareThread';
 import { parseSendResult, parseSendState } from '../src/care/caseSendApi';

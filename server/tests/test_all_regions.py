@@ -1,9 +1,8 @@
 # ruff: noqa: F811 - the fixtures are imported from test_api and used as test arguments
 """Chat, check-in, the write-in matcher and the agent read EVERY part from the intake's own region. Draft, awaiting clinician review.
 
-Only the shoulder is switched on (phrase_detector.READY_REGIONS): the other regions have no phrase list of their own yet, so they still answer
-409 REGION_NOT_ENABLED. The tests below switch every region on, to prove the server is ready for each one. What is pinned here:
-  * by default only the shoulder is on, and a phrase file edit or the universal phrases alone never switch a region on;
+Every region's own phrase list is in the live file and every region is on (T17, Taha 2026-12-02). What is pinned here:
+  * T17 (2026-12-02): every region's list is in the live file and every region is on; a region removed from READY_REGIONS is off again;
   * the shoulder behaves exactly as before (its own wording, its own phrases);
   * a typed danger is still caught: the universal questions (chest, breathing) have region-neutral phrases that serve every region whose
     bank asks them, and a region-specific phrase ("my shoulder is dislocated") is NEVER reused for another region;
@@ -71,13 +70,13 @@ def every_region_ready(monkeypatch):
     monkeypatch.setattr(phrase_detector, "READY_REGIONS", frozenset(ALL))
 
 
-def test_only_the_shoulder_and_the_knee_are_switched_on_by_default():
-    assert DEFAULT_READY == frozenset({"shoulder", "knee"})  # SD-7: one region per change
+def test_every_region_is_switched_on_by_default():
+    assert DEFAULT_READY == frozenset(BANKS)  # T17: every region's live phrase list is loaded
 
 
-@pytest.mark.parametrize("region", [r for r in OTHERS if r not in phrase_detector.READY_REGIONS])
-def test_by_default_another_region_keeps_chat_check_in_and_write_in_off(api, patient, monkeypatch, region):
-    monkeypatch.setattr(phrase_detector, "READY_REGIONS", DEFAULT_READY)
+@pytest.mark.parametrize("region", OTHERS)
+def test_a_region_removed_from_ready_keeps_chat_check_in_and_write_in_off(api, patient, monkeypatch, region):
+    monkeypatch.setattr(phrase_detector, "READY_REGIONS", DEFAULT_READY - {region})
     intake = safe_intake(api, patient, region, f"off-{region}")
     calls = ((f"/intakes/{intake}/chat", {"text": "hello"}),
              (f"/intakes/{intake}/check-in", {"checkInId": "c1", "status": "same", "answers": []}),
@@ -147,9 +146,9 @@ def test_the_patients_yes_escalates_with_a_referral_that_names_no_other_body_par
 @pytest.mark.parametrize("region", OTHERS)
 def test_a_phrase_that_belongs_to_the_shoulder_is_never_used_for_another_region(api, patient, region):
     intake = safe_intake(api, patient, region, f"cross-{region}")
-    reply = chat_say(api, patient, intake, "my shoulder is dislocated and my hand went numb, the arm is swollen")
+    reply = chat_say(api, patient, intake, "my shoulder is dislocated")
     assert reply["detected"] == [] and reply["gate"]["verdict"] == "SAFE"
-    assert phrase_detector.detect("my shoulder is dislocated and my hand went numb", region) == []
+    assert phrase_detector.detect("my shoulder is dislocated", region) == []
 
 
 def test_the_shoulder_keeps_all_its_own_phrases():

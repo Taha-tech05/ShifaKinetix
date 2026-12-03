@@ -752,6 +752,26 @@ thread: the thread stays `open`, so a later red flag escalates as before and the
   made for the patient.
 - Migration `0007` adds the table `case_sends`.
 
+### The matcher and narrowing questions (SD-7)
+
+Draft, awaiting clinician review. Demo only. **No phone code uses this yet.**
+
+`POST /answers/match` and its `/confirm` also accept a region's fixed narrowing (muscle) questions, the ones in
+`shared/narrowing_bank_<region>.json` (every region has them; all are yes or no). Send the question's id as `question_id`. The ids
+of narrowing questions never equal a safety question's id (a test pins it), so an id names one or the other. The request and the
+reply have the same keys as before.
+
+- The phrase check still runs first, and the instruction screen still keeps instruction-like text from the model. A danger phrase
+  typed under a narrowing question opens its own fixed safety question, as under any other question; the narrowing question stays
+  unanswered.
+- The model only proposes `yes` or `no`. **A narrowing proposal always has `needs_confirm: true`, whatever the confidence.** Only
+  the patient's tap makes it an answer.
+- **Confirming stores nothing on the server for a narrowing question.** The phone keeps its own narrowing answers and sends them
+  with the context. So a confirmed match changes no gate result, no ranking and no doctor report; it returns the chosen
+  `option_id` for the phone to apply. The gate still runs and is audited, as on every confirm.
+- A question id from another region, or one that does not exist, is `422 MATCH_MALFORMED`. A region whose danger phrases are not
+  checked still answers `409 REGION_NOT_ENABLED`. The hourly limit is shared with safety questions.
+- The model's prompt still says "safety question". It reads the question's English wording.
 ### Choosing a doctor and who may open a case (SD-4)
 
 Draft, awaiting clinician review. Demo accounts only. The rule is checked on the server, in `app/visibility.py`.
@@ -877,8 +897,9 @@ patient's chat page and reply refuse unknown keys, so the page key is sent only 
 |---|---|
 | `POST /intakes/{id}/chat` `to: "doctor"` | On an `open` thread of a case that was sent (SD-3), the message is for the doctor: stored with `meta.to = "doctor"`, and the reply is the fixed notice (kind `notice`). A phrase hit asks its fixed question; a red flag escalates with the fixed referral. The thread stays `open`. `409 NOT_SENT` if the case was not sent. On an escalated or replied thread every message already goes to the doctor, so `to` changes nothing. Any other value is `422 MESSAGE_MALFORMED` |
 | `POST /intakes/{id}/chat` `clientMessageId` | 1 to 100 letters, digits, `_` or `-`. The same id and words again store nothing and return the stored reply (`next` and `detected` are not rebuilt). The same id with other words is `409 MESSAGE_ID_REUSED` |
+| `POST /intakes/{id}/chat` conditions for `to: "doctor"` (Taha's decision DEC-9) | `lang` is required (`422`). Only a language in `READY_LANGUAGES` (today English only: Urdu and Roman Urdu wait for a native review) is accepted, else `409 LANGUAGE_NOT_ENABLED` and nothing is stored. A thread escalated at the Emergency care level refuses it: `409 EMERGENCY_CARE` ("Please call Rescue 1122 now"), nothing stored. A missing intake is `403 NOT_YOUR_INTAKE`, the same answer as another patient's, and nothing is created. At most 1,000 characters (`422`). A message that was stored already is still answered when it is retried. **Without `to` the route is unchanged**, so an urgent message to an escalated thread is never refused |
 | `POST /intakes/{id}/chat` hourly limit | At most 30 patient messages in the last hour for a message to the doctor, then `429 RATE_LIMITED` and nothing is stored. **A message with a danger phrase is never refused.** 30 is a storage guard, not a medical value |
-| `GET /intakes/{id}/chat?include=messaging` | Adds `doctorMessaging: {canSend, reason}`. `reason` is `null`, `region_not_enabled` (its danger phrases are not checked) or `case_not_sent`. Without `include` the page is exactly as before. Any other `include` is `422 INCLUDE_UNKNOWN` |
+| `GET /intakes/{id}/chat?include=messaging` | Adds `doctorMessaging: {canSend, reason}`; add `&lang=en`, `ur` or `roman` for the patient's language (default English, else `422 LANG_UNKNOWN`). `reason` is `null`, `region_not_enabled` (its danger phrases are not checked), `language_not_enabled`, `emergency_care` (only 1122) or `case_not_sent`. Without `include` the page is exactly as before. Any other `include` is `422 INCLUDE_UNKNOWN` |
 | `GET /doctor/threads`, `GET /doctor/threads/{id}`, `GET /doctor/sent` | Adds `awaitingDoctor` and `lastPatientMessageAt`. `awaitingDoctor` is true when a patient message is newer than the last approved doctor reply. Opening, reading or saving a draft never clears it |
 | `POST /doctor/sent/{id}/followups` `{replyText, lastSeenMessageId}` | A further reply to a sent case that has its first reply. `lastSeenMessageId` is the newest message the doctor has read. `409 NO_FIRST_REPLY`, `409 STALE_THREAD` (the patient wrote since), `409 CASE_ESCALATED` (a danger sign: the escalation is kept), `422 REPLY_BLOCKED` (the text filter), `422 FOLLOWUP_MALFORMED`, `404 CASE_NOT_SENT`. The same request again stores nothing twice. Recorded as `followed_up_sent_case`. SD-4's access rule applies |
 
@@ -891,6 +912,24 @@ help now, do not wait: see a doctor or call Rescue 1122." The existing notice on
 **Not built:** images and voice; notifications; read receipts; queuing a message while offline; a limit for messages on an
 escalated or replied thread (none, so an urgent message is never refused); deleting messages (SA-10).
 
+### An AI-written suggestion for the doctor's draft (SD-10)
+
+Draft, awaiting clinician review. Demo only. **Off by default.** Taha confirmed the SD-10 exception on 2026-12-03; `CLAUDE.md`
+section 6 now carries it, and the reported answers (label/value pairs, no identifier) may go to Groq for the demo. Limits:
+`docs/review/sd8-sd10-decision.md`.
+
+`POST /doctor/threads/{id}/suggestion` (no body; a doctor who may open the case):
+
+- `409 AI_DRAFT_OFF` unless the server has `SHIFA_AI_DRAFT=1`. The access check comes first. `404 THREAD_NOT_FOUND` or `409 THREAD_NOT_ESCALATED` for a case with no danger sign.
+- The safety gate runs again first and is audited (cause `ai_draft`). Only if it says RED_FLAG is a model asked. The doctor's request is recorded as `requested_ai_draft`.
+- The model receives `{region, careLevel, ruleReasons, facts}` only: structured facts, never the patient's own words, name, email or id.
+  It must reply with exactly `{"doctorNote", "replyText"}`. Code refuses anything else, anything the patient-text filter blocks, and anything
+  that reassures, and always appends the fixed urgent advice as the last sentence of the reply.
+- Reply: `{"draft": {...}, "suggestion": {"by": "ai" | "code", "reason": null | "model_unavailable" | "model_error:<type>" | "invalid_output" | "blocked_by_text_filter" | "reassuring" | "not_red_flag"}}`.
+  `by: "code"` is today's code-built draft. A suggestion from the model is a new draft version with `soap.generatedBy: "ai"`,
+  `soap.aiLabel: "AI-generated, not a diagnosis"` and the note as the first line of `soap.plan`.
+- It is only a draft: the doctor edits and approves it, and approval still refuses flagged text (SD-1). The model call is made outside the database transaction.
+- `POST /doctor/threads/{id}/draft` (regenerate) is unchanged and never calls a model. `SHIFA_LLM=mock` gives a deterministic demo suggestion without a key.
 ### Two doctor keys that need no new format (SD-8, first part)
 
 Draft, awaiting clinician review. Demo only. **The rest of SD-8 is not built** (see the end).

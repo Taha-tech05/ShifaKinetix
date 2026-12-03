@@ -32,6 +32,12 @@ describe('sendChat', () => {
     const bodies = f.mock.calls.map((c) => JSON.parse((c as unknown as [string, RequestInit])[1].body as string));
     expect(bodies).toEqual([{ text: 'hello', lang: 'en', region: 'knee' }, { text: 'hello' }]);
   });
+  test('a message to the doctor carries the stable id, and the text is nowhere in it', async () => {
+    const f = jest.fn(async () => json(CHAT_REPLY));
+    await sendChat(client(f), 'i', 'my private words', 'en', 'knee', { to: 'doctor', clientMessageId: 'msg-abc_1' });
+    expect(JSON.parse((f.mock.calls[0] as unknown as [string, RequestInit])[1].body as string))
+      .toEqual({ text: 'my private words', lang: 'en', region: 'knee', to: 'doctor', clientMessageId: 'msg-abc_1' });
+  });
   test.each([
     ['differential', { differential: [] }], ['score', { score: 0.7 }], ['draft', { draft: 'x' }], ['condition', { condition: 'Rotator cuff' }],
     ['conditionId', { conditionId: 'a' }], ['unknown field', { extra: 1 }],
@@ -96,6 +102,19 @@ describe('getChat', () => {
     const p = parseChatPage(CHAT_PAGE_DOCTOR);
     expect(p.doctorReplied).toBe(true);
     expect(p.lastDoctorMessageId).toBe(3);
+  });
+  test('the doctor messaging flag is asked for and kept', async () => {
+    const f = jest.fn(async () => json({ ...CHAT_PAGE, doctorMessaging: { canSend: true, reason: null } }));
+    const page = await getChat(client(f), 'demo-chat-1', { include: 'messaging' });
+    expect((f.mock.calls[0] as unknown as [string, RequestInit])[0]).toBe('https://demo.example/intakes/demo-chat-1/chat?include=messaging');
+    expect(page.doctorMessaging).toEqual({ canSend: true, reason: null });
+  });
+  test.each([
+    ['wrong type', { canSend: 'yes', reason: null }],
+    ['unknown reason', { canSend: false, reason: 'other' }],
+    ['extra key', { canSend: false, reason: null, x: 1 }],
+  ])('rejects a doctor messaging flag with %s', (_n, flag) => {
+    expect(() => parseChatPage({ ...CHAT_PAGE, doctorMessaging: flag })).toThrow();
   });
   test.each([
     ['differential', { differential: [] }], ['score', { score: 1 }], ['drafts', { drafts: [] }], ['unknown field', { x: 1 }],

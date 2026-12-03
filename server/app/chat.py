@@ -41,6 +41,12 @@ DOCTOR_MESSAGE_NOTICE = ("Your message was saved. A doctor may read it late, or 
                          "see a doctor or call Rescue 1122.")  # draft wording (docs/review/sd11-messages.md), awaiting approval
 MESSAGES_PER_HOUR = 30  # a storage and abuse guard for messages to a doctor, not a medical value
 QA_FALLBACK = "I can't answer that right now. A doctor can help. Would you like to talk to a doctor?"
+DOCTOR_MESSAGE_MAX = 1000  # characters in one message to a doctor: software policy, not a medical value (DEC-9)
+
+
+def at_emergency_level(thread: dict[str, Any] | None) -> bool:
+    """True when the thread was escalated at the Emergency care level. No message box is offered there."""
+    return thread is not None and thread["status"] != threads.OPEN and (thread["escalation"] or {}).get("level") == "EMERGENCY"
 
 
 class NotSent(Exception):
@@ -49,6 +55,14 @@ class NotSent(Exception):
 
 class RateLimited(Exception):
     """Too many messages in the last hour."""
+
+
+class LanguageNotEnabled(Exception):
+    """A message to the doctor in a language whose phrase list is not ready (phrase_detector.READY_LANGUAGES)."""
+
+
+class EmergencyCare(Exception):
+    """A message to the doctor on a thread escalated at the Emergency care level: the only action there is to call 1122."""
 
 
 class MessageIdReused(Exception):
@@ -426,6 +440,11 @@ def handle_message(c: Connection, intake_id: str, patient_id: str, text: str, la
             return _retry_result(c, intake_id, previous, region)
     extra = {"clientMessageId": client_id} if client_id else {}
     thread = threads.get_thread(c, intake_id)
+    if to == "doctor":  # a message that was stored already was answered above; these refuse a NEW one, before anything is stored
+        if lang not in phrase_detector.READY_LANGUAGES:
+            raise LanguageNotEnabled()
+        if at_emergency_level(thread):
+            raise EmergencyCare()
     if to == "doctor" and (thread is None or thread["status"] == threads.OPEN):
         return _to_doctor(c, intake_id, patient_id, text, lang, extra, region)
     return handle_patient_message(c, intake_id, patient_id, text, lang, extra)
