@@ -23,7 +23,15 @@
     "knee_numb_injury": {"phraseEntryIds": ["knee_numb_injury_en", "knee_numb_injury_roman", "knee_numb_injury_ur"]},
     "knee_colour_injury": {"phraseEntryIds": ["knee_colour_injury_en", "knee_colour_injury_roman", "knee_colour_injury_ur"]},
     "knee_swelling": {"phraseEntryIds": ["knee_swelling_en", "knee_swelling_roman", "knee_swelling_ur"]},
-    "knee_calf": {"phraseEntryIds": ["knee_calf_en", "knee_calf_roman", "knee_calf_ur"]}
+    "knee_calf": {"phraseEntryIds": ["knee_calf_en", "knee_calf_roman", "knee_calf_ur"]},
+    "ankle_weight_bearing": {"phraseEntryIds": ["ankle_weight_bearing_en", "ankle_weight_bearing_roman", "ankle_weight_bearing_ur"]},
+    "ankle_shape": {"phraseEntryIds": ["ankle_shape_en", "ankle_shape_roman", "ankle_shape_ur"]},
+    "ankle_crack": {"phraseEntryIds": ["ankle_crack_en", "ankle_crack_roman", "ankle_crack_ur"]},
+    "ankle_malleolus_tender": {"phraseEntryIds": ["ankle_malleolus_tender_en", "ankle_malleolus_tender_roman", "ankle_malleolus_tender_ur"]},
+    "ankle_midfoot_tender": {"phraseEntryIds": ["ankle_midfoot_tender_en", "ankle_midfoot_tender_roman", "ankle_midfoot_tender_ur"]},
+    "ankle_numb": {"phraseEntryIds": ["ankle_numb_en", "ankle_numb_roman", "ankle_numb_ur"]},
+    "ankle_colour": {"phraseEntryIds": ["ankle_colour_en", "ankle_colour_roman", "ankle_colour_ur"]},
+    "ankle_calf": {"phraseEntryIds": ["ankle_calf_en", "ankle_calf_roman", "ankle_calf_ur"]}
   },
   "regions": {
     "shoulder": {
@@ -65,10 +73,18 @@
       }
     },
     "ankle": {
-      "screening": "universal_only",
+      "screening": "universal_and_region",
       "map": {
         "chest": {"questionId": "chest", "value": true},
-        "breathing": {"questionId": "breathing", "value": true}
+        "breathing": {"questionId": "breathing", "value": true},
+        "ankle_weight_bearing": {"questionId": "weight_bearing", "value": true},
+        "ankle_shape": {"questionId": "shape", "value": true},
+        "ankle_crack": {"questionId": "crack", "value": true},
+        "ankle_malleolus_tender": {"questionId": "malleolus_tender", "value": true},
+        "ankle_midfoot_tender": {"questionId": "midfoot_tender", "value": true},
+        "ankle_numb": {"questionId": "numb", "value": true},
+        "ankle_colour": {"questionId": "colour", "value": true},
+        "ankle_calf": {"questionId": "calf", "value": true}
       }
     },
     "neck": {

@@ -150,15 +150,15 @@ def test_the_gate_run_is_audited_with_the_hold(api, safe):
 
 # ---------------------------------------------------------------- the detector reads each region's own list
 
-def test_only_the_shoulder_and_the_knee_have_a_phrase_list_today():
-    assert phrase_detector.supports("shoulder") and phrase_detector.supports("knee")
-    assert not any(phrase_detector.supports(r) for r in ("lumbar", "ankle", "hip", "neck", "elbow", "wrist", "head", "nonsense"))
+def test_only_the_switched_on_regions_have_a_phrase_list_today():
+    assert all(phrase_detector.supports(r) for r in ("shoulder", "knee", "ankle"))
+    assert not any(phrase_detector.supports(r) for r in ("lumbar", "hip", "neck", "elbow", "wrist", "head", "nonsense"))
     assert phrase_detector.supports(None) is False and phrase_detector.supports(["shoulder"]) is False
 
 
 def test_a_region_without_a_list_finds_nothing_even_in_the_words_of_another_region():
     assert phrase_detector.detect("I have chest pain", "shoulder")
-    assert phrase_detector.detect("I have chest pain", "ankle") == []
+    assert phrase_detector.detect("I have chest pain", "hip") == []
     assert phrase_detector.detect("I have chest pain", "not-a-region") == []
 
 
@@ -186,11 +186,11 @@ def test_entries_without_a_region_are_shoulder_entries():
 
 
 def test_the_write_in_stays_off_for_a_region_without_a_list(api, patient):
-    first = gate_module.bank_for("ankle").questions[0]
-    event = {"idempotencyKey": "k1", "intakeId": "ankle-intake", "contentVersion": gate_module.BANKS["ankle"].content_version, "region": "ankle",
+    first = gate_module.bank_for("hip").questions[0]
+    event = {"idempotencyKey": "k1", "intakeId": "hip-intake", "contentVersion": gate_module.BANKS["hip"].content_version, "region": "hip",
              "answer": {"questionId": first["questionId"], "type": first["type"], "value": None, "state": "unknown"}}
     assert api.post("/sync/answers", json=event, headers=patient).status_code == 200
-    reply = api.post("/answers/match", json={"intake_id": "ankle-intake", "question_id": first["questionId"],
+    reply = api.post("/answers/match", json={"intake_id": "hip-intake", "question_id": first["questionId"],
                                              "text": "no", "lang": "en"}, headers=patient)
     assert reply.status_code == 409 and reply.json()["detail"]["code"] == "REGION_NOT_ENABLED"
     assert store.NO_PHRASE_LIST_MESSAGE in reply.text
