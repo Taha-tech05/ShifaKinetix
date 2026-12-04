@@ -48,6 +48,16 @@ def test_every_region_has_both_a_question_bank_and_a_rule_file():
     assert set(BANKS) == set(RULES) and len(BANKS) >= 13
 
 
+def test_every_region_uses_the_shared_universal_block_without_local_copies():
+    regions = set(BANKS) - {"universal"}
+    assert len(regions) == 13
+    for region in regions:
+        doc = json.loads((Path(SHARED_DIR) / f"questions_{region}.json").read_text(encoding="utf-8"))
+        assert "universal" in doc.get("includes", []), region
+        local_ids = {q["questionId"] for q in doc["questions"]}
+        assert not local_ids.intersection({"chest", "breathing"}), region
+
+
 @pytest.mark.parametrize("question_id", ["breathing", "chest"])
 def test_a_universal_danger_question_has_the_same_safety_fields_in_every_bank_that_has_it(question_id):
     having = {region: bank[question_id] for region, bank in BANKS.items() if question_id in bank}
@@ -67,10 +77,18 @@ def test_a_universal_emergency_rule_is_identical_in_every_bank_that_has_it(rule_
 
 
 def test_the_two_universal_questions_are_asked_in_every_region():
-    """No exceptions since ZD-2: the chest and abdomen banks ask `chest` too."""
+    """The merged shared block must supply the universal questions in all 13 region banks."""
     for question_id in ("chest", "breathing"):
-        without = sorted(region for region, bank in BANKS.items() if question_id not in bank)
-        assert without == [], f"{without} no longer ask the {question_id} danger question; check with the clinician"
+        without = sorted(region for region, bank in BANKS.items() if region != "universal" and question_id not in bank)
+        assert without == [], f"{without} lack the {question_id} question in their merged bank"
+
+
+def test_universal_questions_keep_the_existing_first_two_question_order():
+    for region, bank in BANKS.items():
+        if region == "universal":
+            continue
+        ordered = list(bank)
+        assert ordered[:2] == ["chest", "breathing"], region
 
 
 def test_a_guard_that_detects_a_changed_copy():

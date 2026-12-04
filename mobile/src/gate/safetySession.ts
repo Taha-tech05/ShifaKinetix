@@ -7,6 +7,7 @@ import { structuredGateInputs } from '../flow/gateInputs';
 import { withMovementUncertainty } from './sessionEvaluator';
 import { evaluateSessionGate, REVIEW_PREFIX, safetyReviewToken } from './sessionAdapter';
 import { gateRegion, isKnownSubRegion } from './region';
+import type { PainTrace } from '../trace/state';
 
 /** The safety bank of a selection's region. Null when the region has no bank (it then fails closed everywhere below). */
 const bankOf = (selection: { regionId: string } | null | undefined): Bank | null => bankFor(gateRegion(selection?.regionId));
@@ -127,15 +128,15 @@ export class SafetySession {
       type: 'safety-review', state: 'answered', value: token });
     return this.confirm();
   }
-  checkpoint() {
-    return this.serialize(() => this.confirm());
+  checkpoint(painTrace?: PainTrace) {
+    return this.serialize(() => this.confirm(painTrace));
   }
   private serialize<T>(work: () => Promise<T>) {
     const pending = this.writes.then(work);
     this.writes = pending.catch(() => undefined);
     return pending;
   }
-  private async confirm() {
+  private async confirm(painTrace?: PainTrace) {
     const id = this.activeId;
     if (!id) throw new Error('Start or explicitly resume your safety assessment first.');
     const s = useSession.getState();
@@ -150,7 +151,8 @@ export class SafetySession {
         type: a.type, state: a.state, value: a.value,
         clarificationAttempted: a.clarificationAttempted === true })).sort((a, b) => a.questionId.localeCompare(b.questionId)));
       if (stable(stored) !== stable(inMemory)) throw new Error('Saved answers do not match this assessment.');
-      await this.store.saveContext(id, safetySnapshot(s), evaluateSessionGate(reviewInput(s), gateRegion(s.selection?.regionId)));
+      await this.store.saveContext(id, { ...safetySnapshot(s), ...(painTrace ? { painTrace } : {}) },
+        evaluateSessionGate(reviewInput(s), gateRegion(s.selection?.regionId)));
       if (this.activeId !== id || safetyFingerprint(useSession.getState()) !== fingerprint) throw new Error('Answers changed. Please retry.');
       useSession.getState().runGate();
       if (useSession.getState().gateVerdict === 'SAFE' && useSession.getState().escalation?.verdict === 'CLARIFY') {

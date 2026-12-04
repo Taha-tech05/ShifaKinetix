@@ -1,5 +1,5 @@
-// The typed description (T18): optional, only after SAFE, sends nothing, answers nothing, and a danger phrase in it still holds
-// its fixed question, also when the patient does not keep the words. Real phrase list. Fictional words.
+// The typed description is optional and consented, uploads only after the local hold and server SAFE checks, answers nothing,
+// and remains separately deletable. Real phrase list. Fictional words.
 const mockSession = { activeId: 'intake-1' as string | null, checkpoint: jest.fn(async () => ({ verdict: 'SAFE', firedRules: [] })) };
 jest.mock('../src/gate/safetySession', () => ({ openSafetySession: async () => mockSession, safetyFingerprint: () => 'f' }));
 const mockLog = jest.fn(async (..._a: unknown[]) => undefined);
@@ -10,15 +10,19 @@ import { act, create } from 'react-test-renderer';
 import phrases from '../../shared/red_flag_phrases.json';
 import { descriptionSender } from '../src/description/adapter';
 import { CONSENT_VERSION, MAX_DESCRIPTION } from '../src/description/contract';
+import type { ApiClient } from '../src/storage/apiClient';
 import type { TypedDescription } from '../src/description/contract';
 import { DescriptionStep } from '../src/description/DescriptionStep';
+import { DescriptionManager } from '../src/description/DescriptionManager';
 import { afterTrace, descriptionEnabled } from '../src/description/flow';
 import { clearHolds, releaseHold, useHolds } from '../src/description/holds';
 import { saveDraft, screenDraft, useDescription } from '../src/description/state';
-import { setLanguage, t } from '../src/i18n';
+import { t } from '../src/i18n';
+import { useSettings } from '../src/store/settings';
 import { DoctorDescription } from '../src/reports/DoctorDescription';
 import { validDoctorReport, validPatientReport } from '../src/reports/validation';
 import { useSession } from '../src/store/session';
+import { useServer } from '../src/server/connection';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -33,7 +37,7 @@ const save = (text: string, region = 'shoulder_right') => {
 };
 
 beforeEach(() => {
-  setLanguage('en'); clearHolds(); mockLog.mockClear(); useSession.getState().reset(); useDescription.getState().reset();
+  useSettings.getState().chooseLanguage('en'); clearHolds(); mockLog.mockClear(); useSession.getState().reset(); useDescription.getState().reset();
 });
 afterEach(() => { delete process.env.EXPO_PUBLIC_DESCRIPTION; });
 
@@ -49,8 +53,13 @@ describe('where the step sits', () => {
 });
 
 describe('keeping the words', () => {
-  test('the built-in sender sends nothing and does not say it did', async () => {
-    await expect(descriptionSender.send('intake-1', {} as TypedDescription)).resolves.toEqual({ status: 'not_sent' });
+  test('the sender uses the explicit consent fields and has a separate delete request', async () => {
+    const api = { saveDescription: jest.fn(async () => undefined), deleteDescription: jest.fn(async () => undefined) };
+    const description = { rawText: 'fictional words', language: 'en', consent: { version: CONSENT_VERSION, agreedAt: '2026-12-03T12:00:00Z' } } as TypedDescription;
+    await expect(descriptionSender.send(api as unknown as ApiClient, 'intake-1', description)).resolves.toEqual({ status: 'acknowledged' });
+    expect(api.saveDescription).toHaveBeenCalledWith('intake-1', 'fictional words', 'en', CONSENT_VERSION, description.consent.agreedAt);
+    await descriptionSender.delete(api as unknown as ApiClient, 'intake-1');
+    expect(api.deleteDescription).toHaveBeenCalledWith('intake-1');
   });
 
   test('without agreement nothing is kept', () => {
@@ -74,9 +83,9 @@ describe('keeping the words', () => {
 
   test('a danger phrase holds its fixed question, and the log gets a length and a hash, never the words', async () => {
     const text = `well ${DANGER} today`;
-    expect(save(text)).toBe('saved');
+    expect(save(text)).toBe('safety_hold');
     expect(held()).toEqual(['unable']);
-    expect(useDescription.getState().saved!.hitQuestionIds).toEqual(['unable']);
+    expect(useDescription.getState().saved).toBeNull();
     await wait();
     expect(mockLog.mock.calls).toEqual([['intake-1', ['unable'], 'hashed', text.length]]);
   });
@@ -107,6 +116,15 @@ describe('keeping the words', () => {
     expect(useDescription.getState().saved).toBeNull();
   });
 
+  test('a non-ready app language cannot save or screen a typed description', async () => {
+    useSettings.getState().chooseLanguage('ur');
+    const answers = useSession.getState().answers;
+    expect(save(DANGER)).toBe('not_checked');
+    expect(useDescription.getState().saved).toBeNull();
+    expect(held()).toEqual([]);
+    expect(useSession.getState().answers).toBe(answers);
+  });
+
   test('another spot or a new assessment starts empty', () => {
     save('a bit sore');
     useSession.setState({ selection: { regionId: 'shoulder_left' } as never });
@@ -131,7 +149,7 @@ describe('the screen', () => {
   };
   beforeEach(() => done.mockClear());
 
-  test('consent comes first and says nothing is sent; declining continues with no box', async () => {
+  test('consent comes first and explains server storage; declining continues with no box', async () => {
     await mount();
     expect(inputs()).toHaveLength(0);
     expect(dump()).toContain(t('describe.consentStays'));
@@ -152,12 +170,44 @@ describe('the screen', () => {
       act(() => tree.unmount());
     });
 
-  test('after keeping, it says nothing was sent', async () => {
+  test('without a server confirmation, saving makes no claim that upload succeeded', async () => {
     await mount();
     await press(t('describe.agree'));
     await type('a bit sore');
     await press(t('describe.keep'));
+    expect(dump()).toContain(t('describe.uploadOnly'));
+    act(() => tree.unmount());
+  });
+
+  test('an unconfirmed upload can be retried; deletion appears only after the server acknowledges storage', async () => {
+    const api = {
+      patientDescription: jest.fn(async () => ({ stored: false as const })),
+      saveDescription: jest.fn().mockRejectedValueOnce(new Error('network')).mockResolvedValue(undefined),
+      deleteDescription: jest.fn(async () => undefined),
+    };
+    useServer.setState({ api: api as never, identity: { id: 'patient-1', role: 'patient' }, status: 'connected' });
+    await mount();
+    await press(t('describe.agree'));
+    await type('a bit sore');
+    await press(t('describe.keep'));
+    expect(api.saveDescription).toHaveBeenCalledTimes(1);
+    expect(dump()).toContain(t('describe.notSent'));
+    await press(t('describe.retrySend'));
+    expect(api.saveDescription).toHaveBeenCalledTimes(2);
     expect(dump()).toContain(t('describe.noted'));
+    await press(t('describe.deleteSaved'));
+    expect(api.deleteDescription).toHaveBeenCalledWith('intake-1');
+    expect(dump()).toContain(t('describe.deleted'));
+    await act(async () => { tree.unmount(); });
+    useServer.setState({ api: null, identity: null, status: 'disconnected' });
+  });
+
+  test('unsupported app language shows a reason and no description input', async () => {
+    useSettings.getState().chooseLanguage('ur');
+    await mount();
+    expect(inputs()).toHaveLength(0);
+    expect(buttons(t('describe.agree'))).toHaveLength(0);
+    expect(dump()).toContain(t('describe.offLanguage'));
     act(() => tree.unmount());
   });
 
@@ -179,6 +229,26 @@ describe('the screen', () => {
     await act(async () => { tree.unmount(); });
     expect(held()).toEqual(['unable']);
   });
+});
+
+test('server report copy can be restored and deleted without the typed-language gate', async () => {
+  useSettings.getState().chooseLanguage('ur');
+  const api = {
+    patientDescription: jest.fn(async () => ({ stored: true as const, text: 'retained words', language: 'en' as const,
+      consentVersion: CONSENT_VERSION, agreedAt: '2026-12-03T12:00:00+00:00' })),
+    deleteDescription: jest.fn(async () => undefined),
+  };
+  useServer.setState({ api: api as never, identity: { id: 'patient-1', role: 'patient' }, status: 'connected' });
+  let tree!: ReturnType<typeof create>;
+  await act(async () => { tree = create(<DescriptionManager intakeId="intake-1" />); await wait(); });
+  expect(JSON.stringify(tree.toJSON())).toContain('retained words');
+  const remove = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === t('describe.deleteSaved'))[0];
+  await act(async () => { remove.props.onPress(); });
+  expect(api.deleteDescription).toHaveBeenCalledWith('intake-1');
+  expect(JSON.stringify(tree.toJSON())).toContain(t('describe.deleted'));
+  await act(async () => { tree.unmount(); });
+  useServer.setState({ api: null, identity: null, status: 'disconnected' });
+  useSettings.getState().chooseLanguage('en');
 });
 
 describe('the doctor report', () => {

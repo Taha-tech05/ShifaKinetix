@@ -74,10 +74,10 @@ test('the screen names areas only: no muscle name, no score, no condition', asyn
   expect(dump().toLowerCase()).not.toMatch(/muscle|score|probab|diagnos|injur|torn/);
 });
 
-test('the switch is on unless the build turns it off', () => {
+test('the switch is off unless the build opts in', () => {
   const before = process.env.EXPO_PUBLIC_PAIN_TRACE;
   delete process.env.EXPO_PUBLIC_PAIN_TRACE;
-  expect(painTraceEnabled()).toBe(true);
+  expect(painTraceEnabled()).toBe(false);
   process.env.EXPO_PUBLIC_PAIN_TRACE = '0';
   expect(painTraceEnabled()).toBe(false);
   process.env.EXPO_PUBLIC_PAIN_TRACE = before;

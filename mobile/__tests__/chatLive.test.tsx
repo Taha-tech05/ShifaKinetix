@@ -441,18 +441,15 @@ describe('message box (composer)', () => {
     expect(input(box({ compact: true })).props.multiline).toBe(false);
   });
 
-  it('a submitted text records unknown (never false) and shows the user bubble with the demo line', () => {
+  it('does not offer write-in text for a basics question', () => {
     forceChatUiForTests(true);
     render(hosted(<Basics />));
     const chat = useScene.getState().sheet?.chat;
     expect(chat?.question.id).toBe('Q_BASICS_WHEN');
-    act(() => chat?.onFreeText?.('my shoulder feels strange'));
+    expect(composerAllowed(chat?.question, useSession.getState().selection?.regionId)).toBe(false);
     const saved = useSession.getState().answers.filter((a) => a.questionId === 'Q_BASICS_WHEN');
-    expect(saved).toHaveLength(1);
-    expect(saved[0]).toMatchObject({ state: 'unknown', value: null });
-    expect(saved[0].value).not.toBe(false);
-    expect(useScene.getState().freeTexts.map((f) => f.text)).toEqual(['my shoulder feels strange']);
-    expect(t('chat.demoFreeText')).toBe("Demo: free text isn't matched yet, recorded as Not sure");
+    expect(saved).toHaveLength(0);
+    expect(useScene.getState().freeTexts).toEqual([]);
   });
 });
 

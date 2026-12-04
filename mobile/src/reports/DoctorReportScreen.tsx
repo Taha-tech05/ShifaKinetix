@@ -13,6 +13,8 @@ import { GlassCard } from '../ui/GlassCard';
 import { useTheme } from '../ui/ThemeProvider';
 import type { Palette } from '../ui/theme';
 import { DoctorDescription } from './DoctorDescription';
+import { regionLabel } from '../regions/labels';
+import type { SubRegionId } from '../regions/types';
 import { authorizedReport } from './doctorReport';
 import type { DoctorReport, DoctorReportAccess } from './doctorReport';
 import { factValue, keyFacts, ruleLine } from './reportModel';
@@ -160,6 +162,18 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
     ) : null}
 
     <DoctorDescription description={report.description} lateHits={report.lateHits} />
+
+    {report.painTrace ? <Section title={t('doctorTrace.title')}>
+      <AppText variant="secondary">{t('doctorTrace.note')}</AppText>
+      {report.painTrace.state === 'unknown' ? <AppText>{t('doctorTrace.unknown')}</AppText>
+        : report.painTrace.stops.map((stop, i) => {
+          const label = stop.regionId && stop.subRegionId
+            ? regionLabel(stop.regionId, stop.subRegionId as SubRegionId) : null;
+          const possible = (stop.candidates ?? []).map((candidate) => regionLabel(candidate.regionId, candidate.subRegionId as SubRegionId)
+            ?? `${candidate.regionId} / ${candidate.subRegionId}`).join(', ');
+          return <AppText key={`${stop.seq}:${i}`}>{`${i + 1}. ${label ?? (possible || t('doctorTrace.unresolved'))}`}</AppText>;
+        })}
+    </Section> : null}
 
     <AssessmentPanel report={report} />
     {report.movementsNotUsed && report.movementsNotUsed.length > 0

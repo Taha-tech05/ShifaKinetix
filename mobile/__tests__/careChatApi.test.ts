@@ -32,6 +32,11 @@ describe('sendChat', () => {
     const bodies = f.mock.calls.map((c) => JSON.parse((c as unknown as [string, RequestInit])[1].body as string));
     expect(bodies).toEqual([{ text: 'hello', lang: 'en', region: 'knee' }, { text: 'hello' }]);
   });
+  test('refuses a message in a language whose safety phrases are not ready before sending it', async () => {
+    const f = jest.fn(async () => json(CHAT_REPLY));
+    await expect(sendChat(client(f), 'i', 'private Urdu words', 'ur', 'shoulder')).rejects.toMatchObject({ kind: 'invalid' });
+    expect(f).not.toHaveBeenCalled();
+  });
   test('a message to the doctor carries the stable id, and the text is nowhere in it', async () => {
     const f = jest.fn(async () => json(CHAT_REPLY));
     await sendChat(client(f), 'i', 'my private words', 'en', 'knee', { to: 'doctor', clientMessageId: 'msg-abc_1' });

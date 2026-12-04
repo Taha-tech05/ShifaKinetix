@@ -1,6 +1,7 @@
 import { FIELD_KEYS } from '../description/contract';
 import type { GateOutput } from '../gate/evaluate';
 import type { DoctorReport } from './doctorReport';
+import type { PainTrace } from '../trace/state';
 
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const text = (v: unknown): v is string => typeof v === 'string';
@@ -18,7 +19,7 @@ export function validGate(v: unknown): v is GateOutput {
 }
 const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(text);
 const onlyKeys = (r: Record<string, unknown>, keys: string[]) => Object.keys(r).every((k) => keys.includes(k));
-const DOCTOR_KEYS = ['audience', 'label', 'intakeId', 'region', 'facts', 'gate', 'differential', 'banner', 'downstream', 'narrowing', 'selection',
+const DOCTOR_KEYS = ['audience', 'label', 'intakeId', 'region', 'facts', 'gate', 'differential', 'banner', 'downstream', 'narrowing', 'selection', 'painTrace',
   'muscleNote', 'movementsNotUsed', 'writeUpBy', 'evidence', 'description', 'lateHits'];
 const ITEM_KEYS = ['condition', 'reason', 'source', 'conditionId', 'rank', 'flagged', 'score', 'matchedFacts', 'contradictedFacts',
   'unknownFacts', 'rankRationale', 'label'];
@@ -70,6 +71,31 @@ const validSelection = (s: unknown) => record(s) && onlyKeys(s, ['regionId', 'su
   && (s.hitStructure === null || (record(s.hitStructure) && onlyKeys(s.hitStructure, ['name', 'meshName', 'kind']) && text(s.hitStructure.name) && text(s.hitStructure.meshName)
     && (s.hitStructure.kind === null || s.hitStructure.kind === 'muscle' || s.hitStructure.kind === 'bone')))
   && (s.layer === null || s.layer === 'muscle' || s.layer === 'bone');
+const validTraceCandidate = (v: unknown) => record(v) && exactKeys(v, ['regionId', 'subRegionId']) && text(v.regionId) && text(v.subRegionId);
+const tracePlace = (v: unknown) => v === null || text(v) && v.length > 0 && v.length <= 100;
+const validTracePoint = (v: unknown) => record(v) && onlyKeys(v, ['seq', 'stroke', 'x', 'y', 'z', 'meshName', 'layer', 'regionId', 'subRegionId', 'zoneId', 'resolution', 'candidates'])
+  && Number.isInteger(v.seq) && Number.isInteger(v.stroke) && num(v.x) && num(v.y) && num(v.z)
+  && text(v.meshName) && v.meshName.length <= 200 && ['muscle', 'bone'].includes(v.layer as string)
+  && tracePlace(v.regionId) && tracePlace(v.subRegionId) && tracePlace(v.zoneId)
+  && ['zone', 'sub_region', 'ambiguous', 'unmapped'].includes(v.resolution as string)
+  && (v.candidates === undefined || Array.isArray(v.candidates) && v.candidates.length <= 13 && v.candidates.every(validTraceCandidate));
+const validTraceStop = (v: unknown) => record(v) && onlyKeys(v, ['seq', 'stroke', 'regionId', 'subRegionId', 'zoneId', 'resolution', 'candidates', 'chosenByPatient'])
+  && Number.isInteger(v.seq) && Number.isInteger(v.stroke) && tracePlace(v.regionId) && tracePlace(v.subRegionId) && tracePlace(v.zoneId)
+  && ['zone', 'sub_region', 'ambiguous', 'unmapped'].includes(v.resolution as string)
+  && (v.candidates === undefined || Array.isArray(v.candidates) && v.candidates.length <= 13 && v.candidates.every(validTraceCandidate))
+  && (v.chosenByPatient === undefined || typeof v.chosenByPatient === 'boolean');
+function validPainTrace(v: unknown): v is PainTrace {
+  if (!record(v) || !exactKeys(v, ['state', 'inputMethod', 'bodyModel', 'modelVersion', 'points', 'stops', 'origin', 'end'])
+    || !['answered', 'unknown'].includes(v.state as string) || !['male', 'female'].includes(v.bodyModel as string)
+    || v.modelVersion !== (v.bodyModel === 'female' ? 'body-lite-female' : 'body-lite')
+    || !Array.isArray(v.points) || v.points.length > 64 || !v.points.every(validTracePoint)
+    || !Array.isArray(v.stops) || v.stops.length > 12 || !v.stops.every(validTraceStop)) return false;
+  if (v.state === 'unknown') return v.inputMethod === null && v.points.length === 0 && v.stops.length === 0 && v.origin === null && v.end === null;
+  return ['drag', 'list'].includes(v.inputMethod as string) && v.stops.length >= 2
+    && (v.inputMethod === 'list' ? v.points.length === 0 : v.points.length >= 2)
+    && Number.isInteger(v.origin) && v.origin === (v.stops[0] as Record<string, unknown>).seq
+    && Number.isInteger(v.end) && v.end === (v.stops[v.stops.length - 1] as Record<string, unknown>).seq;
+}
 export function validDoctorReport(v: unknown): v is DoctorReport {
   return record(v) && onlyKeys(v, DOCTOR_KEYS) && v.audience === 'doctor' && v.label === 'draft, awaiting clinician review'
     && text(v.intakeId) && validGate(v.gate) && opt(v.region, text)
@@ -79,7 +105,8 @@ export function validDoctorReport(v: unknown): v is DoctorReport {
     && opt(v.banner, text) && opt(v.downstream, (x) => x === null || DOWNSTREAM.includes(x as string))
     && (v.downstream !== 'no_condition_table' || v.differential.length === 0)
     && (v.downstream !== 'blocked_by_gate' || v.differential.length === 0)
-    && opt(v.narrowing, (x) => x === null || validNarrowing(x)) && opt(v.selection, (x) => x === null || validSelection(x)) && opt(v.muscleNote, (x) => x === null || text(x))
+    && opt(v.narrowing, (x) => x === null || validNarrowing(x)) && opt(v.selection, (x) => x === null || validSelection(x))
+    && opt(v.painTrace, (x) => x === null || validPainTrace(x)) && opt(v.muscleNote, (x) => x === null || text(x))
     && opt(v.movementsNotUsed, strings) && opt(v.writeUpBy, text) && opt(v.evidence, (x) => x === null || validEvidence(x))
     && opt(v.description, (x) => x === null || validDescription(x)) && opt(v.lateHits, validLateHits);
 }

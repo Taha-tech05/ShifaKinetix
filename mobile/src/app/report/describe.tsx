@@ -13,7 +13,8 @@ import { useTheme } from '../../ui/ThemeProvider';
 
 /**
  * The patient's description. Only after the verdict SAFE (SafeGuard, which also sends the patient to a question that typed
- * words opened). Nothing is sent. The words never change the safety check by themselves. Draft, awaiting clinician review.
+ * words opened). Consent is required before server upload, and only a complete SAFE assessment can be sent. The words never
+ * answer a safety question by themselves.
  */
 export default function Describe() {
   const t = useT();

@@ -1,20 +1,12 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "chest-4",
+  "contentVersion": "chest-4-universal",
   "region": "chest",
   "label": "draft, awaiting clinician review",
   "note": "Chest wall safety questions (gate contract v2). Chest pain can come from the heart or lungs, so this bank is the strictest: the NHS chest-pain and costochondritis pages (999 lists; chest pain page last reviewed 8 August 2023, costochondritis 14 August 2026) make every 999 sign EMERGENCY. Even when no sign fires, the NHS says to get medical advice for unexplained chest pain, so every muscle in this region is flagged to route to a doctor (see narrowing_chest.json). The chest pain page is past its stated review date (8 August 2026). From version 4 the shared universal block (questions_universal.json) is merged in front: `chest` is asked here too, and `breathing` keeps this bank's wording and source. Draft, awaiting clinician review.",
   "includes": [
     "universal"
   ],
-  "universalText": {
-    "breathing": {
-      "wording": "Are you struggling to breathe now?",
-      "source": "https://www.nhs.uk/conditions/costochondritis/",
-      "sourceSection": "Immediate action required: Call 999 if",
-      "adaptation": "Universal question; the NHS costochondritis page (999) lists chest pain with difficulty breathing as a possible pulmonary embolism. Draft, requires clinician review."
-    }
-  },
   "questions": [
     {
       "questionId": "sudden_pressure",
@@ -330,5 +322,15 @@
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
     }
-  ]
+  ],
+  "universalText": {
+    "breathing": {
+      "wording": "Are you struggling to breathe now?",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "source": "https://www.nhs.uk/conditions/costochondritis/",
+      "sourceSection": "Immediate action required: Call 999 if",
+      "adaptation": "Universal question; the NHS costochondritis page (999) lists chest pain with difficulty breathing as a possible pulmonary embolism. Draft, requires clinician review.",
+      "label": "draft, awaiting clinician review"
+    }
+  }
 }

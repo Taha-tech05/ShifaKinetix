@@ -1,6 +1,5 @@
-// "Describe your pain in your own words": consent, then the box, then what happened to the words. Optional, with a skip at
-// every stage (this is not a safety question). The patient is never told that anything was sent or that no danger was found.
-// Draft, awaiting clinician review.
+// Optional, consented patient text. It is checked on-device first, sent only after the assessment is complete and SAFE, and
+// can be read by authorized doctors. The server retains it until the patient deletes it. It never answers a safety question.
 import { useEffect, useState } from 'react';
 import { AppState, StyleSheet, TextInput, View } from 'react-native';
 import { AppText } from '../components/AppText';
@@ -11,11 +10,14 @@ import { useSettings, useT } from '../store/settings';
 import { MIN_TAP } from '../theme';
 import { BotBubble, UserBubble } from '../ui/chat';
 import { useTheme } from '../ui/ThemeProvider';
+import { useServer } from '../server/connection';
+import { descriptionSender } from './adapter';
+import type { TypedDescription } from './contract';
 import { MAX_DESCRIPTION } from './contract';
-import { canCheckTyped } from './localDetector';
+import { canCheckLang, canCheckTyped } from './localDetector';
 import { saveDraft, screenDraft, useDescription } from './state';
 
-// urgent help comes first: it is read before anyone agrees to type
+// Urgent help comes first, before consent to store anything on the demo server.
 const CONSENT: TKey[] = ['describe.consentUrgent', 'describe.consentStays', 'describe.consentPhrases', 'describe.consentSkip',
   'describe.consentKept', 'describe.consentDemo'];
 
@@ -24,9 +26,17 @@ export function DescriptionStep({ intakeId, regionId, onDone }: { intakeId: stri
   const t = useT();
   const { colors } = useTheme();
   const urdu = useSettings((s) => s.language) === 'ur';
-  const { consent, draft, saved, agree, type } = useDescription();
+  const { consent, draft, saved, uploaded, agree, type } = useDescription();
   const [problem, setProblem] = useState<TKey | null>(null);
-  const offReason: TKey | null = !canCheckTyped(regionKeyOf(regionId)) ? 'describe.offArea' : !intakeId ? 'describe.offNoRecord' : null;
+  const [ioMessage, setIoMessage] = useState<TKey | null>(null);
+  const [busy, setBusy] = useState(false);
+  const api = useServer((s) => s.api);
+  const role = useServer((s) => s.identity?.role);
+  const language = useSettings((s) => s.language ?? 'en');
+  const region = regionKeyOf(regionId);
+  const offReason: TKey | null = !canCheckTyped(region) ? 'describe.offArea'
+    : !canCheckLang(region, language) ? 'describe.offLanguage'
+      : !intakeId ? 'describe.offNoRecord' : null;
 
   // every way of leaving checks the words first: skip, Back, a redirect, and the app going to the background
   useEffect(() => {
@@ -36,17 +46,72 @@ export function DescriptionStep({ intakeId, regionId, onDone }: { intakeId: stri
     return () => { sub.remove(); check(); };
   }, [intakeId, regionId]);
 
+  // Restore the patient's server copy on this screen so it can be deleted after an app restart.
+  useEffect(() => {
+    if (!intakeId || !api || role !== 'patient' || useDescription.getState().saved) return;
+    let active = true;
+    void api.patientDescription(intakeId).then((remote) => {
+      if (!active || !remote.stored) return;
+      const remoteConsent = { version: remote.consentVersion, agreedAt: remote.agreedAt };
+      const unknown = { state: 'unknown' as const, values: [] as string[] };
+      const description: TypedDescription = {
+        source: 'typed-description', rawText: remote.text, language: remote.language, translation: null,
+        localCheck: { status: 'unavailable' }, serverOriginalCheck: { status: 'unavailable' }, serverTranslationCheck: { status: 'unavailable' },
+        hitQuestionIds: [], unmappedTopicIds: [], coverage: 'universal_and_region',
+        fields: { onset: unknown, character: unknown, aggravating: unknown }, consent: remoteConsent,
+      };
+      useDescription.setState({ saved: description, draft: remote.text, consent: remoteConsent, uploaded: true });
+    }).catch(() => { if (active) setIoMessage('describe.notSent'); });
+    return () => { active = false; };
+  }, [intakeId, api, role]);
+
   function leave() {
     if (intakeId) screenDraft(intakeId, regionId);
     onDone();
   }
 
-  function save() {
-    const result = saveDraft(intakeId!, regionId);
-    setProblem(result === 'too_long' ? 'describe.tooLong' : result === 'not_checked' ? 'describe.offArea' : null);
+  async function sendSaved(description: TypedDescription) {
+    if (!api || role !== 'patient') { setIoMessage('describe.uploadOnly'); return; }
+    setBusy(true);
+    setIoMessage(null);
+    try {
+      const result = await descriptionSender.send(api, intakeId!, description);
+      if (result.status !== 'acknowledged') throw new Error('not acknowledged');
+      useDescription.setState({ uploaded: true });
+    } catch {
+      // Never echo server errors or the patient's words into a banner, console or log.
+      setIoMessage('describe.notSent');
+    } finally { setBusy(false); }
   }
 
-  if (offReason) {
+  async function save() {
+    const result = saveDraft(intakeId!, regionId);
+    setProblem(result === 'too_long' ? 'describe.tooLong' : result === 'not_checked' ? 'describe.offArea'
+      : result === 'safety_hold' ? 'describe.safetyHold' : null);
+    if (result === 'saved') {
+      const description = useDescription.getState().saved;
+      if (description) await sendSaved(description);
+    }
+  }
+
+  async function removeSaved() {
+    if (!saved) return;
+    if (useDescription.getState().uploaded) {
+      if (!api || role !== 'patient') { setIoMessage('describe.uploadOnly'); return; }
+      setBusy(true); setIoMessage(null);
+      try {
+        await descriptionSender.delete(api, intakeId!);
+        useDescription.setState({ saved: null, draft: '', screened: '', consent: null, uploaded: false });
+        setIoMessage('describe.deleted');
+      } catch {
+        setIoMessage('describe.deleteFailed');
+      } finally { setBusy(false); }
+    } else {
+      useDescription.setState({ saved: null, draft: '' });
+    }
+  }
+
+  if (offReason && !uploaded) {
     return (
       <View style={styles.stack}>
         <BotBubble>{t(offReason)}</BotBubble>
@@ -59,9 +124,12 @@ export function DescriptionStep({ intakeId, regionId, onDone }: { intakeId: stri
     return (
       <View style={styles.stack}>
         <UserBubble text={saved.rawText} />
-        <BotBubble>{t('describe.noted')}</BotBubble>
+        <BotBubble>{t(uploaded ? 'describe.noted' : (ioMessage ?? 'describe.notSent'))}</BotBubble>
+        {ioMessage && ioMessage !== 'describe.notSent' ? <AppText variant="secondary" color={colors.caution}>{t(ioMessage)}</AppText> : null}
+        {!uploaded ? <Button label={t('describe.retrySend')} disabled={busy} onPress={() => { void sendSaved(saved); }} /> : null}
+        {uploaded ? <Button variant="outline" label={t(busy ? 'describe.deleting' : 'describe.deleteSaved')} disabled={busy} onPress={() => { void removeSaved(); }} /> : null}
         <Button label={t('common.continue')} onPress={onDone} />
-        <Button variant="text" label={t('describe.change')} onPress={() => useDescription.setState({ saved: null })} />
+        {!uploaded ? <Button variant="text" label={t('describe.change')} onPress={() => useDescription.setState({ saved: null })} /> : null}
       </View>
     );
   }
@@ -69,6 +137,7 @@ export function DescriptionStep({ intakeId, regionId, onDone }: { intakeId: stri
   if (!consent) {
     return (
       <View style={styles.stack}>
+        {ioMessage ? <AppText variant="secondary" color={ioMessage === 'describe.deleted' ? colors.text : colors.caution}>{t(ioMessage)}</AppText> : null}
         <BotBubble label={t('describe.consentTitle')}>
           <View style={styles.lines}>
             {CONSENT.map((key) => <AppText key={key} color={colors.text}>{t(key)}</AppText>)}
@@ -83,10 +152,11 @@ export function DescriptionStep({ intakeId, regionId, onDone }: { intakeId: stri
   const over = draft.length > MAX_DESCRIPTION;
   return (
     <View style={styles.stack}>
+      {ioMessage ? <AppText variant="secondary" color={ioMessage === 'describe.deleted' ? colors.text : colors.caution}>{t(ioMessage)}</AppText> : null}
       <BotBubble>{t('describe.prompt')}</BotBubble>
       {/* no maxLength: it would cut a pasted text short without saying so */}
       <TextInput
-        value={draft} onChangeText={(value) => { setProblem(null); type(value); }} multiline
+        value={draft} onChangeText={(value) => { setProblem(null); setIoMessage(null); type(value); }} multiline
         accessibilityLabel={t('describe.inputLabel')} placeholderTextColor={colors.muted}
         style={[styles.input, urdu ? styles.rtl : null, { color: colors.text, borderColor: colors.lineStrong, backgroundColor: colors.surface }]}
       />
@@ -94,7 +164,8 @@ export function DescriptionStep({ intakeId, regionId, onDone }: { intakeId: stri
         {t('describe.count', { n: draft.length, max: MAX_DESCRIPTION })}
       </AppText>
       {over || problem ? <AppText variant="secondary" color={colors.caution}>{t(over ? 'describe.tooLong' : problem!)}</AppText> : null}
-      <Button label={t('describe.keep')} disabled={over || !draft.trim()} onPress={save} />
+      {busy ? <AppText variant="secondary" color={colors.muted}>{t('describe.sending')}</AppText> : null}
+      <Button label={t('describe.keep')} disabled={busy || over || !draft.trim()} onPress={() => { void save(); }} />
       <Button variant="text" label={t('describe.skip')} onPress={leave} />
     </View>
   );

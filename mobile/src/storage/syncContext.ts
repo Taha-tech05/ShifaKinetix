@@ -2,9 +2,10 @@ import type { GateOutput } from '../gate/evaluate';
 import { bankFor } from '../gate/evaluate';
 import { gateRegion } from '../gate/region';
 import type { SessionState } from '../store/session';
+import type { PainTrace } from '../trace/state';
 
 export type SavedContext = Pick<SessionState, 'mode' | 'selection' | 'answers' | 'movementResults' | 'reaskDone'>
-  & Partial<Pick<SessionState, 'history' | 'narrowingTrail'>>;
+  & Partial<Pick<SessionState, 'history' | 'narrowingTrail'>> & { painTrace?: PainTrace };
 
 /** Raw evidence only: local review tokens never authorize a server follow-up. */
 export function uploadContext(saved: SavedContext, clientGate?: GateOutput) {
@@ -19,6 +20,7 @@ export function uploadContext(saved: SavedContext, clientGate?: GateOutput) {
     selection: saved.selection,
     appAnswers: saved.answers.filter((a) => !canonical.has(a.questionId) && !a.questionId.startsWith('Q_SAFETY_')),
     movements: saved.movementResults,
+    ...(saved.painTrace ? { painTrace: saved.painTrace } : {}),
     history: saved.history ?? [],
     narrowingTrail: saved.narrowingTrail ?? [],
     ...(clientGate ? { clientGate } : {}),

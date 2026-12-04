@@ -4,8 +4,8 @@ Draft, awaiting clinician review. Demo only, not for real patients. Measured 202
 
 The code is `mobile/src/trace/snap.ts` (rules: `docs/trace-and-description-plan.md` section 6). The state, the drawing, the screen
 and the list are built on top of it (`mobile/src/trace/`, `app/report/trace.tsx`). The screen is off unless the build sets
-`EXPO_PUBLIC_PAIN_TRACE=1`. **None of it has been tried on a phone.** The trace is kept in memory on the phone only and never
-affects the safety check.
+`EXPO_PUBLIC_PAIN_TRACE=1`. The confirmed trace is stored in the local context queue, validated by the server and shown only in the
+doctor report. It never affects the safety check. **None of it has been tried on a phone.**
 
 ## How it was measured
 Rays on a 2 cm grid, straight from the front and straight from the back, on both body packs. The first soft-tissue surface each ray
@@ -66,4 +66,5 @@ Taha recorded on 2026-11-29 that the proposal below is agreed, with the patient 
 ## Still to do
 1. Label the hand-checked set and measure point 2.
 2. Phone checks: drawing, turning, pinch, 60 frames a second while drawing, TalkBack and the list, 44pt targets, Urdu.
-3. Server validation of a trace field, before the phone may send one (Saud). A doctor view needs that too.
+3. Phone checks remain pending. The server-side shape validation and doctor-only report display are implemented on this branch;
+   trace flags and extra pinpoint fields are not included.

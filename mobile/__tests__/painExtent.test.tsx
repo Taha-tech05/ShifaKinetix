@@ -15,6 +15,7 @@ const nextDisabled = () => pressables(t('common.next'))[0].props.disabled === tr
 let push: jest.SpyInstance;
 
 beforeEach(async () => {
+  process.env.EXPO_PUBLIC_PAIN_TRACE = '1';
   setLanguage('en');
   useSession.getState().reset();
   useExtent.getState().setExtent(null);

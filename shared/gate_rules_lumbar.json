@@ -11,32 +11,6 @@
   },
   "rules": [
     {
-      "ruleId": "E_chest",
-      "description": "Chest pain or pressure: call emergency help now.",
-      "all": [
-        {
-          "questionId": "chest",
-          "equals": true
-        }
-      ],
-      "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/back-pain/",
-      "label": "draft, awaiting clinician review"
-    },
-    {
-      "ruleId": "E_breathing",
-      "description": "Struggling to breathe: call emergency help now.",
-      "all": [
-        {
-          "questionId": "breathing",
-          "equals": true
-        }
-      ],
-      "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/heart-attack/",
-      "label": "draft, awaiting clinician review"
-    },
-    {
       "ruleId": "E_serious_accident",
       "description": "Back pain after a serious accident: call emergency help now.",
       "all": [
@@ -260,5 +234,17 @@
       "source": "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK08-Low-Back-Pain.pdf",
       "label": "draft, awaiting clinician review"
     }
-  ]
+  ],
+  "universalRuleText": {
+    "E_chest": {
+      "description": "Chest pain or pressure: call emergency help now.",
+      "source": "https://www.nhs.uk/conditions/back-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    "E_breathing": {
+      "description": "Struggling to breathe: call emergency help now.",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    }
+  }
 }

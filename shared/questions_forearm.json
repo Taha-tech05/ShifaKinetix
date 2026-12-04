@@ -1,40 +1,10 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "forearm-3",
+  "contentVersion": "forearm-3-universal",
   "region": "forearm",
   "label": "draft, awaiting clinician review",
   "note": "Forearm safety questions (gate contract v2). There is no NHS forearm page, so this bank applies the NHS elbow-and-arm pain page (arm pain: 999 chest sign, 111 and A&E signs) and the Leicestershire elbow leaflet urgent GP or 111 signs to the forearm. This is an adaptation for the clinician to confirm. Pain or difficulty moving after an injury and both-elbow stiffness are elbow-specific and were left out.",
   "questions": [
-    {
-      "questionId": "chest",
-      "type": "yesno",
-      "tier": "hardStop",
-      "wording": "Do you have chest pressure, heaviness or squeezing now?",
-      "required": true,
-      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
-      "label": "draft, awaiting clinician review",
-      "sourceSection": "Immediate action required: Call 999",
-      "adaptation": "NHS 999 sign: arm pain that 'has come on suddenly and it occurs with pressure, heaviness or squeezing across your chest' (a possible heart attack). Draft, requires clinician review.",
-      "clarification": "Chest pressure means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
-      "dangerAnswers": [
-        true
-      ]
-    },
-    {
-      "questionId": "breathing",
-      "type": "yesno",
-      "tier": "hardStop",
-      "wording": "Are you struggling to breathe or suddenly short of breath now?",
-      "required": true,
-      "source": "https://www.nhs.uk/conditions/heart-attack/",
-      "label": "draft, awaiting clinician review",
-      "sourceSection": "Symptoms",
-      "adaptation": "Universal question. Draft, requires clinician review.",
-      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
-      "dangerAnswers": [
-        true
-      ]
-    },
     {
       "questionId": "onset",
       "type": "choice",
@@ -85,7 +55,9 @@
       ],
       "deniedValue": false,
       "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
-      "additionalSources": ["https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf"],
+      "additionalSources": [
+        "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf"
+      ],
       "label": "draft, awaiting clinician review",
       "sourceSection": "Go to an urgent treatment centre or A&E",
       "adaptation": "NHS arm and elbow page: 'you've injured your arm and you heard a snapping noise or your arm has changed shape'; the Leicestershire Partnership NHS Trust elbow leaflet adds 'a visible deformity of the elbow'. Draft, requires clinician review. Applied to the forearm from the arm-pain and elbow sources; the Leicestershire leaflet for the elbow is the nearest published source, flagged for the clinician.",
@@ -131,7 +103,9 @@
       "wording": "Does your forearm tingle or feel numb, or have you suddenly lost strength or feeling in it?",
       "required": true,
       "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
-      "additionalSources": ["https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf"],
+      "additionalSources": [
+        "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf"
+      ],
       "label": "draft, awaiting clinician review",
       "sourceSection": "Go to an urgent treatment centre or A&E",
       "adaptation": "NHS arm and elbow page: 'your arm tingles or feels numb'; the Leicestershire elbow leaflet adds 'a sudden loss of power or sensation affecting the arm'. Both apply to the forearm here; no forearm page exists. Draft, requires clinician review.",
@@ -168,7 +142,9 @@
       ],
       "deniedValue": false,
       "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
-      "additionalSources": ["https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf"],
+      "additionalSources": [
+        "https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK02-Elbow-Pain.pdf"
+      ],
       "label": "draft, awaiting clinician review",
       "sourceSection": "Urgent advice: Get help from NHS 111",
       "adaptation": "NHS 111 sign: arm 'is swollen and you have a very high temperature, or feel hot, cold or shivery'; the Leicestershire elbow leaflet (A&E) lists 'a significant swelling, redness or heat around the elbow with a fever'. Both apply to the forearm here; no forearm page exists. Draft, requires clinician review.",
@@ -330,5 +306,26 @@
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
     }
-  ]
+  ],
+  "includes": [
+    "universal"
+  ],
+  "universalText": {
+    "chest": {
+      "wording": "Do you have chest pressure, heaviness or squeezing now?",
+      "clarification": "Chest pressure means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "sourceSection": "Immediate action required: Call 999",
+      "adaptation": "NHS 999 sign: arm pain that 'has come on suddenly and it occurs with pressure, heaviness or squeezing across your chest' (a possible heart attack). Draft, requires clinician review.",
+      "label": "draft, awaiting clinician review"
+    },
+    "breathing": {
+      "wording": "Are you struggling to breathe or suddenly short of breath now?",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "label": "draft, awaiting clinician review"
+    }
+  }
 }

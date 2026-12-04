@@ -9,6 +9,7 @@ import { useT } from '../../store/settings';
 import { useExtent } from '../../trace/extent';
 import { painTraceEnabled } from '../../trace/flag';
 import { useTrace } from '../../trace/store';
+import { traceOf } from '../../trace/state';
 import { TraceControls } from '../../trace/TraceControls';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
 import { useTheme } from '../../ui/ThemeProvider';
@@ -28,7 +29,14 @@ export default function Trace() {
   // the same check the safe screen makes before moving on: the gate is run again on the saved answers
   async function go() {
     try {
-      const output = await (await openSafetySession()).checkpoint();
+      const session = await openSafetySession();
+      const state = useSession.getState();
+      const trace = traceOf(useTrace.getState().trace, state.sex ?? 'male');
+      if (trace && session.activeId) {
+        const store = await (await import('../../storage/nativeStore')).openIntakeStore();
+        await store.savePainTrace(session.activeId, trace);
+      }
+      const output = await session.checkpoint(trace ?? undefined);
       router.replace((output.verdict === 'SAFE' ? next() : routeAfterGate(output.verdict, useSession.getState().reaskDone)) as never);
     } catch { router.replace('/report/danger'); }
   }

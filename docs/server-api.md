@@ -2,10 +2,38 @@
 
 Status: draft, awaiting clinician review. Demo only, not for real patients.
 
-This answers `docs/person-c-integration-request.md`. Everything under
-"Implemented" exists in `server/app/api.py` and is covered by
-`server/tests/test_api.py`. "Proposed" items are for A and B to agree before
-anyone builds on them.
+This contract was reconciled with `develop` at **5dcc116** on 2026-12-04.
+Some older sections below preserve earlier implementation history; for current
+remaining work use section 0.0000 of [`pending.md`](pending.md). In particular,
+region-aware chat, check-in, the write-in matcher and doctor reports now cover
+all 13 regions. Guided movements remain limited to shoulder, knee, ankle and
+lower back. On `feature/complete-region-wiring`, shared chest/breathing
+questions are included in all 13 banks, and SA-11 option A adds a region-scoped,
+English-only matcher that can only open fixed safety questions. It remains a
+prototype pending independent quality evaluation. The branch also adds
+consented typed-description upload, doctor display and patient deletion below.
+
+## Typed descriptions (implemented on `feature/complete-region-wiring`)
+
+Descriptions are separate patient-authored records, not answer or chat events.
+The app shows explicit consent (`description-server-1`) and only uploads 1–500
+English characters after a completed SAFE assessment. The server rechecks the
+gate and its detector before storage. A detector hit or non-SAFE/incomplete
+assessment is not stored; a hit cannot answer a question. The server stores no
+typed description in chat, answer, context, audit or model data. It is visible
+to doctors only through an authorized doctor report and is retained until the
+patient deletes it. Delete hard-removes the row.
+
+| Route | Access | Behavior |
+|---|---|---|
+| `POST /intakes/{id}/description` `{text, language: "en", consentVersion, agreedAt}` | Owning patient | Stores or replaces the separate description only after SAFE + complete + detector check; returns `{status: "stored", intakeId}`. `409 DESCRIPTION_INCOMPLETE`, `DESCRIPTION_GATE_BLOCKED` or `DESCRIPTION_SAFETY_HOLD`; malformed/unsupported consent is `422`. |
+| `GET /intakes/{id}/description` | Owning patient | `{stored:false}` or the stored text and consent metadata, for patient review/deletion after restart. Doctors are refused on this control route. |
+| `DELETE /intakes/{id}/description` | Owning patient | Hard-deletes the row; returns `{status: "deleted", intakeId}`. |
+| `GET /intakes/{id}/doctor-report` | Doctor allowed to read the intake | Adds `description` (the stored record or `null`) before any non-SAFE early return. The patient report never contains it. |
+
+The shared `description_phrase_map.json` still has no runtime loader; this
+version uses the deterministic red-flag phrase list for screening and keeps
+structured fields unknown. No model translation or extraction runs.
 
 Updated 2026-10-13 for gate contract v1.2 (content `shoulder-2`): persistent
 uncertainty stays CLARIFY, `infection_risk` is required when `redness` is yes,
@@ -389,7 +417,7 @@ A configured language model can only choose the next tool; it never writes a rep
 
 | Method and path | Who | Purpose |
 | --- | --- | --- |
-| `POST /intakes/{id}/chat` `{text, lang?}` | patient (owner) | One message in, one reply out: `{threadStatus, escalated, reply{text,kind}, gate{verdict,level}, next, detected}`. 422 for empty, over 2000 characters, or `lang` not `en`/`ur`/`roman`. |
+| `POST /intakes/{id}/chat` `{text, lang?}` | patient (owner) | One message in, one reply out: `{threadStatus, escalated, reply{text,kind}, gate{verdict,level}, next, detected}`. 422 for empty, over 2000 characters, or `lang` not `en`/`ur`/`roman`; typed text is accepted only in `phrase_detector.READY_LANGUAGES` (currently English), else 409 `LANGUAGE_NOT_ENABLED` before storage. Button answers remain available in translated UI languages. |
 | `GET /intakes/{id}/chat` | owner or doctor | The whole conversation, oldest first. |
 | `GET /doctor/threads?status=` | doctor | `open`, `escalated` or `doctor_replied`. |
 | `GET /doctor/threads/{id}` | doctor | History, escalation reason, latest draft, every draft version. |
@@ -444,8 +472,8 @@ the doctor's check-in list); which questions to re-ask (today the always-asked h
 ## Write-in matcher: "answer in your own words" (Saud)
 
 Draft, awaiting clinician review. Demo only, not for real patients. Code: `app/matcher.py`, `app/matcher_api.py`,
-`app/matches.py`, `app/match_eval.py`. Taha's UI keeps free text dev-only until the answer format is agreed; nothing
-here changes the answer format.
+`app/matches.py`, `app/match_eval.py`. The T17 UI offers red-flag typing without a dev flag only where the detector is ready for
+the region and app language; current typed-language readiness is English. This does not change the answer format.
 
 **Pipeline, in this order, for every write-in:**
 
@@ -466,7 +494,8 @@ here changes the answer format.
 `{match_id, option_id | null, confidence, needs_confirm, red_flag_hit, result: matched | unknown, escalated, message}`.
 Names follow the matcher spec (snake_case); `intake_id` is added because escalation and audit need the intake. Only
 yes/no and choice questions can be matched; `text` is at most 500 characters; at most 30 write-ins per intake per hour (429).
-**A match answers nothing by itself.**
+`lang` must be in `phrase_detector.READY_LANGUAGES` (currently English); unsupported languages receive 409
+`LANGUAGE_NOT_ENABLED` and are not stored. **A match answers nothing by itself.**
 
 **`POST /answers/match/{match_id}/confirm`** `{confirmed, final_option_id?}` is the only step that turns a match into a
 real answer, through the normal answer store and gate (audit cause `answer_match_confirmed`). The patient may correct the
@@ -548,6 +577,10 @@ Draft, awaiting clinician review. Doctor-only: `GET /intakes/{id}/doctor-report`
 - The credit line (CC BY-NC-ND: credit the source, quote, never reword) travels with the text and must be shown wherever it is shown.
 
 ## The region on sync events
+
+**Current state note (2026-12-04):** this section's historical shoulder-only chat/check-in/matcher and no-condition-table
+statements are obsolete. See section 0.0000 of `docs/pending.md` for the 5dcc116 region coverage. Current server chat banks,
+phrase readiness and reports are region-aware for all 13 regions; the patient-to-doctor typed-message language remains English only.
 
 Draft, awaiting clinician review. Agreed by Zaid, Taha and Saud in #51 (with #29): `docs/format-proposal-region-and-universal-block.md`.
 
@@ -877,7 +910,8 @@ While an assessment is `in_progress`:
 answers are judged as usual.
 
 **Not built:**
-- Nothing expires an unfinished assessment (doctor list D11). It stays, unfinished and never safe.
+- An unfinished assessment expires 30 days after start. It stays non-safe until expiry; after expiry it cannot be finalized or opened as active. Expired records are retained for audit and omitted from active intake and doctor-thread lists.
+- D11 policy chosen by Taha (2026-12-04): red flags immediately create an in-app doctor thread, visible to the assigned doctor or to all doctors when unassigned; no separate notification is sent. Unfinished records expire after 30 days. This is not clinician approval.
 - The chat and matcher routes still create a missing intake as a shoulder one when no `region` is sent (section 7b asks to stop
   this). Changing it would break a phone that omits `region` for the shoulder. A phone using early upload calls `start` first.
 - **Whether the patient is told that unfinished answers are uploaded is not decided** (DEC-3). It is phone wording: **the phone
@@ -889,8 +923,9 @@ answers are judged as usual.
 Draft, awaiting clinician review. Demo only. **A proposal from `docs/review/sd11-messages.md`: Taha has not confirmed it, and no
 phone code uses it yet.** Images and voice are not part of it.
 
-A patient's words reach the doctor **only through `POST /intakes/{id}/chat`**, after the phrase check and the gate, with no agent
-and no model. The new keys below are optional, so every existing request and reply is unchanged. The phone's parsers for the
+A patient's chat messages reach the doctor through `POST /intakes/{id}/chat`, after the phrase check and the gate, with no agent
+and no model. Consent-gated typed descriptions use the separate route documented at the top of this file; they are not chat
+messages. The keys below are optional, so every existing request and reply is unchanged. The phone's parsers for the
 patient's chat page and reply refuse unknown keys, so the page key is sent only when asked for.
 
 | Where | What |
@@ -930,7 +965,10 @@ section 6 now carries it, and the reported answers (label/value pairs, no identi
   `soap.aiLabel: "AI-generated, not a diagnosis"` and the note as the first line of `soap.plan`.
 - It is only a draft: the doctor edits and approves it, and approval still refuses flagged text (SD-1). The model call is made outside the database transaction.
 - `POST /doctor/threads/{id}/draft` (regenerate) is unchanged and never calls a model. `SHIFA_LLM=mock` gives a deterministic demo suggestion without a key.
-### Two doctor keys that need no new format (SD-8, first part)
+### Historical snapshot: two doctor keys that needed no new format (SD-8)
+
+This snapshot predates the typed-description routes and report field documented above. Its “not built” list is historical; the
+current remaining items are in `docs/pending.md` section 0.0000.
 
 Draft, awaiting clinician review. Demo only. **The rest of SD-8 is not built** (see the end).
 
@@ -939,9 +977,11 @@ Draft, awaiting clinician review. Demo only. **The rest of SD-8 is not built** (
 | `GET /doctor/threads/{id}` | Adds `latestDraftWarnings`: the reason names (`drug`, `dose`, `definite_diagnosis`, ...) the text filter gives for the **current** draft, `[]` if none. So a doctor who reopens a thread sees at once that approval is blocked. Never the text. The server still refuses to approve a flagged draft (SD-1). The phone ignores keys it does not know |
 | `GET /intakes/{id}/doctor-report?include=completion` | Adds `completion`: `in_progress`, `complete` or `not_recorded` (SD-6). **Only when asked**: the phone's report check refuses a key it does not know. Without `include` the report is exactly as before. Any other value is `422 INCLUDE_UNKNOWN` |
 
+**Pain trace (branch implementation):** an optional confirmed `painTrace` is carried in context and returned only by the doctor report.
+The server validates the shape and size; it never enters gate inputs, ranking, care levels or the patient report. The phone feature
+remains off unless its documented switch is enabled. Trace interpretation flags and additional pinpoint fields remain out of scope.
+
 **Not built, and why:**
-- **Pain trace, trace flags and pinpoint detail.** The shapes are only proposals (`docs/review/trace-and-description-change-request.md` section 2),
-  nothing sends them, and the trace stays off in the demo (ZD-S7).
 - **The typed description.** It needs `shared/formats.md` version 4 (a protected file) and an amendment to `CLAUDE.md` section 3, which
   today allows a patient's typed words to reach the server only through `/answers/match` and the chat route. The change request names a
   third route, `POST /sync/description`.

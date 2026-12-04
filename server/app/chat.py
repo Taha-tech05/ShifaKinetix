@@ -58,7 +58,7 @@ class RateLimited(Exception):
 
 
 class LanguageNotEnabled(Exception):
-    """A message to the doctor in a language whose phrase list is not ready (phrase_detector.READY_LANGUAGES)."""
+    """Typed text used a language not enabled for the phrase detector (phrase_detector.READY_LANGUAGES)."""
 
 
 class EmergencyCare(Exception):

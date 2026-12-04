@@ -4,6 +4,7 @@ import { bankFor } from '../gate/evaluate';
 import { regionKeyOf } from '../regions/registry';
 import { addHolds, UNMAPPED } from './holds';
 import { detect } from './localDetector';
+import { mapDescriptionHits } from './phraseMap';
 
 export interface Screened {
   /** False: the words could NOT be checked. That is never "no danger". */
@@ -25,15 +26,18 @@ export interface Matched {
 /** The phrase check alone: no hold, no log. */
 export function matchTyped(regionId: string | null | undefined, text: string): Matched {
   const region = regionKeyOf(regionId);
-  const hits = detect(text, region);
-  if (hits === null) return { checked: false, tappable: [], untappable: [] };
+  const detected = detect(text, region);
+  if (detected === null || !region) return { checked: false, tappable: [], untappable: [] };
+  const mapped = mapDescriptionHits(region, detected);
+  if (!mapped.checked) return { checked: false, tappable: [], untappable: [] };
   // A question the app can fill in by itself would be "answered" without a tap, so it cannot hold: it counts as unmapped.
   const canTap = (id: string) => {
     const q = bankFor(region)?.questions.find((x) => x.questionId === id) as (undefined | { prefillFrom?: unknown });
     return !!q && !q.prefillFrom;
   };
-  const ids = hits.map((h) => h.questionId);
-  return { checked: true, tappable: ids.filter(canTap), untappable: ids.filter((id) => !canTap(id)) };
+  const ids = mapped.questionIds;
+  return { checked: true, tappable: ids.filter(canTap),
+    untappable: [...new Set([...mapped.unmappedTopicIds, ...ids.filter((id) => !canTap(id))])] };
 }
 
 export function screenTyped(intakeId: string | null, regionId: string | null | undefined, text: string): Screened {

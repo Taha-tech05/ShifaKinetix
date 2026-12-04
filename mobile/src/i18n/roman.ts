@@ -1,5 +1,22 @@
 import { MODEL_CREDIT } from './credit';
+import { en } from './en';
 import type { Translations } from './en';
+
+// Machine-written Roman Urdu, awaiting native review. The typed flow itself remains English-only.
+const ROMAN_DESCRIPTION_COPY: Partial<Translations['describe']> = {
+  draft: 'Ikhtiyari tor par likhi baat razamandi ke baad demo server par bheji ja sakti hai. Is jaize tak rasai rakhne wale doctor ise parh sakte hain. Delete karne tak yeh mehfooz rahegi.',
+  consentStays: 'Agar aap razi hon to yeh tehreer demo server par bheji jayegi. Is jaize tak rasai rakhne wale doctor ise parh sakte hain.',
+  consentKept: 'Yeh aap ke hifazati jawabat se alag mehfooz rahegi aur aap ke delete karne tak rakhi jayegi. Nayi tehreer save karne se purani tehreer badal jayegi.',
+  consentPhrases: 'Phone bhejne se pehle aap ke alfaz check karta hai aur demo server dobara check karta hai. Khatre ka jumla milne par app muqarrar hifazati sawal poochti hai, jawab khud nahi deti. Phone sawal, tehreer ki lambai aur us se bana code rakhta hai, alfaz nahi. Fehrist har tareeqa nahi pakarti.',
+  noted: 'Aap ki tehreer demo server par save ho gayi hai. Is jaize tak rasai rakhne wale doctor ise parh sakte hain. Aap ke delete karne tak yeh wahin rahegi.',
+  sending: 'Aap ke alfaz demo server par bheje ja rahe hain…',
+  notSent: 'Server ne save hone ki tasdeeq nahi ki. Agar request server tak pohanchi ho to ijazat rakhne wale doctor yeh alfaz parh sakte hain. Dobara koshish karein ya connection check karein.',
+  retrySend: 'Mere alfaz bhejein', deleteSaved: 'Server se mere alfaz delete karein', deleting: 'Aap ke alfaz delete ho rahe hain…',
+  deleteFailed: 'Server ne delete hone ki tasdeeq nahi ki. Ijazat rakhne wale doctor abhi bhi mehfooz copy dekh sakte hain; dobara koshish karein.',
+  deleted: 'Aap ke alfaz server se delete ho gaye hain.',
+  safetyHold: 'Bhejne se pehle in alfaz se khulne wale muqarrar hifazati sawal ka jawab dein.',
+  uploadOnly: 'Is tehreer ko bhejne ya delete karne ke liye mareez ke tor par connect karein.', savedTitle: 'Aap ki mehfooz shuda tehreer',
+};
 
 // NEEDS NATIVE SPEAKER REVIEW: machine-written text. The credit line below is a legal text and stays in English.
 export const roman: Translations = {
@@ -620,12 +637,13 @@ export const roman: Translations = {
     matchNotForThis: 'Is sawal ke liye likhe hue alfaaz istemal nahin ho sakte, is liye un mein khatre ki alamaat ki jaanch nahin hui.',
     matchWorking: 'Aap ke alfaaz ki jaanch ho rahi hai...',
     typedOffArea: 'Is hisse ke liye abhi likhne ki sahulat nahin, kyun ke yahan likhe hue alfaz mein khatre ki alamaat nahin jaanchi ja saktin. Jawab ke button istemal karein ya doctor chunein. Fori lage to 1122 par call karein.',
+    typedOffLanguage: 'App ki is zaban mein likhna band hai kyun ke is zaban ke likhe hue alfaaz mein khatre ki alamaat ki jaanch nahin ho sakti. Kisi jawab ko dabayein. Agar mamla fori lage to abhi doctor se milein ya Rescue 1122 ko call karein.',
   },
   // NEW (region registry): awaiting native review for ur and roman, see i18n/nativeReview.ts
   regionNames: { shoulder: 'kandhe' },
   trace: {
     title: 'Dard kahan tak jata hai?',
-    draft: 'Musawwada, doctor ke jaaize ka muntazir. Sirf isi phone par rakha jata hai.',
+    draft: 'Draft, doctor ke jaaize ka muntazir. Agar aap yeh jaiza upload karein to tasdeeq shuda rasta sirf doctor ki report mein shamil hoga. Is se safety result nahin badalta.',
     drawHelp: 'Ek ungli se wahan se lakeer khainchein jahan dard shuru hota hai, wahan tak jahan wo jata hai. Zoom karne ke liye do ungliyan istemal karein. Agar dard kahin nahin jata to ye marhala chhor dein.',
     listHelp: 'Hisse tarteeb se shamil karein, jahan dard shuru hota hai wahan se jahan tak jata hai.',
     draw: 'Lakeer khainchein',
@@ -652,7 +670,7 @@ export const roman: Translations = {
     which: 'Jagah {{n}}: ye kaun sa hissa hai?',
     confirm: 'Haan, yehi hai',
     adjust: 'Tabdeel karein',
-    saved: 'Is phone par darj kar liya gaya. Is se hifazati jaanch nahin badalti.',
+    saved: 'Darj kar liya gaya. Agar aap yeh jaiza upload karein to tasdeeq shuda rasta sirf doctor ki report mein shamil hoga. Is se safety jaanch nahin badalti.',
     savedUnknown: 'Darj kar liya ke aap isay nahin khainch sake.',
     startAgain: 'Tabdeel karein',
     howMany: 'Kya dard ek jagah par hai, ya ek se zyada pathon mein?',
@@ -664,15 +682,15 @@ export const roman: Translations = {
     guidanceMany: 'Aap ke dard ke raste mein bohat se pathay aate hain, is liye ye sawal shayad in mein farq na kar sakein. Doctor ko dikhayein taake woh muaina kar sakein.',
     cannotTellApart: 'Ye sawal in pathon mein farq nahin kar sakte: {{names}}',
   },
-  describe: {
+  describe: { ...en.describe,
     title: 'Apna dard bayan karein',
     draft: 'Draft, doctor ke jaaize ka muntazir. Sirf demo. Is qadam par kuch nahi bheja jata.',
     consentTitle: 'Likhne se pehle',
     consentUrgent: 'Agar mamla fori lage to abhi doctor ko dikhayein ya Rescue 1122 par call karein. Pehle likhne na baithein.',
     consentSkip: 'Agar aap yeh qadam chhor dein ya wapas jayein to bhi aap ke alfaz check hote hain.',
-    consentStays: 'Aap yahan jo likhein ge woh kahin nahi bheja jata, aur koi doctor usay nahi dekh sakta.',
+    consentStays: 'If you agree, this text is sent to the demo server. Doctors allowed to access this assessment can read it.',
     consentPhrases: 'Yeh phone aap ke alfaz ka khatre ke jumlon ki aik mukhtasar fehrist se muqabla karta hai. Agar koi jumla mil jaye to app aap se aik muqarrar hifazati sawal poochti hai. Phone yeh rakhta hai ke kaun sa sawal tha, aap ki tehreer kitni lambi thi aur us se bana aik code. Aap ke alfaz nahi rakhe jate. Yeh fehrist baat kehne ke bohat se tareeqe nahi pakarti.',
-    consentKept: 'Aap ke alfaz sirf tab tak rehte hain jab tak app khuli hai.',
+    consentKept: 'It is stored separately from your safety answers and kept until you delete it. Saving new words replaces the stored description.',
     consentDemo: 'Yeh demo hai, asli mareezon ke liye nahi. Apna naam ya doosri zaati maloomat na likhein. Likhna aap ki marzi hai.',
     agree: 'Main mutafiq hoon, mujhe likhne dein',
     decline: 'Nahi, likhna chhor dein',
@@ -682,10 +700,27 @@ export const roman: Translations = {
     tooLong: 'Tehreer bohat lambi hai. Rakhne ke liye isay mukhtasar karein. Kuch bhi kaata nahi gaya.',
     keep: 'Mere alfaz rakhein',
     skip: 'Yeh qadam chhor dein',
-    noted: 'Jab tak app khuli hai aap ke alfaz is phone par rahein ge. Kuch nahi bheja gaya, aur koi doctor unhein nahi dekh sakta. Agar aap fikarmand hain to doctor ko dikhayein. Hangami soorat mein 1122 par call karein.',
+    noted: 'Your words were stored on the demo server and can be read by doctors allowed to access this assessment. They stay there until you delete them. If you are worried, see a doctor. In an emergency call 1122.',
     change: 'Tabdeel karein',
+    sending: 'Sending your words securely…',
+    notSent: 'Your words are still only on this phone. They were not confirmed on the server. Connect and try again.',
+    retrySend: 'Send my words',
+    deleteSaved: 'Delete my words from the server',
+    deleting: 'Deleting your words…',
+    deleteFailed: 'The server did not confirm deletion. Your saved copy may still be visible to authorized doctors; try again.',
+    deleted: 'Your words were deleted from the server.',
+    safetyHold: 'Answer the fixed safety question opened by these words before sending them.',
+    uploadOnly: 'Connect as the patient to send or delete this description.',
     offArea: 'Is hissay ke liye likhna abhi dastiyab nahi, kyun ke yahan likhe hue alfaz mein khatre ki alamaat nahi dekhi ja saktin. Agar aap fikarmand hain to doctor ko dikhayein. Agar mamla fori lage to 1122 par call karein.',
+    offLanguage: 'App ki is zaban mein likhna abhi dastiyab nahin, kyun ke is zaban ke likhe hue alfaaz mein khatre ki alamaat ki jaanch nahin ho sakti. Agar aap fikarmand hain to doctor ko dikhayein. Agar mamla fori lage to 1122 par call karein.',
     offNoRecord: 'Likhna dastiyab nahi kyun ke yeh jaiza is phone par nahi mila. Agar aap fikarmand hain to doctor ko dikhayein. Agar mamla fori lage to 1122 par call karein.',
+    ...ROMAN_DESCRIPTION_COPY,
+  },
+  doctorTrace: {
+    title: 'Mareez ka bataya hua dard ka rasta',
+    note: 'Draft, clinician review ka muntazir. Yeh sirf mareez ka bataya hua rasta hai; is se safety result ya care level nahin badalta.',
+    unknown: 'Mareez dard ka rasta trace nahin kar saka.',
+    unresolved: 'Jagah wazeh nahin hui',
   },
   doctorAudit: {
     additionalAnswer: 'Mazeed jawab',

@@ -11,32 +11,6 @@
   },
   "rules": [
     {
-      "ruleId": "E_chest",
-      "description": "Arm pain with chest pressure or heaviness: call emergency help now.",
-      "all": [
-        {
-          "questionId": "chest",
-          "equals": true
-        }
-      ],
-      "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
-      "label": "draft, awaiting clinician review"
-    },
-    {
-      "ruleId": "E_breathing",
-      "description": "Struggling to breathe: call emergency help now.",
-      "all": [
-        {
-          "questionId": "breathing",
-          "equals": true
-        }
-      ],
-      "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/heart-attack/",
-      "label": "draft, awaiting clinician review"
-    },
-    {
       "ruleId": "H_exertion_pain",
       "description": "Arm pain that comes on with effort and eases at rest: see a doctor today.",
       "all": [
@@ -194,5 +168,17 @@
       "label": "draft, awaiting clinician review",
       "provisional": "provisional, doctor to confirm"
     }
-  ]
+  ],
+  "universalRuleText": {
+    "E_chest": {
+      "description": "Arm pain with chest pressure or heaviness: call emergency help now.",
+      "source": "https://www.nhs.uk/symptoms/elbow-and-arm-pain/",
+      "label": "draft, awaiting clinician review"
+    },
+    "E_breathing": {
+      "description": "Struggling to breathe: call emergency help now.",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    }
+  }
 }

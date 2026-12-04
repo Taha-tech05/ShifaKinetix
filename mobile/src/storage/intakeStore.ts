@@ -5,6 +5,7 @@ import { gateRegion, LEGACY_REGION, regionName } from '../gate/region';
 import { releaseHold } from '../description/holds';
 import { REGIONS, type RegionKey } from '../regions/registry';
 import { SavedContext, uploadContext, UploadContext } from './syncContext';
+import type { PainTrace } from '../trace/state';
 
 type Bind = string | number | null;
 export interface SqlConnection {
@@ -190,10 +191,13 @@ export class IntakeStore {
   }
 
   private async writeContext(tx: SqlConnection, id: string, context: SavedContext, version: string, gate?: GateOutput) {
-    const snapshot = JSON.stringify(uploadContext(context, gate));
+    const previousLocal = await tx.getFirstAsync<{ payload: string }>('SELECT payload FROM intake_context WHERE intake_id = ?', id);
+    const previousTrace = previousLocal ? (JSON.parse(previousLocal.payload) as { painTrace?: PainTrace }).painTrace : undefined;
+    const preserved = context.painTrace === undefined && previousTrace ? { ...context, painTrace: previousTrace } : context;
+    const snapshot = JSON.stringify(uploadContext(preserved, gate));
     const sync = await tx.getFirstAsync<{ last_context: string | null }>(
       'SELECT last_context FROM intake_sync_state WHERE intake_id = ?', id);
-    await tx.runAsync('INSERT OR REPLACE INTO intake_context VALUES (?, ?)', id, JSON.stringify(context));
+    await tx.runAsync('INSERT OR REPLACE INTO intake_context VALUES (?, ?)', id, JSON.stringify(preserved));
     if (sync && sync.last_context !== snapshot) {
       // new evidence: the assessment is being worked on again. A change of the gate summary alone is not new evidence.
       if (evidenceOf(sync.last_context) !== evidenceOf(snapshot)) await this.reopen(tx, id);
@@ -202,6 +206,18 @@ export class IntakeStore {
           context: { ...JSON.parse(snapshot), recordedAt: new Date().toISOString() } }));
       await tx.runAsync('UPDATE intake_sync_state SET last_context = ? WHERE intake_id = ?', snapshot, id);
     }
+  }
+
+  /** Persist and queue the patient-confirmed trace as doctor-only context. It never enters the gate input. */
+  async savePainTrace(intakeId: string, painTrace: PainTrace) {
+    await this.db.withExclusiveTransactionAsync(async (tx) => {
+      const version = await this.checkIntake(tx, intakeId);
+      const row = await tx.getFirstAsync<{ payload: string }>('SELECT payload FROM intake_context WHERE intake_id = ?', intakeId);
+      if (!row) throw new Error('The assessment context is missing. The trace was not saved.');
+      const context = JSON.parse(row.payload) as SavedContext;
+      await this.reopen(tx, intakeId);
+      await this.writeContext(tx, intakeId, { ...context, painTrace }, version);
+    });
   }
 
   private async enqueue(tx: SqlConnection, id: string, payload: string) {

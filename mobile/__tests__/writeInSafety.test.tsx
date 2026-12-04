@@ -1,4 +1,4 @@
-// The red-flag question's free-text handler (src/gate/SafetyQuestionnaire.tsx) with the dev flags ON. Draft, awaiting clinician review.
+// The red-flag question's free-text handler (src/gate/SafetyQuestionnaire.tsx) in the demo configuration. Draft, awaiting clinician review.
 jest.mock('../src/chat/config', () => ({ ...jest.requireActual('../src/chat/config'), FREE_TEXT_COMPOSER: true, FREE_TEXT_ON_RED_FLAG: true }));
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'fictional-intake' }));
 jest.mock('../src/gate/safetySession', () => ({ ...jest.requireActual('../src/gate/safetySession'), openSafetySession: jest.fn() }));
@@ -68,7 +68,7 @@ beforeEach(async () => {
 });
 afterEach(() => { act(() => tree.unmount()); session.dispose(); forceChatUiForTests(null); connect(false); });
 
-it('a red-flag question takes typed text only with the dev flag, shows no Skip, and keeps Not sure', () => {
+it('a red-flag question allows typed text only with safety checks, shows no Skip, and keeps Not sure', () => {
   expect(chat().question.type).toBe('red_flag');
   expect(chat().question.allow_free_text).toBe(true);
   expect(chat().question.allow_skip).toBe(false);

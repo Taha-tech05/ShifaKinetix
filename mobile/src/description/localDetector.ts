@@ -4,7 +4,8 @@
 //
 //  * A hit never answers anything: it only says which FIXED question must be asked.
 //  * It only matches words; nothing is interpreted, and a negated phrase still hits (a missed danger is the worst error).
-//  * It is not complete: it is word for word. "No hit" never means "no danger", and no screen says it does.
+//  * SA-11 option A adds a loose English-only rule-based match; it may add false alarms and has not had independent quality evaluation.
+//  * It remains incomplete. "No hit" never means "no danger", and no screen says it does.
 //  * A region is checked only when the shared list holds phrases of its own. Elsewhere typed words cannot be checked.
 import phrasesFile from '../../../shared/red_flag_phrases.json';
 import { bankFor } from '../gate/evaluate';
@@ -15,10 +16,17 @@ export interface PhraseHit { questionId: string; value: unknown; entryId: string
 interface Entry { id: string; questionId: string; value: unknown; lang: string; region?: string; phrases: string[] }
 
 const ENTRIES = (phrasesFile as unknown as { entries: Entry[] }).entries;
+/** Keep in step with server/app/phrase_detector.py:READY_LANGUAGES. The mobile phrase file may contain drafts for other languages,
+ * but typed safety and doctor messaging stay off until the server enables and reviews that language. */
+export const READY_TYPED_LANGUAGES = ['en'] as const;
 /** In the shared file an entry that names no region belongs to the first one. */
 const homeOf = (e: Entry) => e.region ?? LEGACY_FLOW_REGION;
 /** Questions that mean the same in every bank, so their phrases also serve other regions that ask them as a hard stop. */
 const UNIVERSAL = new Set(['chest', 'breathing']);
+// SA-11 option A: additive, English-only matching backstop. It only opens a
+// fixed question and never answers or clears it. Keep aligned with Python.
+const LOOSE_STOP = new Set('i my me the a an is are was were am be been has have had to of in on at it its this that these those and or for with very really just even all so do does did your you after since when while because but if then than as by from into up out'.split(' '));
+const LOOSE_WINDOW = 6;
 
 const ARABIC_TO_URDU: Record<number, number> = { 0x064a: 0x06cc, 0x0649: 0x06cc, 0x0643: 0x06a9, 0x06c0: 0x06c1, 0x0629: 0x06c1 };
 /** Diacritics, tatweel, zero-width characters and direction marks, as code point ranges. */
@@ -43,6 +51,27 @@ export function normalize(text: string): string {
   return out.replace(notWordPattern(), ' ').trim();
 }
 
+function looseStem(word: string): string {
+  for (const suffix of ['ing', 'ed', 'es', 's']) {
+    if (word.endsWith(suffix) && word.length - suffix.length >= 3) return word.slice(0, -suffix.length);
+  }
+  return word;
+}
+
+function looseTokens(text: string): string[] {
+  return normalize(text).split(' ').filter((word) => !!word && !LOOSE_STOP.has(word)).map(looseStem);
+}
+
+const loosePhraseCache = new Map<string, Set<string>>();
+function looseMatch(textWords: string[], phrase: string): boolean {
+  let needed = loosePhraseCache.get(phrase);
+  if (!needed) { needed = new Set(looseTokens(phrase)); loosePhraseCache.set(phrase, needed); }
+  if (needed.size < 2) return false; // single-word phrases stay exact-only
+  const positions = textWords.flatMap((word, index) => needed.has(word) ? [index] : []);
+  if (new Set(positions.map((index) => textWords[index])).size < needed.size) return false;
+  return positions.some((start) => needed.size === new Set(textWords.slice(start, start + LOOSE_WINDOW).filter((word) => needed.has(word))).size);
+}
+
 function serves(entry: Entry, region: string): boolean {
   if (homeOf(entry) === region) return true;
   if (!UNIVERSAL.has(entry.questionId)) return false;
@@ -54,6 +83,14 @@ function serves(entry: Entry, region: string): boolean {
 
 /** The compiled phrases, or null when the list is not usable: then nothing counts as checked and typing is off. */
 let compiled: { entry: Entry; words: string }[] | null | undefined;
+const regionalEntries = new Map<string, Entry[]>();
+function entriesFor(region: string): Entry[] {
+  const cached = regionalEntries.get(region);
+  if (cached) return cached;
+  const out = ENTRIES.filter((entry) => serves(entry, region));
+  regionalEntries.set(region, out);
+  return out;
+}
 function patterns(): { entry: Entry; words: string }[] | null {
   if (compiled !== undefined) return compiled;
   try {
@@ -85,7 +122,8 @@ export function canCheckTyped(region: string | null | undefined): boolean {
 
 /** Can typed words in this language be checked for this region? The box is off unless both a region and its language are listed. */
 export function canCheckLang(region: string | null | undefined, lang: string | null | undefined): boolean {
-  return !!region && !!lang && !!patterns() && ENTRIES.some((e) => e.lang === lang && serves(e, region));
+  return !!region && !!lang && (READY_TYPED_LANGUAGES as readonly string[]).includes(lang)
+    && !!patterns() && ENTRIES.some((e) => e.lang === lang && serves(e, region));
 }
 
 /** The danger answers the text states, one for each question (the first phrase that matched). Null: it could NOT be checked. */
@@ -95,8 +133,17 @@ export function detect(text: string, region: string | null | undefined): PhraseH
   // reads at most 2000 characters, and its routes refuse longer words; the description box on the phone has no limit.)
   const spaced = ` ${normalize(text)} `;
   const hits = new Map<string, PhraseHit>();
+  const looseWords = looseTokens(text);
   for (const { entry, words } of patterns()!) {
     if (!hits.has(entry.questionId) && serves(entry, region!) && spaced.includes(words)) {
+      hits.set(entry.questionId, { questionId: entry.questionId, value: entry.value, entryId: entry.id, lang: entry.lang });
+    }
+  }
+  // Additive English-only loose backstop: same entry + region constraints as
+  // exact matching. This can open questions only; it cannot supply answers.
+  for (const entry of entriesFor(region!)) {
+    if (entry.lang !== 'en' || hits.has(entry.questionId)) continue;
+    if (entry.phrases.some((phrase) => looseMatch(looseWords, phrase))) {
       hits.set(entry.questionId, { questionId: entry.questionId, value: entry.value, entryId: entry.id, lang: entry.lang });
     }
   }

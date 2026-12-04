@@ -1,40 +1,10 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "calf-4",
+  "contentVersion": "calf-4-universal",
   "region": "calf",
   "label": "draft, awaiting clinician review",
   "note": "Calf and leg safety questions (gate contract v2). There is no NHS leg-pain page (404). The sources are the NHS DVT page (symptoms, urgent advice and the 999 sign of leg symptoms with chest pain or breathlessness) and the Leicestershire Partnership NHS Trust leg pain (thigh and calf) leaflet (CHS MSK 19, 2026) for the A&E list and the urgent GP or 111 signs. Nothing is asked about a calf tear or an Achilles rupture because no recorded source lists their signs.",
   "questions": [
-    {
-      "questionId": "chest",
-      "type": "yesno",
-      "tier": "hardStop",
-      "wording": "Do you have chest pain, pressure or tightness now?",
-      "required": true,
-      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
-      "label": "draft, awaiting clinician review",
-      "sourceSection": "Immediate action required: Call 999 or go to A&E",
-      "adaptation": "NHS DVT page 999 sign: leg symptoms with 'chest pain' (a possible clot in the lung). Draft, requires clinician review.",
-      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
-      "dangerAnswers": [
-        true
-      ]
-    },
-    {
-      "questionId": "breathing",
-      "type": "yesno",
-      "tier": "hardStop",
-      "wording": "Are you short of breath or struggling to breathe now?",
-      "required": true,
-      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
-      "label": "draft, awaiting clinician review",
-      "sourceSection": "Immediate action required: Call 999 or go to A&E",
-      "adaptation": "NHS DVT page 999 sign: leg symptoms with 'feel short of breath'. Draft, requires clinician review.",
-      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
-      "dangerAnswers": [
-        true
-      ]
-    },
     {
       "questionId": "onset",
       "type": "choice",
@@ -284,5 +254,26 @@
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
     }
-  ]
+  ],
+  "includes": [
+    "universal"
+  ],
+  "universalText": {
+    "chest": {
+      "wording": "Do you have chest pain, pressure or tightness now?",
+      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS DVT page 999 sign: leg symptoms with 'chest pain' (a possible clot in the lung). Draft, requires clinician review.",
+      "label": "draft, awaiting clinician review"
+    },
+    "breathing": {
+      "wording": "Are you short of breath or struggling to breathe now?",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "sourceSection": "Immediate action required: Call 999 or go to A&E",
+      "adaptation": "NHS DVT page 999 sign: leg symptoms with 'feel short of breath'. Draft, requires clinician review.",
+      "label": "draft, awaiting clinician review"
+    }
+  }
 }

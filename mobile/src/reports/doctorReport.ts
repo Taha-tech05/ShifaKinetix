@@ -1,6 +1,7 @@
 import type { LateHit, TypedDescription } from '../description/contract';
 import { GateOutput } from '../gate/evaluate';
 import { validDoctorReport } from './validation';
+import type { PainTrace } from '../trace/state';
 
 /** One ranked condition. The first three fields are the original contract; the rest are the server's optional extras. */
 export interface DifferentialItem {
@@ -52,11 +53,13 @@ export interface DoctorReport {
   narrowing?: NarrowingOutput | null;
   /** Doctor-only. Absent on an older server; null when the patient's selection was not recorded. */
   selection?: SavedSelection | null;
+  /** Patient-confirmed trace. Doctor-only and never used to change the gate or care level. */
+  painTrace?: PainTrace | null;
   muscleNote?: string | null;
   movementsNotUsed?: string[];
   writeUpBy?: string;
   evidence?: EvidenceBlock | null;
-  /** Proposed for formats version 4: no server sends these yet (docs/pending.md SD-8). Accepted before it does. */
+  /** Present after patient consent and upload; the server restricts it to doctors authorized for this assessment. */
   description?: TypedDescription | null;
   lateHits?: LateHit[];
 }

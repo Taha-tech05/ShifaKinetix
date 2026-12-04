@@ -9,7 +9,7 @@ patient-facing text must pass the same text filter as every patient-visible stri
 """
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from sqlalchemy import Connection, func, insert, select, update
@@ -129,6 +129,10 @@ def patient_name(c: Connection, patient_id: str) -> str | None:
 
 def count_threads(c: Connection, status: str | None = None, doctor_id: str | None = None) -> int:
     query = select(func.count()).select_from(db.threads)
+    expiry_cutoff = datetime.now(UTC) - timedelta(days=30)
+    expired_ids = select(db.intake_progress.c.intake_id).where(
+        db.intake_progress.c.completed_at.is_(None), db.intake_progress.c.started_at <= expiry_cutoff)
+    query = query.where(db.threads.c.intake_id.not_in(expired_ids))
     if doctor_id is not None:
         query = query.where(visible_to(doctor_id, db.threads.c.intake_id))
     if status:
@@ -140,6 +144,10 @@ def list_threads(c: Connection, status: str | None = None, limit: int | None = N
                  doctor_id: str | None = None) -> list[dict[str, Any]]:
     """Newest first. `limit` and `offset` page through them (no limit: all, as before). Ties break on the intake id, so pages are stable."""
     query = select(db.threads).order_by(db.threads.c.created_at.desc(), db.threads.c.intake_id)
+    expiry_cutoff = datetime.now(UTC) - timedelta(days=30)
+    expired_ids = select(db.intake_progress.c.intake_id).where(
+        db.intake_progress.c.completed_at.is_(None), db.intake_progress.c.started_at <= expiry_cutoff)
+    query = query.where(db.threads.c.intake_id.not_in(expired_ids))
     if doctor_id is not None:
         query = query.where(visible_to(doctor_id, db.threads.c.intake_id))
     if status:

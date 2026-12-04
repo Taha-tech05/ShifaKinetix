@@ -1,39 +1,9 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "shoulder-3",
+  "contentVersion": "shoulder-3-universal",
   "label": "draft, awaiting clinician review",
   "note": "Linked safety questions (contract v2). tier: hardStop = a 'Not sure' needs clarification; gateway = one opening question per topic, a 'Yes' or 'Not sure' opens its detail questions; weighted = adds points, 'Not sure' counts half; context = never asked by the safety check. askWhen: the question is asked when ANY clause matches (orUnknown also matches 'Not sure'). deniedValue: what this question counts as when the answers that would open it were given and did not open it (for example a gateway No, or a gradual onset for 'changed shape'). prefillFrom: an earlier app answer that already answers this question. Bank order is the asking order; a linked question waits until a question that opens it has been answered.",
   "questions": [
-    {
-      "questionId": "chest",
-      "type": "yesno",
-      "tier": "hardStop",
-      "wording": "Do you have chest pressure or tightness now?",
-      "required": true,
-      "source": "https://www.nhs.uk/conditions/heart-attack/",
-      "label": "draft, awaiting clinician review",
-      "sourceSection": "Symptoms",
-      "adaptation": "Draft screening adaptation; referral policy requires clinician review.",
-      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
-      "dangerAnswers": [
-        true
-      ]
-    },
-    {
-      "questionId": "breathing",
-      "type": "yesno",
-      "tier": "hardStop",
-      "wording": "Are you struggling to breathe now?",
-      "required": true,
-      "source": "https://www.nhs.uk/conditions/heart-attack/",
-      "label": "draft, awaiting clinician review",
-      "sourceSection": "Symptoms",
-      "adaptation": "Draft screening adaptation; referral policy requires clinician review.",
-      "clarification": "This means it is hard to catch your breath right now, even when resting. If you cannot tell, choose Not sure again.",
-      "dangerAnswers": [
-        true
-      ]
-    },
     {
       "questionId": "onset",
       "type": "choice",
@@ -476,5 +446,26 @@
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
     }
-  ]
+  ],
+  "includes": [
+    "universal"
+  ],
+  "universalText": {
+    "chest": {
+      "wording": "Do you have chest pressure or tightness now?",
+      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "sourceSection": "Symptoms",
+      "adaptation": "Draft screening adaptation; referral policy requires clinician review.",
+      "label": "draft, awaiting clinician review"
+    },
+    "breathing": {
+      "wording": "Are you struggling to breathe now?",
+      "clarification": "This means it is hard to catch your breath right now, even when resting. If you cannot tell, choose Not sure again.",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "sourceSection": "Symptoms",
+      "adaptation": "Draft screening adaptation; referral policy requires clinician review.",
+      "label": "draft, awaiting clinician review"
+    }
+  }
 }

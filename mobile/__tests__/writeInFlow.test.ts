@@ -147,6 +147,13 @@ describe('red-flag questions', () => {
     expect(calls).toEqual([]);
   });
 
+  it('an unsupported app language sends no safety text and does not take the legacy answer path', async () => {
+    await send(host(redQ), deps({ lang: 'ur' }));
+    expect(log).toEqual([]);
+    expect(calls).toEqual([]);
+    expect(useWriteIn.getState().entries).toEqual([]);
+  });
+
   it('with the dev flag a match is still a proposal: never auto-answered, answered only by the tap', async () => {
     reply = (url) => json(url.endsWith('/confirm') ? { ...CONFIRM_RESPONSE, option_id: 'yes' } : { ...MATCH_RESPONSE, option_id: 'yes' });
     await send(host(redQ));

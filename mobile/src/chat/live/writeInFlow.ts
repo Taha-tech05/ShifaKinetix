@@ -12,11 +12,13 @@ import type { ApiClient } from '../../storage/apiClient';
 import type { ChatQuestion, MatchResult } from '../types';
 import { composerAllowed } from './helpers';
 import { screenTyped } from '../../description/screenTyped';
+import { canCheckLang } from '../../description/localDetector';
+import { regionKeyOf } from '../../regions/registry';
 import { openAssessmentId } from '../../care/phoneAssessment';
 import { confirmWriteIn, proposeWriteIn, rejectWriteIn } from './writeInMatch';
 
 /**
- * The live write-in: what happens to words the patient types under a question (dev flags only: see composerAllowed).
+ * The live write-in: what happens to words the patient types under a question (subject to composer, region and language readiness).
  *
  *   propose -> "Did you mean ...?" (ConfirmMatchBubble) -> the patient taps -> confirm -> ONLY THEN the chip answer is recorded.
  *
@@ -177,11 +179,15 @@ function notRun(id: number, notice: TKey): void {
  * behaviour from before, and no network call. Otherwise it starts the write-in flow.
  */
 export function submitWriteIn(host: WriteInHost, text: string, legacy: () => void, deps?: WriteInDeps): Promise<void> {
+  const lang = deps?.lang ?? ((useSettings.getState().language ?? 'en') as ChatLang);
+  if (!canCheckLang(regionKeyOf(host.regionId), lang)) return Promise.resolve();
   if (!composerAllowed(host.question, host.regionId, deps?.flags)) { legacy(); return Promise.resolve(); }
   return startWriteIn(host, text, deps);
 }
 
 export async function startWriteIn(host: WriteInHost, text: string, deps?: WriteInDeps): Promise<void> {
+  const lang = deps?.lang ?? ((useSettings.getState().language ?? 'en') as ChatLang);
+  if (!canCheckLang(regionKeyOf(host.regionId), lang)) return;
   const id = useWriteIn.getState().add({ questionId: host.question.id, text, question: host.question, status: 'working', match: null, notice: null });
   // the phone's own check comes first, before anything is sent, and works with no server
   const local = screenTyped(await openAssessmentId(), host.regionId, text);
