@@ -1,40 +1,10 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "neck-4",
+  "contentVersion": "neck-4-universal",
   "region": "neck",
   "label": "draft, awaiting clinician review",
   "note": "Neck safety questions (gate contract v2). Built from the Canadian C-Spine Rule (Stiell et al. 2001, https://pubmed.ncbi.nlm.nih.gov/11597285/) for neck injuries, the NHS meningitis page (999 list, last reviewed 12 June 2026) and the NHS neck-pain page (see-a-GP list only, last reviewed 27 April 2023, past its stated review date). The low-risk factors of the rule are not used; the rotation step is asked after any injury, which is more cautious. The pain score carries no points because no neck source gives one.",
   "questions": [
-    {
-      "questionId": "chest",
-      "type": "yesno",
-      "tier": "hardStop",
-      "wording": "Do you have chest pain, pressure or tightness now?",
-      "required": true,
-      "source": "https://www.nhs.uk/conditions/heart-attack/",
-      "label": "draft, awaiting clinician review",
-      "sourceSection": "Symptoms",
-      "adaptation": "Universal question; heart attack pain can spread to the neck and jaw. Draft, requires clinician review.",
-      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
-      "dangerAnswers": [
-        true
-      ]
-    },
-    {
-      "questionId": "breathing",
-      "type": "yesno",
-      "tier": "hardStop",
-      "wording": "Are you struggling to breathe or suddenly short of breath now?",
-      "required": true,
-      "source": "https://www.nhs.uk/conditions/heart-attack/",
-      "label": "draft, awaiting clinician review",
-      "sourceSection": "Symptoms",
-      "adaptation": "Universal question. Draft, requires clinician review.",
-      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
-      "dangerAnswers": [
-        true
-      ]
-    },
     {
       "questionId": "onset",
       "type": "choice",
@@ -468,5 +438,26 @@
       "clarification": "If you cannot tell, choose Not sure.",
       "dangerAnswers": []
     }
-  ]
+  ],
+  "includes": [
+    "universal"
+  ],
+  "universalText": {
+    "chest": {
+      "wording": "Do you have chest pain, pressure or tightness now?",
+      "clarification": "Chest pressure or tightness means a squeezing or heavy feeling in the chest. If you cannot tell, choose Not sure again.",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question; heart attack pain can spread to the neck and jaw. Draft, requires clinician review.",
+      "label": "draft, awaiting clinician review"
+    },
+    "breathing": {
+      "wording": "Are you struggling to breathe or suddenly short of breath now?",
+      "clarification": "Answer Yes if breathing feels hard or you are out of breath at rest. If you cannot tell, choose Not sure again.",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "sourceSection": "Symptoms",
+      "adaptation": "Universal question. Draft, requires clinician review.",
+      "label": "draft, awaiting clinician review"
+    }
+  }
 }

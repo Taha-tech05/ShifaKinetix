@@ -175,6 +175,17 @@ intake_progress = Table(
     Column("completed_at", DateTime(timezone=True), nullable=True),
 )
 
+# Patient authored description, separately erasable by its owner. Never append-only and never included in event history.
+typed_descriptions = Table(
+    "typed_descriptions", metadata,
+    Column("intake_id", String(200), ForeignKey("intakes.id"), primary_key=True),
+    Column("raw_text", Text, nullable=False),
+    Column("language", String(10), nullable=False),
+    Column("consent_version", String(100), nullable=False),
+    Column("agreed_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
 # Each time a case got a danger sign, with the rules that had fired: how a NEW one is told from a recheck of old data.
 case_flags = Table(
     "case_flags", metadata,

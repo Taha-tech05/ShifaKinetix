@@ -13,12 +13,12 @@ covers everything uploaded before this and by a phone that uploads at the end. "
 
 Finalizing says "this is everything": the phone sends its current answers and the key of its last context snapshot, and the
 server accepts only if it holds exactly the same. Completion is beside the gate output; the gate output format is unchanged.
-Nothing expires an unfinished assessment yet (docs/doctor-session.md, D11).
+An unfinished assessment expires 30 days after it starts (D11). Expiry never changes the gate verdict or marks a record complete.
 """
 
 import json
 from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from fastapi import Body, Depends, FastAPI
@@ -28,7 +28,19 @@ from sqlalchemy.exc import IntegrityError
 from app import db, store, threads
 from app.gate import bank_for
 
-IN_PROGRESS, COMPLETE, NOT_RECORDED = "in_progress", "complete", "not_recorded"
+IN_PROGRESS, COMPLETE, NOT_RECORDED, EXPIRED = "in_progress", "complete", "not_recorded", "expired"
+RETENTION = timedelta(days=30)
+
+
+def expired(row, at: datetime | None = None) -> bool:
+    """Unfinished early uploads expire 30 days after they were started; completed and legacy records do not."""
+    if row is None or row["completed_at"] is not None:
+        return False
+    started = row["started_at"]
+    if started.tzinfo is None:
+        started = started.replace(tzinfo=UTC)
+    at = at or datetime.now(UTC)
+    return at >= started + RETENTION
 
 
 def view(c: Connection, intake_id: str) -> dict[str, Any]:
@@ -36,9 +48,14 @@ def view(c: Connection, intake_id: str) -> dict[str, Any]:
     if row is None:
         state = NOT_RECORDED
     else:
-        state = COMPLETE if row["completed_at"] else IN_PROGRESS
+        state = COMPLETE if row["completed_at"] else EXPIRED if expired(row) else IN_PROGRESS
     return {"intakeId": intake_id, "completion": state, "startedAt": threads.iso(row["started_at"]) if row else None,
             "completedAt": threads.iso(row["completed_at"]) if row else None}
+
+
+def refuse_if_expired(c: Connection, intake_id: str, error) -> None:
+    if expired(store.progress_row(c, intake_id)):
+        raise error(410, "INTAKE_EXPIRED", "This unfinished assessment expired after 30 days. Start a new assessment to continue.")
 
 
 def _same(value: Any) -> str:
@@ -113,6 +130,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, current_user:
             row = store.progress_row(c, intake_id)
             if row is None:
                 raise error(409, "NOT_STARTED", "This assessment was not started for early upload.")
+            refuse_if_expired(c, intake_id, error)
             held = {a["questionId"]: (_same(a.get("value")), a.get("state")) for a in store.current_answers(c, intake_id)}
             if listed != held or key != _latest_context_key(c, intake_id):
                 raise error(409, "UPLOAD_INCOMPLETE",
@@ -130,5 +148,5 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, current_user:
     @app.get("/intakes/{intake_id}/completion")
     def completion(intake_id: str, user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
         with engine.connect() as c:
-            readable_intake(c, intake_id, user)
+            readable_intake(c, intake_id, user, allow_expired=True)
             return view(c, intake_id)

@@ -11,32 +11,6 @@
   },
   "rules": [
     {
-      "ruleId": "E_chest",
-      "description": "Chest pressure or tightness: call emergency help now.",
-      "all": [
-        {
-          "questionId": "chest",
-          "equals": true
-        }
-      ],
-      "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/heart-attack/",
-      "label": "draft, awaiting clinician review"
-    },
-    {
-      "ruleId": "E_breathing",
-      "description": "Struggling to breathe or suddenly short of breath: call emergency help now.",
-      "all": [
-        {
-          "questionId": "breathing",
-          "equals": true
-        }
-      ],
-      "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
-      "label": "draft, awaiting clinician review"
-    },
-    {
       "ruleId": "E_numb_injury",
       "description": "Numbness or tingling in the leg or foot after an injury: go to A&E now.",
       "all": [

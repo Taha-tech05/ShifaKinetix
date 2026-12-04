@@ -422,3 +422,12 @@ def test_every_doctor_action_is_recorded(api, escalated, doctor):
     api.post(f"/doctor/threads/{INTAKE}/approve", headers=doctor, json={"version": 2})
     actions = [a["action"] for a in api.get(f"/intakes/{INTAKE}/audit", headers=doctor).json()["doctorActions"]]
     assert {"viewed_thread", "edited_draft", "approved_reply"} <= set(actions)
+
+
+@pytest.mark.parametrize("lang", ["ur", "roman"])
+def test_unready_language_free_text_is_refused_before_storage(api, safe, lang):
+    text = "private unreviewed language message"
+    reply = api.post(f"/intakes/{INTAKE}/chat", json={"text": text, "lang": lang}, headers=safe)
+    assert reply.status_code == 409 and reply.json()["detail"]["code"] == "LANGUAGE_NOT_ENABLED"
+    with api.app.state.engine.connect() as c:
+        assert c.execute(sql("SELECT COUNT(*) FROM chat_messages WHERE intake_id = :i"), {"i": INTAKE}).scalar() == 0

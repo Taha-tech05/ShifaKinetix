@@ -6,7 +6,7 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { ConversationView } from '../chat/thread/ConversationView';
 import { ThreadComposer } from '../chat/thread/ThreadComposer';
-import { canCheckTyped } from '../description/localDetector';
+import { canCheckLang, canCheckTyped } from '../description/localDetector';
 import { screenTyped } from '../description/screenTyped';
 import { isRegionEnabled, regionKeyOf } from '../regions/registry';
 import { useSettings, useT } from '../store/settings';
@@ -46,7 +46,9 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
   const counter = useRef(0);
   const regionOk = isRegionEnabled(regionId);
   // typing is offered only where typed words can be checked for danger signs, and that is said BEFORE anything is typed
-  const checkable = canCheckTyped(regionKeyOf(regionId));
+  const regionCheckable = canCheckTyped(regionKeyOf(regionId));
+  const languageCheckable = canCheckLang(regionKeyOf(regionId), language ?? 'en');
+  const checkable = regionCheckable && languageCheckable;
   const ready = !!api && !!intakeId && regionOk && checkable;
 
   const fail = useCallback((e: unknown) => setError(careError(e)), []);
@@ -75,7 +77,8 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
 
   if (!api) return <Note text={t('care.notConnected')} />;
   if (!regionOk) return <Note text={t('care.notAvailable')} />;
-  if (!checkable) return <Note text={t('care.typedOffArea')} />;
+  if (!regionCheckable) return <Note text={t('care.typedOffArea')} />;
+  if (!languageCheckable) return <Note text={t('care.typedOffLanguage')} />;
   if (!intakeId) return <Note text={t('care.threadNoIntake')} />;
 
   if (escalated) {
@@ -90,7 +93,7 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
 
   const send = async () => {
     const value = text.trim();
-    if (!value || busy) return;
+    if (!value || busy || !canCheckLang(regionKeyOf(regionId), language ?? 'en')) return;
     setBusy(true); setError(null); setText('');
     const mine: Row = { key: `p${++counter.current}`, role: 'patient', text: value };
     setRows((r) => [...r, mine]);

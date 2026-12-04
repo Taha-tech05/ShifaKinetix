@@ -1,4 +1,6 @@
 import type { ApiClient } from '../storage/apiClient';
+import { canCheckLang } from '../description/localDetector';
+import { LEGACY_FLOW_REGION, REGION_KEYS, regionKeyOf, type RegionKey } from '../regions/registry';
 import { CareError, careError } from './careError';
 import { hasForbiddenField, int, isObj, onlyKeys, str } from './strict';
 
@@ -72,6 +74,12 @@ export function parseChatPage(v: unknown): ChatPage {
  */
 export async function sendChat(api: ApiClient, intakeId: string, text: string, lang?: ChatLang, region?: string,
   opts: { to?: 'doctor'; clientMessageId?: string } = {}): Promise<ChatReply> {
+  const checkedRegion: RegionKey | null = region
+    ? ((REGION_KEYS as readonly string[]).includes(region) ? region as RegionKey : regionKeyOf(region))
+    : LEGACY_FLOW_REGION;
+  if (!canCheckLang(checkedRegion, lang ?? 'en')) {
+    throw new CareError('Typed messages are not available in this app language yet.', 'invalid');
+  }
   const body = { text, ...(lang ? { lang } : {}), ...(region ? { region } : {}), ...(opts.to ? { to: opts.to } : {}),
     ...(opts.clientMessageId ? { clientMessageId: opts.clientMessageId } : {}) };
   try { return parseChatReply(await api.call('POST', path(intakeId), body)); } catch (e) { throw careError(e); }

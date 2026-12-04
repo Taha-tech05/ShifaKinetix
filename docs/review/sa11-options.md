@@ -1,7 +1,8 @@
 # SA-11: checking what typed words mean, not only exact phrases (options and a first measurement)
 
-Draft, awaiting clinician review. Demo only, not for real patients. **A paper for a decision. Nothing in the app or the server
-changes.** **Taha chose option A on 2026-12-03**; nothing is built yet. Zaid's and Saud's agreement is not recorded.
+Draft, awaiting clinician review. Demo only, not for real patients. **Taha chose option A on 2026-12-03.** It is implemented on
+`feature/complete-region-wiring`; Zaid's and Saud's agreement is not recorded. The independent-evaluation runner is
+`scripts/evaluate_sa11.py`; no independent sentence set or evaluation result is recorded yet.
 
 ## The problem
 
@@ -58,14 +59,13 @@ bladder" still needs a listed phrase), so it is a step, not a solution.
 ## Decision by Taha (2026-12-03)
 
 **Option A is chosen as the direction.** Keep today's exact match and add the looser rule-based match beside it. It needs no rule
-change, keeps every word on the device, can be measured, and cannot clear anything. Options B and C are not chosen. Nothing is built
-yet; Zaid's and Saud's agreement is not recorded.
+change, keeps every word on the device, can be measured, and cannot clear anything. Options B and C are not chosen. The matcher is
+implemented on `feature/complete-region-wiring`; Zaid's and Saud's agreement is not recorded.
 
 ## What I suggest
 
-1. **Build A first**: it needs no rule change, keeps every word on the device, can be measured, and cannot
-   clear anything. Keep today's exact match as it is and add the looser match beside it.
-2. **Zaid or a doctor writes new sentences** for the measurement, and the phrase lists get the wordings in the miss lists of
+1. Keep today's exact match and the additive looser match together; either can only open a fixed question.
+2. **Someone who did not build the detector writes new sentences** for the measurement, and the phrase lists get the wordings in the miss lists of
    `docs/review/*-typing-check.md`. That adds more than any matcher.
 3. **Decide on B and C separately**, after A is measured. C needs Taha to change a hard rule and the privacy question answered first.
 
@@ -77,5 +77,6 @@ that a detector change needs. The prototype's window (6 words), stop words and s
 
 ## Not done
 
-Option A is chosen, but nothing is built into the app, no independent measurement exists, and there is no Urdu or Roman Urdu
-measurement beyond a few sentences. Options B and C are not measured.
+The option-A matcher is built, but no independent measurement exists. A person other than the detector implementer must author the
+case set and label expected question ids, including ordinary sentences. Urdu and Roman Urdu are not measured. Options B and C are
+not measured and remain unchosen.

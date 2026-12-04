@@ -4,12 +4,6 @@
   "region": "abdomen",
   "label": "draft, awaiting clinician review",
   "policySource": "docs/gate-contract.md",
-  "universalRuleText": {
-    "E_breathing": {
-      "description": "Struggling to breathe: call emergency help now.",
-      "source": "https://www.nhs.uk/symptoms/stomach-ache/"
-    }
-  },
   "note": "Same policy as gate_rules.json. NHS 999 signs are EMERGENCY; NHS urgent GP or 111 signs are URGENT hard stops; pain that is gradually getting worse or does not go away is worth 2; the see-a-GP signs are worth 1. All points need clinician sign-off.",
   "levels": {
     "SOON": 2,
@@ -308,5 +302,12 @@
       "label": "draft, awaiting clinician review",
       "provisional": "provisional, doctor to confirm"
     }
-  ]
+  ],
+  "universalRuleText": {
+    "E_breathing": {
+      "description": "Struggling to breathe: call emergency help now.",
+      "source": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "label": "draft, awaiting clinician review"
+    }
+  }
 }

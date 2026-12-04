@@ -11,32 +11,6 @@
   },
   "rules": [
     {
-      "ruleId": "E_chest",
-      "description": "Chest pain or pressure: call emergency help now.",
-      "all": [
-        {
-          "questionId": "chest",
-          "equals": true
-        }
-      ],
-      "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/heart-attack/",
-      "label": "draft, awaiting clinician review"
-    },
-    {
-      "ruleId": "E_breathing",
-      "description": "Struggling to breathe: call emergency help now.",
-      "all": [
-        {
-          "questionId": "breathing",
-          "equals": true
-        }
-      ],
-      "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/heart-attack/",
-      "label": "draft, awaiting clinician review"
-    },
-    {
       "ruleId": "H_snap",
       "description": "A snap, grinding or popping noise at the time of injury: see a doctor today.",
       "all": [
@@ -313,5 +287,17 @@
       "label": "draft, awaiting clinician review",
       "provisional": "provisional, doctor to confirm"
     }
-  ]
+  ],
+  "universalRuleText": {
+    "E_chest": {
+      "description": "Chest pain or pressure: call emergency help now.",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    },
+    "E_breathing": {
+      "description": "Struggling to breathe: call emergency help now.",
+      "source": "https://www.nhs.uk/conditions/heart-attack/",
+      "label": "draft, awaiting clinician review"
+    }
+  }
 }

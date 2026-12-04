@@ -1,6 +1,6 @@
 """shared/description_phrase_map.json (ZD-MAP) against the live phrase list and the question banks.
 
-The loader rules of docs/trace-and-description-plan.md section 8. Nothing reads the file yet. Draft, awaiting clinician review.
+The runtime loader rules are in docs/trace-and-description-plan.md section 8. Draft, awaiting clinician review.
 """
 
 import json

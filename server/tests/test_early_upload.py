@@ -3,12 +3,13 @@
 Draft, awaiting clinician review."""
 
 import uuid
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from test_api import api, doctor, login, patient  # noqa: F401 - fixtures are used by name
 from test_region_sync import danger_case, event, post, safe_answers, sync_all
 
-from app import chat
+from app import chat, db
 from app.gate import BANKS
 from app.report import referral_for
 
@@ -292,3 +293,22 @@ def test_a_confirmed_typed_answer_does_not_clear_an_unfinished_assessment(api, p
                     json={"confirmed": True, "final_option_id": "no"})
     assert done.status_code == 200, done.text
     assert done.json()["gate"]["verdict"] == "CLARIFY" and "SAFE" not in audit_verdicts(api, doctor, "typed")
+
+
+def test_unfinished_intake_expires_after_30_days_and_cannot_be_finalized(api, patient, doctor):
+    answers = danger_case("shoulder")["answers"]
+    begun(api, patient, "expired-red", answers)
+    # The escalated case is immediately visible on the shared doctor thread list while unassigned.
+    queue = api.get("/doctor/threads?status=escalated", headers=doctor).json()
+    assert any(row["intakeId"] == "expired-red" for row in queue["threads"])
+
+    with api.app.state.engine.begin() as c:
+        c.execute(db.intake_progress.update().where(db.intake_progress.c.intake_id == "expired-red")
+                  .values(started_at=datetime.now(UTC) - timedelta(days=31)))
+
+    assert completion(api, patient, "expired-red") == "expired"
+    queue = api.get("/doctor/threads?status=escalated", headers=doctor).json()
+    assert all(row["intakeId"] != "expired-red" for row in queue["threads"])
+    assert api.get("/doctor/threads/expired-red", headers=doctor).status_code == 410
+    reply = finalize(api, patient, "expired-red", answers)
+    assert reply.status_code == 410 and code(reply) == "INTAKE_EXPIRED"

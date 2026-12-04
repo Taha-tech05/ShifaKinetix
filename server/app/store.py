@@ -214,6 +214,10 @@ def list_intakes(c: Connection, patient_id: str | None, limit: int, offset: int,
     thread = select(db.threads.c.status).where(db.threads.c.intake_id == db.intakes.c.id).scalar_subquery()
     query = select(db.intakes.c.id, db.intakes.c.patient_id, db.intakes.c.region, db.intakes.c.created_at,
                    latest.label("verdict"), thread.label("thread_status"))
+    expiry_cutoff = datetime.now(UTC) - timedelta(days=30)
+    expired_ids = select(db.intake_progress.c.intake_id).where(
+        db.intake_progress.c.completed_at.is_(None), db.intake_progress.c.started_at <= expiry_cutoff)
+    query = query.where(db.intakes.c.id.not_in(expired_ids))
     if patient_id is not None:
         query = query.where(db.intakes.c.patient_id == patient_id)
     if doctor_id is not None:
@@ -227,6 +231,10 @@ def list_intakes(c: Connection, patient_id: str | None, limit: int, offset: int,
 
 def count_intakes(c: Connection, patient_id: str | None, doctor_id: str | None = None) -> int:
     query = select(func.count()).select_from(db.intakes)
+    expiry_cutoff = datetime.now(UTC) - timedelta(days=30)
+    expired_ids = select(db.intake_progress.c.intake_id).where(
+        db.intake_progress.c.completed_at.is_(None), db.intake_progress.c.started_at <= expiry_cutoff)
+    query = query.where(db.intakes.c.id.not_in(expired_ids))
     if patient_id is not None:
         query = query.where(db.intakes.c.patient_id == patient_id)
     if doctor_id is not None:
@@ -366,6 +374,81 @@ def saved_selection(context: dict[str, Any]) -> dict[str, Any] | None:
         out["hitStructure"] = {"name": hit["name"][:120], "meshName": hit["meshName"][:200],
                                "kind": hit["kind"] if hit.get("kind") in ("muscle", "bone") else None}
     return out
+
+
+def saved_pain_trace(context: dict[str, Any]) -> dict[str, Any] | None:
+    """Strictly validate the patient-confirmed trace before adding it to the doctor-only report."""
+    raw = context.get("painTrace")
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) != {"state", "inputMethod", "bodyModel", "modelVersion", "points", "stops", "origin", "end"}:
+        return None
+    state, method, model, version = (raw.get(k) for k in ("state", "inputMethod", "bodyModel", "modelVersion"))
+    points, stops = raw.get("points"), raw.get("stops")
+    if (state not in ("answered", "unknown") or method not in ("drag", "list", None)
+            or model not in ("male", "female") or version != ("body-lite-female" if model == "female" else "body-lite")
+            or not isinstance(points, list) or len(points) > 64 or not isinstance(stops, list) or len(stops) > 12):
+        return None
+    if state == "unknown":
+        return raw if method is None and not points and not stops and raw.get("origin") is None and raw.get("end") is None else None
+    if method not in ("drag", "list") or len(stops) < 2:
+        return None
+    if (method == "list" and points) or (method == "drag" and len(points) < 2):
+        return None
+    resolutions = {"zone", "sub_region", "ambiguous", "unmapped"}
+
+    def place(value: Any) -> bool:
+        return value is None or (isinstance(value, str) and 0 < len(value) <= 100)
+
+    def candidates(value: Any) -> bool:
+        return isinstance(value, list) and len(value) <= 13 and all(
+            isinstance(c, dict) and set(c) == {"regionId", "subRegionId"}
+            and isinstance(c["regionId"], str) and 0 < len(c["regionId"]) <= 100
+            and isinstance(c["subRegionId"], str) and 0 < len(c["subRegionId"]) <= 100 for c in value)
+
+    for i, stop in enumerate(stops):
+        if not isinstance(stop, dict) or not {"seq", "stroke", "regionId", "subRegionId", "zoneId", "resolution"} <= set(stop) \
+                or set(stop) - {"seq", "stroke", "regionId", "subRegionId", "zoneId", "resolution", "candidates", "chosenByPatient"}:
+            return None
+        if (type(stop["seq"]) is not int or stop["seq"] != i or type(stop["stroke"]) is not int or stop["stroke"] < 0
+                or not all(place(stop[k]) for k in ("regionId", "subRegionId", "zoneId"))
+                or stop["resolution"] not in resolutions):
+            return None
+        if "candidates" in stop and not candidates(stop["candidates"]):
+            return None
+        if "chosenByPatient" in stop and not isinstance(stop["chosenByPatient"], bool):
+            return None
+        if stop["resolution"] == "ambiguous" and not candidates(stop.get("candidates")):
+            return None
+        if stop["resolution"] == "ambiguous" and (stop["regionId"] is not None or stop["subRegionId"] is not None):
+            return None
+        if stop["resolution"] == "unmapped" and any(stop[k] is not None for k in ("regionId", "subRegionId", "zoneId")):
+            return None
+        if stop.get("chosenByPatient") is True and not any(
+                c["regionId"] == stop["regionId"] and c["subRegionId"] == stop["subRegionId"]
+                for c in stop.get("candidates", [])):
+            return None
+    if (type(raw.get("origin")) is not int or type(raw.get("end")) is not int
+            or raw["origin"] != stops[0]["seq"] or raw["end"] != stops[-1]["seq"]):
+        return None
+    if method == "drag":
+        point_keys = {"seq", "stroke", "x", "y", "z", "meshName", "layer", "regionId", "subRegionId", "zoneId", "resolution"}
+        for i, point in enumerate(points):
+            if not isinstance(point, dict) or not point_keys <= set(point) or set(point) - (point_keys | {"candidates"}):
+                return None
+            if (type(point["seq"]) is not int or point["seq"] != i or type(point["stroke"]) is not int or point["stroke"] < 0
+                    or any(not _num(point.get(k)) for k in ("x", "y", "z"))
+                    or not isinstance(point["meshName"], str) or not 0 < len(point["meshName"]) <= 200
+                    or point["layer"] not in ("muscle", "bone") or point["resolution"] not in resolutions
+                    or not all(place(point[k]) for k in ("regionId", "subRegionId", "zoneId"))
+                    or ("candidates" in point and not candidates(point["candidates"]))):
+                return None
+            if point["resolution"] == "unmapped" and any(point[k] is not None for k in ("regionId", "subRegionId", "zoneId")):
+                return None
+            if point["resolution"] == "ambiguous" and (point["regionId"] is not None or point["subRegionId"] is not None
+                                                          or not candidates(point.get("candidates"))):
+                return None
+    return raw
 
 
 def record_doctor_action(c: Connection, intake_id: str, doctor_id: str, action: str) -> None:

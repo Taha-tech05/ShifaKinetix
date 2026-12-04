@@ -273,3 +273,11 @@ def test_too_many_write_ins_are_refused(api, safe):
     for _ in range(30):
         match(api, safe)
     assert api.post("/answers/match", json=body(), headers=safe).status_code == 429
+
+
+@pytest.mark.parametrize("lang", ["ur", "roman"])
+def test_unready_language_match_is_refused_before_storage(api, safe, lang):
+    reply = api.post("/answers/match", json=body(lang=lang), headers=safe)
+    assert reply.status_code == 409 and reply.json()["detail"]["code"] == "LANGUAGE_NOT_ENABLED"
+    with api.app.state.engine.connect() as c:
+        assert c.execute(sql("SELECT COUNT(*) FROM answer_matches WHERE intake_id = :i"), {"i": INTAKE}).scalar() == 0

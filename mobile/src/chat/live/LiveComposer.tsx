@@ -17,11 +17,11 @@ import { AiOrb } from './AiOrb';
 interface Props {
   /** The answer the patient picked from the chips: it shows in the box and Send saves it. */
   draft: ChatDraft | null;
-  /** Typing is allowed (dev flag, and never on a red-flag question without its own flag). Otherwise the box only shows the picked answer. */
+  /** Typing is allowed by the demo setting and current region/language safety checks. Otherwise the box only shows the picked answer. */
   canType: boolean;
   /** Send the picked answer (saves it, exactly as the old screen did). */
   onSendDraft: () => void;
-  /** Send typed text (dev only: shown as a bubble and recorded as Not sure). */
+  /** Send typed text through the phrase check and matcher; an unconfirmed proposal never becomes an answer. */
   onSendText: (rawText: string) => void;
   /** The assistant is working on the last answer: the orb animates. */
   processing?: boolean;

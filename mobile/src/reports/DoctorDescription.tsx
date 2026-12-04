@@ -1,5 +1,4 @@
-// The patient's typed description in the doctor report (doctor only). Order from docs/trace-and-description-plan.md section 12.
-// No server sends it yet (docs/pending.md SD-8). Nothing here ever reassures: an empty hit list shows no line at all.
+// Patient-authorized description included in the doctor-only report. Nothing here reassures: an empty hit list shows no line at all.
 import { StyleSheet, Text, View } from 'react-native';
 import { useSafetyStyles } from '../components/SafetyUI';
 import { FIELD_KEYS } from '../description/contract';

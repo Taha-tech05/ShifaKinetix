@@ -6,8 +6,10 @@ import { REGIONS } from '../src/regions/registry';
 
 // which regions have a phrase list comes from the shared file; a test can stand in a list for another region
 const mockListed = new Set(['shoulder']);
-jest.mock('../src/description/localDetector', () => ({ canCheckTyped: (r: string | null) => !!r && mockListed.has(r), detect: () => [] }));
+jest.mock('../src/description/localDetector', () => ({ canCheckTyped: (r: string | null) => !!r && mockListed.has(r),
+  canCheckLang: (r: string | null, lang: string | null) => !!r && mockListed.has(r) && lang === 'en', detect: () => [] }));
 import { ApiClient } from '../src/storage/apiClient';
+import { useSettings } from '../src/store/settings';
 import { CHAT_ESCALATED, CHAT_PAGE, CHAT_REPLY, json } from './fixtures/careExamples';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -77,6 +79,17 @@ test('an area whose typed words cannot be checked says so before anything can be
     expect(dump()).not.toContain('Your message');
     expect(f).not.toHaveBeenCalled();
   } finally { REGIONS.knee.enabled = false; }
+});
+
+test('an unsupported app language disables AI chat free text before typing', async () => {
+  useSettings.getState().chooseLanguage('ur');
+  try {
+    const f = route(CHAT_REPLY);
+    await render(f);
+    expect(dump()).toContain('اس زبان میں لکھنا بند ہے');
+    expect(dump()).not.toContain('Your message');
+    expect(f).not.toHaveBeenCalled();
+  } finally { useSettings.getState().chooseLanguage('en'); }
 });
 
 test('server 409 REGION_NOT_ENABLED shows a plain note, hides the composer and does not retry', async () => {

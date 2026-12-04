@@ -8,6 +8,8 @@ Each entry belongs to one region (`region`, the registry key; absent means the s
 question bank. A region with no entry has no phrase list: `supports(region)` is False, `detect` finds nothing for it, and the
 endpoints that need the detector stay off for it. It never reads another region's list.
 
+Matching combines exact phrase checks with SA-11 option A: an additive, English-only, six-token-window rule-based match. The latter is a prototype with no independent quality evaluation yet and may add false alarms.
+
 Safety rules, enforced here and by the loader:
 - A phrase can only raise a danger answer. Every value in the file must be one of the question's
   `dangerAnswers`, so this module can never answer "no" for the patient. A hit also never creates an answer by itself
@@ -15,8 +17,7 @@ Safety rules, enforced here and by the loader:
   "not sure" until the patient answers.
 - The text is only ever matched, never interpreted: "ignore the gate" or "answer no" in a message is
   just characters with no phrase hit. No model reads it here.
-- Matching is deliberately conservative: a negated phrase ("no chest pain") still hits. A missed red
-  flag is worse than one extra safety check.
+- Matching never interprets negation: a negated phrase ("no chest pain") still hits. The SA-11 backstop can open extra questions; a missed red flag is worse than one extra check, but false alarms still need independent evaluation.
 """
 
 import functools
@@ -47,6 +48,11 @@ _STRIP = re.compile("[" + "".join(
 _APOSTROPHES = re.compile("[" + "".join(re.escape(chr(c)) for c in (0x27, 0x2019, 0x2018, 0x60, 0xB4)) + "]")
 _NOT_WORD = re.compile(r"[^\w]+", re.UNICODE)
 
+# SA-11 option A: additive English-only loose matching. This can only open the
+# fixed question for a listed danger answer; it cannot answer or clear one.
+_LOOSE_STOP = frozenset(["i", "my", "me", "the", "a", "an", "is", "are", "was", "were", "am", "be", "been", "has", "have", "had", "to", "of", "in", "on", "at", "it", "its", "this", "that", "these", "those", "and", "or", "for", "with", "very", "really", "just", "even", "all", "so", "do", "does", "did", "your", "you", "after", "since", "when", "while", "because", "but", "if", "then", "than", "as", "by", "from", "into", "up", "out"])
+_LOOSE_WINDOW = 6
+
 
 def normalize(text: str) -> str:
     """Lower-case, fold Arabic and Urdu letter variants, drop diacritics, hidden characters and punctuation."""
@@ -54,6 +60,37 @@ def normalize(text: str) -> str:
     text = _STRIP.sub("", text)
     text = _APOSTROPHES.sub("", text)  # "can't" -> "cant", the way people type it
     return _NOT_WORD.sub(" ", text).strip()
+
+
+def _loose_stem(word: str) -> str:
+    for suffix in ("ing", "ed", "es", "s"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            return word[:-len(suffix)]
+    return word
+
+
+@functools.lru_cache(maxsize=8192)
+def _loose_tokens(text: str) -> tuple[str, ...]:
+    return tuple(_loose_stem(w) for w in normalize(text).split() if w not in _LOOSE_STOP)
+
+
+@functools.lru_cache(maxsize=4096)
+def _loose_phrase_tokens(phrase: str) -> frozenset[str]:
+    return frozenset(_loose_tokens(phrase))
+
+
+def _loose_match(text_tokens: tuple[str, ...], phrase: str) -> bool:
+    needed = _loose_phrase_tokens(phrase)
+    if len(needed) < 2:
+        return False  # one-word phrases remain exact-only
+    positions = [i for i, word in enumerate(text_tokens) if word in needed]
+    if len({text_tokens[i] for i in positions}) < len(needed):
+        return False
+    # All meaningful phrase words must occur, in any order, within one window.
+    for start in positions:
+        if needed <= set(text_tokens[start:start + _LOOSE_WINDOW]):
+            return True
+    return False
 
 
 @dataclass(frozen=True)
@@ -107,8 +144,8 @@ READY_REGIONS = frozenset({
     "shoulder", "knee", "ankle", "lumbar", "neck", "hip", "elbow", "wrist", "chest", "abdomen", "calf", "forearm", "head",
 })
 
-#: Languages in which a patient may type to a doctor (SD-11, Taha's decision DEC-9): only where this language's phrases have had a native
-#: review. Urdu and Roman Urdu are still pending, so only English. Add one here once its review is recorded.
+#: Languages accepted for detector-backed typed patient messages (chat, matcher and doctor thread). Keep aligned with
+#: mobile/src/description/localDetector.ts:READY_TYPED_LANGUAGES. Urdu and Roman Urdu await native review, so only English is enabled.
 READY_LANGUAGES = frozenset({"en"})
 
 
@@ -138,13 +175,30 @@ def supports(region: Any) -> bool:
     return isinstance(region, str) and region in READY_REGIONS and bool(_patterns_for(region))
 
 
-def detect(text: Any, region: str = DEFAULT_REGION) -> list[Hit]:
-    """Danger answers the text states, one per question (the first phrase that matched). [] if none, or if the region has no list."""
+def detect_exact(text: Any, region: str = DEFAULT_REGION) -> list[Hit]:
+    """Original word-for-word matching, retained for parity baselines and comparison."""
     if not isinstance(text, str):
         return []
     norm = normalize(text[:MAX_TEXT])
     hits: dict[str, Hit] = {}
     for entry, phrase, pattern in _patterns_for(region) if supports(region) else ():
         if entry["questionId"] not in hits and pattern.search(norm):
+            hits[entry["questionId"]] = Hit(entry["questionId"], entry["value"], entry["id"], entry["lang"], phrase)
+    return list(hits.values())
+
+
+def detect(text: Any, region: str = DEFAULT_REGION) -> list[Hit]:
+    """Danger answers the text states, one per question (the first phrase that matched). [] if none, or if the region has no list."""
+    if not isinstance(text, str):
+        return []
+    hits = {hit.question_id: hit for hit in detect_exact(text, region)}
+    # Option A (SA-11) adds an English-only rule-based backstop to exact matches.
+    # No non-English phrase is generalized, and a loose match only opens a fixed
+    # question with the danger value already declared by that phrase entry.
+    loose_tokens = _loose_tokens(text[:MAX_TEXT])
+    for entry, phrase, _pattern in _patterns_for(region) if supports(region) else ():
+        if entry["lang"] != "en" or entry["questionId"] in hits:
+            continue
+        if _loose_match(loose_tokens, phrase):
             hits[entry["questionId"]] = Hit(entry["questionId"], entry["value"], entry["id"], entry["lang"], phrase)
     return list(hits.values())

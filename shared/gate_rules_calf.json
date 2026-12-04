@@ -11,32 +11,6 @@
   },
   "rules": [
     {
-      "ruleId": "E_chest",
-      "description": "Leg symptoms with chest pain (a possible clot in the lung): call emergency help now.",
-      "all": [
-        {
-          "questionId": "chest",
-          "equals": true
-        }
-      ],
-      "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
-      "label": "draft, awaiting clinician review"
-    },
-    {
-      "ruleId": "E_breathing",
-      "description": "Leg symptoms with shortness of breath (a possible clot in the lung): call emergency help now.",
-      "all": [
-        {
-          "questionId": "breathing",
-          "equals": true
-        }
-      ],
-      "level": "EMERGENCY",
-      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
-      "label": "draft, awaiting clinician review"
-    },
-    {
       "ruleId": "E_saddle_bladder",
       "description": "New bladder, bowel, saddle-area or sexual change with leg pain: call emergency help now.",
       "all": [
@@ -171,5 +145,17 @@
       "label": "draft, awaiting clinician review",
       "provisional": "provisional, doctor to confirm"
     }
-  ]
+  ],
+  "universalRuleText": {
+    "E_chest": {
+      "description": "Leg symptoms with chest pain (a possible clot in the lung): call emergency help now.",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review"
+    },
+    "E_breathing": {
+      "description": "Leg symptoms with shortness of breath (a possible clot in the lung): call emergency help now.",
+      "source": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "label": "draft, awaiting clinician review"
+    }
+  }
 }

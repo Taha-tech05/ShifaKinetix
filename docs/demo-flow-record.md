@@ -22,7 +22,7 @@ Use invented answers only. Start with `.\scripts\start-demo.ps1 -ApiUrl http://<
 | F1 | Open in Expo Go, choose a language, consent, sign in as patient | "Demo only" banner is shown | Pending |
 | F2 | Pick a spot, "multiple muscles", confirm | No pain trace is offered later (it is off in this build) | Pending |
 | F3 | Safety questions, all safe | No typing box on any safety question, no Skip, the 3D body is hidden | Pending |
-| F4 | Safe screen, Continue | The description step, with consent first. It says nothing is sent | Pending |
+| F4 | Safe screen, Continue | The description step shows consent before typing. If the patient agrees, a completed SAFE assessment can send up to 500 English characters to the demo server for authorized doctor access; the patient can delete the stored description from the server report screen. Phone check remains pending. | Pending |
 | F5 | Shoulder: agree, type invented ordinary words, keep | "Nothing was sent"; Continue goes to movements or questions | Pending |
 | F6 | Other area | Says typing is not available there, and why; no box | Pending |
 | F7 | Shoulder, new assessment: type a listed warning phrase, keep | Its fixed question opens. Back and an app restart do not get past it | Pending |

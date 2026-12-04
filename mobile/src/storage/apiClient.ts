@@ -76,8 +76,8 @@ export class ApiClient {
     } finally { clearTimeout(timer); }
   }
   /** Any authenticated call (GET, POST or PUT) with the same address, deadline, redirect and error rules as the rest. Callers validate what comes back. */
-  call(method: 'GET' | 'POST' | 'PUT', path: string, body?: unknown): Promise<unknown> { return this.json(path, body, method); }
-  private async json(path: string, body?: unknown, method?: 'GET' | 'POST' | 'PUT'): Promise<unknown> {
+  call(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, body?: unknown): Promise<unknown> { return this.json(path, body, method); }
+  private async json(path: string, body?: unknown, method?: 'GET' | 'POST' | 'PUT' | 'DELETE'): Promise<unknown> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), this.timeoutMs);
     try {
@@ -132,6 +132,24 @@ export class ApiClient {
     const value = await this.json(`/intakes/${encodeURIComponent(intakeId)}/doctor-report`);
     if (!validDoctorReport(value) || value.intakeId !== intakeId) throw new Error('Invalid doctor report response.');
     return value;
+  }
+  async saveDescription(intakeId: string, text: string, language: 'en', consentVersion: string, agreedAt: string): Promise<void> {
+    const value = await this.json(`/intakes/${encodeURIComponent(intakeId)}/description`,
+      { text, language, consentVersion, agreedAt }, 'POST') as Record<string, unknown> | null;
+    if (!value || value.status !== 'stored' || value.intakeId !== intakeId) throw new Error('The server did not confirm storing this description.');
+  }
+  async patientDescription(intakeId: string): Promise<{ stored: false } | { stored: true; text: string; language: 'en'; consentVersion: string; agreedAt: string }> {
+    const value = await this.json(`/intakes/${encodeURIComponent(intakeId)}/description`) as Record<string, unknown> | null;
+    if (value && value.stored === false && Object.keys(value).length === 1) return { stored: false };
+    if (!value || Object.keys(value).length !== 5 || value.stored !== true || typeof value.text !== 'string'
+      || value.language !== 'en' || typeof value.consentVersion !== 'string' || typeof value.agreedAt !== 'string') {
+      throw new Error('Invalid patient description response.');
+    }
+    return value as { stored: true; text: string; language: 'en'; consentVersion: string; agreedAt: string };
+  }
+  async deleteDescription(intakeId: string): Promise<void> {
+    const value = await this.json(`/intakes/${encodeURIComponent(intakeId)}/description`, undefined, 'DELETE') as Record<string, unknown> | null;
+    if (!value || value.status !== 'deleted' || value.intakeId !== intakeId) throw new Error('The server did not confirm deleting this description.');
   }
   /** The doctor-only history of one assessment. The server enforces the role; the check here only saves a pointless request. */
   async audit(intakeId: string): Promise<AuditTrail> {

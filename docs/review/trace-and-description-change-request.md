@@ -7,16 +7,25 @@
 Sources: `docs/pending.md` section 0.00 (decisions S1 to S9, R1 to R8), `docs/trace-and-description-plan.md` (older plan; where it
 differs from `pending.md` 0.00, `pending.md` is right: there are no dev-only flags).
 
-**Until a part is agreed and built, the phone uses an adapter that sends nothing and never says "sent", "checked", "matched" or
-"seen".**
+**Current-state note (2026-12-04):** the baseline is `develop` 5dcc116 plus local work on
+`feature/complete-region-wiring`. Phone-side detection, persistent holds and tap resolution were already present at the baseline.
+This branch adds consented typed-description upload, server screening, authorized doctor-report display and patient deletion;
+sections 3–5 below describe earlier proposals and their unresolved items, not the current API. It also adds SA-11 option A as a
+region-scoped English-only prototype with no independent quality evaluation yet. The shared universal questions are now included
+for all 13 regions. Confirmed trace context is now stored, server-validated and shown on the doctor-only report on this branch.
+Trace remains off by default until the documented phone and coverage conditions are met (ZD-S7). Interpretation flags and extra
+pinpoint fields remain open scope. See `docs/pending.md` section 0.0000 for the current work list.
+
+The historical adapter rule remains applicable to work that has no server route; the typed-description route is now implemented.
 
 ## 1. The typed-text hold (R3, S1; items T15 to T17)
 
 **Rule today** (`shared/formats.md` version 3): a phrase hit creates no answer. The matching fixed question counts as Not sure for
 the gate until the patient taps.
 
-**Gap:** the phone has no phrase detector, and the list of opened questions is kept in memory only
-(`chat/live/writeInFlow.ts`, `useWriteIn.opened`), so closing the app forgets it.
+**Historical gap, now addressed:** the phone uses the shared phrase list and stores danger holds with the intake; an open hold is
+restored after a store reload. It still does not alter the deterministic gate input: the flow blocks SAFE-only screens until the
+patient taps the fixed question.
 
 **Proposed, outside the gate folder:**
 - `mobile/src/description/localDetector.ts` reads `shared/red_flag_phrases.json` (read only) with parity cases against

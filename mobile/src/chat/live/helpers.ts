@@ -3,7 +3,7 @@ import { isRegionEnabled } from '../../regions/registry';
 import type { ChatQuestion } from '../types';
 
 /**
- * Is the persistent composer shown for this question? Only where the composer flag is on (dev), the question allows free text, and,
+ * Is the persistent composer shown for this question? Only where the composer setting is on, the question allows free text, and,
  * for a red-flag question, only with FREE_TEXT_ON_RED_FLAG. Pure, so the rule can be tested with the flags set either way.
  * Region guard (fail closed): the chat takes no typed text unless the chosen spot is in an enabled region. `regionId` is required on
  * purpose: no region, an unknown region or a disabled region all return false.

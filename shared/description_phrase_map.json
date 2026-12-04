@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "label": "draft, awaiting clinician review",
   "source": "Zaid (ZD-MAP), from the entry ids of shared/red_flag_phrases.json and the danger answers of the question banks; format: docs/trace-and-description-plan.md section 8. It adds no phrase and no medical statement.",
-  "note": "Which fixed question a phrase hit in a typed description opens, per region. A hit never answers the question. universalTopics are screened in every region; screening \"universal_only\" means only they are: other typed dangers are NOT detected there. A bad or missing map must disable typed entry. Nothing reads this file yet.",
+  "note": "Which fixed question a phrase hit in a typed description opens, per region. A hit never answers the question. universalTopics are screened in every region; screening \"universal_only\" means only they are: other typed dangers are NOT detected there. Phone and server loaders validate and consume this map; a bad or missing map disables typed entry.",
   "universalTopics": [
     "chest",
     "breathing"

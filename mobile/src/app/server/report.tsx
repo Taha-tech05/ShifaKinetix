@@ -11,6 +11,7 @@ import { isCleared, shownVerdict, verdictText } from '../../server/verdict';
 import type { PatientReport } from '../../reports/validation';
 import { useSession } from '../../store/session';
 import { useTheme } from '../../ui/ThemeProvider';
+import { DescriptionManager } from '../../description/DescriptionManager';
 
 
 const STATUS_VERDICT = { READY: 'SAFE', INCOMPLETE: 'CLARIFY', REFER: 'RED_FLAG' } as const;
@@ -28,6 +29,7 @@ export default function ServerReport() {
   const { status, identity, api } = useServer();
   const phone = useSession((s) => s.gateVerdict);
   const [loaded, setLoaded] = useState<Loaded>({ kind: 'loading' });
+  const [intakeId, setIntakeId] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const patient = status === 'connected' && identity?.role === 'patient' && api !== null;
 
@@ -37,6 +39,7 @@ export default function ServerReport() {
     savedAssessment()
       .then(async ({ intakeId }) => {
         if (!intakeId) return active && setLoaded({ kind: 'none' });
+        if (active) setIntakeId(intakeId);
         const report = await api.patientReport(intakeId);
         if (active) setLoaded({ kind: 'report', report });
       })
@@ -66,6 +69,7 @@ export default function ServerReport() {
 
   return (
     <ServerScreen title="Report from the server">
+      <DescriptionManager intakeId={intakeId} />
       {loaded.kind === 'loading' ? <AppText accessibilityRole="alert">Loading the report…</AppText> : null}
       {loaded.kind === 'none' ? (
         <Card>

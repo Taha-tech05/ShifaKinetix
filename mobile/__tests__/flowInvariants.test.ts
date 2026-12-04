@@ -87,9 +87,10 @@ describe.each(REGION_KEYS)('%s: no pain trace changes the safety check', (key) =
   });
 });
 
-test('nothing in the gate folder reads the trace', () => {
-  const dir = join(__dirname, '../src/gate');
-  for (const file of readdirSync(dir)) expect(readFileSync(join(dir, file), 'utf8')).not.toMatch(/\/trace\/|useTrace|painTrace/);
+test('trace metadata is saved beside the safety snapshot and never enters gate inputs', () => {
+  const source = readFileSync(join(__dirname, '../src/gate/safetySession.ts'), 'utf8');
+  expect(source).toMatch(/const reviewInput = \(s: Context\) => withMovementUncertainty\(\[\s*\.\.\.s\.answers, \.\.\.structuredGateInputs\(s\.answers, s\.movementResults\),/);
+  expect(source).toMatch(/saveContext\(id, \{ \.\.\.safetySnapshot\(s\), \.\.\.\(painTrace \? \{ painTrace \} : \{\}\) \},\s*evaluateSessionGate\(reviewInput\(s\)/);
 });
 
 const FOUR: RegionKey[] = ['ankle', 'knee', 'lumbar', 'shoulder'];

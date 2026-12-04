@@ -58,8 +58,8 @@
   5. Typing is offered only where danger phrases can be checked for that region. Elsewhere it is off and the reason is shown.
   6. DEC-7 (above) applies, including when the model is unavailable or fails.
   7. The "Demo only" banner and the "draft, awaiting clinician review" labels stay.
-  As of this decision the floor is not built, and the code still keeps red-flag typing behind the dev flag (`mobile/src/chat/config.ts`). Status: `docs/pending.md`.
-- A patient's typed words go only to `POST /answers/match` or the chat route; never logged, never in an error message.
+  **Status at `develop` 5dcc116 (2026-12-04): the safety floor is implemented.** The local detector reads the shared phrase list before network calls; matching danger questions become persistent holds and the fixed question remains open until the patient taps; the matcher can propose only a listed option and only the patient's tap saves it; DEC-7 applies when checking or matching cannot run. Holds persist with the intake across a restart. `FREE_TEXT_ON_RED_FLAG` is on without a dev flag, but the composer is offered only where the region and app language are enabled. Current typed-language readiness is English (`READY_TYPED_LANGUAGES` on mobile and `READY_LANGUAGES` on the server), across all 13 regions. Do not enable another language until its readiness is explicitly updated with the same detector coverage. This branch adds SA-11 option A: an English-only, region-scoped six-token-window backstop that can only open a fixed danger question. It is a prototype and has no independent quality evaluation yet. Focused tests exist; the current branch's test run status is recorded in `docs/pending.md`.
+- Typed safety-question and chat text goes to the matcher or chat route only after local screening; raw text is never logged or copied into error messages. A typed description is sent only after the separate description consent, to its dedicated patient-owned endpoint, and remains available to that patient's authorized doctor until the patient deletes it. No typed text is sent to a model.
 
 ## 4. Content rules
 - Every question, rule and condition feature carries its source and the label "draft, awaiting clinician review" (enforced by `server/tests/test_rules_have_sources.py`).
@@ -68,7 +68,7 @@
 - DDXPlus is evaluation only. No scraping Physiopedia. No real patient data. Keep the "Demo only" banner.
 
 ## 5. Data formats (`shared/formats.md`)
-- Answer: `{questionId, type, value, state: "answered" | "unknown"}` (v1 adds optional `clarificationAttempted`; schemaVersion 3 adds optional `source` and `rawText`, which never change a gate decision and `rawText` never leaves the phone).
+- Answer: `{questionId, type, value, state: "answered" | "unknown"}` (v1 adds optional `clarificationAttempted`; schemaVersion 3 adds optional `source` and `rawText`, which never change a gate decision; answer `rawText` never leaves the phone. A separate typed-description record uses its own explicit consent and API contract in `shared/formats.md`).
 - Sync events carry an optional `region` (registry key; absent means the shoulder). Every non-shoulder event must send it; the server fixes the region on an intake's first event (`409 REGION_MISMATCH`, `422 REGION_UNSUPPORTED`).
 - Gate output: `{verdict: "RED_FLAG" | "SAFE" | "CLARIFY", firedRules: [{ruleId, matchedAnswers, source, reason}]}`.
 - Movement result: `{movementId, painful, weak, unableToDo, measuredAngle (number|null), state}`.

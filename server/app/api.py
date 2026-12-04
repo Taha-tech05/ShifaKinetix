@@ -26,6 +26,7 @@ from app import (
     chat_api,
     checkin,
     db,
+    description_api,
     doctors,
     evidence,
     matcher_api,
@@ -138,7 +139,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             raise error(403, "PATIENT_ONLY", "Only the patient's own account can sync an intake.")
         return user
 
-    def readable_intake(c, intake_id: str, user: dict[str, Any]) -> dict[str, Any]:
+    def readable_intake(c, intake_id: str, user: dict[str, Any], *, allow_expired: bool = False) -> dict[str, Any]:
         """Who may read an intake: an ALLOW-LIST. A patient reads their own; a doctor reads any that no other doctor holds; every other role (the
         physiotherapist, or one added later) is refused until someone decides what it may see. An unknown role is never
         treated as a doctor, and the refusal comes before the lookup, so it cannot be used to probe which intake ids exist."""
@@ -152,6 +153,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             raise error(404, "INTAKE_NOT_FOUND", "No intake with this id.")
         if user["role"] == "doctor" and visibility.assigned_elsewhere(c, intake_id, user["id"]):  # SD-4
             raise error(403, "ASSIGNED_TO_ANOTHER_DOCTOR", "This assessment is assigned to another doctor.")
+        if not allow_expired and progress.expired(store.progress_row(c, intake_id)):
+            raise error(410, "INTAKE_EXPIRED", "This unfinished assessment expired after 30 days.")
         return intake
 
     # ------------------------------------------------------------ general
@@ -202,6 +205,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
                         intake = store.get_intake(c, previous["intake_id"])
                         if intake is None or intake["patient_id"] != user["id"]:
                             raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
+                        if progress.expired(store.progress_row(c, previous["intake_id"])):
+                            raise error(410, "INTAKE_EXPIRED", "This unfinished assessment expired after 30 days.")
                         gate = store.run_gate(c, previous["intake_id"], f"{body_key}_sync_retry")
                         tell_the_doctor(c, previous["intake_id"], user["id"], gate)
                         return {"status": "duplicate", "eventSeq": previous["seq"], "gate": gate}
@@ -213,6 +218,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
                     elif intake["region"] != bank.region:  # the region is fixed when the intake is created
                         raise error(409, "REGION_MISMATCH",
                                     "This intake was started for a different body region. Start a new assessment for this region.")
+                    if progress.expired(store.progress_row(c, event["intakeId"])):
+                        raise error(410, "INTAKE_EXPIRED", "This unfinished assessment expired after 30 days.")
                     context_before = store.current_context(c, event["intakeId"])
                     seq = add(c, event)
                     gate = store.run_gate(c, event["intakeId"], f"{body_key}_sync")
@@ -320,6 +327,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             answers, _ = store.gate_inputs(c, intake_id)
             canonical = store.current_answers(c, intake_id)
             context = store.current_context(c, intake_id)
+            description = description_api.doctor_payload(c, intake_id)
             store.record_doctor_action(c, intake_id, user["id"], "viewed_doctor_report")
         report: dict[str, Any] = {
             "audience": "doctor",
@@ -333,9 +341,11 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             "downstream": "blocked_by_gate",
             "narrowing": None,
             "selection": store.saved_selection(context),  # doctor-only; the patient report never carries it
+            "painTrace": store.saved_pain_trace(context),  # doctor-only, strictly validated context; never a safety input
             "muscleNote": None,
             "movementsNotUsed": [],
             "evidence": None,
+            "description": description,
         }
         if completion is not None:
             report["completion"] = completion
@@ -415,4 +425,6 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     accounts_api.add_routes(app, engine, error=error)
     checkin.add_routes(app, engine, patient=patient, current_user=current_user,
                        readable_intake=readable_intake, error=error)
+    description_api.add_routes(app, engine, patient=patient, current_user=current_user,
+                               readable_intake=readable_intake, error=error)
     return app

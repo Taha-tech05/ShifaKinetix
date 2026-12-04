@@ -55,6 +55,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, error: Callab
             raise error(422, "MATCH_MALFORMED", f"text must be non-empty and at most {matcher.MAX_TEXT} characters.")
         if lang not in LANGS:
             raise error(422, "MATCH_MALFORMED", "lang must be 'en', 'ur' or 'roman'.")
+        if lang not in phrase_detector.READY_LANGUAGES:
+            raise error(409, "LANGUAGE_NOT_ENABLED", "Typed matching is not available in this language yet. Nothing was stored.")
         report_unavailable = body.get("report_unavailable", False)
         if not isinstance(report_unavailable, bool):
             raise error(422, "MATCH_MALFORMED", "report_unavailable must be true or false.")
