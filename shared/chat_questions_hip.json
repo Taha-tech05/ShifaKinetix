@@ -1,0 +1,50 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {
+      "id": "CHAT_HIP_FRONT_SIDE",
+      "wording": "Where around your hip do you feel the discomfort most?",
+      "type": "choice",
+      "options": [
+        "Front",
+        "Side",
+        "Back"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_HIP_BEND",
+      "wording": "Does bending your hip change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_HIP_ROTATE",
+      "wording": "Does turning your leg inward or outward change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_HIP_SIT_STAND",
+      "wording": "Does moving between sitting and standing change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

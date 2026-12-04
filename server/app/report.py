@@ -13,8 +13,7 @@ from app.writeup import LABEL, LLM, write_doctor_summary
 
 BANNER = "Demo only, not for real patients."
 GUIDANCE = (
-    "These are muscles that may be involved, based on the movements you tried. "
-    "This is not a diagnosis. Move only as far as comfortable. Stop if pain is sharp or severe."
+    "These are muscles that may be involved, based on the movements you tried. This is not a diagnosis."
 )
 NO_MUSCLES = "The movements did not point to a specific muscle. This is not a diagnosis."
 REFERRAL = "Please talk to a doctor about your shoulder before trying any movements."

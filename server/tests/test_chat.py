@@ -1,11 +1,15 @@
-# ruff: noqa: F811 - Urdu text is the point of these tests; fixtures are imported from test_api
 """Chat and doctor-thread backend: detector, gate on every message, escalation, SOAP draft, approval."""
 
+import json
+
+# ruff: noqa: F811 - Urdu text is the point of these tests; fixtures are imported from test_api
 import pytest
 from sqlalchemy import text as sql
 from test_api import answer, api, complete_screen, doctor, login, patient, send  # noqa: F401
 
-from app import chat, phrase_detector, threads
+from app import chat, phrase_detector, store, threads
+from app import llm as groq_llm
+from app.chat_questions import questions_for
 from app.report import REFERRAL
 from app.text_filter import blocked_reasons
 
@@ -25,6 +29,17 @@ def audit_causes(api, doctor):
 
 def stored_answers(api, doctor):
     return api.get(f"/intakes/{INTAKE}/audit", headers=doctor).json()["answerHistory"]
+
+
+def enter_qa(api, safe):
+    reply = api.post(f"/intakes/{INTAKE}/chat", json={"start": True}, headers=safe)
+    assert reply.status_code == 200, reply.text
+    result = reply.json()
+    while result["next"] and result["next"].get("action") == "ask_question":
+        reply = api.post(f"/intakes/{INTAKE}/chat", json={"questionId": result["next"]["questionId"], "value": "unknown"}, headers=safe)
+        assert reply.status_code == 200, reply.text
+        result = reply.json()
+    assert result["reply"]["kind"] == "explanation"
 
 
 @pytest.fixture
@@ -109,6 +124,39 @@ def test_an_ordinary_message_gets_a_safe_fixed_reply_and_an_audited_gate_run(api
     causes = audit_causes(api, doctor)
     assert len(causes) > before and "chat_message" in causes
 
+
+def test_chat_starts_with_structured_followups_and_persists_unknown_answers(api, safe):
+    opened = api.post(f"/intakes/{INTAKE}/chat", json={"start": True}, headers=safe)
+    assert opened.status_code == 200, opened.text
+    first = opened.json()
+    assert first["gate"] == {"verdict": "SAFE", "level": "ROUTINE"}
+    assert first["next"]["action"] == "ask_question"
+    assert first["next"]["wording"] == first["reply"]["text"]
+    assert first["next"]["options"]
+    answered = api.post(f"/intakes/{INTAKE}/chat", json={"questionId": first["next"]["questionId"], "value": "unknown"}, headers=safe)
+    assert answered.status_code == 200, answered.text
+    second = answered.json()
+    assert second["next"]["action"] == "ask_question"
+    assert second["next"]["questionId"] != first["next"]["questionId"]
+    with api.app.state.engine.begin() as c:
+        saved = store.current_context(c, INTAKE)["appAnswers"]
+    assert saved == [{"questionId": first["next"]["questionId"], "type": first["next"]["type"], "value": None, "state": "unknown"}]
+    assert len(questions_for("shoulder")) == 4
+
+
+def test_unsupported_region_gets_doctor_handoff_without_chat_questions(api, safe):
+    with api.app.state.engine.begin() as c:
+        c.execute(sql("UPDATE intakes SET region='unknown' WHERE id=:id"), {"id": INTAKE})
+    opened = api.post(f"/intakes/{INTAKE}/chat", json={"start": True}, headers=safe)
+    assert opened.status_code == 200, opened.text
+    result = opened.json()
+    assert result["reply"]["text"] == "Guided assessment is not available for this area yet. Please talk to a doctor."
+    assert result["next"] == {"action": "doctor"}
+    assert result["reply"]["kind"] == "notice"
+
+    followup = say(api, safe, "Can you help me with this area?")
+    assert followup["reply"]["text"] == "Guided assessment is not available for this area yet. Please talk to a doctor."
+    assert followup["next"] == {"action": "doctor"}
 
 def test_the_gate_runs_again_on_every_message(api, safe, doctor):
     counts = []
@@ -199,6 +247,72 @@ def test_a_phrase_can_never_lower_an_existing_danger(api, patient, doctor):
 def test_replies_are_always_text_the_patient_filter_allows(api, safe):
     for text in ("my shoulder hurts", "how long will it take", "I take ibuprofen 400 mg for it"):
         assert blocked_reasons(say(api, safe, text)["reply"]["text"]) == []
+
+
+def test_qa_uses_groq_with_only_the_approved_context(api, safe, monkeypatch):
+    enter_qa(api, safe)
+    captured = {}
+
+    def fake_chat(system, user, **kwargs):
+        captured.update(system=system, user=user, kwargs=kwargs)
+        return "Your answers point to the listed muscles as possibilities. A doctor should see you if symptoms worsen or do not improve."
+
+    monkeypatch.setattr(groq_llm, "chat", fake_chat)
+    reply = say(api, safe, "What does this result mean?")
+    assert reply["reply"]["text"].startswith("Your answers point")
+    assert reply["next"] == {"action": "qa"}
+    assert "plain, short language" in captured["system"]
+    assert "Never give a diagnosis" in captured["system"]
+    assert "Never recommend medicines, doses, supplements, diet, exercise, stretching, rest, ice or heat" in captured["system"]
+    assert "Always say a doctor should be seen if symptoms get worse or don't improve" in captured["system"]
+    payload = json.loads(captured["user"])
+    assert set(payload) == {"question", "region", "answers", "musclesThatMayBeInvolved", "explanation"}
+    assert payload["question"] == "What does this result mean?" and payload["region"] == "shoulder"
+    assert "patient" not in captured["user"].lower() and INTAKE not in captured["user"]
+
+
+@pytest.mark.parametrize("question,model_reply", [
+    ("What medicine should I take?", "Take ibuprofen 200 mg."),  # the output filter catches a model that disobeys
+    ("What diet should I follow?", "I can't advise on that yet. Please talk to a doctor. A doctor should see you if it gets worse or doesn't improve."),
+    ("Which exercises should I do?", "I can't advise on that yet. Please talk to a doctor. A doctor should see you if it gets worse or doesn't improve."),
+])
+def test_qa_refuses_medicine_diet_and_exercise_questions(api, safe, monkeypatch, question, model_reply):
+    enter_qa(api, safe)
+    monkeypatch.setattr(groq_llm, "chat", lambda *_args, **_kwargs: model_reply)
+    reply = say(api, safe, question)
+    expected = chat.QA_FALLBACK if "ibuprofen" in model_reply else model_reply
+    assert reply["reply"]["text"] == expected
+
+
+def test_qa_danger_phrase_refers_without_calling_groq(api, safe, monkeypatch):
+    enter_qa(api, safe)
+
+    def forbidden(*_args, **_kwargs):
+        raise AssertionError("danger phrase must not reach Groq")
+
+    monkeypatch.setattr(groq_llm, "chat", forbidden)
+    reply = say(api, safe, "I have chest pain")
+    assert reply["escalated"] is True
+    assert reply["reply"]["kind"] == "escalation" and reply["reply"]["text"] == REFERRAL
+
+
+def test_qa_without_a_groq_key_returns_the_fixed_fallback(api, safe, monkeypatch):
+    enter_qa(api, safe)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.delenv("SHIFA_LLM", raising=False)
+    reply = say(api, safe, "What does this result mean?")
+    assert reply["reply"]["text"] == chat.QA_FALLBACK
+
+
+def test_qa_timeout_returns_the_fixed_fallback(api, safe, monkeypatch):
+    enter_qa(api, safe)
+
+    def timeout(*_args, **_kwargs):
+        raise TimeoutError("model timed out")
+
+    monkeypatch.setattr(groq_llm, "chat", timeout)
+    reply = say(api, safe, "What does this result mean?")
+    assert reply["reply"]["text"] == chat.QA_FALLBACK
 
 
 # ---------------------------------------------------------------- access and validation

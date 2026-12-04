@@ -1,0 +1,50 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {
+      "id": "CHAT_HEAD_FRONT_BACK",
+      "wording": "Where on your head do you feel the discomfort most?",
+      "type": "choice",
+      "options": [
+        "Front",
+        "Side",
+        "Back"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_HEAD_ONE_BOTH",
+      "wording": "Is it on one side or both sides?",
+      "type": "choice",
+      "options": [
+        "One side",
+        "Both sides"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_HEAD_NECK_MOVE",
+      "wording": "Does turning your neck change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_HEAD_JAW_MOVE",
+      "wording": "Does moving your jaw change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

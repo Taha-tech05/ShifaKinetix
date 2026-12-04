@@ -23,7 +23,10 @@ const press = async (label: string) => { await act(async () => { pressables(labe
 const render = async (element: React.ReactElement) => { await act(async () => { tree = create(element); }); };
 const has = (type: string) => tree.root.findAll((n) => (n.type as unknown) === type).length > 0;
 
-beforeEach(() => { setLanguage('en'); mockOpen.mockReturnValue('intake-1'); useThread.getState().clear(); });
+beforeEach(() => {
+  setLanguage('en'); mockOpen.mockReturnValue('intake-1'); useThread.getState().clear();
+  useSession.setState({ gateVerdict: 'SAFE', gateOutput: { verdict: 'SAFE', level: 'ROUTINE', score: 0, firedRules: [] } });
+});
 afterEach(() => act(() => tree.unmount()));
 
 test('the question is asked first, with both choices, and nothing is opened by itself', async () => {
@@ -67,5 +70,13 @@ test('the doctor goes first when the questions could not settle it', async () =>
   const wanted = [t('handoff.ai'), t('result.talkDoctor')];
   const order = tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && wanted.includes(n.props.accessibilityLabel)).map((n) => n.props.accessibilityLabel);
   expect(order).toEqual([t('result.talkDoctor'), t('handoff.ai')]);
+});
+
+test('SOON offers only the doctor handoff', async () => {
+  useSession.setState({ gateVerdict: 'SAFE', gateOutput: { verdict: 'SAFE', level: 'SOON', score: 1, firedRules: [] } });
+  await render(<Handoff />);
+  expect(pressables(t('result.talkDoctor'))).toHaveLength(1);
+  expect(pressables(t('handoff.ai'))).toHaveLength(0);
+  expect(pressables(t('choice.book'))).toHaveLength(0);
 });
 

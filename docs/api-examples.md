@@ -503,7 +503,7 @@ Response (200):
     "supraspinatus"
   ],
   "cluster": false,
-  "guidance": "These are muscles that may be involved, based on the movements you tried. This is not a diagnosis. Move only as far as comfortable. Stop if pain is sharp or severe."
+  "guidance": "These are muscles that may be involved, based on the movements you tried. This is not a diagnosis."
 }
 ```
 
@@ -823,7 +823,12 @@ Response (200):
       "kind": "message",
       "text": "Do you have chest pressure or tightness now?",
       "meta": {
-        "gate": "CLARIFY"
+        "gate": "CLARIFY",
+        "next": {
+          "action": "ask_question",
+          "questionId": "chest",
+          "clarification": false
+        }
       },
       "at": "<time>"
     }
@@ -855,7 +860,12 @@ Response (200):
       "kind": "message",
       "text": "Do you have chest pressure or tightness now?",
       "meta": {
-        "gate": "CLARIFY"
+        "gate": "CLARIFY",
+        "next": {
+          "action": "ask_question",
+          "questionId": "chest",
+          "clarification": false
+        }
       },
       "at": "<time>"
     }
@@ -1088,7 +1098,12 @@ Response (200):
       "kind": "message",
       "text": "Do you have chest pressure or tightness now?",
       "meta": {
-        "gate": "CLARIFY"
+        "gate": "CLARIFY",
+        "next": {
+          "action": "ask_question",
+          "questionId": "chest",
+          "clarification": false
+        }
       },
       "at": "<time>"
     },
@@ -1426,7 +1441,12 @@ Response (200):
       "kind": "message",
       "text": "Do you have chest pressure or tightness now?",
       "meta": {
-        "gate": "CLARIFY"
+        "gate": "CLARIFY",
+        "next": {
+          "action": "ask_question",
+          "questionId": "chest",
+          "clarification": false
+        }
       },
       "at": "<time>"
     },

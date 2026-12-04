@@ -1,0 +1,49 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {
+      "id": "CHAT_LUMBAR_CENTER_SIDE",
+      "wording": "Is the discomfort near the middle of your lower back or more to one side?",
+      "type": "choice",
+      "options": [
+        "Middle",
+        "One side"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_LUMBAR_UPPER_LOWER",
+      "wording": "Where in your lower back do you feel it most?",
+      "type": "choice",
+      "options": [
+        "Upper",
+        "Lower"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_LUMBAR_BEND",
+      "wording": "Does bending forward change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_LUMBAR_TURN",
+      "wording": "Does turning your trunk change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

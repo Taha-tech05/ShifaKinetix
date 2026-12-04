@@ -27,8 +27,9 @@ from app import (
     store,
     text_filter,
 )
+from app.chat_questions import questions_for
 from app.conditions import conditions_for
-from app.gate import BANKS, is_valid_answer
+from app.gate import BANKS
 from app.narrowing import SPECS
 
 ALL = list(BANKS)
@@ -96,14 +97,15 @@ def test_every_region_can_be_switched_on(region):
 def test_chat_answers_for_every_region_from_that_regions_own_bank_and_movements(api, patient, region):
     intake = safe_intake(api, patient, region, f"chat-{region}")
     reply = chat_say(api, patient, intake, "my pain is worse when I move")
-    assert reply["gate"]["verdict"] == "SAFE" and reply["escalated"] is False and reply["reply"]["kind"] == "message"
+    assert reply["gate"]["verdict"] == "SAFE" and reply["escalated"] is False
+    if reply["gate"].get("level") != "ROUTINE":
+        assert reply["reply"]["kind"] == "notice" and reply["next"]["action"] == "doctor"
+        return
+    assert reply["reply"]["kind"] == "message"
     assert reply["aiLabel"] == chat.AI_LABEL and text_filter.blocked_reasons(reply["reply"]["text"]) == []
     nxt = reply["next"]
-    assert nxt["action"] in ("ask_movement", "ask_question"), nxt
-    if nxt["action"] == "ask_movement":
-        assert nxt["movementId"] in SPECS[region].movements  # a knee chat never asks a shoulder movement
-    else:
-        assert nxt["questionId"] in BANKS[region].by_id and BANKS[region].by_id[nxt["questionId"]]["tier"] == "context"
+    assert nxt["action"] == "ask_question" and nxt["questionId"] in {q["id"] for q in questions_for(region)}
+    assert nxt["wording"] == reply["reply"]["text"] and nxt["options"]
 
 
 @pytest.mark.parametrize("region", ALL)
@@ -260,14 +262,9 @@ def result(movement_id):
 
 
 def context_answers(region):
-    """A plain, valid answer to every optional context question the SAFE case leaves out, so the agent can reach the report."""
-    bank, have, out = BANKS[region], {a["questionId"] for a in safe_answers(region)}, []
-    for q in bank.questions:
-        if q["tier"] == "context" and q["questionId"] not in have:
-            value = q["options"][0]["value"] if q["type"] == "choice" else 3
-            out.append({"questionId": q["questionId"], "type": q["type"], "value": value, "state": "answered"})
-    assert all(is_valid_answer(a, bank) for a in out), out
-    return out
+    """Structured answers to the chat bank, separate from safety and basics answer IDs."""
+    return [{"questionId": q["id"], "type": q["type"], "value": q["options"][0], "state": "answered"}
+            for q in questions_for(region)]
 
 
 def all_movements(region):
@@ -277,7 +274,8 @@ def all_movements(region):
 @pytest.mark.parametrize("region", ALL)
 def test_the_agent_runs_the_whole_flow_for_every_region_down_to_a_report(region):
     built = agent.build_agent(type("Log", (), {"record": staticmethod(lambda thread, gate, answers: {})})())
-    state = agent.run_turn(built, f"flow-{region}", [*safe_answers(region), *context_answers(region)], all_movements(region), None, region=region)
+    state = agent.run_turn(built, f"flow-{region}", safe_answers(region), all_movements(region), None,
+                           region=region, chat_answers=context_answers(region))
     assert state["gate"]["verdict"] == "SAFE"
     assert (state.get("pending") or {}).get("action") == "show_report", (state.get("pending"), state["trace"][-3:])
     table = {c["id"] for c in conditions_for(region)} if conditions_for(region) else set()

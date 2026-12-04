@@ -1,0 +1,9 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {"id":"CHAT_ELBOW_BEND","wording":"Does bending your elbow make the pain worse?","type":"yes_no","options":["Yes","No"],"source":"Movement clarification","label":"draft, awaiting clinician review"},
+    {"id":"CHAT_ELBOW_STRAIGHTEN","wording":"Does straightening your elbow make the pain worse?","type":"yes_no","options":["Yes","No"],"source":"Movement clarification","label":"draft, awaiting clinician review"},
+    {"id":"CHAT_ELBOW_LIFT","wording":"Does lifting or carrying something make the pain worse?","type":"yes_no","options":["Yes","No"],"source":"Movement clarification","label":"draft, awaiting clinician review"},
+    {"id":"CHAT_ELBOW_LOCATION","wording":"Where around your elbow do you feel the pain most?","type":"choice","options":["Inside","Outside","At the back"],"source":"Location clarification","label":"draft, awaiting clinician review"}
+  ]
+}

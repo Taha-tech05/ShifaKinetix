@@ -74,7 +74,7 @@ function pickedFrom(entry: HistoryEntry | null): Set<Key> {
 export default function LiveScreen() {
   // The body (and its seed of the possible muscles) is only created once the guard has confirmed the saved SAFE verdict.
   return (
-    <SafeGuard>
+    <SafeGuard routineOnly>
       <LiveScreenBody />
     </SafeGuard>
   );

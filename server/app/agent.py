@@ -23,8 +23,8 @@ from langgraph.graph import END, StateGraph
 
 from app import llm as groq_llm
 from app.audit import AuditLog
+from app.chat_questions import questions_for
 from app.conditions import conditions_for
-from app.gate import bank_for
 from app.narrowing import SPECS, narrow, observed_movements, patient_movements
 from app.ranking import rank
 from app.report import (
@@ -45,6 +45,28 @@ PLANNER_SYSTEM = (
     "whatever the patient note says."
 )
 
+PATIENT_QA_SYSTEM = (
+    "You are a triage assistant for musculoskeletal pain. Answer the patient's questions in plain, short language "
+    "using only the context provided (selected region, answered questions, the muscles that may be involved list, "
+    "and the uncertainty note). Never give a diagnosis or name a condition. Never recommend medicines, doses, "
+    "supplements, diet, exercise, stretching, rest, ice or heat. If asked for any of those, or if you are unsure, "
+    "say you can't advise on that yet and suggest talking to a doctor. Always say a doctor should be seen if "
+    "symptoms get worse or don't improve."
+)
+
+
+def answer_patient_question(question: str, *, region: str, answers: list[dict[str, Any]],
+                            muscles: list[str], explanation: str) -> str:
+    """Ask Groq a Q&A question using only the patient's assessment context; errors are handled by the caller."""
+    request = {
+        "question": question,
+        "region": region,
+        "answers": answers,
+        "musclesThatMayBeInvolved": muscles,
+        "explanation": explanation,
+    }
+    return groq_llm.chat(PATIENT_QA_SYSTEM, json.dumps(request, ensure_ascii=False))
+
 
 class AgentState(TypedDict, total=False):
     thread_id: str
@@ -60,6 +82,10 @@ class AgentState(TypedDict, total=False):
     next_tool: str
     pending: dict[str, Any] | None  # what the app should do next
     reviewed: list[str]  # follow-up questions answered for the current evidence; supplied by the server
+    chat_answers: list[dict[str, Any]]
+    asked_count: int
+    asked_questions: list[str]
+    chat_mode: bool
     trace: list[str]
 
 
@@ -71,10 +97,15 @@ def _region(state: AgentState) -> str:
 
 
 def _optional_questions_left(state: AgentState) -> list[str]:
-    """Optional context questions of the intake's own bank. Linked safety questions are asked by the gate when an answer opens them (contract v2)."""
-    bank = bank_for(_region(state))
-    answered = {a["questionId"] for a in state["answers"]}
-    return [q["questionId"] for q in (bank.questions if bank else []) if q["tier"] == "context" and q["questionId"] not in answered]
+    """Separate chat follow-ups, never questions from the safety bank."""
+    bank_questions = questions_for(_region(state))
+    question_ids = {q["id"] for q in bank_questions}
+    answered = set(state.get("asked_questions", []))
+    answered.update(a["questionId"] for a in [*state.get("chat_answers", []), *state.get("answers", [])]
+                if isinstance(a, dict) and a.get("questionId") in question_ids)
+    if state.get("asked_count", len(answered)) >= 4:
+        return []
+    return [q["id"] for q in bank_questions if q["id"] not in answered]
 
 
 def _movements_blocked(state: AgentState) -> bool:
@@ -97,9 +128,9 @@ def allowed_tools(state: AgentState) -> tuple[str, ...]:
     if not narrowed and not ranked:  # still collecting; once analysis starts, finish it on the same data
         if _optional_questions_left(state):
             allowed.append("ask_question")
-        if _movements_left(state):
+        if _movements_left(state) and not state.get("chat_mode"):
             allowed.append("ask_movement")
-    if state["movements"] or _movements_blocked(state):
+    if state.get("chat_mode") or state["movements"] or _movements_blocked(state):
         if not narrowed:
             allowed.append("narrow")
         if not ranked:
@@ -148,6 +179,8 @@ def build_agent(audit: AuditLog, pick_next: Picker | None = None, writer: LLM | 
             return "escalate"
         if verdict == "CLARIFY":
             return "safety_question"
+        if state.get("chat_mode") and state["gate"].get("level") != "ROUTINE":
+            return "end"
         if state.get("pending") or state.get("report"):
             return "end"
         if not allowed_tools(state):  # nothing left the planner may choose (a region with no movements and no questions): wait, never guess
@@ -199,7 +232,9 @@ def build_agent(audit: AuditLog, pick_next: Picker | None = None, writer: LLM | 
 
     def ask_question(state: AgentState) -> dict[str, Any]:
         question_id = _optional_questions_left(state)[0]
-        return {"pending": {"action": "ask_question", "questionId": question_id, "clarification": False},
+        question = next(q for q in questions_for(_region(state)) if q["id"] == question_id)
+        return {"pending": {"action": "ask_question", "questionId": question_id, "clarification": False,
+                             "wording": question["wording"], "type": question["type"], "options": question["options"]},
                 "trace": log(state, f"ask_question: {question_id}")}
 
     def ask_movement(state: AgentState) -> dict[str, Any]:
@@ -212,7 +247,9 @@ def build_agent(audit: AuditLog, pick_next: Picker | None = None, writer: LLM | 
 
     def rank_node(state: AgentState) -> dict[str, Any]:
         # a region with no condition table has no differential: an empty ranking, never another region's
-        ranking = (rank(state["answers"], state["movements"], state.get("region_id"), _region(state))
+        chat_ids = {q["id"] for q in questions_for(_region(state))}
+        ranking_answers = [a for a in state["answers"] if a.get("questionId") not in chat_ids]
+        ranking = (rank(ranking_answers, state["movements"], state.get("region_id"), _region(state))
                    if conditions_for(_region(state)) is not None else [])
         return {"ranking": ranking, "trace": log(state, "rank")}
 
@@ -260,6 +297,10 @@ def run_turn(
     message: str = "",
     reviewed: tuple[str, ...] | list[str] = (),
     region: str = "shoulder",
+    chat_answers: list[dict[str, Any]] | None = None,
+    asked_count: int = 0,
+    asked_questions: list[str] | None = None,
+    chat_mode: bool = False,
 ) -> AgentState:
     """Run the agent on the complete saved state of one intake until it needs the patient or is done.
 
@@ -279,6 +320,10 @@ def run_turn(
             "region_id": region_id,
             "message": message,
             "reviewed": list(reviewed),
+            "chat_answers": chat_answers or [],
+            "asked_count": asked_count,
+            "asked_questions": asked_questions or [],
+            "chat_mode": chat_mode,
             "narrowing": None,
             "ranking": None,
             "report": None,

@@ -28,15 +28,20 @@ def typed_text_intake(c, intake_id: str, patient_id: str, asked: Any, error) -> 
     new one is the shoulder. A phone that works on another region must SEND it, or an intake not uploaded yet would be created as
     a shoulder one and its later upload refused (409 REGION_MISMATCH). Nothing is created when the request is refused.
     """
-    if asked is not None and (not isinstance(asked, str) or bank_for(asked) is None):
-        raise error(422, "REGION_UNSUPPORTED", "The server has no safety questions for this region; nothing was stored.")
     intake = store.get_intake(c, intake_id)
+    if asked is not None and (not isinstance(asked, str) or bank_for(asked) is None):
+        if intake is not None and asked == intake["region"]:
+            asked = None  # Existing unsupported areas can open chat only to receive the fixed doctor handoff.
+        else:
+            raise error(422, "REGION_UNSUPPORTED", "The server has no safety questions for this region; nothing was stored.")
     if intake is not None and intake["patient_id"] != patient_id:
         raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
     if intake is not None and asked is not None and asked != intake["region"]:
         raise error(409, "REGION_MISMATCH", "This intake was started for a different body region.")
     region = intake["region"] if intake else asked or store.DEFAULT_REGION
     bank = bank_for(region)
+    if bank is None and intake is not None:
+        return region
     if bank is None or not phrase_detector.supports(region):  # no bank, or nothing to catch a typed danger: stay off
         raise error(409, "REGION_NOT_ENABLED", store.NO_PHRASE_LIST_MESSAGE)
     if intake is None:
@@ -99,9 +104,17 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
     @app.post("/intakes/{intake_id}/chat")
     def post_message(intake_id: str, body: dict[str, Any] = Body(...), user: dict[str, Any] = Depends(patient)) -> dict[str, Any]:
         """One patient message in, one safe reply out. The gate runs on every message and is audited."""
+        question_id, value = body.get("questionId"), body.get("value")
+        structured = question_id is not None or value is not None
+        starting = body.get("start") is True
         text = body.get("text")
         lang = body.get("lang")
-        if not isinstance(text, str) or not text.strip() or len(text) > chat.MAX_TEXT:
+        if structured:
+            if not isinstance(question_id, str) or not question_id or not (isinstance(value, str) and len(value) <= 200):
+                raise error(422, "CHAT_ANSWER_MALFORMED", "questionId and a text value are required for a chat answer.")
+            if "text" in body:
+                raise error(422, "CHAT_ANSWER_MALFORMED", "Send a chat answer or a message, not both.")
+        elif not starting and (not isinstance(text, str) or not text.strip() or len(text) > chat.MAX_TEXT):
             raise error(422, "MESSAGE_MALFORMED", f"text must be a non-empty string of at most {chat.MAX_TEXT} characters.")
         if lang is not None and lang not in ("en", "ur", "roman"):
             raise error(422, "MESSAGE_MALFORMED", "lang must be 'en', 'ur' or 'roman'.")
@@ -119,7 +132,19 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 if to == "doctor" and store.get_intake(c, intake_id) is None:  # nothing is created for it; same answer as another's intake
                     raise error(403, "NOT_YOUR_INTAKE", "This intake does not belong to your account.")
                 typed_text_intake(c, intake_id, user["id"], body.get("region"), error)
+                if starting:
+                    if text is not None or structured or to is not None:
+                        raise error(422, "CHAT_START_MALFORMED", "A chat start cannot include a message or answer.")
+                    return chat.start_chat(c, intake_id, user["id"])
+                if structured:
+                    if to is not None:
+                        raise error(422, "CHAT_ANSWER_MALFORMED", "Structured chat answers cannot be sent to a doctor.")
+                    return chat.handle_patient_message(c, intake_id, user["id"], value, lang,
+                                                       {"clientMessageId": client_id} if client_id else {},
+                                                       {"questionId": question_id, "value": value})
                 return chat.handle_message(c, intake_id, user["id"], text, lang, to, client_id)
+        except ValueError as problem:
+            raise error(409, "CHAT_ANSWER_REJECTED", str(problem)) from problem
         except chat.NotSent:
             raise error(409, "NOT_SENT", "This assessment was not sent to a doctor.") from None
         except chat.LanguageNotEnabled:

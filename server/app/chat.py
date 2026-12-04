@@ -23,12 +23,15 @@ from typing import Any
 from sqlalchemy import Connection, func, select
 
 from app import case_send, db, phrase_detector, store, threads
-from app.agent import build_agent, run_turn
+from app.agent import answer_patient_question, build_agent, run_turn
+from app.chat_questions import normalize_answer, question_for, questions_for
 from app.gate import QUESTIONS, bank_for
+from app.narrowing import narrow
 from app.report import REFERRAL, referral_for, unclear_for  # noqa: F401 - REFERRAL is still read as chat.REFERRAL
 from app.text_filter import fallback_for, safe_patient_text
 
 MAX_TEXT = phrase_detector.MAX_TEXT
+UNSUPPORTED_REGION = "Guided assessment is not available for this area yet. Please talk to a doctor."
 NOTICE = (
     "A doctor has been asked to look at your messages. Please wait for their reply, "
     "and seek urgent care if you feel worse."
@@ -37,6 +40,7 @@ FINISH_FIRST = "Please finish the safety questions before continuing."
 DOCTOR_MESSAGE_NOTICE = ("Your message was saved. A doctor may read it late, or not at all. If you need help now, do not wait: "
                          "see a doctor or call Rescue 1122.")  # draft wording (docs/review/sd11-messages.md), awaiting approval
 MESSAGES_PER_HOUR = 30  # a storage and abuse guard for messages to a doctor, not a medical value
+QA_FALLBACK = "I can't answer that right now. A doctor can help. Would you like to talk to a doctor?"
 DOCTOR_MESSAGE_MAX = 1000  # characters in one message to a doctor: software policy, not a medical value (DEC-9)
 
 
@@ -66,7 +70,7 @@ class MessageIdReused(Exception):
 
 
 NOTED = "Thank you, I have noted that. Please continue in the app, and talk to a doctor if you are worried."
-NEXT_MOVEMENT = "Next, please try the guided movement shown in the app. Move only as far as comfortable. Stop if pain is sharp or severe."
+NEXT_MOVEMENT = "Next, please try the guided movement shown in the app."
 _WORDING = {q["questionId"]: q for q in QUESTIONS}  # the shoulder bank (kept by this name); another region reads its own: _wording_for
 
 
@@ -81,16 +85,14 @@ def _reply_text(state: dict[str, Any], region: str = "shoulder") -> str:
     pending = state.get("pending") or {}
     action = pending.get("action")
     if action == "ask_question":
-        question = _wording_for(region)[pending["questionId"]]
+        question = question_for(region, pending["questionId"]) or _wording_for(region).get(pending["questionId"], {})
         return (question.get("clarification") if pending.get("clarification") else None) or question["wording"]
     if action == "ask_movement":
         return NEXT_MOVEMENT
     if action == "unclear":
         return unclear_for(region)
     if action == "show_report":
-        patient = state["report"]["patient"]
-        muscles = ", ".join(m.replace("_", " ") for m in patient["musclesThatMayBeInvolved"])
-        return f"{patient['guidance']} Muscles that may be involved: {muscles}." if muscles else patient["guidance"]
+        return _explanation(state, region)
     return NOTED
 
 
@@ -98,7 +100,59 @@ def _patient_reply(state: dict[str, Any], region: str = "shoulder") -> str:
     """What the patient reads. A question's own wording (and its clarification) comes verbatim from the question bank: fixed,
     reviewed content that the phone shows without any filter, so the chat shows it the same way. Everything else is filtered."""
     text = _reply_text(state, region)
-    return text if (state.get("pending") or {}).get("action") == "ask_question" else safe_patient_text(text, fallback_for(region))
+    pending = state.get("pending") or {}
+    if pending.get("action") == "ask_question" and question_for(region, pending.get("questionId", "")) is None:
+        return text  # existing safety-bank questions keep their fixed wording path
+    return safe_patient_text(text, fallback_for(region))
+
+
+# Warning signs follow NHS shoulder and joint pain guidance; no treatment advice is included.
+WARNING_SIGNS = "See a doctor sooner if you have chest pain, trouble breathing, cannot move your arm, lasting numbness, or a hot swollen joint with a fever."
+
+
+def _explanation(state: dict[str, Any], region: str) -> str:
+    patient = state["report"]["patient"]
+    names = ", ".join(m.replace("_", " ") for m in patient["musclesThatMayBeInvolved"])
+    muscles = f"Muscles that may be involved: {names}. " if names else "The result did not point to specific muscles. "
+    return (muscles + "This is uncertain and is not a diagnosis. " + WARNING_SIGNS +
+            " If it does not improve or gets worse, please see a doctor.")
+
+
+def _chat_answers(c: Connection, intake_id: str) -> list[dict[str, Any]]:
+    raw = store.current_context(c, intake_id).get("appAnswers", [])
+    ids = {q["id"] for q in questions_for(store.intake_region(c, intake_id))}
+    return [a for a in raw if isinstance(a, dict) and a.get("questionId") in ids] if isinstance(raw, list) else []
+
+
+def _asked_count(c: Connection, intake_id: str) -> int:
+    return len(_asked_questions(c, intake_id))
+
+
+def _asked_questions(c: Connection, intake_id: str) -> list[str]:
+    ids = {q["id"] for q in questions_for(store.intake_region(c, intake_id))}
+    return list(dict.fromkeys(m["meta"]["next"]["questionId"] for m in threads.messages(c, intake_id)
+                              if m["role"] == "assistant" and isinstance(m["meta"].get("next"), dict)
+                              and m["meta"]["next"].get("action") == "ask_question"
+                              and m["meta"]["next"].get("questionId") in ids))
+
+
+def _save_chat_answer(c: Connection, intake_id: str, question_id: str, value: Any) -> dict[str, Any] | None:
+    region = store.intake_region(c, intake_id)
+    question = question_for(region, question_id)
+    answer = normalize_answer(question, value) if question else None
+    if answer is None:
+        return None
+    context = store.current_context(c, intake_id)
+    app_answers = context.get("appAnswers", [])
+    if not isinstance(app_answers, list):
+        app_answers = []
+    app_answers = [a for a in app_answers if not isinstance(a, dict) or a.get("questionId") != question_id]
+    app_answers.append(answer)
+    context["appAnswers"] = app_answers
+    intake = c.execute(select(db.intakes.c.content_version).where(db.intakes.c.id == intake_id)).scalar_one()
+    store.add_context_event(c, {"idempotencyKey": f"chat:{intake_id}:{question_id}", "intakeId": intake_id,
+                                "context": context, "contentVersion": intake})
+    return answer
 
 
 def _open_question(c: Connection, intake_id: str, state: dict[str, Any], opened: list[str]) -> None:
@@ -124,7 +178,7 @@ def _escalate(c: Connection, intake_id: str, thread: dict[str, Any], gate: dict[
 
 
 def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text: str, lang: str | None = None,
-                           extra: dict[str, Any] | None = None) -> dict[str, Any]:
+                           extra: dict[str, Any] | None = None, structured: dict[str, Any] | None = None) -> dict[str, Any]:
     thread = threads.ensure_thread(c, intake_id, patient_id)
     message_id = threads.add_message(c, intake_id, "patient", "message", text, {**({"lang": lang} if lang else {}), **(extra or {})})
     region = store.intake_region(c, intake_id)  # the intake's own region: its bank, its phrases, its movements, its wording
@@ -148,6 +202,56 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
         threads.add_message(c, intake_id, "assistant", "notice", reply, {"gate": gate["verdict"]})
         return _result(thread["status"], reply, "notice", gate, None, written)
 
+    if not questions_for(region):
+        unsupported_gate = store.hold_for_open_hits(store.run_gate(c, intake_id, "chat_unsupported_region"),
+                                                    store.open_detector_questions(c, intake_id))
+        unsupported_safety_region = any(rule.get("ruleId") == "REGION_UNSUPPORTED"
+                                        for rule in unsupported_gate.get("firedRules", []))
+        if unsupported_gate["verdict"] == "RED_FLAG" and not unsupported_safety_region:
+            reply = safe_patient_text(_escalate(c, intake_id, thread, unsupported_gate, message_id, hits, region),
+                                      fallback_for(region))
+            threads.add_message(c, intake_id, "assistant", "escalation", reply,
+                                {"gate": unsupported_gate["verdict"], "next": {"action": "escalate"}})
+            return _result(threads.ESCALATED, reply, "escalation", unsupported_gate,
+                           {"action": "escalate"}, written)
+        reply = safe_patient_text(UNSUPPORTED_REGION, fallback_for(region))
+        pending = {"action": "doctor"}
+        threads.add_message(c, intake_id, "assistant", "notice", reply,
+                            {"gate": unsupported_gate["verdict"], "next": pending})
+        return _result(threads.OPEN, reply, "notice", unsupported_gate, pending, written)
+
+    if any(m["role"] == "assistant" and m["kind"] == "explanation" for m in threads.messages(c, intake_id)):
+        qa_gate = store.hold_for_open_hits(store.run_gate(c, intake_id, "chat_qa"), store.open_detector_questions(c, intake_id))
+        if hits or qa_gate["verdict"] != "SAFE" or qa_gate.get("level") != "ROUTINE":
+            reply = safe_patient_text(_escalate(c, intake_id, thread, qa_gate, message_id, hits, region), fallback_for(region))
+            threads.add_message(c, intake_id, "assistant", "escalation", reply, {"gate": qa_gate["verdict"], "next": {"action": "escalate"}})
+            return _result(threads.ESCALATED, reply, "escalation", qa_gate, {"action": "escalate"}, written)
+        try:
+            _, movements = store.gate_inputs(c, intake_id)
+            muscles = sorted(item["muscleId"] for item in narrow(movements or [], region)["candidates"])
+            explanation = next(m["text"] for m in threads.messages(c, intake_id)
+                               if m["role"] == "assistant" and m["kind"] == "explanation")
+            answer = answer_patient_question(text, region=region, answers=_chat_answers(c, intake_id),
+                                             muscles=muscles, explanation=explanation)
+            filtered = safe_patient_text(answer, fallback_for(region))
+            reply = filtered if filtered == answer else QA_FALLBACK
+        except Exception:  # noqa: BLE001 - unavailable model, timeout, or malformed context all use the fixed fallback
+            reply = QA_FALLBACK
+            pending = {"action": "qa"}
+        pending = {"action": "qa"}
+        threads.add_message(c, intake_id, "assistant", "message", reply,
+                            {"gate": qa_gate["verdict"], "next": pending})
+        return _result(threads.OPEN, reply, "message", qa_gate, pending, written)
+
+    if structured:
+        waiting = next((m["meta"].get("next") for m in reversed(threads.messages(c, intake_id))
+                        if m["role"] == "assistant" and isinstance(m["meta"].get("next"), dict)
+                        and m["meta"]["next"].get("action") == "ask_question"), None)
+        if not waiting or waiting.get("questionId") != structured.get("questionId"):
+            raise ValueError("That chat question is no longer open.")
+        if _save_chat_answer(c, intake_id, structured["questionId"], structured.get("value")) is None:
+            raise ValueError("That chat answer is not one of the options.")
+
     answers, movements = store.gate_inputs(c, intake_id)
     state: dict[str, Any] | None = None
     unfinished = store.is_unfinished(c, intake_id)  # SD-6: the gate and escalation work; the agent and any model do not
@@ -158,7 +262,8 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
         try:
             agent = build_agent(store.DbAuditLog(c, "chat_message"))
             state = run_turn(agent, intake_id, answers, movements, store.current_context(c, intake_id).get("regionId"), region=region,
-                             message=text, reviewed=store.reviewed_followups(c, intake_id))
+                             message=text, reviewed=store.reviewed_followups(c, intake_id), chat_answers=_chat_answers(c, intake_id),
+                             asked_count=_asked_count(c, intake_id), asked_questions=_asked_questions(c, intake_id), chat_mode=True)
         except (ValueError, TypeError):
             state = None  # malformed movement results: fail closed below
     if state is None:
@@ -176,10 +281,78 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
         threads.add_message(c, intake_id, "assistant", "escalation", reply, {"gate": gate["verdict"]})
         return _result(threads.ESCALATED, reply, "escalation", gate, state.get("pending"), written)
 
+    if gate["verdict"] == "SAFE" and gate.get("level") != "ROUTINE":
+        reply = safe_patient_text("Please see a doctor in the next few days.", fallback_for(region))
+        pending = {"action": "doctor"}
+        threads.add_message(c, intake_id, "assistant", "notice", reply, {"gate": gate["verdict"], "next": pending})
+        return _result(threads.OPEN, reply, "notice", gate, pending, written)
+
     waiting = unfinished and (state.get("pending") or {}).get("action") != "ask_question"  # a phrase hit's question comes first
     reply = safe_patient_text(FINISH_FIRST, fallback_for(region)) if waiting else _patient_reply(state, region)
-    threads.add_message(c, intake_id, "assistant", "message", reply, {"gate": gate["verdict"]})
-    return _result(threads.OPEN, reply, "message", gate, state.get("pending"), written)
+    action = (state.get("pending") or {}).get("action")
+    kind = "explanation" if action == "show_report" else "message"
+    pending = state.get("pending")
+    if action == "show_report":
+        pending = {"action": "qa"}
+    meta = {"gate": gate["verdict"], "next": pending}
+    threads.add_message(c, intake_id, "assistant", kind, reply, meta)
+    return _result(threads.OPEN, reply, kind, gate, pending, written)
+
+
+def start_chat(c: Connection, intake_id: str, patient_id: str) -> dict[str, Any]:
+    """Open the chat with its first server-selected structured question; no synthetic patient message is stored."""
+    region = store.intake_region(c, intake_id)
+    gate = store.run_gate(c, intake_id, "chat_start")
+    thread = threads.get_thread(c, intake_id)
+    if thread and thread["status"] != threads.OPEN:
+        return _result(thread["status"], NOTICE, "notice", gate, None, [])
+    unsupported_safety_region = any(rule.get("ruleId") == "REGION_UNSUPPORTED"
+                                    for rule in gate.get("firedRules", []))
+    if gate["verdict"] == "RED_FLAG" and not unsupported_safety_region:
+        threads.escalate_open_thread(c, intake_id, patient_id, gate, {"source": "chat_start"}, reuse_gate=True)
+        reply = safe_patient_text(referral_for(region), fallback_for(region))
+        return _result(threads.ESCALATED, reply, "escalation", gate, {"action": "escalate"}, [])
+    if not questions_for(region):
+        text = safe_patient_text(UNSUPPORTED_REGION, fallback_for(region))
+        next_step = {"action": "doctor"}
+        return _result(threads.OPEN, text, "notice", gate, next_step, [])
+    if gate["verdict"] == "SAFE" and gate.get("level") != "ROUTINE":
+        text = safe_patient_text("Please see a doctor in the next few days.", fallback_for(region))
+        next_step = {"action": "doctor"}
+        return _result(threads.OPEN, text, "notice", gate, next_step, [])
+    if gate["verdict"] == "CLARIFY":
+        answers, movements = store.gate_inputs(c, intake_id)
+        if answers is None:
+            return _result(threads.OPEN, safe_patient_text(FINISH_FIRST, fallback_for(region)), "notice", gate,
+                           {"action": "ask_safety_question"}, [])
+        state = run_turn(build_agent(store.DbAuditLog(c, "chat_start")), intake_id, answers, movements,
+                         store.current_context(c, intake_id).get("regionId"), region=region,
+                         chat_answers=_chat_answers(c, intake_id), asked_count=_asked_count(c, intake_id),
+                         asked_questions=_asked_questions(c, intake_id), chat_mode=True)
+        pending = state.get("pending")
+        return _result(threads.OPEN, _patient_reply(state, region), "message", gate, pending, [])
+    thread = thread or threads.ensure_thread(c, intake_id, patient_id)
+    history = threads.messages(c, intake_id)
+    if gate["verdict"] == "SAFE" and history:
+        previous = next((m for m in reversed(history) if m["role"] == "assistant"), None)
+        if previous:
+            return _result(thread["status"], previous["text"], previous["kind"], gate,
+                           previous["meta"].get("next"), [])
+    answers, movements = store.gate_inputs(c, intake_id)
+    if answers is None:
+        text = FINISH_FIRST
+        threads.add_message(c, intake_id, "assistant", "notice", text, {"gate": gate["verdict"]})
+        return _result(threads.OPEN, text, "notice", gate, None, [])
+    state = run_turn(build_agent(store.DbAuditLog(c, "chat_start")), intake_id, answers, movements,
+                     store.current_context(c, intake_id).get("regionId"), region=region,
+                     chat_answers=_chat_answers(c, intake_id), asked_count=_asked_count(c, intake_id),
+                     asked_questions=_asked_questions(c, intake_id), chat_mode=True)
+    pending = state.get("pending") or {}
+    text = _patient_reply(state, region)
+    kind = "explanation" if pending.get("action") == "show_report" else "message"
+    if kind == "explanation": pending = {"action": "qa"}
+    threads.add_message(c, intake_id, "assistant", kind, text, {"gate": gate["verdict"], "next": pending})
+    return _result(threads.OPEN, text, kind, gate, pending, [])
 
 
 AI_LABEL = "AI-generated, not a diagnosis"  # shown by the phone next to every chat reply

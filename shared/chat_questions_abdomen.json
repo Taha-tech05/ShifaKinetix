@@ -1,0 +1,49 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {
+      "id": "CHAT_ABDOMEN_UPPER",
+      "wording": "Does the discomfort feel higher or lower in your abdomen?",
+      "type": "choice",
+      "options": [
+        "Higher",
+        "Lower"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_ABDOMEN_CENTER",
+      "wording": "Is it closer to the middle or one side of your abdomen?",
+      "type": "choice",
+      "options": [
+        "Middle",
+        "One side"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_ABDOMEN_BEND",
+      "wording": "Does bending your trunk change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_ABDOMEN_TWIST",
+      "wording": "Does turning your trunk change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

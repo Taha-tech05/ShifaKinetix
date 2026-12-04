@@ -1,0 +1,49 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {
+      "id": "CHAT_CHEST_CENTER_SIDE",
+      "wording": "Is the discomfort near the center or toward one side of your upper trunk?",
+      "type": "choice",
+      "options": [
+        "Center",
+        "One side"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_CHEST_UPPER_LOWER",
+      "wording": "Where on your upper trunk do you feel it most?",
+      "type": "choice",
+      "options": [
+        "Upper",
+        "Lower"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_CHEST_TRUNK_TURN",
+      "wording": "Does turning your trunk change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "id": "CHAT_CHEST_ARM_MOVE",
+      "wording": "Does moving an arm change the discomfort?",
+      "type": "yes_no",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "source": "source pending, awaiting clinician review",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

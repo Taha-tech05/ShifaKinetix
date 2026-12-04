@@ -2,6 +2,7 @@
 import { act, create } from 'react-test-renderer';
 import { AiPanel } from '../src/handoff/AiPanel';
 import { useServer } from '../src/server/connection';
+import { useSession } from '../src/store/session';
 
 const mockOpen = jest.fn(async (): Promise<string | null> => null);
 jest.mock('../src/care/phoneAssessment', () => ({ openAssessmentId: () => mockOpen() }));
@@ -21,7 +22,10 @@ async function attachedTo(open: string | null, uploaded: string[]) {
   act(() => tree.unmount());
   return last;
 }
-beforeEach(() => { mockChat.mockClear(); });
+beforeEach(() => {
+  mockChat.mockClear();
+  useSession.setState({ gateVerdict: 'SAFE', gateOutput: { verdict: 'SAFE', level: 'ROUTINE', score: 0, firedRules: [] } });
+});
 
 test('the open assessment, confirmed by the server, is used even when it is not the latest upload', async () => {
   expect(await attachedTo('open-one', ['another', 'open-one'])).toBe('open-one');

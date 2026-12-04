@@ -184,6 +184,7 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
   const side = sideOfRegion(sel?.regionId) ?? 'right';
   const behind = sel?.subRegionId === 'back' || sel?.subRegionId === 'scapular';
   const doctor = suggestDoctorLive(state);
+  const routine = useSession((s) => s.gateVerdict === 'SAFE' && s.gateOutput?.level === 'ROUTINE');
   const toDoctor = doctorIsMainAction(state, region);
   // the same full-screen body as every other step of the flow (report/_layout draws it); this screen only says what to show on it
   const sex = useSession((s) => s.sex) ?? 'male';
@@ -288,6 +289,7 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
         </BotBubble>
         <TraceGuidance />
         <ReviewAnswers entries={history.filter((h) => !h.supersededAt)} />
+        {!routine ? <BotBubble><AppText variant="bodyStrong" color={colors.text}>See a doctor in the next few days.</AppText></BotBubble> : null}
         <Handoff initial={initial} doctorFirst={toDoctor} doctorLabel={categoryResult ? t('live.talkPhysio') : undefined} />
       </SceneSheetContent>
     </>

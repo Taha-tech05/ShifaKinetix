@@ -1,0 +1,9 @@
+{
+  "label": "draft, awaiting clinician review",
+  "questions": [
+    {"id":"CHAT_SHOULDER_OVERHEAD","wording":"Does the pain get worse when you lift the arm overhead?","type":"yes_no","options":["Yes","No"],"source":"NHS Shoulder pain: https://www.nhs.uk/symptoms/shoulder-pain/","label":"draft, awaiting clinician review"},
+    {"id":"CHAT_SHOULDER_REACH_BACK","wording":"Does reaching behind your back make the pain worse?","type":"yes_no","options":["Yes","No"],"source":"NHS Shoulder pain: https://www.nhs.uk/symptoms/shoulder-pain/","label":"draft, awaiting clinician review"},
+    {"id":"CHAT_SHOULDER_OUTER","wording":"Where do you feel the pain most?","type":"choice","options":["Front of the shoulder","Outer side of the shoulder","Back of the shoulder"],"source":"NHS Shoulder pain: https://www.nhs.uk/symptoms/shoulder-pain/","label":"draft, awaiting clinician review"},
+    {"id":"CHAT_SHOULDER_SLEEP","wording":"Does lying on this shoulder make the pain worse?","type":"yes_no","options":["Yes","No"],"source":"NHS Shoulder pain: https://www.nhs.uk/symptoms/shoulder-pain/","label":"draft, awaiting clinician review"}
+  ]
+}

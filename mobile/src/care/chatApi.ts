@@ -14,7 +14,7 @@ export interface ChatReply {
   reply: { text: string; kind: string };
   gate: { verdict: 'RED_FLAG' | 'SAFE' | 'CLARIFY'; level: string | null };
   /** Null when there is no next step, such as the fixed notice on a thread already with the doctor. */
-  next: { action: string; questionId?: string; clarification?: boolean; message?: string } | null;
+  next: { action: string; questionId?: string; clarification?: boolean; message?: string; wording?: string; type?: 'yes_no' | 'choice'; options?: string[] } | null;
   detected: string[];
 }
 export interface ChatMessageRow { id: number; role: 'patient' | 'assistant' | 'doctor'; kind: string; text: string; at: string; meta: Record<string, unknown> }
@@ -40,9 +40,11 @@ export function parseChatReply(v: unknown): ChatReply {
   if (!isObj(reply) || !onlyKeys(reply, ['text', 'kind']) || !str(reply.text) || !str(reply.kind)) invalid();
   if (!isObj(gate) || !onlyKeys(gate, ['verdict', 'level']) || !['RED_FLAG', 'SAFE', 'CLARIFY'].includes(gate.verdict as string)
     || !(gate.level === null || str(gate.level))) invalid();
-  if (next !== null && (!isObj(next) || !onlyKeys(next, ['action'], ['questionId', 'clarification', 'message']) || !str(next.action)
+  if (next !== null && (!isObj(next) || !onlyKeys(next, ['action'], ['questionId', 'clarification', 'message', 'wording', 'type', 'options']) || !str(next.action)
     || ('questionId' in next && !str(next.questionId)) || ('clarification' in next && typeof next.clarification !== 'boolean')
-    || ('message' in next && !str(next.message)))) invalid();
+    || ('message' in next && !str(next.message)) || ('wording' in next && !str(next.wording))
+    || ('type' in next && !['yes_no', 'choice'].includes(next.type as string))
+    || ('options' in next && (!Array.isArray(next.options) || !next.options.every(str))))) invalid();
   if (!Array.isArray(detected) || !detected.every(str)) invalid();
   return v as unknown as ChatReply;
 }
@@ -73,6 +75,16 @@ export async function sendChat(api: ApiClient, intakeId: string, text: string, l
   const body = { text, ...(lang ? { lang } : {}), ...(region ? { region } : {}), ...(opts.to ? { to: opts.to } : {}),
     ...(opts.clientMessageId ? { clientMessageId: opts.clientMessageId } : {}) };
   try { return parseChatReply(await api.call('POST', path(intakeId), body)); } catch (e) { throw careError(e); }
+}
+
+export async function sendChatAnswer(api: ApiClient, intakeId: string, questionId: string, value: string, region?: string): Promise<ChatReply> {
+  try { return parseChatReply(await api.call('POST', path(intakeId), { questionId, value, ...(region ? { region } : {}) })); }
+  catch (e) { throw careError(e); }
+}
+
+export async function startChat(api: ApiClient, intakeId: string, region?: string): Promise<ChatReply> {
+  try { return parseChatReply(await api.call('POST', path(intakeId), { start: true, ...(region ? { region } : {}) })); }
+  catch (e) { throw careError(e); }
 }
 
 /** GET the conversation, or only what is newer than `since`. Keep `lastId` as the next `since`; `moreAvailable` says the page was cut by `limit`. */

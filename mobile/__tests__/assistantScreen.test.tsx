@@ -33,6 +33,9 @@ const press = async (label: string) => {
 
 const route = (chat: unknown, history: unknown = CHAT_PAGE) => jest.fn(async (url: string, init?: RequestInit) =>
   (init?.method === 'POST' ? json(chat) : json(history)));
+const QA_PAGE = { ...CHAT_PAGE, messages: [...CHAT_PAGE.messages, { id: 3, role: 'assistant', kind: 'explanation',
+  text: 'Muscles that may be involved: supraspinatus. This is uncertain and is not a diagnosis.',
+  meta: { gate: 'SAFE', next: { action: 'qa' } }, at: '2026-01-01T00:00:02Z' }], lastId: 3 };
 
 test('disconnected shows not-connected and makes no calls', async () => {
   const f = jest.fn();
@@ -56,8 +59,7 @@ test('a normal reply for a non-shoulder region once enabled (region-agnostic) sh
   try {
     const f = route({ ...CHAT_REPLY, reply: { text: 'Knee question from the server.', kind: 'message' } });
     await render(f, 'knee_left');
-    await type('my knee hurts');
-    await press('Send');
+    await press('Yes');
     const posts = f.mock.calls.filter((c) => (c[1] as RequestInit | undefined)?.method === 'POST');
     expect(posts).toHaveLength(1);
     expect(dump()).toContain('Knee question from the server.');
@@ -81,23 +83,25 @@ test('server 409 REGION_NOT_ENABLED shows a plain note, hides the composer and d
   REGIONS.knee.enabled = true;
   mockListed.add('knee');
   try {
-    const f = jest.fn(async () => json({ detail: { code: 'REGION_NOT_ENABLED' } }, 409));
+    const f = jest.fn(async (_url: string, init?: RequestInit) => init?.method === 'POST'
+      ? json({ detail: { code: 'REGION_NOT_ENABLED' } }, 409) : json(CHAT_PAGE));
     await render(f, 'knee_left');
+    await press('Yes');
     expect(dump()).toContain('not available for this area yet');
     expect(dump()).not.toContain('Your message');
     await flush(); await flush();
-    expect(f).toHaveBeenCalledTimes(1);
+    expect(f).toHaveBeenCalledTimes(2); // one history read and one answer attempt, with no retry
   } finally { REGIONS.knee.enabled = false; mockListed.delete('knee'); }
 });
 
 test('an escalated reply shows only the fixed urgent message and no AI text', async () => {
-  const f = route(CHAT_ESCALATED);
-  await render(f);
+  const g = route(CHAT_ESCALATED, QA_PAGE);
+  await render(g);
   await type('it is getting worse');
   await press('Send');
   const out = dump();
   expect(out).toContain('Please see a doctor now');
-  expect(out).toContain('Connect to a doctor');
+  expect(out).toContain('Talk to a doctor');
   expect(out).toContain('1122');
   expect(out).not.toContain('Please talk to a doctor about your shoulder'); // the AI/server sentence is not shown
   expect(out).not.toContain('AI-generated');
@@ -112,7 +116,7 @@ test('history that is already escalated shows only the urgent message', async ()
 });
 
 test('a reply carrying a ranking field is rejected and nothing from it is shown', async () => {
-  const f = route({ ...CHAT_REPLY, differential: [{ condition: 'Rotator cuff tear' }] });
+  const f = route({ ...CHAT_REPLY, differential: [{ condition: 'Rotator cuff tear' }] }, QA_PAGE);
   await render(f);
   await type('hello');
   await press('Send');
