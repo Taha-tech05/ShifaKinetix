@@ -26,7 +26,7 @@ A new piece of work is added **here**, or it is not tracked.
 This is the current baseline for remaining implementation work. It supersedes stale status and dependency claims in older sections
 of this file. The follow-up implementation branch is based on this commit; items explicitly called branch changes are not part of
 `develop` 5dcc116. “Built” means present in the stated snapshot; it does not mean phone-checked, reviewed, or clinically
-validated. Demo only; content remains draft. The branch changes are local and unmerged.
+validated. Demo only; content remains draft. The branch changes are on `feature/complete-region-wiring`; PR #169 is open against `develop` and not merged.
 
 **Region coverage already present:** the region registry and end-to-end assessment flow cover all 13 regions. Guided movements
 remain limited by design to shoulder, knee, ankle, and lower back. The server has region-specific chat question banks and its
