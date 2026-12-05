@@ -42,14 +42,14 @@ export function DoctorList({ intakeId, urgent = false, onAcknowledged, directory
     return found ? t('doctorList.name', { letter: found.letter }) : t('doctorList.any');
   };
   const pick = (id: string) => {
-    if (state === 'sending' || state === 'acknowledged') return;
+    if (state === 'sending' || state === 'acknowledged' || state === 'escalated') return;
     // an unavailable doctor cannot be chosen (SD-5); "any available doctor" always can
     if (listed.some((d) => d.id === id && d.available === false)) return;
     setSelected(id);
     setState('idle');
   };
   const confirm = async () => {
-    if (state === 'sending' || state === 'acknowledged') return;
+    if (state === 'sending' || state === 'acknowledged' || state === 'escalated' || !intakeId) return;
     setState('sending');
     let result: SendResult['status'] = 'not_sent';
     try {
@@ -57,13 +57,15 @@ export function DoctorList({ intakeId, urgent = false, onAcknowledged, directory
       if (intakeId) result = (await directory.assign(intakeId, selected === ANY ? null : selected)).status;
     } catch { result = 'not_sent'; }
     setState(result);
-    if (result === 'acknowledged') onAcknowledged?.();
+    if (result === 'acknowledged' || result === 'escalated') onAcknowledged?.();
   };
 
   if (state === 'acknowledged') return <BotBubble>{t('doctorList.sent', { name: nameOf(selected) })}</BotBubble>;
+  if (state === 'escalated') return <BotBubble tone="alert">{t('doctorList.escalated', { name: nameOf(selected) })}</BotBubble>;
   return (
     <View style={styles.stack}>
       <BotBubble>{t('doctorList.title')}</BotBubble>
+      {!intakeId ? <BotBubble tone="caution">{t('doctorList.noAssessment')}</BotBubble> : null}
       {urgent ? <BotBubble tone="alert">{t('doctorList.urgentNote')}</BotBubble> : null}
       <BotBubble>{t('doctorList.same')}</BotBubble>
       {/* SD-4: who can see a case after a choice (approved wording, docs/review/zd-r8-doctor-list.md) */}
@@ -76,7 +78,7 @@ export function DoctorList({ intakeId, urgent = false, onAcknowledged, directory
       ))}
       {listed.some((d) => d.available !== undefined) ? <BotBubble>{t('doctorList.availability')}</BotBubble> : null}
       {doctors === 'failed' ? <BotBubble tone="caution">{t('doctorList.failed')}</BotBubble> : null}
-      <Button label={t(state === 'sending' ? 'care.sending' : 'doctorList.confirm')} disabled={state === 'sending' || intakeId === undefined}
+      <Button label={t(state === 'sending' ? 'care.sending' : 'doctorList.confirm')} disabled={state === 'sending' || !intakeId}
         onPress={() => { void confirm(); }} />
       {state === 'not_sent' ? <BotBubble tone="caution">{t('doctorList.notSent')}</BotBubble> : null}
     </View>

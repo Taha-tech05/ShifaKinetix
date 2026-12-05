@@ -8,6 +8,20 @@ import { BotBubble, ChipRow } from '../../ui/chat';
 import { Chip } from '../../ui/Chip';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
 import { useTheme } from '../../ui/ThemeProvider';
+import { useEffect, useRef, useState } from 'react';
+import { RadioCard } from '../../components/RadioCard';
+import { useExtent } from '../../trace/extent';
+import type { PainExtent } from '../../trace/extent';
+import { painTraceEnabled } from '../../trace/flag';
+import { useTrace } from '../../trace/store';
+import { openSafetySession } from '../../gate/safetySession';
+
+function clearSavedTrace() {
+  useTrace.getState().reset();
+  void openSafetySession().then(async (session) => {
+    if (session.activeId) await (await import('../../storage/nativeStore')).openIntakeStore().then((store) => store.clearPainTrace(session.activeId!));
+  }).catch(() => undefined);
+}
 
 /**
  * P5 (design): the body fills the screen (it lives in report/_layout) and the sheet shows what was tapped and Next. Exact mode
@@ -18,6 +32,19 @@ export default function Body() {
   const { colors } = useTheme();
   const mode = useSession((s) => s.mode);
   const selection = useSession((s) => s.selection);
+  const extent = useExtent((s) => s.extent);
+  const setExtent = useExtent((s) => s.setExtent);
+  const [pickedExtent, setPickedExtent] = useState<PainExtent | null>(extent);
+  const askExtent = mode === 'exact' && painTraceEnabled();
+  const previousSelection = useRef(selection);
+  useEffect(() => {
+    if (previousSelection.current && selection && previousSelection.current !== selection) {
+      setExtent(null);
+      setPickedExtent(null);
+      clearSavedTrace();
+    }
+    previousSelection.current = selection;
+  }, [selection, setExtent]);
   const label = selection ? regionLabel(selection.regionId, selection.subRegionId) : null;
   useSceneStep({ stepKey: 'body', mode: 'questions', progress: { label: t('scene.phasePoint'), value: 0.1 } });
   if (!mode) return <Redirect href="/report/fork" />;
@@ -32,7 +59,16 @@ export default function Body() {
           <ChipRow>
             <Chip large selected label={label} />
           </ChipRow>
-          <Button label={t('common.next')} onPress={() => router.push('/report/confirm')} />
+          {askExtent ? <>
+            <BotBubble>{t('trace.howMany')}</BotBubble>
+            <RadioCard icon="radio-button-on-outline" title={t('trace.onePoint')} sub={t('trace.onePointSub')} selected={pickedExtent === 'one'} onPress={() => setPickedExtent('one')} />
+            <RadioCard icon="git-branch-outline" tone="navy" title={t('trace.several')} sub={t('trace.severalSub')} selected={pickedExtent === 'several'} onPress={() => setPickedExtent('several')} />
+          </> : null}
+          <Button label={t('common.next')} disabled={askExtent && !pickedExtent} onPress={() => {
+            setExtent(askExtent ? pickedExtent : null);
+            if (pickedExtent !== 'several' || !askExtent) clearSavedTrace();
+            router.push('/report/confirm');
+          }} />
         </>
       ) : null}
     </SceneSheetContent>

@@ -203,7 +203,7 @@ describe('the structure step decides before any muscle is shown', () => {
     expect(done.candidates).toEqual([]);
   });
 
-  it('mixed answers (no category stands out): nothing concluded while asking; "unclear" only after every structure question', () => {
+  it('mixed answers (no category stands out): nothing concluded while asking; after every structure question the muscle questions follow', () => {
     const mixed = [yes('Q_ST_TINGLE'), yes('Q_ST_CROSS_BODY'), yes('Q_ST_PASSIVE_BETTER')];
     const during = evaluateLive(input(mixed));
     expect(during.structure.leader).toBeNull();
@@ -212,10 +212,12 @@ describe('the structure step decides before any muscle is shown', () => {
     expect(during.stop).toBe(false);
     const capped = evaluateLive(input(complete(mixed)));
     expect(capped.structure.asked).toBe(STRUCTURE.maxQuestions);
-    expect(capped.outcome).toBe('category');
-    expect(capped.categoryResult).toBe('UNCLEAR');
-    expect(capped.candidates).toEqual([]);
-    expect(capped.stop).toBe(true);
+    // Taha's decision (2026-12-05): answered but unclear goes on to the muscle questions instead of ending "unclear"
+    expect(capped.outcome).toBe('pending');
+    expect(capped.categoryResult).toBeNull();
+    expect(capped.muscleAllowed).toBe(true);
+    expect(capped.candidates.length).toBeGreaterThan(0);
+    expect(capped.stop).toBe(false);
   });
 
   it('a muscle is never forced: with only unknown answers nothing is shown', () => {
@@ -359,8 +361,8 @@ describe('screens', () => {
     expect(narrowSpy).not.toHaveBeenCalled();
     expect(all).toContain('Structures that may be involved');
     expect(all).toContain('This may not be a muscle problem');
-    expect(all).toContain('This tool only looks at muscles');
-    expect(all).toContain('cannot rule out a problem in a joint, a bone or a nerve');
+    expect(all).toContain('point more toward another type of structure');
+    expect(all).toContain('This is an estimate, not a diagnosis.');
     expect(all).toContain('Nerve or neck');
     expect(all).toContain('Talk to a doctor or physio');
     expect(all).toContain('Matched: Do you feel tingling in your arm?');
@@ -368,7 +370,7 @@ describe('screens', () => {
     expect(all).not.toMatch(/%|emergency|1122|urgent|call/i);
     expect(all).not.toMatch(/Supraspinatus/);
     // the result and its conclusion say nothing about the assistant; the question that follows the report offers it
-    const question = all.indexOf('Would you like to talk to the AI assistant or to a doctor?');
+    const question = all.indexOf(en.handoff.question);
     expect(question).toBeGreaterThan(0);
     expect(all.slice(0, question)).not.toMatch(/assistant/i);
   });

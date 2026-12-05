@@ -11,6 +11,8 @@ import type { ApiClient } from '../storage/apiClient';
 import { spacing } from '../theme';
 import { useTheme } from '../ui/ThemeProvider';
 import { CaseAssignment } from './CaseAssignment';
+import { CheckInsPanel } from './CheckInsPanel';
+import { FollowUpChips } from './FollowUpChips';
 import { CaseReport } from './ThreadDetail';
 import { openThread } from './ThreadList';
 import { listSent, replyProblem, replySent } from './sentApi';
@@ -46,6 +48,8 @@ function SentRow({ api, item, reload }: { api: ApiClient; item: SentCase; reload
       <AppText variant="secondary" color={item.state === 'escalated' ? colors.dangerDark : colors.text}>{t(STATE_LABEL[item.state])}</AppText>
       <CaseAssignment api={api} intakeId={item.intakeId} />
       <CaseReport api={api} id={item.intakeId} />
+      {item.state === 'sent' || item.state === 'replied' ? <FollowUpChips api={api} intakeId={item.intakeId} /> : null}
+      <CheckInsPanel api={api} intakeId={item.intakeId} />
       {item.state === 'escalated'
         ? <Button variant="outline" label={t('sentCases.openThread')} onPress={() => openThread(item.intakeId)} /> : null}
       {item.state === 'sent' ? (

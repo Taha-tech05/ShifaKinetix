@@ -1,6 +1,5 @@
 // After the report, the bot asks in the same thread: the AI chat or a doctor? Each choice is added below as the patient's
 // message and the chat it opens; nothing above is removed. Only drawn behind SafeGuard: a stopped assessment never gets here.
-import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ASSISTANT_ENABLED } from '../config';
@@ -60,7 +59,6 @@ export function Handoff({ initial, doctorFirst = false, doctorLabel }: Props) {
             <Chip key={choice} large label={labels[choice]} selected={doctorFirst && choice === 'doctor'}
               onPress={() => pick(choice)} />
           ))}
-          <Chip large emphasis="quiet" label={t('choice.book')} onPress={() => router.push('/book')} />
         </ChipRow>
       ) : null}
     </View>

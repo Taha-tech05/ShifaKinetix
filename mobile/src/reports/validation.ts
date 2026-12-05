@@ -20,7 +20,7 @@ export function validGate(v: unknown): v is GateOutput {
 const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(text);
 const onlyKeys = (r: Record<string, unknown>, keys: string[]) => Object.keys(r).every((k) => keys.includes(k));
 const DOCTOR_KEYS = ['audience', 'label', 'intakeId', 'region', 'facts', 'gate', 'differential', 'banner', 'downstream', 'narrowing', 'selection', 'painTrace',
-  'muscleNote', 'movementsNotUsed', 'writeUpBy', 'evidence', 'description', 'lateHits'];
+  'muscleNote', 'movementsNotUsed', 'writeUpBy', 'evidence', 'description', 'lateHits', 'aiChat'];
 const ITEM_KEYS = ['condition', 'reason', 'source', 'conditionId', 'rank', 'flagged', 'score', 'matchedFacts', 'contradictedFacts',
   'unknownFacts', 'rankRationale', 'label'];
 const DOWNSTREAM = ['ranked', 'blocked_by_gate', 'no_condition_table'];
@@ -55,6 +55,9 @@ const validDescription = (d: unknown) => record(d) && exactKeys(d, DESCRIPTION_K
   && strings(d.hitQuestionIds) && strings(d.unmappedTopicIds) && oneOf(d.coverage, ['universal_only', 'universal_and_region'])
   && record(d.fields) && exactKeys(d.fields, FIELD_KEYS) && Object.values(d.fields).every(validField)
   && record(d.consent) && exactKeys(d.consent, ['version', 'agreedAt']) && text(d.consent.version) && text(d.consent.agreedAt);
+/** The patient's AI chat before a doctor was asked: exactly these keys per message, oldest first. */
+const validAiChat = (v: unknown) => Array.isArray(v) && v.every((m: unknown) => record(m) && exactKeys(m, ['role', 'kind', 'text', 'at'])
+  && oneOf(m.role, ['patient', 'assistant']) && text(m.kind) && typeof m.text === 'string' && text(m.at));
 const validLateHits = (v: unknown) => Array.isArray(v) && v.every((h: unknown) => record(h)
   && exactKeys(h, ['topicId', 'questionId', 'phraseEntryId', 'language', 'foundBy', 'detectedAt', 'reportedByPhone', 'questionStatus'])
   && text(h.topicId) && textOrNull(h.questionId) && text(h.phraseEntryId) && oneOf(h.language, ['en', 'ur', 'roman'])
@@ -108,7 +111,8 @@ export function validDoctorReport(v: unknown): v is DoctorReport {
     && opt(v.narrowing, (x) => x === null || validNarrowing(x)) && opt(v.selection, (x) => x === null || validSelection(x))
     && opt(v.painTrace, (x) => x === null || validPainTrace(x)) && opt(v.muscleNote, (x) => x === null || text(x))
     && opt(v.movementsNotUsed, strings) && opt(v.writeUpBy, text) && opt(v.evidence, (x) => x === null || validEvidence(x))
-    && opt(v.description, (x) => x === null || validDescription(x)) && opt(v.lateHits, validLateHits);
+    && opt(v.description, (x) => x === null || validDescription(x)) && opt(v.lateHits, validLateHits)
+    && opt(v.aiChat, validAiChat);
 }
 
 export interface PatientReport {

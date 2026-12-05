@@ -1,9 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { ConnectDoctor } from '../../care/ConnectDoctor';
 import { Screen } from '../../components/Screen';
-import { useServer } from '../../server/connection';
 import { useRoleApi } from '../../server/roleAccess';
 import { useCurrentServerStop } from '../../server/serverStop';
+import { useOpenUploadedIntake } from '../../care/useOpenUploadedIntake';
 import { useSession } from '../../store/session';
 import { useT } from '../../store/settings';
 
@@ -15,7 +15,7 @@ export default function Doctor() {
   const t = useT();
   const access = useRoleApi('patient');
   const params = useLocalSearchParams<{ intake?: string; urgent?: string; checkIn?: string }>();
-  const recent = useServer((s) => s.recentIntakeIds[0] ?? null);
+  const recent = useOpenUploadedIntake();
   const verdict = useSession((s) => s.gateVerdict);
   const serverStop = useCurrentServerStop();
   const named = params.intake || null;

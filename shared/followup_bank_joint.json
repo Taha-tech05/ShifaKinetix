@@ -1,0 +1,80 @@
+{
+  "label": "draft, awaiting clinician review",
+  "category": "JOINT_CAPSULE",
+  "status": "TODO: empty scaffold. No question here is written, sourced or reviewed yet, and the app does not ask these questions.",
+  "note": "Follow-up questions for when the structure-type step (shared/structure_type_bank_<region>.json) points to 'Joint or capsule'. Same answer format as every other question: {questionId, type, value, state}; 'Not sure' is state unknown and never counts as 'no'. Never invent medical content: each question needs a real source (no Physiopedia scraping) and the label 'draft, awaiting clinician review'. Patients never see a ranking, a score or a condition name. These questions are never safety questions and never change a gate decision; red flags stay in shared/questions_<region>.json.",
+  "questionTemplate": {
+    "questionId": "TODO: Q_JOINT_<REGION>_<IDEA>, unique",
+    "order": "TODO: 1, 2, 3 ...",
+    "type": "yesno",
+    "text": {
+      "en": "TODO: one idea per question, plain words",
+      "ur": "TODO: Urdu, needs native review",
+      "roman": "TODO: Roman Urdu, needs native review"
+    },
+    "supports": [
+      "TODO: structure ids from mobile/src/regions/data (the region map) that a 'yes' matches"
+    ],
+    "why": {
+      "en": "TODO",
+      "ur": "TODO",
+      "roman": "TODO"
+    },
+    "source": "TODO: URL or citation",
+    "label": "draft, awaiting clinician review"
+  },
+  "regions": {
+    "shoulder": {
+      "todo": "TODO: joint or capsule follow-up questions for the shoulder region, with sources",
+      "questions": []
+    },
+    "knee": {
+      "todo": "TODO: joint or capsule follow-up questions for the knee region, with sources",
+      "questions": []
+    },
+    "lumbar": {
+      "todo": "TODO: joint or capsule follow-up questions for the lumbar region, with sources",
+      "questions": []
+    },
+    "ankle": {
+      "todo": "TODO: joint or capsule follow-up questions for the ankle region, with sources",
+      "questions": []
+    },
+    "neck": {
+      "todo": "TODO: joint or capsule follow-up questions for the neck region, with sources",
+      "questions": []
+    },
+    "hip": {
+      "todo": "TODO: joint or capsule follow-up questions for the hip region, with sources",
+      "questions": []
+    },
+    "elbow": {
+      "todo": "TODO: joint or capsule follow-up questions for the elbow region, with sources",
+      "questions": []
+    },
+    "wrist": {
+      "todo": "TODO: joint or capsule follow-up questions for the wrist region, with sources",
+      "questions": []
+    },
+    "chest": {
+      "todo": "TODO: joint or capsule follow-up questions for the chest region, with sources",
+      "questions": []
+    },
+    "abdomen": {
+      "todo": "TODO: joint or capsule follow-up questions for the abdomen region, with sources",
+      "questions": []
+    },
+    "calf": {
+      "todo": "TODO: joint or capsule follow-up questions for the calf region, with sources",
+      "questions": []
+    },
+    "forearm": {
+      "todo": "TODO: joint or capsule follow-up questions for the forearm region, with sources",
+      "questions": []
+    },
+    "head": {
+      "todo": "TODO: joint or capsule follow-up questions for the head region, with sources",
+      "questions": []
+    }
+  }
+}

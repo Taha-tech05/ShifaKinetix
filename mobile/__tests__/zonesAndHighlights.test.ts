@@ -7,7 +7,9 @@ import shoulderZones from '../../shared/pain_zones_shoulder.json';
 import { locationFields } from '../src/movement/painZones';
 import { movementsFor } from '../src/movement/regionMovements';
 import { mapOf } from '../src/regions/maps';
-import { meshNamesOfStructuresIn } from '../src/regions/regionMap';
+import { meshLevelsOfStructuresIn, meshNamesOfStructuresIn } from '../src/regions/regionMap';
+import { structureIdsOf } from '../src/narrowing/muscles';
+import { REGION_NARROWING } from '../src/narrowing/regionData';
 
 const LISTS = { shoulder: shoulderZones, knee: kneeZones, ankle: ankleZones, lumbar: lumbarZones } as const;
 
@@ -45,6 +47,24 @@ describe('highlights of muscles listed in another region map', () => {
     const id = 'flexor_carpi_radialis_right';
     expect(mapOf('wrist').structures[id]).toBeUndefined();
     expect(meshNamesOfStructuresIn('wrist', [id]).length).toBeGreaterThan(0);
+  });
+
+  it('maps each non-shoulder candidate band onto its model meshes', () => {
+    const candidate = REGION_NARROWING.knee!.muscles[0];
+    const structures = structureIdsOf('knee', candidate.id, 'right');
+    const names = meshNamesOfStructuresIn('knee', structures);
+    const levels = meshLevelsOfStructuresIn('knee', Object.fromEntries(structures.map((id) => [id, 'higher' as const])));
+    expect(names.length).toBeGreaterThan(0);
+    expect(Object.keys(levels).sort()).toEqual([...names].sort());
+    expect(Object.values(levels).every((level) => level === 'higher')).toBe(true);
+  });
+
+  it('ignores candidates that have no mapped mesh', () => {
+    const id = 'flexor_carpi_radialis_right';
+    const names = meshNamesOfStructuresIn('wrist', [id]);
+    const levels = meshLevelsOfStructuresIn('wrist', { [id]: 'higher', not_in_a_map: 'low' });
+    expect(names.length).toBeGreaterThan(0);
+    expect(Object.values(levels).every((level) => level === 'higher')).toBe(true);
   });
 
   it('the elbow map has the biceps, triceps and pronator teres it names (they were missed: their names start with the head)', () => {

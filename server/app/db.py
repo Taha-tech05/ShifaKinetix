@@ -238,6 +238,20 @@ check_ins = Table(
 )
 
 
+# When a doctor wants the patient to check in again (24, 48 or 72 hours), or a reply makes one due at once (hours=0).
+# One row per intake: scheduling again replaces the time, and a check-in marks it done. The check-in itself is check_ins.
+follow_ups = Table(
+    "follow_ups", metadata,
+    Column("intake_id", String(200), ForeignKey("intakes.id"), primary_key=True),
+    Column("due_at", DateTime(timezone=True), nullable=False),
+    Column("hours", Integer, nullable=False, default=0),  # 0 means "now, after a doctor's reply"
+    Column("set_by", String(100), ForeignKey("users.id"), nullable=False),
+    Column("set_at", DateTime(timezone=True), nullable=False),
+    Column("completed_at", DateTime(timezone=True), nullable=True),
+    Column("completed_check_in", String(100), nullable=True),  # the client id of the check-in that completed it
+)
+
+
 # One row per write-in the matcher read. Append-only. The patient's raw words are NOT here (only a hash and the
 # length) and the server keeps no copy of them anywhere.
 answer_matches = Table(

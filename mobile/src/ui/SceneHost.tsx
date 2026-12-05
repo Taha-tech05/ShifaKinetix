@@ -35,6 +35,7 @@ import { useSession } from '../store/session';
 import { useT } from '../store/settings';
 import { Callout } from './Callout';
 import { LegStage } from '../components/movement/LegStage';
+import { LeaderLabels } from '../components/narrowing/LeaderLabels';
 import { LEG_MOVEMENTS } from '../movement/legPose';
 import type { StageProps } from './scene';
 import { TraceBody } from '../trace/TraceBody';
@@ -292,18 +293,40 @@ function StaticMovementStage({ still, side, layer, frameInset, reduceMotion, onS
   still: NonNullable<StageProps['still']>; side: 'right' | 'left'; layer: BodyLayer; frameInset: number; reduceMotion: boolean;
   onStatus: (s: 'loading' | 'ready' | 'plain') => void; onPlayedOnce: () => void;
 }) {
-  const picture = (
+  const t = useT();
+  const [width, setWidth] = useState(0);
+  const [points, setPoints] = useState<{ id: string; x: number; y: number }[]>([]);
+  const labels = still.labels ?? [];
+  const levelText = { higher: t('scene.levelHigh'), moderate: t('scene.levelMedium'), low: t('scene.levelLow') } as const;
+  const named = points.flatMap((p) => {
+    const l = labels.find((x) => x.id === p.id);
+    return l ? [{ ...p, name: l.level ? `${l.name}: ${levelText[l.level]}` : l.name }] : [];
+  });
+  const body = (
     <BodyViewer
       bare
       readOnly
-      layer={layer}
+      layer={still.layer ?? layer}
       frameInset={frameInset}
       highlightedIds={[]}
       onSelect={() => undefined}
       focus={still.focus}
       tintNames={still.tintNames}
+      tintLevels={still.tintLevels}
+      focusTint={still.focusTint}
+      labels={labels.length > 0 ? labels : undefined}
+      onLabels={labels.length > 0 ? setPoints : undefined}
       onStatus={onStatus}
     />
+  );
+  // the possible muscles named next to the body, like the shoulder's stage (Taha's decision, 2026-12-05)
+  const picture = labels.length === 0 ? body : (
+    <View style={styles.fill} onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)}>
+      {body}
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <LeaderLabels width={width} anchors={named} />
+      </View>
+    </View>
   );
   if (!LEG_MOVEMENTS[still.id]) return picture;
   return <LegStage key={still.id} movementId={still.id} side={side} layer={layer} tintNames={still.tintNames} frameInset={frameInset} onPlayedOnce={onPlayedOnce}

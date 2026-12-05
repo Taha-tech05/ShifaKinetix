@@ -22,9 +22,11 @@ from typing import Any, TypedDict
 from langgraph.graph import END, StateGraph
 
 from app import llm as groq_llm
+from app import question_muscles
 from app.audit import AuditLog
 from app.chat_questions import questions_for
 from app.conditions import conditions_for
+from app.gate import bank_for
 from app.narrowing import SPECS, narrow, observed_movements, patient_movements
 from app.ranking import rank
 from app.report import (
@@ -46,18 +48,26 @@ PLANNER_SYSTEM = (
 )
 
 PATIENT_QA_SYSTEM = (
-    "You are a triage assistant for musculoskeletal pain. Answer the patient's questions in plain, short language "
-    "using only the context provided (selected region, answered questions, the muscles that may be involved list, "
-    "and the uncertainty note). Never give a diagnosis or name a condition. Never recommend medicines, doses, "
-    "supplements, diet, exercise, stretching, rest, ice or heat. If asked for any of those, or if you are unsure, "
-    "say you can't advise on that yet and suggest talking to a doctor. Always say a doctor should be seen if "
-    "symptoms get worse or don't improve."
+    "You are a triage assistant for musculoskeletal pain in a university demo app. The fixed safety check has already found "
+    "no danger signs for this patient. Answer the patient's questions in plain, short language (at most about 120 words), using "
+    "the context provided (selected region, answered questions, the muscles that may be involved list, and the uncertainty "
+    "note) and general, widely accepted self-care information. You may give general self-care guidance that is not a "
+    "diagnosis: avoiding movements that clearly make the pain worse for a few days, staying gently active within comfort, "
+    "a cold pack or a warm pack wrapped in a cloth for short periods, posture, sleep position, pacing daily tasks, and gentle "
+    "movement through a comfortable range. Whenever you mention any movement or exercise, add: 'Move only as far as "
+    "comfortable. Stop if pain is sharp or severe.' Never give a diagnosis or name a condition, and never say what the "
+    "patient has: do not write 'you have'. Never use the words injured, torn, tear, ruptured or damaged. Never name or "
+    "recommend medicines, creams, injections, supplements or doses. If a question needs a diagnosis, a medicine or a test, "
+    "say that a doctor can help with that. Always say a doctor should be seen if symptoms get worse, don't improve, or new "
+    "symptoms appear. Write plain text for a phone screen: no markdown, no asterisks, no headings; use '- ' for a list."
 )
 
 
 def answer_patient_question(question: str, *, region: str, answers: list[dict[str, Any]],
-                            muscles: list[str], explanation: str) -> str:
-    """Ask Groq a Q&A question using only the patient's assessment context; errors are handled by the caller."""
+                            muscles: list[str], explanation: str, rewrite_because: list[str] | None = None) -> str:
+    """Ask Groq a Q&A question using only the patient's assessment context; errors are handled by the caller.
+
+    `rewrite_because`: the filter blocked the first reply for these reasons; ask once more for the same answer without them."""
     request = {
         "question": question,
         "region": region,
@@ -65,7 +75,11 @@ def answer_patient_question(question: str, *, region: str, answers: list[dict[st
         "musclesThatMayBeInvolved": muscles,
         "explanation": explanation,
     }
-    return groq_llm.chat(PATIENT_QA_SYSTEM, json.dumps(request, ensure_ascii=False))
+    system = PATIENT_QA_SYSTEM
+    if rewrite_because:
+        system += (" Your previous reply could not be shown because it contained blocked wording "
+                   f"({', '.join(rewrite_because)}). Answer again without any such wording.")
+    return groq_llm.chat(system, json.dumps(request, ensure_ascii=False))
 
 
 class AgentState(TypedDict, total=False):
@@ -123,6 +137,10 @@ def _movements_left(state: AgentState) -> list[str]:
 
 def allowed_tools(state: AgentState) -> tuple[str, ...]:
     """Tools the planner may choose right now. Decided by code from the state."""
+    # Collect at least three available structured follow-ups in report chat before allowing
+    # narrowing/report work. The picker cannot skip these; answered questions are removed below.
+    if state.get("chat_mode") and state.get("asked_count", 0) < 3 and _optional_questions_left(state):
+        return ("ask_question",)
     narrowed, ranked = state.get("narrowing") is not None, state.get("ranking") is not None
     allowed = []
     if not narrowed and not ranked:  # still collecting; once analysis starts, finish it on the same data
@@ -243,14 +261,27 @@ def build_agent(audit: AuditLog, pick_next: Picker | None = None, writer: LLM | 
                 "trace": log(state, f"ask_movement: {movement_id}")}
 
     def narrow_node(state: AgentState) -> dict[str, Any]:
-        return {"narrowing": narrow(state["movements"], _region(state)), "trace": log(state, "narrow")}
+        # The same choice as the doctor report (api.py): a region whose patients do no movements is narrowed from the fixed
+        # muscle questions (the app answers in state["answers"]); every other region from its movement results.
+        region = _region(state)
+        if region in question_muscles.BANKS and not state["movements"]:
+            return {"narrowing": question_muscles.narrow_from_answers(state["answers"], region), "trace": log(state, "narrow")}
+        return {"narrowing": narrow(state["movements"], region), "trace": log(state, "narrow")}
 
     def rank_node(state: AgentState) -> dict[str, Any]:
         # a region with no condition table has no differential: an empty ranking, never another region's
-        chat_ids = {q["id"] for q in questions_for(_region(state))}
-        ranking_answers = [a for a in state["answers"] if a.get("questionId") not in chat_ids]
-        ranking = (rank(ranking_answers, state["movements"], state.get("region_id"), _region(state))
-                   if conditions_for(_region(state)) is not None else [])
+        # Only the region's own safety-bank answers are ranked, exactly as the doctor report ranks them (api.py). The answers
+        # also carry the app's own questions (fork, basics, structure, muscle and chat questions); those are not bank answers
+        # and made rank() refuse the whole list, which failed the chat closed.
+        bank = bank_for(_region(state))
+        ranking_answers = [a for a in state["answers"]
+                           if isinstance(a, dict) and bank is not None and a.get("questionId") in bank.by_id]
+        ranking: list[dict[str, Any]] = []
+        if conditions_for(_region(state)) is not None:
+            try:
+                ranking = rank(ranking_answers, state["movements"], state.get("region_id"), _region(state))
+            except ValueError:  # as the doctor report does (api.py): an unrecognised tapped id is treated as not recorded
+                ranking = rank(ranking_answers, state["movements"], None, _region(state))
         return {"ranking": ranking, "trace": log(state, "rank")}
 
     def build_report(state: AgentState) -> dict[str, Any]:

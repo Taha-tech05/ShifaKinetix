@@ -20,14 +20,16 @@ export function DoctorPanel({ directory }: { directory?: DoctorDirectory }) {
   const live = useMemo(() => (api ? liveDoctorDirectory(api) : undefined), [api]);
   const [acknowledged, setAcknowledged] = useState(false);
   const [sent, setSent] = useState(false);
+  const [showThread, setShowThread] = useState(false);
   const onSent = useCallback(() => setSent(true), []);
 
   return (
     <View style={styles.stack}>
       <Button label={`${t('scene.callHelp')} · ${t('scene.callHelpSub')}`} icon="call-outline" onPress={() => { void Linking.openURL('tel:1122'); }} />
       <SendCase api={access?.api ?? null} intakeId={intakeId} onSent={onSent} />
-      <DoctorList intakeId={intakeId} directory={directory ?? live} onAcknowledged={() => setAcknowledged(true)} />
-      {(acknowledged || sent) && intakeId ? <MyCareThread api={access?.api ?? null} intakeId={intakeId} focused /> : null}
+      {!showThread ? <DoctorList intakeId={intakeId} directory={directory ?? live} onAcknowledged={() => setAcknowledged(true)} /> : null}
+      {(acknowledged || sent) ? <Button variant="outline" label={t(showThread ? 'care.backToDoctors' : 'care.openConversation')} onPress={() => setShowThread((v) => !v)} /> : null}
+      {showThread && intakeId ? <MyCareThread api={access?.api ?? null} intakeId={intakeId} focused /> : null}
     </View>
   );
 }

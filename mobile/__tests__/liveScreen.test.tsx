@@ -142,6 +142,18 @@ describe('live screen: one idea at a time, tap to answer', () => {
     expect(tree).toBeDefined();
   });
 
+  it('refreshes provisional muscle highlights when the selected region changes before the first answer', () => {
+    const tree = render(createElement(LiveScreen));
+    const leftElbow: BodySelection = {
+      regionId: 'elbow_left', subRegionId: 'front', point: { x: -0.35, y: 1.1, z: 0.02 }, hitStructure: null, layer: 'muscle',
+    };
+    act(() => useSession.getState().setSelection(leftElbow));
+    const still = useScene.getState().stage?.still;
+    expect(still?.tintNames.length).toBeGreaterThan(1);
+    expect(still?.tintNames.some((name) => name.includes('Brachialis_musclel'))).toBe(true);
+    expect(tree).toBeDefined();
+  });
+
   it('"I tried it", then a chip: the answer is stored, the gate and narrowing run, and the next movement shows', async () => {
     seedMuscleLeads();
     const tree = render(createElement(LiveScreen));
@@ -368,8 +380,9 @@ describe('result screen = the last live state', () => {
     // the result tells the shared full-screen body (report/_layout) what to show
     const stage = useScene.getState().stage as unknown as { highlightIds: string[]; labelIds?: string[]; levels?: unknown; paused: boolean };
     expect(stage.highlightIds).toEqual(live.candidates.map((c) => c.muscleId));
-    expect(stage.labelIds).toBeUndefined();
-    expect(stage.levels).toBeUndefined();
+    // Taha's decision, 2026-12-05: the body names each possible muscle with its level (the list in the chat stays by name, no level)
+    expect(stage.labelIds).toEqual(live.candidates.map((c) => c.muscleId));
+    expect(stage.levels).toEqual(Object.fromEntries(live.candidates.map((c) => [c.muscleId, c.band])));
     expect(stage.paused).toBe(true);
   });
 

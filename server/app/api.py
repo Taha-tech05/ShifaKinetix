@@ -22,13 +22,16 @@ from sqlalchemy.exc import IntegrityError
 from app import (
     accounts_api,
     assignment,
+    care_status,
     case_send,
+    chat,
     chat_api,
     checkin,
     db,
     description_api,
     doctors,
     evidence,
+    followup,
     matcher_api,
     progress,
     question_muscles,
@@ -286,7 +289,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             if own is None:
                 rows = [{**r, "patientName": threads.patient_name(c, r["patientId"])} for r in rows]
             else:
-                rows = [{k: v for k, v in r.items() if k != "patientId"} for r in rows]
+                rows = care_status.with_care_status(c, [{k: v for k, v in r.items() if k != "patientId"} for r in rows])
             return {"intakes": rows, "total": store.count_intakes(c, own, reader)}
 
     @app.get("/intakes/{intake_id}/gate")
@@ -328,6 +331,7 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             canonical = store.current_answers(c, intake_id)
             context = store.current_context(c, intake_id)
             description = description_api.doctor_payload(c, intake_id)
+            ai_chat = chat.ai_chat_history(c, intake_id)
             store.record_doctor_action(c, intake_id, user["id"], "viewed_doctor_report")
         report: dict[str, Any] = {
             "audience": "doctor",
@@ -346,6 +350,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             "movementsNotUsed": [],
             "evidence": None,
             "description": description,
+            # the AI chat the patient had before asking for a doctor (patient messages and the AI's replies), oldest first
+            "aiChat": ai_chat,
         }
         if completion is not None:
             report["completion"] = completion
@@ -425,6 +431,8 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
     accounts_api.add_routes(app, engine, error=error)
     checkin.add_routes(app, engine, patient=patient, current_user=current_user,
                        readable_intake=readable_intake, error=error)
+    followup.add_routes(app, engine, patient=patient, doctor=doctor, current_user=current_user,
+                        readable_intake=readable_intake, error=error, case_state=case_send.state_of)
     description_api.add_routes(app, engine, patient=patient, current_user=current_user,
                                readable_intake=readable_intake, error=error)
     return app

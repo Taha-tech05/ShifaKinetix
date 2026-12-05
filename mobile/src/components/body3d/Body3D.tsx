@@ -81,6 +81,14 @@ export interface Body3DProps {
   highlightNames?: string[];
   /** Mesh names of a zone to shade with ONE uniform translucent tint (tintColor, a hex colour from the theme). No outline meshes, so it is cheap. Cleared when the list is empty or the body unmounts. */
   tintNames?: string[];
+  /** Qualitative narrowing strength per tint mesh, used to vary how strongly each possible muscle is highlighted. */
+  tintLevels?: Record<string, 'low' | 'moderate' | 'higher'>;
+  /** Frame the camera on the tinted meshes (the possible muscles) instead of the fixed `focus` point; `focus` keeps the turn and the least zoom. */
+  focusTint?: boolean;
+  /** Possible muscles to label: each one's meshes; its centre is followed on screen and reported with onLabels (Taha's decision, 2026-12-05). */
+  labels?: { id: string; meshNames: string[] }[];
+  /** Screen positions (px, inside the canvas) of the labels' centres, a few times a second and only when they moved. */
+  onLabels?: (points: { id: string; x: number; y: number }[]) => void;
   tintColor?: string;
   /** Turn the body at the start, in radians. 0 faces the viewer. */
   initialYaw?: number;
@@ -95,7 +103,7 @@ export interface Body3DProps {
 
 type Highlighted = { part: LoadedPack['parts'][number]; index: number; outline: THREE.Mesh | null };
 
-function Scene({ pack, layer, sex, highlightNames, tintNames, tintColor, onPick, onFirstFrame, control, anchor, onProject, frameInset = 0, focus, markers, markerColor, draw, queue }: Body3DProps & { control: React.MutableRefObject<Control>; queue: React.MutableRefObject<DrawQueue> }) {
+function Scene({ pack, layer, sex, highlightNames, tintNames, tintLevels, focusTint, labels, onLabels, tintColor, onPick, onFirstFrame, control, anchor, onProject, frameInset = 0, focus, markers, markerColor, draw, queue }: Body3DProps & { control: React.MutableRefObject<Control>; queue: React.MutableRefObject<DrawQueue> }) {
   const framing = useMemo(() => newFraming(), []);
   const projectTmp = useMemo(() => ({ p: new THREE.Vector3(), cam: new THREE.Vector3() }), []);
   const pivot = useRef<THREE.Group>(null);
@@ -161,22 +169,94 @@ function Scene({ pack, layer, sex, highlightNames, tintNames, tintColor, onPick,
 
   // The pointed zone: one uniform translucent tint over every mesh of its sub-regions (reuses the loaded meshes, only recolours vertex ranges)
   const tinted = useRef<Highlighted[]>([]);
-  const tintKey = `${tintColor ?? ''}|${(tintNames ?? []).join('|')}`;
+  const tintKey = `${tintColor ?? ''}|${(tintNames ?? []).join('|')}|${JSON.stringify(tintLevels ?? {})}`;
   useEffect(() => {
     for (const h of tinted.current) restoreMesh(h.part, h.index);
     tinted.current = [];
     if (!tintNames || tintNames.length === 0 || !tintColor) return; // the colour always comes from the theme
     const c = new THREE.Color(tintColor); // Color works in linear space, like the vertex colours
-    const tint = { rgb: [c.r, c.g, c.b] as const, mix: TINT_MIX };
+    const tintFor = (name: string) => {
+      const level = tintLevels?.[name];
+      const mix = level === 'higher' ? 1 : level === 'moderate' ? 0.6 : level === 'low' ? 0.3 : 1;
+      return { rgb: [c.r, c.g, c.b] as const, mix: TINT_MIX * mix };
+    };
     const next: Highlighted[] = [];
     for (const n of tintNames) {
       const e = meshIndex.get(n);
       if (!e || !e.part.mesh.visible) continue;
-      highlightMesh(e.part, e.index, tint);
+      highlightMesh(e.part, e.index, tintFor(n));
       next.push({ part: e.part, index: e.index, outline: null });
     }
     tinted.current = next;
   }, [pack, layer, tintKey, meshIndex]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The possible muscles move as the answers come in: frame them, like the shoulder's stage does. Model-space box of the tinted meshes
+  // (positions are stored quantised per part: value / 32767 * half + centre), sampled sparsely; the zoom stays between the region's
+  // own framing and 1.6 times it, so the region never leaves the screen.
+  const tintFocus = useMemo<BodyFocus | null>(() => {
+    if (!focusTint || !focus || !tintNames || tintNames.length === 0) return null;
+    const lo = [Infinity, Infinity, Infinity];
+    const hi = [-Infinity, -Infinity, -Infinity];
+    for (const n of tintNames) {
+      const e = meshIndex.get(n);
+      if (!e) continue;
+      const { part, index } = e;
+      const half = [part.mesh.scale.x, part.mesh.scale.y, part.mesh.scale.z];
+      const centre = [part.mesh.position.x, part.mesh.position.y, part.mesh.position.z];
+      const start = part.vStart[index];
+      const count = part.vCount[index];
+      const step = Math.max(1, Math.floor(count / 200));
+      for (let v = 0; v < count; v += step) {
+        const g = (start + v) * 3;
+        for (let a = 0; a < 3; a++) {
+          const x = (part.positions[g + a] / 32767) * half[a] + centre[a];
+          if (x < lo[a]) lo[a] = x;
+          if (x > hi[a]) hi[a] = x;
+        }
+      }
+    }
+    if (!Number.isFinite(lo[0])) return null;
+    const height = pack.meta.bbox.max[1] - pack.meta.bbox.min[1];
+    const extent = Math.max(hi[0] - lo[0], hi[1] - lo[1], 1e-6);
+    const zoom = Math.min(focus.zoom * 1.6, Math.max(focus.zoom, (0.4 * height) / extent));
+    return { point: { x: (lo[0] + hi[0]) / 2, y: (lo[1] + hi[1]) / 2, z: (lo[2] + hi[2]) / 2 }, zoom, yaw: focus.yaw };
+  }, [focusTint, focus, tintKey, meshIndex, pack]); // eslint-disable-line react-hooks/exhaustive-deps
+  const viewFocus = tintFocus ?? focus;
+
+  // label anchors: the model-space centre of each labelled muscle's meshes (sampled sparsely, decoded like the tint focus box)
+  const labelKey = (labels ?? []).map((l) => `${l.id}:${l.meshNames.join(',')}`).join('|');
+  const labelCentres = useMemo(() => {
+    const out: { id: string; point: THREE.Vector3 }[] = [];
+    for (const l of labels ?? []) {
+      const sum = [0, 0, 0];
+      let n = 0;
+      for (const name of l.meshNames) {
+        const e = meshIndex.get(name);
+        if (!e) continue;
+        const { part, index } = e;
+        const half = [part.mesh.scale.x, part.mesh.scale.y, part.mesh.scale.z];
+        const centre = [part.mesh.position.x, part.mesh.position.y, part.mesh.position.z];
+        const start = part.vStart[index];
+        const count = part.vCount[index];
+        const step = Math.max(1, Math.floor(count / 100));
+        for (let v = 0; v < count; v += step) {
+          const g = (start + v) * 3;
+          for (let a = 0; a < 3; a++) sum[a] += (part.positions[g + a] / 32767) * half[a] + centre[a];
+          n++;
+        }
+      }
+      if (n > 0) out.push({ id: l.id, point: new THREE.Vector3(sum[0] / n, sum[1] / n, sum[2] / n) });
+    }
+    return out;
+  }, [labelKey, meshIndex]); // eslint-disable-line react-hooks/exhaustive-deps
+  const labelsLast = useRef({ at: 0, key: '' });
+  useEffect(() => {
+    // no labels any more: clear the ones on screen
+    if (labelCentres.length === 0 && onLabels && labelsLast.current.key !== '') {
+      labelsLast.current.key = '';
+      onLabels([]);
+    }
+  }, [labelCentres, onLabels]);
+
   useEffect(
     () => () => {
       for (const h of tinted.current) restoreMesh(h.part, h.index);
@@ -186,7 +266,7 @@ function Scene({ pack, layer, sex, highlightNames, tintNames, tintColor, onPick,
   );
 
   // eslint-disable-next-line react-hooks/immutability -- imperative three.js highlight bookkeeping kept in a ref
-  useFrame(({ camera, size }, dt) => {
+  useFrame(({ camera, size, clock }, dt) => {
     const c = control.current;
     if (pivot.current) {
       pivot.current.rotation.y = c.yaw;
@@ -194,8 +274,8 @@ function Scene({ pack, layer, sex, highlightNames, tintNames, tintColor, onPick,
     }
     // focus: slide the camera sideways and move it closer, so the focus point sits in the middle of the free area
     /* eslint-disable react-hooks/immutability -- the camera control is a mutable ref shared with the gesture handler and the frame loop */
-    if (focus) c.lastFocus = focus;
-    c.focusAmt += ((focus ? 1 : 0) - c.focusAmt) * Math.min(1, dt * 6);
+    if (viewFocus) c.lastFocus = viewFocus;
+    c.focusAmt += ((viewFocus ? 1 : 0) - c.focusAmt) * Math.min(1, dt * 6);
     if (c.focusAmt < 0.001) c.focusAmt = 0;
     /* eslint-enable react-hooks/immutability */
     let px = 0;
@@ -236,6 +316,24 @@ function Scene({ pack, layer, sex, highlightNames, tintNames, tintColor, onPick,
       const d = pl < 1e-4 ? 1 : (cam.x * local.x + cam.z * local.z) / (cl * pl);
       const facing = Math.min(1, Math.max(0, (d + 0.35) / 0.35));
       onProject({ x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height, facing });
+    }
+
+    // label positions: projected a few times a second, reported only when they moved (no React state in the frame loop)
+    if (onLabels && labelCentres.length > 0 && pivot.current && clock.elapsedTime - labelsLast.current.at > 0.12) {
+      labelsLast.current.at = clock.elapsedTime;
+      pivot.current.updateMatrixWorld(true);
+      camera.updateMatrixWorld(true);
+      const pts = labelCentres.map(({ id, point }) => {
+        const q = projectTmp.p.copy(point).sub(fitted.center).multiplyScalar(fitted.scale);
+        pivot.current!.localToWorld(q);
+        q.project(camera);
+        return { id, x: Math.round(((q.x + 1) / 2) * size.width), y: Math.round(((1 - q.y) / 2) * size.height) };
+      });
+      const k = pts.map((q) => `${q.id}:${q.x}:${q.y}`).join('|');
+      if (k !== labelsLast.current.key) {
+        labelsLast.current.key = k;
+        onLabels(pts);
+      }
     }
 
     // drawing: a few queued samples per frame, in order

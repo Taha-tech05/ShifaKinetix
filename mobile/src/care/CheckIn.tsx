@@ -26,6 +26,8 @@ interface Props {
   intakeId: string | null;
   /** The assessment's region when the caller knows it. Otherwise the phone's saved record is read. */
   region?: string;
+  /** Called once the server stored the check-in, so the thread can refresh its follow-up card. */
+  onSent?: (reply: CheckInReply) => void;
 }
 
 /**
@@ -34,7 +36,7 @@ interface Props {
  * or without the server. There is no free-text note: typed words go only to the matcher or the chat route.
  * A calm result is shown only when the server's gate said so; a check-in that could not be sent is never reported as calm.
  */
-export function CheckIn({ api, intakeId, region: known }: Props) {
+export function CheckIn({ api, intakeId, region: known, onSent }: Props) {
   const t = useT();
   const [region, setRegion] = useState<string | null | undefined>(known);
 
@@ -49,12 +51,12 @@ export function CheckIn({ api, intakeId, region: known }: Props) {
   if (!intakeId) return <Note text={t('care.threadNoIntake')} />;
   if (region === undefined) return <Note text={t('care.listLoading')} />;
   if (region === null || checkInQuestions(region).length === 0) return <Note text={t('checkIn.unknownArea')} />;
-  return <Steps key={`${intakeId}:${region}`} api={api} intakeId={intakeId} region={region} />;
+  return <Steps key={`${intakeId}:${region}`} api={api} intakeId={intakeId} region={region} onSent={onSent} />;
 }
 
 type Sending = { state: 'idle' | 'sending' } | { state: 'sent'; reply: CheckInReply } | { state: 'failed'; error: CareError };
 
-function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; region: string }) {
+function Steps({ api, intakeId, region, onSent }: { api: ApiClient; intakeId: string; region: string; onSent?: (reply: CheckInReply) => void }) {
   const t = useT();
   const { colors } = useTheme();
   const questions = checkInQuestions(region);
@@ -92,8 +94,9 @@ function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; re
           firedRules: [], answers: given });
       }
       setSending({ state: 'sent', reply });
+      onSent?.(reply);
     } catch (e) { setSending({ state: 'failed', error: careError(e) }); } finally { busy.current = false; }
-  }, [api, intakeId, checkInId, hold]);
+  }, [api, intakeId, checkInId, hold, onSent]);
 
   /** The conversation so far: how they are, then each question with the patient's own answer. Added to only. */
   const said = (a: SafetyAnswer) => {
@@ -115,6 +118,12 @@ function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; re
   ) : null;
   const question = questions[answers.length];
   const done = phoneStop !== null || (how !== null && !question);
+  const reply = sending.state === 'sent' ? sending.reply : null;
+  const urgent = phoneStop === 'urgent' || reply?.gate.verdict === 'RED_FLAG';
+  useEffect(() => {
+    // Worsening must not be rendered as a calm check-in. The gate still independently decides danger answers above.
+    if (how === 'worse' && sending.state === 'sent' && !urgent) router.replace('/report/urgent');
+  }, [how, sending.state, urgent]);
 
   const give = (value: SafetyAnswer['value']) => {
     if (!how || !question || phoneStop) return;
@@ -164,8 +173,6 @@ function Steps({ api, intakeId, region }: { api: ApiClient; intakeId: string; re
     );
   }
 
-  const reply = sending.state === 'sent' ? sending.reply : null;
-  const urgent = phoneStop === 'urgent' || reply?.gate.verdict === 'RED_FLAG';
   const unclear = !urgent && (phoneStop === 'unclear' || reply?.gate.verdict === 'CLARIFY' || (reply?.askAgain.length ?? 0) > 0);
   const delivery = sending.state === 'failed' ? (
     <Card tone="gray">

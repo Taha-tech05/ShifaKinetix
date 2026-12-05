@@ -16,7 +16,7 @@ export function liveDoctorDirectory(api: ApiClient, onlyOpen = true): DoctorDire
       const result = await assignDoctor(api, intakeId, doctorId);
       // only a red flag is recorded (complete: false): sending can never clear or soften a stop
       recordServerGate(intakeId, result.gate, false);
-      return { status: result.state === 'sent' || result.state === 'replied' ? 'acknowledged' : 'not_sent' };
+      return { status: result.state === 'sent' || result.state === 'replied' ? 'acknowledged' : result.state === 'escalated' ? 'escalated' : 'not_sent' };
     },
   };
 }

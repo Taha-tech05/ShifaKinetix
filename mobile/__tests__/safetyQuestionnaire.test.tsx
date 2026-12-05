@@ -82,8 +82,9 @@ test('the low-risk path asks seven short questions, never repeats how it started
   expect(saved.size).toBe(8);
   await act(async () => { tree.update(<Safe />); });
   await press('Continue');
-  expect(replace).toHaveBeenLastCalledWith('/report/describe'); // the optional description comes first
-  expect(routeAfterSafe('region', useSession.getState().movementsBlocked)).toBe('/report/movement?i=0'); // and then this
+  // the optional description is asked before the safety questions (Taha's flow, 2026-12-05), so SAFE goes straight on
+  expect(replace).toHaveBeenLastCalledWith('/report/movement?i=0');
+  expect(routeAfterSafe('region', useSession.getState().movementsBlocked)).toBe('/report/movement?i=0');
 });
 
 test('the basics pain score is reused too: six questions to answer', async () => {
@@ -142,8 +143,9 @@ test('an injury start (from the basics) asks about shape, then advises a doctor 
   expect(text()).toContain('The pain started after an injury or accident');
   expect(text()).toContain('We will skip the movement checks');
   await press('Continue');
-  expect(replace).toHaveBeenLastCalledWith('/report/describe'); // the optional description comes first
-  expect(routeAfterSafe('region', useSession.getState().movementsBlocked)).toBe('/report/followup'); // and then this
+  // the optional description is asked before the safety questions (Taha's flow, 2026-12-05), so SAFE goes straight on
+  expect(replace).toHaveBeenLastCalledWith('/report/followup');
+  expect(routeAfterSafe('region', useSession.getState().movementsBlocked)).toBe('/report/followup');
 });
 
 test('two signs together are urgent, with the reasons shown', async () => {

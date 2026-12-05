@@ -12,7 +12,7 @@ import { descriptionSender } from '../src/description/adapter';
 import { CONSENT_VERSION, MAX_DESCRIPTION } from '../src/description/contract';
 import type { ApiClient } from '../src/storage/apiClient';
 import type { TypedDescription } from '../src/description/contract';
-import { DescriptionStep } from '../src/description/DescriptionStep';
+import { DescriptionStep, DescriptionUpload } from '../src/description/DescriptionStep';
 import { DescriptionManager } from '../src/description/DescriptionManager';
 import { afterTrace, descriptionEnabled } from '../src/description/flow';
 import { clearHolds, releaseHold, useHolds } from '../src/description/holds';
@@ -46,9 +46,9 @@ describe('where the step sits', () => {
     expect(descriptionEnabled()).toBe(true);
     expect(afterTrace('region', false)).toBe('/report/describe');
     process.env.EXPO_PUBLIC_DESCRIPTION = '0';
-    expect(afterTrace('region', false)).toBe('/report/movement?i=0');
-    expect(afterTrace('exact', false)).toBe('/report/followup');
-    expect(afterTrace('region', true)).toBe('/report/followup');
+    expect(afterTrace('region', false)).toBe('/report/basics');
+    expect(afterTrace('exact', false)).toBe('/report/basics');
+    expect(afterTrace('region', true)).toBe('/report/basics');
   });
 });
 
@@ -170,19 +170,20 @@ describe('the screen', () => {
       act(() => tree.unmount());
     });
 
-  test('without a server confirmation, saving makes no claim that upload succeeded', async () => {
+  test('the description is kept locally here and does not upload before the assessment finishes', async () => {
     await mount();
     await press(t('describe.agree'));
     await type('a bit sore');
     await press(t('describe.keep'));
-    expect(dump()).toContain(t('describe.uploadOnly'));
+    expect(dump()).toContain(t('describe.savedLocal'));
+    expect(useDescription.getState().uploaded).toBe(false);
     act(() => tree.unmount());
   });
 
-  test('an unconfirmed upload can be retried; deletion appears only after the server acknowledges storage', async () => {
+  test('the completed assessment uploads the consented description, then offers deletion', async () => {
     const api = {
       patientDescription: jest.fn(async () => ({ stored: false as const })),
-      saveDescription: jest.fn().mockRejectedValueOnce(new Error('network')).mockResolvedValue(undefined),
+      saveDescription: jest.fn(async () => undefined),
       deleteDescription: jest.fn(async () => undefined),
     };
     useServer.setState({ api: api as never, identity: { id: 'patient-1', role: 'patient' }, status: 'connected' });
@@ -190,10 +191,14 @@ describe('the screen', () => {
     await press(t('describe.agree'));
     await type('a bit sore');
     await press(t('describe.keep'));
+    expect(api.saveDescription).not.toHaveBeenCalled();
+    expect(dump()).toContain(t('describe.savedLocal'));
+    await act(async () => { tree.unmount(); tree = create(<DescriptionUpload intakeId="intake-1" />); });
+    await act(async () => { await wait(); });
     expect(api.saveDescription).toHaveBeenCalledTimes(1);
-    expect(dump()).toContain(t('describe.notSent'));
-    await press(t('describe.retrySend'));
-    expect(api.saveDescription).toHaveBeenCalledTimes(2);
+    expect(useDescription.getState().uploaded).toBe(true);
+    act(() => tree.unmount());
+    await mount();
     expect(dump()).toContain(t('describe.noted'));
     await press(t('describe.deleteSaved'));
     expect(api.deleteDescription).toHaveBeenCalledWith('intake-1');

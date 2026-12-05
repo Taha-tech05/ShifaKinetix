@@ -19,7 +19,7 @@ from typing import Any
 from fastapi import Body, Depends, FastAPI
 from sqlalchemy import Connection, Engine, insert, select
 
-from app import db, phrase_detector, store, threads
+from app import db, followup, phrase_detector, store, threads
 from app.gate import Bank, bank_for, is_valid_answer
 from app.report import referral_for
 from app.session_gate import canonical_ids
@@ -127,6 +127,7 @@ def handle_check_in(c: Connection, intake_id: str, patient_id: str, body: dict[s
     c.execute(insert(db.check_ins).values(
         intake_id=intake_id, client_id=client_id, status=status, note=note, request_hash=request,
         gate_verdict=gate["verdict"]))
+    followup.mark_completed(c, intake_id, client_id)  # the scheduled follow-up, if any, is done
     # a new danger sign on a case already flagged; before the first escalation below, so that one is not counted twice
     threads.note_new_danger(c, intake_id, gate, {"checkIn": client_id, "detected": opened},
                             entered={a["questionId"] for a in answers}, typed=bool(opened))

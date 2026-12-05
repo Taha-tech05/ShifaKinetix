@@ -134,7 +134,12 @@ export function evaluateLive(input: NarrowingInput, mode: IntakeMode = 'region')
   const structure: LiveStructure = { asked: st.asked, nonUnknown: st.nonUnknown, status: st.status, leader: st.leader, categories: st.scores };
   // A narrowing without structure types (a replacement that does not know them) keeps the plain muscle flow.
   const available = cats.length > 0;
-  const muscleLeads = !available || (st.status === 'separated' && st.leader === 'MUSCLE_TENDON');
+  const structureComplete = sc.asked >= structureStepCount(region);
+  // Every structure question asked, at least one really answered, and no structure type stands out: the muscle questions are asked
+  // next instead of ending at "unclear". Most regions have only a few structure questions, so this was where their muscle
+  // narrowing never started. A clear bone, joint or nerve lead still ends the step, and only "Not sure" answers still end "unclear".
+  const unclearGoesOn = available && structureComplete && sc.nonUnknown > 0 && st.status !== 'separated';
+  const muscleLeads = !available || (st.status === 'separated' && st.leader === 'MUSCLE_TENDON') || unclearGoesOn;
   const totalNonUnknown = nonUnknown + sc.nonUnknown;
   const bandsVisible = totalNonUnknown >= NARROWING.minAnswersForBands;
 
@@ -148,7 +153,6 @@ export function evaluateLive(input: NarrowingInput, mode: IntakeMode = 'region')
 
   // is the question set finished?
   const muscleCapped = asked >= muscleStepCount(mode, region, input.trace?.questionIds.length);
-  const structureComplete = sc.asked >= structureStepCount(region);
   const muscleEarlyStop = muscleLeads && separated && bandsVisible && st.status === 'separated';
   const finished = muscleLeads ? muscleCapped || muscleEarlyStop || (!available && separated) : structureComplete;
   const concludedNonMuscle = finished && !muscleLeads;

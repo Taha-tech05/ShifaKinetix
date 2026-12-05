@@ -117,9 +117,11 @@ test('an unavailable doctor is marked, cannot be chosen, and the availability no
 test('with no confirmed assessment nothing is sent', async () => {
   const d = directory();
   await render(<DoctorList intakeId={null} directory={d} />);
-  await press(t('doctorList.confirm'));
+  const confirm = pressables(t('doctorList.confirm'))[0];
+  expect(confirm.props.accessibilityState.disabled).toBe(true);
   expect(d.assign).not.toHaveBeenCalled();
-  expect(dump()).toContain(t('doctorList.notSent'));
+  expect(dump()).toContain(t('doctorList.noAssessment'));
+  expect(dump()).not.toContain(t('doctorList.notSent'));
 });
 
 test.each([
@@ -139,6 +141,8 @@ test('in the thread, a doctor conversation opens only after the acknowledgement'
   act(() => tree.unmount());
   await render(<DoctorPanel directory={directory()} />);
   await press(t('doctorList.confirm'));
+  expect(has('MyCareThread')).toBe(false);
+  await press(t('care.openConversation'));
   expect(has('MyCareThread')).toBe(true);
 });
 
