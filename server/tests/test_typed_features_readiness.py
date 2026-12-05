@@ -106,6 +106,10 @@ def test_the_matcher_names_the_opened_question_and_answers_nothing(api, patient,
     before = answer_count(api, intake)
     reply = api.post("/answers/match", headers=patient, json={
         "intake_id": intake, "question_id": entry["questionId"], "text": entry["phrases"][0], "lang": entry["lang"]})
+    if entry["lang"] not in phrase_detector.READY_LANGUAGES:  # since #169 the matcher refuses a language not yet reviewed
+        assert reply.status_code == 409 and reply.json()["detail"]["code"] == "LANGUAGE_NOT_ENABLED", reply.text
+        assert answer_count(api, intake) == before
+        return
     assert reply.status_code == 200, reply.text
     data = reply.json()
     assert data["red_flag_hit"] is True and entry["questionId"] in data["opened_question_ids"]

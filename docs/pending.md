@@ -43,18 +43,35 @@ Draft, awaiting clinician review. Demo only. Decisions below are Taha's (CLAUDE.
   structure step as "unclear" before any muscle question. Taha's decision: an answered-but-unclear structure step continues to the
   muscle questions; only "Not sure" throughout still ends unclear, and a clear bone/joint/nerve lead still ends the step. The still
   body now frames the possible muscles (`Body3D focusTint`), and a tapped bone keeps its layer when there are no candidates.
-- **Joint, bone and nerve follow-up questions in the AI chat (Taha's decision, 2026-12-05):** `shared/followup_bank_joint.json`,
-  `_bone.json`, `_nerve.json`, one section per region, with Zaid's sources (PR #171). Most of their questions are the structure-step
-  questions themselves (night pain, bone spot, tingling, numbness, catch, click, give-way and the shoulder's own), which the patient
-  has already answered by the time the step ends; each bank also has one new question (morning stiffness for joint, pain building
-  over weeks for bone, pain spreading from the neck or lower back into a limb for nerve), now placed in all 13 regions
-  (`newQuestionId`). When the structure step ends on a joint, bone or nerve, the result screen no longer shows "This may not be a
-  muscle problem"; the AI panel starts the chat with `structureType` and the chat asks that type's questions not yet answered,
-  then its own questions, then its explanation (no muscle named) and Q&A. The answers are in the doctor report's AI chat.
-  Code: `server/app/chat_questions.py` (`followup_questions`), `chat.py`, `chat_api.py`, `agent.py`; mobile `handoff/AiPanel.tsx`,
-  `care/chatApi.ts`, `narrowing/live.ts` (`followupType`). Tests: `server/tests/test_chat_followups.py` (every region and type),
-  `test_followup_banks.py`, mobile `assistantIntake`, `careChatApi`, `structureType`, `narrowingUx`. TODO (team): more sourced
-  follow-up questions per region; the region list of empty sections is not yet corrected (Taha, 2026-12-05: left for later).
+- **Joint, bone and nerve follow-up banks (partly written, 2026-12-05):** `shared/followup_bank_joint.json`, `_bone.json`,
+  `_nerve.json`, one section per region. Zaid's sourced questions (PR #171) are split by region: a question taken from a
+  structure bank goes to every region whose structure bank asks it, with that region's wording and weights and its own id
+  (`Q_<CAT>_<REGION>_<IDEA>`, `structureQuestionId` names the original).
+  - **Placed and filled (Zaid, agreed with Taha, 2026-12-05):** the three new questions are placed (`placedFrom` names the
+    original): morning stiffness in shoulder, elbow, wrist, hip, knee, ankle; pain building over weeks in hip, knee, calf,
+    ankle; pain spreading into an arm or leg in neck, lumbar and every arm and leg region. New sourced questions fill neck
+    joint (NHS cervical spondylosis), chest nerve (StatPearls intercostal neuralgia) and abdomen nerve (AAFP 2018 abdominal
+    wall pain). Abdomen joint and forearm joint are left empty on purpose, with a note. Zaid wrote the Roman Urdu of the three
+    new questions (the Urdu script follows it) and checked the three sources; weights are software policy. All draft, awaiting clinician review.
+  - **More questions (Zaid, 2026-12-05):** lumbar joint (morning stiffness that eases with movement, NHS ankylosing
+    spondylitis) and head nerve (sudden electric-shock face pain, NHS trigeminal neuralgia). Each was checked against the
+    region's safety, structure, narrowing, chat and follow-up questions, so it is not asked elsewhere. Not added because
+    every sourced option is already asked elsewhere: chest joint (pressing a rib, near the breastbone, turning the trunk),
+    head joint (jaw clicking, locking and pain when eating are safety questions), bone after an injury in the arm regions,
+    chest and neck (the safety questions ask about a fall or accident). No non-repeating source found yet: bone for
+    shoulder, elbow, wrist, forearm, neck, lumbar, chest, abdomen, head; calf joint. Zaid wrote the Roman Urdu of the two new
+    questions (the Urdu script follows it); the supporting NHS lines are quoted in `sourceSection`.
+  - **Agreed with Taha:** a follow-up that repeats a structure question (`structureQuestionId`) is not asked again; the
+    structure-step answer is reused.
+  - **Asked in the AI chat (Taha's decision, 2026-12-05):** when the structure step ends on a joint, bone or nerve, the result
+    screen no longer shows "This may not be a muscle problem"; the AI panel starts the chat with `structureType` and the chat
+    asks that type's questions for the region that the patient has not already answered in the structure step
+    (`structureQuestionId`), then its own questions, then its explanation (no muscle named) and Q&A. The answers are in the
+    doctor report's AI chat. A region with an empty section for the type goes straight to the chat's own questions.
+    Code: `server/app/chat_questions.py` (`followup_questions`), `chat.py`, `chat_api.py`, `agent.py`; mobile
+    `handoff/AiPanel.tsx`, `care/chatApi.ts`, `narrowing/live.ts` (`followupType`). Tests: `server/tests/test_chat_followups.py`,
+    mobile `assistantIntake`, `careChatApi`, `structureType`, `narrowingUx`.
+  `server/tests/test_followup_banks.py` checks coverage and that every written question has a source, the label and no TODO left.
 - **Flow order (Taha's decision):** pain trace and typed description before the red-flag questions (CLAUDE.md section 3).
 - Tests changed to match these decisions: `test_chat.py` (prompt rules), `liveDirectory`, `painExtent`, `describeRoute`,
   `doctorRoute`, `caseAssignment`, `safetyQuestionnaire`, `structureType`, `narrowingUx`. New: `server/tests/test_chat_workflow.py`,

@@ -3,8 +3,9 @@
 
 When the phone's structure step ends on a joint, bone or nerve, the phone says so when it starts the AI chat. The chat then asks
 that category's fixed follow-up questions for the region (shared/followup_bank_<key>.json) before its own questions, leaving out
-any the patient already answered in the structure step, in every region. The gate is not changed by any of it. Fictional input
-only. Draft, awaiting clinician review.
+any the patient already answered in the structure step, in every region. Which questions a region has is decided by the banks
+(Zaid placed each one only where its source applies, PR #177), so the expectations below are read from them. The gate is not
+changed by any of it. Fictional input only. Draft, awaiting clinician review.
 """
 
 import json
@@ -17,7 +18,6 @@ from test_region_sync import cases, post
 from app.chat_questions import FOLLOWUP_BANKS, REGIONS, followup_questions, questions_for
 from app.gate import BANKS, SHARED_DIR
 
-NEW = {"JOINT_CAPSULE": "MORNING_STIFF", "BONE": "LOAD_WEEKS", "NERVE_NECK": "SPREAD"}
 PREFIX = {"JOINT_CAPSULE": "JOINT", "BONE": "BONE", "NERVE_NECK": "NERVE"}
 
 
@@ -66,11 +66,16 @@ def chat_through(api, who, intake, first):
     return asked, reply
 
 
-def test_every_region_has_the_new_question_of_each_category():
+def bank_questions(region, category):
+    data = json.loads((SHARED_DIR / f"followup_bank_{FOLLOWUP_BANKS[category]}.json").read_text(encoding="utf-8"))
+    return sorted(data["regions"][region]["questions"], key=lambda q: q.get("order", 0))
+
+
+def test_every_written_bank_question_is_offered_in_order_when_nothing_was_answered():
     for region in REGIONS:
-        for category, idea in NEW.items():
+        for category in FOLLOWUP_BANKS:
             ids = [q["id"] for q in followup_questions(region, category)]
-            assert f"Q_{PREFIX[category]}_{region.upper()}_{idea}" in ids, (region, category)
+            assert ids == [q["questionId"] for q in bank_questions(region, category)], (region, category)
 
 
 def test_a_question_already_answered_in_the_structure_step_is_left_out():
@@ -91,10 +96,11 @@ def test_the_ai_chat_asks_the_follow_up_first_then_explains_without_naming_muscl
     intake = intake_after_structure_step(api, patient, region)
     first = api.post(f"/intakes/{intake}/chat", headers=patient, json={"start": True, "structureType": category}).json()
     asked, end = chat_through(api, patient, intake, first)
-    new_id = f"Q_{PREFIX[category]}_{region.upper()}_{NEW[category]}"
-    assert asked[0] == new_id  # the follow-up comes first
-    assert not any(q.startswith(f"Q_{PREFIX[category]}_") for q in asked[1:])  # the rest were answered in the structure step
-    assert set(asked[1:]) <= {q["id"] for q in questions_for(region)}  # then the region's own chat questions
+    # the follow-ups not answered in the structure step come first, in the bank's order (none where the bank's section is empty)
+    expected = [q["questionId"] for q in bank_questions(region, category) if q.get("structureQuestionId") is None]
+    assert asked[:len(expected)] == expected
+    assert not any(q.startswith(f"Q_{PREFIX[category]}_") for q in asked[len(expected):])  # the rest were answered already
+    assert set(asked[len(expected):]) <= {q["id"] for q in questions_for(region)}  # then the region's own chat questions
     assert end["reply"]["kind"] == "explanation" and end["next"] == {"action": "qa"}
     assert "Muscles that may be involved" not in end["reply"]["text"]
     assert end["gate"] == {"verdict": "SAFE", "level": "ROUTINE"}  # the follow-ups never change the gate
