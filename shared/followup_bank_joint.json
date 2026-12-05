@@ -171,6 +171,27 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_CROSS_BODY"
+        },
+        {
+          "questionId": "Q_JOINT_SHOULDER_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 7,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
         }
       ]
     },
@@ -246,6 +267,27 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_GIVEWAY"
+        },
+        {
+          "questionId": "Q_JOINT_KNEE_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 4,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
         }
       ]
     },
@@ -350,12 +392,54 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_GIVEWAY"
+        },
+        {
+          "questionId": "Q_JOINT_ANKLE_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 4,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
         }
       ]
     },
     "neck": {
       "todo": "TODO: joint or capsule follow-up questions for the neck region, with sources",
-      "questions": []
+      "questions": [
+        {
+          "questionId": "Q_JOINT_NECK_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is your neck stiff, with pain that comes and goes?",
+            "ur": "کیا آپ کی گردن اکڑی ہوئی ہے اور درد کبھی ہوتا ہے اور کبھی نہیں ہوتا؟",
+            "roman": "Kya aap ki gardan akri hui hai aur dard kabhi hota hai aur kabhi nahi hota?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: neck and shoulder pain or stiffness that can come and go",
+          "adaptation": "Neck stiffness with pain that comes and goes is the main symptom of age-related wear of the neck joints (cervical spondylosis). Muscle strain can also stiffen the neck, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 1,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review"
+        }
+      ]
     },
     "hip": {
       "todo": "TODO: more joint follow-up questions for the hip region, with sources, if needed",
@@ -429,6 +513,27 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_GIVEWAY"
+        },
+        {
+          "questionId": "Q_JOINT_HIP_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 4,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
         }
       ]
     },
@@ -480,6 +585,27 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_CLICK"
+        },
+        {
+          "questionId": "Q_JOINT_ELBOW_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
         }
       ]
     },
@@ -531,6 +657,27 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_CLICK"
+        },
+        {
+          "questionId": "Q_JOINT_WRIST_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
         }
       ]
     },
@@ -561,8 +708,8 @@
       ]
     },
     "abdomen": {
-      "todo": "TODO: joint or capsule follow-up questions for the abdomen region, with sources",
-      "questions": []
+      "questions": [],
+      "note": "Left empty on purpose (Zaid, 2026-12-05): the abdomen has no joint to ask about."
     },
     "calf": {
       "todo": "TODO: more joint follow-up questions for the calf region, with sources, if needed",
@@ -594,8 +741,8 @@
       ]
     },
     "forearm": {
-      "todo": "TODO: joint or capsule follow-up questions for the forearm region, with sources",
-      "questions": []
+      "questions": [],
+      "note": "Left empty on purpose (Zaid, 2026-12-05): the joints at each end of the forearm are covered by the elbow and wrist regions."
     },
     "head": {
       "todo": "TODO: more joint follow-up questions for the head region, with sources, if needed",
@@ -650,28 +797,7 @@
     }
   },
   "unplacedQuestions": {
-    "todo": "TODO: decide which regions these new questions belong to (they are not in any structure bank); then move each into those regions with a region-specific questionId.",
-    "questions": [
-      {
-        "questionId": "Q_FU_MORNING_STIFF",
-        "type": "yesno",
-        "text": {
-          "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
-          "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
-          "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
-        },
-        "yes": {
-          "JOINT_CAPSULE": 0.5
-        },
-        "no": {},
-        "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
-        "sourceSection": "Symptoms: joint stiffness",
-        "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
-        "additionalSources": [],
-        "order": 7,
-        "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
-        "label": "draft, awaiting clinician review"
-      }
-    ]
+    "note": "Q_FU_MORNING_STIFF was placed on 2026-12-05 in: shoulder, elbow, wrist, hip, knee, ankle. Each copy names it in placedFrom.",
+    "questions": []
   }
 }

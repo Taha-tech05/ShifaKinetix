@@ -46,11 +46,17 @@ Draft, awaiting clinician review. Demo only. Decisions below are Taha's (CLAUDE.
 - **Joint, bone and nerve follow-up banks (partly written, 2026-12-05):** `shared/followup_bank_joint.json`, `_bone.json`,
   `_nerve.json`, one section per region. Zaid's sourced questions (PR #171) are split by region: a question taken from a
   structure bank goes to every region whose structure bank asks it, with that region's wording and weights and its own id
-  (`Q_<CAT>_<REGION>_<IDEA>`, `structureQuestionId` names the original). Each bank's three new questions (morning stiffness,
-  pain building over weeks, pain spreading down a limb) are in `unplacedQuestions` until someone decides which regions they
-  belong to. Regions still empty: joint for neck, abdomen and forearm; nerve for chest and abdomen. When the structure step points
-  to joint, bone or nerve the flow still stops with "may not be a muscle problem"; nothing asks these questions yet. TODO (team):
-  place the new questions, fill the empty regions, then wire the banks into the live flow. `server/tests/test_followup_banks.py`
+  (`Q_<CAT>_<REGION>_<IDEA>`, `structureQuestionId` names the original).
+  - **Placed and filled (Zaid, agreed with Taha, 2026-12-05):** the three new questions are placed (`placedFrom` names the
+    original): morning stiffness in shoulder, elbow, wrist, hip, knee, ankle; pain building over weeks in hip, knee, calf,
+    ankle; pain spreading into an arm or leg in neck, lumbar and every arm and leg region. New sourced questions fill neck
+    joint (NHS cervical spondylosis), chest nerve (StatPearls intercostal neuralgia) and abdomen nerve (AAFP 2018 abdominal
+    wall pain). Abdomen joint and forearm joint are left empty on purpose, with a note. Zaid wrote the Roman Urdu of the three
+    new questions (the Urdu script follows it) and checked the three sources; weights are software policy. All draft, awaiting clinician review.
+  - **Agreed with Taha:** a follow-up that repeats a structure question (`structureQuestionId`) is not asked again; the
+    structure-step answer is reused.
+  When the structure step points to joint, bone or nerve the flow still stops with "may not be a muscle problem"; nothing asks
+  these questions yet. TODO (Taha): wire the banks into the live flow, reusing answers for repeated questions. `server/tests/test_followup_banks.py`
   checks coverage and that every written question has a source, the label and no TODO left.
 - **Flow order (Taha's decision):** pain trace and typed description before the red-flag questions (CLAUDE.md section 3).
 - Tests changed to match these decisions: `test_chat.py` (prompt rules), `liveDirectory`, `painExtent`, `describeRoute`,
