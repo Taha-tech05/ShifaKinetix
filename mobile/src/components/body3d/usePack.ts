@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { disposePack, loadPack } from '../../screens/model3d/loadPack';
 import type { LoadedPack } from '../../screens/model3d/loadPack';
 import type { BodySex } from '../../regions/types';
@@ -11,7 +11,12 @@ type Entry = { promise: Promise<LoadedPack>; pack: LoadedPack | null; users: num
 const shared: Partial<Record<BodySex, Entry>> = {};
 const RELEASE_MS = 15000;
 
-export type PackState = { status: 'loading' | 'ready' | 'failed'; pack: LoadedPack | null };
+export type PackState = {
+  status: 'loading' | 'ready' | 'failed';
+  pack: LoadedPack | null;
+  /** Starts the load again after a failure ("Reload 3D View"). Optional so stand-ins (tests) may leave it out. */
+  reload?: () => void;
+};
 
 function acquire(sex: BodySex): Entry {
   let entry = shared[sex];
@@ -46,7 +51,9 @@ function release(sex: BodySex, entry: Entry) {
 /** Loads the lite pack of the body the patient chose (shared; male until one is chosen). `enabled` false skips loading and reports "failed". */
 export function usePack(enabled = true): PackState {
   const sex: BodySex = useSession((s) => s.sex) ?? 'male';
-  const [state, setState] = useState<PackState>({ status: enabled ? 'loading' : 'failed', pack: null });
+  const [state, setState] = useState<Omit<PackState, 'reload'>>({ status: enabled ? 'loading' : 'failed', pack: null });
+  // bumped by reload(): a failed load is dropped from the shared cache, so the next acquire reads the file again
+  const [attempt, setAttempt] = useState(0);
   // a pack from before the screen was left may have been released (or be the other body), so switching back on or changing sex starts from "loading"
   const [was, setWas] = useState({ enabled, sex });
   if (was.enabled !== enabled || was.sex !== sex) {
@@ -64,6 +71,11 @@ export function usePack(enabled = true): PackState {
       cancelled = true;
       release(sex, entry);
     };
-  }, [enabled, sex]);
-  return state;
+  }, [enabled, sex, attempt]);
+  const reload = useCallback(() => {
+    if (!enabled) return;
+    setState({ status: 'loading', pack: null });
+    setAttempt((a) => a + 1);
+  }, [enabled]);
+  return { ...state, reload };
 }

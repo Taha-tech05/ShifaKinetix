@@ -1,23 +1,22 @@
 import { Component, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { Pressable, StyleSheet, View } from 'react-native';
 import type { BodyLayer, BodySelection } from '../regions/types';
 import { outOfScopeMessage } from '../regions/messages';
 import { useSession } from '../store/session';
 import { useT } from '../store/settings';
-import { gradients, MIN_TAP, shadows, spacing } from '../theme';
+import { MIN_TAP, shadows, spacing } from '../theme';
 import { AppText } from './AppText';
 import { Body3D } from './body3d/Body3D';
 import type { Body3DProps, BodyFocus, PickResult, ProjectedPoint } from './body3d/Body3D';
 import { usePack } from './body3d/usePack';
+import { StageFallback, StageLoading } from './body3d/StageStatus';
 import { useScreenFocused } from './body3d/useScreenFocused';
 import { BodyPicker } from './BodyPicker';
 import { Button } from './Button';
-import { Card } from './Card';
 import { useMemo } from 'react';
 import { useTheme } from '../ui/ThemeProvider';
-import { darkPalette, lightPalette } from '../ui/theme';
+import { darkPalette } from '../ui/theme';
 import type { Palette } from '../ui/theme';
 
 export type { BodyLayer, BodySelection } from '../regions/types';
@@ -159,14 +158,18 @@ export function BodyViewer({ highlightedIds = [], highlightNames = [], tintNames
   };
   const plain = <BodyPicker highlightedIds={highlightedIds} layer={layer} onSelect={onSelect} />;
 
+  // "Reload 3D View": clear the local failure flags and read the model again (3D switched off for the build: no button)
+  const reload3d = FORCE_PLAIN || !packState.reload ? undefined : () => {
+    setTimedOut(false);
+    setBoundaryFailed(false);
+    setFirstFrame(false);
+    packState.reload?.();
+  };
+
   if (failed) {
     return (
       <View style={styles.fill}>
-        <Card tone="gray">
-          <AppText variant="body" color={colors.text}>
-            {t('body.unavailable')}
-          </AppText>
-        </Card>
+        <StageFallback onReload={reload3d} detail={t('body.unavailable')} />
         {plain}
       </View>
     );
@@ -222,24 +225,19 @@ export function BodyViewer({ highlightedIds = [], highlightNames = [], tintNames
         </Boundary>
       ) : null}
       {!ready || !firstFrame ? (
-        <View style={styles.loading} pointerEvents="none">
-          <ActivityIndicator size="large" color={colors.accent} />
-          <AppText variant="body" color={lightPalette.muted}>
-            {t('body.loading3d')}
-          </AppText>
-        </View>
+        <StageLoading />
       ) : null}
       {ready && !bare ? <LayerMenu layer={layer} onChange={changeLayer} /> : null}
     </>
   );
 
-  // In scene mode the page gradient behind is the studio, so the canvas is transparent and has no card.
+  // In scene mode the stage behind (colors.stageBg, drawn by the host) is the studio, so the canvas is transparent and has no card.
   if (bare) return <View style={styles.fill}>{canvas}</View>;
   return (
     <View style={styles.fill}>
-      <LinearGradient colors={[...gradients.studio]} start={{ x: 0.5, y: 0.1 }} end={{ x: 0.5, y: 1 }} style={styles.canvas}>
+      <View style={[styles.canvas, { backgroundColor: colors.stageBg, borderColor: colors.line }]}>
         {canvas}
-      </LinearGradient>
+      </View>
       <AppText variant="secondary" color={message === 'none' ? colors.muted : colors.text} style={styles.hint}>
         {message === 'outOfScope' ? outOfScopeMessage() : message === 'miss' ? t('body.tapArea') : t('body.tapHint')}
       </AppText>
@@ -250,8 +248,7 @@ export function BodyViewer({ highlightedIds = [], highlightNames = [], tintNames
 
 const makeStyles = (colors: Palette) => StyleSheet.create({
   fill: { flex: 1, gap: spacing.xs },
-  canvas: { flex: 1, borderRadius: 24, overflow: 'hidden' },
-  loading: { ...(StyleSheet.absoluteFill as object), alignItems: 'center', justifyContent: 'center', gap: spacing.md },
+  canvas: { flex: 1, borderRadius: 24, overflow: 'hidden', borderWidth: 1 },
   hint: { textAlign: 'center' },
   menu: {
     position: 'absolute',

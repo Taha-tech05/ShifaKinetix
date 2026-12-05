@@ -7,10 +7,11 @@ import { useEffect, useMemo, useRef } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 import type { GestureResponderEvent } from 'react-native';
 import * as THREE from 'three';
+import { useReducedMotion } from 'react-native-reanimated';
 import { applyLayer, resolveRay } from '../../regions/select';
 import { pickPack } from '../../screens/model3d/pick';
 import type { BodyLayer, BodySelection, BodySex, Point3D } from '../../regions/types';
-import { disposeOutline, highlightMesh, makeOutline, restoreMesh } from '../../screens/model3d/loadPack';
+import { disposeOutline, highlightMesh, makeOutline, OUTLINE_WIDTH, restoreMesh } from '../../screens/model3d/loadPack';
 import type { LoadedPack } from '../../screens/model3d/loadPack';
 import { addSample, endStroke, newDrawQueue, takeForFrame } from './drawQueue';
 import type { DrawQueue } from './drawQueue';
@@ -22,6 +23,20 @@ import { VIEWER_FOV as FOV } from './viewerSetup';
 const MAX_OUTLINES = 60;
 /** Share of the zone tint blended into the original colours: translucent, the muscle shading still shows through. */
 const TINT_MIX = 0.55;
+/**
+ * Candidate glow (redesign, 2026-12-05): a thin translucent shell over each narrowed candidate muscle whose opacity breathes
+ * between PULSE_LO and PULSE_HI of GLOW_MAX on a sine clock in the frame loop (one shared material: one number per frame, no React
+ * state). Purely visual: which meshes are tinted is unchanged. Off under reduced motion, where the static tint alone shows them.
+ */
+const PULSE_LO = 0.35;
+const PULSE_HI = 0.85;
+const PULSE_SECONDS = 1.8;
+const GLOW_MAX = 0.45;
+/** Pulse amount (PULSE_LO..PULSE_HI) at a time in seconds: a smooth sine breath. */
+export function pulseAt(seconds: number): number {
+  const s = 0.5 - 0.5 * Math.cos((seconds / PULSE_SECONDS) * Math.PI * 2);
+  return PULSE_LO + (PULSE_HI - PULSE_LO) * s;
+}
 
 type Control = {
   yaw: number;
@@ -189,6 +204,38 @@ function Scene({ pack, layer, sex, highlightNames, tintNames, tintLevels, focusT
     }
     tinted.current = next;
   }, [pack, layer, tintKey, meshIndex]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The breathing glow over the narrowed candidates (only when the narrowing gave levels: the candidate muscles)
+  const reduceMotion = useReducedMotion();
+  const glowMat = useMemo(() => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }), []);
+  const glows = useRef<THREE.Mesh[]>([]);
+  const pulsing = !reduceMotion && !!tintColor && !!tintNames && tintNames.length > 0 && !!tintLevels && Object.keys(tintLevels).length > 0;
+  useEffect(() => {
+    const clear = () => {
+      for (const m of glows.current) {
+        m.removeFromParent();
+        m.geometry.dispose();
+      }
+      glows.current = [];
+    };
+    clear();
+    if (!pulsing || !tintNames || tintNames.length > MAX_OUTLINES) return clear;
+    glowMat.color.set(tintColor!);
+    const next: THREE.Mesh[] = [];
+    for (const n of tintNames) {
+      const e = meshIndex.get(n);
+      if (!e || !e.part.mesh.visible) continue;
+      const shell = makeOutline(e.part, e.index, OUTLINE_WIDTH * 0.6);
+      (shell.material as THREE.Material).dispose();
+      shell.material = glowMat;
+      e.part.mesh.parent?.add(shell);
+      next.push(shell);
+    }
+    glows.current = next;
+    return clear;
+  }, [pack, layer, tintKey, meshIndex, pulsing, glowMat]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => glowMat.dispose(), [glowMat]);
+
   // The possible muscles move as the answers come in: frame them, like the shoulder's stage does. Model-space box of the tinted meshes
   // (positions are stored quantised per part: value / 32767 * half + centre), sampled sparsely; the zoom stays between the region's
   // own framing and 1.6 times it, so the region never leaves the screen.
@@ -268,6 +315,8 @@ function Scene({ pack, layer, sex, highlightNames, tintNames, tintLevels, focusT
   // eslint-disable-next-line react-hooks/immutability -- imperative three.js highlight bookkeeping kept in a ref
   useFrame(({ camera, size, clock }, dt) => {
     const c = control.current;
+    // eslint-disable-next-line react-hooks/immutability -- the shared glow material is a three.js object animated in the frame loop
+    if (glows.current.length > 0) glowMat.opacity = GLOW_MAX * pulseAt(clock.elapsedTime);
     if (pivot.current) {
       pivot.current.rotation.y = c.yaw;
       pivot.current.rotation.x = c.pitch;
