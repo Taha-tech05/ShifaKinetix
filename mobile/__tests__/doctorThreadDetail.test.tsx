@@ -321,10 +321,47 @@ describe('the doctor detail', () => {
     expect(text()).not.toContain('I have chest pain');
   });
 
-  test('a 404 gives a plain message', async () => {
-    request.mockResolvedValue(json({}, 404));
+  // bug 9: "Open chat" on a case from the dashboard opens /doctor/threads/<intakeId>. The id is right (threads are keyed by intake id),
+  // but the server keeps a thread only once the patient has chatted or the case escalated, so any other case answers 404 THREAD_NOT_FOUND.
+  test('a case with no conversation yet (404) shows an empty state, not an error', async () => {
+    request.mockImplementation(async (url: string) => (String(url).endsWith('/doctor/threads/intake-1')
+      ? json({ detail: { code: 'THREAD_NOT_FOUND', message: 'No chat thread for this intake.' } }, 404) : json({}, 404)));
     await render();
-    expect(text()).toContain('This conversation was not found.');
+    expect(text()).toContain('No conversation yet');
+    expect(text()).toContain('This case has no conversation yet.');
+    expect(text()).not.toContain('not found');
+    expect(text()).not.toContain('Could not load');
+    expect(find('Reload')).toBeTruthy();
+  });
+  test('a server failure is still an error', async () => {
+    request.mockResolvedValue(json({}, 500));
+    await render();
+    expect(text()).toContain('Could not load');
+    expect(text()).not.toContain('No conversation yet');
+  });
+});
+
+describe('the reply box starts with an S/O/A/P text (12c)', () => {
+  beforeEach(() => connect('doctor'));
+  const box = () => tree.root.findAll((n) => n.props.accessibilityLabel === 'Write your reply' && typeof n.props.onChangeText === 'function')[0];
+
+  test('the server\'s own draft: the box is prefilled from the case, without the differential, a score or a condition name', async () => {
+    const differential = [{ condition: 'Subacromial impingement', reason: 'five of five', source: 'Michener 2009' }];
+    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }), differential })]);
+    await render();
+    await press('Patient Chat');
+    const value = String(box().props.value);
+    expect(value).toContain('A: Care level: Emergency');
+    expect(value).toContain('P: Please see a doctor now.');
+    expect(value).not.toContain('Subacromial');
+    expect(value).not.toMatch(/%|\bscore\b|injured|torn|diagnos/i);
+    expect(calls().some((c) => c.init.method === 'PUT' || c.init.method === 'POST')).toBe(false); // nothing is sent by prefilling
+  });
+  test('a doctor\'s saved draft is never replaced', async () => {
+    serve([detail()]); // version 2 is the doctor's own edit
+    await render();
+    await press('Patient Chat');
+    expect(box().props.value).toBe('');
   });
 });
 
