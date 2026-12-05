@@ -16,6 +16,7 @@ import { careError, CareError } from './careError';
 import { isConcern, listFollowUpSummary } from './followUpApi';
 import type { FollowUpState } from './followUpApi';
 import { MyCareThread } from './MyCareThread';
+import { checkReplies, hasNewReply, useReplyWatch } from './replyWatch';
 import { savedOnThisPhone } from './phoneAssessment';
 
 /** The most consultations listed. */
@@ -56,6 +57,9 @@ export function MyCareAssessments({ api, shared, focused, recentId = null, initi
   const [error, setError] = useState<CareError | null>(null);
   const [followUps, setFollowUps] = useState<Record<string, FollowUpState>>({});
   const [chosen, setChosen] = useState<string | null>(initialIntakeId);
+  const latestReplies = useReplyWatch((s) => s.latest);
+  const seenReplies = useReplyWatch((s) => s.seen);
+  const replies = { latest: latestReplies, seen: seenReplies };
   // A route param opens that thread; a newly sent assessment clears the selection and is offered as the latest.
   const [seen, setSeen] = useState({ initial: initialIntakeId, recent: recentId });
   if (seen.initial !== initialIntakeId || seen.recent !== recentId) {
@@ -74,7 +78,11 @@ export function MyCareAssessments({ api, shared, focused, recentId = null, initi
         const mine = shared
           ? (await Promise.all(v.intakes.map(async (i) => ((await isOnThisPhone(i.intakeId)) ? i : null)))).filter((i): i is IntakeSummary => i !== null)
           : v.intakes;
-        if (live) { setList(mine); setError(null); }
+        if (live) {
+          setList(mine); setError(null);
+          // which of them have a doctor reply not opened yet (the tab bar keeps checking on its own polling)
+          void checkReplies(api, mine.filter((i) => i.threadStatus !== null).map((i) => i.intakeId));
+        }
       })
       .catch((e: unknown) => { if (live) setError(careError(e)); });
     return () => { live = false; };
@@ -135,12 +143,22 @@ export function MyCareAssessments({ api, shared, focused, recentId = null, initi
       {choices.map((i) => {
         const status = statusOf(i, followUps[i.intakeId]);
         const statusText = t(`care.status.${status}` as const);
+        // a doctor reply the patient has not opened yet: the card stands out (accent border, a dot and the words), until opened
+        const fresh = hasNewReply(replies, i.intakeId);
         return (
-          <Card key={i.intakeId} onPress={() => setChosen(i.intakeId)} accessibilityLabel={[areaName(i.region), ...when(i), statusText].join(' · ')}>
+          <Card key={i.intakeId} onPress={() => setChosen(i.intakeId)} tone={fresh ? 'mint' : 'white'}
+            style={fresh ? { borderColor: colors.accentFill, borderWidth: 2 } : undefined}
+            accessibilityLabel={[areaName(i.region), ...when(i), statusText, ...(fresh ? [t('care.newReply')] : [])].join(' · ')}>
             <View style={styles.row}>
               <View style={styles.grow}>
                 <AppText variant="bodyStrong">{areaName(i.region)}</AppText>
                 <AppText variant="secondary" color={colors.muted}>{when(i).join(' · ')}</AppText>
+                {fresh ? (
+                  <View style={styles.newRow} testID={`new-reply-${i.intakeId}`}>
+                    <View style={[styles.dot, { backgroundColor: colors.accentFill }]} />
+                    <AppText variant="secondary" color={colors.accentText}>{t('care.newReply')}</AppText>
+                  </View>
+                ) : null}
               </View>
               <View style={[styles.pill, { borderColor: statusColor(status) }]}>
                 {status === 'follow_up_due' ? <Ionicons name="warning-outline" size={14} color={colors.caution} /> : null}
@@ -162,6 +180,8 @@ const styles = StyleSheet.create({
   stack: { gap: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   grow: { flex: 1, gap: 2 },
+  newRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   // the chevron points the reading way in Urdu
   flip: I18nManager.isRTL ? { transform: [{ scaleX: -1 }] } : {},

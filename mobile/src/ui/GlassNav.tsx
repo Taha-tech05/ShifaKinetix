@@ -11,6 +11,8 @@ export interface NavItem {
   activeIcon?: keyof typeof Ionicons.glyphMap;
   active: boolean;
   onPress: () => void;
+  /** Something new behind this tab (a doctor reply not opened yet): a small accent dot on the icon, and these words for a screen reader. */
+  badge?: string | null;
 }
 
 interface Props {
@@ -24,12 +26,15 @@ function NavButton({ item }: { item: NavItem }) {
   return (
     <Pressable
       accessibilityRole="tab"
-      accessibilityLabel={item.label}
+      accessibilityLabel={item.badge ? `${item.label}, ${item.badge}` : item.label}
       accessibilityState={{ selected: item.active }}
       onPress={item.onPress}
       style={styles.tab}
     >
-      <Ionicons name={item.active && item.activeIcon ? item.activeIcon : item.icon} size={24} color={fg} />
+      <View>
+        <Ionicons name={item.active && item.activeIcon ? item.activeIcon : item.icon} size={24} color={fg} />
+        {item.badge ? <View testID={`tab-badge-${item.key}`} style={[styles.badge, { backgroundColor: colors.accentFill, borderColor: colors.sheetSurface }]} /> : null}
+      </View>
       <Text numberOfLines={1} maxFontSizeMultiplier={1.4} style={[font.caption, styles.label, { color: fg, fontWeight: item.active ? '700' : '500' }]}>
         {item.label}
       </Text>
@@ -60,4 +65,6 @@ const styles = StyleSheet.create({
   bar: { position: 'absolute', start: 0, end: 0, bottom: 0, flexDirection: 'row', alignItems: 'stretch', borderTopWidth: 1, paddingTop: 6 },
   tab: { flex: 1, minHeight: Math.max(MIN_TOUCH, 52), alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 4 },
   label: { fontSize: 12, lineHeight: 16, textAlign: 'center' },
+  // on the icon's top end corner (end, not right: it follows Urdu RTL)
+  badge: { position: 'absolute', top: -2, end: -4, width: 10, height: 10, borderRadius: 5, borderWidth: 2 },
 });

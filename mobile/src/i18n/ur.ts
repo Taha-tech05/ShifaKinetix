@@ -623,6 +623,7 @@ export const ur: Translations = {
     openConversation: 'گفتگو کھولیں',
     backToDoctors: 'ڈاکٹروں کی فہرست پر واپس جائیں',
     backToChats: 'چیٹس پر واپس جائیں',
+    newReply: 'آپ کے ڈاکٹر کا نیا جواب',
     listReplied: 'ڈاکٹر نے جواب دیا',
     statusWaiting: 'ڈاکٹر کے جواب کا انتظار ہے',
     statusReplied: 'ڈاکٹر نے جواب دیا',
