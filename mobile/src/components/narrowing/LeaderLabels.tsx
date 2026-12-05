@@ -64,7 +64,7 @@ export function LeaderLabels({ anchors, width }: { anchors: LabelAnchor[]; width
 
 const makeStyles = (colors: Palette) => StyleSheet.create({
   line: { position: 'absolute', height: 1.5, backgroundColor: colors.chrome },
-  dot: { position: 'absolute', width: 8, height: 8, borderRadius: 4, backgroundColor: colors.chrome, borderWidth: 1.5, borderColor: '#FFFFFF' },
-  label: { position: 'absolute', minHeight: 26, justifyContent: 'center', paddingHorizontal: 6, borderRadius: 8, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: colors.lineStrong },
+  dot: { position: 'absolute', width: 8, height: 8, borderRadius: 4, backgroundColor: colors.chrome, borderWidth: 1.5, borderColor: colors.sheetSurface },
+  label: { position: 'absolute', minHeight: 26, justifyContent: 'center', paddingHorizontal: 8, borderRadius: 10, backgroundColor: colors.sheetSurface, borderWidth: 1, borderColor: colors.sheetBorder },
   text: { fontWeight: '700', fontSize: 13, lineHeight: 16 },
 });

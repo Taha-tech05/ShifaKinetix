@@ -36,14 +36,16 @@ export function ListRow({ icon, title, subtitle, onPress, trailing, tone = 'acce
   const base = [styles.row, { backgroundColor: colors.cardFill, borderColor: colors.glassBorder }, softShadow(colors, 0.7)];
   if (!onPress) return <View style={base}>{body}</View>;
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title} onPress={onPress} style={({ pressed }) => [...base, pressed && { opacity: 0.85 }]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title} onPress={onPress} style={({ pressed }) => [...base, pressed && styles.pressed]}>
       {body}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 26, borderWidth: 1 },
+  row: { minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 22, borderWidth: 1 },
   tile: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   text: { flex: 1, gap: 2 },
+  // the same 0.97 press dip as the chips and quick replies
+  pressed: { transform: [{ scale: 0.97 }] },
 });

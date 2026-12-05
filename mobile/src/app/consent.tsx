@@ -9,6 +9,8 @@ import type { TKey } from '../i18n';
 import { useSettings, useT } from '../store/settings';
 import { useMemo } from 'react';
 import { useTheme } from '../ui/ThemeProvider';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
+import { CARD_STAGGER_MS, enterDown } from '../ui/motion';
 import type { Palette } from '../ui/theme';
 
 
@@ -20,6 +22,7 @@ const POINTS: { icon: 'document-text-outline' | 'cloud-upload-outline' | 'log-ou
 
 /** Consent (design P2b): three short cards, I agree, Not now. */
 export default function Consent() {
+  const reduceMotion = useReducedMotion();
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
@@ -51,13 +54,15 @@ export default function Consent() {
           </AppText>
         </View>
       </View>
-      {POINTS.map((p) => (
-        <Card key={p.text} row>
-          <IconTile icon={p.icon} tone={p.tone} />
-          <AppText variant="body" style={styles.col}>
-            {t(p.text)}
-          </AppText>
-        </Card>
+      {POINTS.map((p, i) => (
+        <Animated.View key={p.text} entering={enterDown(reduceMotion, i, CARD_STAGGER_MS)}>
+          <Card row>
+            <IconTile icon={p.icon} tone={p.tone} />
+            <AppText variant="body" style={styles.col}>
+              {t(p.text)}
+            </AppText>
+          </Card>
+        </Animated.View>
       ))}
     </Screen>
   );

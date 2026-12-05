@@ -76,14 +76,14 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   button: {
     minWidth: MIN_TAP,
     borderRadius: radius.button,
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: colors.lineStrong,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.sheetSurface,
     alignItems: 'center',
     justifyContent: 'center',
     ...shadows.card,
   },
   tile: { flex: 1, height: 88, flexDirection: 'column', gap: 4, paddingHorizontal: 4 },
   row: { alignSelf: 'stretch', height: 64, flexDirection: 'row', gap: 6 },
-  selected: { backgroundColor: colors.chrome, borderColor: colors.chrome },
+  selected: { backgroundColor: colors.accentFill, borderColor: colors.accentFill },
 });
