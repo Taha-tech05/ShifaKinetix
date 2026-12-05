@@ -14,7 +14,7 @@ Demo only, not for real patients. All clinical content is draft, awaiting clinic
 |---|---|---|---|
 | **StatPearls** | Free medical articles from NCBI Bookshelf | **Retrieval** (the chatbot may quote it) | On. Licence is CC BY-NC-ND 4.0 (see below). Downloaded from NCBI's official FTP service, never scraped. |
 | **MedRAG textbooks** | 18 general medicine textbooks | **Retrieval**, by team decision | **On, for the local demo only.** The dataset states no licence and the books are copyrighted, so this is a team decision (2026-11-23), not a licence. Chunk files are never committed. Always filtered to MSK and the region first. Ask the supervisor before any use beyond the demo. |
-| **DDXPlus** | A synthetic set of patients with known diagnoses (CC-BY) | **Testing only**, never shown to the chatbot | On. Used to check how well our narrowing works. |
+| **DDXPlus** | A synthetic set of patients with known diagnoses (CC-BY) | **Testing only**, never shown to the chatbot | **Used once, for the chest safety check only** (`scripts/evaluate_ddxplus_gate.py`, results in `docs/review/ddxplus-gate-eval.md`, 2026-12-05). Synthetic patients and a builder-made question mapping: not a clinical validation. Not used for narrowing (DDXPlus has almost no muscle conditions). No DDXPlus file is in the repo. |
 | **GBD Pakistan** | Official disease-burden statistics (IHME) | **Tie-breaker only** | On. If two conditions score equally, the more common one in Pakistan goes first. |
 
 "Off" is not a bug. The code refuses to load a dataset until someone confirms its licence in a reviewed PR. That is deliberate.

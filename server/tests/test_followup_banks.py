@@ -1,7 +1,7 @@
-"""The joint, bone and nerve follow-up banks (shared/followup_bank_*.json): scaffolds with TODOs, set up 2026-12-05.
+"""The joint, bone and nerve follow-up banks (shared/followup_bank_*.json), set up 2026-12-05, written in part (PR #171).
 
-They cover every region and carry the review label. They are empty for now; any question added later must have its own
-source, the label, and no TODO left in it. Draft, awaiting clinician review.
+They cover every region and carry the review label. Every written question must have its own source, the label, and no TODO
+left in it. The AI chat asks them (test_chat_followups.py). Draft, awaiting clinician review.
 """
 
 import json

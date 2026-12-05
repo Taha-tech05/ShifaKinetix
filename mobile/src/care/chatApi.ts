@@ -1,3 +1,4 @@
+import type { FollowupType } from '../narrowing/live';
 import type { ApiClient } from '../storage/apiClient';
 import { readAnnotation, type Annotation } from '../chat/annotation';
 import { canCheckLang } from '../description/localDetector';
@@ -99,8 +100,10 @@ export async function sendChatAnswer(api: ApiClient, intakeId: string, questionI
   catch (e) { throw careError(e); }
 }
 
-export async function startChat(api: ApiClient, intakeId: string, region?: string): Promise<ChatReply> {
-  try { return parseChatReply(await api.call('POST', path(intakeId), { start: true, ...(region ? { region } : {}) })); }
+/** Start the AI chat. `structureType`: where the structure step ended (joint, bone or nerve), so the chat asks its follow-ups first. */
+export async function startChat(api: ApiClient, intakeId: string, region?: string, structureType?: FollowupType): Promise<ChatReply> {
+  const body = { start: true, ...(region ? { region } : {}), ...(structureType ? { structureType } : {}) };
+  try { return parseChatReply(await api.call('POST', path(intakeId), body)); }
   catch (e) { throw careError(e); }
 }
 

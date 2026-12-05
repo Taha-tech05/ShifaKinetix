@@ -1,7 +1,7 @@
 # Shoulder: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `shoulder-3`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `shoulder`).
+Content version: `shoulder-3-universal`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `shoulder`).
 
 ## What this region contains
 - **Red-flag questions:** 21 (2 context, 3 gateway, 9 hardStop, 7 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.

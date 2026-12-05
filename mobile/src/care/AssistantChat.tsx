@@ -1,3 +1,4 @@
+import type { FollowupType } from '../narrowing/live';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
@@ -30,6 +31,8 @@ interface Props {
   intakeId: string | null;
   /** The intake's own region id. Availability comes from the region registry, never from a hard-coded region. */
   regionId: string | null | undefined;
+  /** Where the structure step ended, if on a joint, bone or nerve: sent once, when the chat starts, to choose its follow-ups. */
+  structureType?: FollowupType | null;
 }
 
 /**
@@ -37,7 +40,7 @@ interface Props {
  * line comes from the server (already filtered) with the server's own AI label. If the thread escalates, only the fixed urgent
  * message is shown, with no AI text. History is append-only.
  */
-export function AssistantChat({ api, intakeId, regionId }: Props) {
+export function AssistantChat({ api, intakeId, regionId, structureType }: Props) {
   const t = useT();
   const { colors } = useTheme();
   const language = useSettings((s) => s.language) as ChatLang | null;
@@ -72,7 +75,7 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
       setRows(page.messages.filter((m) => m.role !== 'doctor' && m.meta.to !== 'doctor').map((m) => ({ key: `s${m.id}`, role: m.role as 'patient' | 'assistant', text: m.text,
         next: (m.meta.next as Row['next']) ?? (m.kind === 'explanation' ? { action: 'qa' } : undefined), kind: m.kind,
         aiLabel: m.role === 'assistant' ? `${AI_LABEL} · draft, awaiting clinician review` : undefined })));
-      if (page.messages.length === 0) void startChat(api, intakeId, regionKeyOf(regionId) ?? undefined).then((reply) => {
+      if (page.messages.length === 0) void startChat(api, intakeId, regionKeyOf(regionId) ?? undefined, structureType ?? undefined).then((reply) => {
         if (!live) return;
         if (reply.gate.verdict === 'RED_FLAG') { router.replace('/report/urgent'); return; }
         if (reply.gate.verdict === 'CLARIFY') { router.replace(reply.next?.questionId ? `/report/danger?review=${reply.next.questionId}` as never : '/report/danger'); return; }
@@ -82,7 +85,7 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
       }).catch((e) => { if (live) fail(e); });
     }).catch((e) => { if (live) fail(e); });
     return () => { live = false; };
-  }, [ready, api, intakeId, fail, regionId]);
+  }, [ready, api, intakeId, fail, regionId, structureType]);
   // the gate escalated the thread: the urgent card shakes once (and a guarded haptic fires); none under reduced motion
   const shake = useShake(escalated);
 

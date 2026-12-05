@@ -1,8 +1,8 @@
 {
   "label": "draft, awaiting clinician review",
   "category": "NERVE_NECK",
-  "status": "TODO: empty scaffold. No question here is written, sourced or reviewed yet, and the app does not ask these questions.",
-  "note": "Follow-up questions for when the structure-type step (shared/structure_type_bank_<region>.json) points to 'Nerve or spine'. Same answer format as every other question: {questionId, type, value, state}; 'Not sure' is state unknown and never counts as 'no'. Never invent medical content: each question needs a real source (no Physiopedia scraping) and the label 'draft, awaiting clinician review'. Patients never see a ranking, a score or a condition name. These questions are never safety questions and never change a gate decision; red flags stay in shared/questions_<region>.json.",
+  "status": "Partly written (PR #171, Zaid, 2026-12-05): questions from the structure banks, each with a published source, split by region with each region's own wording and weights. The AI chat asks them when the structure step ends on this category, skipping a question already answered in the structure step (Taha's decision, 2026-12-05).",
+  "note": "Follow-up questions for when the structure-type step (shared/structure_type_bank_<region>.json) points to 'Nerve or spine'. Same answer format as every other question: {questionId, type, value, state}; 'Not sure' is state unknown and never counts as 'no'. Never invent medical content: each question needs a real source (no Physiopedia scraping) and the label 'draft, awaiting clinician review'. Patients never see a ranking, a score or a condition name. These questions are never safety questions and never change a gate decision; red flags stay in shared/questions_<region>.json. Follow-up questions for the nerve category. Each question carries a published source (NHS, MSD Manual, BMJ, MJA, NHS Scotland or AAFP) for what it asks. The yes/no weights are software policy for a doctor to confirm, not taken from a source. The AI chat reads this file (server/app/chat_questions.py). Urdu and Roman Urdu are machine-written and need a native speaker's review. Draft, awaiting clinician review.",
   "questionTemplate": {
     "questionId": "TODO: Q_NERVE_<REGION>_<IDEA>, unique",
     "order": "TODO: 1, 2, 3 ...",
@@ -25,56 +25,983 @@
   },
   "regions": {
     "shoulder": {
-      "todo": "TODO: nerve or spine follow-up questions for the shoulder region, with sources",
-      "questions": []
+      "todo": "TODO: more nerve follow-up questions for the shoulder region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_NERVE_SHOULDER_TINGLE",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Do you feel tingling in your arm?",
+            "ur": "کیا آپ کو بازو میں جھنجھناہٹ محسوس ہوتی ہے؟",
+            "roman": "Kya aap ko bazu mein jhunjhunahat mehsoos hoti hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: pins and needles in the arms or hands",
+          "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/sciatica/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_TINGLE"
+        },
+        {
+          "questionId": "Q_NERVE_SHOULDER_NUMB",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does any part of your arm feel numb?",
+            "ur": "کیا آپ کو محسوس ہوتا ہے کہ آپ کے بازو کا کوئی حصہ سن ہے؟",
+            "roman": "Kya aap ko mehsoos hota hai ke aap ke bazu ka koi hissa sunn hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: numbness",
+          "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_SHOULDER_NECK",
+          "order": 3,
+          "type": "yesno",
+          "text": {
+            "en": "Does moving your neck bring on your shoulder pain?",
+            "ur": "کیا گردن ہلانے سے کندھے کا درد شروع ہوتا ہے؟",
+            "roman": "Kya gardan hilane se kandhe ka dard shuru hota hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy",
+          "sourceSection": "Cervical nerve root pain (NHS Greater Glasgow and Clyde)",
+          "adaptation": "Arm pain that comes with neck pain or neck movement can come from a nerve root in the neck. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NECK"
+        },
+        {
+          "questionId": "Q_NERVE_SHOULDER_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 4,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
+        }
+      ]
     },
     "knee": {
-      "todo": "TODO: nerve or spine follow-up questions for the knee region, with sources",
-      "questions": []
+      "todo": "TODO: more nerve follow-up questions for the knee region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_NERVE_KNEE_TINGLE",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Do you feel tingling in your leg or foot?",
+            "ur": "کیا آپ کو ٹانگ یا پاؤں میں جھنجھناہٹ محسوس ہوتی ہے؟",
+            "roman": "Kya aapko taang ya paon mein jhunjhunahat mehsoos hoti hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: pins and needles in the arms or hands",
+          "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/sciatica/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_TINGLE"
+        },
+        {
+          "questionId": "Q_NERVE_KNEE_NUMB",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does any part of your leg or foot feel numb?",
+            "ur": "کیا آپ کو محسوس ہوتا ہے کہ ٹانگ یا پاؤں کا کوئی حصہ سن ہے؟",
+            "roman": "Kya aap ko mehsoos hota hai ke taang ya paaon ka koi hissa sunn hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: numbness",
+          "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_KNEE_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
+        }
+      ]
     },
     "lumbar": {
-      "todo": "TODO: nerve or spine follow-up questions for the lumbar region, with sources",
-      "questions": []
+      "todo": "TODO: more nerve follow-up questions for the lumbar region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_NERVE_LUMBAR_TINGLE",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Do you feel tingling in your leg or foot?",
+            "ur": "کیا آپ کو ٹانگ یا پاؤں میں جھنجھناہٹ محسوس ہوتی ہے؟",
+            "roman": "Kya aapko taang ya paon mein jhunjhunahat mehsoos hoti hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: pins and needles in the arms or hands",
+          "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/sciatica/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_TINGLE"
+        },
+        {
+          "questionId": "Q_NERVE_LUMBAR_NUMB",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does any part of your leg or foot feel numb?",
+            "ur": "کیا آپ کو محسوس ہوتا ہے کہ ٹانگ یا پاؤں کا کوئی حصہ سن ہے؟",
+            "roman": "Kya aap ko mehsoos hota hai ke taang ya paaon ka koi hissa sunn hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: numbness",
+          "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_LUMBAR_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
+        }
+      ]
     },
     "ankle": {
-      "todo": "TODO: nerve or spine follow-up questions for the ankle region, with sources",
-      "questions": []
+      "todo": "TODO: more nerve follow-up questions for the ankle region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_NERVE_ANKLE_TINGLE",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Do you feel tingling in your leg or foot?",
+            "ur": "کیا آپ کو ٹانگ یا پاؤں میں جھنجھناہٹ محسوس ہوتی ہے؟",
+            "roman": "Kya aapko taang ya paon mein jhunjhunahat mehsoos hoti hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: pins and needles in the arms or hands",
+          "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/sciatica/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_TINGLE"
+        },
+        {
+          "questionId": "Q_NERVE_ANKLE_NUMB",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does any part of your leg or foot feel numb?",
+            "ur": "کیا آپ کو محسوس ہوتا ہے کہ ٹانگ یا پاؤں کا کوئی حصہ سن ہے؟",
+            "roman": "Kya aap ko mehsoos hota hai ke taang ya paaon ka koi hissa sunn hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: numbness",
+          "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_ANKLE_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
+        }
+      ]
     },
     "neck": {
-      "todo": "TODO: nerve or spine follow-up questions for the neck region, with sources",
-      "questions": []
+      "todo": "TODO: more nerve follow-up questions for the neck region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_NERVE_NECK_TINGLE",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Do you feel tingling in your arm or hand?",
+            "ur": "کیا آپ کو بازو یا ہاتھ میں جھنجھناہٹ محسوس ہوتی ہے؟",
+            "roman": "Kya aapko bazu ya hath mein jhunjhunahat mehsoos hoti hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: pins and needles in the arms or hands",
+          "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/sciatica/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_TINGLE"
+        },
+        {
+          "questionId": "Q_NERVE_NECK_NUMB",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does any part of your arm or hand feel numb?",
+            "ur": "کیا آپ کو محسوس ہوتا ہے کہ بازو یا ہاتھ کا کوئی حصہ سن ہے؟",
+            "roman": "Kya aap ko mehsoos hota hai ke bazu ya haath ka koi hissa sunn hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: numbness",
+          "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_NECK_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
+        }
+      ]
     },
     "hip": {
-      "todo": "TODO: nerve or spine follow-up questions for the hip region, with sources",
-      "questions": []
+      "todo": "TODO: more nerve follow-up questions for the hip region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_NERVE_HIP_TINGLE",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Do you feel tingling in your leg or foot?",
+            "ur": "کیا آپ کو ٹانگ یا پاؤں میں جھنجھناہٹ محسوس ہوتی ہے؟",
+            "roman": "Kya aapko taang ya paon mein jhunjhunahat mehsoos hoti hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: pins and needles in the arms or hands",
+          "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/sciatica/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_TINGLE"
+        },
+        {
+          "questionId": "Q_NERVE_HIP_NUMB",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does any part of your leg or foot feel numb?",
+            "ur": "کیا آپ کو محسوس ہوتا ہے کہ ٹانگ یا پاؤں کا کوئی حصہ سن ہے؟",
+            "roman": "Kya aap ko mehsoos hota hai ke taang ya paaon ka koi hissa sunn hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: numbness",
+          "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_HIP_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
+        }
+      ]
     },
     "elbow": {
-      "todo": "TODO: nerve or spine follow-up questions for the elbow region, with sources",
-      "questions": []
+      "todo": "TODO: more nerve follow-up questions for the elbow region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_NERVE_ELBOW_TINGLE",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Do you feel tingling in your arm or hand?",
+            "ur": "کیا آپ کو بازو یا ہاتھ میں جھنجھناہٹ محسوس ہوتی ہے؟",
+            "roman": "Kya aapko bazu ya hath mein jhunjhunahat mehsoos hoti hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: pins and needles in the arms or hands",
+          "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/sciatica/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_TINGLE"
+        },
+        {
+          "questionId": "Q_NERVE_ELBOW_NUMB",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does any part of your arm or hand feel numb?",
+            "ur": "کیا آپ کو محسوس ہوتا ہے کہ بازو یا ہاتھ کا کوئی حصہ سن ہے؟",
+            "roman": "Kya aap ko mehsoos hota hai ke bazu ya haath ka koi hissa sunn hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: numbness",
+          "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_ELBOW_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
+        }
+      ]
     },
     "wrist": {
-      "todo": "TODO: nerve or spine follow-up questions for the wrist region, with sources",
-      "questions": []
+      "todo": "TODO: more nerve follow-up questions for the wrist region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_NERVE_WRIST_TINGLE",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Do you feel tingling in your arm or hand?",
+            "ur": "کیا آپ کو بازو یا ہاتھ میں جھنجھناہٹ محسوس ہوتی ہے؟",
+            "roman": "Kya aapko bazu ya hath mein jhunjhunahat mehsoos hoti hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: pins and needles in the arms or hands",
+          "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/sciatica/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_TINGLE"
+        },
+        {
+          "questionId": "Q_NERVE_WRIST_NUMB",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does any part of your arm or hand feel numb?",
+            "ur": "کیا آپ کو محسوس ہوتا ہے کہ بازو یا ہاتھ کا کوئی حصہ سن ہے؟",
+            "roman": "Kya aap ko mehsoos hota hai ke bazu ya haath ka koi hissa sunn hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: numbness",
+          "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_WRIST_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
+        }
+      ]
     },
     "chest": {
       "todo": "TODO: nerve or spine follow-up questions for the chest region, with sources",
-      "questions": []
+      "questions": [
+        {
+          "questionId": "Q_NERVE_CHEST_RIB_BAND",
+          "type": "yesno",
+          "text": {
+            "en": "Is it a burning or shooting pain that runs along a rib?",
+            "ur": "کیا درد جلن جیسا ہے یا تیزی سے پسلی کے ساتھ ساتھ پھیلتا ہے؟",
+            "roman": "Kya dard jalan jaisa hai ya tezi se pasli ke saath saath phailta hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.ncbi.nlm.nih.gov/books/NBK560865/",
+          "sourceSection": "StatPearls, Intercostal Neuralgia, History and Physical: 'Intercostal neuralgia pain will typically follow a distribution along the affected dermatome or in a band-like pattern, often perceived as pain, tightness, stabbing, aching, and/or burning along the rib(s), chest and/or back, and/or upper abdomen.'",
+          "adaptation": "Burning or shooting pain that follows a rib points to an irritated nerve between the ribs (intercostal neuralgia). Chest danger signs stay in the fixed safety questions; this question is asked only after a SAFE result. Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 1,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review"
+        }
+      ]
     },
     "abdomen": {
       "todo": "TODO: nerve or spine follow-up questions for the abdomen region, with sources",
-      "questions": []
+      "questions": [
+        {
+          "questionId": "Q_NERVE_ABDOMEN_SMALL_SPOT",
+          "type": "yesno",
+          "text": {
+            "en": "Is the pain in one small spot you can cover with a fingertip, and is it worse when you tighten your stomach muscles?",
+            "ur": "کیا درد ایک چھوٹی سی جگہ پر ہے جس پر آپ انگلی کی نوک رکھ کر نشاندہی کر سکتے ہیں؟ اور کیا پیٹ کے پٹھے سخت کرنے سے درد بڑھ جاتا ہے؟",
+            "roman": "Kya dard aik chhoti si jagah par hai jis par aap ungli ki nok rakh kar nishandahi kar sakte hain? Aur kya pait ke patthay sakht karne se dard barh jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 0.75
+          },
+          "no": {},
+          "source": "https://www.aafp.org/pubs/afp/issues/2018/1001/p429.html",
+          "sourceSection": "AAFP 2018, Abdominal Wall Pain: 'The patient's ability to localize pain with a fingertip is an element of the history that is highly suggestive of abdominal wall pain'; anterior cutaneous nerve entrapment pain 'worsens with position changes or increased abdominal muscle tension'; positive Carnett test",
+          "adaptation": "Pain in one fingertip-sized spot that gets worse when the stomach muscles are tightened points to a trapped nerve in the abdominal wall rather than an organ. A muscle problem can also be worse on tightening, so the weight is lower. Abdominal danger signs stay in the fixed safety questions; this question is asked only after a SAFE result. Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 1,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review"
+        }
+      ]
     },
     "calf": {
-      "todo": "TODO: nerve or spine follow-up questions for the calf region, with sources",
-      "questions": []
+      "todo": "TODO: more nerve follow-up questions for the calf region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_NERVE_CALF_TINGLE",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Do you feel tingling in your leg or foot?",
+            "ur": "کیا آپ کو ٹانگ یا پاؤں میں جھنجھناہٹ محسوس ہوتی ہے؟",
+            "roman": "Kya aapko taang ya paon mein jhunjhunahat mehsoos hoti hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: pins and needles in the arms or hands",
+          "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/sciatica/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_TINGLE"
+        },
+        {
+          "questionId": "Q_NERVE_CALF_NUMB",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does any part of your leg or foot feel numb?",
+            "ur": "کیا آپ کو محسوس ہوتا ہے کہ ٹانگ یا پاؤں کا کوئی حصہ سن ہے؟",
+            "roman": "Kya aap ko mehsoos hota hai ke taang ya paaon ka koi hissa sunn hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: numbness",
+          "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_CALF_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
+        }
+      ]
     },
     "forearm": {
-      "todo": "TODO: nerve or spine follow-up questions for the forearm region, with sources",
-      "questions": []
+      "todo": "TODO: more nerve follow-up questions for the forearm region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_NERVE_FOREARM_TINGLE",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Do you feel tingling in your arm or hand?",
+            "ur": "کیا آپ کو بازو یا ہاتھ میں جھنجھناہٹ محسوس ہوتی ہے؟",
+            "roman": "Kya aapko bazu ya hath mein jhunjhunahat mehsoos hoti hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: pins and needles in the arms or hands",
+          "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/sciatica/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_TINGLE"
+        },
+        {
+          "questionId": "Q_NERVE_FOREARM_NUMB",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does any part of your arm or hand feel numb?",
+            "ur": "کیا آپ کو محسوس ہوتا ہے کہ بازو یا ہاتھ کا کوئی حصہ سن ہے؟",
+            "roman": "Kya aap ko mehsoos hota hai ke bazu ya haath ka koi hissa sunn hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: numbness",
+          "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_FOREARM_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
+        }
+      ]
     },
     "head": {
-      "todo": "TODO: nerve or spine follow-up questions for the head region, with sources",
-      "questions": []
+      "todo": "TODO: more nerve follow-up questions for the head region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_NERVE_HEAD_TINGLE",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Do you feel tingling in your face or jaw?",
+            "ur": "کیا آپ کو چہرے یا جبڑے میں جھنجھناہٹ محسوس ہوتی ہے؟",
+            "roman": "Kya aapko chehre ya jabre mein jhunjhunahat mehsoos hoti hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: pins and needles in the arms or hands",
+          "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/sciatica/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_TINGLE"
+        },
+        {
+          "questionId": "Q_NERVE_HEAD_NUMB",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does any part of your face or jaw feel numb?",
+            "ur": "کیا آپ کو محسوس ہوتا ہے کہ چہرے یا جبڑے کا کوئی حصہ سن ہے؟",
+            "roman": "Kya aap ko mehsoos hota hai ke chehre ya jabre ka koi hissa sunn hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25,
+            "NERVE_NECK": -0.5
+          },
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: numbness",
+          "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_HEAD_FACE_SHOCK",
+          "type": "yesno",
+          "text": {
+            "en": "Do you get sudden, very sharp pain on one side of your face, like an electric shock, lasting a few seconds?",
+            "ur": "کیا آپ کے چہرے کی ایک طرف اچانک بجلی کے جھٹکے جیسا بہت تیز درد ہوتا ہے، جو چند سیکنڈز تک رہتا ہے؟",
+            "roman": "Kya aap ke chehre ki aik taraf achanak bijli ke jhatke jaisa bohat tez dard hota hai, jo chand seconds tak rehta hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/trigeminal-neuralgia/symptoms/",
+          "sourceSection": "Symptoms of trigeminal neuralgia: 'sudden attacks of severe, sharp, shooting facial pain that last from a few seconds to about 2 minutes'; 'like an electric shock'; 'usually affects one side of the face'",
+          "adaptation": "Sudden, sharp, electric-shock pain on one side of the face lasting seconds points to an irritated facial nerve (trigeminal neuralgia). Head danger signs stay in the fixed safety questions; this question is asked only after a SAFE result. Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review"
+        }
+      ]
     }
+  },
+  "unplacedQuestions": {
+    "note": "Q_FU_SPREAD was placed on 2026-12-05 in: neck, lumbar, shoulder, elbow, forearm, wrist, hip, knee, calf, ankle. Each copy names it in placedFrom.",
+    "questions": []
   }
 }

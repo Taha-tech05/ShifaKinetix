@@ -1,7 +1,7 @@
 # Head and jaw: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `head-3`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `head`).
+Content version: `head-3-universal`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `head`).
 
 ## What this region contains
 - **Red-flag questions:** 34 (3 context, 23 hardStop, 8 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.

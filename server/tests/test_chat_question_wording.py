@@ -115,7 +115,9 @@ def test_every_other_reply_is_still_filtered(monkeypatch):
     assert chat._patient_reply({"pending": {"action": "nothing"}}) == text_filter.FALLBACK
     monkeypatch.setattr(chat, "NEXT_MOVEMENT", "You have a fracture.")
     assert chat._patient_reply({"pending": {"action": "ask_movement"}}) == text_filter.FALLBACK
-    report = {"pending": {"action": "show_report"}, "report": {"patient": {"guidance": "You definitely have it.", "musclesThatMayBeInvolved": []}}}
+    # The report reply is now built from fixed sentences (#169); a blocked sentence in it must still be replaced.
+    monkeypatch.setattr(chat, "WARNING_SIGNS", "Take ibuprofen 400 mg for this.")
+    report = {"pending": {"action": "show_report"}, "report": {"patient": {"guidance": "", "musclesThatMayBeInvolved": []}}}
     assert chat._patient_reply(report) == text_filter.FALLBACK
 
 

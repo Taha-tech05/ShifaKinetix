@@ -19,7 +19,7 @@ def answer(question_id, value):
 @pytest.mark.parametrize("region", REGIONS)
 def test_the_bank_asks_chest_then_breathing_first_and_has_a_new_version(region):
     bank = BANKS[region]
-    assert bank.content_version == f"{region}-4"
+    assert bank.content_version == f"{region}-4-universal"  # the shared universal block adds "-universal" (#93)
     assert [q["questionId"] for q in bank.questions][:2] == ["chest", "breathing"]
     chest = bank.by_id["chest"]
     assert (chest["tier"], chest["required"], chest["dangerAnswers"]) == ("hardStop", True, [True])

@@ -207,7 +207,7 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
   const traceNotes = (categoryResult ? [] : currentTraceEvidence()?.clusters ?? [])
     .map((group) => ({ key: group.join('|'), names: listed.filter((c) => group.includes(c.muscleId)).map((c) => muscleName(c.muscleId, region)) }))
     .filter((g) => g.names.length > 1);
-  const explained = !!categoryResult || !!state?.cluster || traceNotes.length > 0;
+  const explained = categoryResult === 'UNCLEAR' || (!categoryResult && !!state?.cluster) || traceNotes.length > 0;
   const active = history.filter((h) => !h.supersededAt);
   const hasNext = toDoctor || (doctor && !categoryResult) || !routine || !!state?.stop;
 
@@ -269,14 +269,12 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
         {/* 3. Plain-language explanation: no asynchronous phrasing on this screen, so the existing text shows at once */}
         {explained ? (
           <ExplanationCard index={2} loading={false}>
-            {categoryResult ? (
+            {/* A joint, bone or nerve result has no "may not be a muscle problem" warning (Taha's decision, 2026-12-05): the AI chat
+                asks that type's follow-up questions instead. An unclear result keeps its own wording. */}
+            {categoryResult === 'UNCLEAR' ? (
               <>
-                <AppText variant="bodyStrong" color={colors.text}>
-                  {categoryResult === 'UNCLEAR' ? categoryName('UNCLEAR') : t('live.notMuscleTitle')}
-                </AppText>
-                <AppText variant="body" color={colors.text}>
-                  {categoryResult === 'UNCLEAR' ? t('live.unclearBody') : t('live.notMuscleBody')}
-                </AppText>
+                <AppText variant="bodyStrong" color={colors.text}>{categoryName('UNCLEAR')}</AppText>
+                <AppText variant="body" color={colors.text}>{t('live.unclearBody')}</AppText>
               </>
             ) : null}
             {!categoryResult && state?.cluster ? (

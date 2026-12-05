@@ -418,6 +418,7 @@ A configured language model can only choose the next tool; it never writes a rep
 | Method and path | Who | Purpose |
 | --- | --- | --- |
 | `POST /intakes/{id}/chat` `{text, lang?}` | patient (owner) | One message in, one reply out: `{threadStatus, escalated, reply{text,kind}, gate{verdict,level}, next, detected}`. 422 for empty, over 2000 characters, or `lang` not `en`/`ur`/`roman`; typed text is accepted only in `phrase_detector.READY_LANGUAGES` (currently English), else 409 `LANGUAGE_NOT_ENABLED` before storage. Button answers remain available in translated UI languages. |
+| `POST /intakes/{id}/chat` `{start: true, structureType?}` | patient (owner) | Starts the AI chat. Optional `structureType` (`JOINT_CAPSULE`, `BONE` or `NERVE_NECK`): where the phone's structure step ended. The chat then asks that type's follow-up questions for the region first (`shared/followup_bank_<joint|bone|nerve>.json`), leaving out any already answered in the structure step, and its explanation names no muscle. The value is recorded once, on the chat's first reply; it never changes a gate result. Any other value, or the field on a request that is not a start, is `422 CHAT_START_MALFORMED` (Taha's decision, 2026-12-05). |
 | `GET /intakes/{id}/chat` | owner or doctor | The whole conversation, oldest first. |
 | `GET /doctor/threads?status=` | doctor | `open`, `escalated` or `doctor_replied`. |
 | `GET /doctor/threads/{id}` | doctor | History, escalation reason, latest draft, every draft version. |

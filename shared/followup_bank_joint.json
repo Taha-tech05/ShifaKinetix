@@ -1,8 +1,8 @@
 {
   "label": "draft, awaiting clinician review",
   "category": "JOINT_CAPSULE",
-  "status": "TODO: empty scaffold. No question here is written, sourced or reviewed yet, and the app does not ask these questions.",
-  "note": "Follow-up questions for when the structure-type step (shared/structure_type_bank_<region>.json) points to 'Joint or capsule'. Same answer format as every other question: {questionId, type, value, state}; 'Not sure' is state unknown and never counts as 'no'. Never invent medical content: each question needs a real source (no Physiopedia scraping) and the label 'draft, awaiting clinician review'. Patients never see a ranking, a score or a condition name. These questions are never safety questions and never change a gate decision; red flags stay in shared/questions_<region>.json.",
+  "status": "Partly written (PR #171, Zaid, 2026-12-05): questions from the structure banks, each with a published source, split by region with each region's own wording and weights. The AI chat asks them when the structure step ends on this category, skipping a question already answered in the structure step (Taha's decision, 2026-12-05).",
+  "note": "Follow-up questions for when the structure-type step (shared/structure_type_bank_<region>.json) points to 'Joint or capsule'. Same answer format as every other question: {questionId, type, value, state}; 'Not sure' is state unknown and never counts as 'no'. Never invent medical content: each question needs a real source (no Physiopedia scraping) and the label 'draft, awaiting clinician review'. Patients never see a ranking, a score or a condition name. These questions are never safety questions and never change a gate decision; red flags stay in shared/questions_<region>.json. Follow-up questions for the joint category. Each question carries a published source (NHS, MSD Manual, BMJ, MJA, NHS Scotland or AAFP) for what it asks. The yes/no weights are software policy for a doctor to confirm, not taken from a source. The AI chat reads this file (server/app/chat_questions.py). Urdu and Roman Urdu are machine-written and need a native speaker's review. Draft, awaiting clinician review.",
   "questionTemplate": {
     "questionId": "TODO: Q_JOINT_<REGION>_<IDEA>, unique",
     "order": "TODO: 1, 2, 3 ...",
@@ -25,56 +25,801 @@
   },
   "regions": {
     "shoulder": {
-      "todo": "TODO: joint or capsule follow-up questions for the shoulder region, with sources",
-      "questions": []
+      "todo": "TODO: more joint follow-up questions for the shoulder region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_JOINT_SHOULDER_CATCH",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Does your shoulder catch when you move it?",
+            "ur": "کیا کندھا ہلانے پر اٹکتا ہے؟",
+            "roman": "Kya kandha hilane par atakta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25
+          },
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee locking or giving way",
+          "adaptation": "A joint that catches or locks is a mechanical symptom of a problem inside the joint (meniscus tear, cartilage damage). Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CATCH"
+        },
+        {
+          "questionId": "Q_JOINT_SHOULDER_CLICK",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does your shoulder click when you move it?",
+            "ur": "کیا کندھا ہلانے پر کلک کی آواز آتی ہے؟",
+            "roman": "Kya kandha hilane par click ki awaaz aati hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.msdmanuals.com/home/bone-joint-and-muscle-disorders/symptoms-of-musculoskeletal-disorders/joint-noises",
+          "sourceSection": "Joint noises",
+          "adaptation": "Painless joint noises are usually harmless; noises with pain, locking or swelling point to a joint problem. The question asks about painful clicking only. Draft, requires clinician review.",
+          "additionalSources": [],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CLICK"
+        },
+        {
+          "questionId": "Q_JOINT_SHOULDER_GIVEWAY",
+          "order": 3,
+          "type": "yesno",
+          "text": {
+            "en": "Does your shoulder feel like it gives way?",
+            "ur": "کیا ایسا محسوس ہوتا ہے کہ کندھے کا جوڑ اچانک سہارا کھو دیتا ہے؟",
+            "roman": "Kya aisa mehsoos hota hai ke kandhe ka jor achanak sahara kho deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.75,
+            "MUSCLE_TENDON": 0.25
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee giving way when you try to stand",
+          "adaptation": "Giving way points to a problem inside the joint or with its ligaments. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_GIVEWAY"
+        },
+        {
+          "questionId": "Q_JOINT_SHOULDER_STUCK_ASSISTED",
+          "order": 4,
+          "type": "yesno",
+          "text": {
+            "en": "Is your arm stuck even when your other hand helps it?",
+            "ur": "کیا دوسرے ہاتھ کی مدد سے بھی آپ کا بازو اٹکا رہتا ہے؟",
+            "roman": "Kya doosre haath ki madad se bhi aap ka bazu atka rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 1.0,
+            "MUSCLE_TENDON": -0.5
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5
+          },
+          "source": "https://www.mja.com.au/journal/2016/205/10/examination-shoulder-joint",
+          "sourceSection": "Examination of the shoulder joint: passive range of movement",
+          "adaptation": "Movement that stays restricted even when the other hand helps (passive movement) points to the joint capsule, for example frozen shoulder or arthritis of the joint. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.ncbi.nlm.nih.gov/books/NBK532955/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_STUCK_ASSISTED"
+        },
+        {
+          "questionId": "Q_JOINT_SHOULDER_PASSIVE_BETTER",
+          "order": 5,
+          "type": "yesno",
+          "text": {
+            "en": "When your other hand helps lift your sore arm, does it go higher than on its own?",
+            "ur": "جب آپ دوسرے ہاتھ کی مدد سے درد والے بازو کو اٹھاتے ہیں، تو کیا وہ بغیر مدد کے اٹھانے کے مقابلے میں زیادہ اوپر جاتا ہے؟",
+            "roman": "Jab aap doosre haath ki madad se dard wale bazu ko uthate hain, to kya woh baghair madad ke uthane ke muqable mein zyada oopar jata hai?"
+          },
+          "yes": {
+            "MUSCLE_TENDON": 1.0
+          },
+          "no": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "source": "https://www.mja.com.au/journal/2016/205/10/examination-shoulder-joint",
+          "sourceSection": "Examination of the shoulder joint: passive range of movement",
+          "adaptation": "When the arm moves further with help than on its own, passive movement is not restricted: this points to the rotator cuff (muscle or tendon) rather than the joint capsule. Draft, requires clinician review.",
+          "additionalSources": [],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_PASSIVE_BETTER"
+        },
+        {
+          "questionId": "Q_JOINT_SHOULDER_CROSS_BODY",
+          "order": 6,
+          "type": "yesno",
+          "text": {
+            "en": "Does pulling your arm across your chest hurt the very top of the shoulder?",
+            "ur": "کیا بازو کو سینے کے سامنے سے دوسری طرف لے جانے پر کندھے کے بالکل اوپری حصے میں درد ہوتا ہے؟",
+            "roman": "Kya bazu ko seene ke samne se doosri taraf le jane par kandhe ke bilkul oopari hisse mein dard hota hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 1.0,
+            "BONE": 0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25
+          },
+          "source": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/approach-to-the-patient-with-joint-symptoms/evaluation-of-the-shoulder",
+          "sourceSection": "Evaluation of the shoulder: cross-body adduction test",
+          "adaptation": "Pain at the top of the shoulder when the arm is brought across the body points to the acromioclavicular joint. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2008/0215/p453.pdf"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CROSS_BODY"
+        },
+        {
+          "questionId": "Q_JOINT_SHOULDER_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 7,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
+        }
+      ]
     },
     "knee": {
-      "todo": "TODO: joint or capsule follow-up questions for the knee region, with sources",
-      "questions": []
+      "todo": "TODO: more joint follow-up questions for the knee region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_JOINT_KNEE_CATCH",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Does your knee catch when you move it?",
+            "ur": "کیا حرکت کرنے پر گھٹنا اٹک جاتا ہے؟",
+            "roman": "Kya harkat karne par ghutna atak jata hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25
+          },
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee locking or giving way",
+          "adaptation": "A joint that catches or locks is a mechanical symptom of a problem inside the joint (meniscus tear, cartilage damage). Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CATCH"
+        },
+        {
+          "questionId": "Q_JOINT_KNEE_CLICK",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does your knee click when you move it?",
+            "ur": "کیا حرکت کرنے پر گھٹنے سے کلک کی آواز آتی ہے؟",
+            "roman": "Kya harkat karne par ghutne se click ki awaz aati hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.msdmanuals.com/home/bone-joint-and-muscle-disorders/symptoms-of-musculoskeletal-disorders/joint-noises",
+          "sourceSection": "Joint noises",
+          "adaptation": "Painless joint noises are usually harmless; noises with pain, locking or swelling point to a joint problem. The question asks about painful clicking only. Draft, requires clinician review.",
+          "additionalSources": [],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CLICK"
+        },
+        {
+          "questionId": "Q_JOINT_KNEE_GIVEWAY",
+          "order": 3,
+          "type": "yesno",
+          "text": {
+            "en": "Does your knee feel like it gives way?",
+            "ur": "کیا ایسا محسوس ہوتا ہے کہ گھٹنا اچانک جسم کا وزن سنبھال نہیں پاتا؟",
+            "roman": "Kya aisa mehsoos hota hai ke ghutna achanak jism ka wazan sambhal nahi pata?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.75,
+            "MUSCLE_TENDON": 0.25
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee giving way when you try to stand",
+          "adaptation": "Giving way points to a problem inside the joint or with its ligaments. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_GIVEWAY"
+        },
+        {
+          "questionId": "Q_JOINT_KNEE_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 4,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
+        }
+      ]
     },
     "lumbar": {
-      "todo": "TODO: joint or capsule follow-up questions for the lumbar region, with sources",
-      "questions": []
+      "todo": "TODO: more joint follow-up questions for the lumbar region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_JOINT_LUMBAR_GIVEWAY",
+          "order": 3,
+          "type": "yesno",
+          "text": {
+            "en": "Does your leg feel like it gives way?",
+            "ur": "کیا ایسا محسوس ہوتا ہے کہ ٹانگ اچانک جسم کا وزن سنبھال نہیں پاتی؟",
+            "roman": "Kya aisa mehsoos hota hai ke taang achanak jism ka wazan sambhal nahi paati?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.75,
+            "MUSCLE_TENDON": 0.25
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee giving way when you try to stand",
+          "adaptation": "Giving way points to a problem inside the joint or with its ligaments. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_GIVEWAY"
+        },
+        {
+          "questionId": "Q_JOINT_LUMBAR_MORNING_MOVE",
+          "type": "yesno",
+          "text": {
+            "en": "Is your back stiff in the morning, and does it get better when you move but not when you rest?",
+            "ur": "کیا صبح آپ کی کمر اکڑی ہوئی ہوتی ہے، اور کیا چلنے پھرنے سے اکڑن کم ہوتی ہے لیکن آرام کرنے سے نہیں؟",
+            "roman": "Kya subah aap ki kamar akri hui hoti hai, aur kya chalne phirne se akran kam hoti hai lekin aaram karne se nahi?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.75
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/ankylosing-spondylitis/symptoms/",
+          "sourceSection": "Symptoms of ankylosing spondylitis: 'Back pain and stiffness are usually the main symptoms of AS'; 'the pain gets better with exercise, but does not improve or gets worse with rest'; 'the pain and stiffness is worse in the morning and at night'",
+          "adaptation": "Back stiffness that is worse in the morning and eases with movement but not with rest points to inflammation of the spinal joints (ankylosing spondylitis). Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/ankylosing-spondylitis/"
+          ],
+          "order": 4,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review"
+        }
+      ]
     },
     "ankle": {
-      "todo": "TODO: joint or capsule follow-up questions for the ankle region, with sources",
-      "questions": []
+      "todo": "TODO: more joint follow-up questions for the ankle region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_JOINT_ANKLE_CATCH",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Does your ankle catch when you move it?",
+            "ur": "کیا حرکت کرنے پر ٹخنا اٹک جاتا ہے؟",
+            "roman": "Kya harkat karne par takhna atak jata hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25
+          },
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee locking or giving way",
+          "adaptation": "A joint that catches or locks is a mechanical symptom of a problem inside the joint (meniscus tear, cartilage damage). Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CATCH"
+        },
+        {
+          "questionId": "Q_JOINT_ANKLE_CLICK",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does your ankle click when you move it?",
+            "ur": "کیا حرکت کرنے پر ٹخنے سے کلک کی آواز آتی ہے؟",
+            "roman": "Kya harkat karne par takhne se click ki awaz aati hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.msdmanuals.com/home/bone-joint-and-muscle-disorders/symptoms-of-musculoskeletal-disorders/joint-noises",
+          "sourceSection": "Joint noises",
+          "adaptation": "Painless joint noises are usually harmless; noises with pain, locking or swelling point to a joint problem. The question asks about painful clicking only. Draft, requires clinician review.",
+          "additionalSources": [],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CLICK"
+        },
+        {
+          "questionId": "Q_JOINT_ANKLE_GIVEWAY",
+          "order": 3,
+          "type": "yesno",
+          "text": {
+            "en": "Does your ankle feel like it gives way?",
+            "ur": "کیا ایسا محسوس ہوتا ہے کہ ٹخنا اچانک سہارا کھو دیتا ہے؟",
+            "roman": "Kya aisa mehsoos hota hai ke takhna achanak sahara kho deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.75,
+            "MUSCLE_TENDON": 0.25
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee giving way when you try to stand",
+          "adaptation": "Giving way points to a problem inside the joint or with its ligaments. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_GIVEWAY"
+        },
+        {
+          "questionId": "Q_JOINT_ANKLE_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 4,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
+        }
+      ]
     },
     "neck": {
       "todo": "TODO: joint or capsule follow-up questions for the neck region, with sources",
-      "questions": []
+      "questions": [
+        {
+          "questionId": "Q_JOINT_NECK_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is your neck stiff, with pain that comes and goes?",
+            "ur": "کیا آپ کی گردن اکڑی ہوئی ہے اور درد کبھی ہوتا ہے اور کبھی نہیں ہوتا؟",
+            "roman": "Kya aap ki gardan akri hui hai aur dard kabhi hota hai aur kabhi nahi hota?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "sourceSection": "Symptoms: neck and shoulder pain or stiffness that can come and go",
+          "adaptation": "Neck stiffness with pain that comes and goes is the main symptom of age-related wear of the neck joints (cervical spondylosis). Muscle strain can also stiffen the neck, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 1,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review"
+        }
+      ]
     },
     "hip": {
-      "todo": "TODO: joint or capsule follow-up questions for the hip region, with sources",
-      "questions": []
+      "todo": "TODO: more joint follow-up questions for the hip region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_JOINT_HIP_CATCH",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Does your hip catch when you move it?",
+            "ur": "کیا حرکت کرنے پر کولہا اٹک جاتا ہے؟",
+            "roman": "Kya harkat karne par koolha atak jata hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25
+          },
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee locking or giving way",
+          "adaptation": "A joint that catches or locks is a mechanical symptom of a problem inside the joint (meniscus tear, cartilage damage). Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CATCH"
+        },
+        {
+          "questionId": "Q_JOINT_HIP_CLICK",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does your hip click when you move it?",
+            "ur": "کیا حرکت کرنے پر کولہے سے کلک کی آواز آتی ہے؟",
+            "roman": "Kya harkat karne par koolhe se click ki awaz aati hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.msdmanuals.com/home/bone-joint-and-muscle-disorders/symptoms-of-musculoskeletal-disorders/joint-noises",
+          "sourceSection": "Joint noises",
+          "adaptation": "Painless joint noises are usually harmless; noises with pain, locking or swelling point to a joint problem. The question asks about painful clicking only. Draft, requires clinician review.",
+          "additionalSources": [],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CLICK"
+        },
+        {
+          "questionId": "Q_JOINT_HIP_GIVEWAY",
+          "order": 3,
+          "type": "yesno",
+          "text": {
+            "en": "Does your hip feel like it gives way?",
+            "ur": "کیا ایسا محسوس ہوتا ہے کہ کولہے کا جوڑ اچانک سہارا کھو دیتا ہے؟",
+            "roman": "Kya aisa mehsoos hota hai ke kolhe ka jor achanak sahara kho deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.75,
+            "MUSCLE_TENDON": 0.25
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee giving way when you try to stand",
+          "adaptation": "Giving way points to a problem inside the joint or with its ligaments. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_GIVEWAY"
+        },
+        {
+          "questionId": "Q_JOINT_HIP_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 4,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
+        }
+      ]
     },
     "elbow": {
-      "todo": "TODO: joint or capsule follow-up questions for the elbow region, with sources",
-      "questions": []
+      "todo": "TODO: more joint follow-up questions for the elbow region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_JOINT_ELBOW_CATCH",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Does your elbow catch when you move it?",
+            "ur": "کیا حرکت کرنے پر کہنی اٹک جاتی ہے؟",
+            "roman": "Kya harkat karne par kohni atak jati hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25
+          },
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee locking or giving way",
+          "adaptation": "A joint that catches or locks is a mechanical symptom of a problem inside the joint (meniscus tear, cartilage damage). Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CATCH"
+        },
+        {
+          "questionId": "Q_JOINT_ELBOW_CLICK",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does your elbow click when you move it?",
+            "ur": "کیا حرکت کرنے پر کہنی سے کلک کی آواز آتی ہے؟",
+            "roman": "Kya harkat karne par kohni se click ki awaz aati hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.msdmanuals.com/home/bone-joint-and-muscle-disorders/symptoms-of-musculoskeletal-disorders/joint-noises",
+          "sourceSection": "Joint noises",
+          "adaptation": "Painless joint noises are usually harmless; noises with pain, locking or swelling point to a joint problem. The question asks about painful clicking only. Draft, requires clinician review.",
+          "additionalSources": [],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CLICK"
+        },
+        {
+          "questionId": "Q_JOINT_ELBOW_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
+        }
+      ]
     },
     "wrist": {
-      "todo": "TODO: joint or capsule follow-up questions for the wrist region, with sources",
-      "questions": []
+      "todo": "TODO: more joint follow-up questions for the wrist region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_JOINT_WRIST_CATCH",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Does your wrist catch when you move it?",
+            "ur": "کیا حرکت کرنے پر کلائی اٹک جاتی ہے؟",
+            "roman": "Kya harkat karne par kalai atak jati hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25
+          },
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee locking or giving way",
+          "adaptation": "A joint that catches or locks is a mechanical symptom of a problem inside the joint (meniscus tear, cartilage damage). Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CATCH"
+        },
+        {
+          "questionId": "Q_JOINT_WRIST_CLICK",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does your wrist click when you move it?",
+            "ur": "کیا حرکت کرنے پر کلائی سے کلک کی آواز آتی ہے؟",
+            "roman": "Kya harkat karne par kalai se click ki awaz aati hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.msdmanuals.com/home/bone-joint-and-muscle-disorders/symptoms-of-musculoskeletal-disorders/joint-noises",
+          "sourceSection": "Joint noises",
+          "adaptation": "Painless joint noises are usually harmless; noises with pain, locking or swelling point to a joint problem. The question asks about painful clicking only. Draft, requires clinician review.",
+          "additionalSources": [],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CLICK"
+        },
+        {
+          "questionId": "Q_JOINT_WRIST_MORNING_STIFF",
+          "type": "yesno",
+          "text": {
+            "en": "Is the joint stiff for more than 30 minutes after you get up in the morning?",
+            "ur": "کیا صبح اٹھنے کے بعد جوڑ 30 منٹ سے زیادہ اکڑا رہتا ہے؟",
+            "roman": "Kya subah uthne ke baad jod 30 minute se zyada akda rehta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/",
+          "sourceSection": "Symptoms: joint stiffness",
+          "adaptation": "Joint stiffness that lasts more than 30 minutes after getting up points to the joint (osteoarthritis stiffness usually wears off within 30 minutes; inflammatory arthritis lasts longer). Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_MORNING_STIFF"
+        }
+      ]
     },
     "chest": {
-      "todo": "TODO: joint or capsule follow-up questions for the chest region, with sources",
-      "questions": []
+      "todo": "TODO: more joint follow-up questions for the chest region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_JOINT_CHEST_CLICK",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Do you hear or feel clicking or popping at the front of your chest, near the breastbone?",
+            "ur": "کیا سینے کے سامنے، سینے کی ہڈی کے قریب، آپ کو چٹخنے یا کلک کی آواز سنائی دیتی ہے یا ایسا محسوس ہوتا ہے؟",
+            "roman": "Kya seene ke samne, seene ki haddi ke qareeb, aap ko chatakhne ya click ki awaaz sunai deti hai ya aisa mehsoos hota hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.msdmanuals.com/home/bone-joint-and-muscle-disorders/symptoms-of-musculoskeletal-disorders/joint-noises",
+          "sourceSection": "Joint noises",
+          "adaptation": "Painless joint noises are usually harmless; noises with pain, locking or swelling point to a joint problem. The question asks about painful clicking only. Draft, requires clinician review.",
+          "additionalSources": [],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CLICK"
+        }
+      ]
     },
     "abdomen": {
-      "todo": "TODO: joint or capsule follow-up questions for the abdomen region, with sources",
-      "questions": []
+      "questions": [],
+      "note": "Left empty on purpose (Zaid, 2026-12-05): the abdomen has no joint to ask about."
     },
     "calf": {
-      "todo": "TODO: joint or capsule follow-up questions for the calf region, with sources",
-      "questions": []
+      "todo": "TODO: more joint follow-up questions for the calf region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_JOINT_CALF_GIVEWAY",
+          "order": 3,
+          "type": "yesno",
+          "text": {
+            "en": "Does your leg feel like it gives way?",
+            "ur": "کیا ایسا محسوس ہوتا ہے کہ ٹانگ اچانک جسم کا وزن سنبھال نہیں پاتی؟",
+            "roman": "Kya aisa mehsoos hota hai ke taang achanak jism ka wazan sambhal nahi paati?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.75,
+            "MUSCLE_TENDON": 0.25
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee giving way when you try to stand",
+          "adaptation": "Giving way points to a problem inside the joint or with its ligaments. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_GIVEWAY"
+        }
+      ]
     },
     "forearm": {
-      "todo": "TODO: joint or capsule follow-up questions for the forearm region, with sources",
-      "questions": []
+      "questions": [],
+      "note": "Left empty on purpose (Zaid, 2026-12-05): the joints at each end of the forearm are covered by the elbow and wrist regions."
     },
     "head": {
-      "todo": "TODO: joint or capsule follow-up questions for the head region, with sources",
-      "questions": []
+      "todo": "TODO: more joint follow-up questions for the head region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_JOINT_HEAD_CATCH",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Does your jaw catch when you open or close your mouth?",
+            "ur": "کیا منہ کھولنے یا بند کرنے پر جبڑا اٹک جاتا ہے؟",
+            "roman": "Kya munh kholne ya band karne par jabra atak jata hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 1.0
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.25
+          },
+          "source": "https://www.nhs.uk/conditions/meniscus-tear/",
+          "sourceSection": "Symptoms: the knee locking or giving way",
+          "adaptation": "A joint that catches or locks is a mechanical symptom of a problem inside the joint (meniscus tear, cartilage damage). Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cartilage-damage/"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CATCH"
+        },
+        {
+          "questionId": "Q_JOINT_HEAD_CLICK",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does your jaw click when you open or close your mouth?",
+            "ur": "کیا منہ کھولنے یا بند کرنے پر جبڑے سے کلک کی آواز آتی ہے؟",
+            "roman": "Kya munh kholne ya band karne par jabre se click ki awaz aati hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5
+          },
+          "no": {},
+          "source": "https://www.msdmanuals.com/home/bone-joint-and-muscle-disorders/symptoms-of-musculoskeletal-disorders/joint-noises",
+          "sourceSection": "Joint noises",
+          "adaptation": "Painless joint noises are usually harmless; noises with pain, locking or swelling point to a joint problem. The question asks about painful clicking only. Draft, requires clinician review.",
+          "additionalSources": [],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_CLICK"
+        }
+      ]
     }
+  },
+  "unplacedQuestions": {
+    "note": "Q_FU_MORNING_STIFF was placed on 2026-12-05 in: shoulder, elbow, wrist, hip, knee, ankle. Each copy names it in placedFrom.",
+    "questions": []
   }
 }

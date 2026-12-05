@@ -356,8 +356,6 @@ export const roman: Translations = {
     stay: 'Rukein',
     leave: 'Chor dein',
     typesSoFar: 'Ab tak ki aqsaam',
-    notMuscleTitle: 'Yeh patthe ka masla nahi ho sakta',
-    notMuscleBody: 'Aap ke jawabat patthe ke bajaye kisi aur qisam, jaise jod, haddi ya asab, ki taraf zyada ishara karte hain. Yeh andaza hai, tashkhees nahi. Doctor ya physio jaanch kar sakta hai.',
     unclearBody: 'Aap ke jawabat se kisi aik qisam ka wazeh faisla nahi hua. Yeh jaanch patthe, jod, haddi aur asab sab ko dekhti hai, lekin andaza ghair yaqini hai. Doctor ya physio jaanch kar sakta hai.',
     talkPhysio: 'Doctor ya physio se baat karein',
     approxArea: 'taqreebi jagah',

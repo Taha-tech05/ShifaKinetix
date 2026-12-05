@@ -1,8 +1,8 @@
 {
   "label": "draft, awaiting clinician review",
   "category": "BONE",
-  "status": "TODO: empty scaffold. No question here is written, sourced or reviewed yet, and the app does not ask these questions.",
-  "note": "Follow-up questions for when the structure-type step (shared/structure_type_bank_<region>.json) points to 'Bone'. Same answer format as every other question: {questionId, type, value, state}; 'Not sure' is state unknown and never counts as 'no'. Never invent medical content: each question needs a real source (no Physiopedia scraping) and the label 'draft, awaiting clinician review'. Patients never see a ranking, a score or a condition name. These questions are never safety questions and never change a gate decision; red flags stay in shared/questions_<region>.json.",
+  "status": "Partly written (PR #171, Zaid, 2026-12-05): questions from the structure banks, each with a published source, split by region with each region's own wording and weights. The AI chat asks them when the structure step ends on this category, skipping a question already answered in the structure step (Taha's decision, 2026-12-05).",
+  "note": "Follow-up questions for when the structure-type step (shared/structure_type_bank_<region>.json) points to 'Bone'. Same answer format as every other question: {questionId, type, value, state}; 'Not sure' is state unknown and never counts as 'no'. Never invent medical content: each question needs a real source (no Physiopedia scraping) and the label 'draft, awaiting clinician review'. Patients never see a ranking, a score or a condition name. These questions are never safety questions and never change a gate decision; red flags stay in shared/questions_<region>.json. Follow-up questions for the bone category. Each question carries a published source (NHS, MSD Manual, BMJ, MJA, NHS Scotland or AAFP) for what it asks. The yes/no weights are software policy for a doctor to confirm, not taken from a source. The AI chat reads this file (server/app/chat_questions.py). Urdu and Roman Urdu are machine-written and need a native speaker's review. Draft, awaiting clinician review.",
   "questionTemplate": {
     "questionId": "TODO: Q_BONE_<REGION>_<IDEA>, unique",
     "order": "TODO: 1, 2, 3 ...",
@@ -25,56 +25,826 @@
   },
   "regions": {
     "shoulder": {
-      "todo": "TODO: bone follow-up questions for the shoulder region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the shoulder region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_SHOULDER_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on a bone that is very sore when you press it?",
+            "ur": "کیا ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            "roman": "Kya haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_SHOULDER_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aap ko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        }
+      ]
     },
     "knee": {
-      "todo": "TODO: bone follow-up questions for the knee region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the knee region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_KNEE_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on a bone around your knee that is very sore when you press it?",
+            "ur": "کیا گھٹنے کے آس پاس ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            "roman": "Kya ghutne ke aas paas haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_KNEE_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_KNEE_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_LOAD_WEEKS"
+        }
+      ]
     },
     "lumbar": {
-      "todo": "TODO: bone follow-up questions for the lumbar region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the lumbar region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_LUMBAR_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on the bone of your spine that is very sore when you press it?",
+            "ur": "کیا ریڑھ کی ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            "roman": "Kya reerh ki haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_LUMBAR_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        }
+      ]
     },
     "ankle": {
-      "todo": "TODO: bone follow-up questions for the ankle region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the ankle region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_ANKLE_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on a bone around your ankle that is very sore when you press it?",
+            "ur": "کیا ٹخنے کے آس پاس ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            "roman": "Kya takhne ke aas paas haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_ANKLE_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_ANKLE_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_LOAD_WEEKS"
+        }
+      ]
     },
     "neck": {
-      "todo": "TODO: bone follow-up questions for the neck region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the neck region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_NECK_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        }
+      ]
     },
     "hip": {
-      "todo": "TODO: bone follow-up questions for the hip region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the hip region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_HIP_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on the bony part of your hip that is very sore when you press it?",
+            "ur": "کیا کولہے کی ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            "roman": "Kya koolhe ki haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_HIP_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_HIP_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_LOAD_WEEKS"
+        }
+      ]
     },
     "elbow": {
-      "todo": "TODO: bone follow-up questions for the elbow region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the elbow region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_ELBOW_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on a bone around your elbow that is very sore when you press it?",
+            "ur": "کیا کہنی کے آس پاس ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            "roman": "Kya kohni ke aas paas haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_ELBOW_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        }
+      ]
     },
     "wrist": {
-      "todo": "TODO: bone follow-up questions for the wrist region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the wrist region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_WRIST_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on a bone around your wrist that is very sore when you press it?",
+            "ur": "کیا کلائی کے آس پاس ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            "roman": "Kya kalai ke aas paas haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_WRIST_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        }
+      ]
     },
     "chest": {
-      "todo": "TODO: bone follow-up questions for the chest region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the chest region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_CHEST_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on a rib that is very sore when you press it?",
+            "ur": "کیا کسی پسلی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            "roman": "Kya kisi pasli par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_CHEST_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        }
+      ]
     },
     "abdomen": {
-      "todo": "TODO: bone follow-up questions for the abdomen region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the abdomen region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_ABDOMEN_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on the lower edge of your ribs that is very sore when you press it?",
+            "ur": "کیا پسلیوں کے نچلے کنارے پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            "roman": "Kya pasliyon ke nichle kinare par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_ABDOMEN_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        }
+      ]
     },
     "calf": {
-      "todo": "TODO: bone follow-up questions for the calf region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the calf region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_CALF_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on the bone of your shin that is very sore when you press it?",
+            "ur": "کیا پنڈلی کی ہڈی پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            "roman": "Kya pindli ki haddi par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_CALF_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_CALF_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_LOAD_WEEKS"
+        }
+      ]
     },
     "forearm": {
-      "todo": "TODO: bone follow-up questions for the forearm region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the forearm region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_FOREARM_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on a bone of your forearm that is very sore when you press it?",
+            "ur": "کیا کہنی اور کلائی کے درمیان بازو کی ہڈی پر کوئی ایک چھوٹی سی جگہ ہے جہاں دبانے سے بہت درد ہوتا ہے؟",
+            "roman": "Kya kohni aur kalai ke darmiyan bazu ki haddi par koi aik chhoti si jagah hai jahan dabane se bohat dard hota hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_FOREARM_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        }
+      ]
     },
     "head": {
-      "todo": "TODO: bone follow-up questions for the head region, with sources",
-      "questions": []
+      "todo": "TODO: more bone follow-up questions for the head region, with sources, if needed",
+      "questions": [
+        {
+          "questionId": "Q_BONE_HEAD_BONE_POINT",
+          "order": 1,
+          "type": "yesno",
+          "text": {
+            "en": "Is there one small spot on your jaw joint, just in front of your ear, that is very sore when you press it?",
+            "ur": "کیا کان کے بالکل آگے جبڑے کے جوڑ پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+            "roman": "Kya kaan ke bilkul aage jabre ke jod par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+          },
+          "yes": {
+            "BONE": 1.5,
+            "MUSCLE_TENDON": -0.25
+          },
+          "no": {
+            "MUSCLE_TENDON": 0.5,
+            "JOINT_CAPSULE": 0.25,
+            "BONE": -0.5
+          },
+          "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+          "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+          "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_BONE_POINT"
+        },
+        {
+          "questionId": "Q_BONE_HEAD_NIGHT",
+          "order": 2,
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain wake you at night?",
+            "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+            "roman": "Kya dard aapko raat ko jaga deta hai?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.5,
+            "MUSCLE_TENDON": 0.5,
+            "BONE": 0.25
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+          "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+          ],
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "structureQuestionId": "Q_ST_NIGHT"
+        }
+      ]
     }
+  },
+  "unplacedQuestions": {
+    "note": "Q_FU_LOAD_WEEKS was placed on 2026-12-05 in: hip, knee, calf, ankle. Each copy names it in placedFrom.",
+    "questions": []
   }
 }

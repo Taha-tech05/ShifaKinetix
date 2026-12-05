@@ -66,10 +66,11 @@ def test_a_bank_that_includes_the_real_block_loads_with_the_universal_questions_
         assert {k: v for k, v in new.items() if k in ("type", "tier", "required", "dangerAnswers")} == {k: v for k, v in old.items() if k in ("type", "tier", "required", "dangerAnswers")}
 
 
-def test_only_chest_and_abdomen_include_the_block():
+def test_every_region_includes_the_block():
+    """Chest and abdomen first (ZD-2); every region since the universal block was rolled out (#93)."""
     including = set()
     for region in BANKS:
         name = "questions_shoulder.json" if region == "shoulder" else f"questions_{region}.json"
         if "includes" in json.loads((SHARED_DIR / name).read_text(encoding="utf-8")):
             including.add(region)
-    assert including == {"chest", "abdomen"}
+    assert including == set(BANKS)

@@ -85,6 +85,13 @@ describe('structured chat answers', () => {
     expect(JSON.parse((f.mock.calls[1] as unknown as [string, RequestInit])[1].body as string))
       .toEqual({ start: true, region: 'shoulder' });
   });
+
+  test("the chat start says where the structure step ended, so the chat asks that type's follow-ups (Taha's decision, 2026-12-05)", async () => {
+    const f = jest.fn(async () => json(CHAT_REPLY));
+    await startChat(client(f), 'demo-chat-1', 'knee', 'BONE');
+    expect(JSON.parse((f.mock.calls[0] as unknown as [string, RequestInit])[1].body as string))
+      .toEqual({ start: true, region: 'knee', structureType: 'BONE' });
+  });
 });
 
 describe('getChat', () => {

@@ -187,3 +187,15 @@ export interface NarrowingSnapshot {
 export function snapshotOf(afterId: string, answer: string, state: LiveState, gateVerdict: string | null, now: Date = new Date(), extra: { seq?: number; recomputed?: boolean } = {}): NarrowingSnapshot {
   return { step: state.asked + state.structure.asked, afterId, answer, state, gateVerdict, at: now.toISOString(), ...extra };
 }
+
+/** The structure types whose follow-up questions the AI chat asks (shared/followup_bank_<key>.json). */
+export type FollowupType = 'JOINT_CAPSULE' | 'BONE' | 'NERVE_NECK';
+
+/**
+ * Where the structure step ended, when it ended on a joint, bone or nerve; otherwise null (muscle, unclear, or not finished).
+ * The AI chat is started with it so that it asks that type's follow-up questions first (Taha's decision, 2026-12-05).
+ */
+export function followupType(state: LiveState | null | undefined): FollowupType | null {
+  const c = state?.outcome === 'category' ? state.categoryResult : null;
+  return c === 'JOINT_CAPSULE' || c === 'BONE' || c === 'NERVE_NECK' ? c : null;
+}

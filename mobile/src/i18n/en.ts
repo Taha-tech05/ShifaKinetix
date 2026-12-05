@@ -337,8 +337,6 @@ export const en = {
     stay: 'Stay',
     leave: 'Leave',
     typesSoFar: 'Types so far',
-    notMuscleTitle: 'This may not be a muscle problem',
-    notMuscleBody: 'Your answers point more toward another type of structure, such as a joint, bone or nerve, than a muscle. This is an estimate, not a diagnosis. A doctor or physio can assess it.',
     unclearBody: 'Your answers did not distinguish one structure type clearly. This assessment considers muscles, joints, bones and nerves, but its estimate is uncertain. A doctor or physio can assess it.',
     talkPhysio: 'Talk to a doctor or physio',
     approxArea: 'approximate area',
