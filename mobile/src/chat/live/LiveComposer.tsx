@@ -5,6 +5,7 @@ import Animated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withTiming
 import { useT } from '../../store/settings';
 import { useScene } from '../../ui/scene';
 import type { ChatDraft } from '../../ui/scene';
+import { HelperCallout } from '../../ui/feedback';
 import { useTheme } from '../../ui/ThemeProvider';
 import { MIN_TOUCH, font } from '../../ui/theme';
 import { SEND_FLY_MS, SEND_FLY_RISE, SEND_MORPH_MS, duration } from '../motion';
@@ -45,6 +46,8 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
   const [text, setText] = useState('');
   const lock = useResettableLock();
   const ready = !!draft || (canType && canSend(text));
+  // pressing the orb (where Send appears) before an answer is picked shows a gentle amber hint instead of doing nothing
+  const [hint, setHint] = useState(false);
 
   // a new pick or new typing arms the next send (a stale second tap on the same one does nothing)
   const draftId = draft?.id ?? null;
@@ -79,6 +82,7 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
   const submit = () => {
     if (processing || !ready) return chatLog('send ignored:', processing ? 'the assistant is still working (processing)' : 'nothing to send');
     if (!lock.take()) return chatLog('send ignored: already sent (double tap)');
+    setHint(false);
     if (draft) {
       startFly(draft.label);
       onSendDraft();
@@ -92,16 +96,18 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
   const value = draft ? draft.label : text;
   const placeholder = canType ? `${t('chat.writeIn')}…` : `${t('chat.chooseAnswer')}…`;
   return (
+    <View style={styles.column}>
+    {hint && !ready && !processing ? <HelperCallout text={t('ux.pickOption')} testID="composer-hint" /> : null}
     <View style={[styles.row, { minHeight: compact ? 44 : MIN_TOUCH + 8 }]}>
       {flying ? (
-        <Animated.View pointerEvents="none" style={[styles.ghost, { backgroundColor: colors.accentFill }, flyStyle]}>
-          <Text numberOfLines={2} style={[font.body, { color: colors.onAccent }]}>
+        <Animated.View pointerEvents="none" style={[styles.ghost, { backgroundColor: colors.userBubble }, flyStyle]}>
+          <Text numberOfLines={2} style={[font.body, { color: colors.onUserBubble }]}>
             {flying}
           </Text>
         </Animated.View>
       ) : null}
       {leading}
-      <View style={[styles.box, { backgroundColor: colors.sheetFallback, borderColor: colors.lineStrong }]}>
+      <View style={[styles.box, { backgroundColor: colors.sheetSurface, borderColor: colors.lineStrong }]}>
         <TextInput
           value={value}
           onChangeText={(v) => {
@@ -121,8 +127,11 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
         />
       </View>
       <View style={styles.action}>
-        <Animated.View pointerEvents="none" style={[styles.layer, orbStyle]}>
-          <AiOrb processing={processing} size={40} reduceMotion={reduce} />
+        <Animated.View pointerEvents={ready || processing ? 'none' : 'box-none'} style={[styles.layer, orbStyle]}>
+          {/* not a second Send button for a screen reader: the box's own label already says to choose an answer */}
+          <Pressable accessible={false} onPress={() => setHint(true)} style={styles.layer}>
+            <AiOrb processing={processing} size={40} reduceMotion={reduce} />
+          </Pressable>
         </Animated.View>
         <Animated.View pointerEvents={ready ? 'auto' : 'none'} style={[styles.layer, sendStyle]}>
           <Pressable
@@ -138,13 +147,15 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
         </Animated.View>
       </View>
     </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   ghost: { position: 'absolute', end: MIN_TOUCH + 8, bottom: 0, maxWidth: '75%', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 20, zIndex: 5 },
+  column: { gap: 6 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  box: { flex: 1, borderWidth: 1.5, borderRadius: 26, paddingHorizontal: 16, paddingVertical: 2, justifyContent: 'center' },
+  box: { flex: 1, borderWidth: 1, borderRadius: 26, paddingHorizontal: 16, paddingVertical: 2, justifyContent: 'center' },
   input: { maxHeight: 120, paddingVertical: 8 },
   action: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
   layer: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },

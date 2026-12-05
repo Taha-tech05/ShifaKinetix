@@ -1,4 +1,5 @@
 
+import { Ionicons } from '@expo/vector-icons';
 import { I18nManager, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
@@ -29,7 +30,7 @@ const GAP_Y = 52;
 const MARGIN = 12;
 
 /**
- * A glass pill naming the tapped body part, joined by a thin line to a glowing pulsing dot at the tapped 3D point.
+ * A crisp solid pill (with a location icon) naming the tapped body part, joined by a thin line to a glowing pulsing dot at the tapped 3D point.
  * The position comes from shared values, so rotating or zooming moves it on the UI thread with no React render.
  * It flips left/right near the screen edges, stays above the bottom sheet, mirrors in right-to-left layouts and fades out
  * when the point turns away from the camera.
@@ -92,17 +93,18 @@ export function Callout({ label, x, y, facing, width, height, topInset, bottomIn
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none" accessibilityElementsHidden={false}>
-      <Animated.View style={[styles.line, { backgroundColor: colors.controlFill }, lineStyle]} />
+      <Animated.View style={[styles.line, { backgroundColor: colors.pin }, lineStyle]} />
       <Animated.View style={[styles.halo, { backgroundColor: colors.pin }, haloStyle]} />
-      <Animated.View style={[styles.dot, { backgroundColor: colors.pin, borderColor: colors.controlFill, shadowColor: colors.pin }, dotStyle]} />
+      <Animated.View style={[styles.dot, { backgroundColor: colors.pin, borderColor: colors.sheetSurface, shadowColor: colors.pin }, dotStyle]} />
       <Animated.View
         accessible
         accessibilityLabel={label}
         onLayout={(e) => {
           pw.value = e.nativeEvent.layout.width;
         }}
-        style={[styles.pill, { backgroundColor: colors.controlFill, borderColor: colors.pin }, pillStyle]}
+        style={[styles.pill, { backgroundColor: colors.sheetSurface, borderColor: colors.pin, shadowColor: colors.shadow }, pillStyle]}
       >
+        <Ionicons name="locate" size={14} color={colors.pin} />
         <Text style={[font.caption, { color: colors.text, fontWeight: '700' }]} numberOfLines={1}>
           {label}
         </Text>
@@ -112,8 +114,9 @@ export function Callout({ label, x, y, facing, width, height, topInset, bottomIn
 }
 
 const styles = StyleSheet.create({
-  line: { position: 'absolute', top: 0, left: 0, height: 2, transformOrigin: 'left center' },
+  line: { position: 'absolute', top: 0, left: 0, height: 1.5, transformOrigin: 'left center' },
   halo: { position: 'absolute', top: 0, left: 0, width: 36, height: 36, borderRadius: 18 },
   dot: { position: 'absolute', top: 0, left: 0, width: 16, height: 16, borderRadius: 8, borderWidth: 2.5, shadowOpacity: 0.9, shadowRadius: 8, shadowOffset: { width: 0, height: 0 }, elevation: 6 },
-  pill: { position: 'absolute', top: 0, left: 0, height: PILL_H, paddingHorizontal: 16, borderRadius: PILL_H / 2, borderWidth: 1, justifyContent: 'center' },
+  pill: { position: 'absolute', top: 0, left: 0, height: PILL_H, paddingHorizontal: 14, borderRadius: PILL_H / 2, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 6,
+    shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 10, elevation: 4 },
 });

@@ -1,11 +1,13 @@
 import { useContext, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useT } from '../../store/settings';
 import { BotBubble, UserBubble } from '../../ui/chat';
 import { Chip } from '../../ui/Chip';
 import { SceneHostContext, useScene } from '../../ui/scene';
 import { useTheme } from '../../ui/ThemeProvider';
 import { font } from '../../ui/theme';
+import { enterDown } from '../../ui/motion';
 import { enforceChatRules } from '../adapters';
 import { chatLog } from '../devLog';
 import type { LiveQuestion } from '../liveAdapters';
@@ -151,10 +153,18 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
       {showChips ? (
         <View style={phase === 'ready' ? undefined : styles.waiting} pointerEvents={phase === 'ready' ? 'auto' : 'none'}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.chips} accessibilityLabel={q.text}>
-          {q.options.map((o) => (
-            <Chip key={o.id} compact emphasis="primary" label={o.label} selected={isOn(o.id)} disabled={disabled} onPress={() => (multi ? pickMany(o.id) : pick(o.id, o.id, 'chip'))} />
+          {/* the quick replies arrive one after another (50 ms apart) once the question is in; remounted when ready so the stagger is seen */}
+          {q.options.map((o, i) => (
+            <Animated.View key={`${o.id}-${phase === 'ready' ? 'r' : 'w'}`} entering={phase === 'ready' ? enterDown(reduce, i) : undefined}>
+              <Chip compact emphasis="primary" label={o.label} selected={isOn(o.id)} disabled={disabled} onPress={() => (multi ? pickMany(o.id) : pick(o.id, o.id, 'chip'))} />
+            </Animated.View>
           ))}
-          {q.allow_not_sure === false ? null : <Chip compact emphasis="quiet" label={t('answer.notSure')} selected={current === NOT_SURE_ID} disabled={disabled} onPress={() => pick(NOT_SURE_ID, null, 'not_sure')} />}
+          {/* Not sure is always there (a full-size pill, never hidden) */}
+          {q.allow_not_sure === false ? null : (
+            <Animated.View key={`ns-${phase === 'ready' ? 'r' : 'w'}`} entering={phase === 'ready' ? enterDown(reduce, q.options.length) : undefined}>
+              <Chip compact emphasis="quiet" icon="help-circle-outline" label={t('answer.notSure')} selected={current === NOT_SURE_ID} disabled={disabled} onPress={() => pick(NOT_SURE_ID, null, 'not_sure')} />
+            </Animated.View>
+          )}
           {showSkip ? <Chip compact emphasis="quiet" label={t('movement.skip')} selected={current === SKIP_ID} disabled={disabled} onPress={() => pick(SKIP_ID, null, 'skip')} /> : null}
         </ScrollView>
         </View>

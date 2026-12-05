@@ -1,13 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ComponentRef } from 'react';
-import { BlurTargetView } from 'expo-blur';
 import { StatusBar } from 'expo-status-bar';
 import { AccessibilityInfo, FlatList, I18nManager, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
 import { BodyViewer } from '../components/BodyViewer';
@@ -46,13 +43,15 @@ import { Chip } from './Chip';
 import { FloatingControl } from './FloatingControl';
 import { GlassCard } from './GlassCard';
 import { COVER_MS, GlassSheet, OPEN_MS } from './GlassSheet';
+import { OfflineBanner } from './feedback';
+import { PulseOrb, enterDown } from './motion';
 import { GradientBackground } from './GradientBackground';
 import type { GlassSheetHandle, SnapName } from './GlassSheet';
 import { LanguageMenu } from './LanguageMenu';
 import { Legend } from './Legend';
 import { useScene } from './scene';
-import { useTheme } from './ThemeProvider';
-import { MIN_TOUCH, font, studio } from './theme';
+import { useTheme, useThemePref } from './ThemeProvider';
+import { font } from './theme';
 
 /** Routes that accept taps on the body. */
 const TAPPABLE = new Set(['body', 'confirm']);
@@ -230,9 +229,9 @@ function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollU
             <TypingDots label={t('scene.typing')} still={reduceMotion} />
           ) : (
             <Animated.View
-              // each new question eases in (fast), like a chat message arriving
+              // each new question springs in from below, like a chat message arriving
               key={shown?.contentKey}
-              entering={reduceMotion ? undefined : FadeInDown.duration(220)}
+              entering={enterDown(reduceMotion)}
               pointerEvents={live ? 'auto' : 'none'}
               style={styles.current}
               onLayout={(e: LayoutChangeEvent) => {
@@ -279,7 +278,7 @@ function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollU
             setPill(false);
             toCurrent();
           }}
-          style={[styles.pill, { backgroundColor: colors.accentFill }]}
+          style={[styles.pill, { backgroundColor: colors.accentFill, shadowColor: colors.shadow }]}
         >
           <Text style={[font.caption, { color: colors.onAccent, fontWeight: '800' }]}>{t('scene.currentQuestion')}</Text>
           <Ionicons name="arrow-down" size={16} color={colors.onAccent} />
@@ -387,8 +386,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
   const [message, setMessage] = useState<'none' | 'miss' | 'outOfScope'>('none');
   const [legend, setLegend] = useState(false);
   const sheetRef = useRef<GlassSheetHandle>(null);
-  // what the sheet blurs: the body and its background
-  const blurTarget = useRef<ComponentRef<typeof View>>(null);
+  const setPref = useThemePref((s) => s.setPref);
   const stageRef = useRef<MovementStageHandle>(null);
 
   // the "tap the area" note goes away by itself
@@ -541,11 +539,11 @@ export function SceneHost({ leaf }: { leaf: string }) {
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none" onLayout={onLayout}>
       {/* the screen is the body and the chat: no header bar. The status bar icons follow the background behind them. */}
       <StatusBar style={(bodyVisible && !covered) || scheme === 'light' ? 'dark' : 'light'} />
-      {/* everything the sheet blurs: the body's own background, as in the original app, and the body itself (full screen). With no body
-          the chat sits on the app's own background. */}
-      <BlurTargetView ref={blurTarget} style={StyleSheet.absoluteFill} pointerEvents="box-none">
+      {/* the body on its solid stage (stageBg follows light or dark mode, Taha's decision 2026-12-05) and the body itself (full screen).
+          With no body the chat sits on the app's own background. */}
+      <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
         {bodyVisible ? (
-          <LinearGradient colors={[...studio]} start={{ x: 0.5, y: 0.1 }} end={{ x: 0.5, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
+          <View testID="stage-bg" style={[StyleSheet.absoluteFill, { backgroundColor: colors.stageBg }]} pointerEvents="none" />
         ) : (
           <GradientBackground />
         )}
@@ -605,6 +603,13 @@ export function SceneHost({ leaf }: { leaf: string }) {
                 onStatus={setStatus}
               />
             )}
+            {/* Muscle | Bone: a compact floating segmented pill in the top-left of the 3D viewport, only while the body is shown */}
+            {showTools ? (
+              <View style={[styles.layers, { borderColor: colors.sheetBorder, backgroundColor: colors.sheetSurface, shadowColor: colors.shadow }]} accessibilityLabel={t('layers.title')}>
+                <Chip compact label={t('layers.muscle')} selected={layer === 'muscle'} onPress={() => changeLayer('muscle')} />
+                <Chip compact label={t('layers.bone')} selected={layer === 'bone'} onPress={() => changeLayer('bone')} />
+              </View>
+            ) : null}
             {/* the tap callout lives in the body's own coordinate space: the projected point is relative to the 3D view */}
             {showCallout && label ? <Callout label={label} x={px} y={py} facing={facing} width={box.w} height={Math.max(0, screenH - (insets.top + 8 + TOP_ROW + 4))} topInset={8} bottomInset={stageBottom + 8} reduceMotion={reduceMotion} /> : null}
           </Animated.View>
@@ -615,22 +620,25 @@ export function SceneHost({ leaf }: { leaf: string }) {
             <GradientBackground />
           </Animated.View>
         ) : null}
-      </BlurTargetView>
+      </View>
 
-      {/* floating controls: just Back and SOS at the corners, the Muscle/Bone toggle and the region chip. The progress, language and the
-          "talk to a doctor" pill are in the sheet, so the body and the questions have the whole screen. */}
+      {/* the decluttered header: Back, then the language, the light/dark switch and SOS. The Muscle/Bone toggle floats on the 3D stage; the
+          progress and the "talk to a doctor" pill are in the sheet, so the body and the questions have the whole screen. */}
       <View style={[styles.top, { top: topPad }]} pointerEvents="box-none" onLayout={(e: LayoutChangeEvent) => setTopH(topPad + e.nativeEvent.layout.height + 8)}>
         <View style={styles.row}>
           {scene.onBack ? <FloatingControl icon={I18nManager.isRTL ? 'chevron-forward' : 'chevron-back'} label={t('common.back')} onPress={scene.onBack} /> : null}
-          {bodyVisible && showTools ? (
-            <View style={[styles.layers, { borderColor: colors.glassBorder, backgroundColor: colors.controlFill }]} accessibilityLabel={t('layers.title')}>
-              <Chip label={t('layers.muscle')} selected={layer === 'muscle'} onPress={() => changeLayer('muscle')} />
-              <Chip label={t('layers.bone')} selected={layer === 'bone'} onPress={() => changeLayer('bone')} />
-            </View>
-          ) : null}
           <View style={styles.grow} />
+          <LanguageMenu />
+          <FloatingControl
+            testID="theme-toggle"
+            icon={scheme === 'dark' ? 'sunny-outline' : 'moon-outline'}
+            label={scheme === 'dark' ? t('ux.themeToLight') : t('ux.themeToDark')}
+            onPress={() => setPref(scheme === 'dark' ? 'light' : 'dark')}
+          />
           <SosButton />
         </View>
+        {/* offline: amber, and only when the phone says so (the assessment is kept on the phone either way) */}
+        <OfflineBanner />
         {label && (fullChat || showTools) ? (
           <View style={styles.row}>
             <Chip tone="region" icon="locate" label={label} />
@@ -639,7 +647,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
         {leaf !== 'urgent' && leaf !== 'region-unavailable' ? <RegionReviewNotice regionId={selection?.regionId} /> : null}
       </View>
       {bodyVisible && !movementStage && message !== 'none' ? (
-        <View style={[styles.note, { backgroundColor: colors.controlFill, top: topH }]} pointerEvents="none">
+        <View style={[styles.note, { backgroundColor: colors.sheetSurface, borderColor: colors.sheetBorder, top: topH + (showTools ? 56 : 0) }]} pointerEvents="none">
           <Text style={[font.caption, { color: colors.text }]}>{message === 'outOfScope' ? outOfScopeMessage() : t('body.tapArea')}</Text>
         </View>
       ) : null}
@@ -654,12 +662,12 @@ export function SceneHost({ leaf }: { leaf: string }) {
       ) : null}
       {bodyVisible && moving && scene.instruction ? (
         <View style={[styles.chipWrap, { bottom: stageBottom + 12 }]} pointerEvents="box-none">
-          <GlassCard padding={14} radius={24} style={{ backgroundColor: colors.menuFill }}>
+          <GlassCard padding={14} radius={24} style={{ backgroundColor: colors.sheetSurface, borderColor: colors.cautionBorder }}>
             <Text style={[font.body, { color: colors.text, fontWeight: '800' }]} accessibilityRole="header">
               {scene.instruction}
             </Text>
             <View style={styles.demoRow}>
-              <Ionicons name="warning-outline" size={18} color={colors.caution} />
+              <Ionicons name="warning-outline" size={18} color={colors.cautionBase} />
               <Text style={[font.caption, { color: colors.caution, flex: 1 }]} accessibilityRole="alert">
                 {t('moveSafely')}
               </Text>
@@ -678,8 +686,8 @@ export function SceneHost({ leaf }: { leaf: string }) {
           allowPeek={moving}
           fullScreen={fullChat}
           alert={redFlag}
+          caution={scene.mode === 'caution'}
           reduceMotion={reduceMotion}
-          blurTarget={blurTarget}
           cover={covering}
           onUserInteract={() => {
             mark();
@@ -701,24 +709,29 @@ export function SceneHost({ leaf }: { leaf: string }) {
           }}
           header={
             <View>
-              {/* the phase and the progress line */}
+              {/* the assistant's name with the gate's "checking" pulse, then the phase and the progress line */}
+              <View style={styles.aiRow}>
+                <PulseOrb active={processing} size={10} testID="ai-pulse" />
+                <Text style={[font.caption, { color: colors.text, fontWeight: '800' }]} numberOfLines={1}>{t('ux.aiName')}</Text>
+                {processing ? <Text style={[font.caption, styles.shrink, { color: colors.muted }]} numberOfLines={1} accessibilityLiveRegion="polite">{t('ux.checking')}</Text> : null}
+              </View>
               <View style={styles.progressRow} accessible accessibilityRole="progressbar" accessibilityLabel={scene.progress?.label ?? t('scene.phasePoint')}>
                 <Text style={[font.caption, { color: colors.muted, fontWeight: '700' }]} numberOfLines={1}>
                   {scene.progress?.label ?? t('scene.phasePoint')}
                 </Text>
                 <View style={[styles.line, { backgroundColor: colors.track }]}>
-                  <ProgressFill value={progressValue} color={colors.pin} />
+                  <ProgressFill value={progressValue} color={redFlag ? colors.danger : colors.accentFill} />
                 </View>
               </View>
               <View style={styles.sheetHeader}>
                 <FloatingControl icon="information-circle-outline" label={t('scene.legend')} onPress={() => setLegend(true)} />
-                <Pressable accessibilityRole="button" accessibilityLabel={t('scene.talkDoctor')} onPress={() => router.push('/report/doctor')} style={[styles.doctorPill, { borderColor: colors.lineStrong }]}>
+                <Pressable accessibilityRole="button" accessibilityLabel={t('scene.talkDoctor')} onPress={() => router.push('/report/doctor')} style={({ pressed }) => [styles.doctorPill, { borderColor: colors.accentFill, backgroundColor: colors.accentTint }, pressed && styles.pressed]}>
+                  <Ionicons name="medkit-outline" size={16} color={colors.accentText} />
                   <Text style={[font.caption, { color: colors.accentText, fontWeight: '800' }]} numberOfLines={1}>
                     {t('scene.talkDoctor')}
                   </Text>
                 </Pressable>
                 <View style={styles.grow} />
-                <LanguageMenu />
               </View>
             </View>
           }
@@ -783,11 +796,16 @@ const styles = StyleSheet.create({
   lineFill: { height: 3, borderRadius: 2 },
   demoRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   dismiss: { minHeight: 48, minWidth: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-  layers: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 999, borderWidth: 1 },
-  note: { position: 'absolute', alignSelf: 'center', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 18, maxWidth: '90%' },
+  // floating segmented Muscle | Bone pill, top-left of the 3D viewport (start follows RTL)
+  layers: { position: 'absolute', top: 8, start: 12, flexDirection: 'row', gap: 4, padding: 4, borderRadius: 999, borderWidth: 1,
+    shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.08, shadowRadius: 10, elevation: 4 },
+  note: { position: 'absolute', alignSelf: 'center', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 18, borderWidth: 1, maxWidth: '90%' },
+  aiRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 2, paddingBottom: 6 },
+  shrink: { flexShrink: 1 },
+  pressed: { opacity: 0.88, transform: [{ scale: 0.97 }] },
   actions: { position: 'absolute', end: 12, gap: 8 },
   chipWrap: { position: 'absolute', start: 16, end: 72 },
   sheetHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, zIndex: 5 },
-  doctorPill: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 999, borderWidth: 1.5 },
+  doctorPill: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1 },
   pill: { position: 'absolute', alignSelf: 'center', bottom: 16, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, borderRadius: 22 },
 });
