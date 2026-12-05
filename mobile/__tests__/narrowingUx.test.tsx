@@ -174,9 +174,9 @@ describe('fix 2: the non-muscle conclusion only at the end', () => {
     for (const a of [...chosen, ...structureIds().filter((id) => !chosen.some((c) => c.questionId === id)).slice(0, STRUCTURE.maxQuestions - 2).map(unsure)]) submitQuestion(a as never);
     expect(state().categoryResult).toBe('NERVE_NECK');
     const all = textOf(render(createElement(Result)).root);
-    expect(all).toContain('This may not be a muscle problem');
-    expect(all).toContain('point more toward another type of structure');
-    expect(all).toContain('This is an estimate, not a diagnosis.');
+    // no "may not be a muscle problem" warning: the AI chat asks the follow-up questions instead (Taha's decision, 2026-12-05)
+    expect(all).not.toContain('may not be a muscle problem');
+    expect(all).not.toContain('point more toward another type of structure');
     expect(all).toContain('Talk to a doctor or physio');
     expect(all).toContain('Not a diagnosis');
     expect(all).toContain('Estimate');

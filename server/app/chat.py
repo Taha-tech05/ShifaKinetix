@@ -24,7 +24,13 @@ from sqlalchemy import Connection, func, select
 
 from app import case_send, db, phrase_detector, question_muscles, store, threads
 from app.agent import answer_patient_question, build_agent, run_turn
-from app.chat_questions import normalize_answer, question_for, questions_for
+from app.chat_questions import (
+    FOLLOWUP_BANKS,
+    intake_questions,
+    normalize_answer,
+    question_for,
+    questions_for,
+)
 from app.gate import QUESTIONS, bank_for
 from app.narrowing import narrow
 from app.report import REFERRAL, referral_for, unclear_for  # noqa: F401 - REFERRAL is still read as chat.REFERRAL
@@ -80,28 +86,37 @@ def _wording_for(region: str) -> dict[str, Any]:
     return bank.by_id if bank else {}
 
 
-def _reply_text(state: dict[str, Any], region: str = "shoulder") -> str:
+def _chat_question(region: str, question_id: str, questions: list[dict[str, Any]] | None) -> dict[str, Any] | None:
+    """One of the intake's chat questions (structure-type follow-ups included), or None for a safety-bank question."""
+    if questions is None:
+        return question_for(region, question_id)
+    return next((q for q in questions if q["id"] == question_id), None)
+
+
+def _reply_text(state: dict[str, Any], region: str = "shoulder", questions: list[dict[str, Any]] | None = None,
+                structure_type: str | None = None) -> str:
     """The patient-visible reply for what the agent says should happen next. Always fixed text."""
     pending = state.get("pending") or {}
     action = pending.get("action")
     if action == "ask_question":
-        question = question_for(region, pending["questionId"]) or _wording_for(region).get(pending["questionId"], {})
+        question = _chat_question(region, pending["questionId"], questions) or _wording_for(region).get(pending["questionId"], {})
         return (question.get("clarification") if pending.get("clarification") else None) or question["wording"]
     if action == "ask_movement":
         return NEXT_MOVEMENT
     if action == "unclear":
         return unclear_for(region)
     if action == "show_report":
-        return _explanation(state, region)
+        return _explanation(state, region, structure_type)
     return NOTED
 
 
-def _patient_reply(state: dict[str, Any], region: str = "shoulder") -> str:
+def _patient_reply(state: dict[str, Any], region: str = "shoulder", questions: list[dict[str, Any]] | None = None,
+                   structure_type: str | None = None) -> str:
     """What the patient reads. A question's own wording (and its clarification) comes verbatim from the question bank: fixed,
     reviewed content that the phone shows without any filter, so the chat shows it the same way. Everything else is filtered."""
-    text = _reply_text(state, region)
+    text = _reply_text(state, region, questions, structure_type)
     pending = state.get("pending") or {}
-    if pending.get("action") == "ask_question" and question_for(region, pending.get("questionId", "")) is None:
+    if pending.get("action") == "ask_question" and _chat_question(region, pending.get("questionId", ""), questions) is None:
         return text  # existing safety-bank questions keep their fixed wording path
     return safe_patient_text(text, fallback_for(region))
 
@@ -113,17 +128,34 @@ WARNING_SIGNS = ("See a doctor sooner if there is chest pain, trouble breathing,
 QA_INVITE = " You can ask me questions about it, for example what may help at home."
 
 
-def _explanation(state: dict[str, Any], region: str) -> str:
+def _explanation(state: dict[str, Any], region: str, structure_type: str | None = None) -> str:
     patient = state["report"]["patient"]
-    names = ", ".join(m.replace("_", " ") for m in patient["musclesThatMayBeInvolved"])
+    # The structure step ended on a joint, bone or nerve: the phone showed no muscle, so the chat names none either
+    names = "" if structure_type else ", ".join(m.replace("_", " ") for m in patient["musclesThatMayBeInvolved"])
     muscles = f"Muscles that may be involved: {names}. " if names else "The result did not point to specific muscles. "
     return (muscles + "This is uncertain and is not a diagnosis. " + WARNING_SIGNS +
             " If it does not improve or gets worse, please see a doctor." + QA_INVITE)
 
 
+def _structure_type(c: Connection, intake_id: str) -> str | None:
+    """The structure type the phone's structure step ended on (joint, bone or nerve), as recorded when the AI chat started."""
+    first = next((m for m in threads.messages(c, intake_id) if m["role"] == "assistant" and "structureType" in m["meta"]), None)
+    value = first["meta"]["structureType"] if first else None
+    return value if value in FOLLOWUP_BANKS else None
+
+
+def _questions(c: Connection, intake_id: str, structure_type: str | None = None) -> list[dict[str, Any]]:
+    """The intake's chat questions: its structure type's follow-ups not already answered in the structure step, then the
+    region's own. The structure type is the one recorded at the chat's start, or (at the start) the one the phone sent."""
+    raw = store.current_context(c, intake_id).get("appAnswers", [])
+    answered = ({a["questionId"] for a in raw if isinstance(a, dict) and isinstance(a.get("questionId"), str)}
+                if isinstance(raw, list) else set())
+    return intake_questions(store.intake_region(c, intake_id), structure_type or _structure_type(c, intake_id), answered)
+
+
 def _chat_answers(c: Connection, intake_id: str) -> list[dict[str, Any]]:
     raw = store.current_context(c, intake_id).get("appAnswers", [])
-    ids = {q["id"] for q in questions_for(store.intake_region(c, intake_id))}
+    ids = {q["id"] for q in _questions(c, intake_id)}
     return [a for a in raw if isinstance(a, dict) and a.get("questionId") in ids] if isinstance(raw, list) else []
 
 
@@ -132,7 +164,7 @@ def _asked_count(c: Connection, intake_id: str) -> int:
 
 
 def _asked_questions(c: Connection, intake_id: str) -> list[str]:
-    ids = {q["id"] for q in questions_for(store.intake_region(c, intake_id))}
+    ids = {q["id"] for q in _questions(c, intake_id)}
     return list(dict.fromkeys(m["meta"]["next"]["questionId"] for m in threads.messages(c, intake_id)
                               if m["role"] == "assistant" and isinstance(m["meta"].get("next"), dict)
                               and m["meta"]["next"].get("action") == "ask_question"
@@ -140,8 +172,7 @@ def _asked_questions(c: Connection, intake_id: str) -> list[str]:
 
 
 def _save_chat_answer(c: Connection, intake_id: str, question_id: str, value: Any) -> dict[str, Any] | None:
-    region = store.intake_region(c, intake_id)
-    question = question_for(region, question_id)
+    question = _chat_question(store.intake_region(c, intake_id), question_id, _questions(c, intake_id))
     answer = normalize_answer(question, value) if question else None
     if answer is None:
         return None
@@ -270,7 +301,8 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
             agent = build_agent(store.DbAuditLog(c, "chat_message"))
             state = run_turn(agent, intake_id, answers, movements, store.current_context(c, intake_id).get("regionId"), region=region,
                              message=text, reviewed=store.reviewed_followups(c, intake_id), chat_answers=_chat_answers(c, intake_id),
-                             asked_count=_asked_count(c, intake_id), asked_questions=_asked_questions(c, intake_id), chat_mode=True)
+                             asked_count=_asked_count(c, intake_id), asked_questions=_asked_questions(c, intake_id), chat_mode=True,
+                             chat_questions=_questions(c, intake_id))
         except (ValueError, TypeError):
             state = None  # malformed movement results: fail closed below
     if state is None:
@@ -295,7 +327,8 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
         return _result(threads.OPEN, reply, "notice", gate, pending, written)
 
     waiting = unfinished and (state.get("pending") or {}).get("action") != "ask_question"  # a phrase hit's question comes first
-    reply = safe_patient_text(FINISH_FIRST, fallback_for(region)) if waiting else _patient_reply(state, region)
+    reply = (safe_patient_text(FINISH_FIRST, fallback_for(region)) if waiting
+             else _patient_reply(state, region, _questions(c, intake_id), _structure_type(c, intake_id)))
     action = (state.get("pending") or {}).get("action")
     kind = "explanation" if action == "show_report" else "message"
     pending = state.get("pending")
@@ -306,9 +339,14 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
     return _result(threads.OPEN, reply, kind, gate, pending, written)
 
 
-def start_chat(c: Connection, intake_id: str, patient_id: str) -> dict[str, Any]:
-    """Open the chat with its first server-selected structured question; no synthetic patient message is stored."""
+def start_chat(c: Connection, intake_id: str, patient_id: str, structure_type: str | None = None) -> dict[str, Any]:
+    """Open the chat with its first server-selected structured question; no synthetic patient message is stored.
+
+    `structure_type`: where the phone's structure step ended (JOINT_CAPSULE, BONE or NERVE_NECK), or None. It only chooses which
+    fixed follow-up questions come first; it is recorded once, with the chat's first reply, and never changes a gate result."""
     region = store.intake_region(c, intake_id)
+    if structure_type not in FOLLOWUP_BANKS:
+        structure_type = None
     gate = store.run_gate(c, intake_id, "chat_start")
     thread = threads.get_thread(c, intake_id)
     if thread and thread["status"] != threads.OPEN:
@@ -332,12 +370,13 @@ def start_chat(c: Connection, intake_id: str, patient_id: str) -> dict[str, Any]
         if answers is None:
             return _result(threads.OPEN, safe_patient_text(FINISH_FIRST, fallback_for(region)), "notice", gate,
                            {"action": "ask_safety_question"}, [])
+        questions = _questions(c, intake_id, structure_type)
         state = run_turn(build_agent(store.DbAuditLog(c, "chat_start")), intake_id, answers, movements,
                          store.current_context(c, intake_id).get("regionId"), region=region,
                          chat_answers=_chat_answers(c, intake_id), asked_count=_asked_count(c, intake_id),
-                         asked_questions=_asked_questions(c, intake_id), chat_mode=True)
+                         asked_questions=_asked_questions(c, intake_id), chat_mode=True, chat_questions=questions)
         pending = state.get("pending")
-        return _result(threads.OPEN, _patient_reply(state, region), "message", gate, pending, [])
+        return _result(threads.OPEN, _patient_reply(state, region, questions, structure_type), "message", gate, pending, [])
     thread = thread or threads.ensure_thread(c, intake_id, patient_id)
     history = threads.messages(c, intake_id)
     if gate["verdict"] == "SAFE" and history:
@@ -352,15 +391,18 @@ def start_chat(c: Connection, intake_id: str, patient_id: str) -> dict[str, Any]
         text = FINISH_FIRST
         threads.add_message(c, intake_id, "assistant", "notice", text, {"gate": gate["verdict"]})
         return _result(threads.OPEN, text, "notice", gate, None, [])
+    structure_type = _structure_type(c, intake_id) or (structure_type if not history else None)
+    questions = _questions(c, intake_id, structure_type)
     state = run_turn(build_agent(store.DbAuditLog(c, "chat_start")), intake_id, answers, movements,
                      store.current_context(c, intake_id).get("regionId"), region=region,
                      chat_answers=_chat_answers(c, intake_id), asked_count=_asked_count(c, intake_id),
-                     asked_questions=_asked_questions(c, intake_id), chat_mode=True)
+                     asked_questions=_asked_questions(c, intake_id), chat_mode=True, chat_questions=questions)
     pending = state.get("pending") or {}
-    text = _patient_reply(state, region)
+    text = _patient_reply(state, region, questions, structure_type)
     kind = "explanation" if pending.get("action") == "show_report" else "message"
     if kind == "explanation": pending = {"action": "qa"}
-    threads.add_message(c, intake_id, "assistant", kind, text, {"gate": gate["verdict"], "next": pending})
+    threads.add_message(c, intake_id, "assistant", kind, text, {"gate": gate["verdict"], "next": pending,
+                                                                **({"structureType": structure_type} if structure_type else {})})
     return _result(threads.OPEN, text, kind, gate, pending, [])
 
 

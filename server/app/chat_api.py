@@ -107,6 +107,9 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
         question_id, value = body.get("questionId"), body.get("value")
         structured = question_id is not None or value is not None
         starting = body.get("start") is True
+        structure_type = body.get("structureType")  # where the phone's structure step ended; only chooses chat follow-ups
+        if structure_type is not None and (not starting or structure_type not in chat.FOLLOWUP_BANKS):
+            raise error(422, "CHAT_START_MALFORMED", "structureType is JOINT_CAPSULE, BONE or NERVE_NECK, and only on a chat start.")
         text = body.get("text")
         lang = body.get("lang")
         if structured:
@@ -139,7 +142,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 if starting:
                     if text is not None or structured or to is not None:
                         raise error(422, "CHAT_START_MALFORMED", "A chat start cannot include a message or answer.")
-                    return chat.start_chat(c, intake_id, user["id"])
+                    return chat.start_chat(c, intake_id, user["id"], structure_type)
                 if structured:
                     if to is not None:
                         raise error(422, "CHAT_ANSWER_MALFORMED", "Structured chat answers cannot be sent to a doctor.")

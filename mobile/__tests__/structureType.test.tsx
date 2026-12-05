@@ -360,9 +360,9 @@ describe('screens', () => {
     const all = textOf(tree.root);
     expect(narrowSpy).not.toHaveBeenCalled();
     expect(all).toContain('Structures that may be involved');
-    expect(all).toContain('This may not be a muscle problem');
-    expect(all).toContain('point more toward another type of structure');
-    expect(all).toContain('This is an estimate, not a diagnosis.');
+    // no "may not be a muscle problem" warning: the AI chat asks the follow-up questions instead (Taha's decision, 2026-12-05)
+    expect(all).not.toContain('may not be a muscle problem');
+    expect(all).not.toContain('point more toward another type of structure');
     expect(all).toContain('Nerve or neck');
     expect(all).toContain('Talk to a doctor or physio');
     expect(all).toContain('Matched: Do you feel tingling in your arm?');

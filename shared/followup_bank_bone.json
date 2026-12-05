@@ -1,8 +1,8 @@
 {
   "label": "draft, awaiting clinician review",
   "category": "BONE",
-  "status": "Partly written (PR #171, Zaid, 2026-12-05): questions from the structure banks, each with a published source, split by region with each region's own wording and weights. The app does not ask these questions yet.",
-  "note": "Follow-up questions for when the structure-type step (shared/structure_type_bank_<region>.json) points to 'Bone'. Same answer format as every other question: {questionId, type, value, state}; 'Not sure' is state unknown and never counts as 'no'. Never invent medical content: each question needs a real source (no Physiopedia scraping) and the label 'draft, awaiting clinician review'. Patients never see a ranking, a score or a condition name. These questions are never safety questions and never change a gate decision; red flags stay in shared/questions_<region>.json. Follow-up questions for the bone category. Each question carries a published source (NHS, MSD Manual, BMJ, MJA, NHS Scotland or AAFP) for what it asks. The yes/no weights are software policy for a doctor to confirm, not taken from a source. Nothing reads this file yet. Urdu and Roman Urdu are machine-written and need a native speaker's review. Draft, awaiting clinician review.",
+  "status": "Written in part (PR #171, Zaid, 2026-12-05) and asked by the AI chat (Taha's decision, 2026-12-05): when the structure step ends on this category, the AI chat asks the region's questions that the patient has not already answered in the structure step. A question copied from a structure bank names it in structureQuestionId; a new question (newQuestionId) is asked in every region.",
+  "note": "Follow-up questions for when the structure-type step (shared/structure_type_bank_<region>.json) points to 'Bone'. Same answer format as every other question: {questionId, type, value, state}; 'Not sure' is state unknown and never counts as 'no'. Never invent medical content: each question needs a real source (no Physiopedia scraping) and the label 'draft, awaiting clinician review'. Patients never see a ranking, a score or a condition name. These questions are never safety questions and never change a gate decision; red flags stay in shared/questions_<region>.json. Follow-up questions for the bone category. Each question carries a published source (NHS, MSD Manual, BMJ, MJA, NHS Scotland or AAFP) for what it asks. The yes/no weights are software policy for a doctor to confirm, not taken from a source. The AI chat reads this file (server/app/chat_questions.py). Urdu and Roman Urdu are machine-written and need a native speaker's review. Draft, awaiting clinician review.",
   "questionTemplate": {
     "questionId": "TODO: Q_BONE_<REGION>_<IDEA>, unique",
     "order": "TODO: 1, 2, 3 ...",
@@ -79,6 +79,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_SHOULDER_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -137,6 +160,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_KNEE_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -195,6 +241,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_LUMBAR_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -253,6 +322,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_ANKLE_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -283,6 +375,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_NECK_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -341,6 +456,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_HIP_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -399,6 +537,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_ELBOW_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -457,6 +618,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_WRIST_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -515,6 +699,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_CHEST_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -573,6 +780,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_ABDOMEN_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -631,6 +861,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_CALF_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -689,6 +942,29 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_FOREARM_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     },
@@ -747,35 +1023,31 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NIGHT"
+        },
+        {
+          "questionId": "Q_BONE_HEAD_LOAD_WEEKS",
+          "type": "yesno",
+          "text": {
+            "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+            "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+            "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+          },
+          "yes": {
+            "BONE": 0.75
+          },
+          "no": {},
+          "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+          "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+          "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.bmj.com/content/344/bmj.e2511.full"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "newQuestionId": "Q_FU_LOAD_WEEKS"
         }
       ]
     }
-  },
-  "unplacedQuestions": {
-    "todo": "TODO: decide which regions these new questions belong to (they are not in any structure bank); then move each into those regions with a region-specific questionId.",
-    "questions": [
-      {
-        "questionId": "Q_FU_LOAD_WEEKS",
-        "type": "yesno",
-        "text": {
-          "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
-          "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
-          "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
-        },
-        "yes": {
-          "BONE": 0.75
-        },
-        "no": {},
-        "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
-        "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
-        "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
-        "additionalSources": [
-          "https://www.bmj.com/content/344/bmj.e2511.full"
-        ],
-        "order": 3,
-        "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
-        "label": "draft, awaiting clinician review"
-      }
-    ]
   }
 }
