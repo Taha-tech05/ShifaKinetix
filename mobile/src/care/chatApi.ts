@@ -1,4 +1,5 @@
 import type { ApiClient } from '../storage/apiClient';
+import { readAnnotation, type Annotation } from '../chat/annotation';
 import { canCheckLang } from '../description/localDetector';
 import { LEGACY_FLOW_REGION, REGION_KEYS, regionKeyOf, type RegionKey } from '../regions/registry';
 import { CareError, careError } from './careError';
@@ -19,7 +20,11 @@ export interface ChatReply {
   next: { action: string; questionId?: string; clarification?: boolean; message?: string; wording?: string; type?: 'yes_no' | 'choice'; options?: string[] } | null;
   detected: string[];
 }
-export interface ChatMessageRow { id: number; role: 'patient' | 'assistant' | 'doctor'; kind: string; text: string; at: string; meta: Record<string, unknown> }
+export interface ChatMessageRow {
+  id: number; role: 'patient' | 'assistant' | 'doctor'; kind: string; text: string; at: string; meta: Record<string, unknown>;
+  /** A doctor's 3D pins (`meta.annotation`), only on doctor messages; null when there is none or it is malformed. */
+  annotation: Annotation | null;
+}
 export interface DoctorMessaging { canSend: boolean; reason: 'region_not_enabled' | 'case_not_sent' | null }
 const MESSAGING_REASONS: (DoctorMessaging['reason'])[] = [null, 'region_not_enabled', 'case_not_sent'];
 export interface ChatPage {
@@ -65,7 +70,8 @@ export function parseChatPage(v: unknown): ChatPage {
     if (!isObj(m) || !onlyKeys(m, ['id', 'role', 'kind', 'text', 'at'], ['meta']) || !int(m.id) || !['patient', 'assistant', 'doctor'].includes(m.role as string)
       || !str(m.kind) || !str(m.text) || !str(m.at) || ('meta' in m && !isObj(m.meta))) invalid();
   }
-  return { ...(v as unknown as ChatPage), messages: (v.messages as ChatMessageRow[]).map((m) => ({ ...m, meta: m.meta ?? {} })) };
+  return { ...(v as unknown as ChatPage), messages: (v.messages as ChatMessageRow[]).map((m) => ({
+    ...m, meta: m.meta ?? {}, annotation: m.role === 'doctor' ? readAnnotation(m.meta) : null })) };
 }
 
 /**

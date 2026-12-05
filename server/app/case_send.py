@@ -11,6 +11,7 @@ No typed words are accepted when sending, and the server adds no text for the pa
 A doctor sends at most one reply to a sent case (more messages: SD-11). Which doctor may see and answer it: visibility.py (SD-4).
 """
 
+import re
 from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
@@ -24,6 +25,29 @@ from app.report import referral_for
 from app.visibility import visible_to
 
 NOT_SENT, SENT, REPLIED, ESCALATED = "not_sent", "sent", "replied", "escalated"
+
+# A doctor's 3D annotation on a reply (Taha's decision, 2026-12-05). Same checks as isValidAnnotation in
+# mobile/src/chat/annotation.ts. The note is the reply text, so the reply filter still decides what the patient sees.
+ANNOTATION_MAX_PINS, ANNOTATION_NOTE_MAX = 8, 280
+_ANNOTATION_ID = re.compile(r"[A-Za-z0-9_. ()-]{1,80}")
+
+
+def annotation_of(body: dict[str, Any], text: Any, error: Callable) -> dict[str, Any] | None:
+    """The optional `annotation` of a reply body, as a normalized copy; None when the key is absent.
+    A wrong shape, or a note longer than ANNOTATION_NOTE_MAX, is `422 ANNOTATION_MALFORMED`."""
+    if "annotation" not in body:
+        return None
+    a = body["annotation"]
+    ids = a.get("structureIds") if isinstance(a, dict) else None
+    ok = (isinstance(a, dict) and set(a) == {"layer", "structureIds"} and a["layer"] in ("muscle", "bone")
+          and isinstance(ids, list) and 1 <= len(ids) <= ANNOTATION_MAX_PINS
+          and all(isinstance(x, str) and _ANNOTATION_ID.fullmatch(x) for x in ids) and len(set(ids)) == len(ids)
+          and isinstance(text, str) and len(text) <= ANNOTATION_NOTE_MAX)
+    if not ok:
+        raise error(422, "ANNOTATION_MALFORMED",
+                    f"annotation needs layer (muscle or bone) and 1 to {ANNOTATION_MAX_PINS} different structureIds; "
+                    f"an annotated reply is at most {ANNOTATION_NOTE_MAX} characters.")
+    return {"structureIds": list(ids), "layer": a["layer"]}
 
 
 def get_send(c: Connection, intake_id: str):
@@ -119,6 +143,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 raise error(404, "CASE_NOT_SENT", "The patient has not sent this assessment.")
             if not isinstance(text, str) or not text.strip() or len(text) > threads.MAX_REPLY:
                 raise error(422, "REPLY_MALFORMED", f"replyText must be 1 to {threads.MAX_REPLY} characters.")
+            annotation = annotation_of(body, text, error)
             gate = store.run_gate(c, intake_id, "sent_case_reply")
             _escalate_if_red_flag(c, intake_id, row["patient_id"], gate, "sent_case_reply")
             escalated = state_of(c, intake_id)["state"] == ESCALATED
@@ -133,8 +158,10 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 if claimed.rowcount != 1:
                     raise error(409, "ALREADY_REPLIED", "This case has already been answered.")
                 threads.ensure_thread(c, intake_id, row["patient_id"])
-                threads.add_message(c, intake_id, "doctor", "reply", text.strip(),
-                                    {"sentCase": True, "approvedBy": user["id"]})
+                meta: dict[str, Any] = {"sentCase": True, "approvedBy": user["id"]}
+                if annotation is not None:
+                    meta["annotation"] = annotation
+                threads.add_message(c, intake_id, "doctor", "reply", text.strip(), meta)
                 store.record_doctor_action(c, intake_id, user["id"], "replied_to_sent_case")
                 followup.ensure_after_reply(c, intake_id, user["id"])
             result = state_of(c, intake_id)
@@ -150,9 +177,10 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
         with engine.begin() as c:
             readable_intake(c, intake_id, user)  # who may open the case comes first, before anything about the body
             text, seen = body.get("replyText"), body.get("lastSeenMessageId")
-            if set(body) != {"replyText", "lastSeenMessageId"} or not isinstance(text, str) or not text.strip() \
+            if set(body) - {"annotation"} != {"replyText", "lastSeenMessageId"} or not isinstance(text, str) or not text.strip() \
                     or len(text) > threads.MAX_REPLY or not isinstance(seen, int) or isinstance(seen, bool) or seen < 0:
                 raise error(422, "FOLLOWUP_MALFORMED", f"Send replyText (1 to {threads.MAX_REPLY} characters) and lastSeenMessageId.")
+            annotation = annotation_of(body, text, error)
             row = get_send(c, intake_id)
             if row is None:
                 raise error(404, "CASE_NOT_SENT", "The patient has not sent this assessment.")
@@ -167,14 +195,17 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 raise error(422, "REPLY_BLOCKED", f"This reply cannot be sent to a patient ({', '.join(reasons)}). Reword it.")
             doctor_messages = [m for m in threads.messages(c, intake_id) if m["role"] == "doctor"]
             last = doctor_messages[-1] if doctor_messages else None
-            if last and last["meta"].get("followUp") and last["meta"].get("lastSeen") == seen and last["text"] == text.strip():
+            if last and last["meta"].get("followUp") and last["meta"].get("lastSeen") == seen and last["text"] == text.strip() \
+                    and last["meta"].get("annotation") == annotation:
                 return state_of(c, intake_id)  # the same reply again: nothing is stored twice
             gate = store.run_gate(c, intake_id, "sent_case_followup")
             _escalate_if_red_flag(c, intake_id, row["patient_id"], gate, "sent_case_followup")
             escalated = state_of(c, intake_id)["state"] == ESCALATED
             if not escalated:
-                threads.add_message(c, intake_id, "doctor", "reply", text.strip(),
-                                    {"sentCase": True, "followUp": True, "lastSeen": seen, "approvedBy": user["id"]})
+                meta = {"sentCase": True, "followUp": True, "lastSeen": seen, "approvedBy": user["id"]}
+                if annotation is not None:
+                    meta["annotation"] = annotation
+                threads.add_message(c, intake_id, "doctor", "reply", text.strip(), meta)
                 store.record_doctor_action(c, intake_id, user["id"], "followed_up_sent_case")
                 followup.ensure_after_reply(c, intake_id, user["id"])
             result = state_of(c, intake_id)

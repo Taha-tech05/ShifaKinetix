@@ -1,4 +1,5 @@
 import { parseSendState } from '../care/caseSendApi';
+import type { Annotation } from '../chat/annotation';
 import type { CaseSendState } from '../care/caseSendApi';
 import type { TKey } from '../i18n';
 import { ApiError } from '../storage/apiClient';
@@ -32,8 +33,23 @@ export async function listSent(api: ApiClient, offset: number): Promise<SentPage
   return parseSentPage(await api.call('GET', `/doctor/sent?limit=${SENT_PAGE}&offset=${offset}`));
 }
 
-export async function replySent(api: ApiClient, intakeId: string, replyText: string): Promise<CaseSendState> {
-  return parseSendState(await api.call('POST', `/doctor/sent/${encodeURIComponent(intakeId)}/reply`, { replyText }), intakeId);
+const annotated = (annotation?: Annotation) =>
+  (annotation ? { annotation: { structureIds: [...annotation.structureIds], layer: annotation.layer } } : {});
+
+/** The first reply. `annotation` (3D pins, Taha's decision 2026-12-05) is sent only when given; the note is `replyText` itself. */
+export async function replySent(api: ApiClient, intakeId: string, replyText: string, annotation?: Annotation): Promise<CaseSendState> {
+  return parseSendState(await api.call('POST', `/doctor/sent/${encodeURIComponent(intakeId)}/reply`,
+    { replyText, ...annotated(annotation) }), intakeId);
+}
+
+/**
+ * A further reply after the first one. `lastSeenMessageId` is the newest message the doctor has read (the chat page's `lastId`):
+ * if the patient wrote since, the server sends nothing (`STALE_THREAD`). Retrying the same request stores nothing twice.
+ */
+export async function followUpSent(api: ApiClient, intakeId: string, replyText: string, lastSeenMessageId: number,
+  annotation?: Annotation): Promise<CaseSendState> {
+  return parseSendState(await api.call('POST', `/doctor/sent/${encodeURIComponent(intakeId)}/followups`,
+    { replyText, lastSeenMessageId, ...annotated(annotation) }), intakeId);
 }
 
 /** Why a reply was not sent, in the app's own words. The server's text and the doctor's words are never echoed. */
@@ -42,5 +58,7 @@ export function replyProblem(e: unknown): TKey {
   if (code === 'REPLY_BLOCKED') return 'sentCases.blocked';
   if (code === 'ALREADY_REPLIED') return 'sentCases.already';
   if (code === 'CASE_ESCALATED') return 'sentCases.escalatedNow';
+  if (code === 'ANNOTATION_MALFORMED') return 'uxAnnotateApi.malformed';
+  if (code === 'STALE_THREAD') return 'uxAnnotateApi.stale';
   return 'sentCases.replyFailed';
 }
