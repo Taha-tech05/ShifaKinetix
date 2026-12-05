@@ -322,7 +322,11 @@ def test_a_language_that_is_not_ready_is_refused_and_nothing_is_stored(api, pati
     assert patient_messages(api, patient, "case") == []
     sync_all(api, patient, "red", danger_case("shoulder")["answers"], "shoulder")
     assert code(raw_post(api, patient, "red", to="doctor", lang=lang)) == "LANGUAGE_NOT_ENABLED"
-    assert say(api, patient, "red", "ordinary chat is not refused", lang=lang).status_code == 200  # only the new box is limited
+    # Since #169 typed chat is limited to ready languages too (button answers are not); nothing is stored either way.
+    before = patient_messages(api, patient, "red")
+    ordinary = say(api, patient, "red", "ordinary chat in this language", lang=lang)
+    assert ordinary.status_code == 409 and code(ordinary) == "LANGUAGE_NOT_ENABLED"
+    assert patient_messages(api, patient, "red") == before
 
 
 def test_a_language_becomes_available_when_it_is_made_ready(api, patient, monkeypatch):
