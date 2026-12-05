@@ -151,11 +151,29 @@ export function BreathingDot({ color, size = 8 }: { color: string; size?: number
  * Loaded lazily so tests and web do not need the native module.
  */
 export async function dangerHaptic(): Promise<void> {
+  await withHaptics((h) => h.notificationAsync(h.NotificationFeedbackType.Error));
+}
+
+/** A light tick when an answer chip or option is tapped. Guarded like dangerHaptic. */
+export async function tapHaptic(): Promise<void> {
+  await withHaptics((h) => h.selectionAsync());
+}
+
+/** A light bump when a message or answer is sent. Guarded like dangerHaptic. */
+export async function sendHaptic(): Promise<void> {
+  await withHaptics((h) => h.impactAsync(h.ImpactFeedbackStyle.Light));
+}
+
+/** A soft success pulse when something completes (e.g. the result is ready). Guarded like dangerHaptic. */
+export async function successHaptic(): Promise<void> {
+  await withHaptics((h) => h.notificationAsync(h.NotificationFeedbackType.Success));
+}
+
+async function withHaptics(run: (h: typeof import('expo-haptics')) => Promise<unknown>): Promise<void> {
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const Haptics = require('expo-haptics') as typeof import('expo-haptics');
-    await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+    await run(require('expo-haptics') as typeof import('expo-haptics'));
   } catch {
-    // haptics are optional
+    // haptics are optional: no module, web, or a device without haptics simply does nothing
   }
 }

@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { useTheme } from './ThemeProvider';
 import { MIN_TOUCH, font } from './theme';
+import { tapHaptic } from './motion';
 
 interface Props {
   label: string;
@@ -47,7 +48,7 @@ export function Chip({ label, icon, selected = false, onPress, accessibilityLabe
       accessibilityState={{ selected, disabled }}
       disabled={disabled || !onPress}
       hitSlop={compact || pill ? { top: 2, bottom: 2 } : undefined}
-      onPress={onPress}
+      onPress={onPress ? () => { void tapHaptic(); return onPress(); } : undefined}
       style={({ pressed }) => [styles.chip, { minHeight: large ? 52 : MIN_TOUCH, backgroundColor: bg, borderColor: border }, compact && styles.compact, pill && styles.pill, pressed && styles.pressed, disabled && { opacity: 0.5 }, style]}
     >
       {icon ? <Ionicons name={icon} size={20} color={fg} /> : null}

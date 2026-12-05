@@ -9,6 +9,7 @@ import { HelperCallout } from '../../ui/feedback';
 import { useTheme } from '../../ui/ThemeProvider';
 import { MIN_TOUCH, font } from '../../ui/theme';
 import { SEND_FLY_MS, SEND_FLY_RISE, SEND_MORPH_MS, duration } from '../motion';
+import { sendHaptic } from '../../ui/motion';
 import { useResettableLock } from '../useOnceLock';
 import { chatLog } from '../devLog';
 import { useReduceMotion } from '../useReduceMotion';
@@ -85,6 +86,7 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
   const submit = () => {
     if (processing || !ready) return chatLog('send ignored:', processing ? 'the assistant is still working (processing)' : 'nothing to send');
     if (!lock.take()) return chatLog('send ignored: already sent (double tap)');
+    void sendHaptic();
     setHint(false);
     if (draft) {
       startFly(draft.label);
