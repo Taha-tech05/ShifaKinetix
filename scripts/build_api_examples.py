@@ -25,7 +25,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from app import accounts  # noqa: E402
 from app.api import create_app  # noqa: E402
-from app.gate import SHARED_DIR  # noqa: E402
+from app.gate import BANKS, SHARED_DIR  # noqa: E402
 from app.narrowing import SPECS  # noqa: E402
 
 OUT = ROOT / "docs" / "api-examples.md"
@@ -95,10 +95,10 @@ def shoulder_answers() -> list[dict[str, Any]]:
 
 def knee_answer() -> tuple[dict[str, Any], str]:
     cases = json.loads((SHARED_DIR / "gate_test_cases_knee.json").read_text(encoding="utf-8"))["cases"]
-    return next(c for c in cases if c["expectedOutput"]["verdict"] == "SAFE")["answers"][0], json.loads((SHARED_DIR / "questions_knee.json").read_text(encoding="utf-8"))["contentVersion"]
+    return next(c for c in cases if c["expectedOutput"]["verdict"] == "SAFE")["answers"][0], BANKS["knee"].content_version
 
 
-def event(intake: str, key: str, answer: dict[str, Any], version: str = "shoulder-3", **extra: Any) -> dict[str, Any]:
+def event(intake: str, key: str, answer: dict[str, Any], version: str = BANKS["shoulder"].content_version, **extra: Any) -> dict[str, Any]:
     return {"idempotencyKey": key, "intakeId": intake, "contentVersion": version, "answer": answer, **extra}
 
 
@@ -148,7 +148,7 @@ def scenario(rec: Recorder, engine) -> None:
     moves = [{"movementId": m, "painful": index == 0, "weak": False, "unableToDo": False, "measuredAngle": None, "state": "done"}
              for index, m in enumerate(list(SPECS["shoulder"].movements)[:4])]
     rec.call("Sync the app context (tapped region and movements)", "patient", "POST", "/sync/context",
-             {"idempotencyKey": "ex-c-1", "intakeId": "demo-1", "contentVersion": "shoulder-3",
+             {"idempotencyKey": "ex-c-1", "intakeId": "demo-1", "contentVersion": BANKS["shoulder"].content_version,
               "context": {"regionId": "shoulder_right_front", "appAnswers": [], "movements": moves}})
 
     # ---------------------------------------------------------------- reads

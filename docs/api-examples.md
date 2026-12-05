@@ -249,7 +249,7 @@ Request:
 {
   "idempotencyKey": "ex-a-1",
   "intakeId": "demo-1",
-  "contentVersion": "shoulder-3",
+  "contentVersion": "shoulder-3-universal",
   "answer": {
     "questionId": "chest",
     "type": "yesno",
@@ -267,7 +267,7 @@ Response (200):
   "idempotencyKey": "ex-a-1",
   "intakeId": "demo-1",
   "eventSeq": 1,
-  "contentVersion": "shoulder-3",
+  "contentVersion": "shoulder-3-universal",
   "serverTime": "<time>",
   "answerValid": true,
   "gate": {
@@ -309,7 +309,7 @@ Request:
 {
   "idempotencyKey": "ex-a-8",
   "intakeId": "demo-1",
-  "contentVersion": "shoulder-3",
+  "contentVersion": "shoulder-3-universal",
   "answer": {
     "questionId": "pain_score",
     "type": "number",
@@ -327,7 +327,7 @@ Response (200):
   "idempotencyKey": "ex-a-8",
   "intakeId": "demo-1",
   "eventSeq": 8,
-  "contentVersion": "shoulder-3",
+  "contentVersion": "shoulder-3-universal",
   "serverTime": "<time>",
   "answerValid": true,
   "gate": {
@@ -351,7 +351,7 @@ Request:
 {
   "idempotencyKey": "ex-k-1",
   "intakeId": "demo-knee",
-  "contentVersion": "knee-2",
+  "contentVersion": "knee-2-universal",
   "answer": {
     "questionId": "chest",
     "type": "yesno",
@@ -370,7 +370,7 @@ Response (200):
   "idempotencyKey": "ex-k-1",
   "intakeId": "demo-knee",
   "eventSeq": 9,
-  "contentVersion": "knee-2",
+  "contentVersion": "knee-2-universal",
   "serverTime": "<time>",
   "answerValid": true,
   "gate": {
@@ -410,7 +410,7 @@ Request:
 {
   "idempotencyKey": "ex-c-1",
   "intakeId": "demo-1",
-  "contentVersion": "shoulder-3",
+  "contentVersion": "shoulder-3-universal",
   "context": {
     "regionId": "shoulder_right_front",
     "appAnswers": [],
@@ -460,7 +460,7 @@ Response (200):
   "idempotencyKey": "ex-c-1",
   "intakeId": "demo-1",
   "eventSeq": 1,
-  "contentVersion": "shoulder-3",
+  "contentVersion": "shoulder-3-universal",
   "serverTime": "<time>",
   "gate": {
     "verdict": "SAFE",
@@ -599,6 +599,7 @@ Response (200):
     "cluster": false
   },
   "selection": null,
+  "painTrace": null,
   "muscleNote": "Demo note: the movement results are listed above.",
   "movementsNotUsed": [],
   "evidence": {
@@ -606,6 +607,8 @@ Response (200):
     "attribution": [],
     "items": []
   },
+  "description": null,
+  "aiChat": [],
   "writeUpBy": "mock"
 }
 ```
@@ -620,7 +623,7 @@ Response (200):
 {
   "intakeId": "demo-1",
   "region": "shoulder",
-  "ruleVersion": "shoulder-3",
+  "ruleVersion": "shoulder-3-universal",
   "gateRuns": [
     {
       "id": 1,
@@ -647,7 +650,7 @@ Response (200):
         "<... 5 more items, shortened in this document>"
       ],
       "matchedAnswers": [],
-      "ruleVersion": "shoulder-3"
+      "ruleVersion": "shoulder-3-universal"
     },
     {
       "id": 2,
@@ -674,7 +677,7 @@ Response (200):
         "<... 4 more items, shortened in this document>"
       ],
       "matchedAnswers": [],
-      "ruleVersion": "shoulder-3"
+      "ruleVersion": "shoulder-3-universal"
     },
     "<... 10 more items, shortened in this document>"
   ],
@@ -689,7 +692,7 @@ Response (200):
         "value": false,
         "state": "answered"
       },
-      "contentVersion": "shoulder-3",
+      "contentVersion": "shoulder-3-universal",
       "idempotencyKey": "ex-a-1"
     },
     {
@@ -702,7 +705,7 @@ Response (200):
         "value": false,
         "state": "answered"
       },
-      "contentVersion": "shoulder-3",
+      "contentVersion": "shoulder-3-universal",
       "idempotencyKey": "ex-a-2"
     },
     "<... 6 more items, shortened in this document>"
@@ -734,7 +737,7 @@ Response (200):
           "<... 2 more items, shortened in this document>"
         ]
       },
-      "contentVersion": "shoulder-3",
+      "contentVersion": "shoulder-3-universal",
       "idempotencyKey": "ex-c-1"
     }
   ],
@@ -930,7 +933,7 @@ Request:
 {
   "idempotencyKey": "ex-chat-2-chest",
   "intakeId": "demo-chat-2",
-  "contentVersion": "shoulder-3",
+  "contentVersion": "shoulder-3-universal",
   "answer": {
     "questionId": "chest",
     "type": "yesno",
@@ -948,7 +951,7 @@ Response (200):
   "idempotencyKey": "ex-chat-2-chest",
   "intakeId": "demo-chat-2",
   "eventSeq": 10,
-  "contentVersion": "shoulder-3",
+  "contentVersion": "shoulder-3-universal",
   "serverTime": "<time>",
   "answerValid": true,
   "gate": {

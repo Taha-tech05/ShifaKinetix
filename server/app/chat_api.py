@@ -120,7 +120,9 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             raise error(422, "MESSAGE_MALFORMED", "lang must be 'en', 'ur' or 'roman'.")
         # Button answers remain available in every translated UI. Typed words are accepted only
         # where the detector is ready; enforce this on the server as well as in the phone UI.
-        if not structured and not starting and (lang or "en") not in phrase_detector.READY_LANGUAGES:
+        # A message to a doctor is checked in chat.handle_message instead, after a retry of a message already stored
+        # has been answered (a retry must not be told "Nothing was stored").
+        if not structured and not starting and body.get("to") != "doctor" and (lang or "en") not in phrase_detector.READY_LANGUAGES:
             raise error(409, "LANGUAGE_NOT_ENABLED", "Typed messages are not available in this language yet. Nothing was stored.")
         to, client_id = body.get("to"), body.get("clientMessageId")
         if to is not None and to != "doctor":
