@@ -1,6 +1,6 @@
 {
   "label": "draft, awaiting clinician review",
-  "note": "Bone follow-up questions. Taken from the existing structure banks; same status as the joint file: the source is \"software policy, doctor to confirm\", not a credible clinical source yet. Q_ST_NIGHT also moves muscle and joint categories, so it is here as a shared question. Urdu and Roman Urdu are machine-written and need a native speaker's review.",
+  "note": "Follow-up questions for the bone category. Each question carries a published source (NHS, MSD Manual, BMJ, MJA, NHS Scotland or AAFP) for what it asks. The yes/no weights are software policy for a doctor to confirm, not taken from a source. Nothing reads this file yet. Urdu and Roman Urdu are machine-written and need a native speaker's review. Draft, awaiting clinician review.",
   "questions": [
     {
       "questionId": "Q_ST_BONE_POINT",
@@ -20,8 +20,13 @@
         "JOINT_CAPSULE": 0.25,
         "BONE": -0.5
       },
-      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
-      "sourceRegion": "abdomen",
+      "source": "https://www.bmj.com/content/344/bmj.e2511.full",
+      "sourceSection": "Diagnosis of bone stress injuries: localised bone tenderness",
+      "adaptation": "Pain in one small spot on a bone when pressed (localised bone tenderness) points to a bone injury such as a stress fracture. Draft, requires clinician review.",
+      "additionalSources": [
+        "https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"
+      ],
+      "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -39,8 +44,35 @@
         "BONE": 0.25
       },
       "no": {},
-      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
-      "sourceRegion": "abdomen",
+      "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+      "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): pain at rest and at night",
+      "adaptation": "Pain at rest and at night can come from a bone injury as it gets worse. Night pain is not specific: it also occurs with joint and muscle or tendon problems, which is why it moves those categories too. Draft, requires clinician review.",
+      "additionalSources": [
+        "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures"
+      ],
+      "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_FU_LOAD_WEEKS",
+      "type": "yesno",
+      "text": {
+        "en": "Has the pain built up over a few weeks with activity, and does it now start sooner or even at rest?",
+        "ur": "کیا درد کچھ ہفتوں میں سرگرمی کے ساتھ بڑھتا گیا ہے، اور کیا اب جلدی شروع ہو جاتا ہے یا آرام کے دوران بھی ہوتا ہے؟",
+        "roman": "Kya dard kuch hafton mein sargarmi ke saath barhta gaya hai, aur kya ab jaldi shuru ho jata hai ya araam ke dauran bhi hota hai?"
+      },
+      "yes": {
+        "BONE": 0.75
+      },
+      "no": {},
+      "source": "https://www.ouh.nhs.uk/media/eeslp2ax/41517pfractures.pdf",
+      "sourceSection": "Stress fractures (Oxford University Hospitals NHS leaflet): symptoms",
+      "adaptation": "Pain that builds over a few weeks with activity and later comes at rest points to a bone stress injury. Draft, requires clinician review.",
+      "additionalSources": [
+        "https://www.bmj.com/content/344/bmj.e2511.full"
+      ],
+      "order": 3,
+      "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
       "label": "draft, awaiting clinician review"
     }
   ]

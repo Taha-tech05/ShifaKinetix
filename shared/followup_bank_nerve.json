@@ -1,6 +1,6 @@
 {
   "label": "draft, awaiting clinician review",
-  "note": "Nerve or neck follow-up questions. Taken from the existing structure banks; same status: the source is \"software policy, doctor to confirm\" (or PLACEHOLDER for Q_ST_NECK), not a credible clinical source yet. Urdu and Roman Urdu are machine-written and need a native speaker's review.",
+  "note": "Follow-up questions for the nerve category. Each question carries a published source (NHS, MSD Manual, BMJ, MJA, NHS Scotland or AAFP) for what it asks. The yes/no weights are software policy for a doctor to confirm, not taken from a source. Nothing reads this file yet. Urdu and Roman Urdu are machine-written and need a native speaker's review. Draft, awaiting clinician review.",
   "questions": [
     {
       "questionId": "Q_ST_TINGLE",
@@ -18,8 +18,14 @@
         "MUSCLE_TENDON": 0.25,
         "NERVE_NECK": -0.5
       },
-      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
-      "sourceRegion": "ankle",
+      "source": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+      "sourceSection": "Symptoms: pins and needles in the arms or hands",
+      "adaptation": "Tingling or pins and needles that spread into an arm or leg points to an irritated nerve. Draft, requires clinician review.",
+      "additionalSources": [
+        "https://www.nhs.uk/conditions/sciatica/",
+        "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+      ],
+      "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -38,8 +44,13 @@
         "MUSCLE_TENDON": 0.25,
         "NERVE_NECK": -0.5
       },
-      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
-      "sourceRegion": "ankle",
+      "source": "https://www.nhs.uk/conditions/sciatica/",
+      "sourceSection": "Symptoms: numbness",
+      "adaptation": "Numbness or loss of feeling points to a nerve problem. Draft, requires clinician review.",
+      "additionalSources": [
+        "https://www.nhs.uk/conditions/cervical-spondylosis/"
+      ],
+      "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
       "label": "draft, awaiting clinician review"
     },
     {
@@ -59,8 +70,36 @@
         "MUSCLE_TENDON": 0.25,
         "NERVE_NECK": -0.5
       },
-      "source": "PLACEHOLDER, Person C replaces",
-      "sourceRegion": "shoulder",
+      "source": "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy",
+      "sourceSection": "Cervical nerve root pain (NHS Greater Glasgow and Clyde)",
+      "adaptation": "Arm pain that comes with neck pain or neck movement can come from a nerve root in the neck. Draft, requires clinician review.",
+      "additionalSources": [
+        "https://www.nhs.uk/conditions/cervical-spondylosis/"
+      ],
+      "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_FU_SPREAD",
+      "type": "yesno",
+      "text": {
+        "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+        "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+        "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+      },
+      "yes": {
+        "NERVE_NECK": 1.0
+      },
+      "no": {},
+      "source": "https://www.nhs.uk/conditions/sciatica/",
+      "sourceSection": "Symptoms: pain going down the leg",
+      "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+      "additionalSources": [
+        "https://www.nhs.uk/conditions/cervical-spondylosis/",
+        "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+      ],
+      "order": 4,
+      "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
       "label": "draft, awaiting clinician review"
     }
   ]
