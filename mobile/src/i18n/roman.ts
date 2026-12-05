@@ -333,6 +333,8 @@ export const roman: Translations = {
     layerLabel: 'Tah',
     pictureMoving: 'Is harkat ki animated tasveer. Aap ko kya karna hai, yeh likhi hui hidayaat mein bataya gaya hai.',
     pictureStill: 'Is harkat ki aakhri halat ki saakin tasveer. Aap ko kya karna hai, yeh likhi hui hidayaat mein bataya gaya hai.',
+    targetAngle: 'Taqreeban {{deg}}° tak uthayein',
+    targetAngleLabel: 'Hadaf: bazu ko taqreeban {{deg}} degree tak uthayein, sirf jitna araam deh ho',
   },
   result: {
     title: 'Woh sakhtein jo shamil ho sakti hain',

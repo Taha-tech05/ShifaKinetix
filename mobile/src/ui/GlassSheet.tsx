@@ -59,9 +59,12 @@ interface Props {
 const HANDLE = 36;
 /** Top corner radius of the sheet when it is expanded (the full report). */
 const EXPANDED_RADIUS = 12;
-/** One glide for every phase change of the sheet (red-flag questions -> body, the final report): 450 ms, easing out. */
-export const PHASE_MS = 450;
-export const PHASE_EASING = Easing.out(Easing.cubic);
+/**
+ * One glide for every phase change of the sheet (red-flag questions -> the body and the muscle questions, the compressed stage -> the final
+ * report): 520 ms, ease in and out (cubic), so the sheet visibly glides instead of snapping while the 3D view re-centres above it.
+ */
+export const PHASE_MS = 520;
+export const PHASE_EASING = Easing.inOut(Easing.cubic);
 /** How long the sheet takes to shrink from full screen to its fit height when the body appears. */
 export const OPEN_MS = PHASE_MS;
 /** How long the final report's sheet takes to grow over the body. */
@@ -72,7 +75,7 @@ export const REPORT_HEIGHT = 0.92;
 /**
  * The chat sheet. It is always anchored to the bottom edge: only its HEIGHT changes, so it can never float, move sideways or leave a gap.
  * Redesign (Taha, 2026-12-05): a solid surface (no glass) with a 1px top border, 28pt top corners that ease to 12pt when the sheet is
- * expanded, and a soft upward shadow. Phase changes glide (450 ms, ease out); other snaps and drags move on a spring. The red-flag state turns the edge crimson with one short shake.
+ * expanded, and a soft upward shadow. Phase changes glide (520 ms, ease in-out cubic); other snaps and drags move on a spring. The red-flag state turns the edge crimson with one short shake.
  */
 export const GlassSheet = forwardRef<GlassSheetHandle, Props>(function GlassSheet(
   { screenHeight, topInset, fitContent = 0, allowPeek = false, fullScreen = false, onSettle, onFitChange, onUserInteract, reduceMotion = false, alert = false, caution = false, cover = false, header, children },

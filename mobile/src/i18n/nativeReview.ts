@@ -721,4 +721,7 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'uxAnnotate2.tag_nerve',
   'uxAnnotate2.tag_area',
   'uxAnnotate2.threadNote',
+  // the movement's target angle label next to the 3D body (machine-written ur and roman)
+  'movement.targetAngle',
+  'movement.targetAngleLabel',
 ];
