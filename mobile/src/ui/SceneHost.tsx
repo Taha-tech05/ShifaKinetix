@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { AccessibilityInfo, FlatList, I18nManager, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
 import { BodyViewer } from '../components/BodyViewer';
@@ -32,8 +32,9 @@ import { useSession } from '../store/session';
 import { useT } from '../store/settings';
 import { Callout } from './Callout';
 import { LegStage } from '../components/movement/LegStage';
-import { LeaderLabels } from '../components/narrowing/LeaderLabels';
+import { LeaderLabels, SCENE_LABEL_INSETS } from '../components/narrowing/LeaderLabels';
 import { LEG_MOVEMENTS } from '../movement/legPose';
+import { targetElevation } from '../movement/pose';
 import type { StageProps } from './scene';
 import { TraceBody } from '../trace/TraceBody';
 import { PairView, useChatPairs } from './ChatHistory';
@@ -67,6 +68,21 @@ const TOP_ROW = 56;
 const BODY_MOUNT_DELAY_MS = OPEN_MS - 120;
 /** On the final report the body is shown this long, then the sheet grows over it. */
 export const COVER_HOLD_MS = 1200;
+/**
+ * Movement-to-movement transition (shoulder movement checks), in three beats so the pose reset, the highlight change and the next
+ * question never land on the same frame: exit (the 3D wrapper fades and slides out, the answered card fades), swap while the wrapper
+ * is invisible (pose reset, camera preset, highlight, next question), entrance (slides back in), then a short settle before the
+ * new movement's demo loop starts. Presentation only; skipped with reduce motion.
+ */
+export const MOVE_EXIT_MS = 180;
+export const MOVE_CARD_OUT_MS = 150;
+export const MOVE_ENTER_MS = 240;
+export const MOVE_SETTLE_MS = 150;
+const MOVE_SLIDE = 48;
+type MovePhase = 'idle' | 'exit' | 'enter';
+/** The animated movement on the stage, or null for anything else (a still body, pointing on the body, no stage). */
+const animatedMovementId = (s: StageProps | null) => (s && s.movement && !s.still && !s.pinpoint ? s.movement.id : null);
+type EnterKind = 'normal' | 'phase' | 'move';
 
 /** The phone's "reduce motion" setting, kept up to date. */
 function useReduceMotion() {
@@ -86,7 +102,15 @@ type Row = { key: string; pair: Pair } | { key: string; free: { text: string } }
  * and a new question is APPENDED (after the typing dots): nothing above it is rebuilt. Near the bottom the list follows the new
  * question; if the patient has scrolled up it stays exactly where it is and a small "Current question" pill offers the way down.
  */
-function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollUser, onCurrentHeight, chatUi, compact }: { afterConfirm: boolean; safetyStep: boolean; reduceMotion: boolean; bottomPad: number; onScrollUser: () => void; onCurrentHeight: (h: number) => void; chatUi: boolean; compact: boolean }) {
+function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollUser, onCurrentHeight, chatUi, compact, fullChat = false, hold = false, moveEnter = false }: {
+  afterConfirm: boolean; safetyStep: boolean; reduceMotion: boolean; bottomPad: number; onScrollUser: () => void; onCurrentHeight: (h: number) => void; chatUi: boolean; compact: boolean;
+  /** The chat has the whole screen (no body): leaving that state is a phase change, and the next question enters a beat later. */
+  fullChat?: boolean;
+  /** Movement-to-movement transition, exit beat: the answered question stays (fading out, no taps) and the next one is not mounted yet. */
+  hold?: boolean;
+  /** Movement-to-movement transition, entrance beat: the next question fades in from below with the 3D view. */
+  moveEnter?: boolean;
+}) {
   const { colors } = useTheme();
   const t = useT();
   const sheet = useScene((s) => s.sheet);
@@ -96,12 +120,25 @@ function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollU
   const immediate = chatUi && isImmediate(mode);
   // new chat: no dots row and no waiting on the old question here; each question shows its own dots, in its own bubble (QuestionBlock)
   const typing = useTypingDelay(sheet?.contentKey ?? '', reduceMotion) && !immediate && !chatUi;
-  if (sheet && !typing && last !== sheet) setLast(sheet);
+  const waiting = typing || hold;
+  if (sheet && !waiting && last !== sheet) setLast(sheet);
   // while the dots show, the previous message stays where it was. The same when the screen is briefly gone: after every answer the safety
   // guard unmounts it for a moment while it re-checks the saved answers, and the chat must not blink or jump.
-  const shown = typing ? last : (sheet ?? last);
-  const live = sheet !== null && !typing;
-  const pairs = useChatPairs((typing ? last : (sheet ?? last))?.ownIds ?? [], afterConfirm);
+  const shown = waiting ? last : (sheet ?? last);
+  const live = sheet !== null && !waiting;
+  const pairs = useChatPairs((waiting ? last : (sheet ?? last))?.ownIds ?? [], afterConfirm);
+  // how the current question enters: a beat after the sheet starts gliding down out of the full-screen chat (the red-flag questions ->
+  // the body and the muscle questions), with the 3D view on a movement-to-movement transition, otherwise the usual spring from below
+  const shownKey = shown?.contentKey ?? '';
+  const [enter, setEnter] = useState<{ key: string; kind: EnterKind; fullAtKey: boolean }>({ key: shownKey, kind: 'normal', fullAtKey: fullChat });
+  if (enter.key !== shownKey) setEnter({ key: shownKey, kind: enter.fullAtKey && !fullChat ? 'phase' : moveEnter ? 'move' : 'normal', fullAtKey: fullChat });
+  const entering = reduceMotion ? undefined : enter.kind === 'phase' ? FadeInDown.delay(150).duration(240) : enter.kind === 'move' ? FadeInDown.duration(220) : enterDown(false);
+  // the answered card fades out during the exit beat (its taps are already off: `live` is false)
+  const cardOpacity = useSharedValue(1);
+  useEffect(() => {
+    cardOpacity.value = withTiming(hold ? 0 : 1, { duration: hold && !reduceMotion ? MOVE_CARD_OUT_MS : 0 });
+  }, [hold, reduceMotion, cardOpacity]);
+  const cardStyle = useAnimatedStyle(() => ({ opacity: cardOpacity.value }));
   const demoDismissed = useScene((st) => st.demoDismissed);
   const freeTexts = useScene((st) => st.freeTexts);
   const writeIns = useWriteIn((st) => st.entries);
@@ -228,18 +265,20 @@ function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollU
           ) : item.key === 'typing' ? (
             <TypingDots label={t('scene.typing')} still={reduceMotion} />
           ) : (
-            <Animated.View
-              // each new question springs in from below, like a chat message arriving
-              key={shown?.contentKey}
-              entering={enterDown(reduceMotion)}
-              pointerEvents={live ? 'auto' : 'none'}
-              style={styles.current}
-              onLayout={(e: LayoutChangeEvent) => {
-                currentH.current = e.nativeEvent.layout.height;
-                onCurrentHeight(e.nativeEvent.layout.height);
-              }}
-            >
-              {shown?.node}
+            <Animated.View style={cardStyle} pointerEvents={live ? 'box-none' : 'none'}>
+              <Animated.View
+                // each new question springs in from below, like a chat message arriving
+                key={shown?.contentKey}
+                entering={entering}
+                pointerEvents={live ? 'auto' : 'none'}
+                style={styles.current}
+                onLayout={(e: LayoutChangeEvent) => {
+                  currentH.current = e.nativeEvent.layout.height;
+                  onCurrentHeight(e.nativeEvent.layout.height);
+                }}
+              >
+                {shown?.node}
+              </Animated.View>
             </Animated.View>
           )
         }
@@ -293,7 +332,7 @@ function StaticMovementStage({ still, side, layer, frameInset, reduceMotion, onS
   onStatus: (s: 'loading' | 'ready' | 'plain') => void; onPlayedOnce: () => void;
 }) {
   const t = useT();
-  const [width, setWidth] = useState(0);
+  const [size, setSize] = useState({ w: 0, h: 0 });
   const [points, setPoints] = useState<{ id: string; x: number; y: number }[]>([]);
   const labels = still.labels ?? [];
   const levelText = { higher: t('scene.levelHigh'), moderate: t('scene.levelMedium'), low: t('scene.levelLow') } as const;
@@ -320,10 +359,10 @@ function StaticMovementStage({ still, side, layer, frameInset, reduceMotion, onS
   );
   // the possible muscles named next to the body, like the shoulder's stage (Taha's decision, 2026-12-05)
   const picture = labels.length === 0 ? body : (
-    <View style={styles.fill} onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)}>
+    <View style={styles.fill} onLayout={(e: LayoutChangeEvent) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
       {body}
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
-        <LeaderLabels width={width} anchors={named} />
+        <LeaderLabels width={size.w} height={size.h} insets={SCENE_LABEL_INSETS(frameInset)} anchors={named} />
       </View>
     </View>
   );
@@ -499,7 +538,51 @@ export function SceneHost({ leaf }: { leaf: string }) {
   const [lastStage, setLastStage] = useState(scene.stage);
   if (movementStage && scene.stage && scene.stage !== lastStage) setLastStage(scene.stage);
   if (!movementStage && lastStage !== null) setLastStage(null);
-  const stage = scene.stage ?? (movementStage ? lastStage : null);
+  const liveStage = scene.stage ?? (movementStage ? lastStage : null);
+
+  // ---- movement-to-movement transition (see MOVE_EXIT_MS): the stage that is DRAWN lags the route's stage by the exit beat ----
+  const [stage, setShownStage] = useState(liveStage);
+  const [movePhase, setMovePhase] = useState<MovePhase>('idle');
+  const latestStage = useRef(liveStage);
+  latestStage.current = liveStage; // eslint-disable-line react-hooks/refs
+  if (!movementStage && movePhase !== 'idle') setMovePhase('idle');
+  if (liveStage !== stage && movePhase !== 'exit') {
+    const from = animatedMovementId(stage);
+    const to = animatedMovementId(liveStage);
+    // a new animated movement: hold the old one on screen (frozen) and fade it out first; anything else is drawn at once
+    if (movePhase === 'idle' && movementStage && !reduceMotion && from && to && from !== to) setMovePhase('exit');
+    else setShownStage(liveStage);
+  }
+  const moveFade = useSharedValue(1);
+  const moveSlide = useSharedValue(0);
+  useEffect(() => {
+    if (movePhase === 'exit') {
+      // Beat 1: the wrapper (never the canvas itself) fades and slides out; the joints are frozen where they are (MovementStage hold)
+      moveFade.value = withTiming(0, { duration: MOVE_EXIT_MS, easing: Easing.in(Easing.cubic) });
+      moveSlide.value = withTiming(-MOVE_SLIDE, { duration: MOVE_EXIT_MS, easing: Easing.in(Easing.cubic) });
+      const id = setTimeout(() => {
+        // Beat 2, fully transparent: the new movement (pose reset to its start, camera preset, highlight) and the next question
+        setShownStage(latestStage.current);
+        setMovePhase('enter');
+      }, MOVE_EXIT_MS);
+      return () => clearTimeout(id);
+    }
+    if (movePhase === 'enter') {
+      // Beat 3: slide back in from the other side; the demo loop starts after the entrance and a short settle
+      moveSlide.value = withSequence(withTiming(MOVE_SLIDE, { duration: 0 }), withTiming(0, { duration: MOVE_ENTER_MS, easing: Easing.out(Easing.cubic) }));
+      moveFade.value = withTiming(1, { duration: MOVE_ENTER_MS, easing: Easing.out(Easing.cubic) });
+      const id = setTimeout(() => setMovePhase('idle'), MOVE_ENTER_MS + MOVE_SETTLE_MS);
+      return () => clearTimeout(id);
+    }
+    moveFade.value = 1;
+    moveSlide.value = 0;
+    return undefined;
+  }, [movePhase, moveFade, moveSlide]);
+  const moveStyle = useAnimatedStyle(() => ({ opacity: moveFade.value, transform: [{ translateX: moveSlide.value }] }));
+  const transitioning = movePhase !== 'idle';
+  // the movement's target angle, only where its own data defines one (an elevation-only movement), only while it is being shown
+  const targetDeg = stage?.movement && !stage.still && !stage.pinpoint && scene.mode === 'moving' ? targetElevation(stage.movement) : null;
+
   const moving = scene.mode === 'moving';
   const fullChat = !bodyVisible;
   const screenH = box.h;
@@ -550,6 +633,8 @@ export function SceneHost({ leaf }: { leaf: string }) {
 
         {bodyVisible && bodyReady && screenH > 0 ? (
           <Animated.View entering={reduceMotion ? undefined : FadeIn.duration(320)} style={[styles.stage, { top: insets.top + 8 + TOP_ROW + 4, bottom: 0 }]}>
+            {/* the wrapper the movement-to-movement transition animates (opacity and a small slide); the canvas inside stays mounted */}
+            <Animated.View testID="stage-wrapper" style={[styles.fill, moveStyle]}>
             {movementStage && stage?.pinpoint ? (
               <BodyViewer
                 bare
@@ -584,6 +669,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
                 levelText={{ higher: t('scene.levelHigh'), moderate: t('scene.levelMedium'), low: t('scene.levelLow') }}
                 onPlayedOnce={onPlayedOnce}
                 onLayerChange={setLayer}
+                hold={transitioning}
                 style={styles.fill}
               />
             ) : leaf === 'trace' ? (
@@ -603,13 +689,22 @@ export function SceneHost({ leaf }: { leaf: string }) {
                 onStatus={setStatus}
               />
             )}
-            {/* Muscle | Bone: a compact floating segmented pill in the top-left of the 3D viewport, only while the body is shown */}
-            {showTools ? (
-              <View style={[styles.layers, { borderColor: colors.sheetBorder, backgroundColor: colors.sheetSurface, shadowColor: colors.shadow }]} accessibilityLabel={t('layers.title')}>
-                <Chip compact label={t('layers.muscle')} selected={layer === 'muscle'} onPress={() => changeLayer('muscle')} />
-                <Chip compact label={t('layers.bone')} selected={layer === 'bone'} onPress={() => changeLayer('bone')} />
+            {/* the target angle from the movement's own data, beside the body on the side away from the moving arm (front view: the
+                right arm is drawn on the screen's left), under the top controls */}
+            {targetDeg !== null && stage ? (
+              <View
+                testID="target-angle"
+                pointerEvents="none"
+                accessible
+                accessibilityRole="text"
+                accessibilityLabel={t('movement.targetAngleLabel', { deg: targetDeg })}
+                style={[styles.target, stage.side === 'left' ? { left: 12 } : { right: 12 }, { top: Math.max(8, topH - (insets.top + 8 + TOP_ROW + 4) + 4), backgroundColor: colors.sheetSurface, borderColor: colors.accentFill, shadowColor: colors.shadow }]}
+              >
+                <Ionicons name="arrow-up-circle-outline" size={16} color={colors.accentText} />
+                <Text style={[font.caption, { color: colors.accentText, fontWeight: '800' }]}>{t('movement.targetAngle', { deg: targetDeg })}</Text>
               </View>
             ) : null}
+            </Animated.View>
             {/* the tap callout lives in the body's own coordinate space: the projected point is relative to the 3D view */}
             {showCallout && label ? <Callout label={label} x={px} y={py} facing={facing} width={box.w} height={Math.max(0, screenH - (insets.top + 8 + TOP_ROW + 4))} topInset={8} bottomInset={stageBottom + 8} reduceMotion={reduceMotion} /> : null}
           </Animated.View>
@@ -639,15 +734,22 @@ export function SceneHost({ leaf }: { leaf: string }) {
         </View>
         {/* offline: amber, and only when the phone says so (the assessment is kept on the phone either way) */}
         <OfflineBanner />
-        {label && (fullChat || showTools) ? (
-          <View style={styles.row}>
-            <Chip tone="region" icon="locate" label={label} />
+        {/* the region pill and the Muscle | Bone toggle share one row under the header, in the top layer: nothing is drawn over the
+            toggle, so both options are always visible and tappable. (The "draft, awaiting clinician review" line is in the sheet header.) */}
+        {(label && (fullChat || showTools)) || showTools ? (
+          <View style={styles.row} pointerEvents="box-none">
+            {label && (fullChat || showTools) ? <Chip tone="region" icon="locate" label={label} /> : null}
+            {showTools ? (
+              <View testID="layer-toggle" style={[styles.layers, { borderColor: colors.sheetBorder, backgroundColor: colors.sheetSurface, shadowColor: colors.shadow }]} accessibilityLabel={t('layers.title')}>
+                <Chip compact label={t('layers.muscle')} selected={layer === 'muscle'} onPress={() => changeLayer('muscle')} />
+                <Chip compact label={t('layers.bone')} selected={layer === 'bone'} onPress={() => changeLayer('bone')} />
+              </View>
+            ) : null}
           </View>
         ) : null}
-        {leaf !== 'urgent' && leaf !== 'region-unavailable' ? <RegionReviewNotice regionId={selection?.regionId} /> : null}
       </View>
       {bodyVisible && !movementStage && message !== 'none' ? (
-        <View style={[styles.note, { backgroundColor: colors.sheetSurface, borderColor: colors.sheetBorder, top: topH + (showTools ? 56 : 0) }]} pointerEvents="none">
+        <View style={[styles.note, { backgroundColor: colors.sheetSurface, borderColor: colors.sheetBorder, top: topH }]} pointerEvents="none">
           <Text style={[font.caption, { color: colors.text }]}>{message === 'outOfScope' ? outOfScopeMessage() : t('body.tapArea')}</Text>
         </View>
       ) : null}
@@ -723,6 +825,8 @@ export function SceneHost({ leaf }: { leaf: string }) {
                   <ProgressFill value={progressValue} color={redFlag ? colors.danger : colors.accentFill} />
                 </View>
               </View>
+              {/* "draft, awaiting clinician review": a small caption in the sheet, never over the body or its controls (CLAUDE.md section 4) */}
+              {leaf !== 'urgent' && leaf !== 'region-unavailable' ? <RegionReviewNotice inline regionId={selection?.regionId} /> : null}
               <View style={styles.sheetHeader}>
                 <FloatingControl icon="information-circle-outline" label={t('scene.legend')} onPress={() => setLegend(true)} />
                 <Pressable accessibilityRole="button" accessibilityLabel={t('scene.talkDoctor')} onPress={() => router.push('/report/doctor')} style={({ pressed }) => [styles.doctorPill, { borderColor: colors.accentFill, backgroundColor: colors.accentTint }, pressed && styles.pressed]}>
@@ -739,7 +843,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
           {chatUi ? (
             <View style={styles.fill}>
               <View style={styles.fill}>
-                <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} safetyStep={SAFETY_ROUTES.has(leaf)} reduceMotion={reduceMotion} bottomPad={showComposer ? 8 : Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} chatUi compact={compact} />
+                <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} safetyStep={SAFETY_ROUTES.has(leaf)} reduceMotion={reduceMotion} bottomPad={showComposer ? 8 : Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} chatUi compact={compact} fullChat={fullChat} hold={movePhase === 'exit'} moveEnter={movePhase === 'enter'} />
               </View>
               {showComposer && sheetChat ? (
                 <View style={[styles.composer, { paddingBottom: lift > 0 ? 8 : Math.max(insets.bottom, 12) }]} onLayout={(e: LayoutChangeEvent) => setBoxH(Math.round(e.nativeEvent.layout.height))}>
@@ -759,7 +863,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
                     }
                     draft={draft}
                     canType={canType}
-                    processing={processing}
+                    processing={processing || transitioning}
                     onSendDraft={() => useScene.getState().sendDraft()}
                     onSendText={(text) => sheetChat.onFreeText?.(text)}
                     reduceMotion={reduceMotion}
@@ -768,7 +872,7 @@ export function SceneHost({ leaf }: { leaf: string }) {
               ) : null}
             </View>
           ) : (
-            <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} safetyStep={SAFETY_ROUTES.has(leaf)} reduceMotion={reduceMotion} bottomPad={Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} chatUi={false} compact={false} />
+            <ChatList afterConfirm={!TAPPABLE.has(leaf) && leaf !== 'intro' && leaf !== 'sex' && leaf !== 'fork'} safetyStep={SAFETY_ROUTES.has(leaf)} reduceMotion={reduceMotion} bottomPad={Math.max(insets.bottom, 24) + 8} onScrollUser={mark} onCurrentHeight={setFitContent} chatUi={false} compact={false} fullChat={fullChat} hold={movePhase === 'exit'} moveEnter={movePhase === 'enter'} />
           )}
         </GlassSheet>
         </SheetLayer>
@@ -796,8 +900,10 @@ const styles = StyleSheet.create({
   lineFill: { height: 3, borderRadius: 2 },
   demoRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   dismiss: { minHeight: 48, minWidth: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-  // floating segmented Muscle | Bone pill, top-left of the 3D viewport (start follows RTL)
-  layers: { position: 'absolute', top: 8, start: 12, flexDirection: 'row', gap: 4, padding: 4, borderRadius: 999, borderWidth: 1,
+  // segmented Muscle | Bone pill, in the row of the region pill (start follows RTL)
+  layers: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 999, borderWidth: 1,
+    shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.08, shadowRadius: 10, elevation: 4 },
+  target: { position: 'absolute', maxWidth: '45%', minHeight: 36, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 18, borderWidth: 1,
     shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.08, shadowRadius: 10, elevation: 4 },
   note: { position: 'absolute', alignSelf: 'center', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 18, borderWidth: 1, maxWidth: '90%' },
   aiRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 2, paddingBottom: 6 },

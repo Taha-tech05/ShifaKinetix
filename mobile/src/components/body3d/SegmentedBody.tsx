@@ -153,6 +153,7 @@ function Scene({ pack, movement, layer, side = 'right', sex = 'male', armTint = 
   const frames = useRef(0);
   const fps = useRef({ n: 0, t0: 0, value: 0 });
   const lastReport = useRef(0);
+  const lastPosed = useRef<{ t: number; movement: Movement; built: unknown; rig: unknown; arrow: unknown } | null>(null);
   const light = useMemo(() => new THREE.DirectionalLight(0xffffff, KEY_LIGHT.intensity), []);
   const trackedKey = (tracked ?? []).join('|');
   const trackedSet = useMemo(() => new Set(tracked ?? []), [trackedKey]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -208,16 +209,23 @@ function Scene({ pack, movement, layer, side = 'right', sex = 'male', armTint = 
     const c = control.current;
     const t = stepClock(c, dt, movement.loopSeconds);
     const pose = poseAt(movement, t);
-    const tr = armTransforms(pose, rig);
-    setMatrix(built.groups.girdle, tr.girdle);
-    setMatrix(built.groups.upper, tr.upper);
-    setMatrix(built.groups.forearm, tr.forearm);
-    // eslint-disable-next-line react-hooks/immutability -- the frame loop writes three.js objects imperatively
-    if (endGhost) built.ghostMaterial.opacity = ghostOpacityFor(Math.abs(pose.elevation - end.elevation) + Math.abs(pose.rotation - end.rotation) + Math.abs(pose.elbow - end.elbow));
+    // a stopped clock (paused, or held by the host during a movement-to-movement transition) changes nothing: the joint matrices are
+    // only written again when the time, the movement or the built body changed
+    const posed = lastPosed.current;
+    const still = posed !== null && posed.t === t && posed.movement === movement && posed.built === built && posed.rig === rig && posed.arrow === arrow.current;
+    const tr = still ? null : armTransforms(pose, rig);
+    if (tr) {
+      lastPosed.current = { t, movement, built, rig, arrow: arrow.current };
+      setMatrix(built.groups.girdle, tr.girdle);
+      setMatrix(built.groups.upper, tr.upper);
+      setMatrix(built.groups.forearm, tr.forearm);
+      // eslint-disable-next-line react-hooks/immutability -- the frame loop writes three.js objects imperatively
+      if (endGhost) built.ghostMaterial.opacity = ghostOpacityFor(Math.abs(pose.elevation - end.elevation) + Math.abs(pose.rotation - end.rotation) + Math.abs(pose.elbow - end.elbow));
+    }
 
     const ra = movement.resistArrow;
     const a = arrow.current;
-    if (ra && a) {
+    if (ra && a && tr) {
       const show = c.t >= ra.during[0] && c.t <= ra.during[1];
       a.visible = show;
       if (show) {

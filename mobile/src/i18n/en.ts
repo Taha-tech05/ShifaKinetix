@@ -314,6 +314,8 @@ export const en = {
     layerLabel: 'Layer',
     pictureMoving: 'A moving picture of this movement. The written instructions say what to do.',
     pictureStill: 'A still picture of the end of this movement. The written instructions say what to do.',
+    targetAngle: 'Raise to about {{deg}}°',
+    targetAngleLabel: 'Aim: raise your arm to about {{deg}} degrees, only as far as comfortable',
   },
   result: {
     title: 'Structures that may be involved',

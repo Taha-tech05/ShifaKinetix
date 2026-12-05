@@ -18,7 +18,7 @@ import { planEmphasis } from '../body3d/highlightPlan';
 import type { Emphasis } from '../body3d/highlightPlan';
 import { planFocus } from '../body3d/focusPlan';
 import { deepStructureIds, structureAnchors, structureBounds } from '../body3d/packLayers';
-import { LeaderLabels } from '../narrowing/LeaderLabels';
+import { LeaderLabels, SCENE_LABEL_INSETS } from '../narrowing/LeaderLabels';
 import { muscleName } from '../narrowing/CandidateStrip';
 import { musclePool } from '../../dev/narrowingStub';
 import { approxTrackedIds, layerFor } from '../../narrowing/approxArea';
@@ -76,6 +76,12 @@ interface Props {
   levelText?: Record<'low' | 'moderate' | 'higher', string>;
   /** Called once the first 3D frame is drawn (or the fallback is shown), so a screen can wait for it. */
   onReady?: () => void;
+  /**
+   * Hold the joints where they are (the host's movement-to-movement transition): the clock stops, so the arm neither moves nor snaps
+   * back while it is visible. A new movement during the hold is reset to its start pose without playing; releasing the hold starts
+   * the loop from there. Presentation only.
+   */
+  hold?: boolean;
 }
 
 /** What a host can do to the stage from outside (floating controls). */
@@ -93,7 +99,7 @@ export interface MovementStageHandle {
  * falls back to the simple capsule diagram with the note "Simplified diagram". The instruction and buttons on the screen
  * never depend on it.
  */
-export const MovementStage = forwardRef<MovementStageHandle, Props>(function MovementStage({ movement, side = 'right', height, style, tracked, emphasis, onInteract, paused = false, cameraPreset, highlightIds, labelIds, approx = false, autoFocus = false, onReady, levels, levelText, frameInset, bare = false, onLayerChange, onPlayedOnce }, ref) {
+export const MovementStage = forwardRef<MovementStageHandle, Props>(function MovementStage({ movement, side = 'right', height, style, tracked, emphasis, onInteract, paused = false, cameraPreset, highlightIds, labelIds, approx = false, autoFocus = false, onReady, levels, levelText, frameInset, bare = false, onLayerChange, onPlayedOnce, hold = false }, ref) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const preset = cameraPreset ?? movement.camera;
@@ -150,12 +156,28 @@ export const MovementStage = forwardRef<MovementStageHandle, Props>(function Mov
   }, [pack.status]);
 
   // next movement: play it from the start; the camera eases to its preset unless the user has moved it
+  const holdRef = useRef(hold);
+  holdRef.current = hold; // eslint-disable-line react-hooks/refs
   useEffect(() => {
     // reduce motion: the movement rests at its end pose instead of looping (and Replay plays it once)
     motionControl(control.current, reduceMotion, paused, endFraction(movement));
+    // during the host's transition the new movement is reset to its start pose (the seek) but does not play yet
+    if (holdRef.current) control.current.playing = false;
     setPreset(rig.current!, presetForBody(preset, side, sex));
     lastFocusKey.current = ''; // the preset took the camera: the next candidates focus again
   }, [movement.id, preset, side, sex, paused, reduceMotion]); // eslint-disable-line react-hooks/exhaustive-deps
+  // the hold freezes the clock where it is (no snap back to the start while the arm is visible); its release starts the loop
+  const held = useRef(false);
+  useEffect(() => {
+    if (hold) {
+      held.current = true;
+      control.current.playing = false;
+      return;
+    }
+    if (!held.current) return;
+    held.current = false;
+    control.current.playing = !paused && !reduceMotion;
+  }, [hold]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // with reduce motion nothing plays, so the screen would never learn that the patient has seen the movement: say so once
   useEffect(() => {
@@ -285,10 +307,10 @@ export const MovementStage = forwardRef<MovementStageHandle, Props>(function Mov
       {!ready || !firstFrame ? (
         <StageLoading compact={!bare && height !== undefined && height < 260} />
       ) : bare ? (
-        anchors ? <LeaderLabels width={boxWidth} anchors={screenPts.map((p) => ({ ...p, name: labelName(p.id) }))} /> : null
+        anchors ? <LeaderLabels width={boxWidth} height={boxHeight} insets={SCENE_LABEL_INSETS(frameInset)} anchors={screenPts.map((p) => ({ ...p, name: labelName(p.id) }))} /> : null
       ) : (
         <>
-          {anchors ? <LeaderLabels width={boxWidth} anchors={screenPts.map((p) => ({ ...p, name: labelName(p.id) }))} /> : null}
+          {anchors ? <LeaderLabels width={boxWidth} height={boxHeight} anchors={screenPts.map((p) => ({ ...p, name: labelName(p.id) }))} /> : null}
           <View style={styles.layers} accessibilityLabel={t('movement.layerLabel')}>
             {layers.map((l) => {
               const on = l.value === layer;

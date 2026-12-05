@@ -138,48 +138,38 @@ describe('movement', () => {
   };
   const trail = () => useSession.getState().narrowingTrail.map((x) => x.answer);
 
-  it('a yes/no question: confirm records the chip answer; nothing before', async () => {
-    reply = (url) => json(url.endsWith('/confirm') ? { ...CONFIRM_RESPONSE, option_id: 'yes' } : { ...MATCH_RESPONSE, option_id: 'yes' });
+  // The muscle (narrowing) questions are tap-only: the message box gets no typed-text handler, so typing is never offered there.
+  it('a yes/no muscle question offers no typing: nothing typed can be sent, matched or recorded', async () => {
     await toQuestion();
     const before = trail().length;
-    await type(SECRET);
-    expect(entry().status).toBe('pending');
-    expect(trail()).toHaveLength(before);
-    await confirm('yes');
-    expect(trail()).toHaveLength(before + 1);
-    expect(trail().at(-1)).toBe('yes');
-  });
-
-  it('a yes/no question: decline records unknown, never no', async () => {
-    await toQuestion();
-    await type(SECRET);
-    await none();
-    expect(trail().at(-1)).toBe('unknown');
-  });
-
-  it('a yes/no question: server error and offline record nothing and keep the question open', async () => {
-    await toQuestion();
-    const before = trail().length; // the skips in the setup already left "unknown" entries: only the length shows a new one
     const open = chat().question.id;
-    reply = () => json({ detail: 'x' }, 500);
+    expect(chat().onFreeText).toBeUndefined();
     await type(SECRET);
-    expect(trail()).toHaveLength(before);
-    connect(false);
-    await type(SECRET);
+    expect(calls).toEqual([]);
+    expect(useWriteIn.getState().entries).toEqual([]);
     expect(trail()).toHaveLength(before);
     expect(chat().question.id).toBe(open);
   });
 
-  it('what you felt in a movement takes several answers: the words are never sent and the step stays open', async () => {
+  it('a yes/no muscle question is still answered by a tap', async () => {
+    const tree = await toQuestion();
+    const before = trail().length;
+    await press(tree, 'Yes');
+    await send();
+    expect(trail()).toHaveLength(before + 1);
+    expect(trail().at(-1)).toBe('yes');
+  });
+
+  it('what you felt in a movement is tap-only too: no typing, nothing sent, the step stays open', async () => {
     const tree = render(createElement(LiveScreen));
     await press(tree, 'I tried it');
     await send();
     expect(chat().question.id.endsWith(':feel')).toBe(true);
     const open = chat().question.id;
+    expect(chat().onFreeText).toBeUndefined();
     await type(SECRET);
     expect(calls).toEqual([]);
     expect(useSession.getState().movementResults).toEqual([]);
     expect(chat().question.id).toBe(open);
-    expect(entry().notice).toBe('care.matchNotForThis');
   });
 });

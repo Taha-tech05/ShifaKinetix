@@ -69,6 +69,19 @@ function endFrame(m: Pick<Movement, 'frames'>): Frame {
   return k.reduce((b, f) => (Math.abs(f.elevation) + Math.abs(f.rotation) + f.elbow > Math.abs(b.elevation) + Math.abs(b.rotation) + b.elbow ? f : b), k[0]);
 }
 
+/**
+ * The angle to show as "Raise to about N°" next to the body, read from the movement's own data and nothing else: only for a movement
+ * defined by an arm elevation alone (its allowed ranges name only `elevation`), it is the elevation of the end pose the animation
+ * already shows. Every other movement (rotation, pressing, hand behind the back) returns null and shows nothing. Presentation only;
+ * the values are the data's test values ("draft, awaiting clinician review"), not a clinical threshold.
+ */
+export function targetElevation(m: Pick<Movement, 'frames' | 'allowed'>): number | null {
+  const keys = Object.keys(m.allowed ?? {});
+  if (keys.length !== 1 || keys[0] !== 'elevation' || m.frames.length === 0) return null;
+  const deg = Math.round(endFrame(m).elevation);
+  return deg > 0 ? deg : null;
+}
+
 /** The loop fraction (0 to 1) at which the movement is at its end pose: where the animation rests when the patient asked for reduced motion. */
 export function endFraction(m: Pick<Movement, 'frames'>): number {
   return endFrame(m).t;
