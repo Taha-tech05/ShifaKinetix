@@ -19,6 +19,8 @@ import { Chip } from '../ui/Chip';
 import { GlassCard } from '../ui/GlassCard';
 import { useTheme } from '../ui/ThemeProvider';
 import { CaseAssignment } from './CaseAssignment';
+import { CheckInsPanel } from './CheckInsPanel';
+import { FollowUpChips } from './FollowUpChips';
 import { approvalState, isFixedDraft, recordDraftCheck } from './draftChecks';
 import { threadsApi } from './threadsApi';
 import type { Draft, ThreadDetailData, ThreadMessage, ThreadStatus } from './threadsApi';
@@ -219,6 +221,8 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
       ) : null}
       {notice ? <AppText accessibilityRole="alert" color={colors.accentText}>{notice}</AppText> : null}
       <CaseAssignment api={api} intakeId={id} />
+      {thread.status === 'doctor_replied' ? <FollowUpChips api={api} intakeId={id} /> : null}
+      <CheckInsPanel api={api} intakeId={id} />
       {warnings.length ? (
         <View accessibilityRole="alert" style={[styles.warn, { backgroundColor: colors.cautionTint, borderColor: colors.cautionBase }]}>
           <AppText variant="bodyStrong" color={colors.caution}>{t('doctorThreads.warningsTitle')}</AppText>

@@ -12,7 +12,8 @@ import { structureIdsFor } from './regionMovements';
 import type { StaticMovement } from './regionMovements';
 
 /** The still body framed on a region, with the given structures tinted. */
-export function areaStage(region: RegionKey, side: 'right' | 'left', sex: BodySex, structureIds: string[], id: string): StageProps {
+export function areaStage(region: RegionKey, side: 'right' | 'left', sex: BodySex, structureIds: string[], id: string,
+  levels?: Record<string, 'low' | 'moderate' | 'higher'>, labels?: NonNullable<StageProps['still']>['labels']): StageProps {
   const sided = REGIONS[region].sided;
   const preset = regionCameraPreset(region, side, sex);
   const point = anchorFor(region, sided ? side : null, sex);
@@ -25,6 +26,10 @@ export function areaStage(region: RegionKey, side: 'right' | 'left', sex: BodySe
       id,
       focus: { point, zoom: sided ? 2.2 : 1.8, yaw: preset ? viewFromPreset(preset).yaw : 0 },
       tintNames: meshNamesOfStructuresIn(region, structureIds),
+      // possible muscles: every one tinted the same, clearly (graded tints left the "low" ones almost invisible on the orange
+      // muscle); the level is said in each muscle's label next to the body (Taha's decision, 2026-12-05)
+      ...(levels && Object.keys(levels).length > 0 ? { layer: 'muscle' as const, focusTint: structureIds.length > 0 } : {}),
+      ...(labels && labels.length > 0 ? { labels } : {}),
     },
   };
 }

@@ -4,7 +4,7 @@ import { createContext } from 'react';
 import { create } from 'zustand';
 import type { BodyFocus, PickResult } from '../components/body3d/Body3D';
 import type { CameraPreset } from '../components/body3d/cameraRig';
-import type { Point3D } from '../regions/types';
+import type { BodyLayer, Point3D } from '../regions/types';
 import { chatLog } from '../chat/devLog';
 import type { ChatQuestion } from '../chat/types';
 import type { Movement } from '../movement/movements';
@@ -41,7 +41,9 @@ export interface StageProps {
    * A static movement (knee, ankle, lower back): the body is shown still, framed on `focus`, with the structures that may hurt tinted.
    * The body cannot be picked and there are no replay or refocus buttons.
    */
-  still?: { id: string; focus: BodyFocus; tintNames: string[] };
+  still?: { id: string; focus: BodyFocus; tintNames: string[]; /** Qualitative narrowing strength per highlighted model mesh. */ tintLevels?: Record<string, 'low' | 'moderate' | 'higher'>; layer?: BodyLayer; /** Frame the camera on the tinted possible muscles. */ focusTint?: boolean;
+    /** The possible muscles, named next to the body with their level (Taha's decision, 2026-12-05). */
+    labels?: { id: string; name: string; meshNames: string[]; level?: 'low' | 'moderate' | 'higher' }[] };
   side: Side;
   paused: boolean;
   highlightIds: string[];

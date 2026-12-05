@@ -60,6 +60,15 @@ test('a refused tap says so and reloads; shown-to-all is said', async () => {
   await render();
   expect(dump()).toContain(t('doctorCase.openToAll'));
   await act(async () => { button(t('doctorCase.take'))[0].props.onPress(); });
+  expect(dump()).toContain(t('doctorCase.alreadyTaken')); // the server's own reason, in plain words
+  expect(calls.filter((c) => c === 'GET /intakes/c1/assignment')).toHaveLength(2);
+});
+
+test('a refusal with no known reason says the general line and reloads', async () => {
+  replies['GET /intakes/c1/assignment'] = () => json({ ...base, openToAll: true });
+  replies['POST /doctor/cases/c1/take'] = () => json({ detail: { code: 'SOMETHING_ELSE' } }, 409);
+  await render();
+  await act(async () => { button(t('doctorCase.take'))[0].props.onPress(); });
   expect(dump()).toContain(t('doctorCase.actionFailed'));
   expect(calls.filter((c) => c === 'GET /intakes/c1/assignment')).toHaveLength(2);
 });

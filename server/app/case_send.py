@@ -19,7 +19,7 @@ from fastapi import Body, Depends, FastAPI
 from sqlalchemy import Connection, Engine, func, insert, select, update
 from sqlalchemy.exc import IntegrityError
 
-from app import db, store, threads
+from app import db, followup, store, threads
 from app.report import referral_for
 from app.visibility import visible_to
 
@@ -136,6 +136,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 threads.add_message(c, intake_id, "doctor", "reply", text.strip(),
                                     {"sentCase": True, "approvedBy": user["id"]})
                 store.record_doctor_action(c, intake_id, user["id"], "replied_to_sent_case")
+                followup.ensure_after_reply(c, intake_id, user["id"])
             result = state_of(c, intake_id)
         if escalated:  # raised outside the block, so an escalation made just now is saved, not rolled back
             raise error(409, "CASE_ESCALATED", "This case now has a danger sign. Answer it in the escalated thread.")
@@ -175,6 +176,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 threads.add_message(c, intake_id, "doctor", "reply", text.strip(),
                                     {"sentCase": True, "followUp": True, "lastSeen": seen, "approvedBy": user["id"]})
                 store.record_doctor_action(c, intake_id, user["id"], "followed_up_sent_case")
+                followup.ensure_after_reply(c, intake_id, user["id"])
             result = state_of(c, intake_id)
         if escalated:  # raised outside the block, so the escalation made just now is saved, not rolled back
             raise error(409, "CASE_ESCALATED", "This case now has a danger sign. Answer it in the escalated thread.")

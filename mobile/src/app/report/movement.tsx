@@ -10,7 +10,7 @@ import { SafeGuard } from '../../flow/SafeGuard';
 import { MOVEMENTS, localized } from '../../movement/movements';
 import { guidedMovementById, isStatic, movementsFor } from '../../movement/regionMovements';
 import { areaStage, stillStage } from '../../movement/stillStage';
-import { expandStructureIds } from '../../narrowing/muscles';
+import { expandStructureIds, muscleName, structureIdsOf } from '../../narrowing/muscles';
 import type { GuidedMovement } from '../../movement/regionMovements';
 import { canPinpoint, elsewhereId, newPin, painZoneAnswer, pinAnswer, pinReduce, recordPainZones, locationFields, pinVisuals, shouldAskPainZones, zoneForPick } from '../../movement/painZones';
 import type { PainZoneAnswer, PinAction, PinState } from '../../movement/painZones';
@@ -21,7 +21,7 @@ import type { Feel } from '../../movement/result';
 import { discriminatorQuestions } from '../../narrowing/bank';
 import { structureQuestions } from '../../narrowing/structureBank';
 import { answered, unknown } from '../../questions/answer';
-import { structureIdOfMesh, structuresIn } from '../../regions/regionMap';
+import { meshNamesOfStructuresIn, structureIdOfMesh, structuresIn } from '../../regions/regionMap';
 import { LEGACY_FLOW_REGION, regionKeyOf } from '../../regions/registry';
 import { sideOfRegion } from '../../regions/labels';
 import { useSession } from '../../store/session';
@@ -88,7 +88,9 @@ function LiveScreenBody() {
   const selection = useSession((s) => s.selection);
   const savedState = useSession((s) => s.liveState);
   // before the first answer the possible muscles already exist (seeded from the tapped area), so the model is highlighted at once
-  const liveState = useMemo(() => savedState ?? seedLiveState(), [savedState]);
+  // The screen can stay mounted while the patient changes the selected region. Rebuild the provisional candidates from that
+  // selection until the first saved narrowing state exists; otherwise the model keeps the previous region's initial highlight.
+  const liveState = useMemo(() => savedState ?? seedLiveState(), [savedState, selection, mode]);
   const side = sideOfRegion(selection?.regionId) ?? 'right'; // render-only default: a disabled region never gets here (SafeGuard)
   const steps = useMemo(() => liveSteps(mode ?? 'region'), [mode]);
   const total = totalSteps(mode ?? 'region');
@@ -125,6 +127,7 @@ function LiveScreenBody() {
   const [lieDownOk, setLieDownOk] = useState('');
   // the movements of the chosen spot's region (the shoulder when no spot is chosen yet); a region with none gets none (fail closed)
   const regionKey = selection ? regionKeyOf(selection.regionId) : LEGACY_FLOW_REGION;
+  const otherRegion = regionKey && regionKey !== LEGACY_FLOW_REGION ? regionKey : null;
   const [lastMovement, setLastMovement] = useState<GuidedMovement>(() => movementsFor(regionKey)[0] ?? MOVEMENTS[0]);
   // true while an answer is being saved: further taps are ignored so one answer is never saved twice
   const saving = useRef(false);
@@ -155,8 +158,23 @@ function LiveScreenBody() {
     if (mode === 'exact') return hit ? [hit] : [];
     return hit ? [hit] : structuresIn(selection.regionId, selection.subRegionId, 'bone').map((x) => x.id);
   }, [selection, mode]);
-  const showBones = tappedBones.length > 0 && liveState?.outcome !== 'muscle';
+  // Once narrowing has candidates, keep the muscle layer focused on them even if the original tap was on a bone.
+  const showBones = tappedBones.length > 0 && (liveState?.candidates.length ?? 0) === 0;
   const highlightIds = useMemo(() => (showBones ? tappedBones : liveState?.candidates.map((c) => c.muscleId) ?? []), [liveState, showBones, tappedBones]);
+  const candidateLevels = useMemo(() => Object.fromEntries((liveState?.candidates ?? []).map((c) => [c.muscleId, c.band])), [liveState]);
+  const candidateStructureLevels = useMemo(() => !otherRegion ? {} : Object.fromEntries(Object.entries(candidateLevels).flatMap(([id, level]) =>
+    structureIdsOf(otherRegion, id, sideOfRegion(selection?.regionId)).map((structureId) => [structureId, level]))),
+  [candidateLevels, otherRegion, selection?.regionId]);
+  // the possible muscles named next to the still body with their level, like the shoulder (Taha's decision, 2026-12-05)
+  // Only once the muscle questions have started (muscleAllowed): the structure-type questions decide muscle, bone or nerve and never
+  // move a muscle's level, so names with a level that cannot change are not shown while they are asked.
+  const namesShown = liveState?.muscleAllowed === true && !showBones;
+  const stillLabels = useMemo(() => !otherRegion || !namesShown ? [] : (liveState?.candidates ?? []).map((c) => ({
+    id: c.muscleId,
+    name: muscleName(c.muscleId, otherRegion),
+    meshNames: meshNamesOfStructuresIn(otherRegion, structureIdsOf(otherRegion, c.muscleId, sideOfRegion(selection?.regionId))),
+    level: c.band,
+  })), [liveState, otherRegion, namesShown, selection?.regionId]);
 
   const resetStep = (entry: HistoryEntry | null) => {
     setPrefill(entry);
@@ -308,7 +326,6 @@ function LiveScreenBody() {
     : undefined;
   // Only the shoulder has an animated rig. Every other region shows the still body: the movement's own structures while it is on,
   // otherwise the structures of the possible muscles.
-  const otherRegion = regionKey && regionKey !== LEGACY_FLOW_REGION ? regionKey : null;
   useSceneStep({
     stepKey,
     mode: lieDown ? 'questions' : sceneMode,
@@ -317,8 +334,10 @@ function LiveScreenBody() {
     stage: otherRegion
       ? onMovement && isStatic(current)
         ? { side, paused: true, autoFocus: false, highlightIds: [], still: stillStage(current, side, sex, true).still, pinpoint }
-        : areaStage(otherRegion, side, sex, expandStructureIds(otherRegion, highlightIds, sideOfRegion(selection?.regionId)), step.id)
-      : { movement: current as Exclude<GuidedMovement, { kind: 'static' }>, side, paused: !onMovement || lieDown, highlightIds, autoFocus: !onMovement, pinpoint },
+        : areaStage(otherRegion, side, sex, expandStructureIds(otherRegion, highlightIds, sideOfRegion(selection?.regionId)), step.id, candidateStructureLevels, stillLabels)
+      : { movement: current as Exclude<GuidedMovement, { kind: 'static' }>, side, paused: !onMovement || lieDown, highlightIds, autoFocus: !onMovement, levels: candidateLevels, pinpoint,
+        // the shoulder names its possible muscles next to the body while the questions are asked (Taha's decision, 2026-12-05)
+        ...(!onMovement && namesShown && highlightIds.length > 0 ? { labelIds: highlightIds } : {}) },
   });
   // the animation has played once: show the answers (the sheet opens by itself unless the patient has moved it)
   const played = useScene((st) => st.playedNonce);

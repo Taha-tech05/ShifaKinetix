@@ -455,6 +455,20 @@ def record_doctor_action(c: Connection, intake_id: str, doctor_id: str, action: 
     c.execute(insert(db.doctor_actions).values(intake_id=intake_id, doctor_id=doctor_id, action=action))
 
 
+def latest_red_flag_reason(c: Connection, intake_id: str) -> str | None:
+    """The first fired-rule reason of the newest RED_FLAG gate run: the gate's own words for the patient's "why" line.
+
+    A red-flag reason, never a ranking, condition or confidence. None before any red flag."""
+    row = c.execute(select(db.audit_log).where(db.audit_log.c.intake_id == intake_id,
+                                               db.audit_log.c.verdict == "RED_FLAG")
+                    .order_by(db.audit_log.c.id.desc()).limit(1)).mappings().first()
+    if row is None:
+        return None
+    fired = json.loads(row["fired_rules_json"])
+    first = next((r for r in fired if isinstance(r, dict) and isinstance(r.get("reason"), str) and r["reason"].strip()), None)
+    return first["reason"].strip() if first else None
+
+
 def history(c: Connection, intake_id: str) -> dict[str, Any]:
     """Everything recorded for one intake, oldest first."""
     gate_runs = [

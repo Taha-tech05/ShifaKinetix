@@ -29,6 +29,10 @@ export interface BodyViewerProps {
   highlightNames?: string[];
   /** The pointed zone's meshes, shaded with one uniform tint (see Body3D). */
   tintNames?: string[];
+  /** Qualitative narrowing strength per tinted muscle mesh. */
+  tintLevels?: Record<string, 'low' | 'moderate' | 'higher'>;
+  /** Frame the camera on the tinted meshes (see Body3D). */
+  focusTint?: boolean;
   /** Layer to start with. Default "muscle". The user can switch between "muscle" and "bone" in the viewer. */
   layer?: BodyLayer;
   onLayerChange?: (layer: BodyLayer) => void;
@@ -49,6 +53,9 @@ export interface BodyViewerProps {
   /** Camera focus and marker points (see Body3D). */
   focus?: BodyFocus | null;
   markers?: BodySelection['point'][];
+  /** Possible muscles to label and where their centres are on screen (see Body3D). */
+  labels?: { id: string; meshNames: string[] }[];
+  onLabels?: (points: { id: string; x: number; y: number }[]) => void;
   /** Reports what the last tap did, so the host can show a hint. */
   onMessage?: (m: 'none' | 'miss' | 'outOfScope') => void;
   /** Reports that the 3D body is drawing, or that it is unavailable and the plain picker is shown. */
@@ -113,7 +120,7 @@ function LayerMenu({ layer, onChange }: { layer: BodyLayer; onChange: (l: BodyLa
  * A tap on another body area (neck, chest, upper arm, ...) shows a "Full project" message and selects nothing.
  * Nothing else in the app depends on this component working.
  */
-export function BodyViewer({ highlightedIds = [], highlightNames = [], tintNames, layer: initialLayer = 'muscle', onLayerChange, onSelect, bare = false, readOnly = false, anchor, onProject, onMessage, onStatus, frameInset, onRawPick, focus, markers, draw, turn }: BodyViewerProps) {
+export function BodyViewer({ highlightedIds = [], highlightNames = [], tintNames, tintLevels, focusTint, layer: initialLayer = 'muscle', onLayerChange, onSelect, bare = false, readOnly = false, anchor, onProject, onMessage, onStatus, frameInset, onRawPick, focus, markers, draw, turn, labels, onLabels }: BodyViewerProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
@@ -184,6 +191,10 @@ export function BodyViewer({ highlightedIds = [], highlightNames = [], tintNames
             sex={sex}
             highlightNames={highlightNames}
             tintNames={tintNames}
+            tintLevels={tintLevels}
+            focusTint={focusTint}
+            labels={labels}
+            onLabels={onLabels}
             tintColor={darkPalette.accent}
             anchor={anchor}
             onProject={onProject}

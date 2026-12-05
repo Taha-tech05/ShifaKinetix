@@ -6,7 +6,8 @@
 // patient, and the screen shows it in the order given.
 
 /** 'acknowledged' ONLY when the server has confirmed it has the case for that choice. Anything else is 'not_sent'. */
-export type SendResult = { status: 'acknowledged' } | { status: 'not_sent' };
+/** 'escalated': the case has a danger sign, so the server already shows it to the doctors; the choice was recorded. Never "sent". */
+export type SendResult = { status: 'acknowledged' } | { status: 'escalated' } | { status: 'not_sent' };
 
 /** Only clearly fake demo doctors may be listed. `letter` makes the name ("Demo Doctor A"): there is no free-text name. */
 /** `available`: a demo setting (SD-5). It does NOT mean the doctor is online or will reply. Missing (the fixture) means available. */

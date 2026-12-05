@@ -7,6 +7,7 @@ import { ConversationView } from '../chat/thread/ConversationView';
 import { ThreadComposer } from '../chat/thread/ThreadComposer';
 import { useSettings, useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
+import type { PatientReport } from '../reports/validation';
 import { useTheme } from '../ui/ThemeProvider';
 import { getChat, sendChat } from './chatApi';
 import type { ChatLang, ChatMessageRow, DoctorMessaging, ThreadStatus } from './chatApi';
@@ -15,6 +16,9 @@ import { careErrorKey } from './careText';
 import { detect } from '../description/localDetector';
 import { savedIntakeLevel, savedIntakeRegion } from './phoneAssessment';
 import { canUseComposer, composerDecision, COMPOSER_MAX, newClientMessageId, nextRetryMs, shouldKeepRetrying } from './patientComposer';
+import { CheckIn } from './CheckIn';
+import { getFollowUp, isConcern, listCheckIns } from './followUpApi';
+import type { CheckInRecord, FollowUpState } from './followUpApi';
 
 export const POLL_MS = 15000;
 
@@ -25,13 +29,17 @@ interface Props {
   pollMs?: number;
   /** The urgent takeover screen: no message box there, only the call and the way to a doctor. */
   urgent?: boolean;
+  region?: string;
+  createdAt?: string;
+  /** My Care: the consultation report is pinned at the top, also for a thread opened straight from "Open conversation". */
+  pinReport?: boolean;
 }
 
 /**
  * The patient's own conversation with the doctor's APPROVED replies. Polls GET chat with `since` while the screen is focused and the
  * patient is connected; stops on blur or unmount. The server only ever shows a doctor message after a doctor approved it.
  */
-export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent = false }: Props) {
+export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent = false, region: reportRegion, createdAt, pinReport = false }: Props) {
   const t = useT();
   const language = useSettings((s) => s.language);
   const lang: ChatLang = language === 'ur' ? 'ur' : language === 'roman' ? 'roman' : 'en';
@@ -50,7 +58,12 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
   const [rateLimited, setRateLimited] = useState(false);
   const [problem, setProblem] = useState<Parameters<typeof t>[0] | null>(null);
   const [danger, setDanger] = useState(false);
+  const [showCheckIn, setShowCheckIn] = useState(false);
+  const [patientReport, setPatientReport] = useState<PatientReport | null>(null);
   const [queued, setQueued] = useState<{ id: string; text: string; attempt: number } | null>(null);
+  const [followUp, setFollowUp] = useState<FollowUpState | null>(null);
+  const [checkIns, setCheckIns] = useState<CheckInRecord[]>([]);
+  const [followUpTick, setFollowUpTick] = useState(0);
   const lastId = useRef(0);
   const inFlight = useRef(false);
   const stopped = useRef(false);
@@ -90,10 +103,23 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
   useEffect(() => {
     stopped.current = false;
     if (!api || !intakeId || !focused) return;
+    // The pinned report belongs to a known assessment (its date, or a My Care consultation opened before the list loaded).
+    if (createdAt || pinReport) void api.patientReport(intakeId).then(setPatientReport).catch(() => setPatientReport(null));
     void load();
     const timer = setInterval(() => { void load(); }, pollMs);
     return () => { stopped.current = true; clearInterval(timer); };
-  }, [api, intakeId, focused, pollMs, load]);
+  }, [api, intakeId, focused, pollMs, load, createdAt, pinReport]);
+
+  // A scheduled check-in and the past ones. Only asked for once a doctor has engaged with the case (a reply or a schedule);
+  // a thread with no doctor action never asks, and an older server that lacks the route simply shows the old button.
+  useEffect(() => {
+    if (!api || !intakeId || !focused) return;
+    if (!(replied || status === 'escalated')) return;
+    let live = true;
+    void getFollowUp(api, intakeId).then((v) => { if (live) setFollowUp(v); }).catch(() => { if (live) setFollowUp(null); });
+    void listCheckIns(api, intakeId).then((v) => { if (live) setCheckIns(v); }).catch(() => { if (live) setCheckIns([]); });
+    return () => { live = false; };
+  }, [api, intakeId, focused, replied, status, followUpTick]);
 
   // What the box needs to know: the region, the care level and whether this language's warning signs can be checked.
   useEffect(() => {
@@ -163,6 +189,16 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
   const decision = composerDecision({ urgent, status, level, region, lang, server: messaging });
   return (
     <View style={styles.stack}>
+      <Card>
+        <AppText variant="bodyStrong">{t('care.pinnedReport')}</AppText>
+        {(reportRegion ?? region) ? <AppText>{t(`care.area.${(reportRegion ?? region) as import('../regions/registry').RegionKey}` as never)}</AppText> : null}
+        {createdAt ? <AppText variant="secondary">{createdAt.slice(0, 10)}</AppText> : null}
+        {patientReport?.status === 'READY' ? <>
+          <AppText variant="bodyStrong">{t('result.title')}</AppText>
+          {(patientReport.musclesThatMayBeInvolved ?? []).map((name) => <AppText key={name}>{name}</AppText>)}
+          <AppText variant="secondary">{patientReport.guidance}</AppText>
+        </> : patientReport?.message ? <AppText>{patientReport.message}</AppText> : null}
+      </Card>
       {earlierReply ? (
         <View style={styles.stack} accessibilityRole="alert">
           <AppText variant="h2" color={colors.danger} accessibilityRole="header">{t('urgent.title')}</AppText>
@@ -171,14 +207,50 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
       ) : null}
       <AppText variant="secondary">{t('care.threadIntro')}</AppText>
       {replied ? <AppText variant="h2" color={colors.accentText} accessibilityRole="header">{t('care.threadDoctorReplied')}</AppText> : null}
+      {followUp?.due && !urgent && status !== 'escalated' ? (
+        <Card tone="gray" style={{ borderColor: colors.cautionBase, borderWidth: 1 }}>
+          <AppText variant="bodyStrong" accessibilityRole="header">{t('followUp.dueTitle')}</AppText>
+          <AppText variant="secondary">{t('followUp.dueBody')}</AppText>
+          <CheckIn api={api} intakeId={intakeId} region={reportRegion ?? region ?? undefined}
+            onSent={() => setFollowUpTick((n) => n + 1)} />
+        </Card>
+      ) : null}
+      {followUp && !followUp.due && followUp.completedAt ? (
+        <Card tone="gray" style={isConcern(followUp) ? { borderColor: colors.cautionBase, borderWidth: 1 } : undefined}>
+          <AppText variant="bodyStrong" accessibilityRole="alert">
+            {t(isConcern(followUp) ? 'followUp.waitingDoctor' : 'followUp.doctorWillReview')}
+          </AppText>
+          {followUp.lastCheckIn ? (
+            <AppText variant="secondary">{t('followUp.lastCheckIn', { when: followUp.lastCheckIn.at.slice(0, 10) })}</AppText>
+          ) : null}
+        </Card>
+      ) : null}
       {shown.length === 0 && !error ? <AppText variant="body">{t('care.threadEmpty')}</AppText> : null}
+      {!replied ? <AppText variant="secondary" accessibilityRole="alert">{t('care.waitingSafety')}</AppText> : null}
+      {status === 'open' && !replied && level?.toUpperCase() === 'URGENT' ? <AppText variant="secondary" accessibilityRole="alert">{t('care.urgentWait')}</AppText> : null}
       <ConversationView items={shown.map((m) => ({ id: String(m.id), mine: m.role !== 'doctor',
         author: m.role === 'doctor' ? t('care.doctorName') : t('care.you'), text: m.text }))} />
+      {checkIns.length > 0 ? (
+        <View style={styles.stack}>
+          <AppText variant="bodyStrong" accessibilityRole="header">{t('followUp.historyTitle')}</AppText>
+          {checkIns.map((c) => (
+            <Card key={c.id} tone="gray">
+              <AppText>{t(`checkIn.${c.status}` as const)} · {c.at.slice(0, 10)}</AppText>
+              {c.gateVerdict !== 'SAFE' ? <AppText variant="secondary" color={colors.caution}>{t('followUp.wasEscalated')}</AppText> : null}
+            </Card>
+          ))}
+        </View>
+      ) : null}
       {error ? <AppText variant="secondary" accessibilityRole="alert">{t(careErrorKey(error))}</AppText> : null}
+      {replied && !urgent && !followUp ? <>
+        <Button variant="outline" label={t('checkIn.open')} onPress={() => setShowCheckIn((v) => !v)} />
+        {showCheckIn ? <CheckIn api={api} intakeId={intakeId} region={reportRegion} /> : null}
+      </> : null}
       {/* Only inside a doctor thread, never on the urgent screen or at EMERGENCY (DEC-9). */}
       {canUseComposer(decision) ? (
         <View style={styles.stack}>
           <AppText variant="secondary" color={colors.muted}>{t('care.composerNotice')}</AppText>
+          <AppText variant="secondary" accessibilityRole="alert">{t('care.waitingSafety')}</AppText>
           {danger ? <AppText variant="secondary" color={colors.danger} accessibilityRole="alert">{t('care.composerDanger')}</AppText> : null}
           <ThreadComposer value={draft} onChange={(v) => { setDraft(v); setSaved(false); setDanger(false); }} onSend={() => { void send(); }}
             sendLabel={t('care.send')} inputLabel={t('care.inputLabel')} placeholder={t('care.inputHint')}

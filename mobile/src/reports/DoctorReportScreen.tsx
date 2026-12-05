@@ -163,6 +163,15 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
 
     <DoctorDescription description={report.description} lateHits={report.lateHits} />
 
+    {report.aiChat && report.aiChat.length > 0 ? <Section title={t('doctorAiChat.title')}>
+      <AppText variant="secondary" color={colors.muted}>{t('doctorAiChat.note')}</AppText>
+      {report.aiChat.map((m, i) => (
+        <AppText key={`${m.at}:${i}`} variant={m.role === 'patient' ? 'bodyStrong' : 'body'}>
+          {`${t(m.role === 'patient' ? 'doctorAiChat.patient' : 'doctorAiChat.ai')}: ${m.text}`}
+        </AppText>
+      ))}
+    </Section> : null}
+
     {report.painTrace ? <Section title={t('doctorTrace.title')}>
       <AppText variant="secondary">{t('doctorTrace.note')}</AppText>
       {report.painTrace.state === 'unknown' ? <AppText>{t('doctorTrace.unknown')}</AppText>

@@ -106,7 +106,7 @@ describe('autoUploadAssessment', () => {
     const r = await autoUploadAssessment();
     expect(r.ok).toBe(false);
     expect((r as { message: string }).message).toContain(words);
-    expect((r as { message: string }).message).toContain('not sent to the server');
+    expect((r as { message: string }).message).toContain('Saved on this phone. A doctor cannot see the report');
     expect(useServer.getState().recentIntakeIds).toEqual([]);
   });
   test('a partial upload is a failure', async () => {
@@ -143,7 +143,7 @@ describe('the end of the safety flow', () => {
       await mount(el);
       expect(push).not.toHaveBeenCalled();
       expect(text()).toContain('Not sent to the server');
-      expect(text()).toContain('not sent to the server, so a doctor cannot see them yet');
+      expect(text()).toContain('A doctor cannot see the report until the server confirms it.');
       expect(text()).not.toContain('Sending your answers');
     });
   test('Try again uploads again once the server is back', async () => {

@@ -190,10 +190,10 @@ export class IntakeStore {
     });
   }
 
-  private async writeContext(tx: SqlConnection, id: string, context: SavedContext, version: string, gate?: GateOutput) {
+  private async writeContext(tx: SqlConnection, id: string, context: SavedContext, version: string, gate?: GateOutput, clearTrace = false) {
     const previousLocal = await tx.getFirstAsync<{ payload: string }>('SELECT payload FROM intake_context WHERE intake_id = ?', id);
     const previousTrace = previousLocal ? (JSON.parse(previousLocal.payload) as { painTrace?: PainTrace }).painTrace : undefined;
-    const preserved = context.painTrace === undefined && previousTrace ? { ...context, painTrace: previousTrace } : context;
+    const preserved = !clearTrace && context.painTrace === undefined && previousTrace ? { ...context, painTrace: previousTrace } : context;
     const snapshot = JSON.stringify(uploadContext(preserved, gate));
     const sync = await tx.getFirstAsync<{ last_context: string | null }>(
       'SELECT last_context FROM intake_sync_state WHERE intake_id = ?', id);
@@ -217,6 +217,18 @@ export class IntakeStore {
       const context = JSON.parse(row.payload) as SavedContext;
       await this.reopen(tx, intakeId);
       await this.writeContext(tx, intakeId, { ...context, painTrace }, version);
+    });
+  }
+
+  /** Remove a previous optional trace if the patient changes the one/multiple-muscle choice. */
+  async clearPainTrace(intakeId: string) {
+    await this.db.withExclusiveTransactionAsync(async (tx) => {
+      const version = await this.checkIntake(tx, intakeId);
+      const row = await tx.getFirstAsync<{ payload: string }>('SELECT payload FROM intake_context WHERE intake_id = ?', intakeId);
+      if (!row) return;
+      const { painTrace: _discarded, ...context } = JSON.parse(row.payload) as SavedContext;
+      await this.reopen(tx, intakeId);
+      await this.writeContext(tx, intakeId, context, version, undefined, true);
     });
   }
 

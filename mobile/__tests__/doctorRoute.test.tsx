@@ -10,6 +10,8 @@ jest.mock('../src/care/ConnectDoctor', () => ({ ConnectDoctor: (p: Record<string
 jest.mock('../src/components/Screen', () => ({ Screen: (p: { children?: unknown }) => p.children }));
 jest.mock('../src/server/roleAccess', () => ({ useRoleApi: () => null }));
 jest.mock('../src/server/serverStop', () => ({ useCurrentServerStop: () => null }));
+// the open assessment that the server confirmed (src/care/useOpenUploadedIntake.ts): here the latest upload
+jest.mock('../src/care/useOpenUploadedIntake', () => ({ useOpenUploadedIntake: () => 'latest-upload' }));
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 

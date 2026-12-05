@@ -22,13 +22,13 @@ from typing import Any
 
 from sqlalchemy import Connection, func, select
 
-from app import case_send, db, phrase_detector, store, threads
+from app import case_send, db, phrase_detector, question_muscles, store, threads
 from app.agent import answer_patient_question, build_agent, run_turn
 from app.chat_questions import normalize_answer, question_for, questions_for
 from app.gate import QUESTIONS, bank_for
 from app.narrowing import narrow
 from app.report import REFERRAL, referral_for, unclear_for  # noqa: F401 - REFERRAL is still read as chat.REFERRAL
-from app.text_filter import fallback_for, safe_patient_text
+from app.text_filter import blocked_reasons, fallback_for, safe_patient_text
 
 MAX_TEXT = phrase_detector.MAX_TEXT
 UNSUPPORTED_REGION = "Guided assessment is not available for this area yet. Please talk to a doctor."
@@ -106,8 +106,11 @@ def _patient_reply(state: dict[str, Any], region: str = "shoulder") -> str:
     return safe_patient_text(text, fallback_for(region))
 
 
-# Warning signs follow NHS shoulder and joint pain guidance; no treatment advice is included.
-WARNING_SIGNS = "See a doctor sooner if you have chest pain, trouble breathing, cannot move your arm, lasting numbness, or a hot swollen joint with a fever."
+# Warning signs follow NHS shoulder and joint pain guidance; no treatment advice is included. Worded without "you have": the
+# patient-text filter reads that as a definite diagnosis and replaced the whole explanation with its fallback sentence.
+WARNING_SIGNS = ("See a doctor sooner if there is chest pain, trouble breathing, the area cannot be moved, lasting numbness, "
+                 "or a hot swollen joint with a fever.")
+QA_INVITE = " You can ask me questions about it, for example what may help at home."
 
 
 def _explanation(state: dict[str, Any], region: str) -> str:
@@ -115,7 +118,7 @@ def _explanation(state: dict[str, Any], region: str) -> str:
     names = ", ".join(m.replace("_", " ") for m in patient["musclesThatMayBeInvolved"])
     muscles = f"Muscles that may be involved: {names}. " if names else "The result did not point to specific muscles. "
     return (muscles + "This is uncertain and is not a diagnosis. " + WARNING_SIGNS +
-            " If it does not improve or gets worse, please see a doctor.")
+            " If it does not improve or gets worse, please see a doctor." + QA_INVITE)
 
 
 def _chat_answers(c: Connection, intake_id: str) -> list[dict[str, Any]]:
@@ -227,12 +230,16 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
             threads.add_message(c, intake_id, "assistant", "escalation", reply, {"gate": qa_gate["verdict"], "next": {"action": "escalate"}})
             return _result(threads.ESCALATED, reply, "escalation", qa_gate, {"action": "escalate"}, written)
         try:
-            _, movements = store.gate_inputs(c, intake_id)
-            muscles = sorted(item["muscleId"] for item in narrow(movements or [], region)["candidates"])
+            saved, movements = store.gate_inputs(c, intake_id)
+            narrowing = (question_muscles.narrow_from_answers(saved, region)
+                         if region in question_muscles.BANKS and not movements else narrow(movements or [], region))
+            muscles = sorted(item["muscleId"] for item in narrowing["candidates"])
             explanation = next(m["text"] for m in threads.messages(c, intake_id)
                                if m["role"] == "assistant" and m["kind"] == "explanation")
-            answer = answer_patient_question(text, region=region, answers=_chat_answers(c, intake_id),
-                                             muscles=muscles, explanation=explanation)
+            ask = {"region": region, "answers": _chat_answers(c, intake_id), "muscles": muscles, "explanation": explanation}
+            answer = answer_patient_question(text, **ask)
+            if blocked_reasons(answer):  # one rewrite with the reasons named; the filter still decides what is shown
+                answer = answer_patient_question(text, **ask, rewrite_because=blocked_reasons(answer))
             filtered = safe_patient_text(answer, fallback_for(region))
             reply = filtered if filtered == answer else QA_FALLBACK
         except Exception:  # noqa: BLE001 - unavailable model, timeout, or malformed context all use the fixed fallback
@@ -334,7 +341,9 @@ def start_chat(c: Connection, intake_id: str, patient_id: str) -> dict[str, Any]
     thread = thread or threads.ensure_thread(c, intake_id, patient_id)
     history = threads.messages(c, intake_id)
     if gate["verdict"] == "SAFE" and history:
-        previous = next((m for m in reversed(history) if m["role"] == "assistant"), None)
+        # the AI chat resumes from its own last reply; the doctor conversation on the same assessment (a sent case) is not its turn
+        previous = next((m for m in reversed(history) if m["role"] == "assistant" and m["meta"].get("to") != "doctor"
+                         and m["kind"] != "notice"), None)
         if previous:
             return _result(thread["status"], previous["text"], previous["kind"], gate,
                            previous["meta"].get("next"), [])
@@ -353,6 +362,19 @@ def start_chat(c: Connection, intake_id: str, patient_id: str) -> dict[str, Any]
     if kind == "explanation": pending = {"action": "qa"}
     threads.add_message(c, intake_id, "assistant", kind, text, {"gate": gate["verdict"], "next": pending})
     return _result(threads.OPEN, text, kind, gate, pending, [])
+
+
+def ai_chat_history(c: Connection, intake_id: str) -> list[dict[str, Any]]:
+    """The patient's AI chat on this assessment, oldest first, for the doctor report: what was asked, answered and said.
+
+    DOCTOR ONLY (the report route checks the role and the case's visibility). The doctor conversation itself (messages "to" the
+    doctor, their notices, and the doctor's own replies) is not repeated here: the doctor reads that in the thread."""
+    out = []
+    for m in threads.messages(c, intake_id):
+        if m["role"] not in ("patient", "assistant") or m["meta"].get("to") == "doctor":
+            continue
+        out.append({"role": m["role"], "kind": m["kind"], "text": m["text"], "at": m["at"]})
+    return out
 
 
 AI_LABEL = "AI-generated, not a diagnosis"  # shown by the phone next to every chat reply
@@ -422,7 +444,8 @@ def _to_doctor(c: Connection, intake_id: str, patient_id: str, text: str, lang: 
     asking = (state.get("pending") or {}).get("action") == "ask_question"
     reply = _patient_reply(state, region) if asking else safe_patient_text(DOCTOR_MESSAGE_NOTICE, fallback_for(region))
     kind = "message" if asking else "notice"
-    threads.add_message(c, intake_id, "assistant", kind, reply, {"gate": gate["verdict"]})
+    # "to": the doctor conversation's own notice, so the AI chat on the same assessment does not resume from it
+    threads.add_message(c, intake_id, "assistant", kind, reply, {"gate": gate["verdict"], **({} if asking else {"to": "doctor"})})
     return _result(threads.OPEN, reply, kind, gate, state.get("pending"), written)
 
 
