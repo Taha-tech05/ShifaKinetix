@@ -28,6 +28,7 @@ import { approvalState, isFixedDraft, recordDraftCheck } from './draftChecks';
 import { threadsApi } from './threadsApi';
 import type { Draft, ThreadDetailData, ThreadStatus } from './threadsApi';
 import type { Level, Verdict } from '../gate/evaluate';
+import type { Annotation } from '../chat/annotation';
 
 const STATUS_LABEL: Record<ThreadStatus, TKey> = { open: 'doctorThreads.statusOpen', escalated: 'doctorThreads.statusEscalated', doctor_replied: 'doctorThreads.statusReplied' };
 const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
@@ -165,6 +166,28 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
     await threadsApi.approve(api, id, draft.version);
     setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
   });
+  /**
+   * "Annotate & Send to Patient" on a thread (Taha's decision, 2026-12-05): the doctor's Send in the annotate bar is the explicit
+   * approval. The note becomes the draft's reply text (a new version; SOAP unchanged), then that version is approved with the pins.
+   * A flagged note (drug, dose, ...) is not approved: the warnings are shown and the bar offers Retry. Failures re-throw so the bar
+   * keeps the pins and note.
+   */
+  const sendAnnotation = async (annotation: Annotation, words: string) => {
+    if (!draft) throw new Error('no draft');
+    setError(''); setNotice('');
+    try {
+      const res = await threadsApi.saveEdit(api, id, { baseVersion: draft.version, replyText: words });
+      recordDraftCheck(id, res.draft.version, res.warnings);
+      if (res.warnings.length > 0) { setWarnings(res.warnings); throw new Error('flagged'); }
+      await threadsApi.approve(api, id, res.draft.version, annotation);
+      setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
+    } catch (e) {
+      if (!(e instanceof Error && e.message === 'flagged')) setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle'));
+      throw e;
+    } finally {
+      await load(false);
+    }
+  };
 
   if (!data) {
     return (
@@ -235,7 +258,12 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
       <HeroCard verdict={verdict} level={level} report={report ?? null} loading={wantCards && !report && !reportError}
         onLoad={() => setWantCards(true)} onOpenReport={open} />
       {reportError ? <RetryBanner message={t('doctorReport.error')} onRetry={retryReport} /> : null}
-      {report ? <AssessmentPanel report={report} expandable height={260} /> : null}
+      {report ? (
+        <AssessmentPanel report={report} expandable height={260}
+          annotate={escalated && draft && !editing ? { onSend: sendAnnotation } : undefined} />
+      ) : null}
+      {report && escalated && draft && !editing
+        ? <AppText variant="secondary" color={colors.muted} testID="annotate-thread-note">{t('uxAnnotate2.threadNote')}</AppText> : null}
       {report ? <FactsCard report={report} api={api} id={id} verdict={verdict} level={level} showRules={false} showAudit={false} /> : null}
       {differential.length ? <DifferentialCard items={differential} evidence={report?.evidence} /> : null}
       <AuditCard api={api} id={id} />

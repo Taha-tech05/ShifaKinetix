@@ -1190,6 +1190,24 @@ export const en = {
     composerOff: 'You can write here once the case and its conversation have loaded and the case has no danger sign.',
     stateFailed: 'The status of this case could not be loaded.',
   },
+  uxAnnotate2: {
+    modeStructure: 'Pin structure',
+    modeSpot: 'Mark spot',
+    hintStructure: 'Tap a muscle or a bone to pin it. Switch Muscle | Bone to reach bones. Tap it again to remove it.',
+    hintSpot: 'Tap anywhere on the body to mark a spot, for a joint, bone or general area. Tap the spot again to remove it.',
+    missed: 'No structure under that tap. Try again, or use Mark spot.',
+    changeTag: '{{tag}}: {{name}}. Tap to change the type.',
+    tagTitle: 'Type of structure',
+    spotFallback: 'Marked spot',
+    tag_muscle: 'Muscle',
+    tag_bone: 'Bone',
+    tag_joint: 'Joint',
+    tag_tendon: 'Tendon',
+    tag_ligament: 'Ligament',
+    tag_nerve: 'Nerve',
+    tag_area: 'Area',
+    threadNote: 'Sending an annotation approves it as your reply to the patient.',
+  },
 };
 
 type DeepString<T> = { [K in keyof T]: T[K] extends string ? string : DeepString<T[K]> };

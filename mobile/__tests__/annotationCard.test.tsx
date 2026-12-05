@@ -16,7 +16,11 @@ const words = (node: unknown): string => {
   return [n.props?.accessibilityLabel ?? '', words(n.children)].join(' ');
 };
 
-const ANNOTATION: Annotation = { structureIds: ['Supraspinatus_muscle_left', 'Deltoid_muscle'], layer: 'muscle' };
+const ANNOTATION: Annotation = { pins: [
+  { kind: 'structure', id: 'Supraspinatus_muscle_left', tag: 'tendon' },
+  { kind: 'structure', id: 'Deltoid_muscle', tag: 'muscle' },
+  { kind: 'spot', point: [0.18, 1.42, 0.02], regionId: 'shoulder_left', tag: 'joint' },
+], layer: 'muscle' };
 const render = async (mine = false) => {
   let tree!: ReactTestRenderer;
   await act(async () => { tree = create(<AnnotationCard annotation={ANNOTATION} note="Keep the arm below shoulder height." mine={mine} />); });
@@ -27,7 +31,10 @@ test('patient card: header, every pinned name and the note', async () => {
   const tree = await render();
   const out = JSON.stringify(tree.toJSON());
   expect(out).toContain('3D annotation from your doctor');
-  for (const id of ANNOTATION.structureIds) expect(out).toContain(annotationName(id));
+  for (const p of ANNOTATION.pins) if (p.kind === 'structure') expect(out).toContain(annotationName(p.id));
+  expect(out).toContain('Tendon');
+  expect(out).toContain('Joint');
+  expect(out).toContain('Left Shoulder');
   expect(out).toContain('Keep the arm below shoulder height.');
   expect(out).toContain('View in 3D');
 });

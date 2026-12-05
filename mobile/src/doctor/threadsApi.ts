@@ -1,4 +1,4 @@
-import { readAnnotation, type Annotation } from '../chat/annotation';
+import { copyAnnotation, readAnnotation, type Annotation } from '../chat/annotation';
 import { ApiError } from '../storage/apiClient';
 import type { ApiClient } from '../storage/apiClient';
 
@@ -137,8 +137,9 @@ export const threadsApi = {
     const o = obj(await api.call('PUT', `/doctor/threads/${enc(id)}/draft`, body));
     return { draft: parseDraft(o.draft), warnings: parseWarnings(o.warnings) };
   }),
-  approve: (api: ApiClient, id: string, version: number): Promise<{ draft: Draft; threadStatus: ThreadStatus }> => run('approve', async () => {
-    const o = obj(await api.call('POST', `/doctor/threads/${enc(id)}/approve`, { version }));
+  /** `annotation` (3D pins, Taha's decision 2026-12-05) is sent only when given; its note is the draft's replyText (at most 280 characters). */
+  approve: (api: ApiClient, id: string, version: number, annotation?: Annotation): Promise<{ draft: Draft; threadStatus: ThreadStatus }> => run('approve', async () => {
+    const o = obj(await api.call('POST', `/doctor/threads/${enc(id)}/approve`, { version, ...(annotation ? { annotation: copyAnnotation(annotation) } : {}) }));
     return { draft: parseDraft(o.draft), threadStatus: status(o.threadStatus) };
   }),
 };

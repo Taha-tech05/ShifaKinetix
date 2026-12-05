@@ -318,8 +318,10 @@ class ReplyBlocked(Exception):
         self.reasons = reasons
 
 
-def approve(c: Connection, intake_id: str, doctor_id: str, version: int) -> dict[str, Any]:
-    """Approve the latest draft version: the approved text becomes a doctor message the patient can read."""
+def approve(c: Connection, intake_id: str, doctor_id: str, version: int,
+            annotation: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Approve the latest draft version: the approved text becomes a doctor message the patient can read.
+    `annotation` (a checked copy, app/annotation.py) is stored with that message when given."""
     latest = latest_draft(c, intake_id)
     if latest is None:
         raise LookupError("no draft")
@@ -331,8 +333,10 @@ def approve(c: Connection, intake_id: str, doctor_id: str, version: int) -> dict
     if reasons:
         raise ReplyBlocked(reasons)
     approved = add_draft(c, intake_id, doctor_id, "approved", latest["soap"], latest["replyText"])
-    add_message(c, intake_id, "doctor", "reply", approved["replyText"],
-                {"draftVersion": approved["version"], "approvedBy": doctor_id})
+    meta: dict[str, Any] = {"draftVersion": approved["version"], "approvedBy": doctor_id}
+    if annotation is not None:
+        meta["annotation"] = annotation
+    add_message(c, intake_id, "doctor", "reply", approved["replyText"], meta)
     c.execute(update(db.threads).where(db.threads.c.intake_id == intake_id).values(status=DOCTOR_REPLIED))
     return approved
 

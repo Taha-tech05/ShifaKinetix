@@ -327,3 +327,44 @@ describe('the doctor detail', () => {
     expect(text()).toContain('This conversation was not found.');
   });
 });
+
+describe('3D annotation on a thread (Taha, 2026-12-05)', () => {
+  beforeEach(() => connect('doctor'));
+  const REPORT = { audience: 'doctor', label: 'draft, awaiting clinician review', intakeId: 'intake-1',
+    facts: [{ label: 'Tapped region', value: 'shoulder_right_front' }], gate: { verdict: 'SAFE', firedRules: [] },
+    differential: [{ condition: 'Subacromial impingement', reason: 'five of five features', source: 'Michener 2009' }] };
+  const PINS = { layer: 'muscle', pins: [{ kind: 'spot', point: [0.18, 1.42, 0.02], regionId: 'shoulder_right', tag: 'joint' }] };
+
+  test('Send saves the note as the reply (a new version), then approves that version with the pins', async () => {
+    serve([detail()], {
+      'GET https://demo.example/auth/me': [{ id: 'demo', role: 'doctor' }],
+      'GET https://demo.example/intakes/intake-1/doctor-report': [REPORT],
+      'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings: [] }],
+      'POST https://demo.example/doctor/threads/intake-1/approve': [{ draft: draft(4, { status: 'approved' }), threadStatus: 'doctor_replied' }],
+    });
+    await render();
+    expect(text()).not.toContain('Sending an annotation approves it');
+    await press('Show the assessment cards');
+    expect(text()).toContain('Sending an annotation approves it as your reply to the patient.');
+    const panel = tree.root.findAll((n) => n.props.annotate && typeof n.props.annotate.onSend === 'function')[0];
+    await act(async () => { await panel.props.annotate.onSend(PINS, 'The joint itself.'); });
+    const sent = calls().filter((c) => c.init.method === 'PUT' || c.init.method === 'POST');
+    expect(sent.map((c) => `${c.init.method} ${c.url}`)).toEqual([
+      'PUT https://demo.example/doctor/threads/intake-1/draft', 'POST https://demo.example/doctor/threads/intake-1/approve']);
+    expect(JSON.parse(String(sent[0].init.body))).toEqual({ baseVersion: 2, replyText: 'The joint itself.' });
+    expect(JSON.parse(String(sent[1].init.body))).toEqual({ version: 3, annotation: PINS });
+  });
+
+  test('a flagged note is not approved', async () => {
+    serve([detail()], {
+      'GET https://demo.example/auth/me': [{ id: 'demo', role: 'doctor' }],
+      'GET https://demo.example/intakes/intake-1/doctor-report': [REPORT],
+      'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings: ['drug'] }],
+    });
+    await render();
+    await press('Show the assessment cards');
+    const panel = tree.root.findAll((n) => n.props.annotate && typeof n.props.annotate.onSend === 'function')[0];
+    await act(async () => { await expect(panel.props.annotate.onSend(PINS, 'Take ibuprofen.')).rejects.toThrow(); });
+    expect(calls().some((c) => c.init.method === 'POST')).toBe(false);
+  });
+});

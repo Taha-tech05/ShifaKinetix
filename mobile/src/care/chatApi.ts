@@ -56,9 +56,12 @@ export function parseChatReply(v: unknown): ChatReply {
   return v as unknown as ChatReply;
 }
 
+/** page > messages > message > meta > annotation > pins > pin > point: a doctor's 3D annotation is 7 levels deep. */
+const CHAT_PAGE_MAX_DEPTH = 8;
+
 /** Strict check of the conversation page. */
 export function parseChatPage(v: unknown): ChatPage {
-  if (!isObj(v) || hasForbiddenField(v) || !onlyKeys(v, ['intakeId', 'status', 'messages', 'lastId', 'moreAvailable', 'doctorReplied', 'lastDoctorMessageId', 'lastDoctorMessageAt'], ['doctorMessaging'])) invalid();
+  if (!isObj(v) || hasForbiddenField(v, 0, [], CHAT_PAGE_MAX_DEPTH) || !onlyKeys(v, ['intakeId', 'status', 'messages', 'lastId', 'moreAvailable', 'doctorReplied', 'lastDoctorMessageId', 'lastDoctorMessageAt'], ['doctorMessaging'])) invalid();
   if (!str(v.intakeId) || !(v.status === null || STATUSES.includes(v.status as string)) || !Array.isArray(v.messages) || !int(v.lastId) || v.lastId < 0
     || typeof v.moreAvailable !== 'boolean' || typeof v.doctorReplied !== 'boolean'
     || !(v.lastDoctorMessageId === null || int(v.lastDoctorMessageId)) || !(v.lastDoctorMessageAt === null || str(v.lastDoctorMessageAt))) invalid();

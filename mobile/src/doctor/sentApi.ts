@@ -1,5 +1,5 @@
 import { parseSendState } from '../care/caseSendApi';
-import type { Annotation } from '../chat/annotation';
+import { copyAnnotation, type Annotation } from '../chat/annotation';
 import type { CaseSendState } from '../care/caseSendApi';
 import type { TKey } from '../i18n';
 import { ApiError } from '../storage/apiClient';
@@ -33,8 +33,8 @@ export async function listSent(api: ApiClient, offset: number): Promise<SentPage
   return parseSentPage(await api.call('GET', `/doctor/sent?limit=${SENT_PAGE}&offset=${offset}`));
 }
 
-const annotated = (annotation?: Annotation) =>
-  (annotation ? { annotation: { structureIds: [...annotation.structureIds], layer: annotation.layer } } : {});
+/** The annotation as a clean v2 copy (exactly `pins` and `layer`), only when given. */
+const annotated = (annotation?: Annotation) => (annotation ? { annotation: copyAnnotation(annotation) } : {});
 
 /** The first reply. `annotation` (3D pins, Taha's decision 2026-12-05) is sent only when given; the note is `replyText` itself. */
 export async function replySent(api: ApiClient, intakeId: string, replyText: string, annotation?: Annotation): Promise<CaseSendState> {

@@ -1,14 +1,20 @@
 # ruff: noqa: F811 - the fixtures are imported from test_api and used as test arguments
-"""A doctor's 3D annotation on a reply to a sent case (Taha's decision, 2026-12-05).
+"""A doctor's 3D annotation on a reply to a sent case or an approved thread reply (Taha's decisions, 2026-12-05).
 
-The note is the reply text, so the reply filter still applies; the pinned structures are stored as `meta.annotation`.
+The note is the reply text, so the reply filter still applies; the pins (structures or spots, each with a tag) are stored as `meta.annotation`.
 The shape checks mirror isValidAnnotation in mobile/src/chat/annotation.ts."""
 
 import pytest
 from test_api import api, doctor, login, patient  # noqa: F401 - fixtures are used by name
+from test_chat import INTAKE, escalated, safe  # noqa: F401 - fixtures are used by name
 from test_doctor_messages import code, doctor_messages, first_reply, sent_case
 
-PINS = {"structureIds": ["Deltoid_L", "Supraspinatus (L)"], "layer": "muscle"}
+PINS = {"pins": [{"kind": "structure", "id": "Deltoid_L", "tag": "muscle"},
+                 {"kind": "structure", "id": "Supraspinatus (L)", "tag": "tendon"},
+                 {"kind": "spot", "point": [0.18, 1.42, 0.02], "regionId": "shoulder_left", "tag": "joint"}],
+        "layer": "muscle"}
+FEMUR = {"pins": [{"kind": "structure", "id": "Femur", "tag": "bone"}], "layer": "bone"}
+TIBIA = {"pins": [{"kind": "structure", "id": "Tibia", "tag": "bone"}], "layer": "bone"}
 NOTE = "These are the muscles we talked about."
 
 
@@ -22,12 +28,24 @@ def follow_up(api, doctor, intake, body, seen=None):
 
 
 BAD = [
-    None, [], "Deltoid_L", {}, {"structureIds": ["a"]}, {"layer": "muscle"},
-    {"structureIds": ["a"], "layer": "skin"}, {"structureIds": [], "layer": "bone"},
-    {"structureIds": [f"m{i}" for i in range(9)], "layer": "bone"}, {"structureIds": ["a", "a"], "layer": "bone"},
-    {"structureIds": ["a/b"], "layer": "bone"}, {"structureIds": ["a\n"], "layer": "bone"}, {"structureIds": [""], "layer": "bone"},
-    {"structureIds": ["a" * 81], "layer": "bone"}, {"structureIds": [3], "layer": "bone"}, {"structureIds": "a", "layer": "bone"},
-    {"structureIds": ["a"], "layer": "bone", "extra": 1},
+    None, [], "Deltoid_L", {}, {"pins": [{"kind": "structure", "id": "a", "tag": "muscle"}]}, {"layer": "muscle"}, {"structureIds": ["a"], "layer": "muscle"},
+    {"pins": [{"kind": "structure", "id": "a", "tag": "muscle"}], "layer": "skin"}, {"pins": [], "layer": "bone"}, {"pins": "a", "layer": "bone"},
+    {"pins": [{"kind": "structure", "id": f"m{i}", "tag": "bone"} for i in range(9)], "layer": "bone"},
+    {"pins": [{"kind": "structure", "id": "a", "tag": "muscle"}, {"kind": "structure", "id": "a", "tag": "muscle"}], "layer": "bone"}, {"pins": [{"kind": "structure", "id": "a", "tag": "muscle"}], "layer": "bone", "extra": 1},
+    {"pins": [{"kind": "structure", "id": "a/b", "tag": "bone"}], "layer": "bone"},
+    {"pins": [{"kind": "structure", "id": "a" * 81, "tag": "bone"}], "layer": "bone"},
+    {"pins": [{"kind": "structure", "id": "", "tag": "bone"}], "layer": "bone"},
+    {"pins": [{"kind": "structure", "id": 3, "tag": "bone"}], "layer": "bone"},
+    {"pins": [{"kind": "structure", "id": "a", "tag": "heart"}], "layer": "bone"},
+    {"pins": [{"kind": "structure", "id": "a"}], "layer": "bone"},
+    {"pins": [{"kind": "structure", "id": "a", "tag": "bone", "x": 1}], "layer": "bone"},
+    {"pins": [{"kind": "mesh", "id": "a", "tag": "bone"}], "layer": "bone"},
+    {"pins": [{"kind": "spot", "point": [0, 1, 0], "tag": "area"}], "layer": "bone"},
+    {"pins": [{"kind": "spot", "point": [0, 1], "regionId": "neck", "tag": "area"}], "layer": "bone"},
+    {"pins": [{"kind": "spot", "point": [0, 3, 0], "regionId": "neck", "tag": "area"}], "layer": "bone"},
+    {"pins": [{"kind": "spot", "point": [2, 1, 0], "regionId": "neck", "tag": "area"}], "layer": "bone"},
+    {"pins": [{"kind": "spot", "point": [True, 1, 0], "regionId": "neck", "tag": "area"}], "layer": "bone"},
+    {"pins": [{"kind": "spot", "point": [0, 1, 0], "regionId": "Neck!", "tag": "area"}], "layer": "bone"},
 ]
 
 
@@ -56,18 +74,18 @@ def test_an_annotated_follow_up_is_stored_once_and_another_annotation_is_a_new_m
     sent_case(api, patient)
     first_reply(api, doctor, "case")
     seen = api.get("/intakes/case/chat", headers=doctor).json()["lastId"]
-    body = {"replyText": NOTE, "annotation": {"structureIds": ["Femur"], "layer": "bone"}}
+    body = {"replyText": NOTE, "annotation": FEMUR}
     assert follow_up(api, doctor, "case", body, seen).status_code == 200
     assert follow_up(api, doctor, "case", body, seen).status_code == 200  # the same request again, as a retry sends it
     messages = doctor_messages(api, patient, "case")
-    assert len(messages) == 2 and messages[-1]["meta"]["annotation"] == {"structureIds": ["Femur"], "layer": "bone"}
+    assert len(messages) == 2 and messages[-1]["meta"]["annotation"] == FEMUR
     assert messages[-1]["meta"]["followUp"] is True
-    other = {"replyText": NOTE, "annotation": {"structureIds": ["Tibia"], "layer": "bone"}}
+    other = {"replyText": NOTE, "annotation": TIBIA}
     assert follow_up(api, doctor, "case", other, seen).status_code == 200  # same words and lastSeen, other pins: new
     assert follow_up(api, doctor, "case", {"replyText": NOTE}, seen).status_code == 200  # no annotation: also new
     messages = doctor_messages(api, patient, "case")
     assert [m["meta"].get("annotation") for m in messages[1:]] == [
-        {"structureIds": ["Femur"], "layer": "bone"}, {"structureIds": ["Tibia"], "layer": "bone"}, None]
+        FEMUR, TIBIA, None]
 
 
 @pytest.mark.parametrize("annotation", BAD)
@@ -125,3 +143,50 @@ def test_role_checks_come_before_the_annotation(api, patient, doctor):
     assert reply(api, patient, "case", body).status_code == 403
     assert api.post("/doctor/sent/case/reply", json=body).status_code == 401
     assert reply(api, doctor, "nothing", body).status_code == 404
+
+
+# --- the thread approve route (escalated or open threads: the doctor approves a draft) ---
+
+
+def approve(api, doctor, body):
+    return api.post(f"/doctor/threads/{INTAKE}/approve", headers=doctor, json=body)
+
+
+def edit(api, doctor, text, base=1):
+    return api.put(f"/doctor/threads/{INTAKE}/draft", headers=doctor, json={"baseVersion": base, "replyText": text})
+
+
+def test_an_annotated_approval_is_stored_and_the_patient_reads_it(api, escalated, safe, doctor):
+    assert edit(api, doctor, NOTE).status_code == 200
+    done = approve(api, doctor, {"version": 2, "annotation": PINS})
+    assert done.status_code == 200, done.text
+    last = api.get(f"/intakes/{INTAKE}/chat", headers=safe).json()["messages"][-1]
+    assert last["role"] == "doctor" and last["text"] == NOTE and last["meta"]["annotation"] == PINS
+    assert last["meta"]["draftVersion"] == 3  # approving stores the approved text as a new version
+
+
+def test_an_approval_without_annotation_is_unchanged(api, escalated, safe, doctor):
+    assert edit(api, doctor, NOTE).status_code == 200
+    assert approve(api, doctor, {"version": 2}).status_code == 200
+    last = api.get(f"/intakes/{INTAKE}/chat", headers=safe).json()["messages"][-1]
+    assert last["role"] == "doctor" and "annotation" not in last["meta"]
+
+
+@pytest.mark.parametrize("bad", BAD)
+def test_a_malformed_annotation_on_approval_is_refused_and_nothing_is_sent(api, escalated, safe, doctor, bad):
+    assert edit(api, doctor, NOTE).status_code == 200
+    refused = approve(api, doctor, {"version": 2, "annotation": bad})
+    assert refused.status_code == 422 and code(refused) == "ANNOTATION_MALFORMED"
+    assert api.get(f"/intakes/{INTAKE}/chat", headers=safe).json()["messages"][-1]["role"] != "doctor"
+
+
+def test_an_annotated_approval_needs_a_short_note(api, escalated, doctor):
+    assert edit(api, doctor, "x" * 281).status_code == 200
+    assert code(approve(api, doctor, {"version": 2, "annotation": PINS})) == "ANNOTATION_MALFORMED"
+    assert approve(api, doctor, {"version": 2}).status_code == 200  # the same long reply without pins is fine
+
+
+def test_the_reply_filter_still_blocks_an_annotated_approval(api, escalated, doctor):
+    assert edit(api, doctor, "Take ibuprofen 400 mg tonight.").status_code == 200
+    blocked = approve(api, doctor, {"version": 2, "annotation": PINS})
+    assert blocked.status_code == 422 and code(blocked) == "REPLY_BLOCKED"

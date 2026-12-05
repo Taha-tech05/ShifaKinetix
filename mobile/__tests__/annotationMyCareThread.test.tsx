@@ -25,7 +25,7 @@ afterEach(() => { jest.useRealTimers(); });
 const PAGE = {
   ...CHAT_PAGE_DOCTOR,
   messages: [...CHAT_PAGE_DOCTOR.messages, { id: 4, role: 'doctor', kind: 'message', text: 'These two muscles are the ones to rest.',
-    meta: { annotation: { structureIds: ['Deltoid_muscle', 'Supraspinatus_muscle_left'], layer: 'muscle' } }, at: '2026-01-01T00:06:00Z' }],
+    meta: { annotation: { pins: [{ kind: 'structure', id: 'Deltoid_muscle', tag: 'muscle' }, { kind: 'structure', id: 'Supraspinatus_muscle_left', tag: 'muscle' }], layer: 'muscle' } }, at: '2026-01-01T00:06:00Z' }],
   lastId: 4, lastDoctorMessageId: 4,
 };
 
@@ -44,7 +44,7 @@ test('an annotated doctor reply is the annotation card with the names and the no
 });
 
 test('a malformed annotation falls back to the plain bubble', async () => {
-  const bad = { ...PAGE, messages: PAGE.messages.map((m) => (m.id === 4 ? { ...m, meta: { annotation: { structureIds: [], layer: 'muscle' } } } : m)) };
+  const bad = { ...PAGE, messages: PAGE.messages.map((m) => (m.id === 4 ? { ...m, meta: { annotation: { pins: [], layer: 'muscle' } } } : m)) };
   const f = jest.fn(async () => json(bad));
   await act(async () => { tree = create(<MyCareThread api={client(f)} intakeId="demo-chat-1" focused pollMs={15000} />); });
   await act(async () => { await jest.advanceTimersByTimeAsync(0); });

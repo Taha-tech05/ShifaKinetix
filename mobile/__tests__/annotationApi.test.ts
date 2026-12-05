@@ -1,7 +1,8 @@
 // The 3D annotation on a doctor's reply, API side (Taha's decision, 2026-12-05): request bodies, error words, and message parsing.
 import { parseChatPage } from '../src/care/chatApi';
 import { followUpSent, replyProblem, replySent } from '../src/doctor/sentApi';
-import { parseDetail } from '../src/doctor/threadsApi';
+import { parseDetail, threadsApi } from '../src/doctor/threadsApi';
+import type { Annotation } from '../src/chat/annotation';
 import { en } from '../src/i18n/en';
 import { AWAITING_NATIVE_REVIEW } from '../src/i18n/nativeReview';
 import { roman } from '../src/i18n/roman';
@@ -12,7 +13,12 @@ import { CHAT_PAGE_DOCTOR } from './fixtures/careExamples';
 import { detail } from './support/doctorThreadsFixtures';
 
 const STATE = { intakeId: 'case 1', state: 'replied', sentAt: '2026-12-05T10:00:00Z', repliedAt: '2026-12-05T10:05:00Z' };
-const PINS = { structureIds: ['Deltoid_L', 'Supraspinatus (L)'], layer: 'muscle' as const };
+const PINS: Annotation = { pins: [
+  { kind: 'structure', id: 'Deltoid_L', tag: 'muscle' },
+  { kind: 'structure', id: 'Supraspinatus (L)', tag: 'tendon' },
+  { kind: 'spot', point: [0.18, 1.42, 0.02], regionId: 'shoulder_left', tag: 'joint' },
+], layer: 'muscle' };
+const FEMUR: Annotation = { pins: [{ kind: 'structure', id: 'Femur', tag: 'bone' }], layer: 'bone' };
 
 function fakeApi() {
   const call = jest.fn(async () => STATE);
@@ -32,14 +38,14 @@ describe('replySent and followUpSent', () => {
     const { api, call } = fakeApi();
     await followUpSent(api, 'case 1', 'One more thing.', 7);
     expect(call).toHaveBeenLastCalledWith('POST', '/doctor/sent/case%201/followups', { replyText: 'One more thing.', lastSeenMessageId: 7 });
-    await followUpSent(api, 'case 1', 'Here.', 7, { structureIds: ['Femur'], layer: 'bone' });
+    await followUpSent(api, 'case 1', 'Here.', 7, FEMUR);
     expect(call).toHaveBeenLastCalledWith('POST', '/doctor/sent/case%201/followups',
-      { replyText: 'Here.', lastSeenMessageId: 7, annotation: { structureIds: ['Femur'], layer: 'bone' } });
+      { replyText: 'Here.', lastSeenMessageId: 7, annotation: FEMUR });
   });
 
-  test('the annotation is sent as a copy with exactly its two keys', async () => {
+  test('the annotation is sent as a copy with exactly its keys, pins included', async () => {
     const { api, call } = fakeApi();
-    const extra = { ...PINS, colour: 'red' } as unknown as typeof PINS;
+    const extra = { ...PINS, colour: 'red', pins: PINS.pins.map((p) => ({ ...p, colour: 'red' })) } as unknown as Annotation;
     await replySent(api, 'case 1', 'x', extra);
     const body = (call.mock.calls[0] as unknown[])[2] as { annotation: object };
     expect(body.annotation).toEqual(PINS);
@@ -49,6 +55,19 @@ describe('replySent and followUpSent', () => {
   test('a malformed server answer is rejected', async () => {
     const call = jest.fn(async () => ({ ...STATE, intakeId: 'other' }));
     await expect(followUpSent({ call } as unknown as ApiClient, 'case 1', 'x', 1)).rejects.toThrow();
+  });
+});
+
+describe('threadsApi.approve', () => {
+  test('sends the annotation only when given, as a clean copy', async () => {
+    const draft = { id: 1, version: 3, author: 'doctor-1', status: 'approved', replyText: 'x', at: 'a',
+      soap: { label: 'l', objective: [], assessment: {}, plan: [] } };
+    const call = jest.fn(async () => ({ draft, threadStatus: 'doctor_replied' }));
+    const api = { call } as unknown as ApiClient;
+    await threadsApi.approve(api, 'i 1', 2);
+    expect(call).toHaveBeenLastCalledWith('POST', '/doctor/threads/i%201/approve', { version: 2 });
+    await threadsApi.approve(api, 'i 1', 2, PINS);
+    expect(call).toHaveBeenLastCalledWith('POST', '/doctor/threads/i%201/approve', { version: 2, annotation: PINS });
   });
 });
 
@@ -78,7 +97,7 @@ describe('message parsing keeps meta.annotation', () => {
   });
 
   test('patient chat page: a malformed or missing annotation is null and the page still shows', () => {
-    expect(parseChatPage(withDoctorMeta({ annotation: { structureIds: [], layer: 'muscle' } })).messages[2].annotation).toBeNull();
+    expect(parseChatPage(withDoctorMeta({ annotation: { pins: [], layer: 'muscle' } })).messages[2].annotation).toBeNull();
     expect(parseChatPage(withDoctorMeta({ annotation: { ...PINS, layer: 'skin' } })).messages[2].annotation).toBeNull();
     expect(parseChatPage(CHAT_PAGE_DOCTOR).messages[2].annotation).toBeNull();
   });

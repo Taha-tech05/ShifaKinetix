@@ -14,6 +14,7 @@ import { usePack } from '../components/body3d/usePack';
 import { useT } from '../store/settings';
 import { MIN_TOUCH } from '../ui/theme';
 import { useTheme } from '../ui/ThemeProvider';
+import { spotPointsOf, structureIdsOf } from './annotation';
 import type { Annotation } from './annotation';
 
 /** A stable whole-body focus; with focusTint the camera frames the pinned structures inside it. */
@@ -60,8 +61,9 @@ export function Annotation3DModal({ annotation, names, onClose }: { annotation: 
         ) : (
           <>
             {state.pack ? (
-              <Body3D pack={state.pack} layer={annotation.layer} highlightNames={annotation.structureIds}
-                tintNames={annotation.structureIds} tintColor={colors.involved} focusTint
+              <Body3D pack={state.pack} layer={annotation.layer} highlightNames={structureIdsOf(annotation)}
+                tintNames={structureIdsOf(annotation)} tintColor={colors.involved} focusTint
+                markers={spotPointsOf(annotation)} markerColor={colors.pin}
                 focus={FOCUS} onFirstFrame={() => setFirst(true)}
                 accessibilityLabel={t('uxAnnotate.viewerLabel')} />
             ) : null}

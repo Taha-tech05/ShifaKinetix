@@ -947,26 +947,32 @@ help now, do not wait: see a doctor or call Rescue 1122." The existing notice on
 **Not built:** images and voice; notifications; read receipts; queuing a message while offline; a limit for messages on an
 escalated or replied thread (none, so an urgent message is never refused); deleting messages (SA-10).
 
-#### A 3D annotation on a reply to a sent case (Taha's decision, 2026-12-05)
+#### A 3D annotation on a doctor reply (Taha's decisions, 2026-12-05)
 
-Both sent-case reply routes take an optional `annotation`: the structures a doctor pinned on the 3D body. The doctor's note is the
-reply text itself, so the patient-text filter still decides whether it can be sent. Not a clinical decision; no clinician review is claimed.
+The sent-case reply routes and the thread approve route take an optional `annotation`: what a doctor pinned or marked on the 3D body.
+The doctor's note is the reply text itself, so the patient-text filter still decides whether it can be sent. Not a clinical decision;
+no clinician review is claimed. Checks: `server/app/annotation.py`, the same as `isValidAnnotation` in `mobile/src/chat/annotation.ts`.
 
 | Route | Body |
 |---|---|
 | `POST /doctor/sent/{id}/reply` | `{replyText}` or `{replyText, annotation}` |
 | `POST /doctor/sent/{id}/followups` | `{replyText, lastSeenMessageId}` or `{replyText, lastSeenMessageId, annotation}`; any other key is still `422 FOLLOWUP_MALFORMED` |
+| `POST /doctor/threads/{id}/approve` | `{version}` or `{version, annotation}`; the note is the latest draft's `replyText` |
 
-- `annotation` is exactly `{structureIds, layer}`: `layer` is `muscle` or `bone`; `structureIds` holds 1 to 8 different 3D mesh names,
-  each matching `^[A-Za-z0-9_. ()-]{1,80}$`, in the order they were pinned. An annotated reply is at most 280 characters (a plain one stays
-  at 2000). Anything else, including `annotation: null`, is `422 ANNOTATION_MALFORMED` and nothing is stored. The checks are the same as
-  `isValidAnnotation` in `mobile/src/chat/annotation.ts`.
-- Everything else is unchanged: who may open the case is checked first, then the body; the gate runs, a red flag escalates
-  (`409 CASE_ESCALATED`), the filter refuses (`422 REPLY_BLOCKED`), the audit records the same doctor action. A follow-up retry counts as
-  the same request only when its words, `lastSeenMessageId` and annotation are all the same.
-- The annotation is stored as `meta.annotation` (a normalized copy) on the doctor message, next to `sentCase`, `followUp` and `lastSeen`.
-  `GET /intakes/{id}/chat` (patient and doctor) and `GET /doctor/threads/{id}` already return each message's `meta`, so both sides read it
-  there. Structure names are shown as names only: never ranked, scored or called a diagnosis.
+- `annotation` is exactly `{pins, layer}`. `layer` (`muscle` or `bone`) is the layer on screen when it was sent. `pins` holds 1 to 8 pins,
+  in the order they were placed, each exactly one of:
+  - `{kind: "structure", id, tag}`: a 3D mesh name the doctor tapped, matching `^[A-Za-z0-9_. ()-]{1,80}$`. No two structure pins share an id.
+  - `{kind: "spot", point: [x, y, z], regionId, tag}`: a marked spot for a joint, bone or general zone that is not one mesh. `point` is
+    model space in metres (|x| <= 1, 0 <= y <= 2, |z| <= 1); `regionId` is the side-level region (`^[a-z][a-z_]{1,39}$`, e.g. `shoulder_left`).
+  - `tag` is one of `muscle`, `bone`, `joint`, `tendon`, `ligament`, `nerve`, `area`, so the doctor is never forced to say "muscle" when the
+    impression is a joint or a nerve. Tags are plain anatomy words: never ranked, scored or a diagnosis.
+- An annotated reply is at most 280 characters (a plain one stays at 2000). Anything else, including `annotation: null`, is
+  `422 ANNOTATION_MALFORMED` and nothing is stored.
+- Everything else is unchanged: who may open the case is checked first; the gate runs and a red flag escalates (`409 CASE_ESCALATED`);
+  the filter refuses (`422 REPLY_BLOCKED`); stale and already-approved drafts are refused as before; the audit records the same doctor
+  action. A follow-up retry counts as the same request only when its words, `lastSeenMessageId` and annotation are all the same.
+- The annotation is stored as `meta.annotation` (a normalized copy) on the doctor message. `GET /intakes/{id}/chat` (patient and doctor)
+  and `GET /doctor/threads/{id}` return each message's `meta`, so both sides read it there.
 
 ### An AI-written suggestion for the doctor's draft (SD-10)
 
