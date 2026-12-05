@@ -26,13 +26,17 @@ export const CARE_ICON: Record<CareKey, keyof typeof Ionicons.glyphMap> = {
   CLARIFY: 'help-circle-outline', NONE: 'remove-circle-outline',
 };
 
-/** Colours come from the theme only. Red is Emergency alone; Urgent and Soon use the warning colour (Urgent solid, Soon tinted). */
+/**
+ * Colours come from the theme only. Red (danger) is for urgency: Emergency solid, Urgent tinted (Taha's decision, 2026-12-05).
+ * Soon uses the warning colour; Routine the safe colour. Errors are never red.
+ */
 export function careColors(key: CareKey, c: Palette): { bg: string; fg: string; border: string } {
   switch (key) {
-    case 'EMERGENCY': return { bg: c.dangerTint, fg: c.dangerDark, border: c.danger };
-    case 'URGENT': return { bg: c.cautionBase, fg: c.onAccent, border: c.cautionBase };
-    case 'SOON': return { bg: c.cautionTint, fg: c.caution, border: c.cautionBase };
-    case 'ROUTINE': return { bg: c.accentTint, fg: c.accentText, border: c.accentFill };
+    case 'EMERGENCY': return { bg: c.danger, fg: c.onAccent, border: c.danger };
+    case 'URGENT': return { bg: c.dangerTint, fg: c.dangerDark, border: c.dangerBorder };
+    case 'SOON': return { bg: c.cautionTint, fg: c.caution, border: c.cautionBorder };
+    case 'ROUTINE': return { bg: c.safeTint, fg: c.safe, border: c.safeBorder };
+    case 'CLARIFY': return { bg: c.cautionTint, fg: c.caution, border: c.cautionBase };
     default: return { bg: c.surface, fg: c.muted, border: c.lineStrong };
   }
 }
