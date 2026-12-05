@@ -15,7 +15,12 @@ import pytest
 from test_api import api, doctor, patient  # noqa: F401 - fixtures are used by name
 from test_region_sync import cases, post
 
-from app.chat_questions import FOLLOWUP_BANKS, REGIONS, followup_questions, questions_for
+from app.chat_questions import (
+    FOLLOWUP_BANKS,
+    REGIONS,
+    followup_questions,
+    questions_for,
+)
 from app.gate import BANKS, SHARED_DIR
 
 PREFIX = {"JOINT_CAPSULE": "JOINT", "BONE": "BONE", "NERVE_NECK": "NERVE"}
