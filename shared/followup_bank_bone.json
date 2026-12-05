@@ -1,0 +1,47 @@
+{
+  "label": "draft, awaiting clinician review",
+  "note": "Bone follow-up questions. Taken from the existing structure banks; same status as the joint file: the source is \"software policy, doctor to confirm\", not a credible clinical source yet. Q_ST_NIGHT also moves muscle and joint categories, so it is here as a shared question. Urdu and Roman Urdu are machine-written and need a native speaker's review.",
+  "questions": [
+    {
+      "questionId": "Q_ST_BONE_POINT",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Is there one small spot on the lower edge of your ribs that is very sore when you press it?",
+        "ur": "کیا پسلیوں کے نچلے کنارے پر کوئی ایک چھوٹی جگہ ہے جو دبانے پر بہت دکھتی ہے؟",
+        "roman": "Kya pasliyon ke nichle kinare par koi aik chhoti jagah hai jo dabane par bohat dukhti hai?"
+      },
+      "yes": {
+        "BONE": 1.5,
+        "MUSCLE_TENDON": -0.25
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.5,
+        "JOINT_CAPSULE": 0.25,
+        "BONE": -0.5
+      },
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "sourceRegion": "abdomen",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_NIGHT",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Does the pain wake you at night?",
+        "ur": "کیا درد آپ کو رات کو جگا دیتا ہے؟",
+        "roman": "Kya dard aapko raat ko jaga deta hai?"
+      },
+      "yes": {
+        "JOINT_CAPSULE": 0.5,
+        "MUSCLE_TENDON": 0.5,
+        "BONE": 0.25
+      },
+      "no": {},
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "sourceRegion": "abdomen",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}

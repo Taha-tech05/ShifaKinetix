@@ -1,0 +1,67 @@
+{
+  "label": "draft, awaiting clinician review",
+  "note": "Nerve or neck follow-up questions. Taken from the existing structure banks; same status: the source is \"software policy, doctor to confirm\" (or PLACEHOLDER for Q_ST_NECK), not a credible clinical source yet. Urdu and Roman Urdu are machine-written and need a native speaker's review.",
+  "questions": [
+    {
+      "questionId": "Q_ST_TINGLE",
+      "order": 1,
+      "type": "yesno",
+      "text": {
+        "en": "Do you feel tingling in your leg or foot?",
+        "ur": "کیا آپ کو ٹانگ یا پاؤں میں جھنجھناہٹ محسوس ہوتی ہے؟",
+        "roman": "Kya aapko taang ya paon mein jhunjhunahat mehsoos hoti hai?"
+      },
+      "yes": {
+        "NERVE_NECK": 1.0
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.25,
+        "NERVE_NECK": -0.5
+      },
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "sourceRegion": "ankle",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_NUMB",
+      "order": 2,
+      "type": "yesno",
+      "text": {
+        "en": "Does any part of your leg or foot feel numb?",
+        "ur": "کیا آپ کو محسوس ہوتا ہے کہ ٹانگ یا پاؤں کا کوئی حصہ سن ہے؟",
+        "roman": "Kya aap ko mehsoos hota hai ke taang ya paaon ka koi hissa sunn hai?"
+      },
+      "yes": {
+        "NERVE_NECK": 1.0
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.25,
+        "NERVE_NECK": -0.5
+      },
+      "source": "software policy, doctor to confirm (weights copied from the shoulder table, which is itself a placeholder)",
+      "sourceRegion": "ankle",
+      "label": "draft, awaiting clinician review"
+    },
+    {
+      "questionId": "Q_ST_NECK",
+      "order": 3,
+      "type": "yesno",
+      "text": {
+        "en": "Does moving your neck bring on your shoulder pain?",
+        "ur": "کیا گردن ہلانے سے کندھے کا درد شروع ہوتا ہے؟",
+        "roman": "Kya gardan hilane se kandhe ka dard shuru hota hai?"
+      },
+      "yes": {
+        "NERVE_NECK": 1.0,
+        "MUSCLE_TENDON": -0.25
+      },
+      "no": {
+        "MUSCLE_TENDON": 0.25,
+        "NERVE_NECK": -0.5
+      },
+      "source": "PLACEHOLDER, Person C replaces",
+      "sourceRegion": "shoulder",
+      "label": "draft, awaiting clinician review"
+    }
+  ]
+}
