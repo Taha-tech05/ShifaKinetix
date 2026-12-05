@@ -94,10 +94,20 @@ export function parseWarnings(v: unknown): string[] {
   return arr(v).map((w) => (typeof w === 'string' ? w : str(obj(w).message)));
 }
 
+/**
+ * The case exists but has no conversation yet: the server keeps a thread only once the patient has used the chat (or the case was
+ * escalated), and answers 404 for the thread of any other case. Not an error: the screen shows an empty state.
+ */
+export class NoConversationError extends Error {
+  constructor() { super('This case has no conversation yet.'); this.name = 'NoConversationError'; }
+}
+
 type Action = 'list' | 'detail' | 'draft' | 'edit' | 'approve';
 /** Plain-words errors. 401 and 403 come from the shared client already worded; the rest depend on the status. */
 export function threadError(e: unknown, action: Action): Error {
   if (e instanceof ApiError) {
+    // reading a case's thread: 404 means no conversation exists for it yet (SentCaseDetail reads it the same way)
+    if (e.status === 404 && action === 'detail') return new NoConversationError();
     if (e.status === 404) return new Error('This conversation was not found.');
     if (e.status === 409) {
       if (action === 'edit' || action === 'approve') return new Error('Someone else changed this draft; reload');
