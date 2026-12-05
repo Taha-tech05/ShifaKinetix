@@ -28,7 +28,8 @@ async function type(value: string) {
 }
 const textOf = (n: ReactTestInstance): string => n.children.map((c) => (typeof c === 'string' ? c : textOf(c))).join('');
 const press = async (label: string) => {
-  const b = tree.root.findAll((n) => typeof n.props.onPress === 'function' && textOf(n).includes(label))[0];
+  // a pill by its words, or the icon Send button (no words, only its accessibility label)
+  const b = tree.root.findAll((n) => typeof n.props.onPress === 'function' && (textOf(n).includes(label) || n.props.accessibilityLabel === label))[0];
   await act(async () => { b.props.onPress(); });
   await flush();
 };
