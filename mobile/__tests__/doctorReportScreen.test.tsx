@@ -93,6 +93,31 @@ describe('DoctorReportScreen', () => {
     }
     expect(s.indexOf('Subacromial impingement')).toBeLessThan(s.indexOf('Rotator cuff related shoulder pain'));
   });
+  test('write-up: a code-built note becomes one card per candidate; evidence pills are words, in the server order', async () => {
+    const note = 'The fixed muscle questions could not settle on one muscle: if adductor_longus: confidence 1.0, From the fixed muscle questions; '
+      + 'no movements were done. These cannot be separated by the answers. matched: Q_HP_GROIN; unmatched: none; unknown: Q_HP_INNER.; '
+      + 'if pectineus: confidence 1.0, From the fixed muscle questions; no movements were done. These cannot be separated by the answers. '
+      + 'matched: Q_HP_GROIN; unmatched: none; unknown: none.';
+    const HIP = { ...SHOULDER, intakeId: 'hip-1', region: 'hip', muscleNote: note,
+      narrowing: { candidates: [{ muscleId: 'adductor_longus', confidence: 1, reason: 'r' }, { muscleId: 'pectineus', confidence: 1, reason: 'r' }], cluster: true },
+      differential: [item({ condition: 'TEST ONLY groin strain', conditionId: 'groin', rank: 1, flagged: false,
+        matchedFacts: ['region_front=true'], contradictedFacts: ['region_inner=false'], unknownFacts: ['seated_knee_lift'] })], evidence: null };
+    expect(validDoctorReport(HIP)).toBe(true);
+    await show(HIP);
+    await press('Write-up. Expand');
+    const s = out();
+    for (const w of ['Adductor longus', 'Pectineus', 'Tied candidate', 'Is the pain mostly in the groin or at the front of the hip?',
+      'AI-generated, not a diagnosis', 'Pain in the front area', 'No pain in the inner area', 'Lift your knee, seated']) expect(s).toContain(w);
+    for (const w of ['if adductor_longus', 'Q_HP_GROIN', 'region_front=true', 'region_inner=false', 'seated_knee_lift']) expect(s).not.toContain(w);
+    expect(s.indexOf('Adductor longus')).toBeLessThan(s.indexOf('Pectineus'));
+    // against is the amber warning look, labelled in words (never colour alone)
+    expect(tree.root.findAll((n) => n.props.accessibilityLabel === 'Contradicted: No pain in the inner area').length).toBeGreaterThan(0);
+  });
+  test('write-up: text that is not in the code-built form is shown as it is', async () => {
+    await show(SHOULDER);
+    await press('Write-up. Expand');
+    expect(out()).toContain('Demo note: the movement results are listed above.');
+  });
   test('an unsure fact is shown as Not sure, never as No', async () => {
     await show({ ...SHOULDER, facts: [{ label: 'Fever', value: 'unknown' }] });
     await press('All answers. Expand');

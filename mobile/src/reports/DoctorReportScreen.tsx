@@ -12,7 +12,8 @@ import { DoctorOnlyBadge } from '../ui/feedback';
 import { CARD_STAGGER_MS, enterDown } from '../ui/motion';
 import { answerChanges, verdictChanges } from '../doctor/auditModel';
 import { useT } from '../store/settings';
-import { Chip } from '../ui/Chip';
+import { factChips } from './factLabels';
+import { FactPills, pillsOf, WriteUpNote } from './ReportParts';
 import { GlassCard } from '../ui/GlassCard';
 import { useTheme } from '../ui/ThemeProvider';
 import type { Palette } from '../ui/theme';
@@ -213,11 +214,7 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
             {item.flagged ? <Ionicons name="pin" size={18} color={colors.danger} accessibilityLabel={t('doctorReport.danger')} /> : null}
           </View>
           <AppText>{item.reason}</AppText>
-          <View style={styles.chips}>
-            {(item.matchedFacts ?? []).map((f) => <Chip key={`m${f}`} tone="involved" label={f} icon="checkmark" accessibilityLabel={`${t('doctorUi.matched')}: ${f}`} />)}
-            {(item.contradictedFacts ?? []).map((f) => <Chip key={`c${f}`} tone="warn" label={f} icon="close" accessibilityLabel={`${t('doctorUi.contradicted')}: ${f}`} />)}
-            {(item.unknownFacts ?? []).map((f) => <Chip key={`u${f}`} label={f} icon="help" accessibilityLabel={`${t('doctorUi.unknownFact')}: ${f}`} />)}
-          </View>
+          <FactPills chips={pillsOf(factChips(item, t, report.region))} />
           {details ? <>
             <AppText variant="secondary" color={colors.muted}>{t('doctorReport.source', { source: item.source })}</AppText>
             <AppText variant="secondary" color={colors.muted}>{item.label ?? t('doctorReport.draft')}</AppText>
@@ -227,9 +224,12 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
       </Section>
 
       <Section title={t('doctorReport.writeUpTitle')} open={false}>
-        <AppText variant="secondary" color={colors.ai}>{t('doctorReport.aiLabel')}</AppText>
-        <AppText variant="secondary" color={colors.muted}>{t('doctorReport.writeUpAid')}</AppText>
-        {report.muscleNote ? <AppText>{report.muscleNote}</AppText> : null}
+        {/* one compact caption for the disclaimer, then one card per candidate (or the original text when it cannot be read) */}
+        <AppText variant="secondary" color={colors.muted}>
+          <AppText variant="secondary" color={colors.ai} style={styles.bold}>{t('doctorReport.aiLabel')}</AppText>
+          {` · ${t('doctorReport.writeUpAid')}`}
+        </AppText>
+        {report.muscleNote ? <WriteUpNote note={report.muscleNote} region={report.region} /> : null}
       </Section>
 
       {details && report.evidence && report.evidence.items.length > 0 ? (
@@ -272,7 +272,6 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   line: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   rank: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   bold: { fontWeight: '800' },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   danger: { borderStartWidth: 4, borderStartColor: colors.danger, paddingHorizontal: 10, borderRadius: 12 },
   actions: { gap: 10 },
 });
