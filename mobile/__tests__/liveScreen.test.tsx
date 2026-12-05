@@ -360,7 +360,7 @@ describe('result screen = the last live state', () => {
     submitMovement(buildMovementResult('forward_raise', { kind: 'skip' }), 'skip');
   };
 
-  it('shows exactly the candidates and why of the last live state, by name, with no band and no body label, without computing again', () => {
+  it('shows exactly the candidates and why of the last live state, by name, with only the qualitative level word, without computing again', () => {
     run();
     const live = useSession.getState().liveState!;
     expect(live.candidates.length).toBeGreaterThan(0);
@@ -370,7 +370,8 @@ describe('result screen = the last live state', () => {
     const all = textOf(tree.root);
     const names = (id: string) => (jest.requireActual('../src/regions/regionMap') as typeof import('../src/regions/regionMap')).REGION_MAP.structures[id].name;
     for (const c of live.candidates) expect(all).toContain(names(c.muscleId));
-    expect(all).not.toMatch(/Low|Moderate|Higher/);
+    // Taha's decision, 2026-12-05: each structure card shows only the qualitative level word (High / Medium / Low), never the band name or a number
+    expect(all).not.toMatch(/Moderate|Higher/);
     // listed by name, whatever the order of the match was
     const list = all.slice(all.indexOf('Structures that may be involved'));
     const alphabetical = live.candidates.map((c) => names(c.muscleId)).sort((a, b) => a.localeCompare(b));
@@ -380,7 +381,7 @@ describe('result screen = the last live state', () => {
     // the result tells the shared full-screen body (report/_layout) what to show
     const stage = useScene.getState().stage as unknown as { highlightIds: string[]; labelIds?: string[]; levels?: unknown; paused: boolean };
     expect(stage.highlightIds).toEqual(live.candidates.map((c) => c.muscleId));
-    // Taha's decision, 2026-12-05: the body names each possible muscle with its level (the list in the chat stays by name, no level)
+    // Taha's decision, 2026-12-05: the body names each possible muscle with its level
     expect(stage.labelIds).toEqual(live.candidates.map((c) => c.muscleId));
     expect(stage.levels).toEqual(Object.fromEntries(live.candidates.map((c) => [c.muscleId, c.band])));
     expect(stage.paused).toBe(true);

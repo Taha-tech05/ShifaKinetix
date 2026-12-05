@@ -9,10 +9,10 @@ import { Card } from '../components/Card';
 import { Chip } from '../components/Chip';
 import { t } from '../i18n';
 import type { TKey } from '../i18n';
-import { Problem } from '../server/ServerScreen';
 import type { ApiClient } from '../storage/apiClient';
 import { spacing } from '../theme';
 import { CARD_STAGGER_MS, enterDown, SkeletonLines } from '../ui/motion';
+import { RetryBanner } from '../ui/feedback';
 import { useTheme } from '../ui/ThemeProvider';
 import { UrgencyEdge } from './urgencyAccent';
 import { PAGE_SIZE, THREAD_STATUSES, threadsApi } from './threadsApi';
@@ -83,7 +83,7 @@ export function ThreadList({ api }: { api: ApiClient }) {
         {THREAD_STATUSES.map((s) => <Chip key={s} label={t(FILTER_LABEL[s])} selected={filter === s} onPress={() => choose(s)} />)}
       </View>
       <Button variant="outline" icon="refresh-outline" label={t('doctorThreads.refresh')} disabled={busy} onPress={() => void load(filter, 0)} />
-      {error ? <><Problem text={`${t('doctorThreads.errorTitle')}. ${error}`} /><Button variant="outline" label={t('doctorThreads.retry')} onPress={() => void load(filter, 0)} /></> : null}
+      {error ? <RetryBanner message={`${t('doctorThreads.errorTitle')}. ${error}`} busy={busy} onRetry={() => void load(filter, 0)} /> : null}
       {busy && items.length === 0 && !error ? <View style={styles.col}><SkeletonLines /><AppText accessibilityRole="alert" color={colors.muted}>{t('doctorThreads.loading')}</AppText></View> : null}
       {!busy && !error && items.length === 0 ? <AppText color={colors.muted}>{t('doctorThreads.empty')}</AppText> : null}
       {items.map((it, i) => (

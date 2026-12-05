@@ -4,12 +4,18 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { AppText } from '../components/AppText';
+import { AnnotationCard } from '../chat/AnnotationCard';
+import type { Annotation } from '../chat/annotation';
 import { useT } from '../store/settings';
 import { MIN_TAP } from '../theme';
 import { useTheme } from '../ui/ThemeProvider';
 import { clock, dayKey } from './time';
 
-export interface ChatItem { id: string; side: 'doctor' | 'other'; author: string; text: string; at: string; note?: string }
+export interface ChatItem {
+  id: string; side: 'doctor' | 'other'; author: string; text: string; at: string; note?: string;
+  /** A doctor's 3D annotation sent with this message: drawn as an annotation card whose note is the message text. */
+  annotation?: Annotation | null;
+}
 
 /** Items with a day separator before the first message of each day. Order is the server's; nothing is added, dropped or reordered. */
 export function withDays(items: ChatItem[]): ({ kind: 'day'; key: string; at: string } | { kind: 'msg'; item: ChatItem })[] {
@@ -49,14 +55,19 @@ export function MessageList({ items, header, footer }: { items: ChatItem[]; head
         </View>
       ) : (
         <View key={r.item.id} style={[styles.row, r.item.side === 'doctor' && styles.rowMine]}>
-          <View accessible accessibilityLabel={[`${r.item.author}: ${r.item.text}`, r.item.note].filter(Boolean).join('. ')}
+          {r.item.annotation ? (
+            <View style={styles.annotated}>
+              <AppText variant="secondary" color={colors.muted} style={styles.author}>{r.item.author}</AppText>
+              <AnnotationCard annotation={r.item.annotation} note={r.item.text} mine={r.item.side === 'doctor'} testID={`annotation-${r.item.id}`} />
+            </View>
+          ) : <View accessible accessibilityLabel={[`${r.item.author}: ${r.item.text}`, r.item.note].filter(Boolean).join('. ')}
             style={[styles.bubble, r.item.side === 'doctor'
               ? [styles.mine, { backgroundColor: colors.userBubble, borderColor: colors.userBubble }]
               : [styles.theirs, { backgroundColor: colors.botBubble, borderColor: colors.botBubbleBorder }]]}>
             <AppText variant="secondary" color={r.item.side === 'doctor' ? colors.onUserBubble : colors.muted} style={styles.author}>{r.item.author}</AppText>
             <AppText color={r.item.side === 'doctor' ? colors.onUserBubble : colors.text}>{r.item.text}</AppText>
             {r.item.note ? <AppText variant="secondary" color={r.item.side === 'doctor' ? colors.onUserBubble : colors.muted}>{r.item.note}</AppText> : null}
-          </View>
+          </View>}
           <AppText variant="secondary" color={colors.muted} style={styles.time}>{clock(r.item.at)}</AppText>
         </View>
       ))}
@@ -129,6 +140,7 @@ const styles = StyleSheet.create({
   rowMine: { alignItems: 'flex-end' },
   bubble: { maxWidth: '86%', borderRadius: 20, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 10, gap: 2 },
   mine: { borderBottomEndRadius: 6 },
+  annotated: { maxWidth: '86%', gap: 4 },
   theirs: { borderBottomStartRadius: 6 },
   status: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   pressed: { transform: [{ scale: 0.97 }] },

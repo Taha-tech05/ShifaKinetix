@@ -8,6 +8,7 @@ import type { Cases } from '../server/cases';
 import { DoctorRequired, useDoctorApi } from '../server/doctorAccess';
 import { Problem } from '../server/ServerScreen';
 import { useT } from '../store/settings';
+import { RetryBanner } from '../ui/feedback';
 import { GlassCard } from '../ui/GlassCard';
 import { useTheme } from '../ui/ThemeProvider';
 import { CaseCard } from './CaseCard';
@@ -47,7 +48,8 @@ export function CasesView() {
       {loading && !rows && !error ? (
         <GlassCard><SkeletonLines /><AppText accessibilityRole="alert" color={colors.muted}>{t('serverUi.casesLoading')}</AppText></GlassCard>
       ) : null}
-      <Problem text={error !== undefined ? t('serverUi.casesUnavailable', { error }) : ''} />
+      {/* a failed load is amber with a Retry that runs the same explicit reload (never an automatic one) */}
+      {error !== undefined ? <RetryBanner message={t('serverUi.casesUnavailable', { error })} busy={loading} onRetry={() => void reload()} /> : null}
       {rows && rows.length > 0 && rows.every((r) => r.verdict === null) ? <Problem text={t('serverUi.casesAllFailed')} /> : null}
       {cases && cases.total > cases.rows.length ? <Problem text={t('serverUi.casesIncomplete', { shown: cases.rows.length, total: cases.total })} /> : null}
       {rows && rows.length === 0 ? (

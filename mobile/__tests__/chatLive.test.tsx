@@ -53,15 +53,16 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-describe('QuestionBlock: one horizontal row of chips under the assistant message', () => {
+describe('QuestionBlock: one wrapping row of answer pills under the assistant message', () => {
   const q = discriminatorQuestions('en')[0];
 
-  it('the options, Not sure and Skip are one horizontally scrolling row, no attach, the question text is shown', () => {
+  it('the options, Not sure and Skip are one wrapping row of pills (Not sure never scrolled out of view), no attach, the question text is shown', () => {
     const tree = render(<QuestionBlock lq={narrowingLive(q, YN)} onChoose={() => undefined} reduceMotion />);
-    const row = tree.root.findAll((n) => (n.type as unknown) === 'ScrollView' && n.props.horizontal === true);
+    const row = tree.root.findAll((n) => (n.type as unknown) === 'View' && n.props.testID === 'answer-chips');
     expect(row).toHaveLength(1);
     expect(labels(row[0])).toEqual(['Yes', 'No', 'Not sure', 'Skip']);
-    expect(row[0].props.showsHorizontalScrollIndicator).toBe(false);
+    expect(row[0].props.style).toMatchObject({ flexDirection: 'row', flexWrap: 'wrap', gap: 8 });
+    expect(tree.root.findAll((n) => (n.type as unknown) === 'ScrollView')).toHaveLength(0);
     expect(json(tree)).toContain(q.text);
   });
 
@@ -195,7 +196,7 @@ describe('a new question: dots first, then it streams in the same bubble, then t
     return box.flatMap((b) => b.findAll((n) => (n.type as unknown) === 'Animated.View' && n.props.style?.opacity !== undefined));
   };
   const dots = (tree: Tree) => tree.root.findAll((n) => n.props?.accessibilityLabel === t('chat.typing') && n.props.accessibilityLiveRegion === 'polite');
-  const chipsBox = (tree: Tree) => tree.root.findAll((n) => (n.type as unknown) === 'View' && n.props.pointerEvents !== undefined && n.findAllByType('ScrollView' as never).length > 0).slice(-1)[0];
+  const chipsBox = (tree: Tree) => tree.root.findAll((n) => (n.type as unknown) === 'View' && n.props.pointerEvents !== undefined && n.findAll((c) => c.props.testID === 'answer-chips').length > 0).slice(-1)[0];
   const wait = (ms: number) => act(() => void jest.advanceTimersByTime(ms));
 
   it('first three dots in the message bubble (no text yet, options not usable), then the question streams in word by word in that same bubble', () => {

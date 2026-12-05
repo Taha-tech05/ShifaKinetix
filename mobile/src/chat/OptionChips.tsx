@@ -69,7 +69,7 @@ export function OptionChips({ question: raw, onAnswer, onWriteIn, disabled = fal
         // staggered entrance, 50 ms apart; the fade below is the separate "chosen" animation
         <Animated.View key={it.id} entering={enterDown(reduce, i)}>
           <FadeItem faded={chosen !== null && chosen !== it.id} reduce={reduce}>
-            <Chip large label={it.label} icon={it.icon} selected={chosen === it.id} disabled={disabled || (chosen !== null && chosen !== it.id)} onPress={it.run} />
+            <Chip pill emphasis={it.icon ? 'quiet' : 'primary'} label={it.label} icon={it.icon} selected={chosen === it.id} disabled={disabled || (chosen !== null && chosen !== it.id)} onPress={it.run} />
           </FadeItem>
         </Animated.View>
       ))}

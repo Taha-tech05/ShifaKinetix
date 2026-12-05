@@ -19,6 +19,7 @@ import { GlassCard } from '../ui/GlassCard';
 import { AnimatedBar, CARD_STAGGER_MS, enterDown, SkeletonLines } from '../ui/motion';
 import { useTheme } from '../ui/ThemeProvider';
 import { prettyId } from './assessment';
+import { Chip } from '../ui/Chip';
 import { CareBadge } from './CareBadge';
 
 const MAX_SHOWN = 3;
@@ -131,7 +132,11 @@ function AuditTimeline({ api, id }: { api: ApiClient; id: string }) {
  * Card B: the care level and the rules the gate fired, the patient's own facts in two columns, and on request the full Q&A and
  * audit timeline.
  */
-export function FactsCard({ report, api, id, verdict, level }: { report: DoctorReport; api: ApiClient; id: string; verdict: Verdict | null; level: Level | null }) {
+export function FactsCard({ report, api, id, verdict, level, showRules = true, showAudit = true }: {
+  report: DoctorReport; api: ApiClient; id: string; verdict: Verdict | null; level: Level | null;
+  /** The case workspace shows the fired rules in its hero card and the audit in its own card, so it turns these two off. */
+  showRules?: boolean; showAudit?: boolean;
+}) {
   const { colors } = useTheme();
   const t = useT();
   const [audit, setAudit] = useState(false);
@@ -141,7 +146,7 @@ export function FactsCard({ report, api, id, verdict, level }: { report: DoctorR
   const sub = report.selection?.subRegionId ? ` · ${prettyId(report.selection.subRegionId)}` : '';
   return (
     <Fold title={t('uxDoctor.factsTitle')} testID="card-facts" right={<CareBadge verdict={verdict ?? report.gate.verdict} level={level} small />}>
-      <View style={styles.gap}>
+      {showRules ? <View style={styles.gap}>
         <AppText variant="secondary" color={colors.muted} style={styles.bold}>{t('ux.firedRules')}</AppText>
         {rules.length === 0 ? <AppText variant="secondary" color={colors.text}>{t('ux.noRules')}</AppText> : null}
         {rules.map((r) => (
@@ -150,7 +155,7 @@ export function FactsCard({ report, api, id, verdict, level }: { report: DoctorR
             <AppText variant="secondary" color={colors.text} style={styles.grow}>{r.reason}</AppText>
           </View>
         ))}
-      </View>
+      </View> : null}
       <View style={styles.gap}>
         <AppText variant="secondary" color={colors.muted} style={styles.bold}>{t('ux.patientFacts')}</AppText>
         <View style={styles.grid}>
@@ -158,14 +163,93 @@ export function FactsCard({ report, api, id, verdict, level }: { report: DoctorR
           {facts.map((f) => <Cell key={f.id} label={f.label} value={f.value} muted={!f.recorded} />)}
         </View>
       </View>
-      <Pressable accessibilityRole="button" accessibilityLabel={t(audit ? 'ux.hideAudit' : 'ux.viewAudit')} accessibilityState={{ expanded: audit }}
-        onPress={() => setAudit((a) => !a)} style={[styles.auditToggle, { borderColor: colors.line }]}>
-        <Ionicons name="git-commit-outline" size={18} color={colors.accentText} />
-        <AppText variant="secondary" color={colors.accentText} style={[styles.bold, styles.grow]}>{t(audit ? 'ux.hideAudit' : 'ux.viewAudit')}</AppText>
-        <Ionicons name={audit ? 'chevron-up' : 'chevron-down'} size={18} color={colors.accentText} />
-      </Pressable>
-      {audit ? <AuditTimeline api={api} id={id} /> : null}
+      {showAudit ? <>
+        <Pressable accessibilityRole="button" accessibilityLabel={t(audit ? 'ux.hideAudit' : 'ux.viewAudit')} accessibilityState={{ expanded: audit }}
+          onPress={() => setAudit((a) => !a)} style={[styles.auditToggle, { borderColor: colors.line }]}>
+          <Ionicons name="git-commit-outline" size={18} color={colors.accentText} />
+          <AppText variant="secondary" color={colors.accentText} style={[styles.bold, styles.grow]}>{t(audit ? 'ux.hideAudit' : 'ux.viewAudit')}</AppText>
+          <Ionicons name={audit ? 'chevron-up' : 'chevron-down'} size={18} color={colors.accentText} />
+        </Pressable>
+        {audit ? <AuditTimeline api={api} id={id} /> : null}
+      </> : null}
     </Fold>
+  );
+}
+
+/**
+ * Card 1 of the case workspace: the care level the gate returned and the rules it fired. Before the doctor opens the assessment
+ * (a recorded view), it shows only what the case list already had and the button that loads the report.
+ */
+export function HeroCard({ verdict, level, report, loading, onLoad, onOpenReport }: {
+  verdict: Verdict | null; level: Level | null; report: DoctorReport | null; loading: boolean;
+  onLoad: () => void; onOpenReport: () => void;
+}) {
+  const { colors } = useTheme();
+  const t = useT();
+  const rules = report ? report.gate.firedRules.map((r) => ruleLine(r, t)) : [];
+  return (
+    <GlassCard padding={14} style={styles.card}>
+      <View style={styles.head} testID="card-hero">
+        <AppText variant="bodyStrong" accessibilityRole="header" style={styles.grow}>{t('uxWorkspace.heroTitle')}</AppText>
+        <CareBadge verdict={verdict ?? report?.gate.verdict ?? null} level={level ?? report?.gate.level ?? null} />
+      </View>
+      {report ? (
+        <View style={styles.gap}>
+          <View style={styles.wrap}>
+            <View style={[styles.badge, { backgroundColor: colors.neutral, borderColor: colors.line }]}>
+              <Ionicons name="shield-checkmark-outline" size={12} color={colors.muted} />
+              <AppText variant="secondary" color={colors.muted} style={styles.small}>{t('uxWorkspace.firedCount', { n: rules.length })}</AppText>
+            </View>
+          </View>
+          {rules.length === 0 ? <AppText variant="secondary" color={colors.text}>{t('ux.noRules')}</AppText> : null}
+          {rules.map((r) => (
+            <View key={r.id} style={styles.ruleRow}>
+              <Ionicons name="alert-circle-outline" size={16} color={report.gate.verdict === 'RED_FLAG' ? colors.danger : colors.cautionBase} />
+              <AppText variant="secondary" color={colors.text} style={styles.grow}>{r.reason}</AppText>
+            </View>
+          ))}
+        </View>
+      ) : loading ? (
+        <View style={styles.gap}>
+          <SkeletonLines label={t('ux.reportSyncing')} />
+          <AppText variant="secondary" color={colors.muted}>{t('ux.reportSyncing')}</AppText>
+        </View>
+      ) : (
+        <View style={styles.gap}>
+          <AppText variant="secondary" color={colors.muted}>{t('uxWorkspace.heroNotLoaded')}</AppText>
+          <AppText variant="secondary" color={colors.muted}>{t('uxDoctor.loadCardsNote')}</AppText>
+          <View style={styles.wrap}>
+            <Chip label={t('uxDoctor.loadCards')} icon="albums-outline" emphasis="primary" onPress={onLoad} />
+          </View>
+        </View>
+      )}
+      <View style={styles.wrap}>
+        <Chip label={t('ux.fullReport')} icon="document-text-outline" compact onPress={onOpenReport} />
+      </View>
+    </GlassCard>
+  );
+}
+
+/**
+ * Card 5 of the case workspace: the full Q&A and audit timeline in a folded card. Nothing is requested until the doctor opens it
+ * (the server records each audit view); once opened it stays loaded while the card is folded again.
+ */
+export function AuditCard({ api, id }: { api: ApiClient; id: string }) {
+  const { colors } = useTheme();
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const [seen, setSeen] = useState(false);
+  return (
+    <GlassCard padding={14} style={styles.card}>
+      <Pressable testID="card-audit" accessibilityRole="button" accessibilityLabel={t(open ? 'ux.hideAudit' : 'ux.viewAudit')} accessibilityState={{ expanded: open }}
+        onPress={() => { setOpen((o) => !o); setSeen(true); }} style={styles.auditHead}>
+        <Ionicons name="git-commit-outline" size={18} color={colors.accentText} />
+        <AppText variant="bodyStrong" accessibilityRole="header" style={styles.grow}>{t('uxDoctor.timelineTitle')}</AppText>
+        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={20} color={colors.muted} />
+      </Pressable>
+      {!seen ? <AppText variant="secondary" color={colors.muted}>{t('uxWorkspace.auditNote')}</AppText> : null}
+      {seen ? <View style={open ? null : styles.hidden}><AuditTimeline api={api} id={id} /></View> : null}
+    </GlassCard>
   );
 }
 
@@ -191,7 +275,7 @@ function SourceBadge({ text }: { text: string }) {
 
 function FactChip({ text, kind }: { text: string; kind: 'matched' | 'contradicted' }) {
   const { colors } = useTheme();
-  const look = kind === 'matched' ? { bg: colors.safeTint, border: colors.safeBorder, fg: colors.safe, icon: 'checkmark' as const } : { bg: colors.cautionTint, border: colors.cautionBorder, fg: colors.caution, icon: 'close' as const };
+  const look = kind === 'matched' ? { bg: colors.safeTint, border: colors.safeBorder, fg: colors.safe, icon: 'checkmark' as const } : { bg: colors.dangerTint, border: colors.dangerBorder, fg: colors.dangerDark, icon: 'close' as const };
   return (
     <View style={[styles.badge, { backgroundColor: look.bg, borderColor: look.border }]}>
       <Ionicons name={look.icon} size={12} color={look.fg} />
@@ -277,6 +361,8 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   cell: { flexBasis: '47%', flexGrow: 1, borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8, gap: 2 },
   ruleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
+  auditHead: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 },
+  hidden: { display: 'none' },
   auditToggle: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, borderTopWidth: 1, paddingTop: 8 },
   step: { flexDirection: 'row', gap: 10 },
   rail: { width: 14, alignItems: 'center' },

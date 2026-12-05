@@ -67,6 +67,7 @@ describe('the doctor detail', () => {
   test('shows history, why it escalated, the labelled draft and no differential unless the server sent one', async () => {
     serve([detail()]);
     await render();
+    await press('Patient Chat');
     expect(text()).toContain('I have chest pain');
     expect(text()).toContain('Do you have chest pressure now?');
     expect(text()).toContain('RED_FLAG');
@@ -84,7 +85,7 @@ describe('the doctor detail', () => {
   test('shows a differential to the doctor only when the thread response has one', async () => {
     serve([detail({ differential: [{ condition: 'Subacromial impingement', reason: 'five of five', source: 'Michener 2009' }] })]);
     await render();
-    await press('Assessment');
+    await press('Clinical Review & 3D');
     expect(text()).toContain('Doctor only. Never shown to the patient.');
     expect(text()).toContain('Subacromial impingement');
   });
@@ -92,7 +93,7 @@ describe('the doctor detail', () => {
   test('Make a new draft posts and reloads the thread', async () => {
     serve([detail({}, 1), detail({}, 2)], { 'POST https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(2) }] });
     await render();
-    await press('Assessment');
+    await press('Clinical Review & 3D');
     await press('Make a new draft');
     expect(calls().map((c) => `${c.init.method} ${c.url.replace('https://demo.example', '')}`)).toEqual([
       'GET /doctor/threads/intake-1', 'GET /intakes/intake-1/assignment', 'POST /doctor/threads/intake-1/draft', 'GET /doctor/threads/intake-1']);
@@ -102,7 +103,7 @@ describe('the doctor detail', () => {
   test('an edit sends baseVersion (the latest) with soap and reply text, and shows filter warnings', async () => {
     serve([detail(), detail({}, 3)], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings: ['Names a drug: ibuprofen'] }] });
     await render();
-    await press('Assessment');
+    await press('Clinical Review & 3D');
     await press('Edit draft');
     await type('Reply to the patient', 'Please come today.');
     await type('Plan (one per line)', 'Call the patient\nBook a visit');
@@ -119,7 +120,7 @@ describe('the doctor detail', () => {
   test('a stale baseVersion (409) says so, keeps the edit open and overwrites nothing', async () => {
     serve([detail()], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{ detail: { code: 'STALE' } }, 409] });
     await render();
-    await press('Assessment');
+    await press('Clinical Review & 3D');
     await press('Edit draft');
     await type('Reply to the patient', 'My edit');
     await press('Save edit');
@@ -136,7 +137,7 @@ describe('the doctor detail', () => {
     serve([fixed(), detail({ latestDraft: draft(4, { status: 'approved' }), thread: { ...detail().thread, status: 'doctor_replied' } })],
       { 'POST https://demo.example/doctor/threads/intake-1/approve': [{ draft: draft(4, { status: 'approved' }), threadStatus: 'doctor_replied' }] });
     await render();
-    await press('Assessment');
+    await press('Clinical Review & 3D');
     await press('Approve');
     expect(calls().some((c) => c.init.method === 'POST')).toBe(false);
     expect(text()).toContain('The patient will read exactly this:');
@@ -151,7 +152,7 @@ describe('the doctor detail', () => {
   test('Cancel in the confirm step sends nothing', async () => {
     serve([fixed()]);
     await render();
-    await press('Assessment');
+    await press('Clinical Review & 3D');
     await press('Approve');
     await press('Cancel');
     expect(calls().some((c) => c.init.method === 'POST')).toBe(false);
@@ -167,15 +168,16 @@ describe('the doctor detail', () => {
     act(() => tree.unmount());
     serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft', soap: { ...SOAP, generatedBy: 'model' } }) })]);
     await render();
+    await press('Patient Chat');
     expect(text()).toContain('AI Draft — Unreviewed');
-    await press('Assessment');
+    await press('Clinical Review & 3D');
     expect(blocked()).toBe(true); // not the fixed text: it must be saved and checked first
   });
 
   test('an edit this phone did not save cannot be approved until it is checked', async () => {
     serve([detail()]);
     await render();
-    await press('Assessment');
+    await press('Clinical Review & 3D');
     expect(blocked()).toBe(true);
     expect(text()).toContain('this phone has not checked this wording');
   });
@@ -183,7 +185,7 @@ describe('the doctor detail', () => {
   test.each([[['Names a drug: ibuprofen'], true], [[], false]])('after saving with warnings %j, approval blocked: %s', async (warnings, isBlocked) => {
     serve([detail(), detail({}, 3)], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings }] });
     await render();
-    await press('Assessment');
+    await press('Clinical Review & 3D');
     await press('Edit draft');
     await type('Reply to the patient', 'Take rest.');
     await press('Save edit');
@@ -192,7 +194,7 @@ describe('the doctor detail', () => {
     act(() => tree.unmount());
     serve([detail({}, 3)]); // the screen is opened again in the same run: the result of the check is kept
     await render();
-    await press('Assessment');
+    await press('Clinical Review & 3D');
     expect(blocked()).toBe(isBlocked);
     expect(calls().some((c) => c.url.endsWith('/approve'))).toBe(false);
   });
@@ -203,6 +205,7 @@ describe('the doctor detail', () => {
   test.each([[[], true], [['Names a drug: ibuprofen'], false]])('composer: Send saves the words as a draft; warnings %j, asks to confirm: %s', async (warnings, asks) => {
     serve([detail(), detail({}, 3)], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings }] });
     await render();
+    await press('Patient Chat');
     await type('Write your reply', 'Please come in today.');
     await press('Send reply');
     const put = calls().find((c) => c.init.method === 'PUT')!;
@@ -215,6 +218,7 @@ describe('the doctor detail', () => {
   test('composer: off, with the reason, when the conversation cannot be replied to', async () => {
     serve([detail({ thread: { ...detail().thread, status: 'open' } })]);
     await render();
+    await press('Patient Chat');
     await type('Write your reply', 'Hello');
     expect(isOff(sendButton())).toBe(true);
     expect(text()).toContain('You can write a reply while this conversation is escalated');
@@ -224,6 +228,7 @@ describe('the doctor detail', () => {
   test('the composer is text only: no image or voice option, and nothing is sent by opening it', async () => {
     serve([detail()]);
     await render();
+    await press('Patient Chat');
     for (const label of ['Add an image (not available yet)', 'Voice message (not available yet)']) {
       expect(tree.root.findAll((n) => n.props.accessibilityLabel === label)).toHaveLength(0);
     }
@@ -235,13 +240,16 @@ describe('the doctor detail', () => {
     await render();
     const asked = () => request.mock.calls.map((c) => String(c[0]));
     expect(asked().some((u) => u.endsWith('/doctor-report'))).toBe(false);
-    await press('Assessment');
+    await press('Clinical Review & 3D');
+    expect(asked().some((u) => u.endsWith('/doctor-report'))).toBe(false); // opening the clinical tab requests nothing
+    await press('Show the assessment cards');
     expect(asked()).toContain('https://demo.example/intakes/intake-1/doctor-report');
   });
 
   test('a reply that fails to save shows "Not sent. Tap to retry"; tapping sends the same words again', async () => {
     serve([detail()], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{}, 500] });
     await render();
+    await press('Patient Chat');
     await type('Write your reply', 'Please come in today.');
     await press('Send reply');
     expect(text()).toContain('Not sent. Tap to retry');
@@ -272,6 +280,38 @@ describe('the doctor detail', () => {
     expect(out).not.toContain('Delta');
     expect(out).toContain('Showing 3 of 4');
     expect(out).toContain('NHS');
+  });
+
+  // case workspace (Taha, 2026-12-05): two tabs under a fixed header; the care level stays in view on both
+  test('opens on Clinical Review & 3D; Patient Chat and back switch the tab, the care level stays in the header', async () => {
+    serve([detail()]);
+    await render();
+    const tab = (label: string) => tree.root.findAll((n) => n.props.accessibilityRole === 'tab' && n.props.accessibilityLabel === label)[0];
+    expect(tab('Clinical Review & 3D').props.accessibilityState).toEqual({ selected: true });
+    expect(tab('Patient Chat').props.accessibilityState).toEqual({ selected: false });
+    expect(text()).not.toContain('Do you have chest pressure now?'); // the messages are in the other tab
+    expect(tree.root.findAll((n) => n.props.accessibilityLabel === 'Emergency').length).toBeGreaterThan(0);
+    await press('Reply in Patient Chat →');
+    expect(tab('Patient Chat').props.accessibilityState).toEqual({ selected: true });
+    expect(text()).toContain('Do you have chest pressure now?');
+    expect(tree.root.findAll((n) => n.props.accessibilityLabel === 'Emergency').length).toBeGreaterThan(0);
+    expect(text()).toContain('Escalated: RED_FLAG');
+    await press('View 3D / Report');
+    expect(tab('Clinical Review & 3D').props.accessibilityState).toEqual({ selected: true });
+    expect(calls().some((c) => c.url.endsWith('/audit'))).toBe(false);
+  });
+
+  test('the audit is not requested until the doctor opens the audit card', async () => {
+    serve([detail()], { 'GET https://demo.example/auth/me': [{ id: 'demo', role: 'doctor' }], 'GET https://demo.example/intakes/intake-1/audit': [{}, 500] });
+    await render();
+    const asked = () => request.mock.calls.map((c) => String(c[0]));
+    expect(asked().some((u) => u.endsWith('/audit'))).toBe(false);
+    expect(asked().some((u) => u.endsWith('/doctor-report'))).toBe(false);
+    await press('Patient Chat');
+    await press('Clinical Review & 3D');
+    expect(asked().some((u) => u.endsWith('/audit'))).toBe(false);
+    await press('View Full Q&A & Audit Log');
+    expect(asked()).toContain('https://demo.example/intakes/intake-1/audit');
   });
 
   test('a malformed thread is not shown', async () => {

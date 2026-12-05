@@ -102,7 +102,7 @@ export function Callout({ label, x, y, facing, width, height, topInset, bottomIn
         onLayout={(e) => {
           pw.value = e.nativeEvent.layout.width;
         }}
-        style={[styles.pill, { backgroundColor: colors.sheetSurface, borderColor: colors.pin, shadowColor: colors.shadow }, pillStyle]}
+        style={[styles.pill, { backgroundColor: colors.sheetSurface, borderColor: colors.sheetBorder, shadowColor: colors.shadow }, pillStyle]}
       >
         <Ionicons name="locate" size={14} color={colors.pin} />
         <Text style={[font.caption, { color: colors.text, fontWeight: '700' }]} numberOfLines={1}>
@@ -117,6 +117,6 @@ const styles = StyleSheet.create({
   line: { position: 'absolute', top: 0, left: 0, height: 1.5, transformOrigin: 'left center' },
   halo: { position: 'absolute', top: 0, left: 0, width: 36, height: 36, borderRadius: 18 },
   dot: { position: 'absolute', top: 0, left: 0, width: 16, height: 16, borderRadius: 8, borderWidth: 2.5, shadowOpacity: 0.9, shadowRadius: 8, shadowOffset: { width: 0, height: 0 }, elevation: 6 },
-  pill: { position: 'absolute', top: 0, left: 0, height: PILL_H, paddingHorizontal: 14, borderRadius: PILL_H / 2, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 6,
+  pill: { position: 'absolute', top: 0, left: 0, height: PILL_H, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 6,
     shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 10, elevation: 4 },
 });

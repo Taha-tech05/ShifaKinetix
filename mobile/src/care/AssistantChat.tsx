@@ -13,7 +13,7 @@ import { isRegionEnabled, regionKeyOf } from '../regions/registry';
 import { useSettings, useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import { useTheme } from '../ui/ThemeProvider';
-import { HelperCallout } from '../ui/feedback';
+import { HelperCallout, OfflineBanner } from '../ui/feedback';
 import { SkeletonLines, useShake } from '../ui/motion';
 import { AI_LABEL, getChat, sendChat, sendChatAnswer, startChat } from './chatApi';
 import type { ChatLang } from './chatApi';
@@ -155,6 +155,7 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
       <ConversationView items={rows.map((r) => ({ id: r.key, mine: r.role === 'patient',
         author: r.role === 'patient' ? t('care.you') : t('care.assistantName'), text: r.text, note: r.aiLabel }))} />
       {busy && !questionPending ? <SkeletonLines testID="assistant-loading" label={t('care.sending')} /> : null}
+      <OfflineBanner />
       {error ? <HelperCallout testID="assistant-error" icon="alert-circle-outline" text={t(careErrorKey(error))} /> : null}
       {questionPending ? <View style={styles.stack}>
         {questionPending.options?.map((option) => <Button key={option} label={option} variant="outline" disabled={busy}

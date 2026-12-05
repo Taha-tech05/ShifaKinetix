@@ -3,6 +3,9 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
+import { AnnotationCard } from '../chat/AnnotationCard';
+import { readAnnotation } from '../chat/annotation';
+import type { Annotation } from '../chat/annotation';
 import { ConversationView } from '../chat/thread/ConversationView';
 import { ThreadComposer } from '../chat/thread/ThreadComposer';
 import { useSettings, useT } from '../store/settings';
@@ -22,6 +25,27 @@ import { getFollowUp, isConcern, listCheckIns } from './followUpApi';
 import type { CheckInRecord, FollowUpState } from './followUpApi';
 
 export const POLL_MS = 15000;
+
+/** A doctor's 3D annotation, from the parsed field when the API layer gives it, else from the message meta. Only doctor messages. */
+function annotationOf(m: ChatMessageRow): Annotation | null {
+  if (m.role !== 'doctor') return null;
+  const parsed = (m as ChatMessageRow & { annotation?: Annotation | null }).annotation;
+  return parsed !== undefined ? parsed : readAnnotation(m.meta);
+}
+
+type ThreadBlock = { kind: 'messages'; rows: ChatMessageRow[] } | { kind: 'annotation'; row: ChatMessageRow; annotation: Annotation };
+/** The thread in its own order: runs of plain messages as bubbles, a doctor's annotated reply as its own card. Nothing is dropped. */
+function threadBlocks(rows: ChatMessageRow[]): ThreadBlock[] {
+  const out: ThreadBlock[] = [];
+  for (const m of rows) {
+    const a = annotationOf(m);
+    const last = out[out.length - 1];
+    if (a) out.push({ kind: 'annotation', row: m, annotation: a });
+    else if (last && last.kind === 'messages') last.rows.push(m);
+    else out.push({ kind: 'messages', rows: [m] });
+  }
+  return out;
+}
 
 interface Props {
   api: ApiClient | null;
@@ -230,8 +254,10 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
       {shown.length === 0 && !error ? <AppText variant="body">{t('care.threadEmpty')}</AppText> : null}
       {!replied ? <AppText variant="secondary" accessibilityRole="alert">{t('care.waitingSafety')}</AppText> : null}
       {status === 'open' && !replied && level?.toUpperCase() === 'URGENT' ? <AppText variant="secondary" accessibilityRole="alert">{t('care.urgentWait')}</AppText> : null}
-      <ConversationView items={shown.map((m) => ({ id: String(m.id), mine: m.role !== 'doctor',
-        author: m.role === 'doctor' ? t('care.doctorName') : t('care.you'), text: m.text }))} />
+      {threadBlocks(shown).map((b) => (b.kind === 'annotation'
+        ? <AnnotationCard key={`a${b.row.id}`} annotation={b.annotation} note={b.row.text} testID={`annotation-${b.row.id}`} />
+        : <ConversationView key={`c${b.rows[0].id}`} items={b.rows.map((m) => ({ id: String(m.id), mine: m.role !== 'doctor',
+          author: m.role === 'doctor' ? t('care.doctorName') : t('care.you'), text: m.text }))} />))}
       {checkIns.length > 0 ? (
         <View style={styles.stack}>
           <AppText variant="bodyStrong" accessibilityRole="header">{t('followUp.historyTitle')}</AppText>

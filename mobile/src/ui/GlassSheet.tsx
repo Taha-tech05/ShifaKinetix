@@ -59,15 +59,20 @@ interface Props {
 const HANDLE = 36;
 /** Top corner radius of the sheet when it is expanded (the full report). */
 const EXPANDED_RADIUS = 12;
-/** How long the sheet takes to shrink from full screen to its half height when the body appears. */
-export const OPEN_MS = 480;
-/** How long the final report's sheet takes to grow over the body. Slow on purpose, so it is seen to grow. */
-export const COVER_MS = 1100;
+/** One glide for every phase change of the sheet (red-flag questions -> body, the final report): 450 ms, easing out. */
+export const PHASE_MS = 450;
+export const PHASE_EASING = Easing.out(Easing.cubic);
+/** How long the sheet takes to shrink from full screen to its fit height when the body appears. */
+export const OPEN_MS = PHASE_MS;
+/** How long the final report's sheet takes to grow over the body. */
+export const COVER_MS = PHASE_MS;
+/** The final report opens to this share of the screen (Taha, 2026-12-05), never above the top controls (Back, SOS stay reachable). */
+export const REPORT_HEIGHT = 0.92;
 
 /**
  * The chat sheet. It is always anchored to the bottom edge: only its HEIGHT changes, so it can never float, move sideways or leave a gap.
  * Redesign (Taha, 2026-12-05): a solid surface (no glass) with a 1px top border, 28pt top corners that ease to 12pt when the sheet is
- * expanded, and a soft upward shadow. Snaps move on a spring. The red-flag state turns the edge crimson with one short shake.
+ * expanded, and a soft upward shadow. Phase changes glide (450 ms, ease out); other snaps and drags move on a spring. The red-flag state turns the edge crimson with one short shake.
  */
 export const GlassSheet = forwardRef<GlassSheetHandle, Props>(function GlassSheet(
   { screenHeight, topInset, fitContent = 0, allowPeek = false, fullScreen = false, onSettle, onFitChange, onUserInteract, reduceMotion = false, alert = false, caution = false, cover = false, header, children },
@@ -87,16 +92,29 @@ export const GlassSheet = forwardRef<GlassSheetHandle, Props>(function GlassShee
     return fitContent > 0 ? Math.round(Math.min(hi, Math.max(lo, want))) : lo;
   }, [screenHeight, headerH, fitContent]);
   const heights = useMemo(() => ({ min: SNAPS.min, peek: Math.round(screenHeight * SNAPS.peek), compressed: fit, expanded }), [screenHeight, fit, expanded]);
+  // the final report: 92% of the screen, capped so the top controls (Back, SOS) are never covered
+  const report = Math.min(expanded, Math.round(screenHeight * REPORT_HEIGHT));
   const h = useSharedValue(fullScreen ? expanded : fit);
   const dragStart = useSharedValue(0);
   const duration = reduceMotion ? 0 : 240;
-  // leaving the full-screen state (red-flag questions -> body): the sheet shrinks slowly and evenly, so the chat is seen compressing
+  // the latest onSettle, without restarting a glide when it changes
+  const settleRef = useRef(onSettle);
+  settleRef.current = onSettle;
+  const settledAs = useCallback((snap: SnapName, target: number) => settleRef.current?.(snap, false, target), []);
+  // leaving the full-screen state (red-flag questions -> body): the target is set at once, the sheet glides down so the body shows
   const openingUntil = useRef(0);
+  const openingTarget = useRef(-1);
   const wasFull = useRef(fullScreen);
   useEffect(() => {
-    if (wasFull.current && !fullScreen) openingUntil.current = Date.now() + OPEN_MS + 150;
+    if (wasFull.current && !fullScreen) {
+      openingUntil.current = Date.now() + OPEN_MS + 150;
+      openingTarget.current = fit;
+      h.value = withTiming(fit, { duration: reduceMotion ? 0 : OPEN_MS, easing: PHASE_EASING }, (done) => {
+        if (done) runOnJS(settledAs)('compressed', fit);
+      });
+    }
     wasFull.current = fullScreen;
-  }, [fullScreen]);
+  }, [fullScreen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     onFitChange?.(fit);
@@ -106,18 +124,14 @@ export const GlassSheet = forwardRef<GlassSheetHandle, Props>(function GlassShee
     if (fullScreen) h.value = expanded; // eslint-disable-line react-hooks/immutability
   }, [fullScreen, expanded, h]);
 
-  // the latest onSettle, without restarting the growth when it changes
-  const settleRef = useRef(onSettle);
-  settleRef.current = onSettle;
-  const settled = useCallback((target: number) => settleRef.current?.('expanded', false, target), []);
-  // also follows a later change of the screen's height, so the report stays full
+  // the final report: glides to 92% (also follows a later change of the screen's height)
   useEffect(() => {
-    if (!cover || expanded <= 0) return;
+    if (!cover || report <= 0) return;
     // shared value: animated on the UI thread
-    h.value = withTiming(expanded, { duration: reduceMotion ? 0 : COVER_MS, easing: Easing.inOut(Easing.cubic) }, (done) => {
-      if (done) runOnJS(settled)(expanded);
+    h.value = withTiming(report, { duration: reduceMotion ? 0 : COVER_MS, easing: PHASE_EASING }, (done) => {
+      if (done) runOnJS(settledAs)('expanded', report);
     });
-  }, [cover, expanded, reduceMotion, h, settled]);
+  }, [cover, report, reduceMotion, h, settledAs]);
 
   const goTo = useCallback(
     (snap: Exclude<SnapName, 'free'>, byUser: boolean, slow = false) => {
@@ -125,14 +139,16 @@ export const GlassSheet = forwardRef<GlassSheetHandle, Props>(function GlassShee
       const target = fullScreen ? expanded : heights[name];
       // eslint-disable-next-line react-hooks/immutability -- shared value: animated on the UI thread
       const opening = !reduceMotion && Date.now() < openingUntil.current;
+      // the glide out of full screen already runs to this height: do not restart it
+      if (opening && !byUser && target === openingTarget.current) return;
       const eased = slow && !reduceMotion ? COVER_MS : opening ? OPEN_MS : 0;
       const after = (done?: boolean) => {
         'worklet';
         if (done && onSettle) runOnJS(onSettle)(name, byUser, target);
       };
-      // the slow, eased moves (opening from full screen, the final report) keep their timing; every other snap rides the sheet spring
+      // the phase glides (opening from full screen, the final report) are timed and ease out; every other snap rides the sheet spring
       h.value = eased
-        ? withTiming(target, { duration: eased, easing: Easing.inOut(Easing.cubic) }, after)
+        ? withTiming(target, { duration: eased, easing: PHASE_EASING }, after)
         : duration === 0
           ? withTiming(target, { duration: 0 }, after)
           : withSpring(target, { ...SHEET_SPRING, overshootClamping: true }, after);

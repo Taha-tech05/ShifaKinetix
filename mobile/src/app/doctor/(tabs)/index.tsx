@@ -12,6 +12,7 @@ import { loadLatest } from '../../../server/cases';
 import type { CaseRow } from '../../../server/cases';
 import { useDoctorApi } from '../../../server/doctorAccess';
 import { useT } from '../../../store/settings';
+import { RetryBanner } from '../../../ui/feedback';
 import { GlassCard } from '../../../ui/GlassCard';
 import { CARD_STAGGER_MS, enterDown, SkeletonLines } from '../../../ui/motion';
 import { softShadow } from '../../../ui/theme';
@@ -36,6 +37,7 @@ export default function DoctorHome() {
   const api = doctor?.api;
   const [sum, setSum] = useState<Summary>(EMPTY);
   const [refreshing, setRefreshing] = useState(false);
+  const [failed, setFailed] = useState(false);
   const ticket = useRef(0);
   const load = useCallback(async () => {
     if (!api) return;
@@ -49,6 +51,7 @@ export default function DoctorHome() {
       unread: threads.status === 'fulfilled' ? threads.value.total : null,
       awaiting: sent.status === 'fulfilled' ? sent.value.cases.filter((c) => c.state === 'sent').length : null,
     });
+    setFailed([latest, threads, sent].some((r) => r.status === 'rejected'));
     setRefreshing(false);
   }, [api]);
   useEffect(() => { const tk = ticket; void Promise.resolve().then(load); return () => { tk.current++; }; }, [load]);
@@ -99,8 +102,11 @@ export default function DoctorHome() {
         ))}
       </View>
 
+      {/* a part that could not be loaded stays unknown ("–"), with an amber Retry that runs the same explicit load */}
+      {failed && !refreshing ? <RetryBanner message={t('uxTabs.doctorHomeFailed')} onRetry={() => void load()} /> : null}
+
       <SectionHeader title={t('doctorUi.latestCases')} />
-      {sum.rows === null ? <SkeletonLines label={t('serverUi.casesLoading')} /> : null}
+      {sum.rows === null && !(failed && !refreshing) ? <SkeletonLines label={t('serverUi.casesLoading')} /> : null}
       {sum.rows && sum.rows.length === 0 ? <AppText color={colors.muted}>{t('doctorUi.casesEmpty')}</AppText> : null}
       {sum.rows ? sum.rows.map((r) => <CaseCard key={r.id} row={r} onPress={() => openCase(r.id, r.patientName)} />) : null}
       <AppText variant="bodyStrong" color={colors.accentText} accessibilityRole="link" onPress={() => router.push('/doctor/cases' as never)} style={styles.link}>{t('doctorUi.seeAllCases')}</AppText>
