@@ -34,7 +34,7 @@ export function Problem({ text }: { text: string }) {
   return text ? (
     <View accessibilityRole="alert" style={styles.problem}>
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
-        <Ionicons name="warning-outline" size={20} color={colors.caution} />
+        <Ionicons name="warning-outline" size={20} color={colors.cautionBase} />
         <AppText variant="bodyStrong" color={colors.caution} style={{ flex: 1 }}>{text}</AppText>
       </View>
     </View>
@@ -44,5 +44,5 @@ export function Problem({ text }: { text: string }) {
 const makeStyles = (colors: Palette) => StyleSheet.create({
   demo: { backgroundColor: colors.cautionTint, borderRadius: radius.card, padding: spacing.md },
   demoText: { fontWeight: '700' },
-  problem: { borderRadius: radius.card, padding: spacing.md, backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.cautionBase },
+  problem: { borderRadius: radius.card, padding: spacing.md, backgroundColor: colors.cautionTint, borderWidth: 1, borderColor: colors.cautionBorder },
 });

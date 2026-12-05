@@ -9,6 +9,7 @@ import { useSettings, useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import type { PatientReport } from '../reports/validation';
 import { useTheme } from '../ui/ThemeProvider';
+import { HelperCallout, OfflineBanner, RetryBanner, SyncBadge } from '../ui/feedback';
 import { getChat, sendChat } from './chatApi';
 import type { ChatLang, ChatMessageRow, DoctorMessaging, ThreadStatus } from './chatApi';
 import { CareError, careError } from './careError';
@@ -189,6 +190,7 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
   const decision = composerDecision({ urgent, status, level, region, lang, server: messaging });
   return (
     <View style={styles.stack}>
+      <OfflineBanner />
       <Card>
         <AppText variant="bodyStrong">{t('care.pinnedReport')}</AppText>
         {(reportRegion ?? region) ? <AppText>{t(`care.area.${(reportRegion ?? region) as import('../regions/registry').RegionKey}` as never)}</AppText> : null}
@@ -200,7 +202,7 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
         </> : patientReport?.message ? <AppText>{patientReport.message}</AppText> : null}
       </Card>
       {earlierReply ? (
-        <View style={styles.stack} accessibilityRole="alert">
+        <View style={[styles.stack, styles.alert, { backgroundColor: colors.dangerTint, borderColor: colors.dangerBorder }]} accessibilityRole="alert">
           <AppText variant="h2" color={colors.danger} accessibilityRole="header">{t('urgent.title')}</AppText>
           <AppText variant="body">{t('care.threadEarlierReply')}</AppText>
         </View>
@@ -241,7 +243,9 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
           ))}
         </View>
       ) : null}
-      {error ? <AppText variant="secondary" accessibilityRole="alert">{t(careErrorKey(error))}</AppText> : null}
+      {error ? (error.kind === 'region'
+        ? <HelperCallout testID="thread-error" icon="alert-circle-outline" text={t(careErrorKey(error))} />
+        : <RetryBanner testID="thread-error" message={t(careErrorKey(error))} onRetry={() => { void load(); }} />) : null}
       {replied && !urgent && !followUp ? <>
         <Button variant="outline" label={t('checkIn.open')} onPress={() => setShowCheckIn((v) => !v)} />
         {showCheckIn ? <CheckIn api={api} intakeId={intakeId} region={reportRegion} /> : null}
@@ -255,10 +259,11 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
           <ThreadComposer value={draft} onChange={(v) => { setDraft(v); setSaved(false); setDanger(false); }} onSend={() => { void send(); }}
             sendLabel={t('care.send')} inputLabel={t('care.inputLabel')} placeholder={t('care.inputHint')}
             busy={busy || !!queued} offReason={decision.offReason ? t(decision.offReason) : null} maxLength={COMPOSER_MAX} />
+          {queued ? <SyncBadge state="queued" testID="message-sync" /> : saved ? <SyncBadge state="synced" testID="message-sync" /> : null}
           {saved ? <AppText variant="secondary" color={colors.accentText} accessibilityRole="alert">{t('care.messageSaved')}</AppText> : null}
-          {rateLimited ? <AppText variant="secondary" color={colors.danger} accessibilityRole="alert">{t('care.rateLimit1122')}</AppText> : null}
-          {notSent ? <AppText variant="secondary" accessibilityRole="alert">{t('care.messageNotSent')}</AppText> : null}
-          {problem ? <AppText variant="secondary" accessibilityRole="alert">{t(problem)}</AppText> : null}
+          {rateLimited ? <HelperCallout testID="rate-limit" icon="time-outline" text={t('care.rateLimit1122')} /> : null}
+          {notSent ? <RetryBanner testID="message-not-sent" message={t('care.messageNotSent')} busy={busy} onRetry={() => { void send(); }} /> : null}
+          {problem ? <HelperCallout testID="message-problem" icon="alert-circle-outline" text={t(problem)} /> : null}
         </View>
       ) : null}
       <Button label={t('care.refresh')} variant="outline" onPress={() => { void load(); }} />
@@ -266,4 +271,4 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
   );
 }
 
-const styles = StyleSheet.create({ stack: { gap: 12 } });
+const styles = StyleSheet.create({ stack: { gap: 12 }, alert: { padding: 14, borderRadius: 20, borderWidth: 1 } });

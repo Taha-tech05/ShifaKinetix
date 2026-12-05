@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
 import { CautionStrip } from '../../components/CautionStrip';
 import { muscleName, NarrowingChips, useCategoryName } from '../../components/narrowing/CandidateStrip';
@@ -36,6 +37,8 @@ import type { CameraPreset } from '../../components/body3d/cameraRig';
 import { BotBubble } from '../../ui/chat';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
 import { useTheme } from '../../ui/ThemeProvider';
+import { CARD_STAGGER_MS, enterDown } from '../../ui/motion';
+import { StatusCard } from '../../care/StatusCard';
 import type { Palette } from '../../ui/theme';
 
 /** Upper-body camera for the result (right-side values; the left side mirrors them): front-oblique, or from behind. */
@@ -90,12 +93,13 @@ function ReviewAnswers({ entries }: { entries: HistoryEntry[] }) {
   );
 }
 
-function CandidateRow({ c }: { c: LiveCandidate }) {
+function CandidateRow({ c, index = 0 }: { c: LiveCandidate; index?: number }) {
   const { colors } = useTheme();
+  const reduceMotion = useReducedMotion();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
   return (
-    <View style={styles.item}>
+    <Animated.View entering={enterDown(reduceMotion, index, CARD_STAGGER_MS)} style={styles.item}>
       <AppText variant="bodyStrong" color={colors.text}>
         {muscleName(c.muscleId, narrowingRegion(useSession.getState().selection?.regionId))}
       </AppText>
@@ -107,7 +111,7 @@ function CandidateRow({ c }: { c: LiveCandidate }) {
           {t('live.unmatched', { items: c.unmatched.map(evidenceName).join(', ') })}
         </AppText>
       ) : null}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -187,6 +191,8 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
   const behind = sel?.subRegionId === 'back' || sel?.subRegionId === 'scapular';
   const doctor = suggestDoctorLive(state);
   const routine = useSession((s) => s.gateVerdict === 'SAFE' && s.gateOutput?.level === 'ROUTINE');
+  const gateVerdict = useSession((s) => s.gateVerdict);
+  const gateLevel = useSession((s) => s.gateOutput?.level);
   const [uploadedIntakeId, setUploadedIntakeId] = useState<string | null>(null);
   const onAssessmentSent = useCallback((id: string) => setUploadedIntakeId(id), []);
   const toDoctor = doctorIsMainAction(state, region);
@@ -215,6 +221,7 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
   return (
     <>
       <SceneSheetContent contentKey="result" onBack={() => router.back()}>
+        <StatusCard verdict={gateVerdict} level={gateLevel} />
         <CautionStrip text={t('moveSafely')} />
         <AutoUploadNotice onSent={onAssessmentSent} />
         <DescriptionUpload intakeId={uploadedIntakeId} />
@@ -297,8 +304,8 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
                 <AppText key={group.join('|')} variant="secondary" color={colors.text}>{t('trace.cannotTellApart', { names: together.join(', ') })}</AppText>
               ) : null;
             })}
-            {listed.map((c) => (
-              <CandidateRow key={c.muscleId} c={c} />
+            {listed.map((c, i) => (
+              <CandidateRow key={c.muscleId} c={c} index={i} />
             ))}
           </>
         )}
@@ -317,6 +324,6 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   bold: { fontWeight: '700' },
   col: { flex: 1 },
   review: { gap: 8, paddingTop: 4 },
-  reviewRow: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: radius.card, backgroundColor: colors.bubble, borderWidth: 1.5, borderColor: colors.lineStrong },
-  item: { gap: 6, padding: 14, borderRadius: radius.card, backgroundColor: colors.bubble, borderWidth: 1.5, borderColor: colors.lineStrong },
+  reviewRow: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: radius.card, backgroundColor: colors.cardFill, borderWidth: 1, borderColor: colors.line },
+  item: { gap: 6, padding: 14, borderRadius: radius.card, backgroundColor: colors.cardFill, borderWidth: 1, borderColor: colors.line },
 });
