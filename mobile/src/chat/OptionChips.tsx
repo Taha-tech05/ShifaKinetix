@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { enterDown } from '../ui/motion';
 import { useT } from '../store/settings';
 import { Chip } from '../ui/Chip';
 import { enforceChatRules } from './adapters';
@@ -64,10 +65,13 @@ export function OptionChips({ question: raw, onAnswer, onWriteIn, disabled = fal
 
   return (
     <View style={styles.row} accessibilityRole="radiogroup">
-      {items.map((it) => (
-        <FadeItem key={it.id} faded={chosen !== null && chosen !== it.id} reduce={reduce}>
-          <Chip large label={it.label} icon={it.icon} selected={chosen === it.id} disabled={disabled || (chosen !== null && chosen !== it.id)} onPress={it.run} />
-        </FadeItem>
+      {items.map((it, i) => (
+        // staggered entrance, 50 ms apart; the fade below is the separate "chosen" animation
+        <Animated.View key={it.id} entering={enterDown(reduce, i)}>
+          <FadeItem faded={chosen !== null && chosen !== it.id} reduce={reduce}>
+            <Chip pill emphasis={it.icon ? 'quiet' : 'primary'} label={it.label} icon={it.icon} selected={chosen === it.id} disabled={disabled || (chosen !== null && chosen !== it.id)} onPress={it.run} />
+          </FadeItem>
+        </Animated.View>
       ))}
       {question.allow_free_text && onWriteIn ? (
         <FadeItem faded={chosen !== null} reduce={reduce}>

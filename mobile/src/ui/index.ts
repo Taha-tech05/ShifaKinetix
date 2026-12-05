@@ -12,3 +12,7 @@ export { Callout } from './Callout';
 export { GlassSheet, SNAPS } from './GlassSheet';
 export type { GlassSheetHandle, SnapName } from './GlassSheet';
 export { useBlurAllowed, useFpsGuard, useBlurGuard } from './blur';
+export { SHEET_SPRING, CHIP_STAGGER_MS, CARD_STAGGER_MS, BAR_MS, enterDown, PressScale, PulseOrb, useShake, AnimatedBar, SkeletonLines, BreathingDot, dangerHaptic } from './motion';
+export { OfflineBanner, RetryBanner, HelperCallout, SyncBadge, DoctorOnlyBadge } from './feedback';
+export type { SyncState } from './feedback';
+export { useIsOffline } from './network';

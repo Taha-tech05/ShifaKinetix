@@ -11,8 +11,8 @@ export function Legend({ visible, onClose }: { visible: boolean; onClose: () => 
   const { colors } = useTheme();
   const t = useT();
   const rows: { icon: keyof typeof Ionicons.glyphMap; fill: string; fg: string; border: string; label: TKey }[] = [
-    { icon: 'pulse', fill: colors.bubble, fg: colors.text, border: colors.glassBorder, label: 'scene.legendBot' },
-    { icon: 'checkmark-circle', fill: colors.accentFill, fg: colors.onAccent, border: colors.accentFill, label: 'scene.legendYou' },
+    { icon: 'sparkles', fill: colors.botBubble, fg: colors.text, border: colors.botBubbleBorder, label: 'scene.legendBot' },
+    { icon: 'checkmark-circle', fill: colors.userBubble, fg: colors.onUserBubble, border: colors.userBubble, label: 'scene.legendYou' },
     { icon: 'locate', fill: colors.pin, fg: colors.onAccent, border: colors.pin, label: 'scene.legendRegion' },
     { icon: 'body-outline', fill: colors.involvedTint, fg: colors.involved, border: colors.involved, label: 'scene.legendInvolved' },
     { icon: 'warning-outline', fill: colors.cautionTint, fg: colors.caution, border: colors.cautionBase, label: 'scene.legendWarning' },

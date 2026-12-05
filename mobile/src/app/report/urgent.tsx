@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { Linking, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
 import { useT } from '../../store/settings';
@@ -12,6 +13,7 @@ import { useCurrentServerStop } from '../../server/serverStop';
 import { BotBubble } from '../../ui/chat';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
 import { useTheme } from '../../ui/ThemeProvider';
+import { useShake } from '../../ui/motion';
 
 const HOSPITAL_SEARCH_URL = 'https://www.google.com/maps/search/?api=1&query=hospital';
 
@@ -32,9 +34,12 @@ export default function Urgent() {
   const call = <Button label={`${t('scene.callHelp')} · ${t('scene.callHelpSub')}`} variant={emergency ? undefined : 'outline'} icon="call-outline"
     onPress={() => Linking.openURL('tel:1122')} style={emergency ? { backgroundColor: colors.danger } : undefined} />;
   useSceneStep({ stepKey: 'urgent', mode: 'redflag', progress: { label: title, value: 1 } });
+  // the deterministic gate stopped the flow: a crisp shake (and a guarded haptic) makes the interception visible; none under reduced motion
+  const shake = useShake(true);
   return (
     <SceneSheetContent contentKey="urgent">
       <SafetyStopNotice />
+      <Animated.View style={shake}>
       <BotBubble tone="alert" label={title}>
         <View style={styles.row}>
           <Ionicons name="warning-outline" size={28} color={colors.danger} />
@@ -44,6 +49,7 @@ export default function Urgent() {
         </View>
         {reasons.length > 0 && <AppText variant="secondary" color={colors.text}>{t('triage.because', { reasons: reasons.join('; ') })}</AppText>}
       </BotBubble>
+      </Animated.View>
       {emergency && call}
       <Button label={t('scene.connectDoctor')} onPress={() => router.push('/report/doctor')}
         variant={emergency ? 'outline' : undefined} style={emergency ? undefined : { backgroundColor: colors.danger }} />

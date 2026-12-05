@@ -17,11 +17,13 @@ interface Props {
   /** An icon sits in a small round badge at the end of the button ("Get Started ->", "Add New Record +"). */
   icon?: keyof typeof Ionicons.glyphMap;
   fullWidth?: boolean;
+  /** Called when the patient presses the button while it is disabled (to show what is still needed). The button stays disabled. */
+  onDisabledPress?: () => void;
   style?: StyleProp<ViewStyle>;
 }
 
 /** Primary: gradient pill, 56 high, label centred, optional round icon badge. Outline: glass pill with a border. Text: underlined link. */
-export function Button({ label, onPress, variant = 'primary', disabled = false, icon, fullWidth = true, style }: Props) {
+export function Button({ label, onPress, variant = 'primary', disabled = false, icon, fullWidth = true, onDisabledPress, style }: Props) {
   const { colors } = useTheme();
   const isText = variant === 'text';
   const textColor = variant === 'primary' ? (disabled ? colors.disabledText : colors.onAccent) : variant === 'outline' ? colors.text : colors.accentText;
@@ -31,10 +33,10 @@ export function Button({ label, onPress, variant = 'primary', disabled = false, 
     variant === 'primary'
       ? { height: 56, ...(disabled ? { backgroundColor: colors.disabled } : softShadow(colors, 1.3)) }
       : variant === 'outline'
-        ? { height: 56, borderWidth: 1.5, borderColor: colors.lineStrong, backgroundColor: colors.glassFill }
+        ? { height: 56, borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.glassFill }
         : { height: 48, backgroundColor: 'transparent' };
   const gradient = variant === 'primary' && !disabled && !custom;
-  return (
+  const button = (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -56,6 +58,15 @@ export function Button({ label, onPress, variant = 'primary', disabled = false, 
       ) : null}
     </Pressable>
   );
+  // a disabled button takes no touches, so a plain wrapper behind it receives the press and can explain what is missing
+  if (disabled && onDisabledPress) {
+    return (
+      <Pressable accessible={false} onPress={onDisabledPress} style={fullWidth ? styles.full : undefined}>
+        {button}
+      </Pressable>
+    );
+  }
+  return button;
 }
 
 const styles = StyleSheet.create({

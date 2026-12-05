@@ -11,6 +11,7 @@ import { useServer } from '../server/connection';
 import { homeRouteFor } from '../server/roleRoutes';
 import { useStartChoice } from '../server/startChoice';
 import { useSettings, useT } from '../store/settings';
+import { HelperCallout, OfflineBanner } from '../ui/feedback';
 import { useTheme } from '../ui/ThemeProvider';
 import type { Palette } from '../ui/theme';
 
@@ -56,6 +57,7 @@ export default function Login() {
       <Pressable testID="dev-server-options" accessible={false} style={styles.devReveal} onLongPress={() => setShowServer((v) => !v)}>
         <IconTile icon="lock-closed-outline" tone="teal" />
       </Pressable>
+      <OfflineBanner />
       <View style={styles.head}>
         <AppText variant="h1" color={colors.text}>{t('login.title')}</AppText>
         <AppText variant="body" color={colors.muted}>{t('login.subtitle')}</AppText>
@@ -92,7 +94,7 @@ export default function Login() {
           </View>
         </View>
         {error ? (
-          <AppText variant="body" color={colors.text} accessibilityRole="alert" accessibilityLiveRegion="polite">{errorKey ? t(errorKey.key, { status: errorKey.status ?? '' }) : error}</AppText>
+          <HelperCallout icon="alert-circle-outline" text={errorKey ? t(errorKey.key, { status: errorKey.status ?? '' }) : error} />
         ) : null}
       </Card>
       <Card style={styles.form}>

@@ -6,6 +6,10 @@ import { Button } from '../components/Button';
 import { Page, useSafetyStyles } from '../components/SafetyUI';
 import { AssessmentPanel } from '../doctor/AssessmentPanel';
 import { CareBadge } from '../doctor/CareBadge';
+import { careColors, careKey } from '../doctor/careLevel';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
+import { DoctorOnlyBadge } from '../ui/feedback';
+import { CARD_STAGGER_MS, enterDown } from '../ui/motion';
 import { answerChanges, verdictChanges } from '../doctor/auditModel';
 import { useT } from '../store/settings';
 import { Chip } from '../ui/Chip';
@@ -96,7 +100,9 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
   const { colors } = useTheme();
   const t = useT();
   const styles = useMemo(() => makeStyles(colors), [colors]);
+  const reduceMotion = useReducedMotion();
   const { gate } = report;
+  const accent = careColors(careKey(gate.verdict, gate.level), colors).border;
   const [details, setDetails] = useState(false);
   const [audit, setAudit] = useState<AuditTrail | null>(null);
   const load = extras.loadAudit;
@@ -114,7 +120,7 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
   const flips = audit ? verdictChanges(audit.gateRuns) : null;
   const verdictWords = t(gate.verdict === 'RED_FLAG' ? 'serverUi.chipUrgent' : gate.verdict === 'CLARIFY' ? 'serverUi.chipNotSure' : 'serverUi.chipSafe');
   return <View style={styles.col}>
-    <GlassCard airy padding={14} style={styles.head} accessibilityLabel={`${t('doctorReport.demoOnly')} ${t('doctorReport.draft')}`}>
+    <GlassCard airy padding={14} style={[styles.head, { borderStartWidth: 5, borderStartColor: accent }]} accessibilityLabel={`${t('doctorReport.demoOnly')} ${t('doctorReport.draft')}`}>
       <AppText variant="h3" accessibilityRole="header">{extras.patientName?.trim() || t('doctorUi.patient')}</AppText>
       {report.region ? <AppText variant="secondary" color={colors.muted}>{t('doctorReport.region', { region: regionName(report.region) })}</AppText> : null}
       <View style={styles.badges}>
@@ -198,7 +204,8 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
 
     {ranked ? <>
       <Section title={t('doctorReport.differentialTitle')} hint={t('doctorReport.differentialHint')}>
-        {report.differential.map((item, i) => <View key={item.conditionId ?? i} style={[styles.item, item.flagged && styles.danger]}
+        <DoctorOnlyBadge />
+        {report.differential.map((item, i) => <Animated.View key={item.conditionId ?? i} entering={enterDown(reduceMotion, i, CARD_STAGGER_MS)} style={[styles.item, item.flagged && styles.danger]}
           accessible accessibilityLabel={`${t('doctorReport.rank', { n: item.rank ?? i + 1 })}. ${item.flagged ? `${t('doctorReport.danger')}. ` : ''}${item.condition}`}>
           <View style={styles.line}>
             <View style={[styles.rank, { backgroundColor: colors.accentTint }]}><AppText variant="secondary" color={colors.accentText} style={styles.bold}>{String(item.rank ?? i + 1)}</AppText></View>
@@ -216,7 +223,7 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
             <AppText variant="secondary" color={colors.muted}>{item.label ?? t('doctorReport.draft')}</AppText>
             {typeof item.score === 'number' ? <AppText variant="secondary" color={colors.muted}>{t('doctorReport.score', { score: item.score })}</AppText> : null}
           </> : null}
-        </View>)}
+        </Animated.View>)}
       </Section>
 
       <Section title={t('doctorReport.writeUpTitle')} open={false}>

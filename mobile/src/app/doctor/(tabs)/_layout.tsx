@@ -13,7 +13,7 @@ const TABS: Record<string, { icon: NavItem['icon']; active: NavItem['icon']; lab
   profile: { icon: 'person-outline', active: 'person', label: 'tabs.profile' },
 };
 
-/** The patient's floating bottom bar (the same component), with the doctor's five tabs. */
+/** The patient's docked bottom bar (the same component), with the doctor's five tabs. */
 function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const t = useT();
   const items: NavItem[] = state.routes.map((route, i) => {

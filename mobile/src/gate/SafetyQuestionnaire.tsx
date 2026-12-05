@@ -13,6 +13,7 @@ import { dangerQuestions } from '../flow/dangerQuestions';
 import { useScene } from '../ui/scene';
 import { BotBubble, ChipRow } from '../ui/chat';
 import { Chip } from '../ui/Chip';
+import { HelperCallout } from '../ui/feedback';
 import { SceneSheetContent, useSceneStep } from '../ui/SceneSheetContent';
 import { useTheme } from '../ui/ThemeProvider';
 import { useSession } from '../store/session';
@@ -184,6 +185,8 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
             {reason === 'review' && <AppText variant="secondary" color={colors.muted}>Change your answer if it was not right. Everything is worked out again.</AppText>}
             {helpFor(sessionRegion(), question.questionId) && !prompt?.choices && <AppText variant="secondary" color={colors.muted}>{helpFor(sessionRegion(), question.questionId)}</AppText>}
             {(unsure || reason === 'clarify') && <>
+              {/* calm amber: why one more answer is needed (presentation only; the fixed clarification below is unchanged) */}
+              <HelperCallout text={t('ux.clarifyWhy')} testID="clarify-why" icon="help-circle-outline" />
               <AppText variant="secondary" color={colors.muted}>{question.clarification}</AppText>
               <AppText variant="secondary" color={colors.muted}>If you still cannot tell, choose Not sure again. We will suggest that a doctor checks this with you.</AppText>
             </>}
@@ -205,6 +208,7 @@ export function SafetyQuestionnaire({ clarify = false }: { clarify?: boolean }) 
         {reason === 'review' && <AppText variant="secondary" color={colors.muted}>Change your answer if it was not right. Everything is worked out again.</AppText>}
         {helpFor(sessionRegion(), question.questionId) && !prompt?.choices && <AppText variant="secondary" color={colors.muted}>{helpFor(sessionRegion(), question.questionId)}</AppText>}
         {(unsure || reason === 'clarify') && <>
+          <HelperCallout text={t('ux.clarifyWhy')} testID="clarify-why" icon="help-circle-outline" />
           <AppText variant="secondary" color={colors.muted}>{question.clarification}</AppText>
           <AppText variant="secondary" color={colors.muted}>If you still cannot tell, choose Not sure again. We will suggest that a doctor checks this with you.</AppText>
         </>}

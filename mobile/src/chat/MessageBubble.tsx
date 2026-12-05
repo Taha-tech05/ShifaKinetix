@@ -3,6 +3,7 @@ import { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useT } from '../store/settings';
+import { BotBadge } from '../ui/chat';
 import { useTheme } from '../ui/ThemeProvider';
 import { font } from '../ui/theme';
 import { useEnterStyle } from './useEnterStyle';
@@ -19,7 +20,7 @@ interface Props {
   reduceMotion?: boolean;
 }
 
-/** One chat message. Assistant: left, neutral bubble. User: right, accent bubble with a check (so it never relies on colour alone). */
+/** One chat message. Assistant: left, crisp bubble with its circular badge. User: right, high-contrast reply bubble with a check (so it never relies on colour alone). */
 export const MessageBubble = memo(function MessageBubble({ role, text, label, animate = true, reduceMotion }: Props) {
   const { colors } = useTheme();
   const t = useT();
@@ -28,6 +29,7 @@ export const MessageBubble = memo(function MessageBubble({ role, text, label, an
   const mine = role === 'user';
   return (
     <Animated.View style={[styles.row, mine ? styles.rowUser : styles.rowBot, enter]}>
+      {mine ? null : <BotBadge />}
       <View
         accessible
         accessibilityRole="text"
@@ -35,13 +37,13 @@ export const MessageBubble = memo(function MessageBubble({ role, text, label, an
         style={[
           styles.bubble,
           mine ? styles.bubbleUser : styles.bubbleBot,
-          { backgroundColor: mine ? colors.accentFill : colors.bubble, borderColor: mine ? colors.accentFill : colors.glassBorder },
+          { backgroundColor: mine ? colors.userBubble : colors.botBubble, borderColor: mine ? colors.userBubble : colors.botBubbleBorder },
         ]}
       >
         {mine ? (
           <View style={styles.userLine}>
-            <Ionicons name="checkmark-circle" size={18} color={colors.onAccent} />
-            <Text style={[font.body, styles.userText, { color: colors.onAccent }]}>{text}</Text>
+            <Ionicons name="checkmark-circle" size={18} color={colors.onUserBubble} />
+            <Text style={[font.body, styles.userText, { color: colors.onUserBubble }]}>{text}</Text>
           </View>
         ) : (
           <>
@@ -55,11 +57,11 @@ export const MessageBubble = memo(function MessageBubble({ role, text, label, an
 });
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row' },
+  row: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   rowBot: { justifyContent: 'flex-start' },
   rowUser: { justifyContent: 'flex-end' },
-  bubble: { maxWidth: '88%', borderRadius: 22, borderWidth: 1, paddingHorizontal: 16, paddingVertical: 12, gap: 4 },
-  bubbleBot: { borderBottomStartRadius: 6 },
+  bubble: { maxWidth: '88%', borderRadius: 20, borderWidth: 1, paddingHorizontal: 16, paddingVertical: 12, gap: 4 },
+  bubbleBot: { borderBottomStartRadius: 6, flexShrink: 1 },
   bubbleUser: { borderBottomEndRadius: 6 },
   userLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   userText: { fontWeight: '700', flexShrink: 1 },

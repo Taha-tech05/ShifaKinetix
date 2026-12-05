@@ -7,6 +7,7 @@ import { useT } from '../../store/settings';
 import { BotBubble, ChipRow } from '../../ui/chat';
 import { Chip } from '../../ui/Chip';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
+import { HelperCallout } from '../../ui/feedback';
 import { useTheme } from '../../ui/ThemeProvider';
 import { useEffect, useRef, useState } from 'react';
 import { RadioCard } from '../../components/RadioCard';
@@ -35,6 +36,8 @@ export default function Body() {
   const extent = useExtent((s) => s.extent);
   const setExtent = useExtent((s) => s.setExtent);
   const [pickedExtent, setPickedExtent] = useState<PainExtent | null>(extent);
+  // a gentle amber hint when Next is pressed before what it needs is there (presentation only: nothing is saved or skipped)
+  const [hint, setHint] = useState<'region' | 'option' | null>(null);
   const askExtent = mode === 'exact' && painTraceEnabled();
   const previousSelection = useRef(selection);
   useEffect(() => {
@@ -61,16 +64,23 @@ export default function Body() {
           </ChipRow>
           {askExtent ? <>
             <BotBubble>{t('trace.howMany')}</BotBubble>
-            <RadioCard icon="radio-button-on-outline" title={t('trace.onePoint')} sub={t('trace.onePointSub')} selected={pickedExtent === 'one'} onPress={() => setPickedExtent('one')} />
-            <RadioCard icon="git-branch-outline" tone="navy" title={t('trace.several')} sub={t('trace.severalSub')} selected={pickedExtent === 'several'} onPress={() => setPickedExtent('several')} />
+            <RadioCard icon="radio-button-on-outline" title={t('trace.onePoint')} sub={t('trace.onePointSub')} selected={pickedExtent === 'one'} onPress={() => { setHint(null); setPickedExtent('one'); }} />
+            <RadioCard icon="git-branch-outline" tone="navy" title={t('trace.several')} sub={t('trace.severalSub')} selected={pickedExtent === 'several'} onPress={() => { setHint(null); setPickedExtent('several'); }} />
           </> : null}
-          <Button label={t('common.next')} disabled={askExtent && !pickedExtent} onPress={() => {
+          {hint === 'option' && askExtent && !pickedExtent ? <HelperCallout text={t('ux.pickOption')} /> : null}
+          <Button label={t('common.next')} disabled={askExtent && !pickedExtent} onDisabledPress={() => setHint('option')} onPress={() => {
             setExtent(askExtent ? pickedExtent : null);
             if (pickedExtent !== 'several' || !askExtent) clearSavedTrace();
             router.push('/report/confirm');
           }} />
         </>
-      ) : null}
+      ) : (
+        <>
+          {/* no spot yet: Next explains what is needed instead of doing nothing */}
+          {hint === 'region' ? <HelperCallout text={t('ux.pickRegion')} /> : null}
+          <Button label={t('common.next')} disabled onDisabledPress={() => setHint('region')} onPress={() => undefined} />
+        </>
+      )}
     </SceneSheetContent>
   );
 }

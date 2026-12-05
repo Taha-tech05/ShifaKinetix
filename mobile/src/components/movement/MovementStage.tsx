@@ -1,9 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
-import { AccessibilityInfo, ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { motionControl, replay } from '../../movement/animationStep';
 import { endFraction } from '../../movement/pose';
 import type { AnimControl } from '../../movement/animationStep';
@@ -11,7 +10,6 @@ import type { Movement } from '../../movement/movements';
 import type { Side } from '../../movement/rig';
 import type { BodyLayer } from '../../regions/types';
 import { useT } from '../../store/settings';
-import { gradients } from '../../theme';
 import { AppText } from '../AppText';
 import { Boundary } from '../body3d/Boundary';
 import { boxFocusView, createCameraRig, FOCUS_SECONDS, presetForBody, refocus, resetView, setPreset, startFocus } from '../body3d/cameraRig';
@@ -26,11 +24,11 @@ import { musclePool } from '../../dev/narrowingStub';
 import { approxTrackedIds, layerFor } from '../../narrowing/approxArea';
 import { SegmentedBody } from '../body3d/SegmentedBody';
 import { usePack } from '../body3d/usePack';
+import { StageFallback, StageLoading } from '../body3d/StageStatus';
 import { useScreenFocused } from '../body3d/useScreenFocused';
 import { useSession } from '../../store/session';
 import { MovementPlayer } from './MovementPlayer';
 import { useTheme } from '../../ui/ThemeProvider';
-import { lightPalette } from '../../ui/theme';
 import type { Palette } from '../../ui/theme';
 
 // EXPO_PUBLIC_SIMPLE_ANIM=1 shows the simple diagram instead of the 3D body (also used when 3D is switched off).
@@ -234,6 +232,14 @@ export const MovementStage = forwardRef<MovementStageHandle, Props>(function Mov
     [t],
   );
 
+  // "Reload 3D View" on the simplified diagram: clear the local failure flags and read the model again (not when 3D is switched off)
+  const reload3d = FORCE_SIMPLE || !pack.reload ? undefined : () => {
+    setTimedOut(false);
+    setCrashed(false);
+    setFirstFrame(false);
+    pack.reload?.();
+  };
+
   if (simple) {
     return (
       <View style={[styles.simple, style]}>
@@ -241,6 +247,7 @@ export const MovementStage = forwardRef<MovementStageHandle, Props>(function Mov
         <AppText variant="secondary" color={colors.muted} style={styles.note}>
           {t('movement.simplified')}
         </AppText>
+        {reload3d ? <StageFallback onReload={reload3d} /> : null}
       </View>
     );
   }
@@ -276,12 +283,7 @@ export const MovementStage = forwardRef<MovementStageHandle, Props>(function Mov
         </Boundary>
       ) : null}
       {!ready || !firstFrame ? (
-        <View style={styles.loading} pointerEvents="none">
-          <ActivityIndicator color={colors.accent} />
-          <AppText variant="secondary" color={lightPalette.muted}>
-            {t('body.loading3d')}
-          </AppText>
-        </View>
+        <StageLoading compact={!bare && height !== undefined && height < 260} />
       ) : bare ? (
         anchors ? <LeaderLabels width={boxWidth} anchors={screenPts.map((p) => ({ ...p, name: labelName(p.id) }))} /> : null
       ) : (
@@ -336,13 +338,14 @@ export const MovementStage = forwardRef<MovementStageHandle, Props>(function Mov
   );
 });
 
-/** The studio card (gradient) or, in scene mode, a transparent box. */
+/** The studio card (solid stage colour of the light or dark mode) or, in scene mode, a transparent box. */
 function Studio({ bare, style, onLayout, children }: { bare: boolean; style: StyleProp<ViewStyle>; onLayout: (e: LayoutChangeEvent) => void; children: React.ReactNode }) {
+  const { colors } = useTheme();
   if (bare) return <View style={style} onLayout={onLayout}>{children}</View>;
   return (
-    <LinearGradient colors={[...gradients.studio]} start={{ x: 0.5, y: 0.1 }} end={{ x: 0.5, y: 1 }} style={style} onLayout={onLayout}>
+    <View style={[{ backgroundColor: colors.stageBg }, style]} onLayout={onLayout}>
       {children}
-    </LinearGradient>
+    </View>
   );
 }
 
@@ -350,13 +353,12 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   box: { borderRadius: 24, overflow: 'hidden' },
   bare: { borderRadius: 0 },
   flex: { flex: 1 },
-  loading: { ...(StyleSheet.absoluteFill as object), alignItems: 'center', justifyContent: 'center', gap: 8 },
   simple: { gap: 6 },
   note: { textAlign: 'center' },
   layers: { position: 'absolute', top: 10, start: 10, flexDirection: 'row', gap: 6 },
   buttons: { position: 'absolute', bottom: 10, end: 10, flexDirection: 'row', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end', maxWidth: '100%' },
   hint: { position: 'absolute', top: 14, end: 12, maxWidth: '45%' },
-  pill: { minHeight: 44, minWidth: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 12, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.92)', borderWidth: 1.5, borderColor: colors.line },
+  pill: { minHeight: 44, minWidth: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 12, borderRadius: 22, backgroundColor: colors.controlFill, borderWidth: 1, borderColor: colors.line },
   pillOn: { backgroundColor: colors.chrome, borderColor: colors.chrome },
   bold: { fontWeight: '700' },
 });

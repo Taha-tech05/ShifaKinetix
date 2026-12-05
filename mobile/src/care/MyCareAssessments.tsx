@@ -11,6 +11,7 @@ import type { CareStatus, IntakeSummary } from '../server/intakeList';
 import { useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import { useTheme } from '../ui/ThemeProvider';
+import { RetryBanner } from '../ui/feedback';
 import { careError, CareError } from './careError';
 import { isConcern, listFollowUpSummary } from './followUpApi';
 import type { FollowUpState } from './followUpApi';
@@ -123,8 +124,7 @@ export function MyCareAssessments({ api, shared, focused, recentId = null, initi
 
   return (
     <View style={styles.stack}>
-      {listed && error ? <AppText variant="secondary" accessibilityRole="alert">{t('care.listFailed')}</AppText> : null}
-      {listed && error ? <Button variant="outline" label={t('care.listRetry')} onPress={retry} /> : null}
+      {listed && error ? <RetryBanner testID="list-failed" message={t('care.listFailed')} onRetry={retry} /> : null}
       {!listed ? <Card tone="gray"><AppText variant="body">{t('care.threadNotConnected')}</AppText></Card> : null}
       {choices.length > 0 || latest ? <AppText variant="bodyStrong" accessibilityRole="header">{t('care.consultationsTitle')}</AppText> : null}
       {latest ? (

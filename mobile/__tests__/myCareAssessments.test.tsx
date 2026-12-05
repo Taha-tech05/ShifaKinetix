@@ -122,11 +122,11 @@ test('a failed list can be tried again, with nothing else on the screen and also
     list = () => json({}, 503);
     await render({ recentId });
     list = good;
-    await act(async () => { button('Try again').props.onPress(); });
+    await act(async () => { button('Retry').props.onPress(); });
     await flush();
     await flush();
     expect(button('Neck · 2026-11-20')).toBeDefined();
-    expect(button('Try again')).toBeUndefined();
+    expect(button('Retry')).toBeUndefined();
     act(() => tree.unmount());
   }
   await render();

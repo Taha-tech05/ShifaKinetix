@@ -11,10 +11,11 @@ export default function DoctorThreadRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const intakeId = Array.isArray(id) ? id[0] : id;
   if (!doctor || !intakeId) return <DoctorRequired title={t('doctorThreads.detailTitle')} />;
-  // the page does not scroll: the messages do, and the message box stays at the bottom
+  // the page does not scroll: the workspace header is fixed, its tabs scroll, and the message box stays at the bottom.
+  // Back sits in the workspace header (one Back only); the top bar keeps SOS and the role chip.
   return (
-    <Screen scroll={false} title={t('doctorThreads.detailTitle')} roleLabel={t('serverUi.roleDoctorChip')} onBack={() => router.back()} compact>
-      <ThreadDetail api={doctor.api} id={intakeId} />
+    <Screen scroll={false} title={t('doctorThreads.detailTitle')} roleLabel={t('serverUi.roleDoctorChip')} compact>
+      <ThreadDetail api={doctor.api} id={intakeId} onBack={() => router.back()} />
     </Screen>
   );
 }

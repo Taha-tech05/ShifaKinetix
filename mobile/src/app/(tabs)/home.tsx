@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { I18nManager, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { I18nManager, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../../components/AppText';
 import { SosButton } from '../../components/SosButton';
@@ -13,12 +13,12 @@ import { FloatingControl } from '../../ui/FloatingControl';
 import { GlassCard } from '../../ui/GlassCard';
 import { GradientBackground } from '../../ui/GradientBackground';
 import { LanguageMenu } from '../../ui/LanguageMenu';
+import { CARD_STAGGER_MS, PressScale, enterDown } from '../../ui/motion';
+import { OfflineBanner } from '../../ui/feedback';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { useTheme, useThemePref } from '../../ui/ThemeProvider';
 import type { Palette } from '../../ui/theme';
 
-/** Cards ease in one after the other, top to bottom. The phone's reduce-motion setting turns this off. */
-const enter = (i: number) => FadeInDown.delay(i * 70).duration(380);
 
 const TILES: {
   icon: keyof typeof Ionicons.glyphMap;
@@ -46,6 +46,9 @@ export default function Home() {
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const setPref = useThemePref((s) => s.setPref);
   const insets = useSafeAreaInsets();
+  // cards spring in one after the other, top to bottom; the phone's reduce-motion setting turns this off
+  const reduceMotion = useReducedMotion();
+  const enter = (i: number) => enterDown(reduceMotion, i, CARD_STAGGER_MS);
   const t = useT();
   const chevron = I18nManager.isRTL ? 'chevron-back' : 'chevron-forward';
   const [query, setQuery] = useState('');
@@ -72,6 +75,7 @@ export default function Home() {
           <LanguageMenu />
           <SosButton />
         </View>
+        <OfflineBanner />
 
         <Animated.View entering={enter(1)}>
           <GlassCard airy row padding={0} style={styles.search}>
@@ -149,8 +153,8 @@ export default function Home() {
         {tiles.length === 0 ? <AppText variant="secondary" color={colors.muted}>{t('home.noMatch')}</AppText> : null}
         <Animated.View entering={enter(5)} style={styles.tiles}>
           {tiles.map((tile) => (
-            <Pressable
-              key={tile.label}
+            <View key={tile.label} style={styles.grow}>
+            <PressScale
               accessibilityRole="button"
               accessibilityLabel={tile.href === '/book' ? `${t(tile.label)}, ${t('home.notInDemo')}` : t(tile.label)}
               onPress={() => router.push(tile.href as never)}
@@ -163,7 +167,8 @@ export default function Home() {
                 {t(tile.label)}
               </AppText>
               {tile.href === '/book' ? <AppText variant="secondary" color={colors.muted} style={styles.tileLabel}>{t('home.notInDemo')}</AppText> : null}
-            </Pressable>
+            </PressScale>
+            </View>
           ))}
         </Animated.View>
       </ScrollView>
@@ -187,8 +192,8 @@ const makeStyles = (colors: Palette) =>
       overflow: 'hidden',
       backgroundColor: colors.accentFill,
       borderColor: colors.accentFill,
-      borderWidth: 2,
-      shadowOpacity: 0.3,
+      borderWidth: 1,
+      shadowOpacity: 0.18,
     },
     cardHead: {
       flexDirection: 'row',
@@ -197,7 +202,6 @@ const makeStyles = (colors: Palette) =>
       paddingHorizontal: 18,
       paddingVertical: 12,
       borderBottomWidth: 1,
-      backgroundColor: 'rgba(0,0,0,0.12)',
     },
     overviewBody: {
       flexDirection: 'row',
@@ -231,9 +235,9 @@ const makeStyles = (colors: Palette) =>
       paddingVertical: 12,
       paddingHorizontal: 4,
       borderRadius: 22,
-      backgroundColor: colors.dashFill,
+      backgroundColor: colors.cardFill,
       borderWidth: 1,
-      borderColor: colors.glassBorder,
+      borderColor: colors.line,
     },
     tileIcon: {
       width: 48,

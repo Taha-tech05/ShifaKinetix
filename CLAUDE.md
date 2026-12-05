@@ -90,9 +90,9 @@
 
 ## 7. UI tasks
 - Presentation only: keep routes, props, callbacks, data flow.
-- The 3D body is full screen with no box, keeps its original theme in light and dark mode, and is hidden during red-flag questions.
+- The 3D body is full screen with no box and is hidden during red-flag questions. **Redesign decision by Taha (2026-12-05):** the 3D stage background follows the app mode (`stageBg`: `#F4F6F8` light, `#0B0F17` dark), replacing the fixed original studio background. The app opens in light mode by default; dark mode is a toggle. Surfaces are solid (no translucent glass).
 - All colours come from the theme (`mobile/src/theme/colors.ts`, `mobile/src/ui/theme.ts`) and the reference images in `docs/design/`. No hard-coded colours.
-- Red is for red-flag and SOS only.
+- Red is for red flags, SOS and the EMERGENCY and URGENT care levels only (decision by Taha, 2026-12-05). Errors, offline, sync failures, validation hints and "Not sure" use the amber warning colour, never red.
 - Chat history persists (append only, keep scroll).
 - Support Urdu RTL (`mobile/src/i18n/`), accessibility labels, 44pt targets, reduced motion.
 

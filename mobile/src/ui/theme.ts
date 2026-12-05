@@ -1,9 +1,7 @@
 // The one place colours are defined for the app UI. Screens read them with useTheme(); nothing else hard-codes a colour.
-// Every value is taken from the two reference images in docs/design:
-//  - light: download.jpg  (teal-to-peach background, white glass, teal buttons and nav "+")
-//  - dark:  994f54f213098931e5ce7d04ff63cbaa.webp  (steel-blue background, light glass, lime accent)
-// "scene" is the palette of the symptom flow's sheet and floating controls: always the dark reference, in light and dark app mode.
-// The 3D body itself keeps its original studio background (`studio`).
+// Redesign (Taha's decision, 2026-12-05): solid "Clinical Studio" light palette (default) and "Obsidian Clinical" dark palette,
+// from the references in docs/design. No translucent glass: surfaces are solid with 1px borders.
+// "scene" is kept for the unused result card. The 3D body sits on `stageBg`, which now follows light or dark mode.
 import type { ViewStyle } from 'react-native';
 
 export interface Palette {
@@ -54,10 +52,12 @@ export interface Palette {
   danger: string;
   dangerDark: string;
   dangerTint: string;
+  dangerBorder: string;
   /** WARNING: safety and instruction notes, "not sure" clarifiers, the demo notice, errors. Always with a warning icon. */
   caution: string;
   cautionBase: string;
   cautionTint: string;
+  cautionBorder: string;
   /** muscles that may be involved (never red or orange, never a score) */
   involved: string;
   involvedTint: string;
@@ -65,118 +65,155 @@ export interface Palette {
   ai: string;
   aiTint: string;
   safe: string;
+  /** SAFE / ROUTINE / synced: icons, dots and borders (text uses `safe`) */
+  safeBase: string;
   safeTint: string;
+  safeBorder: string;
   neutral: string;
   disabled: string;
   disabledText: string;
   scrim: string;
   shadow: string;
   blurTint: 'light' | 'dark';
+  /** solid background behind the 3D body (Taha's decision 2026-12-05: replaces the old fixed studio gradient) */
+  stageBg: string;
+  /** the solid chat/question sheet over the 3D stage */
+  sheetSurface: string;
+  sheetBorder: string;
+  /** assistant message bubble and its 1px border */
+  botBubble: string;
+  botBubbleBorder: string;
+  /** the patient's own reply bubble and the text on it */
+  userBubble: string;
+  onUserBubble: string;
 }
 
 export const lightPalette: Palette = {
-  // the reference's phone screens are frosted near-white: a faint teal at the left edge, a faint peach at the right
-  gradient: ['#CBE3E1', '#E3E6E1', '#F3E1D8'],
-  opaqueCards: false,
-  text: '#0A2A2E',
-  muted: '#456569',
-  accent: '#0AABA7',
-  accentFrom: '#1A9EA3',
-  accentFill: '#0E8487',
-  accentText: '#066E6B',
-  accentTint: 'rgba(10,171,167,0.16)',
+  // "Clinical Studio" (Taha's redesign, 2026-12-05): solid off-white canvas, solid white surfaces with 1px borders, clinical teal
+  gradient: ['#F4F6F8', '#F4F6F8', '#F4F6F8'],
+  opaqueCards: true,
+  text: '#0F172A',
+  muted: '#475569',
+  accent: '#0F766E',
+  accentFrom: '#0F766E',
+  accentFill: '#0F766E',
+  accentText: '#0F766E',
+  accentTint: '#E6F4F2',
   onAccent: '#FFFFFF',
-  pin: '#0D817E',
-  glassFill: 'rgba(255,255,255,0.5)',
-  glassBorder: 'rgba(255,255,255,0.9)',
-  // tinted frosted glass: close to the screen's own tone, set apart by a light edge (as the cards of the references)
-  cardFill: 'rgba(240,246,244,0.62)',
-  dashFill: 'rgba(255,255,255,0.28)',
-  surface: 'rgba(250,252,251,0.9)',
-  sheet: 'rgba(250,247,244,0.62)',
-  sheetFallback: 'rgba(250,247,244,0.95)',
+  pin: '#0F766E',
+  glassFill: '#FFFFFF',
+  glassBorder: '#E2E8F0',
+  cardFill: '#FFFFFF',
+  dashFill: '#FFFFFF',
+  surface: '#FFFFFF',
+  sheet: '#FFFFFF',
+  sheetFallback: '#FFFFFF',
   menuFill: '#FFFFFF',
-  bubble: 'rgba(255,255,255,0.9)',
-  navFill: '#DCE3E3',
-  controlFill: 'rgba(255,255,255,0.86)',
-  page: '#E3E6E1',
-  chrome: '#0A2A2E',
-  line: 'rgba(10,42,46,0.12)',
-  lineStrong: 'rgba(10,42,46,0.3)',
-  track: 'rgba(10,42,46,0.14)',
-  danger: '#C8372D',
-  dangerDark: '#A32B22',
-  dangerTint: 'rgba(200,55,45,0.12)',
-  caution: '#7A4E00',
-  cautionBase: '#B7791F',
-  cautionTint: 'rgba(255,236,190,0.94)',
-  involved: '#0B6A82',
-  involvedTint: 'rgba(11,106,130,0.14)',
-  ai: '#5338B8',
-  aiTint: 'rgba(83,56,184,0.12)',
-  safe: '#1F6B4A',
-  safeTint: 'rgba(31,107,74,0.12)',
-  neutral: 'rgba(255,255,255,0.5)',
-  disabled: 'rgba(10,42,46,0.14)',
-  disabledText: '#3D5A5B',
-  scrim: 'rgba(10,26,40,0.45)',
-  shadow: '#5E7F7C',
+  bubble: '#F8FAFC',
+  navFill: '#EEF2F5',
+  controlFill: '#FFFFFF',
+  page: '#F4F6F8',
+  chrome: '#0F172A',
+  line: '#E2E8F0',
+  lineStrong: '#CBD5E1',
+  track: '#E2E8F0',
+  danger: '#DC2626',
+  dangerDark: '#B91C1C',
+  dangerTint: '#FEF2F2',
+  dangerBorder: '#FECACA',
+  // warning: #D97706 for icons, borders and fills; text on the warning fill uses the darker amber so it stays readable (4.5:1)
+  caution: '#92400E',
+  cautionBase: '#D97706',
+  cautionTint: '#FFFBEB',
+  cautionBorder: '#FDE68A',
+  involved: '#0E7490',
+  involvedTint: '#ECFEFF',
+  ai: '#5B3FC4',
+  aiTint: '#F3F0FF',
+  safe: '#047857',
+  safeBase: '#059669',
+  safeTint: '#ECFDF5',
+  safeBorder: '#A7F3D0',
+  neutral: '#F1F5F9',
+  disabled: '#E2E8F0',
+  disabledText: '#475569',
+  scrim: 'rgba(15,23,42,0.45)',
+  shadow: '#0F172A',
   blurTint: 'light',
+  stageBg: '#F4F6F8',
+  sheetSurface: '#FFFFFF',
+  sheetBorder: '#E2E8F0',
+  botBubble: '#F8FAFC',
+  botBubbleBorder: '#E2E8F0',
+  userBubble: '#111827',
+  onUserBubble: '#FFFFFF',
 };
 
 export const darkPalette: Palette = {
-  gradient: ['#27527A', '#2D577B', '#34597A'],
-  opaqueCards: false,
-  text: '#FFFFFF',
-  muted: '#E0EAF3',
-  accent: '#C9F27A',
-  accentFrom: '#C9F27A',
-  accentFill: '#C9F27A',
-  accentText: '#C9F27A',
-  accentTint: 'rgba(201,242,122,0.18)',
-  onAccent: '#10304A',
-  pin: '#C9F27A',
-  glassFill: 'rgba(255,255,255,0.12)',
-  glassBorder: 'rgba(255,255,255,0.22)',
-  cardFill: 'rgba(255,255,255,0.12)',
-  dashFill: 'rgba(255,255,255,0.08)',
-  surface: 'rgba(255,255,255,0.16)',
-  sheet: 'rgba(46,84,120,0.58)',
-  sheetFallback: 'rgba(46,84,120,0.96)',
-  menuFill: '#2E5478',
-  bubble: 'rgba(66,104,139,0.92)',
-  navFill: '#2A5272',
-  controlFill: 'rgba(31,68,104,0.9)',
-  page: '#2A5578',
-  chrome: '#C9F27A',
-  line: 'rgba(255,255,255,0.2)',
-  lineStrong: 'rgba(255,255,255,0.45)',
-  track: 'rgba(255,255,255,0.22)',
-  danger: '#FF8A7E',
-  dangerDark: '#FFA79E',
-  dangerTint: 'rgba(255,138,126,0.2)',
-  caution: '#FFE08A',
-  cautionBase: '#FFD25E',
-  cautionTint: 'rgba(255,210,94,0.2)',
-  involved: '#8BE9F5',
-  involvedTint: 'rgba(139,233,245,0.2)',
-  ai: '#D2C6FF',
-  aiTint: 'rgba(210,198,255,0.22)',
-  safe: '#9BEBC0',
-  safeTint: 'rgba(155,235,192,0.18)',
-  neutral: 'rgba(255,255,255,0.1)',
-  disabled: 'rgba(255,255,255,0.16)',
-  disabledText: '#C9D8E6',
-  scrim: 'rgba(5,15,28,0.55)',
-  shadow: '#0B1B2E',
+  // "Obsidian Clinical": deep obsidian canvas, solid elevated slate cards, medical teal; no translucent glass
+  gradient: ['#0B0F17', '#0B0F17', '#0B0F17'],
+  opaqueCards: true,
+  text: '#F8FAFC',
+  muted: '#94A3B8',
+  accent: '#14B8A6',
+  accentFrom: '#14B8A6',
+  accentFill: '#14B8A6',
+  accentText: '#2DD4BF',
+  accentTint: '#0F2E2C',
+  onAccent: '#042F2E',
+  pin: '#14B8A6',
+  glassFill: '#131A26',
+  glassBorder: '#1F2937',
+  cardFill: '#131A26',
+  dashFill: '#131A26',
+  surface: '#1A2232',
+  sheet: '#131A26',
+  sheetFallback: '#131A26',
+  menuFill: '#1A2232',
+  bubble: '#1E293B',
+  navFill: '#1A2232',
+  controlFill: '#131A26',
+  page: '#0B0F17',
+  chrome: '#14B8A6',
+  line: '#1F2937',
+  lineStrong: '#334155',
+  track: '#1F2937',
+  danger: '#F87171',
+  dangerDark: '#FCA5A5',
+  dangerTint: '#450A0A',
+  dangerBorder: '#7F1D1D',
+  caution: '#FBBF24',
+  cautionBase: '#FBBF24',
+  cautionTint: '#451A03',
+  cautionBorder: '#78350F',
+  involved: '#67E8F9',
+  involvedTint: '#0C2A33',
+  ai: '#C4B5FD',
+  aiTint: '#241D3D',
+  safe: '#34D399',
+  safeBase: '#34D399',
+  safeTint: '#064E3B',
+  safeBorder: '#065F46',
+  neutral: '#1E293B',
+  disabled: '#1F2937',
+  disabledText: '#94A3B8',
+  scrim: 'rgba(0,0,0,0.6)',
+  shadow: '#000000',
   blurTint: 'dark',
+  stageBg: '#0B0F17',
+  sheetSurface: '#131A26',
+  sheetBorder: '#1F2937',
+  botBubble: '#1E293B',
+  botBubbleBorder: '#334155',
+  userBubble: '#14B8A6',
+  onUserBubble: '#042F2E',
 };
 
 /** Kept for the unused result card; the symptom flow itself follows the app's light or dark palette. */
 export const scenePalette: Palette = { ...darkPalette };
 
-/** The 3D body's own background: unchanged from the original app (it is the same in light and dark mode). */
-export const studio = ['#FFFFFF', '#E3F1F1', '#CFE0E8'] as const;
+/** The 3D body's light background as a gradient stop list (kept for older callers); screens should use `colors.stageBg`. */
+export const studio = ['#F4F6F8', '#F4F6F8', '#F4F6F8'] as const;
 
 export type Scheme = 'light' | 'dark' | 'scene';
 export const palettes: Record<Scheme, Palette> = { light: lightPalette, dark: darkPalette, scene: scenePalette };

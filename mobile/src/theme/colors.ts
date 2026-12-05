@@ -39,7 +39,7 @@ export const gradients = {
   progress: ['#2F7F7F', '#5FB0B0'],
   logo: ['#5FB0B0', '#2F7F7F'],
   avatar: ['#6FBABA', '#2F7F7F'],
-  studio: ['#FFFFFF', '#E3F1F1', '#CFE0E8'],
+  studio: ['#F4F6F8', '#F4F6F8', '#F4F6F8'],
 } as const;
 
 export type ColorName = keyof typeof colors;

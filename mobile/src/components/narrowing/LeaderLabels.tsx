@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '../AppText';
 import { useMemo } from 'react';
-import { lightPalette } from '../../ui/theme';
+import { useTheme } from '../../ui/ThemeProvider';
 import type { Palette } from '../../ui/theme';
 
 export interface LabelAnchor {
@@ -33,8 +33,8 @@ export function spreadLabels(ys: number[], min = ROW): number[] {
  * muscle by a thin horizontal line and a dot. Labels alternate sides so they do not crowd.
  */
 export function LeaderLabels({ anchors, width }: { anchors: LabelAnchor[]; width: number }) {
-  // the labels sit on the 3D body, whose background is the light studio in light AND dark app mode: always dark ink on a white pill
-  const colors = lightPalette;
+  // the 3D stage follows the app mode (Taha, 2026-12-05): a solid pill on the mode's sheet surface, with the mode's text colour
+  const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   if (anchors.length === 0 || width <= 0) return null;
   const ys = spreadLabels(anchors.map((a) => a.y));
@@ -64,7 +64,7 @@ export function LeaderLabels({ anchors, width }: { anchors: LabelAnchor[]; width
 
 const makeStyles = (colors: Palette) => StyleSheet.create({
   line: { position: 'absolute', height: 1.5, backgroundColor: colors.chrome },
-  dot: { position: 'absolute', width: 8, height: 8, borderRadius: 4, backgroundColor: colors.chrome, borderWidth: 1.5, borderColor: '#FFFFFF' },
-  label: { position: 'absolute', minHeight: 26, justifyContent: 'center', paddingHorizontal: 6, borderRadius: 8, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: colors.lineStrong },
+  dot: { position: 'absolute', width: 8, height: 8, borderRadius: 4, backgroundColor: colors.chrome, borderWidth: 1.5, borderColor: colors.sheetSurface },
+  label: { position: 'absolute', minHeight: 26, justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999, backgroundColor: colors.sheetSurface, borderWidth: 1, borderColor: colors.sheetBorder },
   text: { fontWeight: '700', fontSize: 13, lineHeight: 16 },
 });

@@ -73,11 +73,11 @@ describe('the doctor list', () => {
     expect(urls()).toHaveLength(2);
     expect(urls()[1]).toContain('offset=0');
   });
-  test('a failed load shows a plain error and Try again works', async () => {
+  test('a failed load shows a plain error and Retry works', async () => {
     request.mockResolvedValueOnce(json({}, 500)).mockResolvedValueOnce(json({ threads: [summary(1)], total: 1 }));
     await render();
     expect(text()).toContain('Could not load');
-    await press('Try again');
+    await press('Retry');
     expect(text()).toContain('Name 1');
   });
   test('a malformed answer is not shown', async () => {

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
@@ -9,12 +10,15 @@ import { Problem } from '../server/ServerScreen';
 import { useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import { spacing } from '../theme';
+import { CARD_STAGGER_MS, enterDown, SkeletonLines } from '../ui/motion';
 import { useTheme } from '../ui/ThemeProvider';
+import { UrgencyEdge } from './urgencyAccent';
 import { CaseAssignment } from './CaseAssignment';
 import { CheckInsPanel } from './CheckInsPanel';
 import { FollowUpChips } from './FollowUpChips';
 import { CaseReport } from './ThreadDetail';
 import { openThread } from './ThreadList';
+import { openSentCase } from './SentCaseDetail';
 import { listSent, replyProblem, replySent } from './sentApi';
 import type { SentCase } from './sentApi';
 
@@ -42,10 +46,12 @@ function SentRow({ api, item, reload }: { api: ApiClient; item: SentCase; reload
   };
 
   return (
-    <Card style={item.state === 'escalated' ? { borderColor: colors.danger, borderWidth: 2 } : undefined}>
+    <Card style={[styles.card, item.state === 'escalated' ? { borderColor: colors.dangerBorder } : null]}>
+      <UrgencyEdge urgency={item.state === 'escalated' ? 'ESCALATED' : item.state === 'replied' ? 'ROUTINE' : 'ACTIVE'} />
       <AppText variant="bodyStrong" color={colors.text}>{name}</AppText>
       <AppText variant="secondary" color={colors.muted}>{[area, item.sentAt ?? ''].filter(Boolean).join(' · ')}</AppText>
       <AppText variant="secondary" color={item.state === 'escalated' ? colors.dangerDark : colors.text}>{t(STATE_LABEL[item.state])}</AppText>
+      <Button icon="arrow-forward" label={t('uxWorkspace.openCase')} onPress={() => openSentCase(item.intakeId, item.patientName, item.region)} />
       <CaseAssignment api={api} intakeId={item.intakeId} />
       <CaseReport api={api} id={item.intakeId} />
       {item.state === 'sent' || item.state === 'replied' ? <FollowUpChips api={api} intakeId={item.intakeId} /> : null}
@@ -67,6 +73,7 @@ function SentRow({ api, item, reload }: { api: ApiClient; item: SentCase; reload
 export function SentCases({ api }: { api: ApiClient }) {
   const t = useT();
   const { colors } = useTheme();
+  const reduceMotion = useReducedMotion();
   const [items, setItems] = useState<SentCase[]>([]);
   const [total, setTotal] = useState(0);
   const [busy, setBusy] = useState(true);
@@ -94,9 +101,13 @@ export function SentCases({ api }: { api: ApiClient }) {
       <AppText variant="secondary" color={colors.muted}>{t('sentCases.note')}</AppText>
       <Button variant="outline" icon="refresh-outline" label={t('doctorThreads.refresh')} disabled={busy} onPress={() => { void load(0); }} />
       {failed ? <Problem text={t('sentCases.failed')} /> : null}
-      {busy && items.length === 0 && !failed ? <AppText accessibilityRole="alert" color={colors.muted}>{t('doctorThreads.loading')}</AppText> : null}
+      {busy && items.length === 0 && !failed ? <View style={styles.col}><SkeletonLines /><AppText accessibilityRole="alert" color={colors.muted}>{t('doctorThreads.loading')}</AppText></View> : null}
       {!busy && !failed && items.length === 0 ? <AppText color={colors.muted}>{t('sentCases.empty')}</AppText> : null}
-      {items.map((it) => <SentRow key={`${it.intakeId}:${it.state}`} api={api} item={it} reload={() => { void load(0); }} />)}
+      {items.map((it, i) => (
+        <Animated.View key={`${it.intakeId}:${it.state}`} entering={enterDown(reduceMotion, i, CARD_STAGGER_MS)}>
+          <SentRow api={api} item={it} reload={() => { void load(0); }} />
+        </Animated.View>
+      ))}
       {items.length < total && !failed ? <Button label={t('doctorThreads.loadMore')} disabled={busy} onPress={() => { void load(items.length); }} /> : null}
     </View>
   );
@@ -104,4 +115,5 @@ export function SentCases({ api }: { api: ApiClient }) {
 
 const styles = StyleSheet.create({
   col: { gap: spacing.md },
+  card: { paddingStart: 20 },
 });

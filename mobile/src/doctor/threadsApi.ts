@@ -1,3 +1,4 @@
+import { copyAnnotation, readAnnotation, type Annotation } from '../chat/annotation';
 import { ApiError } from '../storage/apiClient';
 import type { ApiClient } from '../storage/apiClient';
 
@@ -8,7 +9,11 @@ export const PAGE_SIZE = 20;
 
 export interface ThreadSummary { intakeId: string; patientId: string; patientName: string | null; status: ThreadStatus; escalatedAt: string | null; messageCount: number }
 export interface ThreadPage { threads: ThreadSummary[]; total: number }
-export interface ThreadMessage { id: number; role: 'patient' | 'assistant' | 'doctor'; kind: string; text: string; at: string }
+export interface ThreadMessage {
+  id: number; role: 'patient' | 'assistant' | 'doctor'; kind: string; text: string; at: string;
+  /** A doctor's 3D pins (`meta.annotation`), only on doctor messages; null when there is none or it is malformed. */
+  annotation: Annotation | null;
+}
 export interface Soap { label: string; subjective?: { patientWords?: string[]; note?: string }; objective: string[]; assessment: Record<string, unknown> & { note?: string }; plan: string[]; [k: string]: unknown }
 export interface Draft { id: number; version: number; author: string; status: 'draft' | 'edited' | 'approved'; soap: Soap; replyText: string; at: string }
 export interface Escalation { verdict: string; level: string; firedRules: string[] }
@@ -61,7 +66,8 @@ function parseMessage(v: unknown): ThreadMessage {
   const o = obj(v);
   const role = str(o.role);
   if (!['patient', 'assistant', 'doctor'].includes(role)) bad();
-  return { id: int(o.id), role: role as ThreadMessage['role'], kind: str(o.kind), text: str(o.text), at: str(o.at) };
+  return { id: int(o.id), role: role as ThreadMessage['role'], kind: str(o.kind), text: str(o.text), at: str(o.at),
+    annotation: role === 'doctor' ? readAnnotation(o.meta) : null };
 }
 function parseEscalation(v: unknown): Escalation | null {
   if (v === null || v === undefined) return null;
@@ -131,8 +137,9 @@ export const threadsApi = {
     const o = obj(await api.call('PUT', `/doctor/threads/${enc(id)}/draft`, body));
     return { draft: parseDraft(o.draft), warnings: parseWarnings(o.warnings) };
   }),
-  approve: (api: ApiClient, id: string, version: number): Promise<{ draft: Draft; threadStatus: ThreadStatus }> => run('approve', async () => {
-    const o = obj(await api.call('POST', `/doctor/threads/${enc(id)}/approve`, { version }));
+  /** `annotation` (3D pins, Taha's decision 2026-12-05) is sent only when given; its note is the draft's replyText (at most 280 characters). */
+  approve: (api: ApiClient, id: string, version: number, annotation?: Annotation): Promise<{ draft: Draft; threadStatus: ThreadStatus }> => run('approve', async () => {
+    const o = obj(await api.call('POST', `/doctor/threads/${enc(id)}/approve`, { version, ...(annotation ? { annotation: copyAnnotation(annotation) } : {}) }));
     return { draft: parseDraft(o.draft), threadStatus: status(o.threadStatus) };
   }),
 };

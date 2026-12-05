@@ -18,6 +18,7 @@ from sqlalchemy import Engine
 
 from app import ai_draft, case_send, chat, followup, phrase_detector, store, threads
 from app import llm as groq_llm
+from app.annotation import parse_annotation
 from app.gate import bank_for
 
 
@@ -293,15 +294,18 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
 
     @app.post("/doctor/threads/{intake_id}/approve")
     def approve_draft(intake_id: str, body: dict[str, Any] = Body(...), user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
-        """Approve the latest draft: its reply text becomes a doctor message the patient can read."""
+        """Approve the latest draft: its reply text becomes a doctor message the patient can read. An optional `annotation`
+        (3D pins, Taha's decision 2026-12-05; app/annotation.py) is stored with it."""
         with engine.begin() as c:
             readable_intake(c, intake_id, user)
             escalated_thread(c, intake_id)
             version = body.get("version")
             if not isinstance(version, int) or isinstance(version, bool):
                 raise error(422, "APPROVAL_MALFORMED", "version (the draft version being approved) is required.")
+            latest = threads.latest_draft(c, intake_id)  # an annotated reply's note is the draft text (at most 280 characters)
+            annotation = parse_annotation(body, latest["replyText"] if latest else "", error)
             try:
-                draft = threads.approve(c, intake_id, user["id"], version)
+                draft = threads.approve(c, intake_id, user["id"], version, annotation)
             except LookupError:
                 raise error(404, "DRAFT_NOT_FOUND", "There is no draft to approve.") from None
             except ValueError as problem:

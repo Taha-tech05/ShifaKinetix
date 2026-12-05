@@ -1,11 +1,13 @@
 import { useContext, useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useT } from '../../store/settings';
 import { BotBubble, UserBubble } from '../../ui/chat';
 import { Chip } from '../../ui/Chip';
 import { SceneHostContext, useScene } from '../../ui/scene';
 import { useTheme } from '../../ui/ThemeProvider';
 import { font } from '../../ui/theme';
+import { enterDown } from '../../ui/motion';
 import { enforceChatRules } from '../adapters';
 import { chatLog } from '../devLog';
 import type { LiveQuestion } from '../liveAdapters';
@@ -44,9 +46,9 @@ interface Props {
 }
 
 /**
- * One question in the chat, like the reference: the assistant's message (streams in), then one horizontal row of answer chips under it.
+ * One question in the chat, like the reference: the assistant's message (streams in), then a wrapping row of answer pills under it.
  * Tapping a chip puts that answer into the message box (it is not saved yet); Send saves it. Not sure and Skip are quieter chips at the
- * end of the same row. Only the options the question really has are drawn (plus Not sure, plus Skip where allowed): see liveAdapters.
+ * end of the same row (they wrap onto the next line when the row is full). Only the options the question really has are drawn (plus Not sure, plus Skip where allowed): see liveAdapters.
  */
 export function QuestionBlock({ lq, selectedId = null, changeable = false, disabled = false, onChoose, onChooseMany, selectedIds = [], extra, stream, reduceMotion }: Props) {
   const t = useT();
@@ -150,13 +152,22 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
       </BotBubble>
       {showChips ? (
         <View style={phase === 'ready' ? undefined : styles.waiting} pointerEvents={phase === 'ready' ? 'auto' : 'none'}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.chips} accessibilityLabel={q.text}>
-          {q.options.map((o) => (
-            <Chip key={o.id} compact emphasis="primary" label={o.label} selected={isOn(o.id)} disabled={disabled} onPress={() => (multi ? pickMany(o.id) : pick(o.id, o.id, 'chip'))} />
+        {/* compact pills that wrap onto more lines (RTL-safe: the row follows the layout direction), so every option and Not sure stay in view */}
+        <View testID="answer-chips" style={styles.chips} accessibilityLabel={q.text}>
+          {/* the quick replies arrive one after another (50 ms apart) once the question is in; remounted when ready so the stagger is seen */}
+          {q.options.map((o, i) => (
+            <Animated.View key={`${o.id}-${phase === 'ready' ? 'r' : 'w'}`} entering={phase === 'ready' ? enterDown(reduce, i) : undefined}>
+              <Chip pill emphasis="primary" label={o.label} selected={isOn(o.id)} disabled={disabled} onPress={() => (multi ? pickMany(o.id) : pick(o.id, o.id, 'chip'))} />
+            </Animated.View>
           ))}
-          {q.allow_not_sure === false ? null : <Chip compact emphasis="quiet" label={t('answer.notSure')} selected={current === NOT_SURE_ID} disabled={disabled} onPress={() => pick(NOT_SURE_ID, null, 'not_sure')} />}
-          {showSkip ? <Chip compact emphasis="quiet" label={t('movement.skip')} selected={current === SKIP_ID} disabled={disabled} onPress={() => pick(SKIP_ID, null, 'skip')} /> : null}
-        </ScrollView>
+          {/* Not sure is always there (a full-size pill, never hidden) */}
+          {q.allow_not_sure === false ? null : (
+            <Animated.View key={`ns-${phase === 'ready' ? 'r' : 'w'}`} entering={phase === 'ready' ? enterDown(reduce, q.options.length) : undefined}>
+              <Chip pill emphasis="quiet" icon="help-circle-outline" label={t('answer.notSure')} selected={current === NOT_SURE_ID} disabled={disabled} onPress={() => pick(NOT_SURE_ID, null, 'not_sure')} />
+            </Animated.View>
+          )}
+          {showSkip ? <Chip pill emphasis="quiet" label={t('movement.skip')} selected={current === SKIP_ID} disabled={disabled} onPress={() => pick(SKIP_ID, null, 'skip')} /> : null}
+        </View>
         </View>
       ) : (
         <View style={styles.answered}>
@@ -175,8 +186,8 @@ export function QuestionBlock({ lq, selectedId = null, changeable = false, disab
 
 const styles = StyleSheet.create({
   block: { gap: 10 },
-  // a little room at both ends so the first and last chip are not glued to the edge, and a half-visible chip shows the row scrolls
-  chips: { gap: 8, paddingHorizontal: 2, paddingVertical: 2, alignItems: 'center' },
+  // a wrapping row of pills, 8 apart; a little room so the pill borders are not clipped
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 2, paddingVertical: 2, alignItems: 'center' },
   answered: { gap: 6 },
   // plain (not animated) so it can never get stuck invisible: the row is hidden only while the question is still appearing
   waiting: { opacity: 0 },

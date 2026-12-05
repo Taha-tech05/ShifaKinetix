@@ -10,6 +10,7 @@ import { Screen } from '../components/Screen';
 import { useServer } from '../server/connection';
 import { homeRouteFor } from '../server/roleRoutes';
 import { useT } from '../store/settings';
+import { HelperCallout, OfflineBanner } from '../ui/feedback';
 import { useTheme } from '../ui/ThemeProvider';
 import type { Palette } from '../ui/theme';
 
@@ -50,6 +51,7 @@ export default function Register() {
       footer={<Button label={busy ? t('register.creating') : t('register.submit')} disabled={busy} onPress={submit} />}
     >
       <IconTile icon="person-add-outline" tone="teal" />
+      <OfflineBanner />
       <View style={styles.head}>
         <AppText variant="h1" color={colors.text}>{t('register.title')}</AppText>
         <AppText variant="body" color={colors.muted}>{t('register.subtitle')}</AppText>
@@ -76,7 +78,7 @@ export default function Register() {
           </>
         ) : null}
         {error ? (
-          <AppText variant="body" color={colors.text} accessibilityRole="alert" accessibilityLiveRegion="polite">{errorKey ? t(errorKey.key, { status: errorKey.status ?? '' }) : error}</AppText>
+          <HelperCallout icon="alert-circle-outline" text={errorKey ? t(errorKey.key, { status: errorKey.status ?? '' }) : error} />
         ) : null}
       </Card>
       <View style={styles.row}>

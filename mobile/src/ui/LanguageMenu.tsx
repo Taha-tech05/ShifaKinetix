@@ -25,10 +25,10 @@ export function LanguageMenu() {
   const choose = useSettings((s) => s.chooseLanguage);
   return (
     <>
-      <FloatingControl icon="globe-outline" label={t('scene.language')} onPress={() => setOpen(true)} selected={open} />
+      <FloatingControl icon="globe-outline" label={t('scene.language')} text={SHORT[language]} onPress={() => setOpen(true)} selected={open} />
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)} statusBarTranslucent>
         <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} style={[styles.backdrop, { backgroundColor: colors.scrim }]} onPress={() => setOpen(false)} />
-        <View style={[styles.card, { top: insets.top + 72, backgroundColor: colors.menuFill, borderColor: colors.lineStrong }]} accessibilityViewIsModal>
+        <View style={[styles.card, { top: insets.top + 72, backgroundColor: colors.menuFill, borderColor: colors.sheetBorder }]} accessibilityViewIsModal>
           <Text style={[font.caption, styles.title, { color: colors.muted }]} accessibilityRole="header">
             {t('scene.language')}
           </Text>
@@ -60,9 +60,9 @@ export function LanguageMenu() {
 
 const styles = StyleSheet.create({
   backdrop: { ...(StyleSheet.absoluteFill as object) },
-  card: { position: 'absolute', end: 16, start: 16, borderRadius: 26, borderWidth: 1.5, padding: 14, gap: 8 },
+  card: { position: 'absolute', end: 16, start: 16, borderRadius: 24, borderWidth: 1, padding: 14, gap: 8 },
   title: { fontWeight: '800', paddingHorizontal: 4 },
-  row: { minHeight: MIN_TOUCH + 8, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, borderRadius: 20, borderWidth: 1.5 },
+  row: { minHeight: MIN_TOUCH + 8, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1 },
   short: { fontWeight: '800', minWidth: 56 },
   name: { flex: 1, fontWeight: '600' },
 });

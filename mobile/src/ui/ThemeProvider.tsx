@@ -8,7 +8,7 @@ export type ThemePref = 'system' | 'light' | 'dark';
 
 /** The manual choice from Profile. "system" follows the phone setting. */
 export const useThemePref = create<{ pref: ThemePref; setPref: (p: ThemePref) => void }>((set) => ({
-  pref: 'system',
+  pref: 'light',
   setPref: (pref) => set({ pref }),
 }));
 

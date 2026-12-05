@@ -19,6 +19,8 @@ module.exports = {
     '^react-native-reanimated$': '<rootDir>/__tests__/support/reanimated.tsx',
     '^expo-router$': '<rootDir>/__tests__/support/expo-router.tsx',
     '^expo-crypto$': '<rootDir>/__tests__/support/expo-crypto.ts',
+    '^expo-haptics$': '<rootDir>/__tests__/support/expo-haptics.ts',
+    '^expo-network$': '<rootDir>/__tests__/support/expo-network.ts',
   },
   // node_modules stay untouched, except three
   transformIgnorePatterns: [`${SEP}node_modules${SEP}(?!three${SEP})`],

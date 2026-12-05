@@ -1,5 +1,6 @@
 import type { FollowupType } from '../narrowing/live';
 import type { ApiClient } from '../storage/apiClient';
+import { readAnnotation, type Annotation } from '../chat/annotation';
 import { canCheckLang } from '../description/localDetector';
 import { LEGACY_FLOW_REGION, REGION_KEYS, regionKeyOf, type RegionKey } from '../regions/registry';
 import { CareError, careError } from './careError';
@@ -20,7 +21,11 @@ export interface ChatReply {
   next: { action: string; questionId?: string; clarification?: boolean; message?: string; wording?: string; type?: 'yes_no' | 'choice'; options?: string[] } | null;
   detected: string[];
 }
-export interface ChatMessageRow { id: number; role: 'patient' | 'assistant' | 'doctor'; kind: string; text: string; at: string; meta: Record<string, unknown> }
+export interface ChatMessageRow {
+  id: number; role: 'patient' | 'assistant' | 'doctor'; kind: string; text: string; at: string; meta: Record<string, unknown>;
+  /** A doctor's 3D pins (`meta.annotation`), only on doctor messages; null when there is none or it is malformed. */
+  annotation: Annotation | null;
+}
 export interface DoctorMessaging { canSend: boolean; reason: 'region_not_enabled' | 'case_not_sent' | null }
 const MESSAGING_REASONS: (DoctorMessaging['reason'])[] = [null, 'region_not_enabled', 'case_not_sent'];
 export interface ChatPage {
@@ -52,9 +57,12 @@ export function parseChatReply(v: unknown): ChatReply {
   return v as unknown as ChatReply;
 }
 
+/** page > messages > message > meta > annotation > pins > pin > point: a doctor's 3D annotation is 7 levels deep. */
+const CHAT_PAGE_MAX_DEPTH = 8;
+
 /** Strict check of the conversation page. */
 export function parseChatPage(v: unknown): ChatPage {
-  if (!isObj(v) || hasForbiddenField(v) || !onlyKeys(v, ['intakeId', 'status', 'messages', 'lastId', 'moreAvailable', 'doctorReplied', 'lastDoctorMessageId', 'lastDoctorMessageAt'], ['doctorMessaging'])) invalid();
+  if (!isObj(v) || hasForbiddenField(v, 0, [], CHAT_PAGE_MAX_DEPTH) || !onlyKeys(v, ['intakeId', 'status', 'messages', 'lastId', 'moreAvailable', 'doctorReplied', 'lastDoctorMessageId', 'lastDoctorMessageAt'], ['doctorMessaging'])) invalid();
   if (!str(v.intakeId) || !(v.status === null || STATUSES.includes(v.status as string)) || !Array.isArray(v.messages) || !int(v.lastId) || v.lastId < 0
     || typeof v.moreAvailable !== 'boolean' || typeof v.doctorReplied !== 'boolean'
     || !(v.lastDoctorMessageId === null || int(v.lastDoctorMessageId)) || !(v.lastDoctorMessageAt === null || str(v.lastDoctorMessageAt))) invalid();
@@ -66,7 +74,8 @@ export function parseChatPage(v: unknown): ChatPage {
     if (!isObj(m) || !onlyKeys(m, ['id', 'role', 'kind', 'text', 'at'], ['meta']) || !int(m.id) || !['patient', 'assistant', 'doctor'].includes(m.role as string)
       || !str(m.kind) || !str(m.text) || !str(m.at) || ('meta' in m && !isObj(m.meta))) invalid();
   }
-  return { ...(v as unknown as ChatPage), messages: (v.messages as ChatMessageRow[]).map((m) => ({ ...m, meta: m.meta ?? {} })) };
+  return { ...(v as unknown as ChatPage), messages: (v.messages as ChatMessageRow[]).map((m) => ({
+    ...m, meta: m.meta ?? {}, annotation: m.role === 'doctor' ? readAnnotation(m.meta) : null })) };
 }
 
 /**

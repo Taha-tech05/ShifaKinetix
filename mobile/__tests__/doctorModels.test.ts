@@ -7,7 +7,7 @@ import { t } from '../src/i18n';
 import type { TKey } from '../src/i18n';
 import { keyFacts, ruleLine } from '../src/reports/reportModel';
 import { validDoctorReport } from '../src/reports/validation';
-import { lightPalette } from '../src/ui/theme';
+import { darkPalette, lightPalette } from '../src/ui/theme';
 import type { AuditTrail } from '../src/reports/validation';
 
 describe('care level badge', () => {
@@ -26,12 +26,20 @@ describe('care level badge', () => {
   test('a red flag with no level is URGENT, never a lower level', () => {
     expect(careKey('RED_FLAG', null)).toBe('URGENT');
   });
-  test('only Emergency is red; Urgent and Soon use the theme warning colours', () => {
-    const c = lightPalette;
-    expect(careColors('EMERGENCY', c).border).toBe(c.danger);
-    for (const k of ['URGENT', 'SOON', 'ROUTINE', 'CLARIFY', 'NONE'] as const) expect(careColors(k, c).border).not.toBe(c.danger);
-    expect(careColors('URGENT', c).bg).toBe(c.cautionBase);
-    expect(careColors('SOON', c).bg).toBe(c.cautionTint);
+  // Taha's decision (2026-12-05): red marks urgency, Emergency and Urgent; nothing below Urgent is ever red
+  test('only Emergency and Urgent are red; Soon and Clarify use the warning colours, Routine the safe colours', () => {
+    for (const c of [lightPalette, darkPalette]) {
+      const reds = new Set([c.danger, c.dangerTint, c.dangerDark, c.dangerBorder]);
+      expect(careColors('EMERGENCY', c).bg).toBe(c.danger);
+      expect(careColors('URGENT', c).bg).toBe(c.dangerTint);
+      expect(careColors('URGENT', c).border).toBe(c.dangerBorder);
+      for (const k of ['SOON', 'ROUTINE', 'CLARIFY', 'NONE'] as const) {
+        const col = careColors(k, c);
+        expect(reds.has(col.bg) || reds.has(col.border) || reds.has(col.fg)).toBe(false);
+      }
+      expect(careColors('SOON', c).bg).toBe(c.cautionTint);
+      expect(careColors('ROUTINE', c).bg).toBe(c.safeTint);
+    }
   });
   test('lists put the most worrying first', () => {
     expect(CARE_ORDER.EMERGENCY).toBeLessThan(CARE_ORDER.URGENT);

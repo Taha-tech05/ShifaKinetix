@@ -2,6 +2,7 @@ import type { FollowupType } from '../narrowing/live';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
@@ -13,6 +14,8 @@ import { isRegionEnabled, regionKeyOf } from '../regions/registry';
 import { useSettings, useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import { useTheme } from '../ui/ThemeProvider';
+import { HelperCallout, OfflineBanner } from '../ui/feedback';
+import { SkeletonLines, useShake } from '../ui/motion';
 import { AI_LABEL, getChat, sendChat, sendChatAnswer, startChat } from './chatApi';
 import type { ChatLang } from './chatApi';
 import { CareError, careError } from './careError';
@@ -83,6 +86,8 @@ export function AssistantChat({ api, intakeId, regionId, structureType }: Props)
     }).catch((e) => { if (live) fail(e); });
     return () => { live = false; };
   }, [ready, api, intakeId, fail, regionId, structureType]);
+  // the gate escalated the thread: the urgent card shakes once (and a guarded haptic fires); none under reduced motion
+  const shake = useShake(escalated);
 
   if (!api) return <Note text={t('care.notConnected')} />;
   if (!regionOk) return <Note text={t('care.notAvailable')} />;
@@ -92,12 +97,12 @@ export function AssistantChat({ api, intakeId, regionId, structureType }: Props)
 
   if (escalated) {
     return (
-      <View style={styles.stack}>
+      <Animated.View style={[styles.stack, styles.alert, { backgroundColor: colors.dangerTint, borderColor: colors.dangerBorder }, shake]}>
         <AppText variant="h2" color={colors.danger} accessibilityRole="header">{t('urgent.title')}</AppText>
         {reason ? <AppText variant="secondary" color={colors.text}>{t('triage.because', { reasons: reason.replace(/[:.].*$/, '').trim() })}</AppText> : null}
         <Button label={`${t('scene.callHelp')} · ${t('scene.callHelpSub')}`} icon="call-outline" onPress={() => { void Linking.openURL('tel:1122'); }} />
         <Button label="Talk to a doctor" variant="outline" onPress={() => router.push('/report/doctor')} />
-      </View>
+      </Animated.View>
     );
   }
 
@@ -152,7 +157,9 @@ export function AssistantChat({ api, intakeId, regionId, structureType }: Props)
       <AppText variant="secondary">{t('care.assistantIntro')}</AppText>
       <ConversationView items={rows.map((r) => ({ id: r.key, mine: r.role === 'patient',
         author: r.role === 'patient' ? t('care.you') : t('care.assistantName'), text: r.text, note: r.aiLabel }))} />
-      {error ? <AppText variant="secondary" color={colors.text} accessibilityRole="alert">{t(careErrorKey(error))}</AppText> : null}
+      {busy && !questionPending ? <SkeletonLines testID="assistant-loading" label={t('care.sending')} /> : null}
+      <OfflineBanner />
+      {error ? <HelperCallout testID="assistant-error" icon="alert-circle-outline" text={t(careErrorKey(error))} /> : null}
       {questionPending ? <View style={styles.stack}>
         {questionPending.options?.map((option) => <Button key={option} label={option} variant="outline" disabled={busy}
           onPress={() => { void answer(questionPending.questionId!, option); }} />)}
@@ -174,4 +181,4 @@ function Note({ text }: { text: string }) {
   </View>;
 }
 
-const styles = StyleSheet.create({ stack: { gap: 12 } });
+const styles = StyleSheet.create({ stack: { gap: 12 }, alert: { padding: 14, borderRadius: 20, borderWidth: 1 } });

@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
@@ -5,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../components/AppText';
 import { useServer } from '../server/connection';
 import { useT } from '../store/settings';
+import { OfflineBanner } from '../ui/feedback';
 import { FloatingControl } from '../ui/FloatingControl';
 import { GradientBackground } from '../ui/GradientBackground';
 import { LanguageMenu } from '../ui/LanguageMenu';
@@ -53,8 +55,10 @@ export function DoctorPage({ title, children, refreshing, onRefresh }: { title?:
         contentContainerStyle={[styles.body, { paddingTop: insets.top + 8, paddingBottom: 120 + insets.bottom }]}>
         <DoctorHeader />
         <View accessibilityRole="alert" style={styles.demo}>
-          <AppText variant="secondary" color={colors.text} style={styles.bold}>{t('dashboards.demoNote')}</AppText>
+          <Ionicons name="information-circle-outline" size={18} color={colors.cautionBase} />
+          <AppText variant="secondary" color={colors.caution} style={[styles.bold, styles.grow]}>{t('dashboards.demoNote')}</AppText>
         </View>
+        <OfflineBanner />
         {title ? <AppText variant="h2" accessibilityRole="header">{title}</AppText> : null}
         {children}
       </ScrollView>
@@ -80,5 +84,5 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   avatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.accentFill, alignItems: 'center', justifyContent: 'center' },
   chip: { alignSelf: 'flex-start', backgroundColor: colors.accentTint, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2 },
   bold: { fontWeight: '700' },
-  demo: { backgroundColor: colors.cautionTint, borderRadius: 16, padding: 12 },
+  demo: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.cautionTint, borderColor: colors.cautionBorder, borderWidth: 1, borderRadius: 16, padding: 12 },
 });

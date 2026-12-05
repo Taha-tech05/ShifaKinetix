@@ -9,6 +9,8 @@ import { GlassCard } from '../../ui/GlassCard';
 import { ListRow } from '../../ui/ListRow';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { useThemePref, useTheme } from '../../ui/ThemeProvider';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
+import { CARD_STAGGER_MS, enterDown } from '../../ui/motion';
 import { useServer } from '../../server/connection';
 
 const THEME_OPTIONS = [
@@ -22,6 +24,7 @@ const LABEL_KEYS = { en: 'language.en', ur: 'language.ur', roman: 'language.roma
 /** Profile: the person card on top, then the settings, then the rows (list structure of the "Medical Records" reference). */
 export default function Profile() {
   const { colors } = useTheme();
+  const reduceMotion = useReducedMotion();
   const t = useT();
   const pref = useThemePref((s) => s.pref);
   const setPref = useThemePref((s) => s.setPref);
@@ -29,6 +32,7 @@ export default function Profile() {
   const signOutEverywhere = useServer((s) => s.signOut);
   return (
     <Screen title={t('profile.title')} navSpace>
+      <Animated.View entering={enterDown(reduceMotion, 0, CARD_STAGGER_MS)}>
       <GlassCard row>
         <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: colors.accentFill, alignItems: 'center', justifyContent: 'center' }}>
           <AppText variant="h3" color={colors.onAccent}>
@@ -42,6 +46,7 @@ export default function Profile() {
           </AppText>
         </View>
       </GlassCard>
+      </Animated.View>
 
       <SectionHeader title={t('profile.language')} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -62,7 +67,7 @@ export default function Profile() {
         ))}
       </View>
 
-      <View style={{ gap: 12 }}>
+      <Animated.View entering={enterDown(reduceMotion, 1, CARD_STAGGER_MS)} style={{ gap: 12 }}>
         <ListRow icon="server-outline" title="Server (demo)" onPress={() => router.push('/server' as never)} />
         <ListRow icon="shield-checkmark-outline" title={t('profile.about')} onPress={() => router.push('/about')} />
         <ListRow
@@ -73,7 +78,7 @@ export default function Profile() {
             router.replace('/');
           }}
         />
-      </View>
+      </Animated.View>
     </Screen>
   );
 }

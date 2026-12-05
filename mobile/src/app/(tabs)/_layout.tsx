@@ -11,7 +11,7 @@ const ICONS: Record<string, { icon: NavItem['icon']; active: NavItem['icon']; la
   profile: { icon: 'person-outline', active: 'person', label: 'tabs.profile' },
 };
 
-/** Floating bottom bar (shared component): round icon buttons, the selected tab a labelled pill. */
+/** Solid docked bottom bar (shared component): plain icons with labels, the selected tab in the accent colour. */
 function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const t = useT();
   const items: NavItem[] = state.routes.map((route, i) => {

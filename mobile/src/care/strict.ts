@@ -9,9 +9,10 @@ export function onlyKeys(o: Record<string, unknown>, required: string[], optiona
 }
 /** Field names that must never reach a patient: ranking, scores, drafts, conditions. Checked at any depth, on top of the exact key lists. */
 const FORBIDDEN = /^(differential|ranked|ranking|rank|score|scores|confidence|draft|drafts|soap|condition|conditions|conditionid|narrowing|candidates|firedrules|matchedfacts|contradictedfacts|unknownfacts|rankrationale|writeup)$/i;
-export function hasForbiddenField(v: unknown, depth = 0, allow: string[] = []): boolean {
-  if (depth > 6) return true;
-  if (Array.isArray(v)) return v.some((x) => hasForbiddenField(x, depth + 1, allow));
+/** Nesting deeper than `maxDepth` counts as forbidden (default 6; the chat page allows 8 for a doctor's 3D annotation in a message). */
+export function hasForbiddenField(v: unknown, depth = 0, allow: string[] = [], maxDepth = 6): boolean {
+  if (depth > maxDepth) return true;
+  if (Array.isArray(v)) return v.some((x) => hasForbiddenField(x, depth + 1, allow, maxDepth));
   if (!isObj(v)) return false;
-  return Object.keys(v).some((k) => (!allow.includes(k) && FORBIDDEN.test(k)) || hasForbiddenField(v[k], depth + 1, allow));
+  return Object.keys(v).some((k) => (!allow.includes(k) && FORBIDDEN.test(k)) || hasForbiddenField(v[k], depth + 1, allow, maxDepth));
 }

@@ -23,7 +23,7 @@ import { questionText } from '../../narrowing/bank';
 import { structureQuestionText } from '../../narrowing/structureBank';
 import type { Category } from '../../narrowing/structureBank';
 import { evaluateLive } from '../../narrowing/live';
-import type { LiveCandidate, LiveState } from '../../narrowing/live';
+import type { LiveState } from '../../narrowing/live';
 import { regionLabel, sideOfRegion } from '../../regions/labels';
 import { useSession } from '../../store/session';
 import { liveInput } from '../../flow/live';
@@ -33,9 +33,13 @@ import type { HistoryEntry } from '../../store/session';
 import { useT } from '../../store/settings';
 import { radius } from '../../theme';
 import type { CameraPreset } from '../../components/body3d/cameraRig';
-import { BotBubble } from '../../ui/chat';
 import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
 import { useTheme } from '../../ui/ThemeProvider';
+import { StatusCard } from '../../care/StatusCard';
+import { ExplanationCard } from '../../care/report/ExplanationCard';
+import { ReportCard } from '../../care/report/ReportCard';
+import { StructureCard } from '../../care/report/StructureCard';
+import { SummaryAccordion } from '../../care/report/SummaryAccordion';
 import type { Palette } from '../../ui/theme';
 
 /** Upper-body camera for the result (right-side values; the left side mirrors them): front-oblique, or from behind. */
@@ -90,27 +94,6 @@ function ReviewAnswers({ entries }: { entries: HistoryEntry[] }) {
   );
 }
 
-function CandidateRow({ c }: { c: LiveCandidate }) {
-  const { colors } = useTheme();
-  const styles = useMemo(() => makeStyles(colors), [colors]);
-  const t = useT();
-  return (
-    <View style={styles.item}>
-      <AppText variant="bodyStrong" color={colors.text}>
-        {muscleName(c.muscleId, narrowingRegion(useSession.getState().selection?.regionId))}
-      </AppText>
-      <AppText variant="secondary" color={colors.text}>
-        {c.matched.length > 0 ? t('live.matched', { items: c.matched.map(evidenceName).join(', ') }) : t('live.noWhy')}
-      </AppText>
-      {c.unmatched.length > 0 ? (
-        <AppText variant="secondary" color={colors.text}>
-          {t('live.unmatched', { items: c.unmatched.map(evidenceName).join(', ') })}
-        </AppText>
-      ) : null}
-    </View>
-  );
-}
-
 /**
  * Mode A: a region with no guided movements is narrowed by questions only. There, whatever the questions cannot separate goes to a
  * doctor, so reaching one is the screen's main action (team decision 2026-11-29). The four regions with movements keep the note.
@@ -140,8 +123,9 @@ export function mainActionText(s: LiveState | null): 'result.questionsCannotSepa
 /**
  * Result (design P13): "Muscles that may be involved. Not a diagnosis. Estimate", tinted on the body with a label for each.
  * It shows EXACTLY what the live strip showed last (the state kept in the session store): nothing is computed again, so
- * the two cannot drift. The patient gets an unordered list (by name) with a short "why": no band, bar, level or label on the
- * body, and nothing numbered.
+ * the two cannot drift. The patient gets a list by name with a short "why", each with its qualitative level word and a
+ * three-segment meter (Taha's decisions, 2026-12-05): no number, no percent, no condition, nothing numbered.
+ * Laid out as four cards: care level and next step, structures that may be involved, the explanation, and the summary.
  * Reachable only after the verdict SAFE.
  */
 export default function Result() {
@@ -187,6 +171,8 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
   const behind = sel?.subRegionId === 'back' || sel?.subRegionId === 'scapular';
   const doctor = suggestDoctorLive(state);
   const routine = useSession((s) => s.gateVerdict === 'SAFE' && s.gateOutput?.level === 'ROUTINE');
+  const gateVerdict = useSession((s) => s.gateVerdict);
+  const gateLevel = useSession((s) => s.gateOutput?.level);
   const [uploadedIntakeId, setUploadedIntakeId] = useState<string | null>(null);
   const onAssessmentSent = useCallback((id: string) => setUploadedIntakeId(id), []);
   const toDoctor = doctorIsMainAction(state, region);
@@ -212,102 +198,103 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
       : areaStage(region, side, sex, expandStructureIds(region, ids, sideOfRegion(sel?.regionId)), 'result', stillLevels, stillLabels),
   });
 
+  // the "why" of a candidate or a structure type in plain words (existing text only)
+  const whyLines = (c: { matched: string[]; unmatched: string[] }) => [
+    c.matched.length > 0 ? t('live.matched', { items: c.matched.map(evidenceName).join(', ') }) : t('live.noWhy'),
+    ...(c.unmatched.length > 0 ? [t('live.unmatched', { items: c.unmatched.map(evidenceName).join(', ') })] : []),
+  ];
+  // muscles a pain trace could not tell apart: only muscles already listed are named, the note never adds one
+  const traceNotes = (categoryResult ? [] : currentTraceEvidence()?.clusters ?? [])
+    .map((group) => ({ key: group.join('|'), names: listed.filter((c) => group.includes(c.muscleId)).map((c) => muscleName(c.muscleId, region)) }))
+    .filter((g) => g.names.length > 1);
+  const explained = categoryResult === 'UNCLEAR' || (!categoryResult && !!state?.cluster) || traceNotes.length > 0;
+  const active = history.filter((h) => !h.supersededAt);
+  const hasNext = toDoctor || (doctor && !categoryResult) || !routine || !!state?.stop;
+
   return (
     <>
       <SceneSheetContent contentKey="result" onBack={() => router.back()}>
+        {/* 1. Care level and the next step (existing guidance only) */}
+        <StatusCard verdict={gateVerdict} level={gateLevel} enter>
+          {hasNext ? (
+            <>
+              {toDoctor ? (
+                <AppText variant="bodyStrong" color={colors.text} accessibilityRole="alert">{t(mainActionText(state))}</AppText>
+              ) : doctor && !categoryResult ? (
+                <AppText variant="body" color={colors.text}>{t('result.suggestDoctor')}</AppText>
+              ) : null}
+              {!routine ? <AppText variant="bodyStrong" color={colors.text}>See a doctor in the next few days.</AppText> : null}
+              {state?.stop ? (
+                <AppText variant="secondary" color={colors.safe} style={styles.bold}>
+                  {t('live.enough')}
+                </AppText>
+              ) : null}
+            </>
+          ) : null}
+        </StatusCard>
         <CautionStrip text={t('moveSafely')} />
         <AutoUploadNotice onSent={onAssessmentSent} />
         <DescriptionUpload intakeId={uploadedIntakeId} />
-        <BotBubble>
-          <AppText variant="h1" color={colors.text} style={styles.title}>
-            {t('result.title')}
-          </AppText>
+        {/* 2. Structures that may be involved: one card each, by name, never in the order of the match */}
+        <ReportCard title={t('result.title')} index={1} testID="structures-card">
           <NarrowingChips />
-          {state?.stop ? (
-            <AppText variant="secondary" color={colors.safe} style={styles.bold}>
-              {t('live.enough')}
+          {categoryResult ? null : candidates.length === 0 ? (
+            <AppText variant="body" color={colors.text}>
+              {t('result.none')}
+            </AppText>
+          ) : (
+            <>
+              {state?.provisional ? (
+                <AppText variant="secondary" color={colors.text} style={styles.bold}>
+                  {t('live.possibleSoFar')}
+                </AppText>
+              ) : null}
+              {state?.structure.leader && !state.provisional ? <AppText variant="bodyStrong" color={colors.text}>{categoryName(state.structure.leader)}</AppText> : null}
+              {where ? (
+                <AppText variant="secondary" color={colors.muted}>
+                  {where}
+                </AppText>
+              ) : null}
+            </>
+          )}
+          {categoryResult
+            ? listedCategories.map((c, i) => <StructureCard key={c.category} name={categoryName(c.category)} lines={whyLines(c)} index={1 + i} />)
+            : listed.map((c, i) => <StructureCard key={c.muscleId} name={muscleName(c.muscleId, region)} level={c.band} lines={whyLines(c)} index={1 + i} />)}
+          {categoryResult && approxCategory && leadCategories.length > 0 ? (
+            <AppText variant="secondary" color={colors.text}>
+              {t('live.approxNote')}
             </AppText>
           ) : null}
-        </BotBubble>
-        {toDoctor ? (
-          <BotBubble>
-            <AppText variant="bodyStrong" color={colors.text} accessibilityRole="alert">{t(mainActionText(state))}</AppText>
-          </BotBubble>
-        ) : doctor && !categoryResult ? (
-          <BotBubble>{t('result.suggestDoctor')}</BotBubble>
-        ) : null}
-        <BotBubble>
-        {categoryResult ? (
-          <>
+        </ReportCard>
+        {/* 3. Plain-language explanation: no asynchronous phrasing on this screen, so the existing text shows at once */}
+        {explained ? (
+          <ExplanationCard index={2} loading={false}>
             {/* A joint, bone or nerve result has no "may not be a muscle problem" warning (Taha's decision, 2026-12-05): the AI chat
                 asks that type's follow-up questions instead. An unclear result keeps its own wording. */}
             {categoryResult === 'UNCLEAR' ? (
               <>
-                <AppText variant="h2" color={colors.text}>{categoryName('UNCLEAR')}</AppText>
+                <AppText variant="bodyStrong" color={colors.text}>{categoryName('UNCLEAR')}</AppText>
                 <AppText variant="body" color={colors.text}>{t('live.unclearBody')}</AppText>
               </>
             ) : null}
-            {leadCategories.length > 0 ? (
-              <>
-                {listedCategories.map((c) => (
-                  <View key={c.category} style={styles.item}>
-                    <AppText variant="bodyStrong" color={colors.text}>{categoryName(c.category)}</AppText>
-                    <AppText variant="secondary" color={colors.text}>
-                      {c.matched.length > 0 ? t('live.matched', { items: c.matched.map(evidenceName).join(', ') }) : t('live.noWhy')}
-                    </AppText>
-                    {c.unmatched.length > 0 ? (
-                      <AppText variant="secondary" color={colors.text}>
-                        {t('live.unmatched', { items: c.unmatched.map(evidenceName).join(', ') })}
-                      </AppText>
-                    ) : null}
-                  </View>
-                ))}
-                {approxCategory ? (
-                  <AppText variant="secondary" color={colors.text}>
-                    {t('live.approxNote')}
-                  </AppText>
-                ) : null}
-              </>
-            ) : null}
-          </>
-        ) : candidates.length === 0 ? (
-          <AppText variant="body" color={colors.text}>
-            {t('result.none')}
-          </AppText>
-        ) : (
-          <>
-            {state?.provisional ? (
-              <AppText variant="secondary" color={colors.text} style={styles.bold}>
-                {t('live.possibleSoFar')}
-              </AppText>
-            ) : null}
-            {state?.structure.leader && !state.provisional ? <AppText variant="bodyStrong" color={colors.text}>{categoryName(state.structure.leader)}</AppText> : null}
-            {state?.cluster ? (
-              <AppText variant="secondary" color={colors.text}>
+            {!categoryResult && state?.cluster ? (
+              <AppText variant="body" color={colors.text}>
                 {t('live.clusterNote')}
               </AppText>
             ) : null}
-            {where ? (
-              <AppText variant="secondary" color={colors.text}>
-                {where}
-              </AppText>
-            ) : null}
-            {(currentTraceEvidence()?.clusters ?? []).map((group) => {
-              // only muscles already listed are named: the label never adds one
-              const together = listed.filter((c) => group.includes(c.muscleId)).map((c) => muscleName(c.muscleId, region));
-              return together.length > 1 ? (
-                <AppText key={group.join('|')} variant="secondary" color={colors.text}>{t('trace.cannotTellApart', { names: together.join(', ') })}</AppText>
-              ) : null;
-            })}
-            {listed.map((c) => (
-              <CandidateRow key={c.muscleId} c={c} />
+            {traceNotes.map((g) => (
+              <AppText key={g.key} variant="body" color={colors.text}>{t('trace.cannotTellApart', { names: g.names.join(', ') })}</AppText>
             ))}
-          </>
-        )}
-        </BotBubble>
+          </ExplanationCard>
+        ) : null}
         <TraceGuidance />
-        <ReviewAnswers entries={history.filter((h) => !h.supersededAt)} />
-        {!routine ? <BotBubble><AppText variant="bodyStrong" color={colors.text}>See a doctor in the next few days.</AppText></BotBubble> : null}
+        <ReviewAnswers entries={active} />
+        {/* 4. Your assessment summary: collapsed by default, above the pinned footer */}
+        <SummaryAccordion
+          index={3}
+          region={where ? { key: 'region', label: t('ux.tappedRegion'), value: where } : null}
+          answers={active.map((e) => ({ key: String(e.seq), label: evidenceName(e.id), value: answerWords(e, t) }))}
+        />
         <Handoff initial={initial} doctorFirst={toDoctor} doctorLabel={categoryResult ? t('live.talkPhysio') : undefined} />
       </SceneSheetContent>
     </>
@@ -315,10 +302,8 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
 }
 
 const makeStyles = (colors: Palette) => StyleSheet.create({
-  title: { paddingTop: 4 },
   bold: { fontWeight: '700' },
   col: { flex: 1 },
   review: { gap: 8, paddingTop: 4 },
-  reviewRow: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: radius.card, backgroundColor: colors.bubble, borderWidth: 1.5, borderColor: colors.lineStrong },
-  item: { gap: 6, padding: 14, borderRadius: radius.card, backgroundColor: colors.bubble, borderWidth: 1.5, borderColor: colors.lineStrong },
+  reviewRow: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: radius.card, backgroundColor: colors.cardFill, borderWidth: 1, borderColor: colors.line },
 });
