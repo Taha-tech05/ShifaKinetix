@@ -1115,6 +1115,14 @@ export const en = {
     gateRun: 'Gate check: {{verdict}}',
     timelineTitle: 'Q&A and audit timeline',
   },
+  uxDoctorPages: {
+    priority: 'Priority',
+    needsAttention: 'Needs attention',
+    noUrgent: 'No urgent cases right now',
+    account: 'Account',
+    preferences: 'Preferences',
+    lastRecordedShort: 'Last recorded check',
+  },
 };
 
 type DeepString<T> = { [K in keyof T]: T[K] extends string ? string : DeepString<T[K]> };

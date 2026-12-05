@@ -635,4 +635,11 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'uxDoctor.verdictChange',
   'uxDoctor.gateRun',
   'uxDoctor.timelineTitle',
+  // doctor pages consistency pass (Taha, 2026-12-05) (machine-written ur and roman)
+  'uxDoctorPages.priority',
+  'uxDoctorPages.needsAttention',
+  'uxDoctorPages.noUrgent',
+  'uxDoctorPages.account',
+  'uxDoctorPages.preferences',
+  'uxDoctorPages.lastRecordedShort',
 ];

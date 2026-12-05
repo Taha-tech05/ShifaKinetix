@@ -28,7 +28,7 @@ export default function DoctorReportRoute() {
   if (!doctor || !access) return <DoctorRequired title={t('serverUi.reportTitle')} />;
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <View style={{ padding: spacing.md }}>
+      <View style={{ padding: spacing.md, backgroundColor: colors.sheetSurface, borderBottomWidth: 1, borderBottomColor: colors.line }}>
         <Button label={t('serverUi.backToCases')} variant="outline" onPress={() => router.back()} />
       </View>
       <DoctorReportScreen access={access} patientName={caseName(id)} loadAudit={loadAudit}

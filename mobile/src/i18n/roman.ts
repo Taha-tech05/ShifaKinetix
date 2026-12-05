@@ -1133,4 +1133,12 @@ export const roman: Translations = {
     gateRun: 'Gate jaanch: {{verdict}}',
     timelineTitle: 'Sawal-o-jawab aur audit ki timeline',
   },
+  uxDoctorPages: {
+    priority: 'Tarjeeh',
+    needsAttention: 'Tawajjo darkar hai',
+    noUrgent: 'Is waqt koi fori case nahi',
+    account: 'Account khata',
+    preferences: 'Tarjeehat',
+    lastRecordedShort: 'Aakhri darj jaanch',
+  },
 };

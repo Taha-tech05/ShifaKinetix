@@ -1124,4 +1124,12 @@ export const ur: Translations = {
     gateRun: 'گیٹ جانچ: {{verdict}}',
     timelineTitle: 'سوال و جواب اور آڈٹ کی ٹائم لائن',
   },
+  uxDoctorPages: {
+    priority: 'ترجیح',
+    needsAttention: 'توجہ درکار ہے',
+    noUrgent: 'اس وقت کوئی فوری کیس نہیں',
+    account: 'اکاؤنٹ',
+    preferences: 'ترجیحات',
+    lastRecordedShort: 'آخری درج جانچ',
+  },
 };
