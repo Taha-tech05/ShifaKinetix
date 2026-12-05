@@ -106,6 +106,30 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NECK"
+        },
+        {
+          "questionId": "Q_NERVE_SHOULDER_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 4,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
         }
       ]
     },
@@ -164,6 +188,30 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_KNEE_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
         }
       ]
     },
@@ -222,6 +270,30 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_LUMBAR_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
         }
       ]
     },
@@ -280,6 +352,30 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_ANKLE_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
         }
       ]
     },
@@ -338,6 +434,30 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_NECK_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
         }
       ]
     },
@@ -396,6 +516,30 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_HIP_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
         }
       ]
     },
@@ -454,6 +598,30 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_ELBOW_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
         }
       ]
     },
@@ -512,16 +680,82 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_WRIST_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
         }
       ]
     },
     "chest": {
       "todo": "TODO: nerve or spine follow-up questions for the chest region, with sources",
-      "questions": []
+      "questions": [
+        {
+          "questionId": "Q_NERVE_CHEST_RIB_BAND",
+          "type": "yesno",
+          "text": {
+            "en": "Is it a burning or shooting pain that runs along a rib?",
+            "ur": "کیا یہ جلن والا یا تیزی سے دوڑنے والا درد ہے جو پسلی کے ساتھ ساتھ چلتا ہے؟",
+            "roman": "Kya yeh jalan wala ya tezi se daurne wala dard hai jo pasli ke saath saath chalta hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.ncbi.nlm.nih.gov/books/NBK560865/",
+          "sourceSection": "StatPearls, Intercostal Neuralgia: history and physical",
+          "adaptation": "Burning or shooting pain that follows a rib points to an irritated nerve between the ribs (intercostal neuralgia). Chest danger signs stay in the fixed safety questions; this question is asked only after a SAFE result. Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 1,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review"
+        }
+      ]
     },
     "abdomen": {
       "todo": "TODO: nerve or spine follow-up questions for the abdomen region, with sources",
-      "questions": []
+      "questions": [
+        {
+          "questionId": "Q_NERVE_ABDOMEN_SMALL_SPOT",
+          "type": "yesno",
+          "text": {
+            "en": "Is the pain in one small spot you can cover with a fingertip, and is it worse when you tighten your stomach muscles?",
+            "ur": "کیا درد ایک چھوٹی سی جگہ پر ہے جسے آپ انگلی کی نوک سے ڈھک سکتے ہیں، اور کیا پیٹ کے پٹھے سخت کرنے پر بڑھ جاتا ہے؟",
+            "roman": "Kya dard aik chhoti si jagah par hai jise aap ungli ki nok se dhak sakte hain, aur kya pait ke patthay sakht karne par barh jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 0.75
+          },
+          "no": {},
+          "source": "https://www.aafp.org/pubs/afp/issues/2018/1001/p429.html",
+          "sourceSection": "AAFP 2018, Abdominal Wall Pain: anterior cutaneous nerve entrapment syndrome and Carnett sign",
+          "adaptation": "Pain in one fingertip-sized spot that gets worse when the stomach muscles are tightened points to a trapped nerve in the abdominal wall rather than an organ. A muscle problem can also be worse on tightening, so the weight is lower. Abdominal danger signs stay in the fixed safety questions; this question is asked only after a SAFE result. Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 1,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review"
+        }
+      ]
     },
     "calf": {
       "todo": "TODO: more nerve follow-up questions for the calf region, with sources, if needed",
@@ -578,6 +812,30 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_CALF_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
         }
       ]
     },
@@ -636,6 +894,30 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_FOREARM_SPREAD",
+          "type": "yesno",
+          "text": {
+            "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
+            "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
+            "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/sciatica/",
+          "sourceSection": "Symptoms: pain going down the leg",
+          "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/cervical-spondylosis/",
+            "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
+          ],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review",
+          "placedFrom": "Q_FU_SPREAD"
         }
       ]
     },
@@ -699,31 +981,7 @@
     }
   },
   "unplacedQuestions": {
-    "todo": "TODO: decide which regions these new questions belong to (they are not in any structure bank); then move each into those regions with a region-specific questionId.",
-    "questions": [
-      {
-        "questionId": "Q_FU_SPREAD",
-        "type": "yesno",
-        "text": {
-          "en": "Does the pain travel from your neck or lower back down into your arm or leg?",
-          "ur": "کیا درد آپ کی گردن یا کمر کے نچلے حصے سے بازو یا ٹانگ میں نیچے کی طرف جاتا ہے؟",
-          "roman": "Kya dard aap ki gardan ya kamar ke nichle hisse se bazu ya taang mein neeche ki taraf jata hai?"
-        },
-        "yes": {
-          "NERVE_NECK": 1.0
-        },
-        "no": {},
-        "source": "https://www.nhs.uk/conditions/sciatica/",
-        "sourceSection": "Symptoms: pain going down the leg",
-        "adaptation": "Pain that travels from the spine into a limb points to a nerve root. Pain from muscles and joints can also spread, so it is not certain. Draft, requires clinician review.",
-        "additionalSources": [
-          "https://www.nhs.uk/conditions/cervical-spondylosis/",
-          "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/cervical-spine/nerve-rootradicular-pain-plus-radiculopathy"
-        ],
-        "order": 4,
-        "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
-        "label": "draft, awaiting clinician review"
-      }
-    ]
+    "note": "Q_FU_SPREAD was placed on 2026-12-05 in: neck, lumbar, shoulder, elbow, forearm, wrist, hip, knee, calf, ankle. Each copy names it in placedFrom.",
+    "questions": []
   }
 }
