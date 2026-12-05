@@ -43,11 +43,15 @@ Draft, awaiting clinician review. Demo only. Decisions below are Taha's (CLAUDE.
   structure step as "unclear" before any muscle question. Taha's decision: an answered-but-unclear structure step continues to the
   muscle questions; only "Not sure" throughout still ends unclear, and a clear bone/joint/nerve lead still ends the step. The still
   body now frames the possible muscles (`Body3D focusTint`), and a tapped bone keeps its layer when there are no candidates.
-- **Joint, bone and nerve follow-up banks (scaffold only, 2026-12-05):** `shared/followup_bank_joint.json`, `_bone.json`,
-  `_nerve.json`, one section per region, all empty with TODOs. When the structure step points to joint, bone or nerve the flow
-  still stops with "may not be a muscle problem"; nothing asks these questions yet. TODO (team): write the questions with real
-  sources, then wire them into the live flow. `server/tests/test_followup_banks.py` checks coverage and that any written
-  question has a source, the label and no TODO left.
+- **Joint, bone and nerve follow-up banks (partly written, 2026-12-05):** `shared/followup_bank_joint.json`, `_bone.json`,
+  `_nerve.json`, one section per region. Zaid's sourced questions (PR #171) are split by region: a question taken from a
+  structure bank goes to every region whose structure bank asks it, with that region's wording and weights and its own id
+  (`Q_<CAT>_<REGION>_<IDEA>`, `structureQuestionId` names the original). Each bank's three new questions (morning stiffness,
+  pain building over weeks, pain spreading down a limb) are in `unplacedQuestions` until someone decides which regions they
+  belong to. Regions still empty: joint for neck, abdomen and forearm; nerve for chest and abdomen. When the structure step points
+  to joint, bone or nerve the flow still stops with "may not be a muscle problem"; nothing asks these questions yet. TODO (team):
+  place the new questions, fill the empty regions, then wire the banks into the live flow. `server/tests/test_followup_banks.py`
+  checks coverage and that every written question has a source, the label and no TODO left.
 - **Flow order (Taha's decision):** pain trace and typed description before the red-flag questions (CLAUDE.md section 3).
 - Tests changed to match these decisions: `test_chat.py` (prompt rules), `liveDirectory`, `painExtent`, `describeRoute`,
   `doctorRoute`, `caseAssignment`, `safetyQuestionnaire`, `structureType`, `narrowingUx`. New: `server/tests/test_chat_workflow.py`,
