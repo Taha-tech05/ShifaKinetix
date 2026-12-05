@@ -1,6 +1,9 @@
-// One point or multiple muscles: asked only when the patient can point, and it only decides whether the trace is offered.
+// One point or multiple muscles: asked on the body screen once a spot is chosen, only when the patient can point (exact mode), and
+// it only decides whether the trace is offered (Taha's flow, 2026-12-05). The fork answer is unchanged.
+jest.mock('../src/gate/safetySession', () => ({ openSafetySession: async () => ({ activeId: null }) }));
 import * as expoRouter from 'expo-router';
 import { act, create } from 'react-test-renderer';
+import Body from '../src/app/report/body';
 import Fork from '../src/app/report/fork';
 import { setLanguage, t } from '../src/i18n';
 import { useSession } from '../src/store/session';
@@ -12,41 +15,52 @@ let tree: ReturnType<typeof create>;
 const pressables = (label: string) => tree.root.findAll((n) => (n.type as unknown) === 'Pressable' && n.props.accessibilityLabel === label);
 const press = async (label: string) => { await act(async () => { pressables(label)[0].props.onPress(); }); };
 const nextDisabled = () => pressables(t('common.next'))[0].props.disabled === true;
+const SPOT = { regionId: 'shoulder_right', subRegionId: 'front', point: { x: 0, y: 0, z: 0 }, layer: 'muscle', hitStructure: null } as never;
 let push: jest.SpyInstance;
 
-beforeEach(async () => {
+async function body(mode: 'exact' | 'region') {
+  useSession.setState({ mode, selection: SPOT });
+  await act(async () => { tree = create(<Body />); });
+}
+
+beforeEach(() => {
   process.env.EXPO_PUBLIC_PAIN_TRACE = '1';
   setLanguage('en');
   useSession.getState().reset();
   useExtent.getState().setExtent(null);
   push = jest.spyOn(expoRouter.router, 'push');
-  await act(async () => { tree = create(<Fork />); });
 });
 afterEach(() => { act(() => tree.unmount()); push.mockRestore(); delete process.env.EXPO_PUBLIC_PAIN_TRACE; });
 
-test('a patient who can point chooses one point or multiple muscles before going on', async () => {
-  expect(pressables(t('trace.several'))).toHaveLength(0);
+test('the fork asks only how the patient can point, and its answer is as it always was', async () => {
+  await act(async () => { tree = create(<Fork />); });
   await press(t('fork.exact'));
+  expect(pressables(t('trace.several'))).toHaveLength(0);
+  await press(t('common.next'));
+  expect(useSession.getState().answers).toEqual([{ questionId: 'Q_FORK_POINT', type: 'chooseone', value: 'exact', state: 'answered' }]);
+  expect(push).toHaveBeenCalledWith('/report/body');
+});
+
+test('a patient who can point chooses one point or multiple muscles on the body screen before going on', async () => {
+  await body('exact');
   expect(nextDisabled()).toBe(true);
   await press(t('trace.several'));
   expect(nextDisabled()).toBe(false);
   await press(t('common.next'));
   expect(useExtent.getState().extent).toBe('several');
-  // the fork answer itself is as it always was
-  expect(useSession.getState().answers).toEqual([{ questionId: 'Q_FORK_POINT', type: 'chooseone', value: 'exact', state: 'answered' }]);
-  expect(push).toHaveBeenCalledWith('/report/body');
+  expect(push).toHaveBeenCalledWith('/report/confirm');
 });
 
-test.each(['fork.region', 'fork.unsure'] as const)('with "%s" nothing more is asked and no trace is offered', async (choice) => {
+test('in region mode nothing more is asked and no trace is offered', async () => {
   useExtent.getState().setExtent('several');
-  await press(t(choice));
+  await body('region');
   expect(pressables(t('trace.several'))).toHaveLength(0);
   await press(t('common.next'));
   expect(useExtent.getState().extent).toBeNull();
 });
 
 test('a new assessment starts without it', async () => {
-  await press(t('fork.exact'));
+  await body('exact');
   await press(t('trace.several'));
   await press(t('common.next'));
   act(() => useSession.getState().reset());
@@ -55,7 +69,7 @@ test('a new assessment starts without it', async () => {
 
 test('with the trace switched off the second question is not asked', async () => {
   process.env.EXPO_PUBLIC_PAIN_TRACE = '0';
-  await press(t('fork.exact'));
+  await body('exact');
   expect(pressables(t('trace.several'))).toHaveLength(0);
   expect(nextDisabled()).toBe(false);
 });

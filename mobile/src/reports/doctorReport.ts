@@ -62,6 +62,8 @@ export interface DoctorReport {
   /** Present after patient consent and upload; the server restricts it to doctors authorized for this assessment. */
   description?: TypedDescription | null;
   lateHits?: LateHit[];
+  /** The patient's AI chat on this assessment (doctor only), oldest first. The doctor conversation itself is in the thread. */
+  aiChat?: { role: 'patient' | 'assistant'; kind: string; text: string; at: string }[];
 }
 export interface DoctorReportAccess {
   // Integrator supplies identity from authenticated server session, never a role picker.

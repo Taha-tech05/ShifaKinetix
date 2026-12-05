@@ -69,6 +69,7 @@ describe('beginEarlyUpload', () => {
     const start = request.mock.calls.find((c) => String(c[0]).endsWith('/intakes/intake-1/start'))!;
     expect(JSON.parse(start[1].body)).toEqual({ region: 'shoulder', contentVersion: 3 });
     expect(mockStore.markServerStarted).toHaveBeenCalledWith('intake-1');
+    expect(useServer.getState().recentIntakeIds).toContain('intake-1');
   });
   test('no open assessment: nothing is created', async () => {
     server(); mockSession.activeId = null;

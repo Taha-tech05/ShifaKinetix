@@ -16,7 +16,7 @@ from typing import Any
 from fastapi import Body, Depends, FastAPI
 from sqlalchemy import Engine
 
-from app import ai_draft, case_send, chat, phrase_detector, store, threads
+from app import ai_draft, case_send, chat, followup, phrase_detector, store, threads
 from app import llm as groq_llm
 from app.gate import bank_for
 
@@ -189,6 +189,13 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 page["doctorMessaging"] = messaging_state(c, intake_id, thread, lang or "en")
             return page
 
+    @app.get("/intakes/{intake_id}/escalation")
+    def escalation_reason(intake_id: str, user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
+        """Why the gate stopped this assessment, in the gate's own words. Empty before any red flag."""
+        with engine.connect() as c:
+            readable_intake(c, intake_id, user)
+            return {"reason": store.latest_red_flag_reason(c, intake_id)}
+
     # ------------------------------------------------------------ doctor thread
 
     @app.get("/doctor/threads")
@@ -297,4 +304,5 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             except threads.ReplyBlocked as blocked:
                 raise error(422, "REPLY_BLOCKED", f"This reply cannot be sent to a patient ({blocked}). Reword it and save it again.") from blocked
             store.record_doctor_action(c, intake_id, user["id"], "approved_reply")
+            followup.ensure_after_reply(c, intake_id, user["id"])
             return {"draft": draft, "threadStatus": threads.DOCTOR_REPLIED}

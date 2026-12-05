@@ -6,7 +6,8 @@ from sqlalchemy import text
 from test_api import api, doctor, login, patient  # noqa: F401 - fixtures are used by name
 from test_region_sync import danger_case, safe_answers, sync_all
 
-PATIENT_KEYS = {"intakeId", "region", "createdAt", "lastGateVerdict", "threadStatus"}
+# careStatus: the My Care card status, patient list only (Taha, 2026-12-05)
+PATIENT_KEYS = {"intakeId", "region", "createdAt", "lastGateVerdict", "threadStatus", "careStatus"}
 
 
 def listing(api, who, query=""):
@@ -40,7 +41,7 @@ def test_a_patient_sees_only_their_own_with_no_other_patients_details(api, two_p
 def test_a_doctor_sees_all_with_the_patient_and_never_an_email(api, two_patients, doctor):
     out = listing(api, doctor)
     assert out["total"] == 3
-    assert all(set(i) == PATIENT_KEYS | {"patientId", "patientName"} for i in out["intakes"])
+    assert all(set(i) == (PATIENT_KEYS - {"careStatus"}) | {"patientId", "patientName"} for i in out["intakes"])
     by_id = {i["intakeId"]: i for i in out["intakes"]}
     assert by_id["mine-red"] | {"createdAt": None, "patientName": None} == {
         "intakeId": "mine-red", "region": "neck", "createdAt": None, "lastGateVerdict": "RED_FLAG", "threadStatus": "escalated",

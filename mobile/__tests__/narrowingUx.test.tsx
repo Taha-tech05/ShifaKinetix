@@ -18,6 +18,7 @@ import { narrow } from '../src/dev/narrowingStub';
 import { activeHistory, goBack, seedLiveState, submitMovement, submitQuestion } from '../src/flow/live';
 import { fixedHeights, TOUCH_MIN, VIEWER_MIN } from '../src/flow/liveLayout';
 import { setLanguage } from '../src/i18n';
+import { en } from '../src/i18n/en';
 import { buildMovementResult } from '../src/movement/result';
 import { NARROWING, STRUCTURE } from '../src/narrowing/config';
 import { evaluateLive } from '../src/narrowing/live';
@@ -125,20 +126,23 @@ describe('fix 1: candidates are highlighted from the first screen and follow eve
     expect(state().stop).toBe(false);
   });
 
-  it('the body highlights the possible muscles with no level and no label, however many answers there are', async () => {
+  it('the body highlights and names the possible muscles, however many answers there are; the chat lists no levels', async () => {
     const tree = render(createElement(LiveScreen));
     let all = textOf(tree.root);
     // no list of muscles in the chat, from the first render on
     expect(all).not.toContain('Muscles that may be involved');
     // the body is told which muscles to highlight and label from the first render, but there is nothing to rank yet
     expect(useScene.getState().stage?.highlightIds.length).toBeGreaterThan(0);
-    expect(useScene.getState().stage?.levels).toBeUndefined();
+    expect(Object.values(useScene.getState().stage?.levels ?? {}).every((level) => level === 'low')).toBe(true);
     await press(tree, 'Yes');
     await press(tree, 'No');
     const stage = useScene.getState().stage!;
     // two answers that are not "not sure": the highlight follows them, and still nothing says which is more likely
     expect(stage.highlightIds.length).toBeGreaterThan(0);
-    expect(stage.levels).toBeUndefined();
+    expect(Object.values(stage.levels ?? {}).every((level) => level === 'low')).toBe(true);
+    // Taha's decision, 2026-12-05: names with a level on the body, but only once the muscle questions start; the structure-type
+    // questions never move a muscle's level, so a "Low" that cannot change is not shown while they are asked
+    expect(state().muscleAllowed).toBe(false);
     expect(stage.labelIds).toBeUndefined();
     all = textOf(tree.root);
     expect(all).not.toMatch(/Low|Moderate|Higher/);
@@ -157,9 +161,12 @@ describe('fix 2: the non-muscle conclusion only at the end', () => {
       await press(tree, i % 2 === 0 ? 'Yes' : 'No');
     }
     const end = textOf(tree.root);
-    expect(state().outcome).toBe('category');
-    expect(end).toContain('See result');
-    expect(end).not.toContain('may not be a muscle problem'); // the conclusion is on the result screen
+    // alternating Yes/No makes no structure type stand out: the muscle questions follow instead of an "unclear" ending
+    // (Taha's decision, 2026-12-05), and still no category card or physio action is shown while asking
+    expect(state().outcome).toBe('pending');
+    expect(state().muscleAllowed).toBe(true);
+    expect(end).not.toContain('may not be a muscle problem');
+    expect(end).not.toMatch(/Nerve or neck|Joint or capsule|Muscle or tendon|Types so far/);
   });
 
   it('after every question the result explains it in plain words and offers the doctor or physio; no emergency wording; no assistant', () => {
@@ -168,14 +175,14 @@ describe('fix 2: the non-muscle conclusion only at the end', () => {
     expect(state().categoryResult).toBe('NERVE_NECK');
     const all = textOf(render(createElement(Result)).root);
     expect(all).toContain('This may not be a muscle problem');
-    expect(all).toContain('This tool only looks at muscles');
-    expect(all).toContain('cannot rule out a problem in a joint, a bone or a nerve');
+    expect(all).toContain('point more toward another type of structure');
+    expect(all).toContain('This is an estimate, not a diagnosis.');
     expect(all).toContain('Talk to a doctor or physio');
     expect(all).toContain('Not a diagnosis');
     expect(all).toContain('Estimate');
     expect(all).not.toMatch(/emergency|1122|urgent|danger|immediately|call /i);
     // the conclusion itself says nothing about the assistant; the question that follows the report offers it
-    const question = all.indexOf('Would you like to talk to the AI assistant or to a doctor?');
+    const question = all.indexOf(en.handoff.question);
     expect(question).toBeGreaterThan(0);
     expect(all.slice(0, question)).not.toMatch(/assistant|chat|AI /i);
     expect(all).not.toMatch(/%/);
@@ -450,7 +457,7 @@ describe('the options and the muscle names are shown in full', () => {
     }
   });
 
-  it('every possible muscle is handed to the body to highlight, with no label on the body', () => {
+  it('every possible muscle is handed to the body to highlight and to name', () => {
     render(createElement(LiveScreen));
     const list = state === undefined ? [] : (seedLiveState()?.candidates ?? []);
     expect(list.length).toBeGreaterThan(0);
@@ -459,7 +466,7 @@ describe('the options and the muscle names are shown in full', () => {
       expect(stage.highlightIds).toContain(c.muscleId);
       expect(require('../src/regions/regionMap').REGION_MAP.structures[c.muscleId].name as string).toBeTruthy();
     }
-    expect(stage.labelIds).toBeUndefined();
+    expect(stage.labelIds).toBeUndefined(); // the structure-type step comes first: names only from the muscle questions on
     expect(src('components/narrowing/LeaderLabels.tsx')).toContain('numberOfLines={2}');
     expect(src('components/narrowing/CandidateStrip.tsx')).not.toContain('numberOfLines={1}');
   });

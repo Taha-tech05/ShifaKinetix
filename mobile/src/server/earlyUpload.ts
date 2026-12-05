@@ -51,6 +51,9 @@ export async function beginEarlyUpload(deps: EarlyDeps = defaults): Promise<bool
     const contentVersion = await store.contentVersion(intakeId);
     await conn.api.call('POST', `/intakes/${encodeURIComponent(intakeId)}/start`, { region, contentVersion });
     await store.markServerStarted(intakeId);
+    // The write-in matcher is scoped to a server-confirmed intake. Register the acknowledged start now,
+    // rather than waiting until the whole assessment is uploaded at the end.
+    useServer.getState().rememberIntake(intakeId);
     return true;
   } catch { return false; }
 }

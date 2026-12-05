@@ -174,6 +174,16 @@ def test_any_available_doctor_stays_visible_to_all_until_one_takes_it(api, patie
     assert changed.status_code == 409 and code(changed) == "ALREADY_ASSIGNED"
 
 
+def test_unavailable_doctor_is_not_offered_take_action(api, patient, doctor, other, monkeypatch):
+    intake = safe_intake(api, patient, "ankle", "unavailable-take")
+    assert choose(api, patient, intake, None).status_code == 200
+    monkeypatch.setenv("SHIFA_UNAVAILABLE_DOCTORS", "B")
+    unavailable = api.get(f"/intakes/{intake}/assignment", headers=other).json()
+    assert unavailable["canTake"] is False
+    refused = take(api, other, intake)
+    assert refused.status_code == 409 and code(refused) == "DOCTOR_UNAVAILABLE"
+
+
 def test_a_red_flag_offered_to_any_doctor_stays_visible_to_all_until_taken(api, patient, doctor, other):
     go_red(api, patient, "neck", "red-any")
     assert choose(api, patient, "red-any", None).json()["state"] == "escalated"

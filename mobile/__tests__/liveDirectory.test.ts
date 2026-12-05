@@ -39,9 +39,9 @@ test('a reply naming another doctor, or naming one for "any", is refused whole',
   await expect(liveDoctorDirectory(api).assign('i1', null)).rejects.toThrow();
 });
 
-test('a red flag is not "sent" and the stop is recorded', async () => {
+test('a red flag is not "sent": it is reported as escalated, and the stop is recorded', async () => {
   reply = () => json(body('escalated', null, 'RED_FLAG', 'URGENT'));
-  await expect(liveDoctorDirectory(api).assign('i1', null)).resolves.toEqual({ status: 'not_sent' });
+  await expect(liveDoctorDirectory(api).assign('i1', null)).resolves.toEqual({ status: 'escalated' });
   expect(useServerStops.getState().stops.i1).toBeDefined();
 });
 

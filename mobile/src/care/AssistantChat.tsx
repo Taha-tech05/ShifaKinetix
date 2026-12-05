@@ -16,6 +16,7 @@ import { AI_LABEL, getChat, sendChat, sendChatAnswer, startChat } from './chatAp
 import type { ChatLang } from './chatApi';
 import { CareError, careError } from './careError';
 import { careErrorKey } from './careText';
+import { getEscalationReason } from './escalationApi';
 import { savedIntakeRegion } from './phoneAssessment';
 
 interface Row { key: string; role: 'patient' | 'assistant'; text: string; aiLabel?: string; next?: import('./chatApi').ChatReply['next']; kind?: string }
@@ -41,6 +42,7 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [escalated, setEscalated] = useState(false);
+  const [reason, setReason] = useState<string | null>(null);
   const [doctorOnly, setDoctorOnly] = useState(false);
   const [error, setError] = useState<CareError | null>(null);
   const counter = useRef(0);
@@ -59,8 +61,12 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
     let live = true;
     getChat(api, intakeId).then((page) => {
       if (!live) return;
-      if (page.status === 'escalated') { setEscalated(true); return; }
-      setRows(page.messages.filter((m) => m.role !== 'doctor').map((m) => ({ key: `s${m.id}`, role: m.role as 'patient' | 'assistant', text: m.text,
+      if (page.status === 'escalated') {
+        setEscalated(true);
+        void getEscalationReason(api, intakeId).then((r) => { if (live) setReason(r); });
+        return;
+      }
+      setRows(page.messages.filter((m) => m.role !== 'doctor' && m.meta.to !== 'doctor').map((m) => ({ key: `s${m.id}`, role: m.role as 'patient' | 'assistant', text: m.text,
         next: (m.meta.next as Row['next']) ?? (m.kind === 'explanation' ? { action: 'qa' } : undefined), kind: m.kind,
         aiLabel: m.role === 'assistant' ? `${AI_LABEL} · draft, awaiting clinician review` : undefined })));
       if (page.messages.length === 0) void startChat(api, intakeId, regionKeyOf(regionId) ?? undefined).then((reply) => {
@@ -85,6 +91,7 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
     return (
       <View style={styles.stack}>
         <AppText variant="h2" color={colors.danger} accessibilityRole="header">{t('urgent.title')}</AppText>
+        {reason ? <AppText variant="secondary" color={colors.text}>{t('triage.because', { reasons: reason.replace(/[:.].*$/, '').trim() })}</AppText> : null}
         <Button label={`${t('scene.callHelp')} · ${t('scene.callHelpSub')}`} icon="call-outline" onPress={() => { void Linking.openURL('tel:1122'); }} />
         <Button label="Talk to a doctor" variant="outline" onPress={() => router.push('/report/doctor')} />
       </View>
@@ -102,7 +109,11 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
     try {
       // the region of THIS assessment, not of whatever is picked on the body now: they can differ
       const reply = await sendChat(api, intakeId, value, language ?? undefined, await savedIntakeRegion(intakeId));
-      if (reply.escalated || reply.gate.verdict === 'RED_FLAG' || reply.threadStatus === 'escalated') { setEscalated(true); return; }
+      if (reply.escalated || reply.gate.verdict === 'RED_FLAG' || reply.threadStatus === 'escalated') {
+        setEscalated(true);
+        void getEscalationReason(api, intakeId).then(setReason);
+        return;
+      }
       if (reply.gate.verdict === 'CLARIFY') { router.replace(reply.next?.questionId ? `/report/danger?review=${reply.next.questionId}` as never : '/report/danger'); return; }
       if (reply.gate.level !== 'ROUTINE') { setDoctorOnly(true); }
       setRows((r) => [...r, { key: `a${++counter.current}`, role: 'assistant', text: reply.reply.text,
@@ -117,7 +128,11 @@ export function AssistantChat({ api, intakeId, regionId }: Props) {
     setRows((r) => [...r, { key: `p${++counter.current}`, role: 'patient', text: label }]);
     try {
       const reply = await sendChatAnswer(api, intakeId, questionId, value, await savedIntakeRegion(intakeId));
-      if (reply.escalated || reply.gate.verdict === 'RED_FLAG' || reply.threadStatus === 'escalated') { setEscalated(true); return; }
+      if (reply.escalated || reply.gate.verdict === 'RED_FLAG' || reply.threadStatus === 'escalated') {
+        setEscalated(true);
+        void getEscalationReason(api, intakeId).then(setReason);
+        return;
+      }
       if (reply.gate.verdict === 'CLARIFY') { router.replace(reply.next?.questionId ? `/report/danger?review=${reply.next.questionId}` as never : '/report/danger'); return; }
       if (reply.gate.level !== 'ROUTINE') setDoctorOnly(true);
       setRows((r) => [...r, { key: `a${++counter.current}`, role: 'assistant', text: reply.reply.text,

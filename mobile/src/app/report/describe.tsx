@@ -4,7 +4,6 @@ import { AppText } from '../../components/AppText';
 import { DescriptionStep } from '../../description/DescriptionStep';
 import { descriptionEnabled } from '../../description/flow';
 import { routeAfterGate, routeAfterSafe } from '../../flow/intake';
-import { SafeGuard } from '../../flow/SafeGuard';
 import { openSafetySession } from '../../gate/safetySession';
 import { useSession } from '../../store/session';
 import { useT } from '../../store/settings';
@@ -12,8 +11,8 @@ import { SceneSheetContent, useSceneStep } from '../../ui/SceneSheetContent';
 import { useTheme } from '../../ui/ThemeProvider';
 
 /**
- * The patient's description. Only after the verdict SAFE (SafeGuard, which also sends the patient to a question that typed
- * words opened). Consent is required before server upload, and only a complete SAFE assessment can be sent. The words never
+ * The patient's optional description follows pinpointing and any trace, before red-flag questions. Consent is required before
+ * server upload, and only a complete assessment can be sent. The words never
  * answer a safety question by themselves.
  */
 export default function Describe() {
@@ -21,8 +20,9 @@ export default function Describe() {
   const { colors } = useTheme();
   const mode = useSession((s) => s.mode) ?? 'region';
   const regionId = useSession((s) => s.selection?.regionId) ?? '';
-  const next = () => routeAfterSafe(mode, useSession.getState().movementsBlocked);
-  useSceneStep({ stepKey: 'describe', mode: 'questions', progress: { label: t('describe.title'), value: 1 } });
+  const safe = useSession((s) => s.gateVerdict === 'SAFE');
+  const next = () => safe ? routeAfterSafe(mode, useSession.getState().movementsBlocked) : '/report/basics';
+  useSceneStep({ stepKey: 'describe', mode: 'questions', progress: { label: t('describe.title'), value: safe ? 1 : 0.25 } });
   /** Undefined while the saved assessment is being looked up. */
   const [intakeId, setIntakeId] = useState<string | null | undefined>(undefined);
   useEffect(() => {
@@ -39,14 +39,10 @@ export default function Describe() {
     } catch { router.replace('/report/danger'); }
   }
 
-  return (
-    <SafeGuard>
-      {descriptionEnabled() ? (
+  return descriptionEnabled() ? (
         <SceneSheetContent contentKey="describe" onBack={() => router.back()}>
           <AppText variant="secondary" color={colors.caution}>{t('describe.draft')}</AppText>
-          {intakeId === undefined ? null : <DescriptionStep intakeId={intakeId} regionId={regionId} onDone={() => { void go(); }} />}
+          {intakeId === undefined ? null : <DescriptionStep intakeId={intakeId} regionId={regionId} onDone={() => { if (safe) void go(); else router.replace('/report/basics'); }} />}
         </SceneSheetContent>
-      ) : <Redirect href={next() as never} />}
-    </SafeGuard>
-  );
+      ) : <Redirect href={next() as never} />;
 }

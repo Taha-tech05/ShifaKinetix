@@ -70,27 +70,12 @@ export function DescriptionStep({ intakeId, regionId, onDone }: { intakeId: stri
     onDone();
   }
 
-  async function sendSaved(description: TypedDescription) {
-    if (!api || role !== 'patient') { setIoMessage('describe.uploadOnly'); return; }
-    setBusy(true);
-    setIoMessage(null);
-    try {
-      const result = await descriptionSender.send(api, intakeId!, description);
-      if (result.status !== 'acknowledged') throw new Error('not acknowledged');
-      useDescription.setState({ uploaded: true });
-    } catch {
-      // Never echo server errors or the patient's words into a banner, console or log.
-      setIoMessage('describe.notSent');
-    } finally { setBusy(false); }
-  }
-
   async function save() {
     const result = saveDraft(intakeId!, regionId);
     setProblem(result === 'too_long' ? 'describe.tooLong' : result === 'not_checked' ? 'describe.offArea'
       : result === 'safety_hold' ? 'describe.safetyHold' : null);
     if (result === 'saved') {
-      const description = useDescription.getState().saved;
-      if (description) await sendSaved(description);
+      setIoMessage(null);
     }
   }
 
@@ -124,9 +109,8 @@ export function DescriptionStep({ intakeId, regionId, onDone }: { intakeId: stri
     return (
       <View style={styles.stack}>
         <UserBubble text={saved.rawText} />
-        <BotBubble>{t(uploaded ? 'describe.noted' : (ioMessage ?? 'describe.notSent'))}</BotBubble>
+        <BotBubble>{t(uploaded ? 'describe.noted' : (ioMessage ?? 'describe.savedLocal'))}</BotBubble>
         {ioMessage && ioMessage !== 'describe.notSent' ? <AppText variant="secondary" color={colors.caution}>{t(ioMessage)}</AppText> : null}
-        {!uploaded ? <Button label={t('describe.retrySend')} disabled={busy} onPress={() => { void sendSaved(saved); }} /> : null}
         {uploaded ? <Button variant="outline" label={t(busy ? 'describe.deleting' : 'describe.deleteSaved')} disabled={busy} onPress={() => { void removeSaved(); }} /> : null}
         <Button label={t('common.continue')} onPress={onDone} />
         {!uploaded ? <Button variant="text" label={t('describe.change')} onPress={() => useDescription.setState({ saved: null })} /> : null}
@@ -169,6 +153,37 @@ export function DescriptionStep({ intakeId, regionId, onDone }: { intakeId: stri
       <Button variant="text" label={t('describe.skip')} onPress={leave} />
     </View>
   );
+}
+
+/** Upload a consented description only after AutoUploadNotice confirms the complete intake reached the server. */
+export function DescriptionUpload({ intakeId }: { intakeId: string | null }) {
+  const { saved, uploaded } = useDescription();
+  const api = useServer((s) => s.api);
+  const role = useServer((s) => s.identity?.role);
+  const [failed, setFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const t = useT();
+  const { colors } = useTheme();
+  const send = async () => {
+    if (!intakeId || !saved || !api || role !== 'patient' || busy) return;
+    setBusy(true); setFailed(false);
+    try {
+      const result = await descriptionSender.send(api, intakeId, saved);
+      if (result.status !== 'acknowledged') throw new Error('not acknowledged');
+      useDescription.setState({ uploaded: true });
+    } catch { setFailed(true); }
+    finally { setBusy(false); }
+  };
+  useEffect(() => {
+    if (!intakeId || !saved || uploaded) return undefined;
+    const timer = setTimeout(() => { void send(); }, 0);
+    return () => clearTimeout(timer);
+  }, [intakeId, saved, uploaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!saved || uploaded || !intakeId) return null;
+  return <View style={styles.stack}>
+    <AppText variant="secondary" color={failed ? colors.caution : colors.muted}>{t(failed ? 'describe.notSent' : 'describe.sending')}</AppText>
+    {failed ? <Button variant="outline" label={t('describe.retrySend')} disabled={busy} onPress={() => { void send(); }} /> : null}
+  </View>;
 }
 
 const styles = StyleSheet.create({

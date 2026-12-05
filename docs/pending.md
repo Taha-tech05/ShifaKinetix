@@ -21,6 +21,42 @@ Draft, awaiting clinician review. Demo only, not for real patients.
 Those sections stay below for detail and history. Where they disagree with this section, this section is right.
 A new piece of work is added **here**, or it is not tracked.
 
+### 0.00000 Workflow fixes on `fix/manual-test-workflow` (2026-12-05, not merged, not reviewed, not phone-checked yet)
+
+Draft, awaiting clinician review. Demo only. Decisions below are Taha's (CLAUDE.md section 3); no other member's agreement is recorded.
+
+- **AI chat ended in "talk to a doctor" after its questions.** Three causes, all fixed on the server: the explanation said "if you
+  have ...", which the patient filter blocks as a diagnosis, so the whole explanation became the fallback (`chat.py WARNING_SIGNS`);
+  the agent passed the app's own answers (fork, basics, structure, muscle) to `rank()`, which refused them, and the chat failed
+  closed into an escalation of a SAFE, ROUTINE case (`agent.py rank_node`, now only bank answers, and an unrecognised tapped id is
+  retried without it, as the doctor report does); and the Q&A prompt told the model to refuse all self-care. Taha's decision: general
+  self-care guidance is allowed on SAFE/ROUTINE (CLAUDE.md). Non-movement regions now get question-based muscles in the chat too.
+- **AI chat and doctor on the same assessment.** The doctor-conversation notice is marked `to: doctor`, so the AI chat no longer
+  resumes from it; the phone's AI chat hides doctor-side messages. The doctor report has a new `aiChat` field (patient and AI
+  messages, oldest first) shown as "Patient's AI chat" (server `chat.ai_chat_history`, phone `validation.ts`, `DoctorReportScreen`).
+- **Doctor list empty / "not sent".** `SHIFA_DEMO_DOCTORS` was not set, so `/doctors` was empty (set locally to `A=demo-doctor`;
+  `.env.example` documents it). The urgent screen used the offline fixture list, whose confirm always failed; it now uses the server
+  list. A choice on a red-flag case is reported as `escalated` ("already on the doctors' list"), never as sent and no longer as a
+  failure. `ConnectDoctor` keeps the "Open conversation" link, the sent confirmation and the inline conversation, and no longer sends
+  `to: doctor` (the server refuses that at the Emergency level).
+- **Muscle narrowing on the 3D body outside the shoulder.** In regions with few structure-type questions, plain answers ended the
+  structure step as "unclear" before any muscle question. Taha's decision: an answered-but-unclear structure step continues to the
+  muscle questions; only "Not sure" throughout still ends unclear, and a clear bone/joint/nerve lead still ends the step. The still
+  body now frames the possible muscles (`Body3D focusTint`), and a tapped bone keeps its layer when there are no candidates.
+- **Joint, bone and nerve follow-up banks (partly written, 2026-12-05):** `shared/followup_bank_joint.json`, `_bone.json`,
+  `_nerve.json`, one section per region. Zaid's sourced questions (PR #171) are split by region: a question taken from a
+  structure bank goes to every region whose structure bank asks it, with that region's wording and weights and its own id
+  (`Q_<CAT>_<REGION>_<IDEA>`, `structureQuestionId` names the original). Each bank's three new questions (morning stiffness,
+  pain building over weeks, pain spreading down a limb) are in `unplacedQuestions` until someone decides which regions they
+  belong to. Regions still empty: joint for neck, abdomen and forearm; nerve for chest and abdomen. When the structure step points
+  to joint, bone or nerve the flow still stops with "may not be a muscle problem"; nothing asks these questions yet. TODO (team):
+  place the new questions, fill the empty regions, then wire the banks into the live flow. `server/tests/test_followup_banks.py`
+  checks coverage and that every written question has a source, the label and no TODO left.
+- **Flow order (Taha's decision):** pain trace and typed description before the red-flag questions (CLAUDE.md section 3).
+- Tests changed to match these decisions: `test_chat.py` (prompt rules), `liveDirectory`, `painExtent`, `describeRoute`,
+  `doctorRoute`, `caseAssignment`, `safetyQuestionnaire`, `structureType`, `narrowingUx`. New: `server/tests/test_chat_workflow.py`,
+  `mobile/__tests__/narrowingAllRegions.test.ts`.
+
 ### 0.0000 Current state checked on `develop` 5dcc116 (2026-12-04), plus `feature/complete-region-wiring`
 
 This is the current baseline for remaining implementation work. It supersedes stale status and dependency claims in older sections

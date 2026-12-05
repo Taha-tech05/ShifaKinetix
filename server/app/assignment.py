@@ -38,7 +38,9 @@ def view(c: Connection, intake_id: str, user: dict[str, Any]) -> dict[str, Any]:
     out = {"intakeId": intake_id, "choice": choice, "doctorId": row["doctor_id"] if choice == DOCTOR else None}
     if user["role"] == "doctor":
         out["assignedToYou"] = row is not None and row["doctor_id"] == user["id"]
-        out["canTake"] = choice == ANY and row["doctor_id"] is None
+        # Keep the action button consistent with the same availability check enforced by POST /take.
+        # Otherwise an unavailable demo doctor sees a Take action that the server must reject.
+        out["canTake"] = choice == ANY and row["doctor_id"] is None and doctors.is_available(c, user["id"])
         thread = threads.get_thread(c, intake_id)
         waiting = thread is not None and thread["status"] == threads.ESCALATED
         out["acknowledgedAt"] = threads.iso(row["acknowledged_at"]) if row else None

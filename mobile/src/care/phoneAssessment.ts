@@ -27,3 +27,11 @@ export async function savedIntakeLevel(intakeId: string): Promise<GateOutput['le
 export async function openAssessmentId(): Promise<string | null> {
   try { return (await (await import('../gate/safetySession')).openSafetySession()).activeId; } catch { return null; }
 }
+
+/** True only when this phone saved the assessment itself (the shared demo account lists other phones' assessments too). */
+export async function savedOnThisPhone(intakeId: string): Promise<boolean> {
+  try {
+    const store = await (await import('../storage/nativeStore')).openIntakeStore();
+    return (await store.storedRegion(intakeId)) !== null;
+  } catch { return false; }
+}

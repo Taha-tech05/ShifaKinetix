@@ -99,6 +99,20 @@ export function meshNamesOfStructuresIn(key: RegionKey, ids: string[]): string[]
   });
 }
 
+/** Map structure-level match bands to every model mesh that represents the structure. Overlaps keep the strongest band. */
+export function meshLevelsOfStructuresIn(key: RegionKey, levels: Record<string, 'low' | 'moderate' | 'higher'>): Record<string, 'low' | 'moderate' | 'higher'> {
+  const rank = { low: 0, moderate: 1, higher: 2 } as const;
+  const out: Record<string, 'low' | 'moderate' | 'higher'> = {};
+  for (const [id, level] of Object.entries(levels)) {
+    const own = mapOf(key).structures[id];
+    const found = own ?? REGION_KEYS.map((k) => mapOf(k).structures[id]).find(Boolean);
+    for (const name of found?.meshNames ?? []) {
+      if (!out[name] || rank[level] > rank[out[name]]) out[name] = level;
+    }
+  }
+  return out;
+}
+
 /** Mesh names of the given structure ids (for result highlights). */
 export function meshNamesOfStructures(ids: string[]): string[] {
   return ids.flatMap((id) => REGION_MAP.structures[id]?.meshNames ?? []);

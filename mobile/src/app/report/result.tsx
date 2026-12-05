@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../../components/AppText';
 import { CautionStrip } from '../../components/CautionStrip';
@@ -8,10 +8,12 @@ import { SafeGuard } from '../../flow/SafeGuard';
 import { Handoff } from '../../handoff/Handoff';
 import type { HandoffChoice } from '../../handoff/Handoff';
 import { AutoUploadNotice } from '../../server/autoUpload';
+import { DescriptionUpload } from '../../description/DescriptionStep';
 import { MOVEMENTS, localized } from '../../movement/movements';
 import { findGuidedMovement } from '../../movement/regionMovements';
 import { areaStage } from '../../movement/stillStage';
-import { expandStructureIds } from '../../narrowing/muscles';
+import { expandStructureIds, structureIdsOf } from '../../narrowing/muscles';
+import { meshNamesOfStructuresIn } from '../../regions/regionMap';
 import { LEGACY_FLOW_REGION } from '../../regions/registry';
 import type { RegionKey } from '../../regions/registry';
 import { narrowingModeFor } from '../../narrowing/mode';
@@ -185,23 +187,37 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
   const behind = sel?.subRegionId === 'back' || sel?.subRegionId === 'scapular';
   const doctor = suggestDoctorLive(state);
   const routine = useSession((s) => s.gateVerdict === 'SAFE' && s.gateOutput?.level === 'ROUTINE');
+  const [uploadedIntakeId, setUploadedIntakeId] = useState<string | null>(null);
+  const onAssessmentSent = useCallback((id: string) => setUploadedIntakeId(id), []);
   const toDoctor = doctorIsMainAction(state, region);
   // the same full-screen body as every other step of the flow (report/_layout draws it); this screen only says what to show on it
   const sex = useSession((s) => s.sex) ?? 'male';
+  // the possible muscles named next to the body with their level, in every region (Taha's decision, 2026-12-05)
+  const levels = approxCategory ? undefined : Object.fromEntries(candidates.map((c) => [c.muscleId, c.band]));
+  const stillLevels = levels && candidates.length > 0
+    ? Object.fromEntries(expandStructureIds(region, ids, sideOfRegion(sel?.regionId)).map((id) => [id, 'moderate' as const])) : undefined;
+  const stillLabels = approxCategory ? [] : candidates.map((c) => ({
+    id: c.muscleId,
+    name: muscleName(c.muscleId, region),
+    meshNames: meshNamesOfStructuresIn(region, structureIdsOf(region, c.muscleId, sideOfRegion(sel?.regionId))),
+    level: c.band,
+  }));
   useSceneStep({
     stepKey: 'result',
     mode: 'questions',
     progress: { label: t('result.title'), value: 1 },
     stage: region === LEGACY_FLOW_REGION
-      ? { movement: MOVEMENTS[0], side, paused: true, autoFocus: false, highlightIds: ids, approx: approxCategory !== null, cameraPreset: behind ? BACK : FRONT }
-      : areaStage(region, side, sex, expandStructureIds(region, ids, sideOfRegion(sel?.regionId)), 'result'),
+      ? { movement: MOVEMENTS[0], side, paused: true, autoFocus: false, highlightIds: ids, approx: approxCategory !== null, cameraPreset: behind ? BACK : FRONT,
+        ...(ids.length > 0 ? { labelIds: ids } : {}), ...(levels && candidates.length > 0 ? { levels } : {}) }
+      : areaStage(region, side, sex, expandStructureIds(region, ids, sideOfRegion(sel?.regionId)), 'result', stillLevels, stillLabels),
   });
 
   return (
     <>
       <SceneSheetContent contentKey="result" onBack={() => router.back()}>
         <CautionStrip text={t('moveSafely')} />
-        <AutoUploadNotice />
+        <AutoUploadNotice onSent={onAssessmentSent} />
+        <DescriptionUpload intakeId={uploadedIntakeId} />
         <BotBubble>
           <AppText variant="h1" color={colors.text} style={styles.title}>
             {t('result.title')}

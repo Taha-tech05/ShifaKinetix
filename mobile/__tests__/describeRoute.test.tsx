@@ -1,4 +1,6 @@
-// The description route (T18): only behind SafeGuard, gone when switched off, and the gate runs again before moving on.
+// The description route (T18). Taha's flow (2026-12-05): it follows pinpointing and comes BEFORE the red-flag questions; it is
+// optional, never answers a safety question, and nothing is uploaded from it (the upload is on the result, after SAFE).
+// Re-entered after SAFE it still runs the gate again before moving on.
 const mockSession = { activeId: 'intake-1', checkpoint: jest.fn(async () => ({ verdict: 'SAFE', firedRules: [] })) };
 jest.mock('../src/gate/safetySession', () => ({ openSafetySession: async () => mockSession, safetyFingerprint: () => 'f' }));
 const mockReplace = jest.fn();
@@ -52,11 +54,20 @@ test('a gate that is no longer SAFE at Continue wins', async () => {
   expect(mockReplace).toHaveBeenLastCalledWith('/report/urgent');
 });
 
-test('without SAFE nothing of the step is drawn', async () => {
+test('before the safety questions the step is shown and leads on to them; nothing decides SAFE here', async () => {
   useSession.setState({ gateVerdict: null });
   await mount();
-  expect(dump()).not.toContain(t('describe.consentStays'));
-  expect(dump()).toContain('Redirect');
+  expect(dump()).toContain(t('describe.consentStays'));
+  await press(t('describe.decline'));
+  expect(mockSession.checkpoint).not.toHaveBeenCalled();
+  expect(mockReplace).toHaveBeenLastCalledWith('/report/basics');
+});
+
+test('switched off before the safety questions: straight to them', async () => {
+  process.env.EXPO_PUBLIC_DESCRIPTION = '0';
+  useSession.setState({ gateVerdict: null });
+  await mount();
+  expect(dump()).toContain('/report/basics');
 });
 
 test('switched off: straight to the usual next step', async () => {

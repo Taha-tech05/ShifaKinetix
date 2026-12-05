@@ -263,8 +263,12 @@ def test_qa_uses_groq_with_only_the_approved_context(api, safe, monkeypatch):
     assert reply["next"] == {"action": "qa"}
     assert "plain, short language" in captured["system"]
     assert "Never give a diagnosis" in captured["system"]
-    assert "Never recommend medicines, doses, supplements, diet, exercise, stretching, rest, ice or heat" in captured["system"]
-    assert "Always say a doctor should be seen if symptoms get worse or don't improve" in captured["system"]
+    # Taha's decision (2026-12-05): general self-care guidance is allowed on a SAFE, ROUTINE case; medicines, doses and
+    # diagnoses stay forbidden (and the output filter still blocks them), and every movement carries the fixed safety line.
+    assert "Never name or recommend medicines, creams, injections, supplements or doses" in captured["system"]
+    assert "never say what the patient has" in captured["system"]
+    assert "Move only as far as comfortable. Stop if pain is sharp or severe." in captured["system"]
+    assert "Always say a doctor should be seen if symptoms get worse, don't improve" in captured["system"]
     payload = json.loads(captured["user"])
     assert set(payload) == {"question", "region", "answers", "musclesThatMayBeInvolved", "explanation"}
     assert payload["question"] == "What does this result mean?" and payload["region"] == "shoulder"

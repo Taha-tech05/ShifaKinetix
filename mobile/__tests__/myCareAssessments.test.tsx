@@ -31,43 +31,89 @@ async function render(over: Partial<Parameters<typeof MyCareAssessments>[0]> = {
 beforeEach(() => { setLanguage('en'); f.mockClear(); list = () => json({ intakes: [item('new-quiet', null), item('older-doctor', 'doctor_replied', 'neck', '2026-11-20')], total: 2 }); });
 afterEach(() => act(() => tree.unmount()));
 
-test('after a restart (nothing sent in this run) the newest assessment with a conversation is opened', async () => {
+test('after a restart My Care opens the conversation list without opening a thread', async () => {
   await render();
-  expect(dump()).toContain('words of older-doctor');
+  expect(dump()).not.toContain('words of older-doctor');
   expect(asked()).toContain('/intakes?limit=200&offset=0');
   expect(asked().some((u) => u.includes('new-quiet/chat'))).toBe(false);
+  await act(async () => { button('Neck').props.onPress(); });
+  await flush();
+  expect(dump()).toContain('words of older-doctor');
+  await act(async () => { button('Back to chats').props.onPress(); }); // the open thread replaces the list (cards, Taha 2026-12-05)
   expect(button('Knee · 2026-11-29')).toBeDefined(); // the newest one has no conversation and can still be opened
   expect(dump()).not.toContain('RED_FLAG'); // no verdict is shown from the list
 });
 
-test('the assessment just sent opens first, and an older conversation can be chosen, without keeping the other one\'s messages', async () => {
+test('the assessment list opens a selected thread explicitly', async () => {
   await render({ recentId: 'new-quiet' });
+  expect(dump()).not.toContain('words of new-quiet');
+  await act(async () => { button('Knee').props.onPress(); });
+  await flush();
   expect(dump()).toContain('words of new-quiet');
+  await act(async () => { button('Back to chats').props.onPress(); }); // the open thread replaces the list (cards, Taha 2026-12-05)
   await act(async () => { button('Neck · 2026-11-20 · Doctor replied').props.onPress(); });
   await flush();
   expect(dump()).toContain('words of older-doctor');
   expect(dump()).not.toContain('words of new-quiet');
 });
 
-test('the shared demo account never asks for the list: it holds other phones\' assessments', async () => {
-  await render({ shared: true, recentId: 'new-quiet' });
-  expect(asked().some((u) => u.includes('/intakes?'))).toBe(false);
+test('the shared demo account lists only the assessments saved on this phone (Taha, 2026-12-05)', async () => {
+  await render({ shared: true, isOnThisPhone: async (id) => id === 'new-quiet' });
+  expect(asked()).toContain('/intakes?limit=200&offset=0');
+  expect(button('Knee · 2026-11-29')).toBeDefined();
+  expect(button('Neck')).toBeUndefined(); // another phone's assessment on the shared account is never shown
+  expect(dump()).not.toContain('words of new-quiet');
+  await act(async () => { button('Knee').props.onPress(); });
+  await flush();
   expect(dump()).toContain('words of new-quiet');
   expect(dump()).not.toContain('older-doctor');
+});
+
+test('My Care is a list of consultation cards: area, date and a status; a card opens its thread with the report pinned first', async () => {
+  const at = (id: string, careStatus: string, region: string, day: string) => ({ ...item(id, null, region, day), careStatus });
+  list = () => json({ intakes: [at('c-due', 'follow_up_due', 'knee', '2026-12-04'), at('c-wait', 'waiting_doctor', 'hip', '2026-12-03'),
+    at('c-rep', 'doctor_replied', 'neck', '2026-12-02'), at('c-closed', 'closed', 'ankle', '2026-12-01'), at('c-none', 'not_sent', 'wrist', '2026-11-30')], total: 5 });
+  await render();
+  expect(dump()).toContain('Your consultations');
+  for (const label of ['Knee · 2026-12-04 · Follow-up due', 'Hip · 2026-12-03 · Waiting for doctor', 'Neck · 2026-12-02 · Doctor replied',
+    'Ankle · 2026-12-01 · Closed', 'Wrist and hand · 2026-11-30 · Not sent to a doctor']) expect(button(label)).toBeDefined();
+  expect(dump()).not.toContain('How are you feeling'); // the check-in is inside a thread, never the page itself
+  expect(asked().some((u) => u.includes('/chat'))).toBe(false); // nothing opened until a card is tapped
+  await act(async () => { button('Neck').props.onPress(); });
+  await flush();
+  const shown = dump();
+  expect(shown.indexOf('Consultation report')).toBeGreaterThanOrEqual(0);
+  expect(shown.indexOf('Consultation report')).toBeLessThan(shown.indexOf('words of c-rep')); // the report is pinned above the conversation
+  expect(button('Knee')).toBeUndefined(); // the list is replaced by the thread
+  await act(async () => { button('Back to chats').props.onPress(); });
+  expect(button('Knee · 2026-12-04 · Follow-up due')).toBeDefined();
+});
+
+test('an older server without careStatus: the status comes from the thread', async () => {
+  await render();
+  expect(button('Neck · 2026-11-20 · Doctor replied')).toBeDefined();
+  expect(button('Knee · 2026-11-29 · Not sent to a doctor')).toBeDefined();
+});
+
+test('a route param opens that consultation directly', async () => {
+  await render({ initialIntakeId: 'older-doctor' });
+  expect(dump()).toContain('words of older-doctor');
+  expect(button('Back to chats')).toBeDefined();
 });
 
 test('a list that cannot be loaded is never reported as "no assessment"', async () => {
   list = () => json({}, 503);
   await render();
-  expect(dump()).toContain('could not be reached');
+  expect(dump()).toContain('Could not load your earlier assessments');
   expect(dump()).not.toContain('no saved assessment');
 });
 
 test('with an assessment just sent, a failed list still shows it and says older ones are missing', async () => {
   list = () => json({}, 503);
   await render({ recentId: 'new-quiet' });
-  expect(dump()).toContain('words of new-quiet');
-  expect(dump()).toContain('earlier assessments could not be loaded');
+  expect(dump()).not.toContain('words of new-quiet');
+  expect(button('Latest assessment')).toBeDefined();
+  expect(dump()).toContain('Could not load your earlier assessments');
 });
 
 test('a failed list can be tried again, with nothing else on the screen and also beside the assessment just sent', async () => {
@@ -110,21 +156,29 @@ test('a patient list that names a patient is refused whole', () => {
 test.each([
   [{ intakes: [{ ...item('a', null), lastGateVerdict: 'OK' }], total: 1 }], [{ intakes: [{ ...item('a', 'closed') }], total: 1 }],
   [{ intakes: [{ ...item('a', null), differential: [] }], total: 1 }], [{ intakes: [], total: -1 }], [{ intakes: {}, total: 0 }], [null],
+  [{ intakes: [{ ...item('a', null), careStatus: 'waiting_doctor' }], total: 1 }], // careStatus is for the patient's own list only
 ])('a malformed list is refused %#', (bad) => expect(() => parseIntakeList(bad, 'doctor')).toThrow());
 
-test('an assessment sent after an older one was picked opens by itself', async () => {
+test('a patient list accepts only the known care statuses', () => {
+  expect(parseIntakeList({ intakes: [{ ...item('a', null), careStatus: 'closed' }], total: 1 }, 'patient').intakes[0].careStatus).toBe('closed');
+  expect(() => parseIntakeList({ intakes: [{ ...item('a', null), careStatus: 'diagnosed' }], total: 1 }, 'patient')).toThrow();
+});
+
+test('a newly sent assessment is listed first after a previous thread was selected', async () => {
   const client = api();
   const view = (recentId: string | null) => <MyCareAssessments api={client} recentId={recentId} shared={false} focused />;
   await act(async () => { tree = create(view(null)); });
   await flush();
   await flush();
   await act(async () => { button('Knee · 2026-11-29').props.onPress(); });
+  await act(async () => { button('Back to chats').props.onPress(); }); // the open thread replaces the list (cards, Taha 2026-12-05)
   await act(async () => { button('Neck · 2026-11-20').props.onPress(); });
   await flush();
   expect(dump()).toContain('words of older-doctor');
   await act(async () => { tree.update(view('just-sent')); });
   await flush();
   await flush();
-  expect(dump()).toContain('words of just-sent');
+  expect(dump()).not.toContain('words of just-sent');
   expect(dump()).not.toContain('words of older-doctor');
+  expect(button('Latest assessment')).toBeDefined();
 });

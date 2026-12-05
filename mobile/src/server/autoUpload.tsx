@@ -15,7 +15,7 @@ import type { Palette } from '../ui/theme';
 
 export type AutoUploadResult = { ok: true; intakeId: string } | { ok: false; message: string };
 
-const NOT_UPLOADED = 'Your answers are saved on this phone but were not sent to the server, so a doctor cannot see them yet.';
+const NOT_UPLOADED = 'Saved on this phone. A doctor cannot see the report until the server confirms it.';
 
 /**
  * The end of the safety flow, with no tapping: make sure a patient account is signed in (the fixed demo account if nobody is),
@@ -118,7 +118,7 @@ export function UploadRetry() {
  * screen. A stricter server result takes over through server/serverStop.ts. If anything fails it says so, with a retry (the app
  * also retries on its own). `quiet` shows nothing after a successful upload.
  */
-export function AutoUploadNotice({ quiet = false }: { quiet?: boolean }) {
+export function AutoUploadNotice({ quiet = false, onSent }: { quiet?: boolean; onSent?: (intakeId: string) => void }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const [state, setState] = useState<{ phase: 'working' } | { phase: 'failed'; message: string; intakeId: string | null } | { phase: 'sent' } | { phase: 'off' }>(
@@ -133,8 +133,9 @@ export function AutoUploadNotice({ quiet = false }: { quiet?: boolean }) {
     await markFinished();
     const result = await upload();
     if (!alive.current) return;
+    if (result.ok) onSent?.(result.intakeId);
     setState(result.ok ? { phase: 'sent' } : { phase: 'failed', message: result.message, intakeId: usePendingUpload.getState().intakeId });
-  }, []);
+  }, [onSent]);
   // a failed upload that a background retry has since delivered is no longer shown as failed
   const sent = state.phase === 'sent' || (state.phase === 'failed' && !!state.intakeId && delivered.includes(state.intakeId));
 

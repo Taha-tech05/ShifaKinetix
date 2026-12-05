@@ -12,6 +12,9 @@ import { spacing } from '../theme';
 import { useTheme } from '../ui/ThemeProvider';
 import { caseAssignmentApi } from './caseAssignmentApi';
 import type { DoctorAssignment } from './caseAssignmentApi';
+import { careError } from '../care/careError';
+import { careErrorKey } from '../care/careText';
+import { ApiError } from '../storage/apiClient';
 
 export function assignmentLine(a: DoctorAssignment): TKey {
   if (a.assignedToYou) return 'doctorCase.yours';
@@ -25,7 +28,7 @@ export function CaseAssignment({ api, intakeId, onChanged }: { api: ApiClient; i
   const { colors } = useTheme();
   const [state, setState] = useState<DoctorAssignment | 'failed' | null>(null);
   const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState(false);
+  const [problem, setProblem] = useState<TKey | null>(null);
   const ticket = useRef(0);
 
   const load = useCallback(async () => {
@@ -36,8 +39,15 @@ export function CaseAssignment({ api, intakeId, onChanged }: { api: ApiClient; i
 
   const act = async (kind: 'take' | 'acknowledge') => {
     if (busy) return;
-    setBusy(true); setProblem(false);
-    try { setState(await caseAssignmentApi[kind](api, intakeId)); onChanged?.(); } catch { setProblem(true); void load(); }
+    setBusy(true); setProblem(null);
+    try { setState(await caseAssignmentApi[kind](api, intakeId)); onChanged?.(); } catch (e) {
+      const code = e instanceof ApiError ? e.code : null;
+      setProblem(code === 'NOT_OFFERED' ? 'doctorCase.notOffered'
+        : code === 'DOCTOR_UNAVAILABLE' ? 'doctorCase.unavailable'
+          : code === 'ALREADY_TAKEN' || code === 'ASSIGNED_TO_ANOTHER_DOCTOR' ? 'doctorCase.alreadyTaken'
+            : careError(e).kind === 'network' ? careErrorKey(careError(e)) : 'doctorCase.actionFailed');
+      void load();
+    }
     setBusy(false);
   };
 
@@ -57,7 +67,7 @@ export function CaseAssignment({ api, intakeId, onChanged }: { api: ApiClient; i
             <Button label={t(busy ? 'care.sending' : 'doctorCase.acknowledge')} disabled={busy} onPress={() => { void act('acknowledge'); }} />
           </>
         ) : null}
-        {problem ? <AppText accessibilityRole="alert" color={colors.caution}>{t('doctorCase.actionFailed')}</AppText> : null}
+        {problem ? <AppText accessibilityRole="alert" color={colors.caution}>{t(problem)}</AppText> : null}
       </View>
     </Card>
   );

@@ -79,12 +79,12 @@ export function NarrowingChips() {
  *  - before two answers that are not unknown: "Still narrowing - keep going", no bands;
  *  - from then on each candidate carries a band (Low / Moderate / Higher), with "match strength, not a probability".
  */
-export function CandidateStrip({ state, maxShown = 3 }: { state: LiveState | null; maxShown?: number }) {
+export function CandidateStrip({ state, maxShown = 3, region, showBands = true }: { state: LiveState | null; maxShown?: number; region?: import('../../regions/registry').RegionKey | null; showBands?: boolean }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
   const list = (state?.candidates ?? []).slice(0, maxShown);
-  const bands = state?.bandsVisible === true;
+  const bands = showBands && state?.bandsVisible === true;
   const early = state?.outcome === 'muscle' && state.status === 'enough';
   const headline = early ? t('live.enough') : !state || !bands ? t('live.stillNarrowing') : t('live.possibleSoFar');
   return (
@@ -103,7 +103,7 @@ export function CandidateStrip({ state, maxShown = 3 }: { state: LiveState | nul
       {list.map((c) => (
         <View key={c.muscleId} style={styles.nameRow}>
           <AppText variant="secondary" color={colors.text} style={[styles.name, styles.bold]}>
-            {muscleName(c.muscleId)}
+          {muscleName(c.muscleId, region)}
           </AppText>
           {bands ? (
             <View style={[styles.band, c.band === 'higher' ? styles.bandHigher : c.band === 'moderate' ? styles.bandModerate : styles.bandLow]}>
