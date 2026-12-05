@@ -1102,6 +1102,19 @@ export const en = {
     redFlagAnswers: 'Red-flag answers',
     movementOutcomes: 'Movement checks',
   },
+  uxDoctor: {
+    loadCards: 'Show the assessment cards',
+    loadCardsNote: 'Opening the assessment is recorded as a doctor view.',
+    factsTitle: 'Assessment facts',
+    pinpointTitle: 'Where the patient pointed',
+    diffTitle: 'Ranked draft differential',
+    sources: 'Sources',
+    scoreRelative: 'Bar length is the server\'s score relative to the top candidate.',
+    shownOf: 'Showing {{n}} of {{total}}',
+    verdictChange: 'Gate verdict: {{from}} → {{to}}',
+    gateRun: 'Gate check: {{verdict}}',
+    timelineTitle: 'Q&A and audit timeline',
+  },
 };
 
 type DeepString<T> = { [K in keyof T]: T[K] extends string ? string : DeepString<T[K]> };

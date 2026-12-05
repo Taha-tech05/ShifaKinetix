@@ -220,10 +220,13 @@ describe('the doctor detail', () => {
     expect(text()).toContain('You can write a reply while this conversation is escalated');
   });
 
-  test('image and voice are shown, switched off', async () => {
+  // redesign (Taha, 2026-12-05): the reply bar is text only; unbuilt image and voice options are no longer drawn
+  test('the composer is text only: no image or voice option, and nothing is sent by opening it', async () => {
     serve([detail()]);
     await render();
-    for (const label of ['Add an image (not available yet)', 'Voice message (not available yet)']) expect(isOff(find(label))).toBe(true);
+    for (const label of ['Add an image (not available yet)', 'Voice message (not available yet)']) {
+      expect(tree.root.findAll((n) => n.props.accessibilityLabel === label)).toHaveLength(0);
+    }
     expect(calls().filter((c) => c.init.method !== 'GET' && c.init.method !== undefined)).toEqual([]);
   });
 
@@ -234,6 +237,41 @@ describe('the doctor detail', () => {
     expect(asked().some((u) => u.endsWith('/doctor-report'))).toBe(false);
     await press('Assessment');
     expect(asked()).toContain('https://demo.example/intakes/intake-1/doctor-report');
+  });
+
+  test('a reply that fails to save shows "Not sent. Tap to retry"; tapping sends the same words again', async () => {
+    serve([detail()], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{}, 500] });
+    await render();
+    await type('Write your reply', 'Please come in today.');
+    await press('Send reply');
+    expect(text()).toContain('Not sent. Tap to retry');
+    await press('Please come in today.. Not sent. Tap to retry');
+    const puts = calls().filter((c) => c.init.method === 'PUT');
+    expect(puts).toHaveLength(2);
+    expect(JSON.parse(String(puts[1].init.body))).toEqual({ baseVersion: 2, replyText: 'Please come in today.' });
+    expect(calls().some((c) => c.init.method === 'POST')).toBe(false); // retrying never sends anything to the patient
+  });
+
+  test('the clinical cards in the chat load the report only when the doctor asks', async () => {
+    serve([detail()], { 'GET https://demo.example/auth/me': [{ id: 'demo', role: 'doctor' }] });
+    await render();
+    const asked = () => request.mock.calls.map((c) => String(c[0]));
+    expect(asked().some((u) => u.endsWith('/doctor-report'))).toBe(false);
+    await press('Show the assessment cards');
+    expect(asked()).toContain('https://demo.example/intakes/intake-1/doctor-report');
+  });
+
+  test('the differential card is marked doctor only, keeps the server order and shows at most three', async () => {
+    const differential = ['Alpha', 'Bravo', 'Charlie', 'Delta'].map((c) => ({ condition: c, reason: `r ${c}`, source: 'NHS' }));
+    serve([detail({ differential })]);
+    await render();
+    const out = text();
+    expect(out).toContain('Doctor Only — Hidden from Patient');
+    expect(out.indexOf('Alpha')).toBeLessThan(out.indexOf('Bravo'));
+    expect(out.indexOf('Bravo')).toBeLessThan(out.indexOf('Charlie'));
+    expect(out).not.toContain('Delta');
+    expect(out).toContain('Showing 3 of 4');
+    expect(out).toContain('NHS');
   });
 
   test('a malformed thread is not shown', async () => {

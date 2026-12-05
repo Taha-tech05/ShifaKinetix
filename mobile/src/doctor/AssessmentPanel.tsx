@@ -2,9 +2,9 @@
 // the gate is SAFE, the muscles the server's narrowing ranked; a legend under it. Used in the report and in the chat's Assessment view.
 // Doctor-only: it is drawn from the doctor report, which only a doctor can fetch. A doctor-only exception to the full-screen body of the
 // patient app (docs/pending.md).
-import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 import { AppText } from '../components/AppText';
 import { BodyFigure } from '../components/BodyFigure';
 import { Body3D } from '../components/body3d/Body3D';
@@ -15,7 +15,9 @@ import type { DoctorReport } from '../reports/doctorReport';
 import { useT } from '../store/settings';
 import { GlassCard } from '../ui/GlassCard';
 import { useTheme } from '../ui/ThemeProvider';
-import { scenePalette } from '../ui/theme';
+import { Chip } from '../ui/Chip';
+import { AnimatedBar, CARD_STAGGER_MS, SHEET_SPRING } from '../ui/motion';
+import type { BodyLayer } from '../regions/types';
 import { highlightPlan, muscleRows, panelNote, prettyId, regionKeyOf, selectionFacts } from './assessment';
 import type { HighlightPlan } from './assessment';
 
@@ -23,8 +25,11 @@ import type { HighlightPlan } from './assessment';
 export const BODY_TIMEOUT_MS = 25000;
 const FORCE_PLAIN = process.env.EXPO_PUBLIC_DISABLE_3D === '1';
 const HEIGHT = 260;
+/** Card A in the doctor chat: compact, and the taller size after Expand / Rotate 3D. */
+export const COMPACT_HEIGHT = 220;
+export const EXPANDED_HEIGHT = 360;
 
-function PanelBody({ plan, focusPoint }: { plan: HighlightPlan; focusPoint: { x: number; y: number; z: number } | null }) {
+function PanelBody({ plan, focusPoint, height = HEIGHT, layer = 'muscle' }: { plan: HighlightPlan; focusPoint: { x: number; y: number; z: number } | null; height?: number; layer?: BodyLayer }) {
   const { colors } = useTheme();
   const t = useT();
   const focused = useScreenFocused();
@@ -38,26 +43,59 @@ function PanelBody({ plan, focusPoint }: { plan: HighlightPlan; focusPoint: { x:
   }, [first]);
   const focus = useMemo(() => (focusPoint ? { point: focusPoint, zoom: 2.2 } : null), [focusPoint]);
   if (FORCE_PLAIN || state.status === 'failed' || (timedOut && !first)) {
-    return <View testID="assessment-2d"><BodyFigure height={HEIGHT} /><AppText variant="secondary" color={colors.muted}>{t('doctorUi.body2d')}</AppText></View>;
+    return <View testID="assessment-2d"><BodyFigure height={Math.min(height, HEIGHT)} /><AppText variant="secondary" color={colors.muted}>{t('doctorUi.body2d')}</AppText></View>;
   }
   return (
-    <LinearGradient colors={[scenePalette.gradient[1], scenePalette.gradient[0]]} start={{ x: 0.5, y: 0.2 }} end={{ x: 0.5, y: 1 }} style={[styles.box, { height: HEIGHT }]}>
+    <View style={[styles.box, { height: '100%', minHeight: Math.min(height, HEIGHT), backgroundColor: colors.stageBg, borderColor: colors.line }]}>
       {state.pack && focused ? (
-        <Body3D pack={state.pack} layer="muscle" highlightNames={plan.strong} tintNames={plan.light} tintColor={colors.involved}
+        <Body3D pack={state.pack} layer={layer} highlightNames={plan.strong} tintNames={plan.light} tintColor={colors.involved}
           markers={plan.markers} markerColor={colors.pin} focus={focus} onFirstFrame={() => setFirst(true)}
           accessibilityLabel={t('doctorUi.bodyLabel')} />
       ) : null}
       {!state.pack || !first ? (
         <View style={styles.loading} pointerEvents="none">
-          <ActivityIndicator color={scenePalette.accent} />
-          <AppText variant="secondary" color={scenePalette.muted}>{t('body.loading3d')}</AppText>
+          <ActivityIndicator color={colors.accent} />
+          <AppText variant="secondary" color={colors.muted}>{t('body.loading3d')}</AppText>
         </View>
       ) : null}
-    </LinearGradient>
+    </View>
   );
 }
 
-export function AssessmentPanel({ report }: { report: DoctorReport }) {
+/** The 3D body in a box whose height springs between the compact and expanded sizes; the Muscle | Bone switch sits on top. */
+function ExpandableBody({ plan, focusPoint }: { plan: HighlightPlan; focusPoint: { x: number; y: number; z: number } | null }) {
+  const t = useT();
+  const reduceMotion = useReducedMotion();
+  const [expanded, setExpanded] = useState(false);
+  const [layer, setLayer] = useState<BodyLayer>('muscle');
+  const h = useSharedValue(COMPACT_HEIGHT);
+  useEffect(() => {
+    const target = expanded ? EXPANDED_HEIGHT : COMPACT_HEIGHT;
+    h.value = reduceMotion ? target : withSpring(target, SHEET_SPRING);
+  }, [expanded, reduceMotion, h]);
+  const sized = useAnimatedStyle(() => ({ height: h.value }));
+  return (
+    <View style={styles.expandWrap}>
+      <View style={styles.tools}>
+        <View style={styles.toolsRow} accessibilityRole="tablist">
+          <Chip label={t('layers.muscle')} compact selected={layer === 'muscle'} onPress={() => setLayer('muscle')} />
+          <Chip label={t('layers.bone')} compact selected={layer === 'bone'} onPress={() => setLayer('bone')} />
+        </View>
+        <Chip label={t(expanded ? 'ux.collapse3d' : 'ux.expand3d')} icon={expanded ? 'contract-outline' : 'expand-outline'} compact
+          selected={expanded} onPress={() => setExpanded((e) => !e)} />
+      </View>
+      <Animated.View testID="pinpoint-3d" style={[styles.sized, sized]}>
+        <PanelBody plan={plan} focusPoint={focusPoint} height={expanded ? EXPANDED_HEIGHT : COMPACT_HEIGHT} layer={layer} />
+      </Animated.View>
+    </View>
+  );
+}
+
+/**
+ * `expandable` (Card A of the doctor chat): the body starts compact and can be expanded and turned, and switched between muscle and
+ * bone, without leaving the conversation. Without it the panel keeps its fixed height (the report screen).
+ */
+export function AssessmentPanel({ report, expandable = false }: { report: DoctorReport; expandable?: boolean }) {
   const { colors } = useTheme();
   const t = useT();
   const verdict = report.gate.verdict;
@@ -72,7 +110,9 @@ export function AssessmentPanel({ report }: { report: DoctorReport }) {
   return (
     <GlassCard airy style={styles.card}>
       <AppText variant="h3" accessibilityRole="header">{t('doctorUi.panelTitle')}</AppText>
-      <PanelBody plan={plan} focusPoint={report.selection?.point ?? null} />
+      {expandable
+        ? <ExpandableBody plan={plan} focusPoint={report.selection?.point ?? null} />
+        : <View style={{ height: HEIGHT }}><PanelBody plan={plan} focusPoint={report.selection?.point ?? null} /></View>}
 
       <View style={styles.where} accessible accessibilityLabel={t('doctorUi.whereTitle')}>
         <AppText variant="bodyStrong">{t('doctorUi.whereTitle')}</AppText>
@@ -101,7 +141,7 @@ export function AssessmentPanel({ report }: { report: DoctorReport }) {
           <AppText variant="secondary" color={colors.muted}>{t('doctorUi.scoreNote')}</AppText>
           {cluster ? <AppText variant="secondary" color={colors.text} style={styles.bold}>{t('doctorUi.cluster', { names: rows.map((r) => r.name).join(', ') })}</AppText> : null}
           {cluster ? <AppText variant="secondary" color={colors.muted}>{t(fromQuestions ? 'doctorReport.clusterQuestions' : 'doctorReport.cluster')}</AppText> : null}
-          {rows.map((r) => (
+          {rows.map((r, i) => (
             <View key={r.muscleId} style={styles.row} accessible accessibilityLabel={`${t('doctorReport.rank', { n: r.rank })}. ${r.name}. ${Math.round(r.confidence * 100)}%. ${r.reason}`}>
               <View style={styles.line}>
                 <View style={[styles.rank, { backgroundColor: r.group === 'top' ? colors.accentFill : colors.accentTint }]}>
@@ -110,9 +150,7 @@ export function AssessmentPanel({ report }: { report: DoctorReport }) {
                 <AppText variant="bodyStrong" style={styles.grow}>{r.name}</AppText>
                 <AppText variant="secondary" color={colors.muted}>{`${Math.round(r.confidence * 100)}%`}</AppText>
               </View>
-              <View style={[styles.track, { backgroundColor: colors.track }]}>
-                <View style={[styles.fill, { width: `${Math.round(r.confidence * 100)}%`, backgroundColor: r.group === 'top' ? colors.involved : colors.accentTint }]} />
-              </View>
+              <AnimatedBar value={r.confidence} height={8} delay={i * CARD_STAGGER_MS} color={r.group === 'top' ? colors.involved : colors.lineStrong} />
               <AppText variant="secondary" color={colors.muted}>{r.reason}</AppText>
             </View>
           ))}
@@ -124,7 +162,11 @@ export function AssessmentPanel({ report }: { report: DoctorReport }) {
 
 const styles = StyleSheet.create({
   card: { gap: 12 },
-  box: { borderRadius: 24, overflow: 'hidden' },
+  box: { borderRadius: 20, overflow: 'hidden', borderWidth: 1 },
+  expandWrap: { gap: 8 },
+  tools: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' },
+  toolsRow: { flexDirection: 'row', gap: 6 },
+  sized: { overflow: 'hidden', borderRadius: 20 },
   loading: { ...(StyleSheet.absoluteFill as object), alignItems: 'center', justifyContent: 'center', gap: 8 },
   where: { gap: 2 },
   legend: { gap: 8 },
@@ -133,6 +175,4 @@ const styles = StyleSheet.create({
   rank: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   grow: { flex: 1 },
   bold: { fontWeight: '800' },
-  track: { height: 8, borderRadius: 4, overflow: 'hidden' },
-  fill: { height: 8, borderRadius: 4 },
 });

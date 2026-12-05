@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
@@ -11,7 +12,9 @@ import type { TKey } from '../i18n';
 import { Problem } from '../server/ServerScreen';
 import type { ApiClient } from '../storage/apiClient';
 import { spacing } from '../theme';
+import { CARD_STAGGER_MS, enterDown, SkeletonLines } from '../ui/motion';
 import { useTheme } from '../ui/ThemeProvider';
+import { UrgencyEdge } from './urgencyAccent';
 import { PAGE_SIZE, THREAD_STATUSES, threadsApi } from './threadsApi';
 import type { ThreadStatus, ThreadSummary } from './threadsApi';
 
@@ -28,7 +31,8 @@ function Row({ item }: { item: ThreadSummary }) {
   const status = t(STATUS_LABEL[item.status]);
   return (
     <Card onPress={() => openThread(item.intakeId)} accessibilityLabel={`${name}. ${status}. ${t('doctorThreads.messageCount', { n: item.messageCount })}`}
-      style={escalated ? { borderColor: colors.danger, borderWidth: 2 } : undefined}>
+      style={[styles.card, escalated ? { borderColor: colors.dangerBorder } : null]}>
+      <UrgencyEdge urgency={escalated ? 'ESCALATED' : 'ACTIVE'} />
       <View style={styles.rowTop}>
         <AppText variant="bodyStrong" color={colors.text} style={styles.grow}>{name}</AppText>
         <View style={[styles.badge, { backgroundColor: escalated ? colors.dangerTint : colors.accentTint }]}>
@@ -45,6 +49,7 @@ function Row({ item }: { item: ThreadSummary }) {
 /** The doctor's list of conversations: status filter, newest first, paged. Receives a connection the SERVER confirmed as a doctor. */
 export function ThreadList({ api }: { api: ApiClient }) {
   const { colors } = useTheme();
+  const reduceMotion = useReducedMotion();
   const [filter, setFilter] = useState<ThreadStatus>('escalated');
   const [items, setItems] = useState<ThreadSummary[]>([]);
   const [total, setTotal] = useState(0);
@@ -79,9 +84,11 @@ export function ThreadList({ api }: { api: ApiClient }) {
       </View>
       <Button variant="outline" icon="refresh-outline" label={t('doctorThreads.refresh')} disabled={busy} onPress={() => void load(filter, 0)} />
       {error ? <><Problem text={`${t('doctorThreads.errorTitle')}. ${error}`} /><Button variant="outline" label={t('doctorThreads.retry')} onPress={() => void load(filter, 0)} /></> : null}
-      {busy && items.length === 0 && !error ? <AppText accessibilityRole="alert" color={colors.muted}>{t('doctorThreads.loading')}</AppText> : null}
+      {busy && items.length === 0 && !error ? <View style={styles.col}><SkeletonLines /><AppText accessibilityRole="alert" color={colors.muted}>{t('doctorThreads.loading')}</AppText></View> : null}
       {!busy && !error && items.length === 0 ? <AppText color={colors.muted}>{t('doctorThreads.empty')}</AppText> : null}
-      {items.map((it) => <Row key={it.intakeId} item={it} />)}
+      {items.map((it, i) => (
+        <Animated.View key={it.intakeId} entering={enterDown(reduceMotion, i, CARD_STAGGER_MS)}><Row item={it} /></Animated.View>
+      ))}
       {more && !error ? <Button label={t('doctorThreads.loadMore')} disabled={busy} onPress={() => void load(filter, items.length)} /> : null}
     </View>
   );
@@ -92,6 +99,7 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   grow: { flex: 1 },
+  card: { paddingStart: 20 },
   badge: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32, paddingHorizontal: 10, borderRadius: 14 },
   bold: { fontWeight: '700' },
 });

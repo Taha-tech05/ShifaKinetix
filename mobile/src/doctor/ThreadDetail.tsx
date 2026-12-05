@@ -7,7 +7,8 @@ import { t } from '../i18n';
 import type { TKey } from '../i18n';
 import { AssessmentPanel } from './AssessmentPanel';
 import { CareBadge } from './CareBadge';
-import { Composer, MessageList } from './ChatParts';
+import { Composer, MessageList, UnsentBubble } from './ChatParts';
+import { DifferentialCard, FactsCard } from './ClinicalCards';
 import type { ChatItem } from './ChatParts';
 import { openCase } from './DoctorPage';
 import { DoctorReportContent } from '../reports/DoctorReportScreen';
@@ -17,6 +18,8 @@ import type { ApiClient } from '../storage/apiClient';
 import { MIN_TAP, spacing } from '../theme';
 import { Chip } from '../ui/Chip';
 import { GlassCard } from '../ui/GlassCard';
+import { OfflineBanner, RetryBanner, SyncBadge } from '../ui/feedback';
+import { SkeletonLines } from '../ui/motion';
 import { useTheme } from '../ui/ThemeProvider';
 import { CaseAssignment } from './CaseAssignment';
 import { CheckInsPanel } from './CheckInsPanel';
@@ -79,16 +82,21 @@ function draftSourceKey(draft: Draft | null): TKey {
   return 'doctorThreads.aiLabel';
 }
 
-/** The report of one case, fetched when the Assessment view opens (the server records each doctor view). */
+/**
+ * The report of one case, fetched only when the doctor asks for it: the Assessment view, the 3D View pill, or "Show the assessment
+ * cards" (the server records each doctor view). `retry` asks again after a failure.
+ */
 function useReport(api: ApiClient, id: string, enabled: boolean) {
   const [state, setState] = useState<{ report?: DoctorReport; error?: boolean }>({});
+  const [nonce, setNonce] = useState(0);
   useEffect(() => {
     if (!enabled) return undefined;
     let active = true;
     api.doctorReport(id).then((report) => { if (active) setState({ report }); }).catch(() => { if (active) setState({ error: true }); });
     return () => { active = false; };
-  }, [api, id, enabled]);
-  return state;
+  }, [api, id, enabled, nonce]);
+  const retry = useCallback(() => { setState((s) => ({ report: s.report })); setNonce((n) => n + 1); }, []);
+  return { ...state, retry };
 }
 
 /**
@@ -113,8 +121,12 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
   const [view, setView] = useState<'chat' | 'assessment'>('chat');
   const [draftOpen, setDraftOpen] = useState(true);
   const [dismissed, setDismissed] = useState<number | null>(null);
+  const [wantCards, setWantCards] = useState(false);
+  // a reply that did not reach the server, kept so the doctor can tap it to send the same words again
+  const [unsent, setUnsent] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
   const ticket = useRef(0);
-  const { report, error: reportError } = useReport(api, id, view === 'assessment');
+  const { report, error: reportError, retry: retryReport } = useReport(api, id, view === 'assessment' || wantCards);
 
   const load = useCallback(async (mark = true) => {
     const mine = ++ticket.current;
@@ -132,10 +144,11 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
 
   const draft = data?.latestDraft ?? null;
   const reload = async () => { setEditing(false); setConfirming(false); setNotice(''); setWarnings([]); await load(); };
-  const act = async (fn: () => Promise<void>) => {
+  const act = async (fn: () => Promise<void>): Promise<boolean> => {
     setBusy(true); setError(''); setNotice('');
-    try { await fn(); } catch (e) { setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle')); setBusy(false); return; }
+    try { await fn(); } catch (e) { setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle')); setBusy(false); return false; }
     await load();
+    return true;
   };
   const generate = () => act(async () => { await threadsApi.generateDraft(api, id); setWarnings([]); setEditing(false); setConfirming(false); setDismissed(null); setNotice(t('doctorThreads.draftMade')); });
   const startEdit = () => {
@@ -149,17 +162,20 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
     recordDraftCheck(id, res.draft.version, res.warnings);
     setWarnings(res.warnings); setEditing(false); setNotice(t('doctorThreads.saved'));
   });
-  const sendMessage = () => {
-    const words = message.trim();
-    if (!draft || !escalated || editing || !words) return undefined;
-    setConfirming(false); setWarnings([]);
-    return act(async () => {
+  const sendMessage = async (again?: string) => {
+    const words = (again ?? message).trim();
+    if (!draft || !escalated || editing || !words) return;
+    setConfirming(false); setWarnings([]); setSending(true);
+    const ok = await act(async () => {
       const res = await threadsApi.saveEdit(api, id, { baseVersion: draft.version, replyText: words });
       recordDraftCheck(id, res.draft.version, res.warnings);
       setWarnings(res.warnings); setMessage('');
       setNotice(t('doctorThreads.saved'));
       setConfirming(res.warnings.length === 0); // never sent without the doctor's confirmation, and never while flagged
     });
+    setSending(false);
+    // a failed send stays in the chat as "Not sent. Tap to retry" with the same words (the box keeps them too, for editing)
+    setUnsent(ok ? null : words);
   };
   const approve = () => draft && canApprove && act(async () => {
     await threadsApi.approve(api, id, draft.version);
@@ -169,7 +185,7 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
   if (!data) {
     return (
       <View style={{ gap: spacing.md }}>
-        {busy && !error ? <AppText accessibilityRole="alert" color={colors.muted}>{t('doctorThreads.loading')}</AppText> : null}
+        {busy && !error ? <><SkeletonLines /><AppText accessibilityRole="alert" color={colors.muted}>{t('doctorThreads.loading')}</AppText></> : null}
         {error ? <><Problem text={`${t('doctorThreads.errorTitle')}. ${error}`} /><Button variant="outline" label={t('doctorThreads.retry')} onPress={() => void load()} /></> : null}
       </View>
     );
@@ -192,13 +208,48 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
   const showDraft = !!draft && !editing && dismissed !== draft.version;
   const aiSource = draftSourceKey(draft) === 'doctorThreads.aiLabel';
   const open = () => { openCase(id, name); router.push('/server/doctor/report' as never); };
+  // Card C: the report's own differential once it is loaded (it may carry scores and evidence), else the thread's; always the server's order
+  const differential = report?.differential?.length ? report.differential : data.differential ?? [];
+  // Cards A and B, from the doctor report
+  const reportCards = report ? (
+    <View style={styles.cards}>
+      <AssessmentPanel report={report} expandable />
+      <FactsCard report={report} api={api} id={id} verdict={verdict} level={level} />
+    </View>
+  ) : reportError ? (
+    <RetryBanner message={t('doctorReport.error')} onRetry={retryReport} />
+  ) : null;
+  const reportLoading = (
+    <GlassCard padding={14} style={styles.draftCard}>
+      <SkeletonLines label={t('ux.reportSyncing')} />
+      <AppText variant="secondary" color={colors.muted}>{t('ux.reportSyncing')}</AppText>
+    </GlassCard>
+  );
+  // the clinical cards at the top of the chat stream; the report is fetched only after the doctor asks (it is a recorded view)
+  const chatCards = (
+    <View style={styles.cards}>
+      {reportCards ?? (wantCards ? reportLoading : (
+        <GlassCard padding={14} style={styles.draftCard}>
+          <AppText variant="secondary" color={colors.muted}>{t('uxDoctor.loadCardsNote')}</AppText>
+          <Chip label={t('uxDoctor.loadCards')} icon="albums-outline" emphasis="primary" onPress={() => setWantCards(true)} />
+        </GlassCard>
+      ))}
+      {differential.length ? <DifferentialCard items={differential} evidence={report?.evidence} /> : null}
+    </View>
+  );
 
   return (
     <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-      <View style={styles.head}>
+      <OfflineBanner />
+      <View style={[styles.head, { borderBottomColor: colors.line }]}>
         <View style={styles.headTop}>
           <AppText variant="h3" numberOfLines={1} style={styles.grow} accessibilityRole="header">{name}</AppText>
           <CareBadge verdict={verdict} level={level} small />
+        </View>
+        <View style={styles.headTop}>
+          {!error ? <SyncBadge state={busy ? 'syncing' : 'synced'} /> : null}
+          <Chip label={t('ux.view3d')} icon="body-outline" compact onPress={() => setView('assessment')} />
+          <Chip label={t('ux.fullReport')} icon="document-text-outline" compact onPress={open} />
         </View>
         <View style={styles.headTop}>
           <AppText variant="secondary" color={colors.muted}>{t(STATUS_LABEL[thread.status])}</AppText>
@@ -246,7 +297,8 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
 
       {view === 'chat' ? (
         <>
-          <MessageList items={items} />
+          <MessageList items={items} header={chatCards}
+            footer={unsent ? <UnsentBubble text={unsent} sending={sending} onRetry={() => void sendMessage(unsent)} /> : null} />
 
           {showDraft && draft ? (
             <GlassCard airy padding={12} style={styles.draftCard}>
@@ -279,17 +331,11 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
         </>
       ) : (
         <ScrollView style={styles.fill} contentContainerStyle={styles.assess} showsVerticalScrollIndicator={false}>
-          {report ? <AssessmentPanel report={report} /> : null}
-          {!report && !reportError ? <AppText accessibilityRole="alert" color={colors.muted}>{t('doctorReport.loading')}</AppText> : null}
-          {reportError ? <Problem text={t('doctorReport.error')} /> : null}
+          {reportCards}
+          {!report && !reportError ? <><SkeletonLines /><AppText accessibilityRole="alert" color={colors.muted}>{t('doctorReport.loading')}</AppText></> : null}
           <Button variant="outline" icon="document-text-outline" label={t('doctorUi.openFullReport')} onPress={open} />
 
-          {data.differential && data.differential.length ? (
-            <GlassCard airy padding={14}>
-              <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.differentialTitle')}</AppText>
-              {data.differential.map((d, i) => <AppText key={i} color={colors.text}>{`${d.condition}: ${d.reason} (${d.source})`}</AppText>)}
-            </GlassCard>
-          ) : null}
+          {differential.length ? <DifferentialCard items={differential} evidence={report?.evidence} /> : null}
 
           <GlassCard airy padding={14} style={styles.draftCard}>
             <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.draftTitle')}</AppText>
@@ -336,7 +382,9 @@ export function ThreadDetail({ api, id }: { api: ApiClient; id: string }) {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   grow: { flex: 1 },
-  head: { gap: spacing.sm },
+  // the header sits outside the scrolling messages, so the name and care level stay in view while scrolling
+  head: { gap: spacing.sm, paddingBottom: spacing.sm, borderBottomWidth: 1 },
+  cards: { gap: spacing.md, paddingBottom: spacing.sm },
   headTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
   reason: { flexShrink: 1, borderWidth: 1, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4 },
   assess: { gap: spacing.md, paddingBottom: 24 },

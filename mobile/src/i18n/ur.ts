@@ -1111,4 +1111,17 @@ export const ur: Translations = {
     redFlagAnswers: 'خطرے کے سوالات کے جوابات',
     movementOutcomes: 'حرکت کی جانچ',
   },
+  uxDoctor: {
+    loadCards: 'تشخیصی کارڈ دکھائیں',
+    loadCardsNote: 'جانچ کھولنا ڈاکٹر کے دیکھنے کے طور پر درج ہوتا ہے۔',
+    factsTitle: 'جانچ کے حقائق',
+    pinpointTitle: 'مریض نے کہاں اشارہ کیا',
+    diffTitle: 'درجہ بند ابتدائی فرقی فہرست',
+    sources: 'ماخذ',
+    scoreRelative: 'پٹی کی لمبائی سرور کا اسکور ہے، سب سے اوپر والے امیدوار کے مقابلے میں۔',
+    shownOf: '{{total}} میں سے {{n}} دکھائے گئے',
+    verdictChange: 'گیٹ کا فیصلہ: {{from}} ← {{to}}',
+    gateRun: 'گیٹ جانچ: {{verdict}}',
+    timelineTitle: 'سوال و جواب اور آڈٹ کی ٹائم لائن',
+  },
 };

@@ -623,4 +623,16 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'ux.tappedRegion',
   'ux.redFlagAnswers',
   'ux.movementOutcomes',
+  // doctor dashboard redesign (Taha, 2026-12-05) (machine-written ur and roman)
+  'uxDoctor.loadCards',
+  'uxDoctor.loadCardsNote',
+  'uxDoctor.factsTitle',
+  'uxDoctor.pinpointTitle',
+  'uxDoctor.diffTitle',
+  'uxDoctor.sources',
+  'uxDoctor.scoreRelative',
+  'uxDoctor.shownOf',
+  'uxDoctor.verdictChange',
+  'uxDoctor.gateRun',
+  'uxDoctor.timelineTitle',
 ];

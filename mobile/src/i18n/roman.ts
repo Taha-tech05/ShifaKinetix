@@ -1120,4 +1120,17 @@ export const roman: Translations = {
     redFlagAnswers: 'Khatre ke sawalat ke jawabat',
     movementOutcomes: 'Harkat ki jaanch',
   },
+  uxDoctor: {
+    loadCards: 'Jaanch ke card dikhayein',
+    loadCardsNote: 'Jaanch kholna doctor ke dekhne ke tor par darj hota hai.',
+    factsTitle: 'Jaanch ke haqaiq',
+    pinpointTitle: 'Mareez ne kahan ishara kiya',
+    diffTitle: 'Darja band ibtidai farqi fehrist',
+    sources: 'Maakhaz',
+    scoreRelative: 'Patti ki lambai server ka score hai, sab se upar wale ummeedwar ke muqable mein.',
+    shownOf: '{{total}} mein se {{n}} dikhaye gaye',
+    verdictChange: 'Gate ka faisla: {{from}} se {{to}}',
+    gateRun: 'Gate jaanch: {{verdict}}',
+    timelineTitle: 'Sawal-o-jawab aur audit ki timeline',
+  },
 };
