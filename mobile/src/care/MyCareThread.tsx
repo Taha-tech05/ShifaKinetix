@@ -21,6 +21,7 @@ import { detect } from '../description/localDetector';
 import { savedIntakeLevel, savedIntakeRegion } from './phoneAssessment';
 import { canUseComposer, composerDecision, COMPOSER_MAX, newClientMessageId, nextRetryMs, shouldKeepRetrying } from './patientComposer';
 import { CheckIn } from './CheckIn';
+import { useReplyWatch } from './replyWatch';
 import { getFollowUp, isConcern, listCheckIns } from './followUpApi';
 import type { CheckInRecord, FollowUpState } from './followUpApi';
 
@@ -31,6 +32,18 @@ function annotationOf(m: ChatMessageRow): Annotation | null {
   if (m.role !== 'doctor') return null;
   const parsed = (m as ChatMessageRow & { annotation?: Annotation | null }).annotation;
   return parsed !== undefined ? parsed : readAnnotation(m.meta);
+}
+
+/**
+ * The patient <-> doctor conversation only: the doctor's approved replies and what the patient wrote to the doctor here (sent with
+ * `to: 'doctor'`, or, on a thread a danger sign has raised where the server keeps no `to`, with this box's own clientMessageId).
+ * The AI chat on the same assessment (its questions, the patient's answers such as "Yes" or "Side", typed chat words) is not part
+ * of it and is left out of this view; it is still stored and still shown to the doctor in the doctor report.
+ */
+export function isDoctorConversation(m: ChatMessageRow): boolean {
+  if (m.role === 'doctor') return true;
+  if (m.role !== 'patient') return false;
+  return m.meta.to === 'doctor' || typeof m.meta.clientMessageId === 'string';
 }
 
 type ThreadBlock = { kind: 'messages'; rows: ChatMessageRow[] } | { kind: 'annotation'; row: ChatMessageRow; annotation: Annotation };
@@ -109,13 +122,16 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
         });
         if (stopped.current) return;
         lastId.current = Math.max(lastId.current, page.lastId);
+        // the conversation is open on screen: its newest doctor reply counts as read (My Care stops marking it)
+        useReplyWatch.getState().noteLatest(intakeId, page.lastDoctorMessageId);
+        useReplyWatch.getState().markSeen(intakeId, page.lastDoctorMessageId);
         // after a danger sign, only the reply approved for it counts: an earlier one was written before it
         setReplied(page.status === 'doctor_replied' || (page.doctorReplied && page.status !== 'escalated'));
         setStatus(page.status);
         setMessaging(page.doctorMessaging ?? null);
         setRows((r) => {
           const seen = new Set(r.map((m) => m.id));
-          return [...r, ...page.messages.filter((m) => m.role !== 'assistant' && !seen.has(m.id))];
+          return [...r, ...page.messages.filter((m) => isDoctorConversation(m) && !seen.has(m.id))];
         });
         setError(null);
         if (!page.moreAvailable) break;
@@ -292,7 +308,7 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
           {problem ? <HelperCallout testID="message-problem" icon="alert-circle-outline" text={t(problem)} /> : null}
         </View>
       ) : null}
-      <Button label={t('care.refresh')} variant="outline" onPress={() => { void load(); }} />
+      {/* no "Check for replies" button: the thread polls while it is open, and My Care marks a conversation with a new reply */}
     </View>
   );
 }

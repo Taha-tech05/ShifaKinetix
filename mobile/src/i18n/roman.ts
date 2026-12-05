@@ -625,6 +625,7 @@ export const roman: Translations = {
     openConversation: 'Guftagu kholein',
     backToDoctors: 'Doctors ki fehrist par wapas jayein',
     backToChats: 'Chats par wapas jayein',
+    newReply: 'Aap ke doctor ka naya jawab',
     listReplied: 'Doctor ne jawab diya',
     statusWaiting: 'Doctor ke jawab ka intezar hai',
     statusReplied: 'Doctor ne jawab diya',

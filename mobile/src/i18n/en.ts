@@ -606,6 +606,7 @@ export const en = {
     openConversation: 'Open conversation',
     backToDoctors: 'Back to doctor list',
     backToChats: 'Back to chats',
+    newReply: 'New reply from your doctor',
     listReplied: 'Doctor replied',
     statusWaiting: 'Waiting for doctor',
     statusReplied: 'Doctor replied',

@@ -1,5 +1,9 @@
 import { Tabs } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/tabs';
+import { savedOnThisPhone } from '../../care/phoneAssessment';
+import { anyNewReply, useReplyPolling, useReplyWatch } from '../../care/replyWatch';
+import { DEMO_ACCOUNTS } from '../../server/defaults';
+import { useRoleApi } from '../../server/roleAccess';
 import { useT } from '../../store/settings';
 import { GlassNav } from '../../ui/GlassNav';
 import type { NavItem } from '../../ui/GlassNav';
@@ -14,6 +18,10 @@ const ICONS: Record<string, { icon: NavItem['icon']; active: NavItem['icon']; la
 /** Solid docked bottom bar (shared component): plain icons with labels, the selected tab in the accent colour. */
 function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const t = useT();
+  // a doctor reply the patient has not opened yet marks the My Care tab (polled while the tabs are shown; patients only)
+  const access = useRoleApi('patient');
+  useReplyPolling(access?.api ?? null, access?.identity.id === DEMO_ACCOUNTS.patient ? savedOnThisPhone : undefined);
+  const newReply = useReplyWatch(anyNewReply);
   const items: NavItem[] = state.routes.map((route, i) => {
     const meta = ICONS[route.name];
     return {
@@ -22,6 +30,7 @@ function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
       icon: meta.icon,
       activeIcon: meta.active,
       active: state.index === i,
+      badge: route.name === 'my-care' && newReply ? t('care.newReply') : null,
       onPress: () => {
         const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
         if (state.index !== i && !event.defaultPrevented) navigateToTab(route.key);
