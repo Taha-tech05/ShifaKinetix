@@ -1,6 +1,6 @@
 // Shared motion primitives for the redesign (Taha's decision, 2026-12-05). Presentation only: nothing here reads or changes
 // a clinical value. Every animation runs on the UI thread through react-native-reanimated and is skipped under reduced motion.
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
@@ -42,13 +42,14 @@ type PressScaleProps = Omit<PressableProps, 'style'> & { style?: StyleProp<ViewS
 /** A Pressable that dips to 0.97 while held. Keeps every Pressable prop (labels, roles, testIDs, onPress). */
 export function PressScale({ style, children, scaleTo = 0.97, onPressIn, onPressOut, ...rest }: PressScaleProps) {
   const reduceMotion = useReducedMotion();
-  const scale = useSharedValue(1);
-  const anim = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  const [pressed, setPressed] = useState(false);
+  const target = pressed && !reduceMotion ? scaleTo : 1;
+  const anim = useAnimatedStyle(() => ({ transform: [{ scale: target === 1 ? withSpring(1, SHEET_SPRING) : withTiming(target, { duration: 90 }) }] }), [target]);
   return (
     <Pressable
       {...rest}
-      onPressIn={(e) => { if (!reduceMotion) scale.value = withTiming(scaleTo, { duration: 90 }); onPressIn?.(e); }}
-      onPressOut={(e) => { scale.value = withSpring(1, SHEET_SPRING); onPressOut?.(e); }}
+      onPressIn={(e) => { setPressed(true); onPressIn?.(e); }}
+      onPressOut={(e) => { setPressed(false); onPressOut?.(e); }}
     >
       <Animated.View style={[style, anim]}>{children}</Animated.View>
     </Pressable>
