@@ -982,8 +982,8 @@
           "type": "yesno",
           "text": {
             "en": "Do you get sudden, very sharp pain on one side of your face, like an electric shock, lasting a few seconds?",
-            "ur": "کیا آپ کے چہرے کی ایک طرف اچانک بہت تیز درد ہوتا ہے، بجلی کے جھٹکے کی طرح، جو چند سیکنڈ رہتا ہے؟",
-            "roman": "Kya aap ke chehre ki aik taraf achanak bohat tez dard hota hai, bijli ke jhatke ki tarah, jo chand second rehta hai?"
+            "ur": "کیا آپ کے چہرے کی ایک طرف اچانک بجلی کے جھٹکے جیسا بہت تیز درد ہوتا ہے، جو چند سیکنڈز تک رہتا ہے؟",
+            "roman": "Kya aap ke chehre ki aik taraf achanak bijli ke jhatke jaisa bohat tez dard hota hai, jo chand seconds tak rehta hai?"
           },
           "yes": {
             "NERVE_NECK": 1.0

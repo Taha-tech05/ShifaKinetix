@@ -59,8 +59,8 @@ Draft, awaiting clinician review. Demo only. Decisions below are Taha's (CLAUDE.
     every sourced option is already asked elsewhere: chest joint (pressing a rib, near the breastbone, turning the trunk),
     head joint (jaw clicking, locking and pain when eating are safety questions), bone after an injury in the arm regions,
     chest and neck (the safety questions ask about a fall or accident). No non-repeating source found yet: bone for
-    shoulder, elbow, wrist, forearm, neck, lumbar, chest, abdomen, head; calf joint. Urdu and Roman Urdu of the two new
-    questions are machine-written and need Zaid's check.
+    shoulder, elbow, wrist, forearm, neck, lumbar, chest, abdomen, head; calf joint. Zaid wrote the Roman Urdu of the two new
+    questions (the Urdu script follows it); the supporting NHS lines are quoted in `sourceSection`.
   - **Agreed with Taha:** a follow-up that repeats a structure question (`structureQuestionId`) is not asked again; the
     structure-step answer is reused.
   When the structure step points to joint, bone or nerve the flow still stops with "may not be a muscle problem"; nothing asks

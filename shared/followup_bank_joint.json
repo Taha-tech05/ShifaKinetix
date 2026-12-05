@@ -323,8 +323,8 @@
           "type": "yesno",
           "text": {
             "en": "Is your back stiff in the morning, and does it get better when you move but not when you rest?",
-            "ur": "کیا صبح آپ کی کمر اکڑی ہوتی ہے، اور کیا حرکت کرنے سے بہتر ہوتی ہے لیکن آرام کرنے سے نہیں؟",
-            "roman": "Kya subah aap ki kamar akri hoti hai, aur kya harkat karne se behtar hoti hai lekin araam karne se nahi?"
+            "ur": "کیا صبح آپ کی کمر اکڑی ہوئی ہوتی ہے، اور کیا چلنے پھرنے سے اکڑن کم ہوتی ہے لیکن آرام کرنے سے نہیں؟",
+            "roman": "Kya subah aap ki kamar akri hui hoti hai, aur kya chalne phirne se akran kam hoti hai lekin aaram karne se nahi?"
           },
           "yes": {
             "JOINT_CAPSULE": 0.75
