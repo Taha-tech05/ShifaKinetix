@@ -239,12 +239,14 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
         <BotBubble>
         {categoryResult ? (
           <>
-            <AppText variant="h2" color={colors.text}>
-              {categoryResult === 'UNCLEAR' ? categoryName('UNCLEAR') : t('live.notMuscleTitle')}
-            </AppText>
-            <AppText variant="body" color={colors.text}>
-              {categoryResult === 'UNCLEAR' ? t('live.unclearBody') : t('live.notMuscleBody')}
-            </AppText>
+            {/* A joint, bone or nerve result has no "may not be a muscle problem" warning (Taha's decision, 2026-12-05): the AI chat
+                asks that type's follow-up questions instead. An unclear result keeps its own wording. */}
+            {categoryResult === 'UNCLEAR' ? (
+              <>
+                <AppText variant="h2" color={colors.text}>{categoryName('UNCLEAR')}</AppText>
+                <AppText variant="body" color={colors.text}>{t('live.unclearBody')}</AppText>
+              </>
+            ) : null}
             {leadCategories.length > 0 ? (
               <>
                 {listedCategories.map((c) => (

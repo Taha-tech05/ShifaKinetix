@@ -99,6 +99,7 @@ class AgentState(TypedDict, total=False):
     chat_answers: list[dict[str, Any]]
     asked_count: int
     asked_questions: list[str]
+    chat_questions: list[dict[str, Any]] | None  # the intake's own chat questions (follow-ups first); None: the region's
     chat_mode: bool
     trace: list[str]
 
@@ -110,9 +111,15 @@ def _region(state: AgentState) -> str:
     return state.get("region") or "shoulder"
 
 
+def _chat_questions(state: AgentState) -> list[dict[str, Any]]:
+    """The chat questions of this intake: those the chat supplies (structure-type follow-ups first), else the region's own."""
+    supplied = state.get("chat_questions")
+    return supplied if supplied is not None else questions_for(_region(state))
+
+
 def _optional_questions_left(state: AgentState) -> list[str]:
     """Separate chat follow-ups, never questions from the safety bank."""
-    bank_questions = questions_for(_region(state))
+    bank_questions = _chat_questions(state)
     question_ids = {q["id"] for q in bank_questions}
     answered = set(state.get("asked_questions", []))
     answered.update(a["questionId"] for a in [*state.get("chat_answers", []), *state.get("answers", [])]
@@ -250,7 +257,7 @@ def build_agent(audit: AuditLog, pick_next: Picker | None = None, writer: LLM | 
 
     def ask_question(state: AgentState) -> dict[str, Any]:
         question_id = _optional_questions_left(state)[0]
-        question = next(q for q in questions_for(_region(state)) if q["id"] == question_id)
+        question = next(q for q in _chat_questions(state) if q["id"] == question_id)
         return {"pending": {"action": "ask_question", "questionId": question_id, "clarification": False,
                              "wording": question["wording"], "type": question["type"], "options": question["options"]},
                 "trace": log(state, f"ask_question: {question_id}")}
@@ -332,6 +339,7 @@ def run_turn(
     asked_count: int = 0,
     asked_questions: list[str] | None = None,
     chat_mode: bool = False,
+    chat_questions: list[dict[str, Any]] | None = None,
 ) -> AgentState:
     """Run the agent on the complete saved state of one intake until it needs the patient or is done.
 
@@ -354,6 +362,7 @@ def run_turn(
             "chat_answers": chat_answers or [],
             "asked_count": asked_count,
             "asked_questions": asked_questions or [],
+            "chat_questions": chat_questions,
             "chat_mode": chat_mode,
             "narrowing": None,
             "ranking": None,

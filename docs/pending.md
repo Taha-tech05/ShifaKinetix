@@ -63,9 +63,15 @@ Draft, awaiting clinician review. Demo only. Decisions below are Taha's (CLAUDE.
     questions (the Urdu script follows it); the supporting NHS lines are quoted in `sourceSection`.
   - **Agreed with Taha:** a follow-up that repeats a structure question (`structureQuestionId`) is not asked again; the
     structure-step answer is reused.
-  When the structure step points to joint, bone or nerve the flow still stops with "may not be a muscle problem"; nothing asks
-  these questions yet. TODO (Taha): wire the banks into the live flow, reusing answers for repeated questions. `server/tests/test_followup_banks.py`
-  checks coverage and that every written question has a source, the label and no TODO left.
+  - **Asked in the AI chat (Taha's decision, 2026-12-05):** when the structure step ends on a joint, bone or nerve, the result
+    screen no longer shows "This may not be a muscle problem"; the AI panel starts the chat with `structureType` and the chat
+    asks that type's questions for the region that the patient has not already answered in the structure step
+    (`structureQuestionId`), then its own questions, then its explanation (no muscle named) and Q&A. The answers are in the
+    doctor report's AI chat. A region with an empty section for the type goes straight to the chat's own questions.
+    Code: `server/app/chat_questions.py` (`followup_questions`), `chat.py`, `chat_api.py`, `agent.py`; mobile
+    `handoff/AiPanel.tsx`, `care/chatApi.ts`, `narrowing/live.ts` (`followupType`). Tests: `server/tests/test_chat_followups.py`,
+    mobile `assistantIntake`, `careChatApi`, `structureType`, `narrowingUx`.
+  `server/tests/test_followup_banks.py` checks coverage and that every written question has a source, the label and no TODO left.
 - **Flow order (Taha's decision):** pain trace and typed description before the red-flag questions (CLAUDE.md section 3).
 - Tests changed to match these decisions: `test_chat.py` (prompt rules), `liveDirectory`, `painExtent`, `describeRoute`,
   `doctorRoute`, `caseAssignment`, `safetyQuestionnaire`, `structureType`, `narrowingUx`. New: `server/tests/test_chat_workflow.py`,
