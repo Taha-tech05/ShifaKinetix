@@ -1,5 +1,3 @@
-import bank from '../../../shared/questions_shoulder.json';
-import rules from '../../../shared/gate_rules.json';
 import { SafetyAnswer as Answer, Bank, bankFor, BANKS, CONTENT_VERSION, evaluate, isValidAnswer, isValidAnswerFor, Question, GateOutput, unsupportedRegionOutput } from '../gate/evaluate';
 import { gateRegion, LEGACY_REGION, regionName } from '../gate/region';
 import { releaseHold } from '../description/holds';
@@ -61,12 +59,12 @@ function evidenceOf(snapshot: string | null): string | null {
   return JSON.stringify(evidence);
 }
 
-/** What the app bundles for a region, in the form it is cached: the shoulder keeps its original files, every other bank is its own. */
+/**
+ * What the app bundles for a region, in the form it is cached: the loaded bank, with the shared universal block merged in (#93).
+ * The shoulder is cached the same way: its raw files no longer hold the universal questions (chest, breathing), so caching them
+ * would leave those questions out of the shoulder's cached content.
+ */
 function bundled(region: string): { version: string; questionsJson: string; rulesJson: string; questions: Question[] } | null {
-  if (region === LEGACY_REGION) {
-    return { version: CONTENT_VERSION, questionsJson: JSON.stringify(bank), rulesJson: JSON.stringify(rules),
-      questions: bank.questions as unknown as Question[] };
-  }
   const b: Bank | null = bankFor(region);
   if (!b) return null;
   return { version: b.contentVersion, questionsJson: JSON.stringify({ contentVersion: b.contentVersion, questions: b.questions }),
