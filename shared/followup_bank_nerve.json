@@ -976,6 +976,26 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_NUMB"
+        },
+        {
+          "questionId": "Q_NERVE_HEAD_FACE_SHOCK",
+          "type": "yesno",
+          "text": {
+            "en": "Do you get sudden, very sharp pain on one side of your face, like an electric shock, lasting a few seconds?",
+            "ur": "کیا آپ کے چہرے کی ایک طرف اچانک بجلی کے جھٹکے جیسا بہت تیز درد ہوتا ہے، جو چند سیکنڈز تک رہتا ہے؟",
+            "roman": "Kya aap ke chehre ki aik taraf achanak bijli ke jhatke jaisa bohat tez dard hota hai, jo chand seconds tak rehta hai?"
+          },
+          "yes": {
+            "NERVE_NECK": 1.0
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/trigeminal-neuralgia/symptoms/",
+          "sourceSection": "Symptoms of trigeminal neuralgia: 'sudden attacks of severe, sharp, shooting facial pain that last from a few seconds to about 2 minutes'; 'like an electric shock'; 'usually affects one side of the face'",
+          "adaptation": "Sudden, sharp, electric-shock pain on one side of the face lasting seconds points to an irritated facial nerve (trigeminal neuralgia). Head danger signs stay in the fixed safety questions; this question is asked only after a SAFE result. Draft, requires clinician review.",
+          "additionalSources": [],
+          "order": 3,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review"
         }
       ]
     }

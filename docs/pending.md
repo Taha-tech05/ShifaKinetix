@@ -53,6 +53,14 @@ Draft, awaiting clinician review. Demo only. Decisions below are Taha's (CLAUDE.
     joint (NHS cervical spondylosis), chest nerve (StatPearls intercostal neuralgia) and abdomen nerve (AAFP 2018 abdominal
     wall pain). Abdomen joint and forearm joint are left empty on purpose, with a note. Zaid wrote the Roman Urdu of the three
     new questions (the Urdu script follows it) and checked the three sources; weights are software policy. All draft, awaiting clinician review.
+  - **More questions (Zaid, 2026-12-05):** lumbar joint (morning stiffness that eases with movement, NHS ankylosing
+    spondylitis) and head nerve (sudden electric-shock face pain, NHS trigeminal neuralgia). Each was checked against the
+    region's safety, structure, narrowing, chat and follow-up questions, so it is not asked elsewhere. Not added because
+    every sourced option is already asked elsewhere: chest joint (pressing a rib, near the breastbone, turning the trunk),
+    head joint (jaw clicking, locking and pain when eating are safety questions), bone after an injury in the arm regions,
+    chest and neck (the safety questions ask about a fall or accident). No non-repeating source found yet: bone for
+    shoulder, elbow, wrist, forearm, neck, lumbar, chest, abdomen, head; calf joint. Zaid wrote the Roman Urdu of the two new
+    questions (the Urdu script follows it); the supporting NHS lines are quoted in `sourceSection`.
   - **Agreed with Taha:** a follow-up that repeats a structure question (`structureQuestionId`) is not asked again; the
     structure-step answer is reused.
   When the structure step points to joint, bone or nerve the flow still stops with "may not be a muscle problem"; nothing asks

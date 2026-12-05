@@ -317,6 +317,28 @@
           "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
           "label": "draft, awaiting clinician review",
           "structureQuestionId": "Q_ST_GIVEWAY"
+        },
+        {
+          "questionId": "Q_JOINT_LUMBAR_MORNING_MOVE",
+          "type": "yesno",
+          "text": {
+            "en": "Is your back stiff in the morning, and does it get better when you move but not when you rest?",
+            "ur": "کیا صبح آپ کی کمر اکڑی ہوئی ہوتی ہے، اور کیا چلنے پھرنے سے اکڑن کم ہوتی ہے لیکن آرام کرنے سے نہیں؟",
+            "roman": "Kya subah aap ki kamar akri hui hoti hai, aur kya chalne phirne se akran kam hoti hai lekin aaram karne se nahi?"
+          },
+          "yes": {
+            "JOINT_CAPSULE": 0.75
+          },
+          "no": {},
+          "source": "https://www.nhs.uk/conditions/ankylosing-spondylitis/symptoms/",
+          "sourceSection": "Symptoms of ankylosing spondylitis: 'Back pain and stiffness are usually the main symptoms of AS'; 'the pain gets better with exercise, but does not improve or gets worse with rest'; 'the pain and stiffness is worse in the morning and at night'",
+          "adaptation": "Back stiffness that is worse in the morning and eases with movement but not with rest points to inflammation of the spinal joints (ankylosing spondylitis). Draft, requires clinician review.",
+          "additionalSources": [
+            "https://www.nhs.uk/conditions/ankylosing-spondylitis/"
+          ],
+          "order": 4,
+          "weights": "software policy, doctor to confirm (the yes/no weights are not taken from a source)",
+          "label": "draft, awaiting clinician review"
         }
       ]
     },
