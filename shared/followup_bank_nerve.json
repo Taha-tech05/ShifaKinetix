@@ -715,15 +715,15 @@
           "type": "yesno",
           "text": {
             "en": "Is it a burning or shooting pain that runs along a rib?",
-            "ur": "کیا یہ جلن والا یا تیزی سے دوڑنے والا درد ہے جو پسلی کے ساتھ ساتھ چلتا ہے؟",
-            "roman": "Kya yeh jalan wala ya tezi se daurne wala dard hai jo pasli ke saath saath chalta hai?"
+            "ur": "کیا درد جلن جیسا ہے یا تیزی سے پسلی کے ساتھ ساتھ پھیلتا ہے؟",
+            "roman": "Kya dard jalan jaisa hai ya tezi se pasli ke saath saath phailta hai?"
           },
           "yes": {
             "NERVE_NECK": 1.0
           },
           "no": {},
           "source": "https://www.ncbi.nlm.nih.gov/books/NBK560865/",
-          "sourceSection": "StatPearls, Intercostal Neuralgia: history and physical",
+          "sourceSection": "StatPearls, Intercostal Neuralgia, History and Physical: 'Intercostal neuralgia pain will typically follow a distribution along the affected dermatome or in a band-like pattern, often perceived as pain, tightness, stabbing, aching, and/or burning along the rib(s), chest and/or back, and/or upper abdomen.'",
           "adaptation": "Burning or shooting pain that follows a rib points to an irritated nerve between the ribs (intercostal neuralgia). Chest danger signs stay in the fixed safety questions; this question is asked only after a SAFE result. Draft, requires clinician review.",
           "additionalSources": [],
           "order": 1,
@@ -740,8 +740,8 @@
           "type": "yesno",
           "text": {
             "en": "Is the pain in one small spot you can cover with a fingertip, and is it worse when you tighten your stomach muscles?",
-            "ur": "کیا درد ایک چھوٹی سی جگہ پر ہے جسے آپ انگلی کی نوک سے ڈھک سکتے ہیں، اور کیا پیٹ کے پٹھے سخت کرنے پر بڑھ جاتا ہے؟",
-            "roman": "Kya dard aik chhoti si jagah par hai jise aap ungli ki nok se dhak sakte hain, aur kya pait ke patthay sakht karne par barh jata hai?"
+            "ur": "کیا درد ایک چھوٹی سی جگہ پر ہے جس پر آپ انگلی کی نوک رکھ کر نشاندہی کر سکتے ہیں؟ اور کیا پیٹ کے پٹھے سخت کرنے سے درد بڑھ جاتا ہے؟",
+            "roman": "Kya dard aik chhoti si jagah par hai jis par aap ungli ki nok rakh kar nishandahi kar sakte hain? Aur kya pait ke patthay sakht karne se dard barh jata hai?"
           },
           "yes": {
             "NERVE_NECK": 0.75

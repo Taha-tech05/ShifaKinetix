@@ -51,8 +51,8 @@ Draft, awaiting clinician review. Demo only. Decisions below are Taha's (CLAUDE.
     original): morning stiffness in shoulder, elbow, wrist, hip, knee, ankle; pain building over weeks in hip, knee, calf,
     ankle; pain spreading into an arm or leg in neck, lumbar and every arm and leg region. New sourced questions fill neck
     joint (NHS cervical spondylosis), chest nerve (StatPearls intercostal neuralgia) and abdomen nerve (AAFP 2018 abdominal
-    wall pain). Abdomen joint and forearm joint are left empty on purpose, with a note. Urdu and Roman Urdu of the three new
-    questions are machine-written; weights are software policy. All draft, awaiting clinician review.
+    wall pain). Abdomen joint and forearm joint are left empty on purpose, with a note. Zaid wrote the Roman Urdu of the three
+    new questions (the Urdu script follows it) and checked the three sources; weights are software policy. All draft, awaiting clinician review.
   - **Agreed with Taha:** a follow-up that repeats a structure question (`structureQuestionId`) is not asked again; the
     structure-step answer is reused.
   When the structure step points to joint, bone or nerve the flow still stops with "may not be a muscle problem"; nothing asks

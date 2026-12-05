@@ -424,8 +424,8 @@
           "type": "yesno",
           "text": {
             "en": "Is your neck stiff, with pain that comes and goes?",
-            "ur": "کیا آپ کی گردن اکڑی ہوئی ہے، اور درد کبھی ہوتا ہے کبھی نہیں؟",
-            "roman": "Kya aap ki gardan akdi hui hai, aur dard kabhi hota hai kabhi nahi?"
+            "ur": "کیا آپ کی گردن اکڑی ہوئی ہے اور درد کبھی ہوتا ہے اور کبھی نہیں ہوتا؟",
+            "roman": "Kya aap ki gardan akri hui hai aur dard kabhi hota hai aur kabhi nahi hota?"
           },
           "yes": {
             "JOINT_CAPSULE": 0.5
