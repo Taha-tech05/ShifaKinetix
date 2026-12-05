@@ -1,7 +1,7 @@
 # Ankle and foot: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `ankle-2`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `ankle`).
+Content version: `ankle-2-universal`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `ankle`).
 
 ## What this region contains
 - **Red-flag questions:** 21 (2 context, 11 hardStop, 8 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.

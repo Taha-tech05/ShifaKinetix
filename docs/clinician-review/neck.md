@@ -1,7 +1,7 @@
 # Neck: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `neck-4`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `neck`).
+Content version: `neck-4-universal`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `neck`).
 
 ## What this region contains
 - **Red-flag questions:** 25 (2 context, 1 gateway, 14 hardStop, 8 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.

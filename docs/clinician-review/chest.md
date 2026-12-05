@@ -1,7 +1,7 @@
 # Chest wall: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `chest-4`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `chest`).
+Content version: `chest-4-universal`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `chest`).
 
 ## What this region contains
 - **Red-flag questions:** 22 (3 context, 12 hardStop, 7 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.

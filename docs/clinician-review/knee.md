@@ -1,7 +1,7 @@
 # Knee: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `knee-2`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `knee`).
+Content version: `knee-2-universal`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `knee`).
 
 ## What this region contains
 - **Red-flag questions:** 25 (2 context, 1 gateway, 15 hardStop, 7 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.

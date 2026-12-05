@@ -1,7 +1,7 @@
 # Elbow: one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `elbow-2`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `elbow`).
+Content version: `elbow-2-universal`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `elbow`).
 
 ## What this region contains
 - **Red-flag questions:** 19 (3 context, 1 gateway, 8 hardStop, 7 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.

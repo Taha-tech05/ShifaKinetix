@@ -1,7 +1,7 @@
 # Lower back (lumbar): one-page review brief
 
 **Draft, awaiting clinician review. Demo only, not for real patients. Nothing here is approved.**
-Content version: `lumbar-1`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `lumbar`).
+Content version: `lumbar-1-universal`. Review date, reviewer and decisions: **pending** (see `review-log.csv`, region `lumbar`).
 
 ## What this region contains
 - **Red-flag questions:** 22 (1 context, 3 gateway, 8 hardStop, 10 weighted). Fixed wording, never skippable, "Not sure" never counts as safe.
