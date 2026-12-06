@@ -75,3 +75,25 @@ describe('scene layout and motion', () => {
     expect(src('components/movement/MovementStage.tsx')).toContain('control.current.playing = false');
   });
 });
+
+describe('chat scrolling and the way home', () => {
+  const host = src('ui/SceneHost.tsx');
+
+  it('a reader who scrolled up stays there until they scroll back to the end (no timer pulls the list down)', () => {
+    expect(host).toContain('userAway.current = true'); // set when the patient drags
+    expect(host).toContain('const away = userAway.current && !nearEnd();');
+    expect(host).not.toContain('Date.now() - lastDragAt.current < 6000'); // the old 6-second window
+    expect(host).toContain('if (nearEnd()) { userAway.current = false; setPill(false); }'); // back at the end: following again
+  });
+
+  it("the doctor's message list follows a new message only from the bottom or on first show", () => {
+    const parts = src('doctor/ChatParts.tsx');
+    expect(parts).toContain('if (first || atBottom.current) ref.current?.scrollToEnd');
+  });
+
+  it('every step of the check has a Home button that asks before leaving', () => {
+    expect(host).toContain('testID="home-button"');
+    expect(host).toContain("router.replace('/home')");
+    expect(host).toContain("t('live.leaveTitle')");
+  });
+});

@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { AccessibilityInfo, FlatList, I18nManager, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Alert, FlatList, I18nManager, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -176,6 +176,7 @@ function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollU
   const prevKey = useRef('');
   const sameRoute = useRef(false);
   const lastDragAt = useRef(0);
+  const userAway = useRef(false);
   const [pill, setPill] = useState(false);
   const currentIndex = rows.findIndex((r) => r.key === 'current');
   // The native scrollToEnd stops short of the bottom padding, which leaves the options against the phone's gesture bar. Scroll to the real
@@ -202,7 +203,9 @@ function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollU
    * then it stays exactly where it is and the "Current question" pill offers the way down.
    */
   const follow = useCallback(() => {
-    const away = Date.now() - lastDragAt.current < 6000 && !nearEnd();
+    // Once the patient has scrolled up by hand, the list stays where they put it (new content, typing dots, animations and polling must not
+    // pull it down) until they scroll back to the end or tap the "Current question" pill.
+    const away = userAway.current && !nearEnd();
     if (away) {
       setPill(true);
       return;
@@ -294,13 +297,14 @@ function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollU
         }}
         onScroll={(e: NativeSyntheticEvent<NativeScrollEvent>) => {
           offsetY.current = e.nativeEvent.contentOffset.y;
-          if (nearEnd()) setPill(false);
+          if (nearEnd()) { userAway.current = false; setPill(false); }
         }}
         scrollEventThrottle={100}
         onScrollToIndexFailed={() => toEnd()}
         onContentSizeChange={onSize}
         onScrollBeginDrag={() => {
           lastDragAt.current = Date.now();
+          userAway.current = true;
           onScrollUser();
         }}
         onScrollEndDrag={() => {
@@ -314,6 +318,7 @@ function ChatList({ afterConfirm, safetyStep, reduceMotion, bottomPad, onScrollU
           accessibilityLabel={t('scene.currentQuestion')}
           onPress={() => {
             lastDragAt.current = 0;
+            userAway.current = false;
             setPill(false);
             toCurrent();
           }}
@@ -722,6 +727,10 @@ export function SceneHost({ leaf }: { leaf: string }) {
       <View style={[styles.top, { top: topPad }]} pointerEvents="box-none" onLayout={(e: LayoutChangeEvent) => setTopH(topPad + e.nativeEvent.layout.height + 8)}>
         <View style={styles.row}>
           {scene.onBack ? <FloatingControl icon={I18nManager.isRTL ? 'chevron-forward' : 'chevron-back'} label={t('common.back')} onPress={scene.onBack} /> : null}
+          {/* Home from any step (red-flag questions, muscle questions, the AI chat): one tap instead of Back several times. It asks first,
+              because it leaves the check; what was answered is already saved and sent as the patient went. */}
+          <FloatingControl testID="home-button" icon="home-outline" label={t('common.goHome')}
+            onPress={() => Alert.alert(t('live.leaveTitle'), t('live.leaveBody'), [{ text: t('live.stay') }, { text: t('live.leave'), onPress: () => router.replace('/home') }])} />
           <View style={styles.grow} />
           <LanguageMenu />
           <FloatingControl

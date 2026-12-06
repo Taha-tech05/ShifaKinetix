@@ -3,6 +3,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { AppText } from '../components/AppText';
 import { AnnotationCard } from '../chat/AnnotationCard';
 import type { Annotation } from '../chat/annotation';
@@ -38,13 +39,22 @@ export function MessageList({ items, header, footer }: { items: ChatItem[]; head
   const ref = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const seen = useRef(-1);
   const rows = withDays(items);
+  // Where the reader is: a new message follows only when they are at the bottom (or it is the first time the list is shown). A reader who
+  // has scrolled up to older messages stays exactly where they are.
+  const atBottom = useRef(true);
   const follow = () => {
     if (seen.current === items.length) return;
+    const first = seen.current === -1;
     seen.current = items.length;
-    ref.current?.scrollToEnd({ animated: false });
+    if (first || atBottom.current) ref.current?.scrollToEnd({ animated: false });
+  };
+  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+    atBottom.current = contentOffset.y + layoutMeasurement.height >= contentSize.height - 80;
   };
   return (
     <ScrollView ref={ref} style={styles.list} contentContainerStyle={styles.listBody} keyboardShouldPersistTaps="handled"
+      onScroll={onScroll} scrollEventThrottle={100}
       onContentSizeChange={follow} accessibilityLabel="messages">
       {header}
       {rows.map((r) => r.kind === 'day' ? (
