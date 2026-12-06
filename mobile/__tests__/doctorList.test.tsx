@@ -2,6 +2,7 @@
 // an acknowledgement, and emergency help never waits for it. Fictional data only.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import * as expoRouter from 'expo-router';
 import { act, create } from 'react-test-renderer';
 import { ConnectDoctor } from '../src/care/ConnectDoctor';
 import type { DemoDoctor, DoctorDirectory } from '../src/handoff/contract';
@@ -134,16 +135,20 @@ test.each([
   expect(dump()).not.toContain('Real Name');
 });
 
-test('in the thread, a doctor conversation opens only after the acknowledgement', async () => {
+test('in the thread, a doctor conversation is offered only after the acknowledgement, and it opens on its own My Care page', async () => {
+  const push = jest.spyOn(expoRouter.router, 'push').mockImplementation(() => undefined);
   await render(<DoctorPanel />);
   await press(t('doctorList.confirm'));
-  expect(has('MyCareThread')).toBe(false);
+  expect(pressables(t('care.openConversation'))).toHaveLength(0);
   act(() => tree.unmount());
   await render(<DoctorPanel directory={directory()} />);
   await press(t('doctorList.confirm'));
-  expect(has('MyCareThread')).toBe(false);
+  expect(pressables(t('care.openConversation'))).toHaveLength(1); // acknowledged: now offered
   await press(t('care.openConversation'));
-  expect(has('MyCareThread')).toBe(true);
+  // not drawn inside the AI assistant's sheet: the patient goes to the conversation page of My Care
+  expect(has('MyCareThread')).toBe(false);
+  expect(push).toHaveBeenCalledWith({ pathname: '/(tabs)/my-care', params: { intake: 'intake-1' } });
+  push.mockRestore();
 });
 
 test('after a danger sign the call and the send button are there while the list never loads, and they come first', async () => {

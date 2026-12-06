@@ -18,9 +18,6 @@ export function ServerScreen({ title, children, footer, onBack }: { title: strin
   const t = useT();
   return (
     <Screen onBack={onBack ?? (() => router.back())} footer={footer} roleLabel={role === 'doctor' ? t('serverUi.roleDoctorChip') : undefined}>
-      <View accessibilityRole="alert" style={styles.demo}>
-        <AppText variant="secondary" color={colors.text} style={styles.demoText}>{t('serverUi.demoNote')}</AppText>
-      </View>
       <AppText variant="h1" color={colors.text}>{title}</AppText>
       {children}
     </Screen>

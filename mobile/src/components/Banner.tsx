@@ -14,7 +14,8 @@ export function Banner({ kind }: { kind: BannerKind }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const t = useT();
-  if (kind === 'demo') {
+  if (kind === 'demo') return null; // Taha 2026-12-06: no demo strip taking space on any page
+  if (kind !== 'offline') {
     return (
       <View accessibilityRole="alert" style={styles.demo}>
         <View style={styles.dot} />

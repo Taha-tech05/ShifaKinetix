@@ -9,6 +9,7 @@ import { HelperCallout } from '../../ui/feedback';
 import { useTheme } from '../../ui/ThemeProvider';
 import { MIN_TOUCH, font } from '../../ui/theme';
 import { SEND_FLY_MS, SEND_FLY_RISE, SEND_MORPH_MS, duration } from '../motion';
+import { sendHaptic } from '../../ui/motion';
 import { useResettableLock } from '../useOnceLock';
 import { chatLog } from '../devLog';
 import { useReduceMotion } from '../useReduceMotion';
@@ -31,6 +32,9 @@ interface Props {
   /** Something in front of the box, in the same row (the "See the body" button). */
   leading?: React.ReactNode;
   reduceMotion?: boolean;
+  /** Other words for the box (the AI chat calls it a message box). Default: the write-in or choose-an-answer wording. */
+  inputLabel?: string;
+  placeholder?: string;
 }
 
 /**
@@ -38,7 +42,7 @@ interface Props {
  * it. Where typing is allowed the placeholder invites "Write in your own words…"; where it is not, it points at the chips. No attach icon.
  * At its end sits the assistant's orb, which animates while the assistant is working; once there is something to send it turns into Send.
  */
-export function LiveComposer({ draft, canType, onSendDraft, onSendText, processing = false, compact = false, leading, reduceMotion }: Props) {
+export function LiveComposer({ draft, canType, onSendDraft, onSendText, processing = false, compact = false, leading, reduceMotion, inputLabel, placeholder: hintText }: Props) {
   const { colors } = useTheme();
   const t = useT();
   const phoneReduce = useReduceMotion();
@@ -82,6 +86,7 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
   const submit = () => {
     if (processing || !ready) return chatLog('send ignored:', processing ? 'the assistant is still working (processing)' : 'nothing to send');
     if (!lock.take()) return chatLog('send ignored: already sent (double tap)');
+    void sendHaptic();
     setHint(false);
     if (draft) {
       startFly(draft.label);
@@ -94,7 +99,7 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
   };
 
   const value = draft ? draft.label : text;
-  const placeholder = canType ? `${t('chat.writeIn')}…` : `${t('chat.chooseAnswer')}…`;
+  const placeholder = hintText ?? (canType ? `${t('chat.writeIn')}…` : `${t('chat.chooseAnswer')}…`);
   return (
     <View style={styles.column}>
     {hint && !ready && !processing ? <HelperCallout text={t('ux.pickOption')} testID="composer-hint" /> : null}
@@ -122,7 +127,7 @@ export function LiveComposer({ draft, canType, onSendDraft, onSendText, processi
           onSubmitEditing={compact ? submit : undefined}
           placeholder={placeholder}
           placeholderTextColor={colors.muted}
-          accessibilityLabel={canType ? t('chat.writeIn') : t('chat.chooseAnswer')}
+          accessibilityLabel={inputLabel ?? (canType ? t('chat.writeIn') : t('chat.chooseAnswer'))}
           style={[font.body, styles.input, { color: colors.text }]}
         />
       </View>

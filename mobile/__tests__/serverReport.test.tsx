@@ -70,7 +70,7 @@ test('phone SAFE and server READY: muscles are listed, with the demo and doctor 
   expect(text()).toContain('Supraspinatus');
   expect(callButtons()).toBe(1); // only the SOS sheet in the header
   expect(text()).toContain('No safety stop found by the phone or the server.');
-  expect(text()).toContain('Demo only, not for real patients.');
+  expect(text()).not.toContain('Demo only, not for real patients');
   expect(text()).toContain('talk to a doctor');
   expect(request.mock.calls[0][0]).toBe('https://demo.example/intakes/intake-1/report');
 });
@@ -149,7 +149,7 @@ test('not connected: nothing is requested', async () => {
   await render('SAFE', READY);
   expect(text()).toContain('Not connected to the server.');
   expect(request).not.toHaveBeenCalled();
-  expect(text()).toContain('Demo only, not for real patients.');
+  expect(text()).not.toContain('Demo only, not for real patients');
 });
 test('no saved assessment: says so and requests nothing', async () => {
   mockSession.activeId = null; mockStore.latestIntake.mockResolvedValue(null);

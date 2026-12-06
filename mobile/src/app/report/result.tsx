@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { successHaptic } from '../../ui/motion';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../../components/AppText';
 import { CautionStrip } from '../../components/CautionStrip';
@@ -171,6 +172,8 @@ export function ResultBody({ initial }: { initial?: HandoffChoice }) {
   const behind = sel?.subRegionId === 'back' || sel?.subRegionId === 'scapular';
   const doctor = suggestDoctorLive(state);
   const routine = useSession((s) => s.gateVerdict === 'SAFE' && s.gateOutput?.level === 'ROUTINE');
+  // a soft success pulse once when a safe, routine result appears (guarded: no haptics, no effect)
+  useEffect(() => { if (routine) void successHaptic(); }, [routine]);
   const gateVerdict = useSession((s) => s.gateVerdict);
   const gateLevel = useSession((s) => s.gateOutput?.level);
   const [uploadedIntakeId, setUploadedIntakeId] = useState<string | null>(null);

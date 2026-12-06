@@ -11,6 +11,8 @@ import type { Level, Verdict } from '../gate/evaluate';
 import type { TKey } from '../i18n';
 import type { DifferentialItem, DoctorReport, EvidenceBlock } from '../reports/doctorReport';
 import { keyFacts, ruleLine } from '../reports/reportModel';
+import { factChips } from '../reports/factLabels';
+import { FactPills, pillsOf } from '../reports/ReportParts';
 import type { AuditTrail } from '../reports/validation';
 import { useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
@@ -273,18 +275,7 @@ function SourceBadge({ text }: { text: string }) {
   );
 }
 
-function FactChip({ text, kind }: { text: string; kind: 'matched' | 'contradicted' }) {
-  const { colors } = useTheme();
-  const look = kind === 'matched' ? { bg: colors.safeTint, border: colors.safeBorder, fg: colors.safe, icon: 'checkmark' as const } : { bg: colors.dangerTint, border: colors.dangerBorder, fg: colors.dangerDark, icon: 'close' as const };
-  return (
-    <View style={[styles.badge, { backgroundColor: look.bg, borderColor: look.border }]}>
-      <Ionicons name={look.icon} size={12} color={look.fg} />
-      <AppText variant="secondary" color={look.fg} style={styles.small}>{text}</AppText>
-    </View>
-  );
-}
-
-function Candidate({ item, index, value, evidence }: { item: DifferentialItem; index: number; value: number | null; evidence?: EvidenceBlock | null }) {
+function Candidate({ item, index, value, evidence, region }: { item: DifferentialItem; index: number; value: number | null; evidence?: EvidenceBlock | null; region?: string | null }) {
   const { colors } = useTheme();
   const t = useT();
   const reduceMotion = useReducedMotion();
@@ -319,8 +310,8 @@ function Candidate({ item, index, value, evidence }: { item: DifferentialItem; i
           </Pressable>
           {open ? (
             <View style={styles.gap}>
-              {matched.length ? <><AppText variant="secondary" color={colors.muted}>{t('ux.matched')}</AppText><View style={styles.wrap}>{matched.map((m) => <FactChip key={`m${m}`} text={m} kind="matched" />)}</View></> : null}
-              {contradicted.length ? <><AppText variant="secondary" color={colors.muted}>{t('ux.contradicted')}</AppText><View style={styles.wrap}>{contradicted.map((m) => <FactChip key={`c${m}`} text={m} kind="contradicted" />)}</View></> : null}
+              {matched.length ? <><AppText variant="secondary" color={colors.muted}>{t('ux.matched')}</AppText><FactPills chips={pillsOf(factChips({ matchedFacts: matched }, t, region))} /></> : null}
+              {contradicted.length ? <><AppText variant="secondary" color={colors.muted}>{t('ux.contradicted')}</AppText><FactPills chips={pillsOf(factChips({ contradictedFacts: contradicted }, t, region))} /></> : null}
             </View>
           ) : null}
         </>
@@ -333,7 +324,7 @@ function Candidate({ item, index, value, evidence }: { item: DifferentialItem; i
  * Card C: the server's ranked draft differential, doctor only, in the server's order (never re-ranked here), at most three shown.
  * The bar is drawn only from a score the server sent; without one there is no bar.
  */
-export function DifferentialCard({ items, evidence }: { items: DifferentialItem[]; evidence?: EvidenceBlock | null }) {
+export function DifferentialCard({ items, evidence, region }: { items: DifferentialItem[]; evidence?: EvidenceBlock | null; region?: string | null }) {
   const { colors } = useTheme();
   const t = useT();
   const shown = items.slice(0, MAX_SHOWN);
@@ -343,7 +334,7 @@ export function DifferentialCard({ items, evidence }: { items: DifferentialItem[
       <DoctorOnlyBadge />
       <AppText variant="secondary" color={colors.muted}>{t('doctorThreads.differentialTitle')}</AppText>
       <AppText variant="secondary" color={colors.caution}>{t('regionReview.notice')}</AppText>
-      {shown.map((d, i) => <Candidate key={`${d.conditionId ?? d.condition}-${i}`} item={d} index={i} value={values[i] ?? null} evidence={evidence} />)}
+      {shown.map((d, i) => <Candidate key={`${d.conditionId ?? d.condition}-${i}`} item={d} index={i} value={values[i] ?? null} evidence={evidence} region={region} />)}
       {items.length > shown.length ? <AppText variant="secondary" color={colors.muted}>{t('uxDoctor.shownOf', { n: shown.length, total: items.length })}</AppText> : null}
       {relative ? <AppText variant="secondary" color={colors.muted}>{t('uxDoctor.scoreRelative')}</AppText> : null}
     </Fold>

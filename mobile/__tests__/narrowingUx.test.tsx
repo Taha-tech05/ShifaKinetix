@@ -467,7 +467,9 @@ describe('the options and the muscle names are shown in full', () => {
       expect(require('../src/regions/regionMap').REGION_MAP.structures[c.muscleId].name as string).toBeTruthy();
     }
     expect(stage.labelIds).toBeUndefined(); // the structure-type step comes first: names only from the muscle questions on
-    expect(src('components/narrowing/LeaderLabels.tsx')).toContain('numberOfLines={2}');
+    // the labels wrap (up to three lines inside a sensible max width) instead of being cut to one line
+    expect(src('components/narrowing/LeaderLabels.tsx')).toContain('numberOfLines={3}');
+    expect(src('components/narrowing/LeaderLabels.tsx')).not.toContain('numberOfLines={1}');
     expect(src('components/narrowing/CandidateStrip.tsx')).not.toContain('numberOfLines={1}');
   });
 

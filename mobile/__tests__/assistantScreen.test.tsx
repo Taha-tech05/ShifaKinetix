@@ -28,7 +28,8 @@ async function type(value: string) {
 }
 const textOf = (n: ReactTestInstance): string => n.children.map((c) => (typeof c === 'string' ? c : textOf(c))).join('');
 const press = async (label: string) => {
-  const b = tree.root.findAll((n) => typeof n.props.onPress === 'function' && textOf(n).includes(label))[0];
+  // a pill by its words, or the icon Send button (no words, only its accessibility label)
+  const b = tree.root.findAll((n) => typeof n.props.onPress === 'function' && (textOf(n).includes(label) || n.props.accessibilityLabel === label))[0];
   await act(async () => { b.props.onPress(); });
   await flush();
 };
@@ -105,6 +106,26 @@ test('server 409 REGION_NOT_ENABLED shows a plain note, hides the composer and d
     await flush(); await flush();
     expect(f).toHaveBeenCalledTimes(2); // one history read and one answer attempt, with no retry
   } finally { REGIONS.knee.enabled = false; mockListed.delete('knee'); }
+});
+
+test('a follow-up question uses the red-flag question block: a bot bubble, wrapping pill chips with Not sure, no second Talk to a doctor', async () => {
+  const f = route(CHAT_REPLY);
+  await render(f);
+  expect(tree.root.findAll((n) => n.props.testID === 'answer-chips')).not.toHaveLength(0);
+  expect(dump()).toContain('ShifaKinetix'); // the same bot label as the red-flag and narrowing questions
+  expect(dump()).toContain('Not sure');
+  expect(dump()).toContain('AI-generated, not a diagnosis');
+  expect(dump()).not.toContain('Talk to a doctor'); // the choice under the report already offers it, once
+  await press('Not sure');
+  const body = JSON.parse(String((f.mock.calls.find((c) => (c[1] as RequestInit | undefined)?.method === 'POST')![1] as RequestInit).body));
+  expect(JSON.stringify(body)).toContain('unknown'); // Not sure is sent as unknown, never as No
+});
+
+test('the AI chat message box has an icon Send button beside it, not a full-width button', async () => {
+  await render(route(CHAT_REPLY, QA_PAGE));
+  const send = tree.root.findAll((n) => typeof n.props.onPress === 'function' && n.props.accessibilityLabel === 'Send');
+  expect(send).not.toHaveLength(0);
+  expect(textOf(send[0])).toBe('');
 });
 
 test('an escalated reply shows only the fixed urgent message and no AI text', async () => {

@@ -3,7 +3,7 @@
 // the conversation only when the Patient Chat tab is opened, and every reply goes through the server's own reply route, text filter
 // and gate. A case that now has a danger sign is answered in its escalated conversation, never here.
 import { router } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
@@ -31,6 +31,8 @@ import { FollowUpChips } from './FollowUpChips';
 import { followUpSent, replyProblem, replySent } from './sentApi';
 import { openThread } from './ThreadList';
 import { parseDetail } from './threadsApi';
+import { buildSoapCard } from './soapDraft';
+import { SoapCard } from './SoapCard';
 import type { ThreadMessage } from './threadsApi';
 
 const STATE_LABEL: Record<CaseSendState['state'], TKey> = { not_sent: 'sentCases.stateNotSent', sent: 'sentCases.stateSent',
@@ -147,6 +149,9 @@ export function SentCaseDetail({ api, id, name, region, onBack }: Props) {
   const verdict: Verdict | null = report?.gate.verdict ?? (state?.state === 'escalated' ? 'RED_FLAG' : null);
   const level: Level | null = report?.gate.level ?? null;
   const open = () => openCase(id, name ?? null);
+  // the doctor-only SOAP card is built from the loaded report; the reply box stays empty
+  const soapCard = useMemo(() => (report ? buildSoapCard({ region: report.region ?? region ?? null, facts: report.facts ?? null,
+    verdict, level, narrowing: report.narrowing ?? null, topCondition: report.differential?.[0]?.condition ?? null }, t) : null), [report, region, verdict, level, t]);
   const items = messageItems(messages ?? [], t, t('doctorThreads.aiLabel'));
 
   const headerExtra = state ? (
@@ -163,7 +168,8 @@ export function SentCaseDetail({ api, id, name, region, onBack }: Props) {
           annotate={canReply ? { onSend: (annotation, note) => send(note, annotation) } : undefined} />
       ) : null}
       {report ? <FactsCard report={report} api={api} id={id} verdict={verdict} level={level} showRules={false} showAudit={false} /> : null}
-      {report?.differential.length ? <DifferentialCard items={report.differential} evidence={report.evidence} /> : null}
+      {report?.differential.length ? <DifferentialCard items={report.differential} evidence={report.evidence} region={report.region} /> : null}
+      {state?.state === 'sent' || state?.state === 'replied' ? <SoapCard card={soapCard} canSend={canReply} onApprove={(words) => send(words)} onSent={() => setTab('chat')} /> : null}
       <AuditCard api={api} id={id} />
       <View style={styles.gap}>
         <CaseAssignment api={api} intakeId={id} />
@@ -183,7 +189,7 @@ export function SentCaseDetail({ api, id, name, region, onBack }: Props) {
         footer={unsent ? <UnsentBubble text={unsent} sending={sending} onRetry={() => void sendText(unsent)} /> : null} />
       {state?.state === 'escalated' ? <Button variant="outline" label={t('sentCases.openThread')} onPress={() => openThread(id)} /> : null}
       <Composer value={text} onChange={setText} onSend={() => void sendText()} busy={sending}
-        sendLabel={t(sending ? 'care.sending' : 'sentCases.reply')} inputLabel={t('uxWorkspace.replyLabel')}
+        sendLabel={t(sending ? 'care.sending' : 'sentCases.reply')} inputLabel={t('uxWorkspace.replyLabel')} placeholder={t('doctorFixes.soapMessagePlaceholder')}
         offReason={canReply && messages !== null ? null : t(state?.state === 'escalated' ? 'sentCases.stateEscalated' : 'uxWorkspace.composerOff')} />
     </>
   );
