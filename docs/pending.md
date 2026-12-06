@@ -4,7 +4,7 @@ DEMO_FREEZE: ____-__-__ (Taha fills in)
 CONTENT_DUE: ____-__-__ (Taha fills in)
 
 > Demo only, not for real patients. Everything here is "draft, awaiting clinician review". Nothing is validated or approved.
-> Current snapshot checked against `develop` at **5dcc116** (2026-12-04). This file previously described a much earlier tree; its
+> Current snapshot: section 0.000000 (2026-12-06, `develop` ce61241) is the newest; the rest was checked against `develop` at **5dcc116** (2026-12-04). This file previously described a much earlier tree; its
 > historical sections are retained for context, but the current-state update in section 0.0000 takes precedence over any older
 > status claim below it. The working branch for the follow-up implementation was created from this `develop` commit.
 > Work intentionally excluded from this update: phone checks, native-language testing, final freeze, review backlog, and GitHub
@@ -21,7 +21,28 @@ Draft, awaiting clinician review. Demo only, not for real patients.
 Those sections stay below for detail and history. Where they disagree with this section, this section is right.
 A new piece of work is added **here**, or it is not tracked.
 
-### 0.00000 Workflow fixes on `fix/manual-test-workflow` (2026-12-05, not merged, not reviewed, not phone-checked yet)
+### 0.000000 Merges up to `develop` ce61241 (2026-12-06). Read this first
+
+Draft, awaiting clinician review. Demo only, not for real patients. Merged on Taha's instruction. **Not reviewed by another member and not tried on a phone.**
+
+**Merged since 5dcc116 (64 commits):** #170 (`fix/manual-test-workflow`, section 0.00000), #171, #172, #173, #175, #177, #178, #179, #180, #181, #182 and **#183** (`feature/taha-demo-bugfixes`, merge commit ce61241; branch kept). #174 was merged and then reverted by #176. #169 is not re-checked here.
+
+**What #183 added (Taha's decisions in CLAUDE.md sections 3, 4 and 7):** the "Demo only" strips are removed from the app screens (the sign-in, sign-up and privacy text keep the demo wording); chats stay where the reader scrolled; the doctor conversation opens on its own page; a Home button on every check step; the doctor chat looks like the AI chat; a pinned message box; report and history; the SOAP draft gate; the doctor name on My Care cards; readable write-up cards on the doctor report; light haptics on answer chips and Send and a success pulse on a safe routine result (guarded, optional); layer toggle, phase glide and target angle label on the movement view.
+
+**Checks run locally on #183 (2026-12-06), NOT a CI pass:** mobile `tsc --noEmit` clean; mobile Jest 137 suites, 3166 tests passed; server `pytest` 6888 passed, 22 skipped; `ruff check .` (from `server/`) passed; `check_gate_parity.py` passed for all 13 regions. **Not run:** PostgreSQL tests, Docker build, `check_app_signal_parity.py`, `check_mobile_sync.py`, `test:storage`, lint.
+
+**GitHub CI did not run on #183.** All five jobs (`mobile`, `offline-storage`, `server`, `server-postgres`, `gate-parity`) were refused in 3 seconds: "recent account payments have failed or your spending limit needs to be increased". Branch protection is not available on this plan, so the merge was not blocked. TEAM-2 (billing) is still open.
+
+**Still open (nothing below is claimed done):**
+- Billing fix, then a green CI run on `develop`.
+- Phone checks D1 to D46 and the demo flow record (TA-3 / TH-6); every screen change above, the doctor redesign, the movement transitions and the new haptics are unchecked on a phone.
+- TEAM-3 review backlog: #99 to #109, #129 to #141 and #170 to #183 have no recorded review by another member. Ask Saud what his two fixes to #129 were. Gate-folder or answer-model changes need Zaid AND Saud.
+- SA-11: independent sentence set and evaluation run.
+- Pain trace stays off. T22 description sender is blocked on SD-8. The depth selector is not implemented. TA-8 release APK is not built.
+- Native-language work (ZD-8: 11 held rows; Urdu text of the safety questions is a machine-written draft) and everything in 0.7 that needs a doctor or another outside person.
+- `DEMO_FREEZE` and `CONTENT_DUE` (top of this file) are blank for Taha.
+
+### 0.00000 Workflow fixes on `fix/manual-test-workflow` (2026-12-05; merged into `develop` as #170, not reviewed, not phone-checked yet)
 
 Draft, awaiting clinician review. Demo only. Decisions below are Taha's (CLAUDE.md section 3); no other member's agreement is recorded.
 
