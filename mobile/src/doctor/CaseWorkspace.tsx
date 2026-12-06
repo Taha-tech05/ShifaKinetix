@@ -23,6 +23,7 @@ import { CARD_STAGGER_MS, enterDown } from '../ui/motion';
 import { useTheme } from '../ui/ThemeProvider';
 import { muscleRows } from './assessment';
 import { CareBadge } from './CareBadge';
+import { careKey } from './careLevel';
 import type { ChatItem } from './ChatParts';
 import type { ThreadMessage } from './threadsApi';
 
@@ -133,21 +134,28 @@ export function WorkspaceHeader({ title, subtitle, verdict, level, sync, onBack,
   );
 }
 
-/** Tab 2's pinned one-line context: region, care level, top structures, and the way back to the clinical review. */
+/**
+ * Tab 2's pinned context: region, care level, top structures, and the way back to the clinical review. Only what is known is shown
+ * (the header already says "Not recorded" for an unknown care level, so it is not repeated here), and the row wraps to fit the screen.
+ */
 export function ContextStrip({ region, verdict, level, structures, onOpenClinical }: {
   region: string | null; verdict: Verdict | null; level: Level | null; structures: string[]; onOpenClinical: () => void;
 }) {
   const { colors } = useTheme();
   const t = useT();
-  const area = region ? t(`care.area.${region}` as TKey) : t('doctorUi.notRecorded');
+  const area = region ? t(`care.area.${region}` as TKey) : null;
+  const care = careKey(verdict, level) !== 'NONE';
   const tops = structures.length ? t('uxWorkspace.topStructures', { names: structures.join(', ') }) : '';
   return (
     <View accessibilityLabel={t('uxWorkspace.contextLabel')} style={[styles.strip, { backgroundColor: colors.surface, borderColor: colors.line }]}>
-      <AppText variant="secondary" color={colors.text} style={styles.bold} numberOfLines={1}>{area}</AppText>
-      <AppText variant="secondary" color={colors.muted} importantForAccessibility="no">•</AppText>
-      <CareBadge verdict={verdict} level={level} small />
-      {tops ? <AppText variant="secondary" color={colors.muted} numberOfLines={1} style={styles.shrink}>{`• ${tops}`}</AppText> : <View style={styles.shrink} />}
-      <Chip label={t('uxWorkspace.view3d')} icon="body-outline" compact onPress={onOpenClinical} />
+      {area || care || tops ? (
+        <View style={styles.stripInfo}>
+          {area ? <AppText variant="secondary" color={colors.text} style={styles.bold} numberOfLines={1}>{area}</AppText> : null}
+          {care ? <CareBadge verdict={verdict} level={level} small /> : null}
+          {tops ? <AppText variant="secondary" color={colors.muted} numberOfLines={2} style={styles.shrink}>{tops}</AppText> : null}
+        </View>
+      ) : null}
+      <Chip label={t('uxWorkspace.view3d')} icon="body-outline" compact onPress={onOpenClinical} style={styles.stripChip} />
     </View>
   );
 }
@@ -180,7 +188,9 @@ const styles = StyleSheet.create({
   back: { width: MIN_TAP, height: MIN_TAP, borderRadius: MIN_TAP / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   segments: { flexDirection: 'row', borderWidth: 1, borderRadius: 999, padding: 3, gap: 3 },
   segment: { flex: 1, minHeight: MIN_TAP, borderRadius: 999, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 8 },
-  strip: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4, marginTop: spacing.sm },
+  strip: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4, marginTop: spacing.sm },
+  stripInfo: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, flexGrow: 1, flexShrink: 1, minWidth: 0 },
+  stripChip: { maxWidth: '100%', flexShrink: 1 },
   cards: { gap: spacing.md, paddingVertical: spacing.md, paddingBottom: 24 },
   cta: { paddingTop: spacing.sm },
 });

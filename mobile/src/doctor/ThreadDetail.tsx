@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
 import { AppText } from '../components/AppText';
@@ -25,8 +26,10 @@ import { CaseAssignment } from './CaseAssignment';
 import { CheckInsPanel } from './CheckInsPanel';
 import { FollowUpChips } from './FollowUpChips';
 import { approvalState, isFixedDraft, recordDraftCheck } from './draftChecks';
-import { threadsApi } from './threadsApi';
+import { NoConversationError, threadsApi } from './threadsApi';
 import type { Draft, ThreadDetailData, ThreadStatus } from './threadsApi';
+import { buildSoapCard } from './soapDraft';
+import { SoapCard } from './SoapCard';
 import type { Level, Verdict } from '../gate/evaluate';
 import type { Annotation } from '../chat/annotation';
 
@@ -46,6 +49,32 @@ function Field({ label, value, onChange, multiline = true }: { label: string; va
   );
 }
 
+/** "Question?: Answer" as its two parts (split at the last ": "), or null when the line is not in that form. Presentation only. */
+export function splitQA(line: string): { q: string; a: string } | null {
+  const at = line.lastIndexOf(': ');
+  if (at <= 0 || at + 2 >= line.length) return null;
+  return { q: line.slice(0, at).trim(), a: line.slice(at + 2).trim() };
+}
+
+/** One SOAP line: the section letter, then either the question (secondary) over its answer (bold), or the line as it is. */
+function SoapRow({ letter, text, qa = false }: { letter: string; text: string; qa?: boolean }) {
+  const { colors } = useTheme();
+  const parts = qa ? splitQA(text) : null;
+  return (
+    <View style={styles.soapRow} accessible accessibilityLabel={parts ? `${letter}. ${parts.q}: ${parts.a}` : `${letter}. ${text}`}>
+      <View style={[styles.soapLetter, { backgroundColor: colors.accentTint }]}>
+        <AppText variant="secondary" color={colors.accentText} style={styles.bold}>{letter}</AppText>
+      </View>
+      {parts ? (
+        <View style={styles.soapBody}>
+          <AppText variant="secondary" color={colors.muted}>{parts.q}</AppText>
+          <AppText variant="bodyStrong" color={colors.text}>{parts.a}</AppText>
+        </View>
+      ) : <AppText color={colors.text} style={styles.soapBody}>{text}</AppText>}
+    </View>
+  );
+}
+
 function DraftView({ draft }: { draft: Draft }) {
   const { colors } = useTheme();
   const a = draft.soap.assessment;
@@ -53,11 +82,11 @@ function DraftView({ draft }: { draft: Draft }) {
   return (
     <View style={{ gap: spacing.sm }}>
       <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.versionLine', { n: draft.version, status: draft.status })}</AppText>
-      {words.map((w, i) => <AppText key={`w${i}`} color={colors.text}>{`S: ${w}`}</AppText>)}
-      {draft.soap.objective.map((o, i) => <AppText key={`o${i}`} color={colors.text}>{`O: ${o}`}</AppText>)}
-      {typeof a.gateVerdict === 'string' ? <AppText color={colors.text}>{`A: ${a.gateVerdict}${typeof a.level === 'string' ? ` (${a.level})` : ''}`}</AppText> : null}
-      {a.note ? <AppText color={colors.text}>{`A: ${a.note}`}</AppText> : null}
-      {draft.soap.plan.map((p, i) => <AppText key={`p${i}`} color={colors.text}>{`P: ${p}`}</AppText>)}
+      {words.map((w, i) => <SoapRow key={`w${i}`} letter="S" text={w} />)}
+      {draft.soap.objective.map((o, i) => <SoapRow key={`o${i}`} letter="O" text={o} qa />)}
+      {typeof a.gateVerdict === 'string' ? <SoapRow letter="A" text={`${a.gateVerdict}${typeof a.level === 'string' ? ` (${a.level})` : ''}`} /> : null}
+      {a.note ? <SoapRow letter="A" text={a.note} /> : null}
+      {draft.soap.plan.map((p, i) => <SoapRow key={`p${i}`} letter="P" text={p} />)}
       <AppText variant="secondary" color={colors.muted}>{t('doctorThreads.replyLabel')}</AppText>
       <AppText color={colors.text}>{draft.replyText}</AppText>
     </View>
@@ -93,6 +122,8 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
   const tr = useT();
   const [data, setData] = useState<ThreadDetailData | null>(null);
   const [error, setError] = useState('');
+  // the case exists but has no conversation yet (the server keeps none until the patient chats): an empty state, not an error
+  const [none, setNone] = useState(false);
   const [notice, setNotice] = useState('');
   const [warnings, setWarnings] = useState<string[]>([]);
   const [busy, setBusy] = useState(true);
@@ -119,9 +150,11 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
     try {
       const d = await threadsApi.detail(api, id);
       if (mine !== ticket.current) return;
-      setData(d); setError('');
+      setData(d); setError(''); setNone(false);
     } catch (e) {
       if (mine !== ticket.current) return;
+      if (e instanceof NoConversationError) { setNone(true); setError(''); return; }
+      setNone(false);
       setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle'));
     } finally { if (mine === ticket.current) setBusy(false); }
   }, [api, id]);
@@ -162,6 +195,23 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
     // a failed send stays in the chat as "Not sent. Tap to retry" with the same words (the box keeps them too, for editing)
     setUnsent(ok ? null : words);
   };
+  /** The plain care summary from the SOAP card: saved as the reply text, checked by the server's filter, then approved. Throws if it fails. */
+  const approveSummary = async (words: string) => {
+    if (!draft) throw new Error('no draft');
+    setError(''); setNotice('');
+    try {
+      const res = await threadsApi.saveEdit(api, id, { baseVersion: draft.version, replyText: words });
+      recordDraftCheck(id, res.draft.version, res.warnings);
+      if (res.warnings.length > 0) { setWarnings(res.warnings); throw new Error('flagged'); }
+      await threadsApi.approve(api, id, res.draft.version);
+      setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
+    } catch (e) {
+      if (!(e instanceof Error && e.message === 'flagged')) setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle'));
+      throw e;
+    } finally {
+      await load(false);
+    }
+  };
   const approve = () => draft && canApprove && act(async () => {
     await threadsApi.approve(api, id, draft.version);
     setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
@@ -189,11 +239,31 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
     }
   };
 
+  // what the thread recorded when it escalated; the report's own gate result replaces it once the doctor has opened the report
+  const esc = data?.thread.escalation ?? null;
+  const verdict = esc && (VERDICTS as string[]).includes(esc.verdict) ? (esc.verdict as Verdict) : null;
+  const level = esc && (LEVELS as string[]).includes(esc.level) ? (esc.level as Level) : null;
+  // the doctor-only SOAP card is built from what is loaded; the reply box stays empty. Without the report there is no card text yet.
+  const cardDifferential = report?.differential?.length ? report.differential : data?.differential ?? [];
+  const soapCard = useMemo(() => (report ? buildSoapCard({ region: report.region ?? null, facts: report.facts ?? null,
+    verdict: report.gate.verdict ?? verdict, level: report.gate.level ?? level, narrowing: report.narrowing ?? null,
+    topCondition: cardDifferential[0]?.condition ?? null }, tr) : null), [report, verdict, level, tr, cardDifferential]);
+
   if (!data) {
     return (
       <View style={{ gap: spacing.md }}>
         {onBack ? <Chip label={t('common.back')} icon="chevron-back" onPress={onBack} /> : null}
-        {busy && !error ? <><SkeletonLines /><AppText accessibilityRole="alert" color={colors.muted}>{t('doctorThreads.loading')}</AppText></> : null}
+        {busy && !error && !none ? <><SkeletonLines /><AppText accessibilityRole="alert" color={colors.muted}>{t('doctorThreads.loading')}</AppText></> : null}
+        {none ? (
+          <GlassCard airy padding={14} style={styles.draftCard}>
+            <View style={styles.headTop}>
+              <Ionicons name="chatbubbles-outline" size={22} color={colors.muted} />
+              <AppText variant="bodyStrong" color={colors.text} accessibilityRole="header" style={styles.grow}>{tr('doctorFixes.noConversationTitle')}</AppText>
+            </View>
+            <AppText color={colors.muted}>{tr('doctorFixes.noConversationBody')}</AppText>
+            <Button variant="outline" icon="refresh-outline" label={t('doctorThreads.reload')} onPress={() => void load()} />
+          </GlassCard>
+        ) : null}
         {error ? <><Problem text={`${t('doctorThreads.errorTitle')}. ${error}`} /><Button variant="outline" label={t('doctorThreads.retry')} onPress={() => void load()} /></> : null}
       </View>
     );
@@ -204,9 +274,6 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
   const approvable = !!draft && draft.status !== 'approved' && !editing && escalated;
   const check = draft ? approvalState(id, draft) : 'unchecked';
   const canApprove = approvable && check === 'ok';
-  const esc = thread.escalation;
-  const verdict = esc && (VERDICTS as string[]).includes(esc.verdict) ? (esc.verdict as Verdict) : null;
-  const level = esc && (LEVELS as string[]).includes(esc.level) ? (esc.level as Level) : null;
   // the plain reason is the gate's own text for the first rule it fired; until the report is open, the chip says what the escalation recorded
   const reason = report?.gate.firedRules[0]?.reason ?? (esc ? `${esc.verdict} · ${esc.level}` : null);
   const items = messageItems(data.messages, tr, t('doctorThreads.aiLabel'));
@@ -265,13 +332,15 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
       {report && escalated && draft && !editing
         ? <AppText variant="secondary" color={colors.muted} testID="annotate-thread-note">{t('uxAnnotate2.threadNote')}</AppText> : null}
       {report ? <FactsCard report={report} api={api} id={id} verdict={verdict} level={level} showRules={false} showAudit={false} /> : null}
-      {differential.length ? <DifferentialCard items={differential} evidence={report?.evidence} /> : null}
+      {differential.length ? <DifferentialCard items={differential} evidence={report?.evidence} region={report?.region} /> : null}
       <AuditCard api={api} id={id} />
       <View style={styles.draftCard}>
         <CaseAssignment api={api} intakeId={id} />
         {thread.status === 'doctor_replied' ? <FollowUpChips api={api} intakeId={id} /> : null}
         <CheckInsPanel api={api} intakeId={id} />
       </View>
+      <SoapCard card={soapCard} alreadyApproved={draft?.status === 'approved'} canSend={escalated && !!draft && !editing}
+        onApprove={approveSummary} onSent={() => setTab('chat')} />
       <GlassCard airy padding={14} style={styles.draftCard}>
         <AppText variant="bodyStrong" color={colors.text} accessibilityRole="header">{t('doctorThreads.draftTitle')}</AppText>
         <AppText variant="secondary" color={colors.ai}>{t(draftSourceKey(draft))}</AppText>
@@ -342,7 +411,7 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
         <Button variant="outline" label={t('doctorThreads.generate')} disabled={busy} onPress={() => void generate()} />
       ) : null}
       <Composer value={message} onChange={setMessage} onSend={() => void sendMessage()} busy={busy}
-        sendLabel={t('doctorThreads.composerSend')} inputLabel={t('doctorThreads.composerLabel')}
+        sendLabel={t('doctorThreads.composerSend')} inputLabel={t('doctorThreads.composerLabel')} placeholder={tr('doctorFixes.soapMessagePlaceholder')}
         offReason={escalated && draft && !editing ? null : t('doctorThreads.composerOff')} />
     </>
   );
@@ -372,4 +441,8 @@ const styles = StyleSheet.create({
   draftCard: { gap: spacing.sm },
   input: { minHeight: MIN_TAP, borderWidth: 1, borderRadius: 12, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, fontSize: 16, textAlignVertical: 'top' },
   warn: { borderWidth: 1, borderRadius: 12, padding: spacing.md, gap: spacing.sm },
+  bold: { fontWeight: '700' },
+  soapRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  soapLetter: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
+  soapBody: { flex: 1, gap: 2 },
 });

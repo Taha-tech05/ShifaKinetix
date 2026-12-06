@@ -1,6 +1,7 @@
 // My Care finds the patient's assessments again after a restart (GET /intakes). Fictional data only.
 import { act, create } from 'react-test-renderer';
 import { MyCareAssessments } from '../src/care/MyCareAssessments';
+import { useReplyWatch } from '../src/care/replyWatch';
 import { setLanguage } from '../src/i18n';
 import { parseIntakeList } from '../src/server/intakeList';
 import { ApiClient } from '../src/storage/apiClient';
@@ -10,8 +11,13 @@ import { json } from './fixtures/careExamples';
 
 const item = (intakeId: string, threadStatus: string | null, region = 'knee', day = '2026-11-29') =>
   ({ intakeId, region, createdAt: `${day}T10:00:00+00:00`, lastGateVerdict: 'RED_FLAG', threadStatus });
-const pageFor = (id: string) => ({ intakeId: id, status: 'open', lastId: 1, moreAvailable: false, doctorReplied: false, lastDoctorMessageId: null,
-  lastDoctorMessageAt: null, messages: [{ id: 1, role: 'patient', kind: 'message', text: `words of ${id}`, meta: {}, at: '2026-11-29T10:00:00Z' }] });
+// the newest doctor reply per assessment, for the 'new reply' marks (none unless a test sets one)
+let replies: Record<string, number> = {};
+// the patient's words here are a message to the doctor (`to`): the AI chat on the same assessment is not part of this conversation
+const pageFor = (id: string) => ({ intakeId: id, status: 'open', lastId: replies[id] ?? 1, moreAvailable: false, doctorReplied: id in replies,
+  lastDoctorMessageId: replies[id] ?? null, lastDoctorMessageAt: id in replies ? '2026-11-29T11:00:00Z' : null,
+  messages: [{ id: 1, role: 'patient', kind: 'message', text: `words of ${id}`, meta: { to: 'doctor' }, at: '2026-11-29T10:00:00Z' },
+    ...(id in replies ? [{ id: replies[id], role: 'doctor', kind: 'reply', text: `reply for ${id}`, meta: {}, at: '2026-11-29T11:00:00Z' }] : [])] });
 
 let list: () => Response;
 const f = jest.fn(async (url: string) => (url.includes('/intakes?') ? list() : json(pageFor(/intakes\/([^/]+)\/chat/.exec(url)![1]))));
@@ -28,7 +34,7 @@ async function render(over: Partial<Parameters<typeof MyCareAssessments>[0]> = {
   await flush();
 }
 
-beforeEach(() => { setLanguage('en'); f.mockClear(); list = () => json({ intakes: [item('new-quiet', null), item('older-doctor', 'doctor_replied', 'neck', '2026-11-20')], total: 2 }); });
+beforeEach(() => { setLanguage('en'); f.mockClear(); replies = {}; useReplyWatch.setState({ latest: {}, seen: {} }); list = () => json({ intakes: [item('new-quiet', null), item('older-doctor', 'doctor_replied', 'neck', '2026-11-20')], total: 2 }); });
 afterEach(() => act(() => tree.unmount()));
 
 test('after a restart My Care opens the conversation list without opening a thread', async () => {
@@ -81,6 +87,8 @@ test('My Care is a list of consultation cards: area, date and a status; a card o
   expect(asked().some((u) => u.includes('/chat'))).toBe(false); // nothing opened until a card is tapped
   await act(async () => { button('Neck').props.onPress(); });
   await flush();
+  expect(dump()).not.toContain('Consultation report'); // the report is behind its own button
+  await act(async () => { button('Report and history').props.onPress(); });
   const shown = dump();
   expect(shown.indexOf('Consultation report')).toBeGreaterThanOrEqual(0);
   expect(shown.indexOf('Consultation report')).toBeLessThan(shown.indexOf('words of c-rep')); // the report is pinned above the conversation
@@ -181,4 +189,19 @@ test('a newly sent assessment is listed first after a previous thread was select
   expect(dump()).not.toContain('words of just-sent');
   expect(dump()).not.toContain('words of older-doctor');
   expect(button('Latest assessment')).toBeDefined();
+});
+
+test('a doctor reply not opened yet marks its card (Taha, 2026-12-05); opening the conversation clears the mark', async () => {
+  replies = { 'older-doctor': 7 };
+  await render();
+  expect(tree.root.findAll((n) => n.props.testID === 'new-reply-older-doctor')).not.toHaveLength(0);
+  expect(button('Neck · 2026-11-20 · Doctor replied · New reply from your doctor')).toBeDefined();
+  expect(dump()).not.toContain('reply for older-doctor'); // only marked: nothing of the reply is shown on the list
+  expect(tree.root.findAll((n) => n.props.testID === 'new-reply-new-quiet')).toHaveLength(0);
+  await act(async () => { button('Neck').props.onPress(); });
+  await flush();
+  expect(dump()).toContain('reply for older-doctor');
+  await act(async () => { button('Back to chats').props.onPress(); });
+  expect(tree.root.findAll((n) => n.props.testID === 'new-reply-older-doctor')).toHaveLength(0);
+  expect(button('Neck · 2026-11-20 · Doctor replied · New reply')).toBeUndefined();
 });

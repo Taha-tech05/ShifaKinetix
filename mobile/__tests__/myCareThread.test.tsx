@@ -74,6 +74,33 @@ test('a page with a ranking field is rejected and not shown', async () => {
   expect(dump()).toContain('not in the expected form');
 });
 
+test('the doctor conversation starts empty: the AI chat answers on the same assessment are not shown in it, the doctor\'s messages are', async () => {
+  const page = { ...CHAT_PAGE, status: 'escalated', messages: [
+    { id: 1, role: 'assistant', kind: 'message', text: 'Which side hurts?', meta: { gate: 'SAFE' }, at: '2026-01-01T00:00:00Z' },
+    { id: 2, role: 'patient', kind: 'message', text: 'Side', meta: {}, at: '2026-01-01T00:00:01Z' },
+    { id: 3, role: 'patient', kind: 'message', text: 'No', meta: { lang: 'en' }, at: '2026-01-01T00:00:02Z' },
+    { id: 4, role: 'patient', kind: 'message', text: 'my words to the doctor', meta: { lang: 'en', to: 'doctor' }, at: '2026-01-01T00:00:03Z' },
+    // on a thread a danger sign raised, the server keeps no `to`: the message box's own clientMessageId tells it apart
+    { id: 5, role: 'patient', kind: 'message', text: 'more words to the doctor', meta: { lang: 'en', clientMessageId: 'c-1' }, at: '2026-01-01T00:00:04Z' },
+    { id: 6, role: 'doctor', kind: 'reply', text: 'Please come in today.', meta: {}, at: '2026-01-01T00:00:05Z' },
+  ], lastId: 6, doctorReplied: true, lastDoctorMessageId: 6, lastDoctorMessageAt: '2026-01-01T00:00:05Z' };
+  const f = jest.fn(async () => json(page));
+  await mount(f);
+  const out = dump();
+  expect(out).not.toContain('"Side"');
+  expect(out).not.toContain('"No"');
+  expect(out).not.toContain('Which side hurts?');
+  expect(out).toContain('my words to the doctor');
+  expect(out).toContain('more words to the doctor');
+  expect(out).toContain('Please come in today.');
+});
+
+test('there is no "Check for replies" button: the open thread polls on its own', async () => {
+  const f = jest.fn(async () => json(CHAT_PAGE));
+  await mount(f);
+  expect(dump()).not.toContain('Check for replies');
+});
+
 test('no saved assessment on the server: a plain note and no calls', async () => {
   const f = jest.fn();
   await mount(f, true, null);

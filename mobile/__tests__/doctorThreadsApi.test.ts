@@ -1,5 +1,5 @@
 import { ApiClient } from '../src/storage/apiClient';
-import { parseDetail, parseDraft, parsePage, parseWarnings, threadsApi } from '../src/doctor/threadsApi';
+import { NoConversationError, parseDetail, parseDraft, parsePage, parseWarnings, threadsApi } from '../src/doctor/threadsApi';
 import { detail, draft, summary } from './support/doctorThreadsFixtures';
 
 const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { status });
@@ -59,7 +59,9 @@ describe('plain-words errors', () => {
     await expect(threadsApi.generateDraft(api(), 'i')).rejects.toThrow('escalated');
   });
   test('404, 422, 401, 403', async () => {
-    failWith(404); await expect(threadsApi.detail(api(), 'i')).rejects.toThrow('not found');
+    // reading a case's thread: 404 is "no conversation yet" (a case the patient never chatted on), not a failure
+    failWith(404); await expect(threadsApi.detail(api(), 'i')).rejects.toBeInstanceOf(NoConversationError);
+    failWith(404); await expect(threadsApi.generateDraft(api(), 'i')).rejects.toThrow('not found');
     failWith(422); await expect(threadsApi.list(api())).rejects.toThrow('did not accept');
     failWith(401); await expect(threadsApi.list(api())).rejects.toThrow('expired');
     failWith(403); await expect(threadsApi.list(api())).rejects.toThrow('not allowed');

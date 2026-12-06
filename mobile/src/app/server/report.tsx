@@ -108,7 +108,7 @@ export default function ServerReport() {
             </>
           ) : null}
           {shown.verdict === 'RED_FLAG' ? <Button label="Call 1122" icon="call-outline" onPress={() => Linking.openURL('tel:1122')} style={{ backgroundColor: colors.danger }} /> : null}
-          <AppText variant="secondary" color={colors.muted}>{`${report.banner} Please talk to a doctor about your pain.`}</AppText>
+          <AppText variant="secondary" color={colors.muted}>Please talk to a doctor about your pain.</AppText>
           <Button label="Sync status" variant="outline" onPress={() => router.replace('/server/sync' as never)} />
         </Card>
       ) : null}
