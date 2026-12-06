@@ -83,7 +83,7 @@ afterEach(() => { if (tree) act(() => tree.unmount()); request.mockRestore(); us
 test('not connected: nothing about a result is shown', async () => {
   await render();
   expect(text()).toContain('Not connected to the server.');
-  expect(text()).toContain('Demo only, not for real patients.');
+  expect(text()).not.toContain('Demo only, not for real patients');
   expect(text()).not.toContain('No safety stop found');
 });
 test('a doctor account cannot use the patient sync screen', async () => {
@@ -95,7 +95,7 @@ test('shows the saved assessment and waiting events, and the demo notice', async
   connect(); await render();
   expect(text()).toContain('Assessment intake-1');
   expect(text()).toContain('2 saved event(s) waiting');
-  expect(text()).toContain('Demo only, not for real patients.');
+  expect(text()).not.toContain('Demo only, not for real patients');
 });
 test('before any upload a SAFE phone verdict is shown as not confirmed, not as cleared', async () => {
   connect(); await render();

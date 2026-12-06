@@ -15,6 +15,8 @@ export interface IntakeSummary {
   threadStatus: ThreadStatus | null;
   /** Patient list only: the My Care card status (server care_status.py). Absent from an older server. */
   careStatus?: CareStatus;
+  /** Patient list only, when the server sends it: the doctor looking after the case. An older server leaves it out. */
+  doctorName?: string | null;
   /** Sent to a doctor only. */
   patientId?: string;
   patientName?: string | null;
@@ -33,12 +35,13 @@ function invalid(): never { throw new CareError('The server answer was not in th
 export function parseIntakeList(v: unknown, audience: 'doctor' | 'patient'): IntakeList {
   if (!isObj(v) || !onlyKeys(v, ['intakes', 'total']) || !Array.isArray(v.intakes) || !int(v.total) || v.total < 0) invalid();
   // a patient's list must not name anyone: those fields make a patient reply invalid
-  const extra = audience === 'doctor' ? ['patientId', 'patientName'] : ['careStatus'];
+  const extra = audience === 'doctor' ? ['patientId', 'patientName'] : ['careStatus', 'doctorName'];
   for (const i of v.intakes) {
     if (!isObj(i) || !onlyKeys(i, ['intakeId', 'region', 'createdAt', 'lastGateVerdict', 'threadStatus'], extra)
       || !str(i.intakeId) || !i.intakeId || !str(i.region) || !str(i.createdAt)
       || !(i.lastGateVerdict === null || ['RED_FLAG', 'SAFE', 'CLARIFY'].includes(i.lastGateVerdict as string))
       || !(i.threadStatus === null || ['open', 'escalated', 'doctor_replied'].includes(i.threadStatus as string))
+      || ('doctorName' in i && !(i.doctorName === null || str(i.doctorName)))
       || ('careStatus' in i && !CARE_STATUSES.includes(i.careStatus as CareStatus))
       || ('patientId' in i && !str(i.patientId)) || ('patientName' in i && !(i.patientName === null || str(i.patientName)))) invalid();
   }

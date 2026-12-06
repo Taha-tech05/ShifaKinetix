@@ -78,7 +78,6 @@ export function AuditView() {
   return (
     <Screen title={t('serverUi.auditTrail')} roleLabel={t('serverUi.roleDoctorChip')} onBack={() => router.back()}>
       <AppText variant="secondary" color={colors.muted}>{t('serverUi.auditIntro', { id })}</AppText>
-      <AppText variant="secondary" color={colors.muted}>{t('serverUi.demoNote')}</AppText>
       {!a && !state.error ? (
         <View accessibilityRole="alert" accessibilityLabel={t('serverUi.auditLoading')} style={styles.loading}>
           <AppText variant="secondary" color={colors.muted}>{t('ux.auditSyncing')}</AppText>

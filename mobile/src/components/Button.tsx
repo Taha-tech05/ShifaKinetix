@@ -31,9 +31,9 @@ export function Button({ label, onPress, variant = 'primary', disabled = false, 
   const custom = flat?.backgroundColor; // a caller can still give the button its own fill (the red-flag "Connect" button)
   const fill =
     variant === 'primary'
-      ? { height: 56, ...(disabled ? { backgroundColor: colors.disabled } : softShadow(colors, 1.3)) }
+      ? { minHeight: 56, paddingVertical: 8, ...(disabled ? { backgroundColor: colors.disabled } : softShadow(colors, 1.3)) }
       : variant === 'outline'
-        ? { height: 56, borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.glassFill }
+        ? { minHeight: 56, paddingVertical: 8, borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.glassFill }
         : { height: 48, backgroundColor: 'transparent' };
   const gradient = variant === 'primary' && !disabled && !custom;
   const button = (

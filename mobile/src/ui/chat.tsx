@@ -8,11 +8,11 @@ import { useTheme } from './ThemeProvider';
 import { font } from './theme';
 
 /** The small "ShifaKinetix" name above a bot message, so bot and patient are told apart by more than colour. */
-export function BotLabel() {
+export function BotLabel({ name = 'ShifaKinetix' }: { name?: string } = {}) {
   const { colors } = useTheme();
   return (
     <View style={styles.botLabel}>
-      <Text style={[font.caption, { color: colors.muted, fontSize: 12, lineHeight: 16, fontWeight: '700' }]}>ShifaKinetix</Text>
+      <Text style={[font.caption, { color: colors.muted, fontSize: 12, lineHeight: 16, fontWeight: '700' }]}>{name}</Text>
     </View>
   );
 }
@@ -21,11 +21,12 @@ export function BotLabel() {
  * The circular badge at the start of every assistant message (redesign): an AI spark for normal messages, a shield for safety notes,
  * an alert for the red-flag state. Decorative: the bubble's own label carries the meaning.
  */
-export function BotBadge({ tone = 'normal' }: { tone?: 'normal' | 'alert' | 'caution' | 'ai' }) {
+export function BotBadge({ tone = 'normal', actor = 'ai' }: { tone?: 'normal' | 'alert' | 'caution' | 'ai'; actor?: 'ai' | 'doctor' }) {
   const { colors } = useTheme();
   const look = tone === 'alert' ? { bg: colors.danger, fg: colors.onAccent, icon: 'alert' as const }
     : tone === 'caution' ? { bg: colors.cautionTint, fg: colors.cautionBase, icon: 'shield-checkmark' as const }
     : tone === 'ai' ? { bg: colors.aiTint, fg: colors.ai, icon: 'sparkles' as const }
+    : actor === 'doctor' ? { bg: colors.userBubble, fg: colors.onUserBubble, icon: 'medkit' as const }
     : { bg: colors.userBubble, fg: colors.onUserBubble, icon: 'sparkles' as const };
   return (
     <View style={[styles.badge, { backgroundColor: look.bg, borderColor: tone === 'caution' ? colors.cautionBorder : look.bg }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -39,16 +40,16 @@ export function BotBadge({ tone = 'normal' }: { tone?: 'normal' | 'alert' | 'cau
  * tone "caution" = safety or instruction note (warning tint with a warning icon), "ai" = AI-generated content (own tint and tag),
  * "alert" = red flag only (red).
  */
-export function BotBubble({ children, tone = 'normal', label }: { children: React.ReactNode; tone?: 'normal' | 'alert' | 'caution' | 'ai'; label?: string }) {
+export function BotBubble({ children, tone = 'normal', label, actor = 'ai', name }: { children: React.ReactNode; tone?: 'normal' | 'alert' | 'caution' | 'ai'; label?: string; actor?: 'ai' | 'doctor'; name?: string }) {
   const { colors } = useTheme();
   const t = useT();
   const fill = tone === 'caution' ? colors.cautionTint : tone === 'ai' ? colors.aiTint : tone === 'alert' ? colors.dangerTint : colors.botBubble;
   const border = tone === 'alert' ? colors.danger : tone === 'caution' ? colors.cautionBorder : tone === 'ai' ? colors.ai : colors.botBubbleBorder;
   return (
     <View style={styles.botRow}>
-      <BotBadge tone={tone} />
+      <BotBadge tone={tone} actor={actor} />
       <View style={[styles.bubble, styles.botBubble, { backgroundColor: fill, borderColor: border }]} accessible accessibilityLabel={label}>
-        <BotLabel />
+        <BotLabel name={name} />
         {tone === 'caution' ? <Ionicons name="warning-outline" size={20} color={colors.cautionBase} /> : null}
         {typeof children === 'string' ? <Text style={[font.body, { color: colors.text }]}>{children}</Text> : children}
         {tone === 'ai' ? <Chip tone="ai" label={t('scene.aiTag')} icon="sparkles-outline" /> : null}

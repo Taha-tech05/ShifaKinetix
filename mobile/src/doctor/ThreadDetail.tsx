@@ -28,8 +28,8 @@ import { FollowUpChips } from './FollowUpChips';
 import { approvalState, isFixedDraft, recordDraftCheck } from './draftChecks';
 import { NoConversationError, threadsApi } from './threadsApi';
 import type { Draft, ThreadDetailData, ThreadStatus } from './threadsApi';
-import { buildSoapDraft } from './soapDraft';
-import { usePrefill } from './usePrefill';
+import { buildSoapCard } from './soapDraft';
+import { SoapCard } from './SoapCard';
 import type { Level, Verdict } from '../gate/evaluate';
 import type { Annotation } from '../chat/annotation';
 
@@ -195,6 +195,23 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
     // a failed send stays in the chat as "Not sent. Tap to retry" with the same words (the box keeps them too, for editing)
     setUnsent(ok ? null : words);
   };
+  /** The plain care summary from the SOAP card: saved as the reply text, checked by the server's filter, then approved. Throws if it fails. */
+  const approveSummary = async (words: string) => {
+    if (!draft) throw new Error('no draft');
+    setError(''); setNotice('');
+    try {
+      const res = await threadsApi.saveEdit(api, id, { baseVersion: draft.version, replyText: words });
+      recordDraftCheck(id, res.draft.version, res.warnings);
+      if (res.warnings.length > 0) { setWarnings(res.warnings); throw new Error('flagged'); }
+      await threadsApi.approve(api, id, res.draft.version);
+      setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
+    } catch (e) {
+      if (!(e instanceof Error && e.message === 'flagged')) setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle'));
+      throw e;
+    } finally {
+      await load(false);
+    }
+  };
   const approve = () => draft && canApprove && act(async () => {
     await threadsApi.approve(api, id, draft.version);
     setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
@@ -226,12 +243,11 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
   const esc = data?.thread.escalation ?? null;
   const verdict = esc && (VERDICTS as string[]).includes(esc.verdict) ? (esc.verdict as Verdict) : null;
   const level = esc && (LEVELS as string[]).includes(esc.level) ? (esc.level as Level) : null;
-  // the reply box starts with an S/O/A/P text built from what is loaded (never the differential, a score or a condition name); only
-  // while the latest draft is still the server's own, so a doctor's saved words are never replaced
-  const soapText = useMemo(() => buildSoapDraft({ region: report?.region ?? null, facts: report?.facts ?? null,
-    verdict: report?.gate.verdict ?? verdict, level: report?.gate.level ?? level, narrowing: report?.narrowing ?? null }, tr), [report, verdict, level, tr]);
-  const latest = data?.latestDraft ?? null;
-  usePrefill(soapText, !!latest && latest.status === 'draft' && latest.author === 'ai' && data?.thread.status === 'escalated', message, setMessage);
+  // the doctor-only SOAP card is built from what is loaded; the reply box stays empty. Without the report there is no card text yet.
+  const cardDifferential = report?.differential?.length ? report.differential : data?.differential ?? [];
+  const soapCard = useMemo(() => (report ? buildSoapCard({ region: report.region ?? null, facts: report.facts ?? null,
+    verdict: report.gate.verdict ?? verdict, level: report.gate.level ?? level, narrowing: report.narrowing ?? null,
+    topCondition: cardDifferential[0]?.condition ?? null }, tr) : null), [report, verdict, level, tr, cardDifferential]);
 
   if (!data) {
     return (
@@ -323,6 +339,8 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
         {thread.status === 'doctor_replied' ? <FollowUpChips api={api} intakeId={id} /> : null}
         <CheckInsPanel api={api} intakeId={id} />
       </View>
+      <SoapCard card={soapCard} alreadyApproved={draft?.status === 'approved'} canSend={escalated && !!draft && !editing}
+        onApprove={approveSummary} onSent={() => setTab('chat')} />
       <GlassCard airy padding={14} style={styles.draftCard}>
         <AppText variant="bodyStrong" color={colors.text} accessibilityRole="header">{t('doctorThreads.draftTitle')}</AppText>
         <AppText variant="secondary" color={colors.ai}>{t(draftSourceKey(draft))}</AppText>
@@ -393,7 +411,7 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
         <Button variant="outline" label={t('doctorThreads.generate')} disabled={busy} onPress={() => void generate()} />
       ) : null}
       <Composer value={message} onChange={setMessage} onSend={() => void sendMessage()} busy={busy}
-        sendLabel={t('doctorThreads.composerSend')} inputLabel={t('doctorThreads.composerLabel')}
+        sendLabel={t('doctorThreads.composerSend')} inputLabel={t('doctorThreads.composerLabel')} placeholder={tr('doctorFixes.soapMessagePlaceholder')}
         offReason={escalated && draft && !editing ? null : t('doctorThreads.composerOff')} />
     </>
   );

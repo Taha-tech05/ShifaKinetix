@@ -148,11 +148,12 @@ export function MyCareAssessments({ api, shared, focused, recentId = null, initi
         return (
           <Card key={i.intakeId} onPress={() => setChosen(i.intakeId)} tone={fresh ? 'mint' : 'white'}
             style={fresh ? { borderColor: colors.accentFill, borderWidth: 2 } : undefined}
-            accessibilityLabel={[areaName(i.region), ...when(i), statusText, ...(fresh ? [t('care.newReply')] : [])].join(' · ')}>
+            accessibilityLabel={[areaName(i.region), ...when(i), ...(i.doctorName ? [t('care.consultedDoctor', { name: i.doctorName })] : []), statusText, ...(fresh ? [t('care.newReply')] : [])].join(' · ')}>
             <View style={styles.row}>
               <View style={styles.grow}>
                 <AppText variant="bodyStrong">{areaName(i.region)}</AppText>
                 <AppText variant="secondary" color={colors.muted}>{when(i).join(' · ')}</AppText>
+                {i.doctorName ? <AppText variant="secondary" color={colors.text} testID={`doctor-${i.intakeId}`}>{t('care.consultedDoctor', { name: i.doctorName })}</AppText> : null}
                 {fresh ? (
                   <View style={styles.newRow} testID={`new-reply-${i.intakeId}`}>
                     <View style={[styles.dot, { backgroundColor: colors.accentFill }]} />

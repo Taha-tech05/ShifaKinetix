@@ -59,7 +59,7 @@ describe('doctor home', () => {
   test('a doctor sees the patient-style header, the demo note, a role chip and the summary cards, and no "signed in" sentence', async () => {
     connect('doctor'); serve();
     await render(page());
-    expect(text()).toContain('Demo only, not for real patients');
+    expect(text()).not.toContain('Demo only, not for real patients');
     expect(text()).toContain('demo-doctor');
     expect(text()).toContain('Doctor');
     for (const label of ['Urgent cases', 'Unread messages', 'Awaiting reply', 'Latest cases']) expect(text()).toContain(label);

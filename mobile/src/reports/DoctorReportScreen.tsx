@@ -121,7 +121,7 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
   const flips = audit ? verdictChanges(audit.gateRuns) : null;
   const verdictWords = t(gate.verdict === 'RED_FLAG' ? 'serverUi.chipUrgent' : gate.verdict === 'CLARIFY' ? 'serverUi.chipNotSure' : 'serverUi.chipSafe');
   return <View style={styles.col}>
-    <GlassCard airy padding={14} style={[styles.head, { borderStartWidth: 5, borderStartColor: accent }]} accessibilityLabel={`${t('doctorReport.demoOnly')} ${t('doctorReport.draft')}`}>
+    <GlassCard airy padding={14} style={[styles.head, { borderStartWidth: 5, borderStartColor: accent }]} accessibilityLabel={t('doctorReport.draft')}>
       <AppText variant="h3" accessibilityRole="header">{extras.patientName?.trim() || t('doctorUi.patient')}</AppText>
       {report.region ? <AppText variant="secondary" color={colors.muted}>{t('doctorReport.region', { region: regionName(report.region) })}</AppText> : null}
       <View style={styles.badges}>
@@ -129,7 +129,6 @@ function ReportBody({ report, extras }: { report: DoctorReport; extras: ReportEx
         <AppText variant="bodyStrong">{verdictWords}</AppText>
       </View>
       <AppText variant="secondary" color={colors.muted}>{t('doctorReport.draft')}</AppText>
-      <AppText variant="secondary" color={colors.muted}>{t('doctorReport.demoOnly')}</AppText>
     </GlassCard>
 
     <Section title={t('doctorReport.factsTitle')}>

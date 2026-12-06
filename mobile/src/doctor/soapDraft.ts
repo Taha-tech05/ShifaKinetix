@@ -47,6 +47,15 @@ function planLine(key: ReturnType<typeof careKey>, t: T): string {
 
 /** The S / O / A / P starting text, one finding per line. Empty when there is nothing to say. */
 export function buildSoapDraft(input: SoapInput, t: T): string {
+  const { s, o, a, care } = soapSections(input, t);
+  const lines = [...s.map((x) => `S: ${x}`), ...o.map((x) => `O: ${x}`), ...a.map((x) => `A: ${x}`), `P: ${planLine(care, t)}`]
+    .filter((line) => !BLOCKED.test(line));
+  // a plan prompt alone says nothing about the case: no draft then
+  return s.length + o.length + a.length === 0 ? '' : lines.join('\n');
+}
+
+/** The S / O / A lines (patient-safe: no condition names, scores or the blocked words) and the care level they were built for. */
+export function soapSections(input: SoapInput, t: T): { s: string[]; o: string[]; a: string[]; care: ReturnType<typeof careKey> } {
   const region = input.region ?? null;
   const facts = input.facts ?? [];
   const s: string[] = [];
@@ -94,8 +103,41 @@ export function buildSoapDraft(input: SoapInput, t: T): string {
     a.push(version ? t('doctorFixes.soapCareRules', { level: t(CARE_LABEL[care]), version }) : t('doctorFixes.soapCare', { level: t(CARE_LABEL[care]) }));
   }
 
-  const lines = [...s.map((x) => `S: ${x}`), ...o.map((x) => `O: ${x}`), ...a.map((x) => `A: ${x}`), `P: ${planLine(care, t)}`]
-    .filter((line) => !BLOCKED.test(line));
-  // a plan prompt alone says nothing about the case: no draft then
-  return s.length + o.length + a.length === 0 ? '' : lines.join('\n');
+  const clean = (xs: string[]) => xs.filter((line) => !BLOCKED.test(line));
+  return { s: clean(s), o: clean(o), a: clean(a), care };
+}
+
+/** The P line for the doctor's card: the app's own wording for the care level, never a placeholder. */
+export function soapPlan(care: ReturnType<typeof careKey>, t: T): string {
+  if (care === 'ROUTINE') return t('doctorFixes.soapPlanRoutine');
+  if (care === 'EMERGENCY' || care === 'URGENT' || care === 'SOON') return planLine(care, t);
+  return t('doctorFixes.soapPlanReview');
+}
+
+export interface SoapCardText { s: string; o: string; a: string; p: string }
+
+/**
+ * The doctor-only card text. S and O come from the report, A adds the server's top-ranked condition (doctor only: it is never copied
+ * into the text sent to the patient) with the care level and rule version, P is the plan for the care level.
+ */
+export function buildSoapCard(input: SoapInput & { topCondition?: string | null }, t: T): SoapCardText {
+  const { s, o, a, care } = soapSections(input, t);
+  const aLines = input.topCondition ? [t('doctorFixes.soapTop', { name: input.topCondition }), ...a] : a;
+  return { s: s.join('\n'), o: o.join('\n'), a: aLines.join('\n'), p: soapPlan(care, t) };
+}
+
+/**
+ * The plain-language care summary the patient receives once the doctor approves it (Taha, 2026-12-06: a condition name may reach the
+ * patient once a doctor has approved it). Made from the doctor's (possibly edited) S, O, A and P: no S/O/A/P tags, no rule version.
+ */
+export function careSummaryText(card: SoapCardText, t: T): string {
+  const topPrefix = t('doctorFixes.soapTop', { name: '\u0000' }).split('\u0000')[0];
+  const assessment = card.a.split('\n')
+    .filter((line) => !/\(rules /.test(line))
+    .map((line) => (line.startsWith(topPrefix) ? t('doctorFixes.summaryCondition', { name: line.slice(topPrefix.length).trim() }) : line))
+    .join('\n');
+  const part = (title: string, body: string) => (body.trim() ? `${title}\n${body.trim()}` : '');
+  return [part(t('doctorFixes.summaryHeard'), card.s), part(t('doctorFixes.summaryChecked'), card.o),
+    part(t('doctorFixes.summaryAssessment'), assessment), part(t('doctorFixes.summaryNext'), card.p)]
+    .filter(Boolean).join('\n\n');
 }

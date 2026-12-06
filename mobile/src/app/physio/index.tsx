@@ -19,9 +19,6 @@ export default function PhysioHome() {
   const signOut = useServer((s) => s.signOut);
   return (
     <Screen roleLabel={t('dashboards.rolePhysioLabel')}>
-      <View accessibilityRole="alert" style={styles.demo}>
-        <AppText variant="secondary" color={colors.text} style={styles.demoText}>{t('dashboards.demoNote')}</AppText>
-      </View>
       <AppText variant="h1" color={colors.text} accessibilityRole="header">{t('dashboards.physioTitle')}</AppText>
       <Card>
         <AppText variant="bodyStrong" color={colors.text}>{t('dashboards.physioStatus')}</AppText>

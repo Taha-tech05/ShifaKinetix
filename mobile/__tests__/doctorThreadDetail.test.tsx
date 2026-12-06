@@ -341,27 +341,55 @@ describe('the doctor detail', () => {
   });
 });
 
-describe('the reply box starts with an S/O/A/P text (12c)', () => {
+describe('the SOAP card is doctor-only and the reply box stays clean (Taha, 2026-12-06)', () => {
   beforeEach(() => connect('doctor'));
   const box = () => tree.root.findAll((n) => n.props.accessibilityLabel === 'Write your reply' && typeof n.props.onChangeText === 'function')[0];
-
-  test('the server\'s own draft: the box is prefilled from the case, without the differential, a score or a condition name', async () => {
-    const differential = [{ condition: 'Subacromial impingement', reason: 'five of five', source: 'Michener 2009' }];
-    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }), differential })]);
-    await render();
-    await press('Patient Chat');
-    const value = String(box().props.value);
-    expect(value).toContain('A: Care level: Emergency');
-    expect(value).toContain('P: Please see a doctor now.');
-    expect(value).not.toContain('Subacromial');
-    expect(value).not.toMatch(/%|\bscore\b|injured|torn|diagnos/i);
-    expect(calls().some((c) => c.init.method === 'PUT' || c.init.method === 'POST')).toBe(false); // nothing is sent by prefilling
+  const REPORT = { audience: 'doctor', label: 'draft, awaiting clinician review', intakeId: 'intake-1',
+    facts: [{ label: 'Tapped region', value: 'shoulder_right_front' }], gate: { verdict: 'SAFE', firedRules: [] },
+    differential: [{ condition: 'Subacromial impingement', reason: 'five of five', source: 'Michener 2009' }] };
+  const routes = (): Record<string, [unknown, number?]> => ({
+    'GET https://demo.example/auth/me': [{ id: 'demo', role: 'doctor' }],
+    'GET https://demo.example/intakes/intake-1/doctor-report': [REPORT],
+    'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings: [] }],
+    'POST https://demo.example/doctor/threads/intake-1/approve': [{ draft: draft(4, { status: 'approved' }), threadStatus: 'doctor_replied' }],
   });
-  test('a doctor\'s saved draft is never replaced', async () => {
-    serve([detail()]); // version 2 is the doctor's own edit
+
+  test('the reply box starts empty with "Message patient..." and nothing is sent by loading', async () => {
+    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })]);
     await render();
     await press('Patient Chat');
     expect(box().props.value).toBe('');
+    expect(box().props.placeholder).toBe('Message patient...');
+    expect(calls().some((c) => c.init.method === 'PUT' || c.init.method === 'POST')).toBe(false);
+  });
+
+  test('the card shows pending and doctor-only; Approve sends a plain summary without S/O/A/P tags or the condition', async () => {
+    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })], routes());
+    await render();
+    await press('Show the assessment cards');
+    expect(text()).toContain('SOAP & Diagnosis Draft');
+    expect(text()).toContain('Pending Doctor Review');
+    expect(text()).toContain('Doctor only until approved');
+    expect(text()).toContain('Subacromial impingement');
+    await press('Approve & Send to Patient');
+    const sent = calls().filter((c) => c.init.method === 'PUT' || c.init.method === 'POST');
+    expect(sent.map((c) => `${c.init.method} ${c.url}`)).toEqual([
+      'PUT https://demo.example/doctor/threads/intake-1/draft', 'POST https://demo.example/doctor/threads/intake-1/approve']);
+    const words = String(JSON.parse(String(sent[0].init.body)).replyText);
+    expect(words).not.toMatch(/(^|\n)[SOAP]: /);
+    expect(words).toContain('A doctor-approved possibility: Subacromial impingement'); // approved by the doctor, so the patient may read it
+    expect(words).not.toContain('rules ');
+    expect(words).not.toMatch(/\[|%|score|injured|torn|diagnos/i);
+    expect(words.length).toBeGreaterThan(20);
+  });
+
+  test('Reject keeps the draft on the phone: nothing is sent', async () => {
+    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })], routes());
+    await render();
+    await press('Show the assessment cards');
+    await press('Reject');
+    expect(text()).toContain('Rejected');
+    expect(calls().some((c) => c.init.method === 'PUT' || c.init.method === 'POST')).toBe(false);
   });
 });
 

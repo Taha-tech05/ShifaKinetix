@@ -109,7 +109,7 @@ export const useScene = create<SceneState>((set) => ({
   instruction: null,
   stage: null,
   playedNonce: 0,
-  demoDismissed: false,
+  demoDismissed: true, // Taha 2026-12-06: the demo notice no longer shows in the chat
   freeTexts: [],
   draft: null,
   setDraft: (draft) => set({ draft }),

@@ -54,10 +54,6 @@ export function DoctorPage({ title, children, refreshing, onRefresh }: { title?:
         refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={colors.accentFill} /> : undefined}
         contentContainerStyle={[styles.body, { paddingTop: insets.top + 8, paddingBottom: 120 + insets.bottom }]}>
         <DoctorHeader />
-        <View accessibilityRole="alert" style={styles.demo}>
-          <Ionicons name="information-circle-outline" size={18} color={colors.cautionBase} />
-          <AppText variant="secondary" color={colors.caution} style={[styles.bold, styles.grow]}>{t('dashboards.demoNote')}</AppText>
-        </View>
         <OfflineBanner />
         {title ? <AppText variant="h2" accessibilityRole="header">{title}</AppText> : null}
         {children}

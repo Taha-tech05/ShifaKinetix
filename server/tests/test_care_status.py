@@ -52,3 +52,18 @@ def test_a_danger_sign_waits_for_a_doctor_and_is_never_closed(api, patient):
 def test_a_doctor_list_has_no_care_status(api, patient, doctor):
     safe_intake(api, patient, "knee", "cs-doc")
     assert all("careStatus" not in r for r in api.get("/intakes", headers=doctor).json()["intakes"])
+
+
+def test_the_doctor_who_replied_is_named_on_the_patient_card_only_after_a_reply(api, patient, doctor):
+    intake = safe_intake(api, patient, "knee", "cs-name")
+    send(api, patient, intake)
+    row = next(r for r in api.get("/intakes", headers=patient).json()["intakes"] if r["intakeId"] == intake)
+    assert "doctorName" not in row  # nobody has replied yet
+    reply(api, doctor, intake)
+    row = next(r for r in api.get("/intakes", headers=patient).json()["intakes"] if r["intakeId"] == intake)
+    me = api.get("/auth/me", headers=doctor).json()["id"]
+    with api.app.state.engine.begin() as c:
+        from sqlalchemy import text
+        c.execute(text("UPDATE users SET display_name = 'Dr Test' WHERE id = :i"), {"i": me})
+    row = next(r for r in api.get("/intakes", headers=patient).json()["intakes"] if r["intakeId"] == intake)
+    assert row["doctorName"] == "Dr Test"

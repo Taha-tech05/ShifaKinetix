@@ -1,6 +1,7 @@
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { MyCareAssessments } from '../../care/MyCareAssessments';
+import { PinnedFooter } from '../../care/threadFooter';
 import { Screen } from '../../components/Screen';
 import { DEMO_ACCOUNTS } from '../../server/defaults';
 import { useRoleApi } from '../../server/roleAccess';
@@ -15,7 +16,7 @@ export default function MyCare() {
   const [focused, setFocused] = useState(false);
   useFocusEffect(useCallback(() => { setFocused(true); return () => setFocused(false); }, []));
   return (
-    <Screen title={t('care.threadTitle')} navSpace>
+    <Screen title={t('care.threadTitle')} navSpace footer={<PinnedFooter />} bareFooter>
       <OfflineBanner />
       {/* keyed by account: nothing listed for one account is ever shown to the next */}
       <MyCareAssessments key={access?.identity.id ?? 'none'} api={access?.api ?? null}
