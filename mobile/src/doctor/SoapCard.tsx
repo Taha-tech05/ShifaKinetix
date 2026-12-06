@@ -14,7 +14,7 @@ import type { SoapCardText } from './soapDraft';
 type Decision = 'pending' | 'approved' | 'rejected';
 const PARTS = ['s', 'o', 'a', 'p'] as const;
 const LETTER = { s: 'S', o: 'O', a: 'A', p: 'P' } as const;
-const TITLE = { s: 'Subjective', o: 'Objective', a: 'Assessment (draft)', p: 'Plan' } as const;
+const TITLE = { s: 'Subjective', o: 'Objective', a: 'Assessment', p: 'Plan' } as const;
 
 interface Props {
   /** The text built from the loaded report. Null while the report is still loading (a skeleton is shown, never partial text). */
@@ -31,7 +31,7 @@ interface Props {
 
 /**
  * The doctor-only SOAP and draft-diagnosis card. Nothing here reaches the patient until the doctor taps Approve & Send: then only a
- * plain care summary (built from S, O and P, never the assessment line) goes through the existing reply path. Reject keeps the draft
+ * plain care summary (S, O, the doctor-confirmed primary diagnosis and P; the full differential is never copied in) goes through the existing reply path. Reject keeps the draft
  * on this phone only. The doctor can edit S, O, A and P first.
  */
 export function SoapCard({ card, alreadyApproved = false, canSend, onApprove, onSent }: Props) {
@@ -82,10 +82,20 @@ export function SoapCard({ card, alreadyApproved = false, canSend, onApprove, on
             <View style={[styles.letter, { backgroundColor: colors.accentTint }]}><AppText variant="secondary" color={colors.accentText} style={styles.bold}>{LETTER[k]}</AppText></View>
             <View style={styles.grow}>
               <AppText variant="secondary" color={colors.muted}>{TITLE[k]}</AppText>
+              {k === 'a' ? (
+                <View style={styles.dx} testID="soap-dx">
+                  <AppText variant="bodyStrong">{t('doctorFixes.soapDxTitle')}</AppText>
+                  {editing ? (
+                    <TextInput testID="soap-edit-dx" value={draft.dx} onChangeText={(v) => setDraft({ ...draft, dx: v })} accessibilityLabel={t('doctorFixes.soapDxTitle')}
+                      style={[styles.input, { color: colors.text, borderColor: colors.lineStrong, backgroundColor: colors.surface }]} />
+                  ) : <AppText color={colors.text}>{shown.dx || '-'}</AppText>}
+                  <AppText variant="secondary" color={colors.muted}>{t('doctorFixes.soapDxHint')}</AppText>
+                </View>
+              ) : null}
               {editing ? (
                 <TextInput testID={`soap-edit-${k}`} value={draft[k]} onChangeText={(v) => setDraft({ ...draft, [k]: v })} multiline accessibilityLabel={TITLE[k]}
                   style={[styles.input, { color: colors.text, borderColor: colors.lineStrong, backgroundColor: colors.surface }]} />
-              ) : <AppText color={colors.text}>{shown[k] || '-'}</AppText>}
+              ) : (k === 'a' && !shown.a ? null : <AppText color={colors.text}>{shown[k] || '-'}</AppText>)}
             </View>
           </View>
         ))}
@@ -123,5 +133,6 @@ const styles = StyleSheet.create({
   part: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   letter: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
   input: { minHeight: 44, borderWidth: 1, borderRadius: 12, padding: 10, fontSize: 15, textAlignVertical: 'top' },
+  dx: { gap: 4, marginBottom: 6 },
   actions: { gap: 8 },
 });

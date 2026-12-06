@@ -9,7 +9,8 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   // SOAP card and care summary (machine-written ur and roman)
   'doctorFixes.soapPlanRoutine',
   'doctorFixes.soapPlanReview',
-  'doctorFixes.soapTop',
+  'doctorFixes.soapDxTitle',
+  'doctorFixes.soapDxHint',
   'doctorFixes.summaryHeard',
   'doctorFixes.summaryChecked',
   'doctorFixes.summaryNext',

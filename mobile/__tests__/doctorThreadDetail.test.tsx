@@ -367,7 +367,7 @@ describe('the SOAP card is doctor-only and the reply box stays clean (Taha, 2026
     serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })], routes());
     await render();
     await press('Show the assessment cards');
-    expect(text()).toContain('SOAP & Diagnosis Draft');
+    expect(text()).toContain('SOAP & Primary Diagnosis Draft');
     expect(text()).toContain('Pending Doctor Review');
     expect(text()).toContain('Doctor only until approved');
     expect(text()).toContain('Subacromial impingement');
