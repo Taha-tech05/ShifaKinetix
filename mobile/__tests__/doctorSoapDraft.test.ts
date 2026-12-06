@@ -2,7 +2,7 @@
 // differential, a condition name, a confidence number, a percentage or score, or the words "injured", "torn" or "diagnosed".
 import fixture from './fixtures/serverNineMuscles.json';
 import { setLanguage, t } from '../src/i18n';
-import { buildSoapDraft } from '../src/doctor/soapDraft';
+import { buildSoapCard, careSummaryText, buildSoapDraft } from '../src/doctor/soapDraft';
 import type { DoctorReport } from '../src/reports/doctorReport';
 
 beforeAll(() => setLanguage('en'));
@@ -89,5 +89,21 @@ describe('buildSoapDraft', () => {
     expect(text).toContain('حصہ:');
     expect(text).not.toMatch(FORBIDDEN);
     setLanguage('en');
+  });
+});
+
+describe('SOAP card carries one primary diagnosis, not the differential', () => {
+  const card = buildSoapCard({ region: 'shoulder', facts: [], verdict: 'SAFE', level: 'ROUTINE', topCondition: 'Subacromial impingement' }, t);
+  test('the Assessment proposes only the top-ranked condition in its own field', () => {
+    expect(card.dx).toBe('Subacromial impingement');
+    expect(card.a).not.toContain('Subacromial');
+  });
+  test('the doctor can replace it, and the patient summary uses the replacement', () => {
+    const words = careSummaryText({ ...card, dx: 'Rotator cuff strain' }, t);
+    expect(words).toContain('Rotator cuff strain');
+    expect(words).not.toContain('Subacromial');
+  });
+  test('no diagnosis, no condition line', () => {
+    expect(careSummaryText({ ...card, dx: '' }, t)).not.toContain('doctor-approved possibility');
   });
 });

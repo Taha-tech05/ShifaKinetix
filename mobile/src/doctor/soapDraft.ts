@@ -114,7 +114,7 @@ export function soapPlan(care: ReturnType<typeof careKey>, t: T): string {
   return t('doctorFixes.soapPlanReview');
 }
 
-export interface SoapCardText { s: string; o: string; a: string; p: string }
+export interface SoapCardText { s: string; o: string; /** the one primary working diagnosis (the #1 candidate by default) */ dx: string; a: string; p: string }
 
 /**
  * The doctor-only card text. S and O come from the report, A adds the server's top-ranked condition (doctor only: it is never copied
@@ -122,8 +122,8 @@ export interface SoapCardText { s: string; o: string; a: string; p: string }
  */
 export function buildSoapCard(input: SoapInput & { topCondition?: string | null }, t: T): SoapCardText {
   const { s, o, a, care } = soapSections(input, t);
-  const aLines = input.topCondition ? [t('doctorFixes.soapTop', { name: input.topCondition }), ...a] : a;
-  return { s: s.join('\n'), o: o.join('\n'), a: aLines.join('\n'), p: soapPlan(care, t) };
+  // the Assessment proposes ONE working diagnosis, the top-ranked candidate; the rest of the differential stays on its own card
+  return { s: s.join('\n'), o: o.join('\n'), dx: input.topCondition?.trim() ?? '', a: a.join('\n'), p: soapPlan(care, t) };
 }
 
 /**
@@ -131,11 +131,8 @@ export function buildSoapCard(input: SoapInput & { topCondition?: string | null 
  * patient once a doctor has approved it). Made from the doctor's (possibly edited) S, O, A and P: no S/O/A/P tags, no rule version.
  */
 export function careSummaryText(card: SoapCardText, t: T): string {
-  const topPrefix = t('doctorFixes.soapTop', { name: '\u0000' }).split('\u0000')[0];
-  const assessment = card.a.split('\n')
-    .filter((line) => !/\(rules /.test(line))
-    .map((line) => (line.startsWith(topPrefix) ? t('doctorFixes.summaryCondition', { name: line.slice(topPrefix.length).trim() }) : line))
-    .join('\n');
+  const assessment = [card.dx.trim() ? t('doctorFixes.summaryCondition', { name: card.dx.trim() }) : '',
+    ...card.a.split('\n').filter((line) => !/\(rules /.test(line))].filter(Boolean).join('\n');
   const part = (title: string, body: string) => (body.trim() ? `${title}\n${body.trim()}` : '');
   return [part(t('doctorFixes.summaryHeard'), card.s), part(t('doctorFixes.summaryChecked'), card.o),
     part(t('doctorFixes.summaryAssessment'), assessment), part(t('doctorFixes.summaryNext'), card.p)]
