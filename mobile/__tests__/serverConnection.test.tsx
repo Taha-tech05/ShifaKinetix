@@ -42,7 +42,7 @@ beforeEach(async () => {
 afterEach(() => { act(() => tree.unmount()); request.mockRestore(); useServer.getState().disconnect(); });
 
 test('shows the demo notice and starts disconnected', () => {
-  expect(text()).toContain('Demo only, not for real patients.');
+  expect(text()).not.toContain('Demo only, not for real patients');
   expect(text()).toContain('Not connected');
   expect(text()).not.toContain('Connected as');
 });

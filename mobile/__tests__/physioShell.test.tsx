@@ -25,7 +25,7 @@ describe('physiotherapist shell', () => {
     connect('physiotherapist');
     await render(page());
     expect(text()).toContain('In development');
-    expect(text()).toContain('Demo only, not for real patients');
+    expect(text()).not.toContain('Demo only, not for real patients');
     expect(text()).not.toContain('Doctor home');
     expect(request).not.toHaveBeenCalled();
   });

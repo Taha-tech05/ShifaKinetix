@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppText } from '../components/AppText';
-import { Button } from '../components/Button';
+import { Chip } from '../ui/Chip';
 import { FOLLOW_UP_HOURS, scheduleFollowUp } from '../care/followUpApi';
 import type { FollowUpHours } from '../care/followUpApi';
 import { useT } from '../store/settings';
@@ -23,10 +23,11 @@ export function FollowUpChips({ api, intakeId }: { api: ApiClient; intakeId: str
   };
   return (
     <View style={styles.stack}>
-      <AppText variant="secondary">{t('followUp.schedulePrompt')}</AppText>
+      <AppText variant="bodyStrong">{t('followUp.askIn')}</AppText>
+      <AppText variant="secondary">{t('followUp.scheduleHint')}</AppText>
       <View style={styles.row}>
         {FOLLOW_UP_HOURS.map((h) => (
-          <Button key={h} variant="outline" label={t('followUp.schedule', { h })} disabled={busy !== null}
+          <Chip key={h} large pill emphasis="primary" label={t('followUp.scheduleIn', { h })} selected={done === h} disabled={busy !== null}
             onPress={() => { void set(h); }} />
         ))}
       </View>

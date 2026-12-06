@@ -6,8 +6,11 @@ import { Card } from '../components/Card';
 import { AnnotationCard } from '../chat/AnnotationCard';
 import { readAnnotation } from '../chat/annotation';
 import type { Annotation } from '../chat/annotation';
-import { ConversationView } from '../chat/thread/ConversationView';
-import { ThreadComposer } from '../chat/thread/ThreadComposer';
+import { LiveComposer } from '../chat/live/LiveComposer';
+import { BotBubble, UserBubble } from '../ui/chat';
+import { ConsultationHistory, CheckInLines } from './ConsultationHistory';
+import { SafetyNote } from './SafetyNote';
+import { PinnedBox } from './threadFooter';
 import { useSettings, useT } from '../store/settings';
 import type { ApiClient } from '../storage/apiClient';
 import type { PatientReport } from '../reports/validation';
@@ -89,7 +92,9 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
   const [error, setError] = useState<CareError | null>(null);
   const [region, setRegion] = useState<string | null>(null);
   const [level, setLevel] = useState<string | null>(null);
-  const [draft, setDraft] = useState('');
+  const [lastText, setLastText] = useState('');
+  const [aiRows, setAiRows] = useState<ChatMessageRow[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [notSent, setNotSent] = useState(false);
@@ -132,6 +137,11 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
         setRows((r) => {
           const seen = new Set(r.map((m) => m.id));
           return [...r, ...page.messages.filter((m) => isDoctorConversation(m) && !seen.has(m.id))];
+        });
+        // the AI chat on the same assessment is not shown in this conversation; it is kept for the history view
+        setAiRows((r) => {
+          const seen = new Set(r.map((m) => m.id));
+          return [...r, ...page.messages.filter((m) => !isDoctorConversation(m) && m.role !== 'doctor' && !seen.has(m.id))];
         });
         setError(null);
         if (!page.moreAvailable) break;
@@ -177,7 +187,7 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
   const deliver = useCallback(async (id: string, text: string): Promise<'sent' | 'rate' | 'failed'> => {
     if (!api || !intakeId) return 'failed';
     try {
-      await sendChat(api, intakeId, text, lang, region ?? undefined, { to: 'doctor', clientMessageId: id });
+      await sendChat(api, intakeId, text, lang, region ?? reportRegion ?? undefined, { to: 'doctor', clientMessageId: id });
       return 'sent';
     } catch (e) {
       const ce = careError(e);
@@ -185,20 +195,21 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
       setProblem(careErrorKey(ce));
       return 'failed';
     }
-  }, [api, intakeId, lang, region]);
+  }, [api, intakeId, lang, region, reportRegion]);
 
-  const send = async () => {
-    const text = draft.trim();
+  const send = async (typed?: string) => {
+    const text = (typed ?? lastText).trim();
     if (!text || busy || queued) return;
+    setLastText(text);
     setProblem(null); setSaved(false); setNotSent(false); setRateLimited(false);
     // The phone checks the same shared list as the server first. A hit only adds a warning: it never answers or clears anything.
-    const hits = detect(text, region);
+    const hits = detect(text, region ?? reportRegion ?? null);
     setDanger(!!hits && hits.length > 0);
     const id = newClientMessageId();
     setBusy(true);
     const outcome = await deliver(id, text);
     setBusy(false);
-    if (outcome === 'sent') { setDraft(''); setSaved(true); void load(); }
+    if (outcome === 'sent') { setSaved(true); void load(); }
     else if (outcome === 'rate') { setRateLimited(true); setQueued({ id, text, attempt: 0 }); }
     else setNotSent(true);
   };
@@ -208,12 +219,12 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
     if (!queued || !api || !intakeId) return;
     const keep = shouldKeepRetrying(queued.attempt);
     const timer = setTimeout(() => {
-      if (!keep) { setDraft(queued.text); setNotSent(true); setQueued(null); return; }
+      if (!keep) { setLastText(queued.text); setNotSent(true); setQueued(null); return; }
       void (async () => {
         setBusy(true);
         const outcome = await deliver(queued.id, queued.text);
         setBusy(false);
-        if (outcome === 'sent') { setDraft(''); setSaved(true); setQueued(null); setRateLimited(false); void load(); }
+        if (outcome === 'sent') { setSaved(true); setQueued(null); setRateLimited(false); void load(); }
         else if (outcome === 'rate') setQueued({ ...queued, attempt: queued.attempt + 1 });
         else { setQueued(null); setNotSent(true); }
       })();
@@ -227,20 +238,13 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
   const shown = status === 'escalated' || status === 'doctor_replied' ? rows.filter((m) => m.meta.sentCase !== true) : rows;
   // The server can stop a case again after a doctor replied (a new danger sign). Any reply still shown was written before it.
   const earlierReply = status === 'escalated' && shown.some((m) => m.role === 'doctor');
-  const decision = composerDecision({ urgent, status, level, region, lang, server: messaging });
+  const decision = composerDecision({ urgent, status, level, region: region ?? reportRegion ?? null, lang, server: messaging });
+  const canWrite = (replied || rows.some((m) => m.role === 'doctor')) && canUseComposer(decision) && !decision.offReason;
   return (
     <View style={styles.stack}>
       <OfflineBanner />
-      <Card>
-        <AppText variant="bodyStrong">{t('care.pinnedReport')}</AppText>
-        {(reportRegion ?? region) ? <AppText>{t(`care.area.${(reportRegion ?? region) as import('../regions/registry').RegionKey}` as never)}</AppText> : null}
-        {createdAt ? <AppText variant="secondary">{createdAt.slice(0, 10)}</AppText> : null}
-        {patientReport?.status === 'READY' ? <>
-          <AppText variant="bodyStrong">{t('result.title')}</AppText>
-          {(patientReport.musclesThatMayBeInvolved ?? []).map((name) => <AppText key={name}>{name}</AppText>)}
-          <AppText variant="secondary">{patientReport.guidance}</AppText>
-        </> : patientReport?.message ? <AppText>{patientReport.message}</AppText> : null}
-      </Card>
+      <Button variant="outline" label={t(showHistory ? 'care.historyHide' : 'care.historyShow')} onPress={() => setShowHistory((v) => !v)} />
+      {showHistory ? <ConsultationHistory region={reportRegion ?? region} createdAt={createdAt} report={patientReport} chat={aiRows} checkIns={checkIns} /> : null}
       {earlierReply ? (
         <View style={[styles.stack, styles.alert, { backgroundColor: colors.dangerTint, borderColor: colors.dangerBorder }]} accessibilityRole="alert">
           <AppText variant="h2" color={colors.danger} accessibilityRole="header">{t('urgent.title')}</AppText>
@@ -268,21 +272,17 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
         </Card>
       ) : null}
       {shown.length === 0 && !error ? <AppText variant="body">{t('care.threadEmpty')}</AppText> : null}
-      {!replied ? <AppText variant="secondary" accessibilityRole="alert">{t('care.waitingSafety')}</AppText> : null}
+      <SafetyNote testID="safety-note" text={t('care.waitingSafety')} />
       {status === 'open' && !replied && level?.toUpperCase() === 'URGENT' ? <AppText variant="secondary" accessibilityRole="alert">{t('care.urgentWait')}</AppText> : null}
       {threadBlocks(shown).map((b) => (b.kind === 'annotation'
         ? <AnnotationCard key={`a${b.row.id}`} annotation={b.annotation} note={b.row.text} testID={`annotation-${b.row.id}`} />
-        : <ConversationView key={`c${b.rows[0].id}`} items={b.rows.map((m) => ({ id: String(m.id), mine: m.role !== 'doctor',
-          author: m.role === 'doctor' ? t('care.doctorName') : t('care.you'), text: m.text }))} />))}
-      {checkIns.length > 0 ? (
+        : <View key={`c${b.rows[0].id}`} style={styles.stack}>{b.rows.map((m) => (m.role === 'doctor'
+          ? <BotBubble key={m.id} actor="doctor" name={t('care.doctorName')} label={`${t('care.doctorName')}: ${m.text}`}>{m.text}</BotBubble>
+          : <UserBubble key={m.id} text={m.text} avatar />))}</View>))}
+      {checkIns.length > 0 && !showHistory ? (
         <View style={styles.stack}>
           <AppText variant="bodyStrong" accessibilityRole="header">{t('followUp.historyTitle')}</AppText>
-          {checkIns.map((c) => (
-            <Card key={c.id} tone="gray">
-              <AppText>{t(`checkIn.${c.status}` as const)} · {c.at.slice(0, 10)}</AppText>
-              {c.gateVerdict !== 'SAFE' ? <AppText variant="secondary" color={colors.caution}>{t('followUp.wasEscalated')}</AppText> : null}
-            </Card>
-          ))}
+          {checkIns.map((c) => <Card key={c.id} tone="gray"><CheckInLines c={c} /></Card>)}
         </View>
       ) : null}
       {error ? (error.kind === 'region'
@@ -293,20 +293,22 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
         {showCheckIn ? <CheckIn api={api} intakeId={intakeId} region={reportRegion} /> : null}
       </> : null}
       {/* Only inside a doctor thread, never on the urgent screen or at EMERGENCY (DEC-9). */}
-      {canUseComposer(decision) ? (
-        <View style={styles.stack}>
-          <AppText variant="secondary" color={colors.muted}>{t('care.composerNotice')}</AppText>
-          <AppText variant="secondary" accessibilityRole="alert">{t('care.waitingSafety')}</AppText>
-          {danger ? <AppText variant="secondary" color={colors.danger} accessibilityRole="alert">{t('care.composerDanger')}</AppText> : null}
-          <ThreadComposer value={draft} onChange={(v) => { setDraft(v); setSaved(false); setDanger(false); }} onSend={() => { void send(); }}
-            sendLabel={t('care.send')} inputLabel={t('care.inputLabel')} placeholder={t('care.inputHint')}
-            busy={busy || !!queued} offReason={decision.offReason ? t(decision.offReason) : null} maxLength={COMPOSER_MAX} />
-          {queued ? <SyncBadge state="queued" testID="message-sync" /> : saved ? <SyncBadge state="synced" testID="message-sync" /> : null}
-          {saved ? <AppText variant="secondary" color={colors.accentText} accessibilityRole="alert">{t('care.messageSaved')}</AppText> : null}
-          {rateLimited ? <HelperCallout testID="rate-limit" icon="time-outline" text={t('care.rateLimit1122')} /> : null}
-          {notSent ? <RetryBanner testID="message-not-sent" message={t('care.messageNotSent')} busy={busy} onRetry={() => { void send(); }} /> : null}
-          {problem ? <HelperCallout testID="message-problem" icon="alert-circle-outline" text={t(problem)} /> : null}
-        </View>
+      {canUseComposer(decision) || !(urgent || level === 'EMERGENCY') ? (
+        <PinnedBox>
+          <View style={styles.stack}>
+            {danger ? <AppText variant="secondary" color={colors.danger} accessibilityRole="alert">{t('care.composerDanger')}</AppText> : null}
+            {/* the box opens once a doctor message is in the thread (or the server says the doctor replied); until then it only says so */}
+            <LiveComposer draft={null} canType={canWrite} processing={busy || !!queued}
+              inputLabel={t('care.inputLabel')} placeholder={canWrite ? t('care.inputHint') : t('care.composerLocked')}
+              onSendDraft={() => undefined} onSendText={(v) => { setSaved(false); setDanger(false); void send(v); }} />
+            {!canWrite && canUseComposer(decision) && decision.offReason ? <HelperCallout icon="information-circle-outline" text={t(decision.offReason)} /> : null}
+            {queued ? <SyncBadge state="queued" testID="message-sync" /> : saved ? <SyncBadge state="synced" testID="message-sync" /> : null}
+            {saved ? <AppText variant="secondary" color={colors.accentText} accessibilityRole="alert">{t('care.messageSaved')}</AppText> : null}
+            {rateLimited ? <HelperCallout testID="rate-limit" icon="time-outline" text={t('care.rateLimit1122')} /> : null}
+            {notSent ? <RetryBanner testID="message-not-sent" message={t('care.messageNotSent')} busy={busy} onRetry={() => { void send(lastText); }} /> : null}
+            {problem ? <HelperCallout testID="message-problem" icon="alert-circle-outline" text={t(problem)} /> : null}
+          </View>
+        </PinnedBox>
       ) : null}
       {/* no "Check for replies" button: the thread polls while it is open, and My Care marks a conversation with a new reply */}
     </View>

@@ -36,7 +36,7 @@ test.each([
   const shown = JSON.stringify(tree.toJSON());
   expect(t(key)).toMatch(/[؀-ۿ]/);
   expect(shown).toContain(t(key));
-  expect(shown).toContain(t('serverUi.demoNote'));
+  expect(shown).not.toContain(t('serverUi.demoNote'));
   expect(shown).not.toContain('Demo only, not for real patients.');
 });
 

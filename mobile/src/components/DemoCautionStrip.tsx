@@ -20,9 +20,6 @@ export function DemoCautionStrip() {
     <View style={styles.strip} accessibilityRole="alert">
       <Ionicons name="warning-outline" size={18} color={colors.caution} />
       <View style={styles.texts}>
-        <AppText variant="secondary" color={colors.text} style={styles.demo} numberOfLines={1}>
-          {t('demoBanner')}
-        </AppText>
         <AppText variant="secondary" color={colors.caution} style={styles.caution}>
           {t('moveSafely')}
         </AppText>

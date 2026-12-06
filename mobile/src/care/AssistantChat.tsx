@@ -165,7 +165,6 @@ export function AssistantChat({ api, intakeId, regionId, structureType }: Props)
 
   return (
     <View style={styles.stack}>
-      <Card tone="gray"><AppText variant="secondary">Demo only, not for real patients.</AppText></Card>
       <AppText variant="secondary">{t('care.assistantIntro')}</AppText>
       {rows.map((r) => {
         // a message that arrives now enters like the red-flag messages; the history read back from the server is simply there

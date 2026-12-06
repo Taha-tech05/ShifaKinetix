@@ -11,11 +11,12 @@ Order, first match wins:
   not_sent        the assessment never went to a doctor
 """
 
+import json
 from typing import Any
 
-from sqlalchemy import Connection
+from sqlalchemy import Connection, select
 
-from app import assignment, case_send, followup, threads
+from app import assignment, case_send, db, followup, threads
 
 STATUSES = ("follow_up_due", "closed", "waiting_doctor", "doctor_replied", "not_sent")
 
@@ -37,5 +38,28 @@ def care_status(c: Connection, intake_id: str, thread_status: str | None) -> str
     return "not_sent"
 
 
+def doctor_name(c: Connection, intake_id: str) -> str | None:
+    """The display name of the doctor who sent the latest reply on this assessment, or None (no reply yet, or no name given)."""
+    rows = c.execute(select(db.chat_messages.c.meta_json).where(
+        db.chat_messages.c.intake_id == intake_id, db.chat_messages.c.role == "doctor")
+        .order_by(db.chat_messages.c.id.desc())).scalars().all()
+    for raw in rows:
+        try:
+            doctor_id = json.loads(raw or "{}").get("approvedBy")
+        except ValueError:
+            continue
+        if isinstance(doctor_id, str):
+            name = c.execute(select(db.users.c.display_name).where(db.users.c.id == doctor_id)).scalar_one_or_none()
+            return name.strip() or None if isinstance(name, str) else None
+    return None
+
+
 def with_care_status(c: Connection, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return [{**r, "careStatus": care_status(c, r["intakeId"], r.get("threadStatus"))} for r in rows]
+    out = []
+    for r in rows:
+        row = {**r, "careStatus": care_status(c, r["intakeId"], r.get("threadStatus"))}
+        name = doctor_name(c, r["intakeId"])
+        if name:  # only when a doctor has replied and gave a name: an older phone ignores it, a newer one shows it
+            row["doctorName"] = name
+        out.append(row)
+    return out

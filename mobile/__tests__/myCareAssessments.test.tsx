@@ -87,6 +87,8 @@ test('My Care is a list of consultation cards: area, date and a status; a card o
   expect(asked().some((u) => u.includes('/chat'))).toBe(false); // nothing opened until a card is tapped
   await act(async () => { button('Neck').props.onPress(); });
   await flush();
+  expect(dump()).not.toContain('Consultation report'); // the report is behind its own button
+  await act(async () => { button('Report and history').props.onPress(); });
   const shown = dump();
   expect(shown.indexOf('Consultation report')).toBeGreaterThanOrEqual(0);
   expect(shown.indexOf('Consultation report')).toBeLessThan(shown.indexOf('words of c-rep')); // the report is pinned above the conversation

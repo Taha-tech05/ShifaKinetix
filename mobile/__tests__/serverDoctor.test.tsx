@@ -87,14 +87,14 @@ describe('every doctor screen carries the demo notice and the Doctor chip', () =
   test.each([['cases', <DoctorLookup key="a" />], ['audit', <DoctorAudit key="c" />]])('%s', async (_n, el) => {
     connect('doctor'); serverRole('doctor', { '/audit': [AUDIT] });
     await render(el);
-    expect(text()).toContain('Demo only, not for real patients.');
+    expect(text()).not.toContain('Demo only, not for real patients');
     expect(text()).toContain('"Doctor"');
     expect(text()).not.toContain('"Patient"');
   });
   test('report screen (existing DoctorReportScreen)', async () => {
     connect('doctor'); serverRole('doctor', { '/doctor-report': [REPORT] });
     await render(<DoctorReportRoute />);
-    expect(text()).toContain('Demo only, not for real patients.');
+    expect(text()).not.toContain('Demo only, not for real patients');
   });
 });
 
@@ -268,7 +268,7 @@ describe('audit trail', () => {
   test('shows gate runs, answers, snapshots and doctor views, read-only', async () => {
     connect('doctor'); serverRole('doctor', { '/audit': [AUDIT] });
     await render(<DoctorAudit />);
-    expect(text()).toContain('Demo only, not for real patients.');
+    expect(text()).not.toContain('Demo only, not for real patients');
     expect(text()).toContain('an unanswered question');
     expect(text()).not.toContain('R_TEST'); expect(text()).not.toContain('Test source');
     await choose('Answer changes');

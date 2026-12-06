@@ -31,8 +31,8 @@ import { FollowUpChips } from './FollowUpChips';
 import { followUpSent, replyProblem, replySent } from './sentApi';
 import { openThread } from './ThreadList';
 import { parseDetail } from './threadsApi';
-import { buildSoapDraft } from './soapDraft';
-import { usePrefill } from './usePrefill';
+import { buildSoapCard } from './soapDraft';
+import { SoapCard } from './SoapCard';
 import type { ThreadMessage } from './threadsApi';
 
 const STATE_LABEL: Record<CaseSendState['state'], TKey> = { not_sent: 'sentCases.stateNotSent', sent: 'sentCases.stateSent',
@@ -149,11 +149,9 @@ export function SentCaseDetail({ api, id, name, region, onBack }: Props) {
   const verdict: Verdict | null = report?.gate.verdict ?? (state?.state === 'escalated' ? 'RED_FLAG' : null);
   const level: Level | null = report?.gate.level ?? null;
   const open = () => openCase(id, name ?? null);
-  // the first reply starts with an S/O/A/P text built from what is loaded (never the differential, a score or a condition name);
-  // a further reply, or words the doctor typed, are never replaced
-  const soapText = useMemo(() => buildSoapDraft({ region: report?.region ?? region ?? null, facts: report?.facts ?? null,
-    verdict, level, narrowing: report?.narrowing ?? null }, t), [report, region, verdict, level, t]);
-  usePrefill(soapText, state?.state === 'sent', text, setText);
+  // the doctor-only SOAP card is built from the loaded report; the reply box stays empty
+  const soapCard = useMemo(() => (report ? buildSoapCard({ region: report.region ?? region ?? null, facts: report.facts ?? null,
+    verdict, level, narrowing: report.narrowing ?? null, topCondition: report.differential?.[0]?.condition ?? null }, t) : null), [report, region, verdict, level, t]);
   const items = messageItems(messages ?? [], t, t('doctorThreads.aiLabel'));
 
   const headerExtra = state ? (
@@ -171,6 +169,7 @@ export function SentCaseDetail({ api, id, name, region, onBack }: Props) {
       ) : null}
       {report ? <FactsCard report={report} api={api} id={id} verdict={verdict} level={level} showRules={false} showAudit={false} /> : null}
       {report?.differential.length ? <DifferentialCard items={report.differential} evidence={report.evidence} region={report.region} /> : null}
+      {state?.state === 'sent' || state?.state === 'replied' ? <SoapCard card={soapCard} canSend={canReply} onApprove={(words) => send(words)} onSent={() => setTab('chat')} /> : null}
       <AuditCard api={api} id={id} />
       <View style={styles.gap}>
         <CaseAssignment api={api} intakeId={id} />
@@ -190,7 +189,7 @@ export function SentCaseDetail({ api, id, name, region, onBack }: Props) {
         footer={unsent ? <UnsentBubble text={unsent} sending={sending} onRetry={() => void sendText(unsent)} /> : null} />
       {state?.state === 'escalated' ? <Button variant="outline" label={t('sentCases.openThread')} onPress={() => openThread(id)} /> : null}
       <Composer value={text} onChange={setText} onSend={() => void sendText()} busy={sending}
-        sendLabel={t(sending ? 'care.sending' : 'sentCases.reply')} inputLabel={t('uxWorkspace.replyLabel')}
+        sendLabel={t(sending ? 'care.sending' : 'sentCases.reply')} inputLabel={t('uxWorkspace.replyLabel')} placeholder={t('doctorFixes.soapMessagePlaceholder')}
         offReason={canReply && messages !== null ? null : t(state?.state === 'escalated' ? 'sentCases.stateEscalated' : 'uxWorkspace.composerOff')} />
     </>
   );
