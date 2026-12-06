@@ -50,8 +50,18 @@ def doctor_name(c: Connection, intake_id: str) -> str | None:
             continue
         if isinstance(doctor_id, str):
             name = c.execute(select(db.users.c.display_name).where(db.users.c.id == doctor_id)).scalar_one_or_none()
-            return name.strip() or None if isinstance(name, str) else None
+            name = name.strip() if isinstance(name, str) else ""
+            return name or _fallback_name(c, doctor_id)
     return None
+
+
+def _fallback_name(c: Connection, doctor_id: str) -> str | None:
+    """A doctor who gave no display name still gets a readable one: "Dr " and the part of their sign-in email before the @
+    (or the account id for a demo account). Shown only to the patient this doctor replied to."""
+    email = c.execute(select(db.credentials.c.email).where(db.credentials.c.user_id == doctor_id)).scalar_one_or_none()
+    base = email.split("@")[0] if isinstance(email, str) and "@" in email else doctor_id
+    words = [w for w in base.replace(".", " ").replace("_", " ").replace("-", " ").split() if w and w.lower() != "doctor"]
+    return "Dr " + " ".join(w.capitalize() for w in words) if words else None
 
 
 def with_care_status(c: Connection, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
