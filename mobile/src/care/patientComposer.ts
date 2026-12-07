@@ -21,10 +21,12 @@ export const canUseComposer = (d: ComposerDecision): d is { show: true; offReaso
 export function composerDecision(input: {
   urgent: boolean; status: ThreadStatus | null; level: string | null;
   region: string | null; lang: ChatLang; server: DoctorMessaging | null;
+  /** The server says a doctor has replied (a case sent while safe keeps its thread open, so the status alone would hide the box). */
+  doctorReplied?: boolean;
 }): ComposerDecision {
-  const { urgent, status, level, region, lang, server } = input;
+  const { urgent, status, level, region, lang, server, doctorReplied = false } = input;
   if (urgent || level === 'EMERGENCY') return { show: false };
-  if (status !== 'escalated' && status !== 'doctor_replied') return { show: false };
+  if (status !== 'escalated' && status !== 'doctor_replied' && !doctorReplied) return { show: false };
   if (!region) return { show: true, offReason: 'care.composerOffRegion' };
   if (!canCheckTyped(region)) return { show: true, offReason: 'care.composerOffRegion' };
   if (!canCheckLang(region, lang)) return { show: true, offReason: 'care.composerOffLanguage' };
