@@ -33,6 +33,7 @@ import { openThread } from './ThreadList';
 import { parseDetail } from './threadsApi';
 import { buildSoapCard } from './soapDraft';
 import { SoapCard } from './SoapCard';
+import { threadsApi } from './threadsApi';
 import type { ThreadMessage } from './threadsApi';
 
 const STATE_LABEL: Record<CaseSendState['state'], TKey> = { not_sent: 'sentCases.stateNotSent', sent: 'sentCases.stateSent',
@@ -150,6 +151,7 @@ export function SentCaseDetail({ api, id, name, region, onBack }: Props) {
   const level: Level | null = report?.gate.level ?? null;
   const open = () => openCase(id, name ?? null);
   // the doctor-only SOAP card is built from the loaded report; the reply box stays empty
+  const loadAi = useCallback(() => threadsApi.aiSoap(api, id), [api, id]);
   const soapCard = useMemo(() => (report ? buildSoapCard({ region: report.region ?? region ?? null, facts: report.facts ?? null,
     verdict, level, narrowing: report.narrowing ?? null, topCondition: report.differential?.[0]?.condition ?? null }, t) : null), [report, region, verdict, level, t]);
   const items = messageItems(messages ?? [], t, t('doctorThreads.aiLabel'));
@@ -169,7 +171,7 @@ export function SentCaseDetail({ api, id, name, region, onBack }: Props) {
       ) : null}
       {report ? <FactsCard report={report} api={api} id={id} verdict={verdict} level={level} showRules={false} showAudit={false} /> : null}
       {report?.differential.length ? <DifferentialCard items={report.differential} evidence={report.evidence} region={report.region} /> : null}
-      {state?.state === 'sent' || state?.state === 'replied' ? <SoapCard card={soapCard} canSend={canReply} onApprove={(words) => send(words)} onSent={() => setTab('chat')} /> : null}
+      {state?.state === 'sent' || state?.state === 'replied' ? <SoapCard card={soapCard} canSend={canReply} onApprove={(words) => send(words)} onSent={() => setTab('chat')} selfCareSnippets={verdict === 'SAFE'} loadAi={loadAi} /> : null}
       <AuditCard api={api} id={id} />
       <View style={styles.gap}>
         <CaseAssignment api={api} intakeId={id} />
