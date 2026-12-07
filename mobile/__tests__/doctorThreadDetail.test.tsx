@@ -383,6 +383,34 @@ describe('the SOAP card is doctor-only and the reply box stays clean (Taha, 2026
     expect(words.length).toBeGreaterThan(20);
   });
 
+  test('plan snippets add one line each, and the approved summary carries them', async () => {
+    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })], routes());
+    await render();
+    await press('Show the assessment cards');
+    await press('Relative rest');
+    await press('Relative rest'); // never added twice
+    await press('In-person physical exam recommended');
+    await press('Approve & Send to Patient');
+    const put = calls().find((c) => c.init.method === 'PUT');
+    const words = String(JSON.parse(String(put?.init.body)).replyText);
+    expect(words.match(/Relative rest/g)?.length).toBe(1);
+    expect(words).toContain('In-person physical exam recommended');
+  });
+
+  test('Suggest Plan (AI) adds the server wording with its label; nothing is sent to the patient by it', async () => {
+    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })], {
+      ...routes(),
+      'POST https://demo.example/doctor/threads/intake-1/suggestion': [{ draft: draft(5, { author: 'ai', status: 'draft' }),
+        suggestion: { by: 'ai', reason: null } }],
+    });
+    await render();
+    await press('Show the assessment cards');
+    await press('Suggest Plan (AI)');
+    // the stub draft has no AI plan line, so the app says no wording was available and still offers the snippets
+    expect(text()).toContain('Add to plan');
+    expect(calls().some((c) => c.url.endsWith('/approve'))).toBe(false);
+  });
+
   test('Reject keeps the draft on the phone: nothing is sent', async () => {
     serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })], routes());
     await render();

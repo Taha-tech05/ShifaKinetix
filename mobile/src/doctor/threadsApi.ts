@@ -102,7 +102,7 @@ export class NoConversationError extends Error {
   constructor() { super('This case has no conversation yet.'); this.name = 'NoConversationError'; }
 }
 
-type Action = 'list' | 'detail' | 'draft' | 'edit' | 'approve';
+type Action = 'list' | 'detail' | 'draft' | 'edit' | 'approve' | 'suggest';
 /** Plain-words errors. 401 and 403 come from the shared client already worded; the rest depend on the status. */
 export function threadError(e: unknown, action: Action): Error {
   if (e instanceof ApiError) {
@@ -147,6 +147,25 @@ export const threadsApi = {
     const o = obj(await api.call('PUT', `/doctor/threads/${enc(id)}/draft`, body));
     return { draft: parseDraft(o.draft), warnings: parseWarnings(o.warnings) };
   }),
+  /**
+   * The server's AI wording for an escalated case, only when the doctor asks (SHIFA_AI_DRAFT=1 on the server; the safety gate decides and the
+   * server's text filter checks it). `text` is the AI note, or null with the reason ('off' = switched off, else why the code-built draft was kept).
+   * It creates a new draft version on the server, as the existing route does; nothing reaches the patient.
+   */
+  suggestPlan: (api: ApiClient, id: string): Promise<{ text: string | null; reason: string }> =>
+    api.call('POST', `/doctor/threads/${enc(id)}/suggestion`, {}).then((raw) => {
+      const o = obj(raw);
+      const by = str(obj(o.suggestion).by);
+      const reason = obj(o.suggestion).reason;
+      if (by !== 'ai') return { text: null, reason: typeof reason === 'string' ? reason : 'unavailable' };
+      const plan = arr(obj(obj(o.draft).soap).plan).map(str);
+      const first = plan.find((line) => line.startsWith('AI-generated, not a diagnosis:'));
+      return first ? { text: first.replace(/^AI-generated, not a diagnosis:\s*/, '').trim(), reason: 'ai' } : { text: null, reason: 'invalid_output' };
+    }).catch((e) => {
+      if (e instanceof ApiError && e.code === 'AI_DRAFT_OFF') return { text: null, reason: 'off' };
+      if (e instanceof ApiError && e.status === 409) return { text: null, reason: 'not_escalated' };
+      throw threadError(e, 'suggest');
+    }),
   /** `annotation` (3D pins, Taha's decision 2026-12-05) is sent only when given; its note is the draft's replyText (at most 280 characters). */
   approve: (api: ApiClient, id: string, version: number, annotation?: Annotation): Promise<{ draft: Draft; threadStatus: ThreadStatus }> => run('approve', async () => {
     const o = obj(await api.call('POST', `/doctor/threads/${enc(id)}/approve`, { version, ...(annotation ? { annotation: copyAnnotation(annotation) } : {}) }));
