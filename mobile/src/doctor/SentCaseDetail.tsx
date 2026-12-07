@@ -169,7 +169,7 @@ export function SentCaseDetail({ api, id, name, region, onBack }: Props) {
       ) : null}
       {report ? <FactsCard report={report} api={api} id={id} verdict={verdict} level={level} showRules={false} showAudit={false} /> : null}
       {report?.differential.length ? <DifferentialCard items={report.differential} evidence={report.evidence} region={report.region} /> : null}
-      {state?.state === 'sent' || state?.state === 'replied' ? <SoapCard card={soapCard} canSend={canReply} onApprove={(words) => send(words)} onSent={() => setTab('chat')} /> : null}
+      {state?.state === 'sent' || state?.state === 'replied' ? <SoapCard card={soapCard} canSend={canReply} onApprove={(words) => send(words)} onSent={() => setTab('chat')} selfCareSnippets={verdict === 'SAFE'} /> : null}
       <AuditCard api={api} id={id} />
       <View style={styles.gap}>
         <CaseAssignment api={api} intakeId={id} />

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
+import { Chip } from '../ui/Chip';
 import { useT } from '../store/settings';
 import { GlassCard } from '../ui/GlassCard';
 import { useTheme } from '../ui/ThemeProvider';
@@ -27,14 +28,20 @@ interface Props {
   onApprove: (summary: string) => Promise<void>;
   /** Called after the summary was sent, so the screen can open the patient chat. */
   onSent?: () => void;
+  /** Asks the server's AI for plan wording (only for referred cases, only when the doctor taps). Absent = no such button. */
+  onSuggestPlan?: () => Promise<{ text: string | null; reason: string }>;
+  /** The three self-care snippets are offered only on a safe result; after a red flag only the in-person exam line is. */
+  selfCareSnippets?: boolean;
 }
+
+const SNIPPETS = [['snipRest', true], ['snipRom', true], ['snipPack', true], ['snipExam', false]] as const;
 
 /**
  * The doctor-only SOAP and draft-diagnosis card. Nothing here reaches the patient until the doctor taps Approve & Send: then only a
  * plain care summary (S, O, the doctor-confirmed primary diagnosis and P; the full differential is never copied in) goes through the existing reply path. Reject keeps the draft
  * on this phone only. The doctor can edit S, O, A and P first.
  */
-export function SoapCard({ card, alreadyApproved = false, canSend, onApprove, onSent }: Props) {
+export function SoapCard({ card, alreadyApproved = false, canSend, onApprove, onSent, onSuggestPlan, selfCareSnippets = true }: Props) {
   const { colors } = useTheme();
   const t = useT();
   const offline = useIsOffline();
@@ -44,11 +51,33 @@ export function SoapCard({ card, alreadyApproved = false, canSend, onApprove, on
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [sentNote, setSentNote] = useState(false);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiNote, setAiNote] = useState<string | null>(null);
+  const [aiUsed, setAiUsed] = useState(false);
   const shown = edits ?? card;
   const editing = draft !== null;
   const status = decision === 'approved' ? { text: t('doctorFixes.soapApproved'), color: colors.accentText, bg: colors.accentTint }
     : decision === 'rejected' ? { text: t('doctorFixes.soapRejected'), color: colors.danger, bg: colors.dangerTint }
     : { text: t('doctorFixes.soapPending'), color: colors.caution, bg: colors.cautionTint };
+
+  /** One line added to the Plan (never twice); the doctor can still edit everything before approving. */
+  const addToPlan = (line: string) => {
+    const base = draft ?? shown;
+    if (!base || base.p.includes(line)) return;
+    const next = { ...base, p: base.p.trim() ? `${base.p.trim()}
+${line}` : line };
+    if (draft) setDraft(next); else setEdits(next);
+  };
+  const suggest = async () => {
+    if (!onSuggestPlan || aiBusy) return;
+    setAiBusy(true); setAiNote(null);
+    try {
+      const r = await onSuggestPlan();
+      if (r.text) { addToPlan(r.text); setAiUsed(true); }
+      else setAiNote(t(r.reason === 'off' ? 'doctorFixes.soapSuggestOff' : 'doctorFixes.soapSuggestNone'));
+    } catch { setAiNote(t('doctorFixes.soapSuggestFailed')); }
+    finally { setAiBusy(false); }
+  };
 
   const approve = async () => {
     if (!shown || busy) return;
@@ -69,6 +98,7 @@ export function SoapCard({ card, alreadyApproved = false, canSend, onApprove, on
             <AppText variant="secondary" color={status.color} style={styles.bold}>{status.text}</AppText>
           </View>
         </View>
+        <AppText variant="secondary" color={colors.caution}>{t('doctorFixes.soapDraftLabel')}</AppText>
         {decision !== 'approved' ? (
           <View style={[styles.pill, styles.lock, { borderColor: colors.line }]}>
             <Ionicons name="lock-closed-outline" size={14} color={colors.muted} />
@@ -96,6 +126,19 @@ export function SoapCard({ card, alreadyApproved = false, canSend, onApprove, on
                 <TextInput testID={`soap-edit-${k}`} value={draft[k]} onChangeText={(v) => setDraft({ ...draft, [k]: v })} multiline accessibilityLabel={TITLE[k]}
                   style={[styles.input, { color: colors.text, borderColor: colors.lineStrong, backgroundColor: colors.surface }]} />
               ) : (k === 'a' && !shown.a ? null : <AppText color={colors.text}>{shown[k] || '-'}</AppText>)}
+              {k === 'p' && decision !== 'approved' ? (
+                <View style={styles.snips} testID="soap-snippets">
+                  {aiUsed ? <AppText variant="secondary" color={colors.ai}>{t('doctorFixes.soapAiLabel')}</AppText> : null}
+                  {onSuggestPlan ? <Button variant="outline" label={t(aiBusy ? 'doctorFixes.soapSuggestBusy' : 'doctorFixes.soapSuggestPlan')} disabled={aiBusy || busy} onPress={() => void suggest()} /> : null}
+                  {aiNote ? <AppText variant="secondary" color={colors.caution} accessibilityRole="alert">{aiNote}</AppText> : null}
+                  <AppText variant="secondary" color={colors.muted}>{t('doctorFixes.soapSnippetsTitle')}</AppText>
+                  <View style={styles.chips}>
+                    {SNIPPETS.filter(([, selfCare]) => selfCareSnippets || !selfCare).map(([key]) => (
+                      <Chip key={key} pill label={t(`doctorFixes.${key}`)} onPress={() => addToPlan(t(`doctorFixes.${key}`))} />
+                    ))}
+                  </View>
+                </View>
+              ) : null}
             </View>
           </View>
         ))}
@@ -134,5 +177,7 @@ const styles = StyleSheet.create({
   letter: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
   input: { minHeight: 44, borderWidth: 1, borderRadius: 12, padding: 10, fontSize: 15, textAlignVertical: 'top' },
   dx: { gap: 4, marginBottom: 6 },
+  snips: { gap: 8, marginTop: 6 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   actions: { gap: 8 },
 });

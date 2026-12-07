@@ -340,7 +340,9 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
         <CheckInsPanel api={api} intakeId={id} />
       </View>
       <SoapCard card={soapCard} alreadyApproved={draft?.status === 'approved'} canSend={escalated && !!draft && !editing}
-        onApprove={approveSummary} onSent={() => setTab('chat')} />
+        onApprove={approveSummary} onSent={() => setTab('chat')}
+        onSuggestPlan={escalated ? () => threadsApi.suggestPlan(api, id) : undefined}
+        selfCareSnippets={(report?.gate.verdict ?? verdict) === 'SAFE'} />
       <GlassCard airy padding={14} style={styles.draftCard}>
         <AppText variant="bodyStrong" color={colors.text} accessibilityRole="header">{t('doctorThreads.draftTitle')}</AppText>
         <AppText variant="secondary" color={colors.ai}>{t(draftSourceKey(draft))}</AppText>
