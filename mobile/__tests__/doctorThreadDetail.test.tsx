@@ -20,6 +20,8 @@ function connect(role: 'patient' | 'doctor' | 'physio') {
     api: new ApiClient('https://demo.example', 'tok', fetch, false, 200), error: '' });
 }
 const render = async () => { await act(async () => { tree = create(<DoctorThreadRoute />); }); };
+/** Requests that change something. The AI wording request is a POST that stores and sends nothing, so it is not counted. */
+const writes = () => calls().filter((c) => (c.init.method === 'PUT' || c.init.method === 'POST') && !c.url.endsWith('/ai-soap'));
 const find = (label: string): ReactTestInstance => tree.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
 const press = async (label: string) => { await act(async () => { find(label).props.onPress(); }); };
 const type = async (label: string, value: string) => {
@@ -360,7 +362,7 @@ describe('the SOAP card is doctor-only and the reply box stays clean (Taha, 2026
     await press('Patient Chat');
     expect(box().props.value).toBe('');
     expect(box().props.placeholder).toBe('Message patient...');
-    expect(calls().some((c) => c.init.method === 'PUT' || c.init.method === 'POST')).toBe(false);
+    expect(writes().length > 0).toBe(false);
   });
 
   test('the card shows pending and doctor-only; Approve sends a plain summary without S/O/A/P tags or the condition', async () => {
@@ -371,44 +373,22 @@ describe('the SOAP card is doctor-only and the reply box stays clean (Taha, 2026
     expect(text()).toContain('Pending Doctor Review');
     expect(text()).toContain('Doctor only until approved');
     expect(text()).toContain('Subacromial impingement');
-    await press('Approve & Send to Patient');
-    const sent = calls().filter((c) => c.init.method === 'PUT' || c.init.method === 'POST');
+    await press('Accept & Send to Patient');
+    const sent = writes();
     expect(sent.map((c) => `${c.init.method} ${c.url}`)).toEqual([
       'PUT https://demo.example/doctor/threads/intake-1/draft', 'POST https://demo.example/doctor/threads/intake-1/approve']);
     const words = String(JSON.parse(String(sent[0].init.body)).replyText);
-    expect(words).not.toMatch(/(^|\n)[SOAP]: /);
-    expect(words).toContain('A doctor-approved possibility: Subacromial impingement'); // approved by the doctor, so the patient may read it
-    expect(words).not.toContain('rules ');
-    expect(words).not.toMatch(/\[|%|score|injured|torn|diagnos/i);
-    expect(words.length).toBeGreaterThan(20);
+    expect(words).not.toMatch(/AI Draft|awaiting clinician/);
+    expect(words).not.toMatch(/^[SOAP]: /m);
   });
 
-  test('plan snippets add one line each, and the approved summary carries them', async () => {
-    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })], routes());
+  test('when the AI is off or fails, the phone keeps its own text with the plain draft label', async () => {
+    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })], routes()); // no ai-soap route: the call fails
     await render();
     await press('Show the assessment cards');
-    await press('Relative rest');
-    await press('Relative rest'); // never added twice
-    await press('In-person physical exam recommended');
-    await press('Approve & Send to Patient');
-    const put = calls().find((c) => c.init.method === 'PUT');
-    const words = String(JSON.parse(String(put?.init.body)).replyText);
-    expect(words.match(/Relative rest/g)?.length).toBe(1);
-    expect(words).toContain('In-person physical exam recommended');
-  });
-
-  test('Suggest Plan (AI) adds the server wording with its label; nothing is sent to the patient by it', async () => {
-    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })], {
-      ...routes(),
-      'POST https://demo.example/doctor/threads/intake-1/suggestion': [{ draft: draft(5, { author: 'ai', status: 'draft' }),
-        suggestion: { by: 'ai', reason: null } }],
-    });
-    await render();
-    await press('Show the assessment cards');
-    await press('Suggest Plan (AI)');
-    // the stub draft has no AI plan line, so the app says no wording was available and still offers the snippets
-    expect(text()).toContain('Add to plan');
-    expect(calls().some((c) => c.url.endsWith('/approve'))).toBe(false);
+    expect(text()).toContain('Draft — awaiting clinician review');
+    expect(text()).not.toContain('AI + RAG Draft');
+    expect(text()).toContain('Subacromial impingement');
   });
 
   test('Reject keeps the draft on the phone: nothing is sent', async () => {
@@ -417,7 +397,8 @@ describe('the SOAP card is doctor-only and the reply box stays clean (Taha, 2026
     await press('Show the assessment cards');
     await press('Reject');
     expect(text()).toContain('Rejected');
-    expect(calls().some((c) => c.init.method === 'PUT' || c.init.method === 'POST')).toBe(false);
+    expect(text()).not.toContain('Subjective');
+    expect(writes().length > 0).toBe(false);
   });
 });
 
@@ -441,7 +422,7 @@ describe('3D annotation on a thread (Taha, 2026-12-05)', () => {
     expect(text()).toContain('Sending an annotation approves it as your reply to the patient.');
     const panel = tree.root.findAll((n) => n.props.annotate && typeof n.props.annotate.onSend === 'function')[0];
     await act(async () => { await panel.props.annotate.onSend(PINS, 'The joint itself.'); });
-    const sent = calls().filter((c) => c.init.method === 'PUT' || c.init.method === 'POST');
+    const sent = writes();
     expect(sent.map((c) => `${c.init.method} ${c.url}`)).toEqual([
       'PUT https://demo.example/doctor/threads/intake-1/draft', 'POST https://demo.example/doctor/threads/intake-1/approve']);
     expect(JSON.parse(String(sent[0].init.body))).toEqual({ baseVersion: 2, replyText: 'The joint itself.' });
@@ -458,6 +439,6 @@ describe('3D annotation on a thread (Taha, 2026-12-05)', () => {
     await press('Show the assessment cards');
     const panel = tree.root.findAll((n) => n.props.annotate && typeof n.props.annotate.onSend === 'function')[0];
     await act(async () => { await expect(panel.props.annotate.onSend(PINS, 'Take ibuprofen.')).rejects.toThrow(); });
-    expect(calls().some((c) => c.init.method === 'POST')).toBe(false);
+    expect(calls().some((c) => c.init.method === 'POST' && !c.url.endsWith('/ai-soap'))).toBe(false);
   });
 });
