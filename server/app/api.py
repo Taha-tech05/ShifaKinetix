@@ -21,6 +21,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app import (
     accounts_api,
+    ai_draft,
     assignment,
     care_status,
     case_send,
@@ -39,6 +40,7 @@ from app import (
     threads,
     visibility,
 )
+from app import llm as llm_module
 from app.conditions import conditions_for
 from app.gate import Bank, bank_for, is_valid_answer
 from app.narrowing import SPECS, narrow
@@ -409,6 +411,35 @@ def create_app(database_url: str | None = None, dev_login: bool | None = None, w
             ],
         )
         return report
+
+    @app.post("/intakes/{intake_id}/ai-soap")
+    def ai_soap(intake_id: str, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
+        """A grounded S / O / A / P wording for the doctor's SOAP card, for any case the doctor may read (Taha, 2026-12-07).
+
+        OFF unless SHIFA_AI_DRAFT=1 (`409 AI_DRAFT_OFF`). The model sees the structured facts and the verified reference excerpts of the
+        top-ranked condition (app/evidence.py), writes wording only, and the output is filtered. Nothing is stored and nothing reaches
+        the patient: the doctor edits it and approves it. A model failure gives `by: "code"` and the phone keeps its own text."""
+        with engine.begin() as c:
+            readable_intake(c, intake_id, user)
+            if not ai_draft.enabled():
+                raise HTTPException(409, {"code": "AI_DRAFT_OFF", "message": "The AI suggestion is switched off on this server."})
+        report = doctor_report(intake_id, None, user)
+        gate_output = report["gate"]
+        red_flag = gate_output["verdict"] == "RED_FLAG"
+        top = (report.get("differential") or [None])[0]
+        found = (report.get("evidence") or {}).get("items") or []
+        passages = next((i["passages"] for i in found if top and i.get("conditionId") == top.get("conditionId")), [])
+        prompt = ai_draft.grounded_input(report.get("region") or "", gate_output, report["facts"], passages)
+        configured = (lambda system, text: llm_module.chat(system, text, json_mode=True)) if llm_module.available() else None
+        result = ai_draft.suggest_soap(app.state.draft_llm or configured, prompt, red_flag)
+        with engine.begin() as c:
+            store.record_doctor_action(c, intake_id, user["id"], "requested_ai_soap")
+        if isinstance(result, str):
+            return {"by": "code", "reason": result, "soap": None, "sources": [], "label": None}
+        sources = [{"title": p["title"], "source": p["source"], "quote": p["quote"]} for p in passages]
+        return {"by": "ai", "reason": None, "soap": result, "sources": sources,
+                "label": ai_draft.GROUNDED_LABEL if sources else ai_draft.PLAIN_LABEL,
+                "referenceLabel": (report.get("evidence") or {}).get("label") if sources else None}
 
     @app.get("/intakes/{intake_id}/audit")
     def audit(intake_id: str, user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
