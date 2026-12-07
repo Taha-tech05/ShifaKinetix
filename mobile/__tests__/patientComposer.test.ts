@@ -49,3 +49,8 @@ test('a client message id is stable-shaped and carries no words', () => {
   expect(id).toBe(newClientMessageId(1700000000000, 0.123456789));
   expect(id).not.toContain(' ');
 });
+
+test('a doctor reply on a still-open thread (a case sent while safe) opens the box; an urgent one still does not', () => {
+  expect(composerDecision({ ...base, status: 'open', doctorReplied: true })).toEqual({ show: true, offReason: null });
+  expect(composerDecision({ ...base, status: 'open', doctorReplied: true, urgent: true }).show).toBe(false);
+});

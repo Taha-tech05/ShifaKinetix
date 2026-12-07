@@ -238,7 +238,7 @@ export function MyCareThread({ api, intakeId, focused, pollMs = POLL_MS, urgent 
   const shown = status === 'escalated' || status === 'doctor_replied' ? rows.filter((m) => m.meta.sentCase !== true) : rows;
   // The server can stop a case again after a doctor replied (a new danger sign). Any reply still shown was written before it.
   const earlierReply = status === 'escalated' && shown.some((m) => m.role === 'doctor');
-  const decision = composerDecision({ urgent, status, level, region: region ?? reportRegion ?? null, lang, server: messaging });
+  const decision = composerDecision({ urgent, status, level, region: region ?? reportRegion ?? null, lang, server: messaging, doctorReplied: replied || rows.some((m) => m.role === 'doctor') });
   const canWrite = (replied || rows.some((m) => m.role === 'doctor')) && canUseComposer(decision) && !decision.offReason;
   return (
     <View style={styles.stack}>
