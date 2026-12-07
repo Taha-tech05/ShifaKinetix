@@ -279,7 +279,7 @@ function Candidate({ item, index, value, evidence, region }: { item: Differentia
   const { colors } = useTheme();
   const t = useT();
   const reduceMotion = useReducedMotion();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true); // the evidence chips are visible at once; the toggle hides them
   const matched = item.matchedFacts ?? [];
   const contradicted = item.contradictedFacts ?? [];
   const passages = evidence?.items.find((e) => item.conditionId && e.conditionId === item.conditionId)?.passages ?? [];

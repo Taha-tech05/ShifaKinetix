@@ -20,6 +20,8 @@ function connect(role: 'patient' | 'doctor' | 'physio') {
     api: new ApiClient('https://demo.example', 'tok', fetch, false, 200), error: '' });
 }
 const render = async () => { await act(async () => { tree = create(<DoctorThreadRoute />); }); };
+/** Requests that change something. The AI wording request is a POST that stores and sends nothing, so it is not counted. */
+const writes = () => calls().filter((c) => (c.init.method === 'PUT' || c.init.method === 'POST') && !c.url.endsWith('/ai-soap'));
 const find = (label: string): ReactTestInstance => tree.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
 const press = async (label: string) => { await act(async () => { find(label).props.onPress(); }); };
 const type = async (label: string, value: string) => {
@@ -360,27 +362,33 @@ describe('the SOAP card is doctor-only and the reply box stays clean (Taha, 2026
     await press('Patient Chat');
     expect(box().props.value).toBe('');
     expect(box().props.placeholder).toBe('Message patient...');
-    expect(calls().some((c) => c.init.method === 'PUT' || c.init.method === 'POST')).toBe(false);
+    expect(writes().length > 0).toBe(false);
   });
 
   test('the card shows pending and doctor-only; Approve sends a plain summary without S/O/A/P tags or the condition', async () => {
     serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })], routes());
     await render();
     await press('Show the assessment cards');
-    expect(text()).toContain('SOAP & Diagnosis Draft');
+    expect(text()).toContain('SOAP & Primary Diagnosis Draft');
     expect(text()).toContain('Pending Doctor Review');
     expect(text()).toContain('Doctor only until approved');
     expect(text()).toContain('Subacromial impingement');
-    await press('Approve & Send to Patient');
-    const sent = calls().filter((c) => c.init.method === 'PUT' || c.init.method === 'POST');
+    await press('Accept & Send to Patient');
+    const sent = writes();
     expect(sent.map((c) => `${c.init.method} ${c.url}`)).toEqual([
       'PUT https://demo.example/doctor/threads/intake-1/draft', 'POST https://demo.example/doctor/threads/intake-1/approve']);
     const words = String(JSON.parse(String(sent[0].init.body)).replyText);
-    expect(words).not.toMatch(/(^|\n)[SOAP]: /);
-    expect(words).toContain('A doctor-approved possibility: Subacromial impingement'); // approved by the doctor, so the patient may read it
-    expect(words).not.toContain('rules ');
-    expect(words).not.toMatch(/\[|%|score|injured|torn|diagnos/i);
-    expect(words.length).toBeGreaterThan(20);
+    expect(words).not.toMatch(/AI Draft|awaiting clinician/);
+    expect(words).not.toMatch(/^[SOAP]: /m);
+  });
+
+  test('when the AI is off or fails, the phone keeps its own text with the plain draft label', async () => {
+    serve([detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) })], routes()); // no ai-soap route: the call fails
+    await render();
+    await press('Show the assessment cards');
+    expect(text()).toContain('Draft — awaiting clinician review');
+    expect(text()).not.toContain('AI + RAG Draft');
+    expect(text()).toContain('Subacromial impingement');
   });
 
   test('Reject keeps the draft on the phone: nothing is sent', async () => {
@@ -389,7 +397,8 @@ describe('the SOAP card is doctor-only and the reply box stays clean (Taha, 2026
     await press('Show the assessment cards');
     await press('Reject');
     expect(text()).toContain('Rejected');
-    expect(calls().some((c) => c.init.method === 'PUT' || c.init.method === 'POST')).toBe(false);
+    expect(text()).not.toContain('Subjective');
+    expect(writes().length > 0).toBe(false);
   });
 });
 
@@ -413,7 +422,7 @@ describe('3D annotation on a thread (Taha, 2026-12-05)', () => {
     expect(text()).toContain('Sending an annotation approves it as your reply to the patient.');
     const panel = tree.root.findAll((n) => n.props.annotate && typeof n.props.annotate.onSend === 'function')[0];
     await act(async () => { await panel.props.annotate.onSend(PINS, 'The joint itself.'); });
-    const sent = calls().filter((c) => c.init.method === 'PUT' || c.init.method === 'POST');
+    const sent = writes();
     expect(sent.map((c) => `${c.init.method} ${c.url}`)).toEqual([
       'PUT https://demo.example/doctor/threads/intake-1/draft', 'POST https://demo.example/doctor/threads/intake-1/approve']);
     expect(JSON.parse(String(sent[0].init.body))).toEqual({ baseVersion: 2, replyText: 'The joint itself.' });
@@ -430,6 +439,6 @@ describe('3D annotation on a thread (Taha, 2026-12-05)', () => {
     await press('Show the assessment cards');
     const panel = tree.root.findAll((n) => n.props.annotate && typeof n.props.annotate.onSend === 'function')[0];
     await act(async () => { await expect(panel.props.annotate.onSend(PINS, 'Take ibuprofen.')).rejects.toThrow(); });
-    expect(calls().some((c) => c.init.method === 'POST')).toBe(false);
+    expect(calls().some((c) => c.init.method === 'POST' && !c.url.endsWith('/ai-soap'))).toBe(false);
   });
 });

@@ -245,6 +245,7 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
   const level = esc && (LEVELS as string[]).includes(esc.level) ? (esc.level as Level) : null;
   // the doctor-only SOAP card is built from what is loaded; the reply box stays empty. Without the report there is no card text yet.
   const cardDifferential = report?.differential?.length ? report.differential : data?.differential ?? [];
+  const loadAi = useCallback(() => threadsApi.aiSoap(api, id), [api, id]);
   const soapCard = useMemo(() => (report ? buildSoapCard({ region: report.region ?? null, facts: report.facts ?? null,
     verdict: report.gate.verdict ?? verdict, level: report.gate.level ?? level, narrowing: report.narrowing ?? null,
     topCondition: cardDifferential[0]?.condition ?? null }, tr) : null), [report, verdict, level, tr, cardDifferential]);
@@ -340,7 +341,9 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
         <CheckInsPanel api={api} intakeId={id} />
       </View>
       <SoapCard card={soapCard} alreadyApproved={draft?.status === 'approved'} canSend={escalated && !!draft && !editing}
-        onApprove={approveSummary} onSent={() => setTab('chat')} />
+        onApprove={approveSummary} onSent={() => setTab('chat')}
+        loadAi={loadAi}
+        selfCareSnippets={(report?.gate.verdict ?? verdict) === 'SAFE'} />
       <GlassCard airy padding={14} style={styles.draftCard}>
         <AppText variant="bodyStrong" color={colors.text} accessibilityRole="header">{t('doctorThreads.draftTitle')}</AppText>
         <AppText variant="secondary" color={colors.ai}>{t(draftSourceKey(draft))}</AppText>

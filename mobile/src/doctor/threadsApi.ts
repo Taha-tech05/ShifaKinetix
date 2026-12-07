@@ -102,6 +102,9 @@ export class NoConversationError extends Error {
   constructor() { super('This case has no conversation yet.'); this.name = 'NoConversationError'; }
 }
 
+export interface AiSoap { soap: { s: string; o: string; a: string; p: string } | null; sources: { title: string; source: string }[]; label: string | null }
+const NO_AI: AiSoap = { soap: null, sources: [], label: null };
+
 type Action = 'list' | 'detail' | 'draft' | 'edit' | 'approve';
 /** Plain-words errors. 401 and 403 come from the shared client already worded; the rest depend on the status. */
 export function threadError(e: unknown, action: Action): Error {
@@ -147,6 +150,20 @@ export const threadsApi = {
     const o = obj(await api.call('PUT', `/doctor/threads/${enc(id)}/draft`, body));
     return { draft: parseDraft(o.draft), warnings: parseWarnings(o.warnings) };
   }),
+  /**
+   * The grounded S/O/A/P wording the server's AI writes for the SOAP card (`POST /intakes/{id}/ai-soap`; SHIFA_AI_DRAFT=1 on the server).
+   * Never throws: off, no model, a refused output or an old server all give `soap: null` and the phone keeps its own text. Nothing is
+   * stored or sent to the patient by this call.
+   */
+  aiSoap: (api: ApiClient, intakeId: string): Promise<AiSoap> =>
+    api.call('POST', `/intakes/${enc(intakeId)}/ai-soap`, {}).then((raw): AiSoap => {
+      const o = obj(raw);
+      if (o.by !== 'ai') return NO_AI;
+      const soap = obj(o.soap);
+      const sources = arr(o.sources).map((x) => { const p = obj(x); return { title: str(p.title), source: str(p.source) }; });
+      return { soap: { s: str(soap.s), o: str(soap.o), a: str(soap.a), p: str(soap.p) }, sources,
+        label: typeof o.referenceLabel === 'string' ? o.referenceLabel : null };
+    }).catch((): AiSoap => NO_AI),
   /** `annotation` (3D pins, Taha's decision 2026-12-05) is sent only when given; its note is the draft's replyText (at most 280 characters). */
   approve: (api: ApiClient, id: string, version: number, annotation?: Annotation): Promise<{ draft: Draft; threadStatus: ThreadStatus }> => run('approve', async () => {
     const o = obj(await api.call('POST', `/doctor/threads/${enc(id)}/approve`, { version, ...(annotation ? { annotation: copyAnnotation(annotation) } : {}) }));
