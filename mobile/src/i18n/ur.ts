@@ -618,6 +618,8 @@ export const ur: Translations = {
     threadEmpty: 'ڈاکٹر کی طرف سے ابھی کوئی جواب نہیں آیا۔',
     waitingSafety: 'If you get chest pain, trouble breathing, new numbness, a hot swollen red joint with fever, or you cannot move your arm, call 1122 or go to emergency care.',
     urgentWait: 'A doctor may take time to reply. If you cannot reach a doctor, go to a clinic or emergency department today.',
+    stillSending: 'آپ کے جوابات ابھی سرور کو بھیجے جا رہے ہیں، اس لیے بات چیت ابھی شروع نہیں ہو سکتی۔',
+    tryAgain: 'دوبارہ کوشش کریں',
     threadNoIntake: 'سرور کو ابھی کوئی محفوظ جائزہ نہیں بھیجا گیا۔',
     threadNotConnected: 'سرور سے رابطہ نہیں ہے۔ ڈاکٹر کے جوابات دیکھنے کے لیے سائن اِن کریں۔',
     threadDoctorReplied: 'آپ کے ڈاکٹر نے جواب دیا ہے۔',
