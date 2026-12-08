@@ -1,0 +1,4 @@
+# False positives only: a list of screen labels in a design mock-up ("P53-Access", ...), not a credential. One line per exact finding.
+acd51dcead145da64288a38000fa5f10a08bba72:docs/design/ShifaKinetix-Unified.html:generic-api-key:333
+f947b961435a9484df628dcd17e781552ff20f9c:docs/design/ShifaKinetix-Unified.html:generic-api-key:333
+8b8de6a673f26ee41b67350988a7fd5544576fda:docs/design/ShifaKinetix-Unified.html:generic-api-key:333

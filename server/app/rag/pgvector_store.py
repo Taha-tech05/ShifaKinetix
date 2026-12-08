@@ -30,8 +30,9 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine, create_engine, text
 
+from app.config import load_env
 from app.rag.chunking import Chunk
 from app.rag.embedder import Embedder, FastEmbedder, vector_literal
 from app.rag.loaders import build_index_input
@@ -42,6 +43,8 @@ log = logging.getLogger(__name__)
 
 BACKEND_ENV = "RAG_BACKEND"          # "pgvector" turns this store on; anything else keeps the keyword index
 MIN_SIMILARITY_ENV = "RAG_MIN_SIMILARITY"
+URL_ENV = "RAG_DATABASE_URL"       # a separate database for the passages; empty uses DATABASE_URL
+LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 BATCH = 32
 TABLE = "rag_chunks"
 
@@ -214,6 +217,13 @@ def _allowed(source: str) -> bool:
 # ---------------------------------------------------------------- choosing the index at start-up
 
 
+def rag_engine() -> Engine | None:
+    """The database named by RAG_DATABASE_URL, so the reference text stays apart from the app data. None when it is not set.
+    No app tables are made in it."""
+    url = os.environ.get(URL_ENV, "").strip()
+    return create_engine(url, pool_pre_ping=True) if url else None
+
+
 def load_reference_index(engine: Engine, embedder: Embedder | None = None):
     """The index the server uses. RAG_BACKEND=pgvector on PostgreSQL: the vector store, if it holds chunks of the model in use.
     Otherwise the keyword index over RAG_CHUNKS_PATH, if set. Otherwise None (retrieval is simply absent). Never raises."""
@@ -222,7 +232,7 @@ def load_reference_index(engine: Engine, embedder: Embedder | None = None):
     if os.environ.get(BACKEND_ENV, "").strip().lower() != "pgvector":
         return retrieval.load_index_from_env()
     try:
-        index = PgVectorIndex(engine, embedder or FastEmbedder())
+        index = PgVectorIndex(rag_engine() or engine, embedder or FastEmbedder())
         if len(index) == 0:
             log.warning("RAG_BACKEND=pgvector but no chunks made by %s are stored; run: python -m app.rag.pgvector_store ingest <file>",
                         index._embedder.name)
@@ -243,7 +253,11 @@ def main(argv: list[str] | None = None) -> int:
     if not args or args[0] not in ("init", "ingest", "stats", "search"):
         print(__doc__)
         return 2
-    engine = db.make_engine()
+    load_env()
+    engine = rag_engine() or db.make_engine()
+    if args[0] in ("init", "ingest") and engine.url.host not in LOCAL_HOSTS:
+        print(f"refused: the reference text may only be stored in a database on this computer. Set {URL_ENV}.", file=sys.stderr)
+        return 1
     embedder = FastEmbedder()
     if args[0] == "init":
         ensure_schema(engine, embedder.dim)
