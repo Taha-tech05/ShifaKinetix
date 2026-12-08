@@ -68,7 +68,6 @@ export default function Profile() {
       </View>
 
       <Animated.View entering={enterDown(reduceMotion, 1, CARD_STAGGER_MS)} style={{ gap: 12 }}>
-        <ListRow icon="server-outline" title="Server (demo)" onPress={() => router.push('/server' as never)} />
         <ListRow icon="shield-checkmark-outline" title={t('profile.about')} onPress={() => router.push('/about')} />
         <ListRow
           icon="log-out-outline"

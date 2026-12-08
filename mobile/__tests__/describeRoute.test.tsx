@@ -37,9 +37,9 @@ beforeEach(() => {
 });
 afterEach(() => { act(() => tree.unmount()); delete process.env.EXPO_PUBLIC_DESCRIPTION; });
 
-test('shown after SAFE, with the draft label; declining runs the gate again and moves on', async () => {
+test('shown after SAFE with the consent text; declining runs the gate again and moves on', async () => {
   await mount();
-  expect(dump()).toContain(t('describe.draft'));
+  expect(dump()).not.toContain(t('describe.draft')); // banner removed (Taha, 2026-12-08); the consent text stays
   expect(dump()).toContain(t('describe.consentStays'));
   mockSession.checkpoint.mockClear();
   await press(t('describe.decline'));

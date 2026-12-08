@@ -343,9 +343,9 @@ describe('basics: the new chat saves exactly what the old rows saved', () => {
     expect(useSession.getState().answers).toEqual(old);
   });
 
-  it('the draft label of the live app stays', () => {
+  it('has no separate placeholder tag (Taha, 2026-12-08): the sheet header carries the draft label', () => {
     forceChatUiForTests(true);
-    expect(json(render(<Basics />))).toContain(t('followUp.placeholderTag'));
+    expect(json(render(<Basics />))).not.toContain(t('followUp.placeholderTag'));
   });
 
   it('the old UI is untouched with the flag off: its chips are still the old rows', () => {

@@ -24,16 +24,18 @@ export function DoctorHeader() {
   const t = useT();
   const id = useServer((s) => s.identity?.id) ?? '';
   return (
-    <View style={styles.top}>
+    <View>
+     <View style={styles.top}>
       <View accessible accessibilityLabel={id} style={styles.avatar}>
         <AppText variant="bodyStrong" color={colors.onAccent}>{initials(id)}</AppText>
       </View>
       <View style={styles.grow}>
-        <AppText variant="h3" numberOfLines={1} accessibilityRole="header">{t('home.hello', { name: id })}</AppText>
         <View style={styles.chip}><AppText variant="secondary" color={colors.accentText} style={styles.bold}>{t('serverUi.roleDoctorChip')}</AppText></View>
       </View>
       <FloatingControl icon={scheme === 'dark' ? 'sunny-outline' : 'moon-outline'} label={t('profile.theme')} onPress={() => setPref(scheme === 'dark' ? 'light' : 'dark')} />
       <LanguageMenu />
+     </View>
+     <AppText variant="h3" numberOfLines={2} accessibilityRole="header">{t('home.hello', { name: id })}</AppText>
     </View>
   );
 }

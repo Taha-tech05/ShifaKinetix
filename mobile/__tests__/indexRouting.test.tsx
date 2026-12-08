@@ -18,10 +18,10 @@ beforeEach(() => {
 });
 afterEach(() => { act(() => tree.unmount()); useServer.getState().disconnect(); });
 
-test('no language goes to the language page', async () => {
-  useSettings.setState({ language: null });
+test('no language yet does not open a language page: sign-in comes first (Taha, 2026-12-08)', async () => {
+  useSettings.setState({ language: null, signedIn: false });
   await render();
-  expect(target()).toBe('/language');
+  expect(target()).toBe('/login');
 });
 test('not signed in goes to login', async () => {
   useSettings.setState({ signedIn: false });

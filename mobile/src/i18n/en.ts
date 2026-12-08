@@ -599,6 +599,8 @@ export const en = {
     threadEmpty: 'No reply from a doctor yet.',
     waitingSafety: 'If you get chest pain, trouble breathing, new numbness, a hot swollen red joint with fever, or you cannot move your arm, call 1122 or go to emergency care.',
     urgentWait: 'A doctor may take time to reply. If you cannot reach a doctor, go to a clinic or emergency department today.',
+    stillSending: 'Your answers are still being sent to the server, so the chat cannot start yet.',
+    tryAgain: 'Try again',
     threadNoIntake: 'There is no saved assessment sent to the server yet.',
     threadNotConnected: 'Not connected to the server. Sign in to see replies from your doctor.',
     threadDoctorReplied: 'Your doctor has replied.',

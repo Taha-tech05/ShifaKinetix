@@ -13,7 +13,8 @@ For every patient message, in this order:
      whole history is kept.
 
 Replies are fixed sentences or the question bank's own wording, then passed through the patient text
-filter. The language model (if one is configured) can only pick the next tool; it never writes a reply.
+filter. During these steps the language model (if one is configured) can only pick the next tool. After the explanation, the patient
+AI chat answers questions with the model: typed words pass app/prompt_guard.py first, and the reply must pass it and the filter.
 """
 
 import json
@@ -22,7 +23,15 @@ from typing import Any
 
 from sqlalchemy import Connection, func, select
 
-from app import case_send, db, phrase_detector, question_muscles, store, threads
+from app import (
+    case_send,
+    db,
+    phrase_detector,
+    prompt_guard,
+    question_muscles,
+    store,
+    threads,
+)
 from app.agent import answer_patient_question, build_agent, run_turn
 from app.chat_questions import (
     FOLLOWUP_BANKS,
@@ -261,6 +270,8 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
             threads.add_message(c, intake_id, "assistant", "escalation", reply, {"gate": qa_gate["verdict"], "next": {"action": "escalate"}})
             return _result(threads.ESCALATED, reply, "escalation", qa_gate, {"action": "escalate"}, written)
         try:
+            if prompt_guard.is_injection(text):  # never shown to the model
+                raise ValueError("instruction-like text")
             saved, movements = store.gate_inputs(c, intake_id)
             narrowing = (question_muscles.narrow_from_answers(saved, region)
                          if region in question_muscles.BANKS and not movements else narrow(movements or [], region))
@@ -269,10 +280,12 @@ def handle_patient_message(c: Connection, intake_id: str, patient_id: str, text:
                                if m["role"] == "assistant" and m["kind"] == "explanation")
             ask = {"region": region, "answers": _chat_answers(c, intake_id), "muscles": muscles, "explanation": explanation}
             answer = answer_patient_question(text, **ask)
-            if blocked_reasons(answer):  # one rewrite with the reasons named; the filter still decides what is shown
-                answer = answer_patient_question(text, **ask, rewrite_because=blocked_reasons(answer))
+            problems = blocked_reasons(answer) + prompt_guard.reply_violations(answer)
+            if problems:  # one rewrite with the reasons named; the filters still decide what is shown
+                answer = answer_patient_question(text, **ask, rewrite_because=problems)
             filtered = safe_patient_text(answer, fallback_for(region))
-            reply = filtered if filtered == answer else QA_FALLBACK
+            allowed = filtered == answer and not prompt_guard.reply_violations(answer)
+            reply = prompt_guard.with_movement_line(answer) if allowed else QA_FALLBACK
         except Exception:  # noqa: BLE001 - unavailable model, timeout, or malformed context all use the fixed fallback
             reply = QA_FALLBACK
             pending = {"action": "qa"}

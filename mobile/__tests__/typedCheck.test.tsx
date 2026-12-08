@@ -108,11 +108,11 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-it('offline from the start: typing is off, the reason is shown first, and the buttons still answer', async () => {
+it('offline from the start: typing is off with no reason line, and the buttons still answer', async () => {
   disconnected();
   await mount();
   expect(input().props.editable).toBe(false);
-  expect(shown()).toContain(t('care.typedOffNotConnected'));
+  expect(shown()).not.toContain(t('care.typedOffNotConnected')); // the reason line is not shown (Taha, 2026-12-08); typing stays off
   await press('No');
   await press(t('chat.send'));
   await flush();
@@ -120,11 +120,11 @@ it('offline from the start: typing is off, the reason is shown first, and the bu
   expect(calls).toEqual([]);
 });
 
-it('connected but the server has no record of this assessment: typing is off and says so', async () => {
+it('connected but the server has no record of this assessment: typing is off', async () => {
   connected([]);
   await mount();
   expect(input().props.editable).toBe(false);
-  expect(shown()).toContain(t('care.typedOffNoRecord'));
+  expect(shown()).not.toContain(t('care.typedOffNoRecord'));
   expect(calls).toEqual([]);
 });
 
@@ -132,7 +132,7 @@ it('another assessment was uploaded but not this one: typing is off', async () =
   connected(['some-other-intake']);
   await mount();
   expect(input().props.editable).toBe(false);
-  expect(shown()).toContain(t('care.typedOffNoRecord'));
+  expect(shown()).not.toContain(t('care.typedOffNoRecord'));
 });
 
 it('losing the connection mid-question says the words were not checked, turns typing off, and it returns after /health answers', async () => {
@@ -148,7 +148,7 @@ it('losing the connection mid-question says the words were not checked, turns ty
   expect(mockSaved).toEqual([]);
   expect(useSession.getState().answers).toEqual([]);
   expect(input().props.editable).toBe(false);
-  expect(shown()).toContain(t('care.typedOffUnreachable'));
+  expect(shown()).not.toContain(t('care.typedOffUnreachable'));
 
   // the same question is still open for a tap
   await press('No');
@@ -193,5 +193,5 @@ it.each<Language>(['en', 'ur', 'roman'])('%s: every "not checked" message names 
   for (const key of BLOCKS) expect(t(key)).toContain('1122');
   const all = [...BLOCKS, ...NOT_USED_NOTICES].map((key) => t(key));
   expect(new Set(all).size).toBe(all.length);
-  expect(shown()).toContain(t('care.typedOffNotConnected'));
+  expect(input().props.editable).toBe(false);
 });
