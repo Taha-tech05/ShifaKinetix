@@ -106,10 +106,9 @@ describe('movement: trying it, and the note before it', () => {
     expect(text).toContain('Lift the arm out to the side.');
   });
 
-  it('the pre-movement note is placeholder text marked as awaiting clinician review', () => {
+  it('the pre-movement note shows its words without a separate placeholder tag (Taha, 2026-12-08)', () => {
     const text = JSON.stringify(render(<MovementNote />).toJSON());
     expect(text).toContain(t('chat.movementNote'));
-    expect(text).toContain(t('chat.movementNoteTag'));
-    expect(t('chat.movementNoteTag')).toMatch(/awaiting clinician review/);
+    expect(text).not.toContain(t('chat.movementNoteTag'));
   });
 });

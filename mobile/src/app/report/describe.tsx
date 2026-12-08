@@ -41,7 +41,6 @@ export default function Describe() {
 
   return descriptionEnabled() ? (
         <SceneSheetContent contentKey="describe" onBack={() => router.back()}>
-          <AppText variant="secondary" color={colors.caution}>{t('describe.draft')}</AppText>
           {intakeId === undefined ? null : <DescriptionStep intakeId={intakeId} regionId={regionId} onDone={() => { if (safe) void go(); else router.replace('/report/basics'); }} />}
         </SceneSheetContent>
       ) : <Redirect href={next() as never} />;

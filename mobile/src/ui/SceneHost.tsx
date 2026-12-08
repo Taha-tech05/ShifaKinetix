@@ -856,7 +856,6 @@ export function SceneHost({ leaf }: { leaf: string }) {
               </View>
               {showComposer && sheetChat ? (
                 <View style={[styles.composer, { paddingBottom: lift > 0 ? 8 : Math.max(insets.bottom, 12) }]} onLayout={(e: LayoutChangeEvent) => setBoxH(Math.round(e.nativeEvent.layout.height))}>
-                  {typedOff ? <Text style={[font.caption, { color: colors.muted, paddingBottom: 6 }]} accessibilityLiveRegion="polite">{t(typedOff)}</Text> : null}
                   <LiveComposer
                     compact={compact}
                     leading={

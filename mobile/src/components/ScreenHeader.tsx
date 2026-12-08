@@ -40,9 +40,11 @@ export function ScreenHeader({ onBack, compact = false, title, roleLabel }: Prop
             {title}
           </AppText>
         ) : null}
-        <AppText variant="secondary" color={colors.muted} style={styles.role} numberOfLines={1}>
-          {roleLabel ?? t('common.patient')}
-        </AppText>
+        {roleLabel === '' ? null : (
+          <AppText variant="secondary" color={colors.muted} style={styles.role} numberOfLines={1}>
+            {roleLabel ?? t('common.patient')}
+          </AppText>
+        )}
       </View>
       <LanguageMenu />
       <SosButton />
