@@ -143,9 +143,6 @@ export default function Basics() {
       onBack={() => router.back()}
       chat={boxFor ? { question: boxFor.lq.chat, onFreeText: open ? (text) => freeTextFor(open, text) : undefined } : undefined}
     >
-      <AppText variant="secondary" color={colors.caution}>
-        {t('followUp.placeholderTag')}
-      </AppText>
       {chatUi ? (
         blocks.slice(0, shown).map((b) => <BasicsBlock key={b.question.questionId} question={b.question} lq={b.lq} />)
       ) : (

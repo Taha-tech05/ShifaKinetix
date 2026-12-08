@@ -64,16 +64,17 @@ export default function Home() {
             label={t('profile.theme')}
             onPress={() => setPref(scheme === 'dark' ? 'light' : 'dark')}
           />
-          <View style={styles.grow}>
-            <AppText variant="h2" numberOfLines={1} accessibilityRole="header">
-              {t('home.demoName')}
-            </AppText>
-            <AppText variant="secondary" color={colors.muted} numberOfLines={1}>
-              {t('home.hello', { name: t('home.demoName') })}
-            </AppText>
-          </View>
+          <View style={styles.grow} />
           <LanguageMenu />
           <SosButton />
+        </View>
+        <View>
+          <AppText variant="h2" accessibilityRole="header">
+            {t('home.demoName')}
+          </AppText>
+          <AppText variant="secondary" color={colors.muted}>
+            {t('home.hello', { name: t('home.demoName') })}
+          </AppText>
         </View>
         <OfflineBanner />
 
