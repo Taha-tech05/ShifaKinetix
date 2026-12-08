@@ -13,7 +13,6 @@ import { useState } from 'react';
 import { randomUUID } from 'expo-crypto';
 import { openSafetySession } from '../../gate/safetySession';
 import { beginEarlyUpload } from '../../server/earlyUpload';
-import { EarlyUploadNotice } from '../../server/EarlyUploadNotice';
 
 /**
  * P6 (design): "You selected: <side and region>, <area>" as a confirm bubble with chips: Yes, that's right / Change.
@@ -66,7 +65,6 @@ export default function Confirm() {
           </AppText>
         ) : null}
       </BotBubble>
-      <EarlyUploadNotice />
       <ChipRow>
         <Chip large label={t('confirm.yes')} selected disabled={starting} onPress={() => { void continueAssessment(); }} />
         <Chip large label={t('common.change')} onPress={() => router.back()} />

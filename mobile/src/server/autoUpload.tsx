@@ -9,6 +9,7 @@ import { useServer } from './connection';
 import { autoUploadEnabled } from './defaults';
 import { markAssessmentFinished, savedAssessment, uploadSavedAssessment } from './uploadAssessment';
 import type { UploadDeps } from './uploadAssessment';
+import type { ApiClient } from '../storage/apiClient';
 import { useMemo } from 'react';
 import { useTheme } from '../ui/ThemeProvider';
 import type { Palette } from '../ui/theme';
@@ -70,6 +71,28 @@ async function upload(only?: string): Promise<AutoUploadResult> {
   });
   running = { intakeId, work };
   return work;
+}
+
+/**
+ * Before the AI chat starts: true once the server no longer holds this assessment as unfinished, sending what is left first. While it
+ * is unfinished the server answers "unclear", which would send the patient back to the safety questions. On a slow connection the
+ * upload takes a while, and it can find another upload running, so it is tried again. A server that cannot say gives true: the chat
+ * request then reports its own error.
+ */
+export async function ensureUploadFinished(api: ApiClient, intakeId: string, isCurrent: () => boolean,
+  attempts = 20, waitMs = 3000): Promise<boolean> {
+  const unfinished = async () => {
+    try {
+      const v = await api.call('GET', `/intakes/${encodeURIComponent(intakeId)}/completion`) as { completion?: unknown } | null;
+      return v?.completion === 'in_progress';
+    } catch { return false; }
+  };
+  for (let i = 0; await unfinished(); i++) {
+    if (i >= attempts || !isCurrent()) return false;
+    if (i > 0) await new Promise((done) => setTimeout(done, waitMs));
+    await upload(intakeId);
+  }
+  return true;
 }
 
 /** Sends an unconfirmed finished assessment again. Never interrupts a sign-in, and never signs a doctor or physiotherapist out. */

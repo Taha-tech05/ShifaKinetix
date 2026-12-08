@@ -618,6 +618,8 @@ export const roman: Translations = {
     threadEmpty: 'Doctor ki taraf se abhi koi jawab nahin aaya.',
     waitingSafety: 'If you get chest pain, trouble breathing, new numbness, a hot swollen red joint with fever, or you cannot move your arm, call 1122 or go to emergency care.',
     urgentWait: 'A doctor may take time to reply. If you cannot reach a doctor, go to a clinic or emergency department today.',
+    stillSending: 'Aap ke jawabaat abhi server ko bheje ja rahe hain, is liye chat abhi shuru nahin ho sakti.',
+    tryAgain: 'Dobara koshish karein',
     threadNoIntake: 'Server ko abhi koi mehfooz jaiza nahin bheja gaya.',
     threadNotConnected: 'Server se rabta nahin hai. Doctor ke jawabat dekhne ke liye sign in karein.',
     threadDoctorReplied: 'Aap ke doctor ne jawab diya hai.',

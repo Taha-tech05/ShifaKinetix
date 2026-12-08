@@ -1,7 +1,7 @@
 """Thin wrapper around the Groq-hosted model.
 
-The model is used for three things only: choosing the next tool from an allowed
-list, writing up a ranking that code already produced, and (off by default, SD-10) drafting wording for the doctor's reply to a case the
+The model is used for: choosing the next tool from an allowed list (it is never given
+the patient's words), proposing a listed option for a typed answer, answering in the patient AI chat, writing up a ranking that code already produced, and (off by default, SD-10) drafting wording for the doctor's reply to a case the
 gate has already referred. It never makes a
 safety decision. Without GROQ_API_KEY everything falls back to code.
 
@@ -19,6 +19,7 @@ import json
 import os
 import re
 
+from app import prompt_guard
 from app.config import load_env
 
 load_env()
@@ -110,6 +111,8 @@ def chat(system: str, user: str, json_mode: bool = False) -> str:
         raise LLMUnavailableError("GROQ_API_KEY is not set")
     from groq import Groq  # imported here so the server and tests run without a key
 
+    if prompt_guard.TAG_OPEN in system:  # a prompt that carries patient words: delimit them
+        user = prompt_guard.wrap(user)
     client = Groq(api_key=os.environ["GROQ_API_KEY"], timeout=TIMEOUT_SECONDS)
     extra = {"response_format": {"type": "json_object"}} if json_mode else {}
     response = client.chat.completions.create(

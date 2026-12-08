@@ -4,6 +4,7 @@ import { LogBox, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Banner } from '../components/Banner';
+import { IntroSplash } from '../components/IntroSplash';
 import { UploadRetry } from '../server/autoUpload';
 import { EarlyUploadPump } from '../server/EarlyUploadNotice';
 import { useChrome } from '../store/chrome';
@@ -45,6 +46,7 @@ export default function RootLayout() {
           <UploadRetry />
           <EarlyUploadPump />
           <Shell />
+          <IntroSplash />
         </ThemeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

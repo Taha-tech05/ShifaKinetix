@@ -63,6 +63,7 @@ The server never fails to start because of it, and a failure at search time retu
 | Variable | Meaning | Default |
 |---|---|---|
 | `RAG_BACKEND` | `pgvector` turns the vector store on; anything else keeps the keyword index | empty |
+| `RAG_DATABASE_URL` | a separate database for the passages, so `DATABASE_URL` can stay on the hosted database. `init` and `ingest` refuse any database that is not on this computer | empty (uses `DATABASE_URL`) |
 | `RAG_CHUNKS_PATH` | the local chunk file of the keyword index | empty |
 | `RAG_EMBED_MODEL` | the embedding model | `BAAI/bge-small-en-v1.5` (384 numbers per text) |
 | `RAG_MIN_SIMILARITY` | passages less similar than this (0 to 1) are dropped. **Software policy, not a medical number: tune it with the real model.** | `0` (the k nearest) |

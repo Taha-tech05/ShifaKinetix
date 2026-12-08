@@ -59,10 +59,10 @@ describe('ChatSheet', () => {
     expect(labels(noBody)).not.toContain('See the body');
   });
 
-  it('a movement question is preceded by the placeholder note with its review tag; other types have no note', () => {
+  it('a movement question is preceded by the safety note, without a separate placeholder tag; other types have no note', () => {
     const move = render(<ChatSheet messages={[]} question={movementFixture} onAnswer={() => undefined} reduceMotion />);
     expect(json(move)).toContain('Stop if the pain is sharp or you feel numbness or tingling.');
-    expect(json(move)).toContain('PLACEHOLDER text, awaiting clinician review');
+    expect(json(move)).not.toContain('PLACEHOLDER text, awaiting clinician review');
     const other = render(<ChatSheet messages={[]} question={narrowingFixture} onAnswer={() => undefined} reduceMotion />);
     expect(json(other)).not.toContain('numbness');
   });

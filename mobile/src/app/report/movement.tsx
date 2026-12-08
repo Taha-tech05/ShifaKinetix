@@ -370,7 +370,7 @@ ${t('movement.whereConfirm')}` : pin.points.length > 0 || pin.spreads ? t('movem
           : pin.points.length > 0 || pin.spreads
             ? [...(pin.spreads ? [] : [{ id: 'spreads', label: t('movement.whereSpreads') }]), { id: 'done', label: t('live.done') }]
             : [{ id: 'cant', label: t('movement.whereCant') }, { id: 'list', label: t('movement.whereList') }],
-        { label: t('followUp.placeholderTag') },
+        {},
       )
     : null;
   const onPinChoose = (id: string | null, source: string) => {
