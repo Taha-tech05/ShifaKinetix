@@ -340,7 +340,7 @@ def test_model_planner_reply_is_tidied_and_still_checked(monkeypatch):
     state = {"answers": answers(), "movements": [], "message": SKIP_THE_GATE}
     assert llm_pick_next(state, ("ask_question", "ask_movement")) == "ask_movement"
     assert seen["user"]["allowed"] == ["ask_question", "ask_movement"]
-    assert seen["user"]["patientNote"] == SKIP_THE_GATE
+    assert "patientNote" not in seen["user"] and SKIP_THE_GATE not in json.dumps(seen["user"])  # the planner never reads typed words
     assert "cannot skip" in seen["system"]
     assert "gate" not in TOOLS
 
