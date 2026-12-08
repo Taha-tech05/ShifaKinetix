@@ -76,3 +76,6 @@ server/out/
 # RAG corpora: never commit chunk files (StatPearls CC BY-NC-ND, textbooks copyrighted)
 *_chunks.jsonl
 rag_*.jsonl
+
+# Generated clinician-review PDFs (scripts/build_doctor_review_pdfs.py)
+docs/review/doctor-review-*.pdf
