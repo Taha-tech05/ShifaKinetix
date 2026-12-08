@@ -28,6 +28,7 @@ import { CareError, careError } from './careError';
 import { careErrorKey } from './careText';
 import { getEscalationReason } from './escalationApi';
 import { savedIntakeRegion } from './phoneAssessment';
+import { ensureUploadFinished } from '../server/autoUpload';
 
 interface Row { key: string; role: 'patient' | 'assistant'; text: string; aiLabel?: string; next?: import('./chatApi').ChatReply['next']; kind?: string }
 
@@ -59,6 +60,9 @@ export function AssistantChat({ api, intakeId, regionId, structureType }: Props)
   // the chip the patient tapped on the pending question, shown as selected while the answer is sent (the patient's bubble is added
   // only once the server has taken it, so a failed send leaves the question open, as the red-flag questions do)
   const [picked, setPicked] = useState<string | null>(null);
+  // the answers have not all reached the server yet, so the chat cannot start; "Try again" bumps `attempt`
+  const [unsent, setUnsent] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const reduce = useReduceMotion();
   const counter = useRef(0);
   const regionOk = isRegionEnabled(regionId);
@@ -84,7 +88,10 @@ export function AssistantChat({ api, intakeId, regionId, structureType }: Props)
       setRows(page.messages.filter((m) => m.role !== 'doctor' && m.meta.to !== 'doctor').map((m) => ({ key: `s${m.id}`, role: m.role as 'patient' | 'assistant', text: m.text,
         next: (m.meta.next as Row['next']) ?? (m.kind === 'explanation' ? { action: 'qa' } : undefined), kind: m.kind,
         aiLabel: m.role === 'assistant' ? `${AI_LABEL} · draft, awaiting clinician review` : undefined })));
-      if (page.messages.length === 0) void startChat(api, intakeId, regionKeyOf(regionId) ?? undefined, structureType ?? undefined).then((reply) => {
+      if (page.messages.length === 0) void ensureUploadFinished(api, intakeId, () => live).then(async (sent) => {
+        if (!live) return;
+        if (!sent) { setUnsent(true); return; }
+        const reply = await startChat(api, intakeId, regionKeyOf(regionId) ?? undefined, structureType ?? undefined);
         if (!live) return;
         if (reply.gate.verdict === 'RED_FLAG') { router.replace('/report/urgent'); return; }
         if (reply.gate.verdict === 'CLARIFY') { router.replace(reply.next?.questionId ? `/report/danger?review=${reply.next.questionId}` as never : '/report/danger'); return; }
@@ -94,7 +101,7 @@ export function AssistantChat({ api, intakeId, regionId, structureType }: Props)
       }).catch((e) => { if (live) fail(e); });
     }).catch((e) => { if (live) fail(e); });
     return () => { live = false; };
-  }, [ready, api, intakeId, fail, regionId, structureType]);
+  }, [ready, api, intakeId, fail, regionId, structureType, attempt]);
   // the gate escalated the thread: the urgent card shakes once (and a guarded haptic fires); none under reduced motion
   const shake = useShake(escalated);
 
@@ -161,7 +168,7 @@ export function AssistantChat({ api, intakeId, regionId, structureType }: Props)
   const pending = [...rows].reverse().find((r) => r.role === 'assistant')?.next;
   const questionPending = pending?.action === 'ask_question' && pending.questionId && pending.options ? pending : null;
   const qa = pending?.action === 'qa' || rows.some((r) => r.kind === 'explanation');
-  const starting = rows.length === 0 && !error;
+  const starting = rows.length === 0 && !error && !unsent;
 
   return (
     <View style={styles.stack}>
@@ -202,6 +209,12 @@ export function AssistantChat({ api, intakeId, regionId, structureType }: Props)
         <Animated.View testID="assistant-loading" entering={enterDown(reduce)}>
           <BotBubble label={t('chat.typing')}><DotsRow reduceMotion={reduce} /></BotBubble>
         </Animated.View>
+      ) : null}
+      {unsent ? (
+        <>
+          <HelperCallout testID="assistant-unsent" icon="cloud-upload-outline" text={t('care.stillSending')} />
+          <Button label={t('care.tryAgain')} variant="outline" onPress={() => { setUnsent(false); setAttempt((n) => n + 1); }} />
+        </>
       ) : null}
       <OfflineBanner />
       {error ? <HelperCallout testID="assistant-error" icon="alert-circle-outline" text={t(careErrorKey(error))} /> : null}
