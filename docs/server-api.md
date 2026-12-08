@@ -424,7 +424,7 @@ A configured language model can only choose the next tool; it never writes a rep
 | `GET /doctor/threads/{id}` | doctor | History, escalation reason, latest draft, every draft version. |
 | `POST /doctor/threads/{id}/draft` | doctor | New AI draft as a new version. 409 unless escalated. |
 | `PUT /doctor/threads/{id}/draft` `{baseVersion, soap?, replyText?}` | doctor | Doctor edit as a new version. 409 if `baseVersion` is not the latest, so edits never overwrite each other. Returns `warnings` if the wording would be blocked by the patient text filter (drug, dose, diagnosis, injury wording). A draft with warnings is saved, but cannot be approved. |
-| `POST /doctor/threads/{id}/approve` `{version}` | doctor | Approves the latest version; its reply text becomes a doctor message the patient can read. `422 REPLY_BLOCKED` if the patient text filter flags the stored reply text: nothing is sent and the thread stays escalated. Only an approved draft ever reaches the patient. |
+| `POST /doctor/threads/{id}/approve` `{version}` | doctor | Approves the latest version; its reply text becomes a doctor message the patient can read. A doctor's approved reply is sent as written, even if the patient text filter flags it (decision by Taha, 2026-12-08). Only an approved draft ever reaches the patient. |
 
 The SOAP draft (`subjective`, `objective`, `assessment`, `plan`) is built by code from the patient's words and
 the gate result. It carries no ranking or differential for a patient the gate has stopped. It is labelled
@@ -759,7 +759,7 @@ Draft, awaiting clinician review. Demo only, not for real patients. Where an old
 - Which regions are switched on has **not** changed: only the shoulder.
 
 ### Server rules added for SD-1, SD-2, SD-9 and SD-12
-- **Approval is refused for a flagged reply (SD-1):** `422 REPLY_BLOCKED`. The message names the reasons (for example `drug, dose`), never the reply text. A stale version is still `409 STALE_DRAFT`. The filter is word based, so it can also refuse a harmless sentence: the doctor rewords it. It does not catch every unsafe wording.
+- **Flagged replies (SD-1, replaced):** A doctor's approved reply is sent as written, even if the patient text filter flags it (decision by Taha, 2026-12-08). The warnings returned on save are information only. A stale version is still `409 STALE_DRAFT`.
 - **`could_not_run` (SD-2):** `POST /answers/match` accepts `report_unavailable` (true or false, default false). When true, the reply also has `could_not_run`: true if there was no model, the model failed, its output was unusable, or the instruction screen kept the text from the model (the screen can also catch an honest sentence). By DEC-7 the phone must then save nothing and leave the question open. A phrase hit, "unclear" and low confidence give false. **Without `report_unavailable` the reply is unchanged**, because the phone refuses a reply with a key it does not know. **The phone does not send it yet.**
 - **Audit (SD-9):** when only the hold for an opened question turns a chat result from SAFE into CLARIFY, one more row is written with cause `chat_message_held`. Earlier rows stay. Chat audit rows now record the rule version of the intake's own region (before, they recorded the shoulder's).
 - **Patient muscle list (SD-12):** `musclesThatMayBeInvolved`, and the chat reply that lists them, are in name order, not score order. Which muscles are chosen is unchanged. The doctor report is unchanged.
@@ -774,7 +774,7 @@ thread: the thread stays `open`, so a later red flag escalates as before and the
 | `POST /intakes/{id}/send` (no body) | the patient, own assessment | `{intakeId, state, sentAt, repliedAt, gate: {verdict, level}, message}`. Safe to repeat. The gate runs and is audited (`case_send`). A red flag is never "sent": it escalates, `state` is `escalated`, `message` is the fixed referral of the region (otherwise `null`). `409 NOTHING_TO_SEND` if no answer is stored |
 | `GET /intakes/{id}/send` | the patient (own) or a doctor | `{intakeId, state, sentAt, repliedAt}` |
 | `GET /doctor/sent?limit=&offset=` | a doctor | `{cases: [{intakeId, state, sentAt, repliedAt, patientId, patientName, region, lastGateVerdict}], total}`, newest first; `limit` 1 to 200, default 50. `lastGateVerdict` is the last audit row, not a fresh result |
-| `POST /doctor/sent/{id}/reply` `{replyText}` | a doctor | One reply per case, 1 to 2000 characters; `{intakeId, state, sentAt, repliedAt}`. The gate runs first (`sent_case_reply`). `404 CASE_NOT_SENT`, `422 REPLY_MALFORMED`, `422 REPLY_BLOCKED` (the patient-text filter), `409 ALREADY_REPLIED`, `409 CASE_ESCALATED` |
+| `POST /doctor/sent/{id}/reply` `{replyText}` | a doctor | One reply per case, 1 to 2000 characters; `{intakeId, state, sentAt, repliedAt}`. The gate runs first (`sent_case_reply`). `404 CASE_NOT_SENT`, `422 REPLY_MALFORMED`, `409 ALREADY_REPLIED`, `409 CASE_ESCALATED` |
 
 `state` is `not_sent`, `sent`, `replied` or `escalated`. `escalated` wins over the others.
 
@@ -937,7 +937,7 @@ patient's chat page and reply refuse unknown keys, so the page key is sent only 
 | `POST /intakes/{id}/chat` hourly limit | At most 30 patient messages in the last hour for a message to the doctor, then `429 RATE_LIMITED` and nothing is stored. **A message with a danger phrase is never refused.** 30 is a storage guard, not a medical value |
 | `GET /intakes/{id}/chat?include=messaging` | Adds `doctorMessaging: {canSend, reason}`; add `&lang=en`, `ur` or `roman` for the patient's language (default English, else `422 LANG_UNKNOWN`). `reason` is `null`, `region_not_enabled` (its danger phrases are not checked), `language_not_enabled`, `emergency_care` (only 1122) or `case_not_sent`. Without `include` the page is exactly as before. Any other `include` is `422 INCLUDE_UNKNOWN` |
 | `GET /doctor/threads`, `GET /doctor/threads/{id}`, `GET /doctor/sent` | Adds `awaitingDoctor` and `lastPatientMessageAt`. `awaitingDoctor` is true when a patient message is newer than the last approved doctor reply. Opening, reading or saving a draft never clears it |
-| `POST /doctor/sent/{id}/followups` `{replyText, lastSeenMessageId}` | A further reply to a sent case that has its first reply. `lastSeenMessageId` is the newest message the doctor has read. `409 NO_FIRST_REPLY`, `409 STALE_THREAD` (the patient wrote since), `409 CASE_ESCALATED` (a danger sign: the escalation is kept), `422 REPLY_BLOCKED` (the text filter), `422 FOLLOWUP_MALFORMED`, `404 CASE_NOT_SENT`. The same request again stores nothing twice. Recorded as `followed_up_sent_case`. SD-4's access rule applies |
+| `POST /doctor/sent/{id}/followups` `{replyText, lastSeenMessageId}` | A further reply to a sent case that has its first reply. `lastSeenMessageId` is the newest message the doctor has read. `409 NO_FIRST_REPLY`, `409 STALE_THREAD` (the patient wrote since), `409 CASE_ESCALATED` (a danger sign: the escalation is kept), `422 FOLLOWUP_MALFORMED`, `404 CASE_NOT_SENT`. The same request again stores nothing twice. Recorded as `followed_up_sent_case`. SD-4's access rule applies |
 
 The first reply to a sent case stays `POST /doctor/sent/{id}/reply` (one only). On an escalated thread a doctor already sends further
 replies by saving a draft and approving it.
@@ -970,7 +970,7 @@ no clinician review is claimed. Checks: `server/app/annotation.py`, the same as 
 - An annotated reply is at most 280 characters (a plain one stays at 2000). Anything else, including `annotation: null`, is
   `422 ANNOTATION_MALFORMED` and nothing is stored.
 - Everything else is unchanged: who may open the case is checked first; the gate runs and a red flag escalates (`409 CASE_ESCALATED`);
-  the filter refuses (`422 REPLY_BLOCKED`); stale and already-approved drafts are refused as before; the audit records the same doctor
+  the text filter does not block a doctor's reply; stale and already-approved drafts are refused as before; the audit records the same doctor
   action. A follow-up retry counts as the same request only when its words, `lastSeenMessageId` and annotation are all the same.
 - The annotation is stored as `meta.annotation` (a normalized copy) on the doctor message. `GET /intakes/{id}/chat` (patient and doctor)
   and `GET /doctor/threads/{id}` return each message's `meta`, so both sides read it there.
