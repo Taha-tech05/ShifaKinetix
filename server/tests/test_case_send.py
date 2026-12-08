@@ -131,17 +131,12 @@ def test_a_danger_phrase_in_chat_after_sending_still_holds_and_a_tap_still_escal
     assert state(api, patient, intake)["state"] == "escalated"
 
 
-@pytest.mark.parametrize("words,reason", [
-    ("Take ibuprofen 400 mg tonight.", "drug"), ("You have a fracture.", "definite_diagnosis"),
-])
-def test_a_flagged_reply_is_refused_and_the_case_can_still_be_answered(api, patient, doctor, words, reason):
+@pytest.mark.parametrize("words", ["Take ibuprofen 400 mg tonight.", "You have a fracture."])
+def test_the_doctors_reply_is_sent_as_written(api, patient, doctor, words):
     intake = safe_intake(api, patient, "hip", "filtered")
     send(api, patient, intake)
-    refused = answer(api, doctor, intake, words)
-    assert refused.status_code == 422 and refused.json()["detail"]["code"] == "REPLY_BLOCKED"
-    assert reason in refused.json()["detail"]["message"] and words not in refused.text
-    assert chat_page(api, patient, intake)["messages"] == [] and state(api, patient, intake)["state"] == "sent"
-    assert answer(api, doctor, intake).status_code == 200
+    assert answer(api, doctor, intake, words).status_code == 200
+    assert [m["text"] for m in chat_page(api, patient, intake)["messages"]] == [words]
 
 
 @pytest.mark.parametrize("body", [{}, {"replyText": ""}, {"replyText": "   "}, {"replyText": 4}, {"replyText": "a" * 2001}])

@@ -249,12 +249,11 @@ def test_a_follow_up_is_refused_when_the_patient_wrote_since(api, patient, docto
     assert follow_up(api, doctor, "case").status_code == 200  # after reading it
 
 
-def test_a_flagged_follow_up_is_never_delivered(api, patient, doctor):
+def test_a_follow_up_naming_a_drug_and_dose_is_delivered(api, patient, doctor):
     sent_case(api, patient)
     first_reply(api, doctor, "case")
-    refused = follow_up(api, doctor, "case", text="Take 500 mg of ibuprofen twice a day.")
-    assert refused.status_code == 422 and code(refused) == "REPLY_BLOCKED"
-    assert len(doctor_messages(api, patient, "case")) == 1
+    assert follow_up(api, doctor, "case", text="Take 500 mg of ibuprofen twice a day.").status_code == 200
+    assert len(doctor_messages(api, patient, "case")) == 2
 
 
 def test_a_follow_up_after_a_danger_sign_is_refused_and_the_escalation_is_kept(api, patient, doctor):

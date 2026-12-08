@@ -57,12 +57,11 @@ def test_every_old_key_of_the_thread_detail_is_still_there(api, patient, doctor)
     assert {"thread", "messages", "latestDraft", "draftHistory"} <= set(detail(api, doctor, "red"))
 
 
-def test_a_flagged_draft_still_cannot_be_approved(api, patient, doctor):
+def test_a_draft_with_warnings_can_be_approved(api, patient, doctor):
     sync_all(api, patient, "red", danger_case("shoulder")["answers"], "shoulder")
     version = save(api, doctor, "red", "You have a fracture.")["draft"]["version"]
     assert detail(api, doctor, "red")["latestDraftWarnings"]
-    refused = api.post("/doctor/threads/red/approve", headers=doctor, json={"version": version})
-    assert refused.status_code == 422 and code(refused) == "REPLY_BLOCKED"
+    assert api.post("/doctor/threads/red/approve", headers=doctor, json={"version": version}).status_code == 200
 
 
 # ---------------------------------------------------------------- completion in the doctor report

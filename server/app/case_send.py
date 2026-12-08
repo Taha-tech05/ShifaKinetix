@@ -110,7 +110,7 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
 
     @app.post("/doctor/sent/{intake_id}/reply")
     def reply(intake_id: str, body: dict[str, Any] = Body(...), user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
-        """The doctor's own words, filtered like every approved reply (SD-1). The gate runs first: a red flag escalates."""
+        """The doctor's own words, sent as written (decision by Taha, 2026-12-08). The gate runs first: a red flag escalates."""
         text = body.get("replyText")
         with engine.begin() as c:
             readable_intake(c, intake_id, user)
@@ -124,10 +124,6 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
             _escalate_if_red_flag(c, intake_id, row["patient_id"], gate, "sent_case_reply")
             escalated = state_of(c, intake_id)["state"] == ESCALATED
             if not escalated:
-                reasons = threads.reply_warnings(text)
-                if reasons:
-                    raise error(422, "REPLY_BLOCKED",
-                                f"This reply cannot be sent to a patient ({', '.join(reasons)}). Reword it.")
                 claimed = c.execute(update(db.case_sends)
                                     .where(db.case_sends.c.intake_id == intake_id, db.case_sends.c.replied_at.is_(None))
                                     .values(replied_at=datetime.now(UTC), replied_by=user["id"]))
@@ -148,8 +144,8 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
     @app.post("/doctor/sent/{intake_id}/followups")
     def follow_up(intake_id: str, body: dict[str, Any] = Body(...), user: dict[str, Any] = Depends(doctor)) -> dict[str, Any]:
         """A further reply to a sent case that already has its first reply. `lastSeenMessageId` is the newest patient message the
-        doctor has read: if the patient wrote since, nothing is sent (`409 STALE_THREAD`). The text filter and the gate apply as
-        for the first reply. The same lastSeenMessageId and words again store nothing twice."""
+        doctor has read: if the patient wrote since, nothing is sent (`409 STALE_THREAD`). The gate applies as for the
+        first reply. The same lastSeenMessageId and words again store nothing twice."""
         with engine.begin() as c:
             readable_intake(c, intake_id, user)  # who may open the case comes first, before anything about the body
             text, seen = body.get("replyText"), body.get("lastSeenMessageId")
@@ -166,9 +162,6 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 raise error(409, "CASE_ESCALATED", "This case has a danger sign. Answer it in the escalated thread.")
             if threads.newest_patient_message_id(c, intake_id) > seen:
                 raise error(409, "STALE_THREAD", "The patient wrote since you last read the thread. Read it, then reply.")
-            reasons = threads.reply_warnings(text)
-            if reasons:
-                raise error(422, "REPLY_BLOCKED", f"This reply cannot be sent to a patient ({', '.join(reasons)}). Reword it.")
             doctor_messages = [m for m in threads.messages(c, intake_id) if m["role"] == "doctor"]
             last = doctor_messages[-1] if doctor_messages else None
             if last and last["meta"].get("followUp") and last["meta"].get("lastSeen") == seen and last["text"] == text.strip() \

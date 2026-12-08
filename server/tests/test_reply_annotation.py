@@ -116,16 +116,12 @@ def test_an_annotated_note_is_at_most_280_characters(api, patient, doctor):
     assert follow_up(api, doctor, "case", {"replyText": "b" * 281}).status_code == 200  # the plain limit is unchanged
 
 
-def test_the_reply_filter_still_blocks_an_annotated_note(api, patient, doctor):
+def test_an_annotated_note_naming_a_drug_is_sent(api, patient, doctor):
     sent_case(api, patient)
-    bad = {"replyText": "Take ibuprofen 400 mg tonight.", "annotation": PINS}
-    refused = reply(api, doctor, "case", bad)
-    assert refused.status_code == 422 and code(refused) == "REPLY_BLOCKED"
-    assert doctor_messages(api, doctor, "case") == []
-    first_reply(api, doctor, "case")
-    refused = follow_up(api, doctor, "case", bad)
-    assert refused.status_code == 422 and code(refused) == "REPLY_BLOCKED"
-    assert len(doctor_messages(api, doctor, "case")) == 1
+    body = {"replyText": "Take ibuprofen 400 mg tonight.", "annotation": PINS}
+    assert reply(api, doctor, "case", body).status_code == 200
+    assert follow_up(api, doctor, "case", body).status_code == 200
+    assert len(doctor_messages(api, doctor, "case")) == 2
 
 
 @pytest.mark.parametrize("extra", [{"extra": 1}, {"annotations": PINS}])
@@ -186,7 +182,6 @@ def test_an_annotated_approval_needs_a_short_note(api, escalated, doctor):
     assert approve(api, doctor, {"version": 2}).status_code == 200  # the same long reply without pins is fine
 
 
-def test_the_reply_filter_still_blocks_an_annotated_approval(api, escalated, doctor):
+def test_an_annotated_approval_naming_a_drug_is_sent(api, escalated, doctor):
     assert edit(api, doctor, "Take ibuprofen 400 mg tonight.").status_code == 200
-    blocked = approve(api, doctor, {"version": 2, "annotation": PINS})
-    assert blocked.status_code == 422 and code(blocked) == "REPLY_BLOCKED"
+    assert approve(api, doctor, {"version": 2, "annotation": PINS}).status_code == 200

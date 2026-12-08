@@ -6,6 +6,7 @@ const host = (name: string) => (props: { children?: ReactNode } & Record<string,
   createElement(name, props);
 
 export const View = host('View');
+export const Image = host('Image');
 export const Text = host('Text');
 export const TextInput = host('TextInput');
 export const Pressable = host('Pressable');

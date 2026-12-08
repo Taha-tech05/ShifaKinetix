@@ -6,7 +6,7 @@ import DoctorThreadRoute from '../src/app/doctor/threads/[id]';
 import { useServer } from '../src/server/connection';
 import { ApiClient } from '../src/storage/apiClient';
 import { detail, draft, SOAP } from './support/doctorThreadsFixtures';
-import { resetDraftChecks } from '../src/doctor/draftChecks';
+
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { status });
@@ -42,7 +42,6 @@ function serve(details: unknown[], others: Record<string, [unknown, number?]> = 
 /** The server's own untouched draft: the one version that may be approved without being saved on this phone. */
 const fixed = () => detail({ latestDraft: draft(2, { author: 'ai', status: 'draft' }) });
 beforeEach(() => {
-  resetDraftChecks();
   request = jest.spyOn(globalThis, 'fetch');
   jest.spyOn(expoRouter, 'useLocalSearchParams').mockReturnValue({ id: 'intake-1' });
 });
@@ -173,38 +172,24 @@ describe('the doctor detail', () => {
     await press('Patient Chat');
     expect(text()).toContain('AI Draft — Unreviewed');
     await press('Clinical Review & 3D');
-    expect(blocked()).toBe(true); // not the fixed text: it must be saved and checked first
+    expect(blocked()).toBe(false);
   });
 
-  test('an edit this phone did not save cannot be approved until it is checked', async () => {
-    serve([detail()]);
-    await render();
-    await press('Clinical Review & 3D');
-    expect(blocked()).toBe(true);
-    expect(text()).toContain('this phone has not checked this wording');
-  });
-
-  test.each([[['Names a drug: ibuprofen'], true], [[], false]])('after saving with warnings %j, approval blocked: %s', async (warnings, isBlocked) => {
+  test.each([[['Names a drug: ibuprofen']], [[]]])('after saving with warnings %j, approval stays on', async (warnings) => {
     serve([detail(), detail({}, 3)], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings }] });
     await render();
     await press('Clinical Review & 3D');
     await press('Edit draft');
     await type('Reply to the patient', 'Take rest.');
     await press('Save edit');
-    expect(blocked()).toBe(isBlocked);
-    if (isBlocked) expect(text()).toContain('the wording check flagged this reply');
-    act(() => tree.unmount());
-    serve([detail({}, 3)]); // the screen is opened again in the same run: the result of the check is kept
-    await render();
-    await press('Clinical Review & 3D');
-    expect(blocked()).toBe(isBlocked);
+    expect(blocked()).toBe(false);
     expect(calls().some((c) => c.url.endsWith('/approve'))).toBe(false);
   });
 
   const sendButton = () => find('Send reply');
   const isOff = (n: ReactTestInstance) => n.props.disabled === true || n.props.accessibilityState?.disabled === true;
 
-  test.each([[[], true], [['Names a drug: ibuprofen'], false]])('composer: Send saves the words as a draft; warnings %j, asks to confirm: %s', async (warnings, asks) => {
+  test.each([[[], true], [['Names a drug: ibuprofen'], true]])('composer: Send saves the words as a draft; warnings %j, asks to confirm: %s', async (warnings, asks) => {
     serve([detail(), detail({}, 3)], { 'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings }] });
     await render();
     await press('Patient Chat');
@@ -429,16 +414,17 @@ describe('3D annotation on a thread (Taha, 2026-12-05)', () => {
     expect(JSON.parse(String(sent[1].init.body))).toEqual({ version: 3, annotation: PINS });
   });
 
-  test('a flagged note is not approved', async () => {
+  test('a note with a wording warning is still approved when the doctor sends it', async () => {
     serve([detail()], {
       'GET https://demo.example/auth/me': [{ id: 'demo', role: 'doctor' }],
       'GET https://demo.example/intakes/intake-1/doctor-report': [REPORT],
       'PUT https://demo.example/doctor/threads/intake-1/draft': [{ draft: draft(3), warnings: ['drug'] }],
+      'POST https://demo.example/doctor/threads/intake-1/approve': [{ draft: draft(4, { status: 'approved' }), threadStatus: 'doctor_replied' }],
     });
     await render();
     await press('Show the assessment cards');
     const panel = tree.root.findAll((n) => n.props.annotate && typeof n.props.annotate.onSend === 'function')[0];
-    await act(async () => { await expect(panel.props.annotate.onSend(PINS, 'Take ibuprofen.')).rejects.toThrow(); });
-    expect(calls().some((c) => c.init.method === 'POST' && !c.url.endsWith('/ai-soap'))).toBe(false);
+    await act(async () => { await panel.props.annotate.onSend(PINS, 'Take ibuprofen.'); });
+    expect(calls().some((c) => c.url.endsWith('/approve'))).toBe(true);
   });
 });

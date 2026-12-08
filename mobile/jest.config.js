@@ -9,6 +9,7 @@ module.exports = {
   testMatch: ['<rootDir>/__tests__/**/*.test.{ts,tsx}'],
   // component tests use a tiny react-native stand-in instead of the native runtime
   moduleNameMapper: {
+    '\.png$': '<rootDir>/__tests__/support/image.ts',
     // three is ES-modules only: load its module build and turn it into CommonJS (see transform below)
     '^three$': '<rootDir>/node_modules/three/build/three.module.js',
     '^react-native$': '<rootDir>/__tests__/support/react-native.tsx',

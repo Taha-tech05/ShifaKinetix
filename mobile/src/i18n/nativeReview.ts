@@ -533,8 +533,6 @@ export const AWAITING_NATIVE_REVIEW: TKey[] = [
   'doctorThreads.editedLabel',
   'doctorThreads.showReport',
   'doctorThreads.hideReport',
-  'doctorThreads.approveFlagged',
-  'doctorThreads.approveUnchecked',
   'doctorThreads.composerLabel',
   'doctorThreads.composerSend',
   'doctorThreads.composerOff',

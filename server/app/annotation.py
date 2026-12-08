@@ -1,7 +1,6 @@
 """A doctor's 3D annotation on a reply (Taha's decisions, 2026-12-05).
 
-The doctor pins structures, or marks spots, on the 3D body and writes a short note. The note is the reply text itself, so the reply
-filter still decides what the patient sees; the pins travel beside it as `annotation` and are stored in the doctor message's meta.
+The doctor pins structures, or marks spots, on the 3D body and writes a short note. The note is the reply text itself, sent as the doctor wrote it; the pins travel beside it as `annotation` and are stored in the doctor message's meta.
 Accepted on the sent-case reply routes (case_send.py) and on the thread approve route (chat_api.py).
 
 Same rules as `isValidAnnotation` in mobile/src/chat/annotation.ts:

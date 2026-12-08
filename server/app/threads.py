@@ -5,7 +5,7 @@ sign arrives after a reply (note_new_danger). It never returns to open.
 Messages and drafts are append-only (see db.py), so escalation keeps the whole conversation and
 every draft version. The SOAP draft is built by code from what the patient said and what the gate
 decided. It never contains a ranking or a diagnosis for a patient the gate has stopped, and its
-patient-facing text must pass the same text filter as every patient-visible string.
+code-built patient-facing text passes the patient text filter; the doctor's approved words are not blocked.
 """
 
 import json
@@ -305,17 +305,9 @@ def draft_problems(soap: Any, reply_text: Any) -> list[str]:
 def reply_warnings(reply_text: str) -> list[str]:
     """Patient-facing wording the text filter would block (drug, dose, definite diagnosis, injury wording).
 
-    A draft with a warning can be saved and edited, but not approved (docs/pending.md SD-1), so it never reaches the patient.
+    Information for the doctor only: what a doctor edits and approves is sent as written (decision by Taha, 2026-12-08).
     """
     return blocked_reasons(reply_text)
-
-
-class ReplyBlocked(Exception):
-    """The latest draft's reply text is flagged by the patient-text filter. Carries the reason names only, never the text."""
-
-    def __init__(self, reasons: list[str]) -> None:
-        super().__init__(", ".join(reasons))
-        self.reasons = reasons
 
 
 def approve(c: Connection, intake_id: str, doctor_id: str, version: int,
@@ -329,9 +321,6 @@ def approve(c: Connection, intake_id: str, doctor_id: str, version: int,
         raise ValueError(f"stale: latest version is {latest['version']}")
     if latest["status"] == "approved":
         raise ValueError("already approved")
-    reasons = reply_warnings(latest["replyText"])  # checked here, on the stored text, not on what the phone says it checked
-    if reasons:
-        raise ReplyBlocked(reasons)
     approved = add_draft(c, intake_id, doctor_id, "approved", latest["soap"], latest["replyText"])
     meta: dict[str, Any] = {"draftVersion": approved["version"], "approvedBy": doctor_id}
     if annotation is not None:

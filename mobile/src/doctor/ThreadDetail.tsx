@@ -25,7 +25,7 @@ import { useTheme } from '../ui/ThemeProvider';
 import { CaseAssignment } from './CaseAssignment';
 import { CheckInsPanel } from './CheckInsPanel';
 import { FollowUpChips } from './FollowUpChips';
-import { approvalState, isFixedDraft, recordDraftCheck } from './draftChecks';
+import { isFixedDraft } from './draftChecks';
 import { NoConversationError, threadsApi } from './threadsApi';
 import type { Draft, ThreadDetailData, ThreadStatus } from './threadsApi';
 import { buildSoapCard } from './soapDraft';
@@ -177,7 +177,6 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
   const save = () => draft && act(async () => {
     const soap = { ...draft.soap, objective: lines(objective), plan: lines(plan), assessment: { ...draft.soap.assessment, ...(note.trim() || draft.soap.assessment.note !== undefined ? { note: note.trim() } : {}) } };
     const res = await threadsApi.saveEdit(api, id, { baseVersion: draft.version, soap, replyText: reply });
-    recordDraftCheck(id, res.draft.version, res.warnings);
     setWarnings(res.warnings); setEditing(false); setNotice(t('doctorThreads.saved'));
   });
   const sendMessage = async (again?: string) => {
@@ -186,53 +185,47 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
     setConfirming(false); setWarnings([]); setSending(true);
     const ok = await act(async () => {
       const res = await threadsApi.saveEdit(api, id, { baseVersion: draft.version, replyText: words });
-      recordDraftCheck(id, res.draft.version, res.warnings);
       setWarnings(res.warnings); setMessage('');
       setNotice(t('doctorThreads.saved'));
-      setConfirming(res.warnings.length === 0); // never sent without the doctor's confirmation, and never while flagged
+      setConfirming(true); // never sent without the doctor's confirmation; wording warnings are information only
     });
     setSending(false);
     // a failed send stays in the chat as "Not sent. Tap to retry" with the same words (the box keeps them too, for editing)
     setUnsent(ok ? null : words);
   };
-  /** The plain care summary from the SOAP card: saved as the reply text, checked by the server's filter, then approved. Throws if it fails. */
+  /** The plain care summary from the SOAP card: saved as the reply text, then approved. Throws if it fails. */
   const approveSummary = async (words: string) => {
     if (!draft) throw new Error('no draft');
     setError(''); setNotice('');
     try {
       const res = await threadsApi.saveEdit(api, id, { baseVersion: draft.version, replyText: words });
-      recordDraftCheck(id, res.draft.version, res.warnings);
-      if (res.warnings.length > 0) { setWarnings(res.warnings); throw new Error('flagged'); }
       await threadsApi.approve(api, id, res.draft.version);
       setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
     } catch (e) {
-      if (!(e instanceof Error && e.message === 'flagged')) setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle'));
+      setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle'));
       throw e;
     } finally {
       await load(false);
     }
   };
-  const approve = () => draft && canApprove && act(async () => {
+  const approve = () => draft && act(async () => {
     await threadsApi.approve(api, id, draft.version);
     setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
   });
   /**
    * "Annotate & Send to Patient" on a thread (Taha's decision, 2026-12-05): the doctor's Send in the annotate bar is the explicit
    * approval. The note becomes the draft's reply text (a new version; SOAP unchanged), then that version is approved with the pins.
-   * A flagged note (drug, dose, ...) is not approved: the warnings are shown and the bar offers Retry. Failures re-throw so the bar
-   * keeps the pins and note.
+   * Failures re-throw so the bar keeps the pins and note.
    */
   const sendAnnotation = async (annotation: Annotation, words: string) => {
     if (!draft) throw new Error('no draft');
     setError(''); setNotice('');
     try {
       const res = await threadsApi.saveEdit(api, id, { baseVersion: draft.version, replyText: words });
-      recordDraftCheck(id, res.draft.version, res.warnings);
-      if (res.warnings.length > 0) { setWarnings(res.warnings); throw new Error('flagged'); }
       await threadsApi.approve(api, id, res.draft.version, annotation);
       setConfirming(false); setWarnings([]); setNotice(t('doctorThreads.approvedDone'));
     } catch (e) {
-      if (!(e instanceof Error && e.message === 'flagged')) setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle'));
+      setError(e instanceof Error ? e.message : t('doctorThreads.errorTitle'));
       throw e;
     } finally {
       await load(false);
@@ -273,8 +266,6 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
   const name = thread.patientName?.trim() || t('doctorThreads.patientFallback', { id: thread.patientId });
   const escalated = thread.status === 'escalated';
   const approvable = !!draft && draft.status !== 'approved' && !editing && escalated;
-  const check = draft ? approvalState(id, draft) : 'unchecked';
-  const canApprove = approvable && check === 'ok';
   // the plain reason is the gate's own text for the first rule it fired; until the report is open, the chip says what the escalation recorded
   const reason = report?.gate.firedRules[0]?.reason ?? (esc ? `${esc.verdict} · ${esc.level}` : null);
   const items = messageItems(data.messages, tr, t('doctorThreads.aiLabel'));
@@ -297,7 +288,7 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
     </View>
   );
 
-  // warnings, the confirm step and why approval is blocked: drawn in whichever tab is open (only one is mounted)
+  // wording warnings and the confirm step: drawn in whichever tab is open (only one is mounted)
   const approval = (
     <>
       {warnings.length ? (
@@ -306,7 +297,7 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
           {warnings.map((w, i) => <AppText key={i} color={colors.caution}>{w}</AppText>)}
         </View>
       ) : null}
-      {confirming && draft && canApprove ? (
+      {confirming && draft && approvable ? (
         <View accessibilityRole="alert" style={[styles.warn, { borderColor: colors.accent, backgroundColor: colors.accentTint }]}>
           <AppText variant="bodyStrong" color={colors.text}>{t('doctorThreads.confirmTitle')}</AppText>
           <AppText color={colors.muted}>{t('doctorThreads.confirmBody')}</AppText>
@@ -314,9 +305,6 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
           <Button label={t('doctorThreads.confirmYes')} disabled={busy} onPress={() => void approve()} />
           <Button variant="outline" label={t('doctorThreads.cancel')} onPress={() => setConfirming(false)} />
         </View>
-      ) : null}
-      {approvable && !canApprove && !confirming ? (
-        <AppText accessibilityRole="alert" color={colors.caution}>{t(check === 'flagged' ? 'doctorThreads.approveFlagged' : 'doctorThreads.approveUnchecked')}</AppText>
       ) : null}
     </>
   );
@@ -364,7 +352,7 @@ export function ThreadDetail({ api, id, onBack }: { api: ApiClient; id: string; 
           <View style={{ gap: spacing.sm }}>
             {escalated ? <Button label={t('doctorThreads.generate')} disabled={busy} onPress={() => void generate()} /> : null}
             {draft && thread.status !== 'doctor_replied' ? <Button variant="outline" label={t('doctorThreads.edit')} disabled={busy} onPress={startEdit} /> : null}
-            {approvable ? <Button variant="outline" label={t('doctorThreads.approve')} disabled={busy || !canApprove} onPress={() => setConfirming(true)} /> : null}
+            {approvable ? <Button variant="outline" label={t('doctorThreads.approve')} disabled={busy} onPress={() => setConfirming(true)} /> : null}
           </View>
         ) : null}
         {approval}

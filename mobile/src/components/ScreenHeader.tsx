@@ -1,6 +1,5 @@
-import { I18nManager, StyleSheet, View } from 'react-native';
+import { I18nManager, Image, StyleSheet, View } from 'react-native';
 import { useMemo } from 'react';
-import { Ionicons } from '@expo/vector-icons';
 import { useT } from '../store/settings';
 import { useTheme } from '../ui/ThemeProvider';
 import type { Palette } from '../ui/theme';
@@ -8,6 +7,8 @@ import { FloatingControl } from '../ui/FloatingControl';
 import { LanguageMenu } from '../ui/LanguageMenu';
 import { AppText } from './AppText';
 import { SosButton } from './SosButton';
+
+const LOGO = require('../../assets/icon.png');
 
 interface Props {
   onBack?: () => void;
@@ -30,9 +31,7 @@ export function ScreenHeader({ onBack, compact = false, title, roleLabel }: Prop
       {onBack ? (
         <FloatingControl icon={I18nManager.isRTL ? 'chevron-forward' : 'chevron-back'} label={t('common.back')} onPress={onBack} />
       ) : (
-        <View style={styles.logo}>
-          <Ionicons name="pulse" size={22} color={colors.onAccent} />
-        </View>
+        <Image testID="header-logo" source={LOGO} style={styles.logo} accessible accessibilityLabel="ShifaKinetix" />
       )}
       <View style={styles.center}>
         {title ? (
@@ -56,7 +55,7 @@ const makeStyles = (colors: Palette) =>
   StyleSheet.create({
     bar: { height: 64, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, zIndex: 20, elevation: 20 },
     barCompact: { height: 56, paddingHorizontal: 8 },
-    logo: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.accentFill, alignItems: 'center', justifyContent: 'center' },
+    logo: { width: 48, height: 48 },
     center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     title: { fontWeight: '800', textAlign: 'center' },
     role: { fontSize: 12, lineHeight: 16, textAlign: 'center' },

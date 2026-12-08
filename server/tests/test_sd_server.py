@@ -27,32 +27,19 @@ def patient_sees(api, patient, intake):
     return [m for m in api.get(f"/intakes/{intake}/chat", headers=patient).json()["messages"] if m["role"] == "doctor"]
 
 
-# ---------------------------------------------------------------- SD-1: a flagged reply cannot be approved
+# ---------------------------------------------------------------- SD-1, replaced by Taha's decision of 2026-12-08
 
 @pytest.mark.parametrize("text,reason", [
     ("Take ibuprofen 400 mg tonight.", "drug"), ("Take 400 mg tonight.", "dose"), ("You have a fracture.", "definite_diagnosis"),
 ])
-def test_a_flagged_reply_cannot_be_approved_and_never_reaches_the_patient(api, patient, doctor, text, reason):
+def test_an_approved_reply_reaches_the_patient_as_written(api, patient, doctor, text, reason):
     intake = escalated(api, patient, "shoulder", "flagged")
     base = f"/doctor/threads/{intake}"
     saved = api.put(f"{base}/draft", headers=doctor, json={"baseVersion": 1, "replyText": text})
-    assert saved.status_code == 200 and reason in saved.json()["warnings"]  # saving still works, with the warning
-    refused = api.post(f"{base}/approve", headers=doctor, json={"version": 2})
-    assert refused.status_code == 422 and refused.json()["detail"]["code"] == "REPLY_BLOCKED", refused.text
-    assert reason in refused.json()["detail"]["message"] and text not in refused.text
-    assert patient_sees(api, patient, intake) == []
-    detail = api.get(base, headers=doctor).json()
-    assert detail["thread"]["status"] == "escalated" and [d["status"] for d in detail["draftHistory"]] == ["draft", "edited"]
-
-
-def test_after_the_doctor_rewords_a_flagged_reply_it_can_be_approved(api, patient, doctor):
-    intake = escalated(api, patient, "shoulder", "reworded")
-    base = f"/doctor/threads/{intake}"
-    api.put(f"{base}/draft", headers=doctor, json={"baseVersion": 1, "replyText": "Take ibuprofen 400 mg tonight."})
-    api.put(f"{base}/draft", headers=doctor, json={"baseVersion": 2, "replyText": "Please come to the clinic today."})
-    done = api.post(f"{base}/approve", headers=doctor, json={"version": 3})
-    assert done.status_code == 200, done.text
-    assert [m["text"] for m in patient_sees(api, patient, intake)] == ["Please come to the clinic today."]
+    assert saved.status_code == 200 and reason in saved.json()["warnings"]  # the doctor is still told
+    assert patient_sees(api, patient, intake) == []  # nothing before approval
+    assert api.post(f"{base}/approve", headers=doctor, json={"version": 2}).status_code == 200
+    assert [m["text"] for m in patient_sees(api, patient, intake)] == [text]
 
 
 def test_a_stale_version_is_still_reported_as_stale(api, patient, doctor):

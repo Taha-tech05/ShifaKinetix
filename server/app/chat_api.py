@@ -310,8 +310,6 @@ def add_routes(app: FastAPI, engine: Engine, *, patient: Callable, doctor: Calla
                 raise error(404, "DRAFT_NOT_FOUND", "There is no draft to approve.") from None
             except ValueError as problem:
                 raise error(409, "STALE_DRAFT", str(problem)) from problem
-            except threads.ReplyBlocked as blocked:
-                raise error(422, "REPLY_BLOCKED", f"This reply cannot be sent to a patient ({blocked}). Reword it and save it again.") from blocked
             store.record_doctor_action(c, intake_id, user["id"], "approved_reply")
             followup.ensure_after_reply(c, intake_id, user["id"])
             return {"draft": draft, "threadStatus": threads.DOCTOR_REPLIED}

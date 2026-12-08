@@ -992,8 +992,6 @@ export const roman: Translations = {
     editedLabel: 'Doctor ne tabdeel kiya',
     showReport: 'Jaaize ki report dikhayein',
     hideReport: 'Jaaize ki report chhupayein',
-    approveFlagged: 'Manzoori band hai: alfaz ki jaanch ne is jawab par nishan lagaya. Isay badal kar dobara mehfooz karein.',
-    approveUnchecked: 'Manzoori ka button ghair faal hai: is phone par abhi is ibarat ki jaanch nahi hui. Musawwade mein tarmeem ka ikhtiyar kholein aur musawwada mehfooz karein taake is ki jaanch ho sake.',
     composerLabel: 'Apna jawab likhein',
     composerSend: 'Jawab bhejein',
     composerOff: 'Jawab tab likha ja sakta hai jab guftagu doctor ke paas bheji gayi ho aur musawwada mojood ho.',

@@ -974,8 +974,6 @@ export const en = {
     editedLabel: 'Edited by a doctor',
     showReport: 'Show the assessment report',
     hideReport: 'Hide the assessment report',
-    approveFlagged: 'Approve is off: the wording check flagged this reply. Change it and save it again.',
-    approveUnchecked: 'Approve is off: this phone has not checked this wording. Open Edit draft and save it, so it can be checked.',
     composerLabel: 'Write your reply',
     composerSend: 'Send reply',
     composerOff: 'You can write a reply while this conversation is escalated and has a draft.',
